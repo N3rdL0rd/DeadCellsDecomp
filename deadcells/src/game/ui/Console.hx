@@ -279,292 +279,344 @@ class Console extends h2d.Console {
     }
 
     public function activateDebug(): Void {
-        super.addCommand("save", "Save", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), () -> Main.ME.writeSave());
+        super.addCommand("save", "Save", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), function():Void { Main.ME.writeSave(); });
         super.addCommand("load", "Load", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), () -> Main.ME.launchGame(LaunchMode.LoadSave, null, null));
-        var var33: hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }> = new hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>(2);
-        var33[0] = cast { name: "cx", t: h2d.ConsoleArg.AInt };
-        var33[1] = cast { name: "cy", t: h2d.ConsoleArg.AInt };
-        super.addCommand("goto", "Set Hero position", cast hl.types.ArrayObj.alloc(var33), __anon_36571);
-        var var45: hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }> = new hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>(1);
-        var45[0] = cast { name: "n", t: h2d.ConsoleArg.AInt, opt: true };
-        super.addCommand("gold", "Add Hero money ", cast hl.types.ArrayObj.alloc(var45), __anon_36572);
-        var var55: hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }> = new hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>(1);
-        var55[0] = cast { name: "n", t: h2d.ConsoleArg.AInt, opt: true };
-        super.addCommand("debt", "Add Hero debt ", cast hl.types.ArrayObj.alloc(var55), __anon_36573);
-        var var68: hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }> = new hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>(1);
-        var68[0] = cast { name: "n", t: h2d.ConsoleArg.AInt, opt: true };
-        super.addCommand("cells", "Add cells", cast hl.types.ArrayObj.alloc(var68), function(n: Null<Int>) {
-        var var6: Int;
-        if (pr.Game.ME != null) {
-            var hero2: en.Hero = pr.Game.ME.hero;
-            if (n == null) {
-                var6 = 500;
-            } else {
-                var6 = cast(n, Int);
+        super.addCommand("goto", "Set Hero position", ([{ name: "cx", t: h2d.ConsoleArg.AInt }, { name: "cy", t: h2d.ConsoleArg.AInt }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), __anon_36571);
+        super.addCommand("gold", "Add Hero money ", ([{ name: "n", t: h2d.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), __anon_36572);
+        super.addCommand("debt", "Add Hero debt ", ([{ name: "n", t: h2d.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), __anon_36573);
+        super.addCommand("cells", "Add cells", ([{ name: "n", t: h2d.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), function(n: Null<Int>) {
+            if (pr.Game.ME != null) {
+                var hero2: en.Hero = pr.Game.ME.hero;
+                hero2.addCells(n == null ? 500 : cast(n, Int), true);
+                this.log(pr.Game.ME.hero.cells + " cells", 16757504);
             }
-            hero2.addCells(var6, true);
-            this.log(pr.Game.ME.hero.cells + " cells", 16757504);
-        }
-    });
+        });
         super.addAlias("c", "cells");
         super.addAlias("cell", "cells");
-        var var85: hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }> = new hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>(1);
-        var85[0] = cast { name: "seed", t: h2d.ConsoleArg.AInt, opt: true };
-        super.addCommand("game", "Starts a game with a specific seed", cast hl.types.ArrayObj.alloc(var85), __anon_36575);
+        super.addCommand("game", "Starts a game with a specific seed", ([{ name: "seed", t: h2d.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), __anon_36575);
         super.addCommand("resetBuild", "Reset tiers/itemLevels/affixes", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), function() {
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind: tool.InventItemKind;
-        var var18: String = "";
-        var var46: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind2: tool.InventItemKind;
-        var var73: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var var22: Bool;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind3: tool.InventItemKind;
-        var var23: Bool;
-        if (pr.Game.ME == null) {
-            return;
-        }
-        var h: en.Hero = pr.Game.ME.hero;
-        this.runCommand("/t 1");
-        this.runCommand("/il 1");
-        for (i in h.inventory.items) {
-            if (i._itemData == null) {
-                dataItem = Data.item;
-                iKind = i.kind;
-                switch (iKind) {
-                    case Weapon(enumParam107):
-                        var18 = enumParam107;
-                    case Active(enumParam108):
-                        var18 = enumParam108;
-                    case Talisman(enumParam109):
-                        var18 = enumParam109;
-                    case BagItem(enumParam110):
-                        var18 = enumParam110;
-                    case __D_Passive:
-                        var18 = null;
-                    case Consumable(enumParam111):
-                        var18 = enumParam111;
-                    case PreciousLoot(enumParam112):
-                        var18 = enumParam112;
-                    case Meta(enumParam113):
-                        var18 = enumParam113;
-                    case Perk(enumParam114):
-                        var18 = enumParam114;
-                    case Skin(enumParam115):
-                        var18 = enumParam115;
-                    case Head(enumParam116):
-                        var18 = enumParam116;
-                    case Aspect(enumParam117):
-                        var18 = enumParam117;
-                    case BossRushStatueUnlock(enumParam118):
-                        var18 = enumParam118;
-                }
-                i._itemData = dataItem.byId.get(var18);
+            var var18: String;
+            var var46: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+            var var73: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+            if (pr.Game.ME == null) {
+                return;
             }
-            var46 = (cast i._itemData);
-            if (var46.group != 4 && var46.group != 5 && var46.group != 6) {
+            var h: en.Hero = pr.Game.ME.hero;
+            this.runCommand("/t 1");
+            this.runCommand("/il 1");
+            for (i in h.inventory.items) {
                 if (i._itemData == null) {
-                    dataItem2 = Data.item;
-                    iKind2 = i.kind;
-                    switch (iKind2) {
-                        case Weapon(enumParam119):
-                            var18 = enumParam119;
-                        case Active(enumParam120):
-                            var18 = enumParam120;
-                        case Talisman(enumParam121):
-                            var18 = enumParam121;
-                        case BagItem(enumParam122):
-                            var18 = enumParam122;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var iKind: tool.InventItemKind = i.kind;
+                    switch (iKind) {
+                        case Weapon(enumParam107):
+                            var18 = enumParam107;
+                        case Active(enumParam108):
+                            var18 = enumParam108;
+                        case Talisman(enumParam109):
+                            var18 = enumParam109;
+                        case BagItem(enumParam110):
+                            var18 = enumParam110;
                         case __D_Passive:
                             var18 = null;
-                        case Consumable(enumParam123):
-                            var18 = enumParam123;
-                        case PreciousLoot(enumParam124):
-                            var18 = enumParam124;
-                        case Meta(enumParam125):
-                            var18 = enumParam125;
-                        case Perk(enumParam126):
-                            var18 = enumParam126;
-                        case Skin(enumParam127):
-                            var18 = enumParam127;
-                        case Head(enumParam128):
-                            var18 = enumParam128;
-                        case Aspect(enumParam129):
-                            var18 = enumParam129;
-                        case BossRushStatueUnlock(enumParam130):
-                            var18 = enumParam130;
+                        case Consumable(enumParam111):
+                            var18 = enumParam111;
+                        case PreciousLoot(enumParam112):
+                            var18 = enumParam112;
+                        case Meta(enumParam113):
+                            var18 = enumParam113;
+                        case Perk(enumParam114):
+                            var18 = enumParam114;
+                        case Skin(enumParam115):
+                            var18 = enumParam115;
+                        case Head(enumParam116):
+                            var18 = enumParam116;
+                        case Aspect(enumParam117):
+                            var18 = enumParam117;
+                        case BossRushStatueUnlock(enumParam118):
+                            var18 = enumParam118;
                     }
-                    i._itemData = dataItem2.byId.get(var18);
+                    i._itemData = dataItem.byId.get(var18);
                 }
-                var73 = (cast i._itemData);
-                var22 = var73.group == 0 || var73.group == 1 || var73.group == 2 || var73.group == 3;
-            } else {
-                var22 = true;
-            }
-            if (!var22) {
-                if (i._itemData == null) {
-                    dataItem3 = Data.item;
-                    iKind3 = i.kind;
-                    switch (iKind3) {
-                        case Weapon(enumParam131):
-                            var18 = enumParam131;
-                        case Active(enumParam132):
-                            var18 = enumParam132;
-                        case Talisman(enumParam133):
-                            var18 = enumParam133;
-                        case BagItem(enumParam134):
-                            var18 = enumParam134;
-                        case __D_Passive:
-                            var18 = null;
-                        case Consumable(enumParam135):
-                            var18 = enumParam135;
-                        case PreciousLoot(enumParam136):
-                            var18 = enumParam136;
-                        case Meta(enumParam137):
-                            var18 = enumParam137;
-                        case Perk(enumParam138):
-                            var18 = enumParam138;
-                        case Skin(enumParam139):
-                            var18 = enumParam139;
-                        case Head(enumParam140):
-                            var18 = enumParam140;
-                        case Aspect(enumParam141):
-                            var18 = enumParam141;
-                        case BossRushStatueUnlock(enumParam142):
-                            var18 = enumParam142;
+                var46 = (cast i._itemData);
+                var var22: Bool;
+                if (var46.group != 4 && var46.group != 5 && var46.group != 6) {
+                    if (i._itemData == null) {
+                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var iKind2: tool.InventItemKind = i.kind;
+                        switch (iKind2) {
+                            case Weapon(enumParam119):
+                                var18 = enumParam119;
+                            case Active(enumParam120):
+                                var18 = enumParam120;
+                            case Talisman(enumParam121):
+                                var18 = enumParam121;
+                            case BagItem(enumParam122):
+                                var18 = enumParam122;
+                            case __D_Passive:
+                                var18 = null;
+                            case Consumable(enumParam123):
+                                var18 = enumParam123;
+                            case PreciousLoot(enumParam124):
+                                var18 = enumParam124;
+                            case Meta(enumParam125):
+                                var18 = enumParam125;
+                            case Perk(enumParam126):
+                                var18 = enumParam126;
+                            case Skin(enumParam127):
+                                var18 = enumParam127;
+                            case Head(enumParam128):
+                                var18 = enumParam128;
+                            case Aspect(enumParam129):
+                                var18 = enumParam129;
+                            case BossRushStatueUnlock(enumParam130):
+                                var18 = enumParam130;
+                        }
+                        i._itemData = dataItem2.byId.get(var18);
                     }
-                    i._itemData = dataItem3.byId.get(var18);
+                    var73 = (cast i._itemData);
+                    var22 = var73.group == 0 || var73.group == 1 || var73.group == 2 || var73.group == 3;
+                } else {
+                    var22 = true;
                 }
-                var23 = i._itemData.group == 7;
-            } else {
-                var23 = true;
+                var var23: Bool;
+                if (!var22) {
+                    if (i._itemData == null) {
+                        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var iKind3: tool.InventItemKind = i.kind;
+                        switch (iKind3) {
+                            case Weapon(enumParam131):
+                                var18 = enumParam131;
+                            case Active(enumParam132):
+                                var18 = enumParam132;
+                            case Talisman(enumParam133):
+                                var18 = enumParam133;
+                            case BagItem(enumParam134):
+                                var18 = enumParam134;
+                            case __D_Passive:
+                                var18 = null;
+                            case Consumable(enumParam135):
+                                var18 = enumParam135;
+                            case PreciousLoot(enumParam136):
+                                var18 = enumParam136;
+                            case Meta(enumParam137):
+                                var18 = enumParam137;
+                            case Perk(enumParam138):
+                                var18 = enumParam138;
+                            case Skin(enumParam139):
+                                var18 = enumParam139;
+                            case Head(enumParam140):
+                                var18 = enumParam140;
+                            case Aspect(enumParam141):
+                                var18 = enumParam141;
+                            case BossRushStatueUnlock(enumParam142):
+                                var18 = enumParam142;
+                        }
+                        i._itemData = dataItem3.byId.get(var18);
+                    }
+                    var23 = i._itemData.group == 7;
+                } else {
+                    var23 = true;
+                }
+                if (var23) {
+                    i.clearAffixes();
+                }
             }
-            if (var23) {
-                i.clearAffixes();
-            }
-        }
-        h.onEquipedItemsChange(true);
-    });
+            h.onEquipedItemsChange(true);
+        });
         super.addAlias("rb", "resetBuild");
-        var var107: hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }> = new hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>(3);
-        var107[0] = cast { name: "b", t: h2d.ConsoleArg.AInt };
-        var107[1] = cast { name: "t", t: h2d.ConsoleArg.AInt, opt: true };
-        var107[2] = cast { name: "s", t: h2d.ConsoleArg.AInt, opt: true };
-        super.addCommand("tiers", "Set hero tiers", cast hl.types.ArrayObj.alloc(var107), __anon_36577);
+        super.addCommand("tiers", "Set hero tiers", ([{ name: "b", t: h2d.ConsoleArg.AInt }, { name: "t", t: h2d.ConsoleArg.AInt, opt: true }, { name: "s", t: h2d.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), function(b: Int, t: Null<Int>, s: Null<Int>): Void {
+            if (pr.Game.ME == null) {
+                return;
+            }
+            var h: en.Hero = pr.Game.ME.hero;
+            h.inventory.removeAll("BrutalityUp");
+            var i: Int = 0;
+            var var10: Int = b - 1;
+            while (i < var10) {
+                i++;
+                h.inventory.add(tool.InventItem.fromItem("BrutalityUp", null));
+            }
+            if (s == null) {
+                s = b;
+            }
+            h.inventory.removeAll("SurvivalUp");
+            var i = 0;
+            var var29: Int = cast(s, Int) - 1;
+            while (i < var29) {
+                i++;
+                h.inventory.add(tool.InventItem.fromItem("SurvivalUp", null));
+            }
+            if (t == null) {
+                t = b;
+            }
+            h.inventory.removeAll("TacticUp");
+            var i = 0;
+            var var40: Int = cast(t, Int) - 1;
+            while (i < var40) {
+                i++;
+                h.inventory.add(tool.InventItem.fromItem("TacticUp", null));
+            }
+            h.computeTiers();
+            HUD.ME.setBrutalityTier(b);
+            HUD.ME.setTacticTier(cast(t, Int));
+            HUD.ME.setSurvivalTier(cast(s, Int));
+            h.onEquipedItemsChange();
+        });
         super.addAlias("t", "tiers");
         super.addAlias("tier", "tiers");
         super.addCommand("chkTier", "Test tiers", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), function() {
-        var var34: Float;
-        var var20: Float;
-        var var44: Float;
-        var var45: Float;
-        var var62: Float;
-        var var103: Float;
-        var var116: Float;
-        var var119: Float;
-        var var120: Float;
-        var var139: Float;
-        var var185: Float;
-        var var198: Float;
-        var var201: Float;
-        var var202: Float;
-        var var221: Float;
-        var n: Int = Std.int(cast 75);
-        var tid: String = "Brutality";
-        this.log("--- " + tid + " ---------------------", null);
-        var cache: Array<Float> = Const.SCALE_FACTORS_CACHES.get(tid);
-        for (t in 1...n) {
-            if (Const.hasLifeUpgradeAtTier(tid, t)) {
-                var34 = cache[t];
-                if (0 >= 2) {
-                    var20 = Std.int((var34 > 0.0 ? var34 + 0.5 : (var34 < 0.0 ? var34 - 0.5 : 0.0)));
-                } else {
-                    var44 = Math.pow(10.0, cast 2);
-                    var45 = var34 * var44;
-                    var20 = Std.int((var34 * var44 > 0.0 ? var45 + 0.5 : (var45 < 0.0 ? var45 - 0.5 : 0.0))) / var44;
+            var n: Int = Std.int(cast 75);
+            var tid: String = "Brutality";
+            this.log("--- " + tid + " ---------------------", null);
+            var cache: Array<Float> = Const.SCALE_FACTORS_CACHES.get(tid);
+            for (t in 1...n) {
+                if (Const.hasLifeUpgradeAtTier(tid, t)) {
+                    var var34: Float = cache[t];
+                    var var20: Float;
+                    var digits = 2; if (digits <= 0) {
+                        var20 = Std.int((var34 > 0.0 ? var34 + 0.5 : (var34 < 0.0 ? var34 - 0.5 : 0.0)));
+                    } else {
+                        var var44: Float = Math.pow(10.0, digits);
+                        var var45 = var34 * var44;
+                        var20 = Std.int((var45 > 0.0 ? var45 + 0.5 : (var45 < 0.0 ? var45 - 0.5 : 0.0))) / var44;
+                    }
+                    var var62: Float = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
+                    var msg = '->   T.$t => x$var20 / +${Std.int((var62 > 0.0 ? var62 + 0.5 : (var62 < 0.0 ? var62 - 0.5 : 0.0)))}%'; var color = (cast Data.tier.byId.get(tid) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color; this.log(msg,color);
                 }
-                var62 = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
-                this.log('->   T.$t => x$var20 / +${Std.int((var62 > 0.0 ? var62 + 0.5 : (var62 < 0.0 ? var62 - 0.5 : 0.0)))}%', (cast Data.tier.byId.get(tid) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color);
             }
-        }
-        tid = "Tactic";
-        this.log("--- " + tid + " ---------------------", null);
-        cache = Const.SCALE_FACTORS_CACHES.get(tid);
-        for (t in 1...n) {
-            if (Const.hasLifeUpgradeAtTier(tid, t)) {
-                var103 = cache[t];
-                if (0 >= 2) {
-                    var116 = Std.int((var103 > 0.0 ? var103 + 0.5 : (var103 < 0.0 ? var103 - 0.5 : 0.0)));
-                } else {
-                    var119 = Math.pow(10.0, cast 2);
-                    var120 = var103 * var119;
-                    var116 = Std.int((var103 * var119 > 0.0 ? var120 + 0.5 : (var120 < 0.0 ? var120 - 0.5 : 0.0))) / var119;
+            var tid = "Tactic";
+            this.log("--- " + tid + " ---------------------", null);
+            var cache:Array<Float> = Const.SCALE_FACTORS_CACHES.get(tid);
+            for (t in 1...n) {
+                if (Const.hasLifeUpgradeAtTier(tid, t)) {
+                    var var103: Float = cache[t];
+                    var var116: Float;
+                    var digits = 2; if (digits <= 0) {
+                        var116 = Std.int((var103 > 0.0 ? var103 + 0.5 : (var103 < 0.0 ? var103 - 0.5 : 0.0)));
+                    } else {
+                        var var119: Float = Math.pow(10.0, digits);
+                        var var120: Float = var103 * var119;
+                        var116 = Std.int((var120 > 0.0 ? var120 + 0.5 : (var120 < 0.0 ? var120 - 0.5 : 0.0))) / var119;
+                    }
+                    var var139: Float = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
+                    var msg = '->   T.$t => x$var116 / +${Std.int((var139 > 0.0 ? var139 + 0.5 : (var139 < 0.0 ? var139 - 0.5 : 0.0)))}%'; var color = (cast Data.tier.byId.get(tid) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color; this.log(msg,color);
                 }
-                var139 = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
-                this.log('->   T.$t => x$var116 / +${Std.int((var139 > 0.0 ? var139 + 0.5 : (var139 < 0.0 ? var139 - 0.5 : 0.0)))}%', (cast Data.tier.byId.get(tid) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color);
             }
-        }
-        tid = "Survival";
-        this.log("--- " + tid + " ---------------------", null);
-        cache = Const.SCALE_FACTORS_CACHES.get(tid);
-        for (t in 1...n) {
-            if (Const.hasLifeUpgradeAtTier(tid, t)) {
-                var185 = cache[t];
-                if (0 >= 2) {
-                    var198 = Std.int((var185 > 0.0 ? var185 + 0.5 : (var185 < 0.0 ? var185 - 0.5 : 0.0)));
-                } else {
-                    var201 = Math.pow(10.0, cast 2);
-                    var202 = var185 * var201;
-                    var198 = Std.int((var185 * var201 > 0.0 ? var202 + 0.5 : (var202 < 0.0 ? var202 - 0.5 : 0.0))) / var201;
+            var tid = "Survival";
+            this.log("--- " + tid + " ---------------------", null);
+            var cache:Array<Float> = Const.SCALE_FACTORS_CACHES.get(tid);
+            for (t in 1...n) {
+                if (Const.hasLifeUpgradeAtTier(tid, t)) {
+                    var var185: Float = cache[t];
+                    var var198: Float;
+                    var digits = 2; if (digits <= 0) {
+                        var198 = Std.int((var185 > 0.0 ? var185 + 0.5 : (var185 < 0.0 ? var185 - 0.5 : 0.0)));
+                    } else {
+                        var var201: Float = Math.pow(10.0, digits);
+                        var var202: Float = var185 * var201;
+                        var198 = Std.int((var202 > 0.0 ? var202 + 0.5 : (var202 < 0.0 ? var202 - 0.5 : 0.0))) / var201;
+                    }
+                    var var221: Float = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
+                    var msg = '->   T.$t => x$var198 / +${Std.int((var221 > 0.0 ? var221 + 0.5 : (var221 < 0.0 ? var221 - 0.5 : 0.0)))}%'; var color = (cast Data.tier.byId.get(tid) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color; this.log(msg,color);
                 }
-                var221 = (Const.getLifeScalingFromTier(tid, t) - Const.getLifeScalingFromTier(tid, t - 1)) / Const.getLifeScalingFromTier(tid, t - 1) * 100.0;
-                this.log('->   T.$t => x$var198 / +${Std.int((var221 > 0.0 ? var221 + 0.5 : (var221 < 0.0 ? var221 - 0.5 : 0.0)))}%', (cast Data.tier.byId.get(tid) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color);
             }
-        }
-        var maxLife: Int = 100;
-        var testTiers: ((Int, Int, Int) -> Void) = (__lam0: Int, __lam1: Int, __lam2: Int) -> __anon_36579(__ClosureCtx_23782.Ctx(this, maxLife), __lam0, __lam1, __lam2);
-        testTiers(15, 9, 4);
-        testTiers(13, 8, 7);
-        testTiers(20, 5, 3);
-    });
+            var maxLife: Int = 100;
+            var testTiers = function(brut: Int, best: Int, mid: Int): Void {
+                this.log('T.$brut.$best.$mid (ups=${(brut + best + mid - 3)})', null);
+                var var70: String = "> B: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, brut, best, mid) + Const.scaleHeroLifeToTier(maxLife, null, brut, mid, best)) * 0.5) + " HP";
+                var color2: Int = (cast Data.tier.byId.get("Brutality") : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color;
+                this.log(var70, color2);
+                var var92: String = "> T: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, best, brut, mid) + Const.scaleHeroLifeToTier(maxLife, null, mid, brut, best)) * 0.5) + " HP";
+                var color3: Int = (cast Data.tier.byId.get("Tactic") : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color;
+                this.log(var92, color3);
+                var var119: String = "> S: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, best, mid, brut) + Const.scaleHeroLifeToTier(maxLife, null, mid, best, brut)) * 0.5) + " HP";
+                var color4: Int = (cast Data.tier.byId.get("Survival") : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color;
+                this.log(var119, color4);
+            };
+            testTiers(15, 9, 4);
+            testTiers(13, 8, 7);
+            testTiers(20, 5, 3);
+        });
         super.addAlias("ct", "chkTier");
         super.addAlias("ctier", "chkTier");
         super.addCommand("perk", "Open perk menu", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), __anon_36580);
         super.addAlias("perks", "perk");
         super.addAlias("p", "perk");
-        var var156: hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }> = new hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>(1);
-        var156[0] = cast { name: "v", t: h2d.ConsoleArg.AInt };
-        super.addCommand("ilevel", "Set equipment levels", cast hl.types.ArrayObj.alloc(var156), __anon_36581);
+        super.addCommand("ilevel", "Set equipment levels", ([{ name: "v", t: h2d.ConsoleArg.AInt }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), __anon_36581);
         super.addAlias("il", "ilevel");
         super.addAlias("ilvl", "ilevel");
-        var var171: hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }> = new hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>(1);
-        var171[0] = cast { name: "v", t: h2d.ConsoleArg.AInt, opt: true };
-        super.addCommand("life", "Set hero life", cast hl.types.ArrayObj.alloc(var171), __anon_36582);
-        var var183: hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }> = new hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>(1);
-        var183[0] = cast { name: "v", t: h2d.ConsoleArg.AInt, opt: true };
-        super.addCommand("curse", "Add curse to hero", cast hl.types.ArrayObj.alloc(var183), (v = 5) -> pr.Game.ME.hero.curse(cast(v, Int), null));
+        super.addCommand("life", "Set hero life", ([{ name: "v", t: h2d.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), __anon_36582);
+        super.addCommand("curse", "Add curse to hero", ([{ name: "v", t: h2d.ConsoleArg.AInt, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), function(v: Null<Int>) { if (v == null) v = 5; pr.Game.ME.hero.curse(cast(v, Int), null); });
         super.addCommand("tourist", "Hero cannot be target", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), __anon_36584);
-        super.addCommand("btts", "back to title screen", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), __anon_36585);
+        super.addCommand("btts", "back to title screen", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), function(): Void {
+            for (p in Process.ALL) {
+                Sys.println('=> ${Std.string(p)} ${Std.string(Type.typeof(p))}');
+                if (Std.downcast(p, Confirmation) != null) {
+                    p.destroyed = true;
+                    Sys.println("Nuke " + Std.string(p));
+                }
+            }
+            Main.ME.transition(null, () -> new TitleScreen(null), (null:Null<Float>), null);
+        });
         super.addCommand("resetTutorial", "Resets the tutorial", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), __anon_36587);
-        var var217: hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }> = new hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>(2);
-        var217[0] = cast { name: "n", t: h2d.ConsoleArg.AInt };
-        var217[1] = cast { name: "t", t: h2d.ConsoleArg.AFloat };
-        super.addCommand("testCooldown", "Test x numbers of cooldowns at the same time", cast hl.types.ArrayObj.alloc(var217), __anon_36588);
+        super.addCommand("testCooldown", "Test x numbers of cooldowns at the same time", ([{ name: "n", t: h2d.ConsoleArg.AInt }, { name: "t", t: h2d.ConsoleArg.AFloat }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), function(n: Int, t: Float): Void {
+            for (i in 0...n) {
+                var s: Float;
+                s = t + i * 0.1;
+                var name: String;
+                name = "testCooldown" + i;
+                var var16: pr.Game;
+                var16 = pr.Game.ME;
+                var hero2: en.Hero;
+                hero2 = var16.hero;
+                var heroCd: tool.Cooldown;
+                heroCd = hero2.cd;
+                var var30: Int;
+                var30 = -1639972864 | (i & 2097151);
+                var var32: pr.Game;
+                var32 = pr.Game.ME;
+                var hero3: en.Hero;
+                hero3 = var32.hero;
+                var heroCd2: tool.Cooldown;
+                heroCd2 = hero3.cd;
+                var baseFps2: Float;
+                baseFps2 = heroCd2.baseFps;
+                var var39: Float;
+                var39 = Math.ffloor(s * baseFps2 * 1000.0) / 1000.0;
+                var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
+                fastCheck2 = heroCd.fastCheck;
+                var get2: tool.Cooldown.CdInst;
+                get2 = fastCheck2.get(var30);
+                if (get2 != null && var39 < get2.frames && false) {
+                } else
+                if (var39 <= 0.0 && get2 != null) {
+                    if (get2 != null) {
+                        heroCd.cdList.remove(get2);
+                        get2.frames = 0.0;
+                        heroCd.fastCheck.remove(get2.k);
+                    }
+                } else {
+                    if (get2 != null) {
+                        get2.frames = var39;
+                    } else {
+                        var cdInst: tool.Cooldown.CdInst;
+                        cdInst = new tool.Cooldown.CdInst(var30, var39);
+                        heroCd.fastCheck.set(var30, cdInst);
+                        heroCd.cdList.push(cdInst);
+                    }
+                }
+            }
+        });
         super.addAlias("testCd", "testCooldown");
-        var var235: hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }> = new hl.NativeArray<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>(3);
-        var235[0] = cast { name: "n", t: h2d.ConsoleArg.AString };
-        var235[1] = cast { name: "s", t: h2d.ConsoleArg.AFloat, opt: true };
-        var235[2] = cast { name: "dur", t: h2d.ConsoleArg.AFloat, opt: true };
-        super.addCommand("anim", "Play an hero animation", cast hl.types.ArrayObj.alloc(var235), __anon_36589);
+        super.addCommand("anim", "Play an hero animation", ([{ name: "n", t: h2d.ConsoleArg.AString }, { name: "s", t: h2d.ConsoleArg.AFloat, opt: true }, { name: "dur", t: h2d.ConsoleArg.AFloat, opt: true }] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), __anon_36589);
         super.addCommand("toggleAllCursedLevels", "All next levels will be cursed", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.ConsoleArg; }>), function() {
-        if (this.flags.exists("allCursedLevels")) {
-            this.flags.remove("allCursedLevels");
-        } else {
-            this.flags.set("allCursedLevels", true);
-        }
-    });
+            if (this.flags.exists("allCursedLevels")) {
+                this.flags.remove("allCursedLevels");
+            } else {
+                this.flags.set("allCursedLevels", true);
+            }
+        });
     }
 
     public override function onRemove(): Void {

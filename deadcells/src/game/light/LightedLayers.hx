@@ -252,25 +252,21 @@ class LightedLayers extends h2d.Layers {
     }
 
     public function render(xmin: Int, ymin: Int, width: Int, height: Int, rWid: Int, rHei: Int): h2d.Tile {
+        var owner = this;
         var renderW: Int = (rWid == width ? rWid + 2 : rWid + 8);
         var renderH: Int = (rHei == height ? rHei + 2 : rHei + 8);
         var renderY: Int = -1;
         this.captureCount = 0;
-        var rtFreeLength: Int = this.rtFree.length;
-        for (i in 0...rtFreeLength) {
+        for (i in 0...this.rtFree.length) {
             this.rtFree[i] = null;
         }
         this.rtFreeIdx = 0;
-        var var12: Int = this.rtFreeIdx;
         var var223: h3d.mat.Texture;
-        if (var12 > 0) {
-            var rtFree2: Array<h3d.mat.Texture> = cast this.rtFree;
-            var12 = this.rtFreeIdx - 1;
-            this.rtFreeIdx = var12;
-            var223 = rtFree2[var12];
+        var223 =     if (this.rtFreeIdx > 0) {
+            this.rtFree[--this.rtFreeIdx];
         } else {
-            var223 = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-        }
+            this.ctx.textures.allocTarget(null, width, height, false, null, null);
+        };
         if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
             if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                 this.depthBuffer.dispose();
@@ -279,16 +275,12 @@ class LightedLayers extends h2d.Layers {
         }
         var223.depthBuffer = this.depthBuffer;
         var colorSillu: h3d.mat.Texture = var223;
-        var12 = this.rtFreeIdx;
         var lightData: h3d.mat.Texture;
-        if (var12 > 0) {
-            var rtFree3: Array<h3d.mat.Texture> = cast this.rtFree;
-            var12 = this.rtFreeIdx - 1;
-            this.rtFreeIdx = var12;
-            lightData = rtFree3[var12];
+        lightData =     if (this.rtFreeIdx > 0) {
+            this.rtFree[--this.rtFreeIdx];
         } else {
-            lightData = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-        }
+            this.ctx.textures.allocTarget(null, width, height, false, null, null);
+        };
         if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
             if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                 this.depthBuffer.dispose();
@@ -296,16 +288,12 @@ class LightedLayers extends h2d.Layers {
             this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
         }
         lightData.depthBuffer = this.depthBuffer;
-        var12 = this.rtFreeIdx;
         var glowColor: h3d.mat.Texture;
-        if (var12 > 0) {
-            var rtFree4: Array<h3d.mat.Texture> = cast this.rtFree;
-            var12 = this.rtFreeIdx - 1;
-            this.rtFreeIdx = var12;
-            glowColor = rtFree4[var12];
+        glowColor =     if (this.rtFreeIdx > 0) {
+            this.rtFree[--this.rtFreeIdx];
         } else {
-            glowColor = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-        }
+            this.ctx.textures.allocTarget(null, width, height, false, null, null);
+        };
         if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
             if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                 this.depthBuffer.dispose();
@@ -313,16 +301,12 @@ class LightedLayers extends h2d.Layers {
             this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
         }
         glowColor.depthBuffer = this.depthBuffer;
-        var12 = this.rtFreeIdx;
         var depth: h3d.mat.Texture;
-        if (var12 > 0) {
-            var rtFree5: Array<h3d.mat.Texture> = cast this.rtFree;
-            var12 = this.rtFreeIdx - 1;
-            this.rtFreeIdx = var12;
-            depth = rtFree5[var12];
+        depth =     if (this.rtFreeIdx > 0) {
+            this.rtFree[--this.rtFreeIdx];
         } else {
-            depth = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-        }
+            this.ctx.textures.allocTarget(null, width, height, false, null, null);
+        };
         if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
             if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                 this.depthBuffer.dispose();
@@ -332,17 +316,12 @@ class LightedLayers extends h2d.Layers {
         depth.depthBuffer = this.depthBuffer;
         var rdepth: h3d.mat.Texture;
         if (this.hasReflect) {
-            var12 = this.rtFreeIdx;
             var var37: h3d.mat.Texture;
-            if (var12 > 0) {
-                var rtFree6: Array<h3d.mat.Texture>;
-                rtFree6 = cast this.rtFree;
-                var12 = this.rtFreeIdx - 1;
-                this.rtFreeIdx = var12;
-                var37 = rtFree6[var12];
+            var37 =         if (this.rtFreeIdx > 0) {
+                this.rtFree[--this.rtFreeIdx];
             } else {
-                var37 = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-            }
+                this.ctx.textures.allocTarget(null, width, height, false, null, null);
+            };
             if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
                 if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                     this.depthBuffer.dispose();
@@ -356,17 +335,12 @@ class LightedLayers extends h2d.Layers {
         }
         var rbg: h3d.mat.Texture;
         if (this.hasReflect && this.hasReflectBg) {
-            var12 = this.rtFreeIdx;
             var var312: h3d.mat.Texture;
-            if (var12 > 0) {
-                var rtFree7: Array<h3d.mat.Texture>;
-                rtFree7 = cast this.rtFree;
-                var12 = this.rtFreeIdx - 1;
-                this.rtFreeIdx = var12;
-                var312 = rtFree7[var12];
+            var312 =         if (this.rtFreeIdx > 0) {
+                this.rtFree[--this.rtFreeIdx];
             } else {
-                var312 = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-            }
+                this.ctx.textures.allocTarget(null, width, height, false, null, null);
+            };
             if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
                 if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                     this.depthBuffer.dispose();
@@ -420,53 +394,48 @@ class LightedLayers extends h2d.Layers {
         if (this.hasReflect && this.hasReflectBg) {
             this.setState(this.bgState);
             RenderContextExtender.pushTargets(this.ctx, cast this.opaqueReflectedTargets, xmin, ymin, width, height);
-            this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
+            owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
             super.drawRec(this.ctx);
             var ctx2: h2d.RenderContext = this.ctx;
             ctx2.hasRenderZone = false;
             ctx2.engine.setRenderZone();
             this.ctx.popTarget(this.captureFrameRTs);
-            h3d.pass.Copy.run(var223, rbg, h2d.BlendMode.None, null);
+            h3d.pass.Copy.run(colorSillu, rbg, h2d.BlendMode.None, null);
             if (this.captureFrameRTs) {
-                this.saveRenderTarget(var223, "water_reflect_sourceBG");
+                this.saveRenderTarget(colorSillu, "water_reflect_sourceBG");
             }
         }
         this.setState(this.opaqueState);
         var ctx3: h2d.RenderContext = this.ctx;
         var var467: Array<h3d.mat.Texture> = (this.hasReflect ? this.opaqueReflectedTargets : this.opaqueTargets);
         RenderContextExtender.pushTargets(ctx3, cast var467, xmin, ymin, width, height);
-        this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
+        owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
         super.drawRec(this.ctx);
         var ctx4: h2d.RenderContext = this.ctx;
         ctx4.hasRenderZone = false;
         ctx4.engine.setRenderZone();
         this.ctx.popTarget(this.captureFrameRTs);
         if (this.captureFrameRTs) {
-            this.saveRenderTarget(var223, "unlit");
+            this.saveRenderTarget(colorSillu, "unlit");
             this.saveRenderTarget(glowColor, "opaqueGlow");
             this.saveRenderTarget(lightData, "normals");
             this.saveRenderTarget(depth, "depth");
         }
         if (this.lightningPos != null) {
-            (cast this.lightningMaskFx.shader : LightningMask).mask__ = depth;
-            (cast this.lightningMaskFx.shader : LightningMask).effectIntensity__ = this.lightningAmount;
-            (cast this.lightningMaskFx.shader : LightningMask).shadowIntensity__ = this.lightningShadowIntensity;
-            var lightPos__2: h3d.Vector = (cast this.lightningMaskFx.shader : LightningMask).lightPos__;
+            RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).mask__ = depth;
+            RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).effectIntensity__ = this.lightningAmount;
+            RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).shadowIntensity__ = this.lightningShadowIntensity;
+            var lightPos__2: h3d.Vector = RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).lightPos__;
             lightPos__2.x = this.lightningPos.x;
             lightPos__2.y = this.lightningPos.y;
             lightPos__2.z = 0.0;
             lightPos__2.w = 1.0;
-            var var76: Int = this.rtFreeIdx;
             var newOutput1: h3d.mat.Texture;
-            if (var76 > 0) {
-                var rtFree8: Array<h3d.mat.Texture>;
-                rtFree8 = cast this.rtFree;
-                var76 = this.rtFreeIdx - 1;
-                this.rtFreeIdx = var76;
-                newOutput1 = rtFree8[var76];
+            newOutput1 =         if (this.rtFreeIdx > 0) {
+                this.rtFree[--this.rtFreeIdx];
             } else {
-                newOutput1 = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-            }
+                this.ctx.textures.allocTarget(null, width, height, false, null, null);
+            };
             if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
                 if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                     this.depthBuffer.dispose();
@@ -474,16 +443,16 @@ class LightedLayers extends h2d.Layers {
                 this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
             }
             newOutput1.depthBuffer = this.depthBuffer;
-            var223.set_filter(h3d.mat.Filter.Nearest);
-            (cast this.lightningMaskFx.shader : LightningMask).texture__ = var223;
+            colorSillu.set_filter(h3d.mat.Filter.Nearest);
+            RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).texture__ = colorSillu;
             this.ctx.pushTarget(newOutput1, xmin, ymin, width, height);
-            this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
+            owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
             this.lightningMaskFx.render();
             var ctx5: h2d.RenderContext = this.ctx;
             ctx5.hasRenderZone = false;
             ctx5.engine.setRenderZone();
             this.ctx.popTarget(this.captureFrameRTs);
-            this.releaseRenderTarget(var223);
+            this.releaseRenderTarget(colorSillu);
             colorSillu = newOutput1;
             if (this.captureFrameRTs) {
                 this.saveRenderTarget(newOutput1, "rim_output");
@@ -494,7 +463,7 @@ class LightedLayers extends h2d.Layers {
         lightAccu.depthBuffer = this.depthBuffer;
         lightData.set_filter(h3d.mat.Filter.Nearest);
         this.ctx.pushTarget(lightAccu, xmin, ymin, width, height);
-        this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
+        owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
         this.ctx.engine.clear(LightedLayers.CLEAR_COLOR_BLACK, null, null);
         this.renderDeferred(Light.GROUP);
         var ctx6: h2d.RenderContext = this.ctx;
@@ -504,16 +473,12 @@ class LightedLayers extends h2d.Layers {
         if (this.captureFrameRTs) {
             this.saveRenderTarget(lightAccu, "lightAccu");
         }
-        var var93: Int = this.rtFreeIdx;
         var splatters: h3d.mat.Texture;
-        if (var93 > 0) {
-            var rtFree9: Array<h3d.mat.Texture> = cast this.rtFree;
-            var93 = this.rtFreeIdx - 1;
-            this.rtFreeIdx = var93;
-            splatters = rtFree9[var93];
+        splatters =     if (this.rtFreeIdx > 0) {
+            this.rtFree[--this.rtFreeIdx];
         } else {
-            splatters = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-        }
+            this.ctx.textures.allocTarget(null, width, height, false, null, null);
+        };
         if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
             if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                 this.depthBuffer.dispose();
@@ -523,7 +488,7 @@ class LightedLayers extends h2d.Layers {
         splatters.depthBuffer = this.depthBuffer;
         this.setState(this.normalState);
         this.ctx.pushTarget(splatters, xmin, ymin, width, height);
-        this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
+        owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
         this.ctx.engine.clear(LightedLayers.CLEAR_COLOR_0, null, null);
         this.renderDeferred(SplatterCont.GROUP);
         var ctx7: h2d.RenderContext = this.ctx;
@@ -533,16 +498,12 @@ class LightedLayers extends h2d.Layers {
         if (this.captureFrameRTs) {
             this.saveRenderTarget(splatters, "splatters");
         }
-        var var102: Int = this.rtFreeIdx;
         var var99: h3d.mat.Texture;
-        if (var102 > 0) {
-            var rtFree10: Array<h3d.mat.Texture> = cast this.rtFree;
-            var102 = this.rtFreeIdx - 1;
-            this.rtFreeIdx = var102;
-            var99 = rtFree10[var102];
+        var99 =     if (this.rtFreeIdx > 0) {
+            this.rtFree[--this.rtFreeIdx];
         } else {
-            var99 = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-        }
+            this.ctx.textures.allocTarget(null, width, height, false, null, null);
+        };
         if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
             if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                 this.depthBuffer.dispose();
@@ -556,8 +517,8 @@ class LightedLayers extends h2d.Layers {
         lightAccu.set_filter(h3d.mat.Filter.Nearest);
         splatters.set_filter(h3d.mat.Filter.Nearest);
         this.ctx.pushTarget(output, xmin, ymin, width, height);
-        this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
-        var s: CombineLight = (cast this.lightCombine.shader : CombineLight);
+        owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
+        var s: CombineLight = RecoveredField.read(this.lightCombine.shader,(null:CombineLight));
         s.colorTex__ = colorSillu;
         s.depthTex__ = lightData;
         s.lightTex__ = lightAccu;
@@ -586,44 +547,46 @@ class LightedLayers extends h2d.Layers {
         this.ctx.popTarget(this.captureFrameRTs);
         var var116: Bool = this.captureFrameRTs;
         if (var116) {
-            this.saveRenderTarget(var99, "lightCombined");
+            this.saveRenderTarget(output, "lightCombined");
         }
         this.releaseRenderTarget(colorSillu);
         this.releaseRenderTarget(splatters);
         this.setState(this.transpState);
         var levelMap: LevelMap = this.level.map;
+        var rpGen: Null<Int> = null;
+        var rpLoot: Null<Int> = null;
         var var118: Null<Int> = 3;
+        var rpMeta: Null<Int> = null;
+        var rpVisual: Null<Int> = null;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = levelMap.infos.flagsProps;
-        if (null != null) {
-            var116 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+        if (rpGen != null) {
+            var116 = infosFlagsProps.genFlags & 1 << cast(rpGen, Int) != 0;
         } else {
-            if (null != null) {
-                var116 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+            if (rpLoot != null) {
+                var116 = infosFlagsProps.lootFlags & 1 << cast(rpLoot, Int) != 0;
             } else {
                 if (var118 != null) {
                     var116 = infosFlagsProps.gameplayFlags & 1 << cast(var118, Int) != 0;
                 } else {
-                    if (null != null) {
-                        var116 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                    if (rpMeta != null) {
+                        var116 = infosFlagsProps.metaFlags & 1 << cast(rpMeta, Int) != 0;
                     } else {
-                        var116 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                        if (rpVisual != null) {
+                            var116 = infosFlagsProps.visualFlags & 1 << cast(rpVisual, Int) != 0;
+                        } else {
+                            var116 = true;
+                        }
                     }
                 }
             }
         }
-        var newOutput: h3d.mat.Texture;
         if (var116 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && levelMap.infos.group != 3 && levelMap.infos.group != 1) {
-            var var111: Int = this.rtFreeIdx;
             var t: h3d.mat.Texture;
-            if (var111 > 0) {
-                var rtFree11: Array<h3d.mat.Texture>;
-                rtFree11 = cast this.rtFree;
-                var111 = this.rtFreeIdx - 1;
-                this.rtFreeIdx = var111;
-                t = rtFree11[var111];
+            t =         if (this.rtFreeIdx > 0) {
+                this.rtFree[--this.rtFreeIdx];
             } else {
-                t = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-            }
+                this.ctx.textures.allocTarget(null, width, height, false, null, null);
+            };
             if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
                 if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                     this.depthBuffer.dispose();
@@ -633,7 +596,7 @@ class LightedLayers extends h2d.Layers {
             t.depthBuffer = this.depthBuffer;
             t.set_filter(h3d.mat.Filter.Linear);
             this.ctx.pushTarget(t, xmin, ymin, width, height);
-            this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
+            owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
             this.ctx.engine.clear(LightedLayers.CLEAR_COLOR_BLACK, null, null);
             this.renderDeferred(DarknessRemover.GROUP);
             var ctx9: h2d.RenderContext = this.ctx;
@@ -643,16 +606,11 @@ class LightedLayers extends h2d.Layers {
             if (this.captureFrameRTs) {
                 this.saveRenderTarget(t, "darkness");
             }
-            var var132: Int = this.rtFreeIdx;
-            if (var132 > 0) {
-                var rtFree12: Array<h3d.mat.Texture>;
-                rtFree12 = cast this.rtFree;
-                var132 = this.rtFreeIdx - 1;
-                this.rtFreeIdx = var132;
-                newOutput = rtFree12[var132];
+            var newOutput =         if (this.rtFreeIdx > 0) {
+                this.rtFree[--this.rtFreeIdx];
             } else {
-                newOutput = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-            }
+                this.ctx.textures.allocTarget(null, width, height, false, null, null);
+            };
             if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
                 if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                     this.depthBuffer.dispose();
@@ -660,24 +618,24 @@ class LightedLayers extends h2d.Layers {
                 this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
             }
             newOutput.depthBuffer = this.depthBuffer;
-            var99.set_filter(h3d.mat.Filter.Nearest);
-            (cast this.darknessFx.shader : Darkness).srcTex__ = var99;
-            (cast this.darknessFx.shader : Darkness).bplTex__ = t;
-            (cast this.darknessFx.shader : Darkness).time__ = this.level.game.ftime / hxd.Timer.wantedFPS;
-            var viewport__2: h3d.Vector = (cast this.darknessFx.shader : Darkness).viewport__;
+            output.set_filter(h3d.mat.Filter.Nearest);
+            RecoveredField.read(this.darknessFx.shader,(null:Darkness)).srcTex__ = output;
+            RecoveredField.read(this.darknessFx.shader,(null:Darkness)).bplTex__ = t;
+            RecoveredField.read(this.darknessFx.shader,(null:Darkness)).time__ = this.level.game.ftime / hxd.Timer.wantedFPS;
+            var viewport__2: h3d.Vector = RecoveredField.read(this.darknessFx.shader,(null:Darkness)).viewport__;
             viewport__2.x = xmin;
             viewport__2.y = ymin;
             viewport__2.z = width;
             viewport__2.w = height;
-            (cast this.darknessFx.shader : Darkness).depthTex__ = lightData;
+            RecoveredField.read(this.darknessFx.shader,(null:Darkness)).depthTex__ = lightData;
             this.ctx.pushTarget(newOutput, xmin, ymin, width, height);
-            this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
+            owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
             this.darknessFx.render();
             var ctx10: h2d.RenderContext = this.ctx;
             ctx10.hasRenderZone = false;
             ctx10.engine.setRenderZone();
             this.ctx.popTarget(true);
-            this.releaseRenderTarget(var99);
+            this.releaseRenderTarget(output);
             this.releaseRenderTarget(t);
             output = newOutput;
         }
@@ -685,16 +643,12 @@ class LightedLayers extends h2d.Layers {
             this.saveRenderTarget(output, "output_darkness");
         }
         this.releaseRenderTarget(lightData);
-        var var143: Int = this.rtFreeIdx;
         var var108: h3d.mat.Texture;
-        if (var143 > 0) {
-            var rtFree13: Array<h3d.mat.Texture> = cast this.rtFree;
-            var143 = this.rtFreeIdx - 1;
-            this.rtFreeIdx = var143;
-            var108 = rtFree13[var143];
+        var108 =     if (this.rtFreeIdx > 0) {
+            this.rtFree[--this.rtFreeIdx];
         } else {
-            var108 = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-        }
+            this.ctx.textures.allocTarget(null, width, height, false, null, null);
+        };
         if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
             if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                 this.depthBuffer.dispose();
@@ -703,16 +657,12 @@ class LightedLayers extends h2d.Layers {
         }
         var108.depthBuffer = this.depthBuffer;
         var lscatocc: h3d.mat.Texture = var108;
-        var143 = this.rtFreeIdx;
         var var130: h3d.mat.Texture;
-        if (var143 > 0) {
-            var rtFree14: Array<h3d.mat.Texture> = cast this.rtFree;
-            var143 = this.rtFreeIdx - 1;
-            this.rtFreeIdx = var143;
-            var130 = rtFree14[var143];
+        var130 =     if (this.rtFreeIdx > 0) {
+            this.rtFree[--this.rtFreeIdx];
         } else {
-            var130 = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-        }
+            this.ctx.textures.allocTarget(null, width, height, false, null, null);
+        };
         if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
             if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                 this.depthBuffer.dispose();
@@ -740,7 +690,7 @@ class LightedLayers extends h2d.Layers {
         var ctx11: h2d.RenderContext = this.ctx;
         var var893: Array<h3d.mat.Texture> = (this.hasReflect ? this.transparentReflectedTargets : this.transparentTargets);
         RenderContextExtender.pushTargets(ctx11, cast var893, xmin, ymin, width, height);
-        this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
+        owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
         super.drawRec(this.ctx);
         var ctx12: h2d.RenderContext = this.ctx;
         ctx12.hasRenderZone = false;
@@ -757,16 +707,11 @@ class LightedLayers extends h2d.Layers {
         h3d.pass.Copy.run(glowColor, output, h2d.BlendMode.Add, null);
         this.setState(this.normalState);
         if (this.hasReflect) {
-            var var154: Int = this.rtFreeIdx;
-            if (var154 > 0) {
-                var rtFree15: Array<h3d.mat.Texture>;
-                rtFree15 = cast this.rtFree;
-                var154 = this.rtFreeIdx - 1;
-                this.rtFreeIdx = var154;
-                newOutput = rtFree15[var154];
+            var newOutput =         if (this.rtFreeIdx > 0) {
+                this.rtFree[--this.rtFreeIdx];
             } else {
-                newOutput = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-            }
+                this.ctx.textures.allocTarget(null, width, height, false, null, null);
+            };
             if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
                 if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                     this.depthBuffer.dispose();
@@ -786,7 +731,7 @@ class LightedLayers extends h2d.Layers {
                 this.ctx.manager.globals.map.set(this.reflectBgColorId, output);
             }
             this.ctx.pushTarget(newOutput, xmin, ymin, width, height);
-            this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
+            owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
             this.renderDeferred(Water.GROUP);
             var ctx13: h2d.RenderContext = this.ctx;
             ctx13.hasRenderZone = false;
@@ -805,7 +750,7 @@ class LightedLayers extends h2d.Layers {
         var ctx14: h2d.RenderContext = this.ctx;
         var var987: Array<h3d.mat.Texture> = (this.hasReflect ? this.transparentReflectedTargets : this.transparentTargets);
         RenderContextExtender.pushTargets(ctx14, cast var987, xmin, ymin, width, height);
-        this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
+        owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
         this.renderDeferred(TopFx.GROUP);
         var ctx15: h2d.RenderContext = this.ctx;
         ctx15.hasRenderZone = false;
@@ -820,193 +765,129 @@ class LightedLayers extends h2d.Layers {
         this.releaseRenderTarget(glowColor);
         this.setState(this.normalState);
         var nlscats: Int = 0;
-        var deferredsFirst: DeferredSprite = this.deferreds.first;
-        var var174: Int = Scatterer.GROUP;
-        var var175: DeferredSprite;
-        var var179: Int;
-        if (deferredsFirst == null) {
-            var175 = null;
-        } else {
-            var var1010: DeferredSprite = deferredsFirst;
-            var var177: DeferredSprite = null;
-            while (var1010 != null) {
-                var179 = var1010.groups;
-                var179 = var1010.groups & var174;
-                if (var179 != 0) {
-                    var177 = var1010;
-                    break;
-                }
-                var1010 = var1010.next;
-            }
-            var175 = var177;
-        }
-        while (var175 != null) {
-            var s3: DeferredSprite = var175;
-            var next2: DeferredSprite = var175.next;
-            if (next2 == null) {
+        {    var deferredsFirst: DeferredSprite = this.deferreds.first;
+            var var174: Int = Scatterer.GROUP;
+            var var179: Int;
+            var var175: DeferredSprite;
+            if (deferredsFirst == null) {
                 var175 = null;
             } else {
-                var var1013: DeferredSprite = next2;
-                var var181: DeferredSprite = null;
-                while (var1013 != null) {
-                    var179 = var1013.groups;
-                    var179 = var1013.groups & var174;
+                var var1010: DeferredSprite = deferredsFirst;
+                var var177: DeferredSprite = null;
+                while (var1010 != null) {
+                    var179 = var1010.groups & var174;
                     if (var179 != 0) {
-                        var181 = var1013;
+                        var177 = var1010;
                         break;
                     }
-                    var1013 = var1013.next;
+                    var1010 = var1010.next;
                 }
-                var175 = var181;
+                var175 = var177;
             }
-            var179 = this.rtFreeIdx;
-            var tex: h3d.mat.Texture;
-            if (var179 > 0) {
-                var rtFree16: Array<h3d.mat.Texture> = cast this.rtFree;
-                var179 = this.rtFreeIdx;
-                var179 = this.rtFreeIdx - 1;
-                this.rtFreeIdx = var179;
-                tex = rtFree16[var179];
-            } else {
-                var ctx16: h2d.RenderContext = this.ctx;
-                tex = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-            }
-            if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
-                if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
-                    this.depthBuffer.dispose();
+            while (var175 != null) {
+                var s3: DeferredSprite = var175;
+                var next2: DeferredSprite = var175.next;
+                if (next2 == null) {
+                    var175 = null;
+                } else {
+                    var var1013: DeferredSprite = next2;
+                    var var181: DeferredSprite = null;
+                    while (var1013 != null) {
+                        var179 = var1013.groups & var174;
+                        if (var179 != 0) {
+                            var181 = var1013;
+                            break;
+                        }
+                        var1013 = var1013.next;
+                    }
+                    var175 = var181;
                 }
-                this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
-            }
-            var depthBuffer2: h3d.mat.DepthBuffer = this.depthBuffer;
-            tex.depthBuffer = this.depthBuffer;
-            var ctx17: h2d.RenderContext = this.ctx;
-            var tmp1: h3d.mat.Texture = this.ctx.textures.allocTarget(null, width >> 1, height >> 1, false, null, null);
-            var ctx18: h2d.RenderContext = this.ctx;
-            var tmp2: h3d.mat.Texture = this.ctx.textures.allocTarget(null, width >> 1, height >> 1, false, null, null);
-            var var1045: h3d.mat.Filter = h3d.mat.Filter.Linear;
-            var filter: h3d.mat.Filter = tmp2.set_filter(var1045);
-            var filter2: h3d.mat.Filter = tmp1.set_filter(filter);
-            var filter3: h3d.mat.Filter = lscatocc.set_filter(filter2);
-            tex.set_filter(filter3);
-            var var188: Bool = Std.is(s3, Scatterer);
-            var s1: Scatterer = (var188 ? (cast s3 : Scatterer) : null);
-            this.ctx.pushTarget(tex, xmin, ymin, width, height);
-            var var48: Float = this.matD;
-            var var1058: Float = -1.0 * var48;
-            var48 = renderY;
-            var var49: Float = this.matD;
-            var48 *= var49;
-            var49 = renderW;
-            var var68: Float = this.matD;
-            var49 *= var68;
-            var68 = renderH;
-            var matD2: Float = this.matD;
-            var68 *= this.matD;
-            this.ctx.setRenderZone(var1058, var48, var49, var68);
-            var ctx19: h2d.RenderContext = this.ctx;
-            var ctxEngine: h3d.Engine = this.ctx.engine;
-            var s1SkyColor: Int = s1.skyColor;
-            ctxEngine.clear(s1.skyColor, null, null);
-            var ctx20: h2d.RenderContext = this.ctx;
-            s1.drawRec(this.ctx);
-            var ctx21: h2d.RenderContext = this.ctx;
-            ctx21.hasRenderZone = false;
-            var engine2: h3d.Engine = ctx21.engine;
-            ctx21.engine.setRenderZone();
-            var188 = this.captureFrameRTs;
-            this.ctx.popTarget(var188);
-            var var1074: h2d.BlendMode = h2d.BlendMode.None;
-            h3d.pass.Copy.run(tex, tmp1, var1074, null);
-            var var1076: h2d.BlendMode = h2d.BlendMode.Multiply;
-            h3d.pass.Copy.run(lscatocc, tmp1, var1076, null);
-            var ctx22: h2d.RenderContext = this.ctx;
-            this.commonBlurPass.apply(this.ctx, tmp1, null);
-            if (this.captureFrameRTs) {
-                this.saveRenderTarget(tmp1, "scatter_source");
-            }
-            var scatterFx2: h3d.pass.ScreenFx = this.scatterFx;
-            var shader_: Scatter = (cast this.scatterFx.shader : Scatter);
-            shader_.texture__ = tmp1;
-            var s1Exposure: Float = s1.exposure;
-            shader_.exposure__ = s1.exposure;
-            var s1Decay: Float = s1.decay;
-            shader_.decay__ = s1.decay;
-            var s1Weight: Float = s1.weight;
-            shader_.weight__ = s1.weight;
-            var s1Density: Float = s1.density;
-            shader_.density__ = s1.density;
-            var tmpPoint2: h2d.col.Point = this.tmpPoint;
-            var48 = s1.offsetX;
-            tmpPoint2.x = s1.absX + var48;
-            var48 = s1.offsetY;
-            tmpPoint2.y = s1.absY + var48;
-            var tmpPoint3: h2d.col.Point = this.tmpPoint;
-            this.calcFilterPos(this.tmpPoint);
-            var shader_LightPos__: h3d.Vector = shader_.lightPos__;
-            var tmpPoint4: h2d.col.Point = this.tmpPoint;
-            var tmpPointX: Float = this.tmpPoint.x;
-            var48 = xmin;
-            var var1095: Float = tmpPointX - var48;
-            var48 = width;
-            shader_LightPos__.x = var1095 / var48;
-            var tmpPoint5: h2d.col.Point = this.tmpPoint;
-            var tmpPointY: Float = this.tmpPoint.y;
-            var48 = ymin;
-            var var1099: Float = tmpPointY - var48;
-            var48 = height;
-            shader_LightPos__.y = var1099 / var48;
-            shader_LightPos__.z = 0.0;
-            shader_LightPos__.w = 1.0;
-            var ctx23: h2d.RenderContext = this.ctx;
-            this.ctx.pushTarget(tmp2, xmin, ymin, width, height);
-            var48 = this.matD;
-            var var1110: Float = -1.0 * var48;
-            var48 = renderY;
-            var49 = this.matD;
-            var48 *= var49;
-            var49 = renderW;
-            var68 = this.matD;
-            var49 *= var68;
-            var68 = renderH;
-            var matD3: Float = this.matD;
-            var68 *= this.matD;
-            this.ctx.setRenderZone(var1110, var48, var49, var68);
-            var scatterFx3: h3d.pass.ScreenFx = this.scatterFx;
-            this.scatterFx.render();
-            var ctx24: h2d.RenderContext = this.ctx;
-            ctx24.hasRenderZone = false;
-            var engine3: h3d.Engine = ctx24.engine;
-            ctx24.engine.setRenderZone();
-            var captureFrameRTs2: Bool = this.captureFrameRTs;
-            this.ctx.popTarget(this.captureFrameRTs);
-            if (this.captureFrameRTs) {
-                this.saveRenderTarget(tmp2, "scatter_processed");
-            }
-            var var1122: h2d.BlendMode = h2d.BlendMode.Add;
-            h3d.pass.Copy.run(tmp2, output, var1122, null);
-            this.releaseRenderTarget(tex);
-            if (this.captureFrameRTs) {
-                this.saveRenderTarget(output, "scatter_combined");
-            }
-            nlscats++;
-        }
+                var tex: h3d.mat.Texture;
+                tex =         if (this.rtFreeIdx > 0) {
+                    this.rtFree[--this.rtFreeIdx];
+                } else {
+                    this.ctx.textures.allocTarget(null, width, height, false, null, null);
+                };
+                if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
+                    if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
+                        this.depthBuffer.dispose();
+                    }
+                    this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
+                }
+                tex.depthBuffer=this.depthBuffer;
+                var ctx17: h2d.RenderContext = this.ctx;
+                var tmp1: h3d.mat.Texture = ctx17.textures.allocTarget(null, width >> 1, height >> 1, false, null, null);
+                var ctx18: h2d.RenderContext = this.ctx;
+                var tmp2: h3d.mat.Texture = ctx18.textures.allocTarget(null, width >> 1, height >> 1, false, null, null);
+                tex.set_filter(lscatocc.set_filter(tmp1.set_filter(tmp2.set_filter(h3d.mat.Filter.Linear)))); var s1:Scatterer=Std.downcast(s3,Scatterer);
+                this.ctx.pushTarget(tex, xmin, ymin, width, height);
+                var var48:Float;
+                owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
+                var ctx19: h2d.RenderContext = this.ctx;
+                var ctxEngine: h3d.Engine = ctx19.engine;
+                ctxEngine.clear(s1.skyColor,null,null);
+                var ctx20: h2d.RenderContext = this.ctx;
+                s1.drawRec(ctx20);
+                var ctx21: h2d.RenderContext = this.ctx;
+                ctx21.hasRenderZone = false;
+                var engine2: h3d.Engine = ctx21.engine;
+                engine2.setRenderZone();
+                this.ctx.popTarget(this.captureFrameRTs);h3d.pass.Copy.run(tex,tmp1,h2d.BlendMode.None,null); h3d.pass.Copy.run(lscatocc,tmp1,h2d.BlendMode.Multiply,null);
+                this.commonBlurPass.apply(this.ctx, tmp1, null);
+                if (this.captureFrameRTs) {
+                    this.saveRenderTarget(tmp1, "scatter_source");
+                }
+                var scatterFx2: h3d.pass.ScreenFx = this.scatterFx;
+                var shader_: Scatter = RecoveredField.read(scatterFx2.shader,(null:Scatter));
+                shader_.texture__ = tmp1;
+                var s1Exposure: Float = s1.exposure;
+                shader_.exposure__ = s1Exposure;
+                var s1Decay: Float = s1.decay;
+                shader_.decay__ = s1Decay;
+                var s1Weight: Float = s1.weight;
+                shader_.weight__ = s1Weight;
+                var s1Density: Float = s1.density;
+                shader_.density__ = s1Density;
+                var tmpPoint2: h2d.col.Point = this.tmpPoint;
+                tmpPoint2.x=s1.absX+s1.offsetX;tmpPoint2.y=s1.absY+s1.offsetY;this.calcFilterPos(this.tmpPoint);
+                var shader_LightPos__: h3d.Vector = shader_.lightPos__;
+                shader_LightPos__.x=(this.tmpPoint.x-xmin)/width;shader_LightPos__.y=(this.tmpPoint.y-ymin)/height;
+                shader_LightPos__.z = 0.0;
+                shader_LightPos__.w = 1.0;
+                var ctx23: h2d.RenderContext = this.ctx;
+                ctx23.pushTarget(tmp2, xmin, ymin, width, height);
+                owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
+                var scatterFx3: h3d.pass.ScreenFx = this.scatterFx;
+                scatterFx3.render();
+                var ctx24: h2d.RenderContext = this.ctx;
+                ctx24.hasRenderZone = false;
+                var engine3: h3d.Engine = ctx24.engine;
+                engine3.setRenderZone();
+                this.ctx.popTarget(this.captureFrameRTs);
+                if (this.captureFrameRTs) {
+                    this.saveRenderTarget(tmp2, "scatter_processed");
+                }
+                var var1122: h2d.BlendMode = h2d.BlendMode.Add;
+                h3d.pass.Copy.run(tmp2, output, var1122, null);
+                this.releaseRenderTarget(tex);
+                if (this.captureFrameRTs) {
+                    this.saveRenderTarget(output, "scatter_combined");
+                }
+                nlscats++;
+            }}
         this.releaseRenderTarget(lscatocc);
         displace.set_filter(h3d.mat.Filter.Nearest);
-        (cast this.displaceFx.shader : Displacement).normalMap__ = displace;
-        var displacement__2: h3d.Vector = (cast this.displaceFx.shader : Displacement).displacement__;
+        RecoveredField.read(this.displaceFx.shader,(null:Displacement)).normalMap__ = displace;
+        var displacement__2: h3d.Vector = RecoveredField.read(this.displaceFx.shader,(null:Displacement)).displacement__;
         displacement__2.x = 6.0 / width;
         displacement__2.y = 6.0 / height;
         displacement__2.z = 0.0;
         displacement__2.w = 1.0;
-        var174 = this.rtFreeIdx;
-        if (var174 > 0) {
-            var rtFree17: Array<h3d.mat.Texture> = cast this.rtFree;
-            var174 = this.rtFreeIdx - 1;
-            this.rtFreeIdx = var174;
-            newOutput = rtFree17[var174];
+        var newOutput =     if (this.rtFreeIdx > 0) {
+            this.rtFree[--this.rtFreeIdx];
         } else {
-            newOutput = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-        }
+            this.ctx.textures.allocTarget(null, width, height, false, null, null);
+        };
         if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
             if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                 this.depthBuffer.dispose();
@@ -1015,9 +896,9 @@ class LightedLayers extends h2d.Layers {
         }
         newOutput.depthBuffer = this.depthBuffer;
         output.set_filter(h3d.mat.Filter.Nearest);
-        (cast this.displaceFx.shader : Displacement).texture__ = output;
+        RecoveredField.read(this.displaceFx.shader,(null:Displacement)).texture__ = output;
         this.ctx.pushTarget(newOutput, xmin, ymin, width, height);
-        this.ctx.setRenderZone(-1.0 * this.matD, renderY * this.matD, renderW * this.matD, renderH * this.matD);
+        owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
         this.displaceFx.render();
         var ctx25: h2d.RenderContext = this.ctx;
         ctx25.hasRenderZone = false;
@@ -1026,17 +907,16 @@ class LightedLayers extends h2d.Layers {
         this.releaseRenderTarget(output);
         output = newOutput;
         this.releaseRenderTarget(displace);
-        var s2: PostProcessing = (cast this.postProcessing.shader : PostProcessing);
+        var s2: PostProcessing = RecoveredField.read(this.postProcessing.shader,(null:PostProcessing));
         s2.constModified = true;
         s2.enableChromaticAberration__ = this.chromaticAberration > 1e-05;
         s2.constModified = true;
         s2.enableDesaturation__ = this.desatAmount > 1e-05;
         s2.constModified = true;
         s2.enableGlitch__ = this.glitchAmount > 1e-05;
-        var var205: Bool = this.level.game.cd.fastCheck.exists(247463936);
-        var205 = var205 || this.vhsHShift > 1e-05;
-        s2.constModified = true;
-        s2.enableVhs__ = var205;
+        {var var205:Bool = this.level.game.cd.fastCheck.exists(247463936) || this.vhsHShift > 1e-05;
+            s2.constModified = true;
+            s2.enableVhs__ = var205;}
         s2.constModified = true;
         s2.enableDecal__ = this.decalAlpha > 0.0;
         s2.constModified = true;
@@ -1099,8 +979,7 @@ class LightedLayers extends h2d.Layers {
                 }
                 s2.glitchTexture__ = this.glitchNoise;
                 s2.glitchAmount__ = this.glitchAmount;
-                var s2GlitchScale__: h3d.Vector;
-                s2GlitchScale__ = s2.glitchScale__;
+                var s2GlitchScale__: h3d.Vector = s2.glitchScale__;
                 s2GlitchScale__.x = 1.0 / this.glitchNoise.width;
                 s2GlitchScale__.y = 1.0 / this.glitchNoise.height;
                 s2GlitchScale__.z = 0.0;
@@ -1108,8 +987,7 @@ class LightedLayers extends h2d.Layers {
             }
             if (s2.enableVhs__) {
                 s2.vShiftScale__ = (this.level.game.cd.fastCheck.exists(247463936) ? 5.0 : 0.0);
-                var var1280: Float = (this.level.game.cd.fastCheck.exists(247463936) ? 0.8 : this.vhsHShift);
-                s2.hShiftScale__ = var1280;
+                s2.hShiftScale__ = (((this.level.game.cd.fastCheck.exists(247463936) ? 0.8 : this.vhsHShift)) : Float);
                 if (this.noiseTex == null) {
                     this.noiseTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbNoise.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
                     this.noiseTex.set_wrap(h3d.mat.Wrap.Repeat);
@@ -1132,20 +1010,15 @@ class LightedLayers extends h2d.Layers {
                 s2.vignetteAmount__ = this.vignetteAmount;
                 s2.vignetteDeadArea__ = 0.5;
                 s2.vignetteMaxArea__ = cast 0;
-                s2.vignetteColor__ = new h3d.Vector(33.0 * 0.00392156862745098, 117.0 * 0.00392156862745098, 212.0 * 0.00392156862745098, 0.0 * 0.00392156862745098);
+                var invScale=0.00392156862745098;            s2.vignetteColor__ = new h3d.Vector(33.0 * invScale, 117.0 * invScale, 212.0 * invScale, 0.0 * invScale);
                 s2.vignetteTexture__ = this.smokeMask;
                 s2.vignetteIsAnimated__ = (this.vignetteIsAnimated ? 1.0 : 0.0);
             }
-            if (this.rtFreeIdx > 0) {
-                var rtFree18: Array<h3d.mat.Texture>;
-                rtFree18 = cast this.rtFree;
-                var var1325: Int;
-                var1325 = this.rtFreeIdx - 1;
-                this.rtFreeIdx = var1325;
-                newOutput = rtFree18[var1325];
+            var newOutput =         if (this.rtFreeIdx > 0) {
+                this.rtFree[--this.rtFreeIdx];
             } else {
-                newOutput = this.ctx.textures.allocTarget(null, width, height, false, null, null);
-            }
+                this.ctx.textures.allocTarget(null, width, height, false, null, null);
+            };
             if (this.depthBuffer == null || this.depthBuffer.width != width || this.depthBuffer.height != height || this.depthBuffer.isDisposed()) {
                 if (this.depthBuffer != null && !this.depthBuffer.isDisposed()) {
                     this.depthBuffer.dispose();

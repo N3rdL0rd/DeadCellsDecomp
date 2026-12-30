@@ -100,21 +100,18 @@ class JumpBeheaded extends tool.mainSkills.Jump {
         }
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
         if (this.hero.affects[61].length > 0) {
-            var var125: Float = this.hero.dy - cast((cast Data.item.byId.get("Wings") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.bonus, Float);
-            this.hero.dy = var125;
+            var var125: Float = (this : JumpBeheaded).hero.dy - cast((cast Data.item.byId.get("Wings") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.bonus, Float);
+            (this : JumpBeheaded).hero.dy = var125;
         }
         if (this.hero.affects[62].length > 0) {
-            var var147: Float = this.hero.dy - cast((cast Data.item.byId.get("CollectorSpin") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.speed2, Float);
-            this.hero.dy = var147;
+            var var147: Float = (this : JumpBeheaded).hero.dy - cast((cast Data.item.byId.get("CollectorSpin") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.speed2, Float);
+            (this : JumpBeheaded).hero.dy = var147;
         }
         for (e in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 63654) : Array<en.inter.Elevator>)) {
             if (e.dy < 0.0 && e.isSnapping(this.hero)) {
-                var hero3: en.Hero;
-                hero3 = this.hero;
-                var dy2: Float;
-                dy2 = hero3.dy;
-                var eDy: Float;
-                eDy = e.dy;
+                var hero3: en.Hero = this.hero;
+                var dy2: Float = hero3.dy;
+                var eDy: Float = e.dy;
                 hero3.dy = dy2 + eDy;
             }
         }
@@ -128,451 +125,99 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var heroController: tool.Controller.ControllerAccess = this.hero.controller;
             var var187: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             heroController.getMovementSticks(true);
+            var rpButton5: Int = 12;
+            var rpButton6: Int = 10;
             var leftDeadZone4: Null<Float> = heroController.leftDeadZone;
             var var202: Float;
-            if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
-                var parent3: tool.Controller;
-                parent3 = heroController.parent;
-                var var50: Int;
-                var50 = parent3.get_bindings().primary[12];
-                var var210: Bool;
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var50 >= 0) {
-                    var210 = hxd.Key.isDown(var50);
-                } else {
-                    var210 = false;
-                }
-                var var55: Bool;
-                if (!var210) {
-                    var var214: Int;
-                    var214 = parent3.get_bindings().secondary[12];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var214 >= 0) {
-                        var55 = hxd.Key.isDown(var214);
-                    } else {
-                        var55 = false;
-                    }
-                } else {
-                    var55 = true;
-                }
-                var var57: Bool;
-                if (!var55) {
-                    var var226: Int;
-                    var226 = parent3.get_bindings().third[12];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var226 >= 0) {
-                        var57 = hxd.Key.isDown(var226);
-                    } else {
-                        var57 = false;
-                    }
-                } else {
-                    var57 = true;
-                }
-                if (!(!var57 && !parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12])) || parent3.padIsDown(parent3.get_bindings().padC[12])) {
-                    var202 = -1.0 * var187;
-                } else {
-                    var parent2: tool.Controller;
-                    parent2 = heroController.parent;
-                    var var264: Int;
-                    var264 = parent2.get_bindings().primary[10];
-                    var var274: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var264 >= 0) {
-                        var274 = hxd.Key.isDown(var264);
-                    } else {
-                        var274 = false;
-                    }
-                    var var60: Bool;
-                    if (!var274) {
-                        var var278: Int;
-                        var278 = parent2.get_bindings().secondary[10];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var278 >= 0) {
-                            var60 = hxd.Key.isDown(var278);
-                        } else {
-                            var60 = false;
-                        }
-                    } else {
-                        var60 = true;
-                    }
-                    var var62: Bool;
-                    if (!var60) {
-                        var var290: Int;
-                        var290 = parent2.get_bindings().third[10];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var290 >= 0) {
-                            var62 = hxd.Key.isDown(var290);
-                        } else {
-                            var62 = false;
-                        }
-                    } else {
-                        var62 = true;
-                    }
-                    if (!(!var62 && !parent2.padIsDown(parent2.get_bindings().padA[10]) && !parent2.padIsDown(parent2.get_bindings().padB[10])) || parent2.padIsDown(parent2.get_bindings().padC[10])) {
-                        var202 = 1.0 * var187;
-                    } else {
-                        var202 = 0.0;
-                    }
-                }
-            } else {
+            if (heroController.isInputLocked()) {
                 var202 = 0.0;
+            } else {
+                if (heroController.parent.isHeld(rpButton5)) {
+                    var202 = -1.0 * var187;
+                } else if (heroController.parent.isHeld(rpButton6)) {
+                    var202 = 1.0 * var187;
+                } else {
+                    var202 = 0.0;
+                }
             }
             if (var202 > 0.0) {
-                this.hero.cd._setS(736100352, 0.25, false);
+                this.hero.cd._setF(736100352, 0.25 * this.hero.cd.baseFps, false);
             }
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
             var var358: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             heroController2.getMovementSticks(true);
+            var rpButton7: Int = 12;
+            var rpButton8: Int = 10;
             var leftDeadZone5: Null<Float> = heroController2.leftDeadZone;
             var var376: Float;
-            if (!heroController2.manualLock && !heroController2.parent.isLocked && (heroController2.parent.exclusiveId == null || heroController2.parent.exclusiveId == heroController2.id) && !(Sys.time() < heroController2.parent.suspendTimer)) {
-                var parent4: tool.Controller;
-                parent4 = heroController2.parent;
-                var var380: Int;
-                var380 = parent4.get_bindings().primary[12];
-                var var389: Bool;
-                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var380 >= 0) {
-                    var389 = hxd.Key.isDown(var380);
-                } else {
-                    var389 = false;
-                }
-                var var402: Bool;
-                if (!var389) {
-                    var var393: Int;
-                    var393 = parent4.get_bindings().secondary[12];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var393 >= 0) {
-                        var402 = hxd.Key.isDown(var393);
-                    } else {
-                        var402 = false;
-                    }
-                } else {
-                    var402 = true;
-                }
-                var var416: Bool;
-                if (!var402) {
-                    var var406: Int;
-                    var406 = parent4.get_bindings().third[12];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var406 >= 0) {
-                        var416 = hxd.Key.isDown(var406);
-                    } else {
-                        var416 = false;
-                    }
-                } else {
-                    var416 = true;
-                }
-                if (!(!var416 && !parent4.padIsDown(parent4.get_bindings().padA[12]) && !parent4.padIsDown(parent4.get_bindings().padB[12])) || parent4.padIsDown(parent4.get_bindings().padC[12])) {
-                    var376 = -1.0 * var358;
-                } else {
-                    var parent5: tool.Controller;
-                    parent5 = heroController2.parent;
-                    var var447: Int;
-                    var447 = parent5.get_bindings().primary[10];
-                    var var457: Bool;
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var447 >= 0) {
-                        var457 = hxd.Key.isDown(var447);
-                    } else {
-                        var457 = false;
-                    }
-                    var var470: Bool;
-                    if (!var457) {
-                        var var461: Int;
-                        var461 = parent5.get_bindings().secondary[10];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var461 >= 0) {
-                            var470 = hxd.Key.isDown(var461);
-                        } else {
-                            var470 = false;
-                        }
-                    } else {
-                        var470 = true;
-                    }
-                    var var484: Bool;
-                    if (!var470) {
-                        var var474: Int;
-                        var474 = parent5.get_bindings().third[10];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var474 >= 0) {
-                            var484 = hxd.Key.isDown(var474);
-                        } else {
-                            var484 = false;
-                        }
-                    } else {
-                        var484 = true;
-                    }
-                    if (!(!var484 && !parent5.padIsDown(parent5.get_bindings().padA[10]) && !parent5.padIsDown(parent5.get_bindings().padB[10])) || parent5.padIsDown(parent5.get_bindings().padC[10])) {
-                        var376 = 1.0 * var358;
-                    } else {
-                        var376 = 0.0;
-                    }
-                }
-            } else {
+            if (heroController2.isInputLocked()) {
                 var376 = 0.0;
+            } else {
+                if (heroController2.parent.isHeld(rpButton7)) {
+                    var376 = -1.0 * var358;
+                } else if (heroController2.parent.isHeld(rpButton8)) {
+                    var376 = 1.0 * var358;
+                } else {
+                    var376 = 0.0;
+                }
             }
             if (var376 < 0.0) {
                 this.hero.dy = 0.5;
-                this.hero.cd._setS(736100352, 0.35, false);
+                this.hero.cd._setF(736100352, 0.35 * this.hero.cd.baseFps, false);
             }
             var heroController3: tool.Controller.ControllerAccess = this.hero.controller;
             var var549: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = heroController3.getMovementSticks(null);
+            var rpButton = 11;
+            var rpButton2 = 13;
             var leftDeadZone2: Null<Float> = heroController3.leftDeadZone;
             var var566: Float;
-            if (!heroController3.manualLock && !heroController3.parent.isLocked && (heroController3.parent.exclusiveId == null || heroController3.parent.exclusiveId == heroController3.id) && !(Sys.time() < heroController3.parent.suspendTimer)) {
-                var parent6: tool.Controller;
-                parent6 = heroController3.parent;
-                var var570: Int;
-                var570 = parent6.get_bindings().primary[11];
-                var var579: Bool;
-                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var570 >= 0) {
-                    var579 = hxd.Key.isDown(var570);
-                } else {
-                    var579 = false;
-                }
-                var var592: Bool;
-                if (!var579) {
-                    var var583: Int;
-                    var583 = parent6.get_bindings().secondary[11];
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var583 >= 0) {
-                        var592 = hxd.Key.isDown(var583);
-                    } else {
-                        var592 = false;
-                    }
-                } else {
-                    var592 = true;
-                }
-                var var606: Bool;
-                if (!var592) {
-                    var var596: Int;
-                    var596 = parent6.get_bindings().third[11];
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var596 >= 0) {
-                        var606 = hxd.Key.isDown(var596);
-                    } else {
-                        var606 = false;
-                    }
-                } else {
-                    var606 = true;
-                }
-                if (!(!var606 && !parent6.padIsDown(parent6.get_bindings().padA[11]) && !parent6.padIsDown(parent6.get_bindings().padB[11])) || parent6.padIsDown(parent6.get_bindings().padC[11])) {
-                    var566 = -1.0 * var549;
-                } else {
-                    var parent7: tool.Controller;
-                    parent7 = heroController3.parent;
-                    var var638: Int;
-                    var638 = parent7.get_bindings().primary[13];
-                    var var648: Bool;
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var638 >= 0) {
-                        var648 = hxd.Key.isDown(var638);
-                    } else {
-                        var648 = false;
-                    }
-                    var var661: Bool;
-                    if (!var648) {
-                        var var652: Int;
-                        var652 = parent7.get_bindings().secondary[13];
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var652 >= 0) {
-                            var661 = hxd.Key.isDown(var652);
-                        } else {
-                            var661 = false;
-                        }
-                    } else {
-                        var661 = true;
-                    }
-                    var var675: Bool;
-                    if (!var661) {
-                        var var665: Int;
-                        var665 = parent7.get_bindings().third[13];
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var665 >= 0) {
-                            var675 = hxd.Key.isDown(var665);
-                        } else {
-                            var675 = false;
-                        }
-                    } else {
-                        var675 = true;
-                    }
-                    if (!(!var675 && !parent7.padIsDown(parent7.get_bindings().padA[13]) && !parent7.padIsDown(parent7.get_bindings().padB[13])) || parent7.padIsDown(parent7.get_bindings().padC[13])) {
-                        var566 = 1.0 * var549;
-                    } else {
-                        if (heroController3.parent.gc == null) {
-                            var566 = 0.0;
-                        } else {
-                            var var704: Float;
-                            var704 = 0.0;
-                            for (var708 in movementSticks) {
-                                var parent8: tool.Controller;
-                                parent8 = heroController3.parent;
-                                var parentGc: GamePad;
-                                parentGc = heroController3.parent.gc;
-                                var var714: Float;
-                                if (leftDeadZone2 == null) {
-                                    var714 = -1.0;
-                                } else {
-                                    var var715: Float;
-                                    var715 = cast(leftDeadZone2, Float);
-                                    var714 = (var715 < 0.0 ? 0.0 : (var715 > 1.0 ? 1.0 : var715));
-                                }
-                                var var733: Float;
-                                if (parentGc.device != null) {
-                                    var var718: Int;
-                                    var718 = GamePad.MAPPING[var708];
-                                    var var727: Float;
-                                    if (var718 > -1 && var718 < parentGc.device.values.length) {
-                                        var device2: hxd.Pad;
-                                        device2 = parentGc.device;
-                                        var727 = parentGc.device.values[var718];
-                                    } else {
-                                        var727 = 0.0;
-                                    }
-                                    var var732: Float;
-                                    if (var714 < 0.0) {
-                                        var732 = parentGc.deadZone;
-                                    } else {
-                                        var732 = var714;
-                                    }
-                                    var733 = (-var732 < var727 && var727 < var732 ? 0.0 : var727);
-                                } else {
-                                    var733 = 0.0;
-                                }
-                                var704 += var733;
-                            }
-                            var566 = var704 * var549;
-                        }
-                    }
-                }
-            } else {
+            if (heroController3.isInputLocked()) {
                 var566 = 0.0;
+            } else if (heroController3.parent.isHeld(rpButton)) {
+                var566 = -1.0 * var549;
+            } else if (heroController3.parent.isHeld(rpButton2)) {
+                var566 = 1.0 * var549;
+            } else if (heroController3.parent.gc == null) {
+                var566 = 0.0;
+            } else {
+                var rpSum: Float = 0.0;
+                for (rpStick in movementSticks) {
+                    rpSum += heroController3.parent.gc.stickValue(rpStick, leftDeadZone2);
+                }
+                var566 = rpSum * var549;
             }
             if (var566 < 0.0) {
-                var hero4: en.Hero;
-                hero4 = this.hero;
+                var hero4: en.Hero = this.hero;
                 hero4.dx -= 0.3;
-                this.hero.cd._setS(736100352, 0.4, false);
+                this.hero.cd._setF(736100352, 0.4 * this.hero.cd.baseFps, false);
             }
             var heroController4: tool.Controller.ControllerAccess = this.hero.controller;
             var var779: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = heroController4.getMovementSticks(null);
+            var rpButton3 = 11;
+            var rpButton4 = 13;
             var leftDeadZone3: Null<Float> = heroController4.leftDeadZone;
             var var796: Float;
-            if (!heroController4.manualLock && !heroController4.parent.isLocked && (heroController4.parent.exclusiveId == null || heroController4.parent.exclusiveId == heroController4.id) && !(Sys.time() < heroController4.parent.suspendTimer)) {
-                var parent9: tool.Controller;
-                parent9 = heroController4.parent;
-                var var800: Int;
-                var800 = parent9.get_bindings().primary[11];
-                var var810: Bool;
-                if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var800 >= 0) {
-                    var810 = hxd.Key.isDown(var800);
-                } else {
-                    var810 = false;
-                }
-                var var824: Bool;
-                if (!var810) {
-                    var var814: Int;
-                    var814 = parent9.get_bindings().secondary[11];
-                    if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var814 >= 0) {
-                        var824 = hxd.Key.isDown(var814);
-                    } else {
-                        var824 = false;
-                    }
-                } else {
-                    var824 = true;
-                }
-                var var838: Bool;
-                if (!var824) {
-                    var var828: Int;
-                    var828 = parent9.get_bindings().third[11];
-                    if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var828 >= 0) {
-                        var838 = hxd.Key.isDown(var828);
-                    } else {
-                        var838 = false;
-                    }
-                } else {
-                    var838 = true;
-                }
-                if (!(!var838 && !parent9.padIsDown(parent9.get_bindings().padA[11]) && !parent9.padIsDown(parent9.get_bindings().padB[11])) || parent9.padIsDown(parent9.get_bindings().padC[11])) {
-                    var796 = -1.0 * var779;
-                } else {
-                    var parent10: tool.Controller;
-                    parent10 = heroController4.parent;
-                    var var870: Int;
-                    var870 = parent10.get_bindings().primary[13];
-                    var var880: Bool;
-                    if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var870 >= 0) {
-                        var880 = hxd.Key.isDown(var870);
-                    } else {
-                        var880 = false;
-                    }
-                    var var893: Bool;
-                    if (!var880) {
-                        var var884: Int;
-                        var884 = parent10.get_bindings().secondary[13];
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var884 >= 0) {
-                            var893 = hxd.Key.isDown(var884);
-                        } else {
-                            var893 = false;
-                        }
-                    } else {
-                        var893 = true;
-                    }
-                    var var907: Bool;
-                    if (!var893) {
-                        var var897: Int;
-                        var897 = parent10.get_bindings().third[13];
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var897 >= 0) {
-                            var907 = hxd.Key.isDown(var897);
-                        } else {
-                            var907 = false;
-                        }
-                    } else {
-                        var907 = true;
-                    }
-                    if (!(!var907 && !parent10.padIsDown(parent10.get_bindings().padA[13]) && !parent10.padIsDown(parent10.get_bindings().padB[13])) || parent10.padIsDown(parent10.get_bindings().padC[13])) {
-                        var796 = 1.0 * var779;
-                    } else {
-                        if (heroController4.parent.gc == null) {
-                            var796 = 0.0;
-                        } else {
-                            var var938: Float;
-                            var938 = 0.0;
-                            for (var942 in movementSticks2) {
-                                var parent11: tool.Controller;
-                                parent11 = heroController4.parent;
-                                var parentGc2: GamePad;
-                                parentGc2 = heroController4.parent.gc;
-                                var var949: Float;
-                                if (leftDeadZone3 == null) {
-                                    var949 = -1.0;
-                                } else {
-                                    var var950: Float;
-                                    var950 = cast(leftDeadZone3, Float);
-                                    var949 = (var950 < 0.0 ? 0.0 : (var950 > 1.0 ? 1.0 : var950));
-                                }
-                                var var974: Float;
-                                if (parentGc2.device != null) {
-                                    var var957: Int;
-                                    var957 = GamePad.MAPPING[var942];
-                                    var var967: Float;
-                                    if (var957 > -1 && var957 < parentGc2.device.values.length) {
-                                        var device3: hxd.Pad;
-                                        device3 = parentGc2.device;
-                                        var967 = parentGc2.device.values[var957];
-                                    } else {
-                                        var967 = 0.0;
-                                    }
-                                    var var972: Float;
-                                    if (var949 < 0.0) {
-                                        var972 = parentGc2.deadZone;
-                                    } else {
-                                        var972 = var949;
-                                    }
-                                    var974 = (-var972 < var967 && var967 < var972 ? 0.0 : var967);
-                                } else {
-                                    var974 = 0.0;
-                                }
-                                var938 += var974;
-                            }
-                            var796 = var938 * var779;
-                        }
-                    }
-                }
-            } else {
+            if (heroController4.isInputLocked()) {
                 var796 = 0.0;
+            } else if (heroController4.parent.isHeld(rpButton3)) {
+                var796 = -1.0 * var779;
+            } else if (heroController4.parent.isHeld(rpButton4)) {
+                var796 = 1.0 * var779;
+            } else if (heroController4.parent.gc == null) {
+                var796 = 0.0;
+            } else {
+                var rpSum2: Float = 0.0;
+                for (rpStick2 in movementSticks2) {
+                    rpSum2 += heroController4.parent.gc.stickValue(rpStick2, leftDeadZone3);
+                }
+                var796 = rpSum2 * var779;
             }
             if (var796 > 0.0) {
-                var hero5: en.Hero;
-                hero5 = this.hero;
+                var hero5: en.Hero = this.hero;
                 hero5.dx += 0.3;
-                this.hero.cd._setS(736100352, 0.4, false);
+                this.hero.cd._setF(736100352, 0.4 * this.hero.cd.baseFps, false);
             }
         }
         if (wasClimbingWall) {
@@ -587,13 +232,13 @@ class JumpBeheaded extends tool.mainSkills.Jump {
             var var1040: Int = 1256194048 | (this.hero.dir & 2097151);
             heroCd6._setF(var1040, 0.7 * this.hero.cd.baseFps, false);
             this.hero.bump(-this.hero.dir * 0.6, -0.2 * this.hero.cd._getRatio(1258291200), null);
-            var hero6: en.Hero = this.hero;
-            var var1086: Int = (this.hero.dir * -1 >= 0 ? 1 : -1);
+            var hero6: en.Hero = (this : JumpBeheaded).hero;
+            var var1086: Int = ((this : JumpBeheaded).hero.dir * -1 >= 0 ? 1 : -1);
             if (hero6.onDirChange != null && hero6.dir != var1086) {
                 hero6.onDirChange(var1086);
             }
             hero6.dir = var1086;
-            this.hero.cd._setS(1260388352, 0.3, false);
+            this.hero.cd._setF(1260388352, 0.3 * this.hero.cd.baseFps, false);
         }
     }
 

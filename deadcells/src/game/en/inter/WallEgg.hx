@@ -180,6 +180,7 @@ class WallEgg extends en.Interactive {
     }
 
     public override function initGfx(): Void {
+        var owner=this;
         super.initGfx();
         var c: Int = 5725240;
         super.initSprite(Assets.gameElements, (this.mobData == null ? "wallEggOpen" : "wallEgg"), 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
@@ -189,738 +190,588 @@ class WallEgg extends en.Interactive {
         var var100: Float = Math.random() * 6.28;
         spr2.posChanged = true;
         spr2.rotation = var100;
-        super.colorize(c, null);
-        var assetsGameElements2: SpriteLib = Assets.gameElements;
-        var var105: String = (this.mobData == null ? "wallEggOpen" : "wallEgg");
-        if (var105 == null || 0 < 0 || !assetsGameElements2.groups.exists(var105) || (assetsGameElements2.groups.get(var105) : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + var105;
-        }
-        var var110: LibGroup = (var105 == null ? assetsGameElements2.currentGroup : assetsGameElements2.groups.get(var105));
-        var var114: Null<Int> = (null == null ? Std.random : null)(var110.frames.length);
-        if (var114 == null) {
-            var114 = 0;
-        }
-        var hSprite: HSprite = new HSprite(assetsGameElements2, var105, var114);
-        if (null != null) {
-            null.addChild(hSprite);
-        }
-        var pivot2: SpritePivot = hSprite.pivot;
-        pivot2.centerFactorX = 0.0;
-        pivot2.centerFactorY = 0.0;
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
-        }
-        this.core2 = hSprite;
-        var core2Pivot: SpritePivot = this.core2.pivot;
-        core2Pivot.centerFactorX = 0.5;
-        core2Pivot.centerFactorY = 0.5;
-        core2Pivot.usingFactor = true;
-        core2Pivot.isUndefined = false;
-        this._level.scroller.addChildAt(this.core2, Const.DP_FOREGROUND);
-        this.core2.blendMode = h2d.BlendMode.None;
-        var core22: HSprite = this.core2;
-        var var143: Float = this.spr.rotation + (1.57 + Math.random() * 1.57) * (Std.random(2) * 2 - 1);
-        core22.posChanged = true;
-        core22.rotation = var143;
-        this._level.lDisp.applyLayerConf(this.core2, "MainFrontWalls");
-        var core2Color: h3d.Vector = this.core2.color;
-        var var153: Null<Float> = 1.0;
-        if (var153 == null) {
-            var153 = 1.0;
-        }
-        var var161: Int = Std.int(cast(var153, Float) * 255.0) << 24 | c;
-        core2Color.x = (var161 >> 16 & 255) / 255.0;
-        core2Color.y = (var161 >> 8 & 255) / 255.0;
-        core2Color.z = (var161 & 255) / 255.0;
-        core2Color.w = (var161 >>> 24) / 255.0;
+        {    super.colorize(c, null);
+            var assetsGameElements2: SpriteLib = Assets.gameElements;
+            var var105: String = (this.mobData == null ? "wallEggOpen" : "wallEgg");
+            var rpParent8: h2d.Object<Dynamic> = null;
+            var picker:Int->Int = null;
+            var rpFrame8: Int = 0;
+            if (var105 == null || rpFrame8 < 0 || !assetsGameElements2.groups.exists(var105) || (assetsGameElements2.groups.get(var105) : LibGroup).frames.length <= rpFrame8) {
+                throw "Unknown group " + var105;
+            }
+            var var110: LibGroup = (var105 == null ? assetsGameElements2.currentGroup : assetsGameElements2.groups.get(var105));
+            var var114: Null<Int> = (picker == null ? Std.random : picker)(var110.frames.length);
+            var rpSmooth8: Null<Bool> = null;
+            if (var114 == null) {
+                var114 = 0;
+            }
+            var hSprite: HSprite = new HSprite(assetsGameElements2, var105, var114);
+            if (rpParent8 != null) {
+                rpParent8.addChild(hSprite);
+            }
+            var pivot2: SpritePivot = hSprite.pivot;
+            pivot2.centerFactorX = 0.0;
+            pivot2.centerFactorY = 0.0;
+            pivot2.usingFactor = true;
+            pivot2.isUndefined = false;
+            if (rpSmooth8 != null) {
+                hSprite.smooth = rpSmooth8;
+            }
+            this.core2 = hSprite;
+            var core2Pivot: SpritePivot = this.core2.pivot;
+            core2Pivot.centerFactorX = 0.5;
+            core2Pivot.centerFactorY = 0.5;
+            core2Pivot.usingFactor = true;
+            core2Pivot.isUndefined = false;
+            this._level.scroller.addChildAt(this.core2, Const.DP_FOREGROUND);
+            this.core2.blendMode = h2d.BlendMode.None;
+            var core22: HSprite = this.core2;
+            var var143: Float = this.spr.rotation + (1.57 + Math.random() * 1.57) * (Std.random(2) * 2 - 1);
+            core22.posChanged = true;
+            core22.rotation = var143;
+            this._level.lDisp.applyLayerConf(this.core2, "MainFrontWalls");
+            var core2Color: h3d.Vector = this.core2.color;
+            var var153: Null<Float> = 1.0;
+            if (var153 == null) {
+                var153 = 1.0;
+            }
+            var var161: Int = Std.int(cast(var153, Float) * 255.0) << 24 | c;
+            core2Color.x = (var161 >> 16 & 255) / 255.0;
+            core2Color.y = (var161 >> 8 & 255) / 255.0;
+            core2Color.z = (var161 & 255) / 255.0;
+            core2Color.w = (var161 >>> 24) / 255.0;}
         this.links = ([] : Array<HSprite>);
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var marks: haxe.ds.IntMap<Dynamic> = new haxe.ds.IntMap<Dynamic>();
-        var var51: Int = 4;
-        Bresenham.iterateDisc(this.cx, this.cy, 4, (__lam0: Int, __lam1: Int) -> __anon_25022(__ClosureCtx_10810.Ctx(pts, marks, this), __lam0, __lam1));
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
-        var var49: Int = dh.elementsCount;
-        var var61: Int;
-        var var60: Int;
-        var var69: Int;
-        var var71: Int;
-        var var67: Int;
-        for (var51 in 0...var49) {
-            var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-            dhAll = cast dh.all;
-            var61 = dhAll.length;
-            if (!dhAll[var51].out) {
-                var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                dhAll2 = cast dh.all;
-                var var185: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var185 = dh.all[var51];
-                var item3: Dynamic;
-                item3 = var185.item;
-                var item2: tool.CPoint;
-                item2 = var185.item;
-                var var64: LevelMap = (this._level == null ? null : this._level.map);
-                var60 = item2.cx;
-                var61 = item2.cy;
-                var var72: Bool;
-                if (var60 >= 0 && var60 < var64.wid && var61 >= 0 && var61 < var64.hei) {
-                    var69 = var64.wid;
-                    if (var64.collisions[var60 + var61 * var69] & 8 != 0) {
-                        var var193: Int;
-                        var193 = var61 + 1;
-                        var var196: Bool;
-                        if (var60 >= 0 && var60 < var64.wid && var193 >= 0 && var193 < var64.hei) {
-                            var71 = var64.wid;
-                            var67 = var60 + var193 * var71;
-                            var67 = var64.collisions[var67];
-                            var67 = var67 & 1;
-                            var196 = var67 != 0;
+        Bresenham.iterateDisc(this.cx,this.cy,4,function(x:Int,y:Int) {
+            var map=this._level==null ? null : this._level.map;
+            var fresh:Bool;
+            if(map.hasColl(x,y)) {
+                var map2=this._level==null ? null : this._level.map;
+                var key=Const.coordId(x,y);
+                fresh=!marks.exists(key);
+            } else fresh=false;
+            if(fresh){
+                var map3=this._level==null ? null : this._level.map;
+                var key=Const.coordId(x,y);
+                marks.set(key,true);
+                pts.push(new tool.CPoint(x,y));
+            }
+        });
+        var dh = new tool.DecisionHelper<tool.CPoint>(pts);
+        for(idx in 0...dh.elementsCount){
+            if(!dh.all[idx].out){
+                var pt=dh.all[idx].item;
+                var m=owner._level==null?null:owner._level.map;
+                var x=pt.cx;
+                var y=pt.cy;
+                var down = if(x >= 0 && x < m.wid && y >= 0 && y < m.hei) {
+                    if (m.collisions[x+y*m.wid] & 8 != 0){
+                        var by=y+1;
+                        if(m.hasColl(x,by)) {
+                            var ay=y-1;
+                            x>=0 && x<m.wid && ay>=0 && ay<m.hei && m.collisions[x+ay*m.wid]&512!=0;
+                        } else true;
+                    } else false;
+                } else false;
+                dh.all[idx].score += down ? -2.0 : 0.0;
+            }
+        }
+        for(idx in 0...dh.elementsCount) {
+            if(!dh.all[idx].out){
+                var pt=dh.all[idx].item;
+                var x=owner.cx+owner.xr;
+                var y=owner.cy+owner.yr-0.020833333333333332*owner.hei;
+                var px=pt.cx+0.5;
+                var py=pt.cy+0.5;
+                dh.all[idx].score+= -Math.sqrt((x-px)*(x-px)+(y-py)*(y-py));
+            }
+        }
+        for(idx in 0...dh.elementsCount){
+            if(!dh.all[idx].out){
+                dh.all[idx].score+=dh.all[idx].item.cy<owner.cy?0.5:0.;
+            }
+        }
+        {
+            var e: HSprite;
+            for(i in 0...5){
+                var pt=dh.getBest();
+                if (pt != null) {
+                    var tx=(pt.cx+0.5)*24.0+Math.random()*12.0*(Std.random(2)*2-1);var ty=(pt.cy+0.5)*24.0+Math.random()*12.0*(Std.random(2)*2-1);
+                    for(idx in 0...dh.elementsCount) if(!dh.all[idx].out && dh.all[idx].item == pt) dh.all[idx].out=true;
+                    var assetsGameElements: SpriteLib = Assets.gameElements;
+                    var rpParent7: h2d.Object<Dynamic> = null;
+                    var picker:Int->Int = null;
+                    var rpFrame7: Int = 0;
+                    if (rpFrame7 < 0 || !assetsGameElements.groups.exists("eggLink") || (assetsGameElements.groups.get("eggLink") : LibGroup).frames.length <= rpFrame7) {
+                        throw "Unknown group " + "eggLink";
+                    }
+                    var var81: ((Int) -> Int) = (picker == null ? Std.random : picker);
+                    var var316:Null<Int>=var81((assetsGameElements.groups.get("eggLink"):LibGroup).frames.length);
+                    var rpSmooth7: Null<Bool> = null;
+                    if (var316 == null) {
+                        var316 = 0;
+                    }
+                    e = new HSprite(assetsGameElements, "eggLink", var316);
+                    if (rpParent7 != null) {
+                        rpParent7.addChild(e);
+                    }
+                    var ePivot3: SpritePivot = e.pivot;
+                    ePivot3.centerFactorX = 0.0;
+                    ePivot3.centerFactorY = 0.0;
+                    ePivot3.usingFactor = true;
+                    ePivot3.isUndefined = false;
+                    if (rpSmooth7 != null) {
+                        e.smooth = rpSmooth7;
+                    }
+                    this._level.scroller.addChildAt(e,Const.DP_FOREGROUND); e.blendMode=h2d.BlendMode.None; this._level.lDisp.applyLayerConf(e,"MainFrontWalls");
+                    var ePivot4: SpritePivot = e.pivot;
+                    ePivot4.centerFactorX = 0.05;
+                    ePivot4.centerFactorY = 0.5;
+                    ePivot4.usingFactor = true;
+                    ePivot4.isUndefined = false;
+                    var newX=(this.cx+this.xr)*24.0+Math.random()*6.0*(Std.random(2)*2-1);
+                    var newY=(this.cy+this.yr)*24.0-this.hei*0.5+Math.random()*5.0*(Std.random(2)*2-1);
+                    e.posChanged=true; e.x=newX; e.posChanged=true; e.y=newY;
+                    var eY: Float = e.y;
+                    var var371: Float = ty - eY;
+                    var eX: Float = e.x;
+                    var var374: Float = Math.atan2(var371, tx - eX);
+                    e.posChanged = true;
+                    e.rotation = var374;
+                    var eX2: Float = e.x;
+                    var eY2: Float = e.y;
+                    var var385: Float = Math.sqrt((eX2 - tx) * (eX2 - tx) + (eY2 - ty) * (eY2 - ty));
+                    var var86: h2d.col.IPoint; var var61:Int;
+                    if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
+                        var eFrameData: FrameData = e.frameData;
+                        e.rawTile.setPosition(eFrameData.x,eFrameData.y);e.rawTile.setSize(eFrameData.wid,eFrameData.hei);var var61:Int;
+                        var61 = eFrameData.realX;
+                        var var392: Float = var61;
+                        var61 = eFrameData.realY;
+                        var var393: Float = var61;
+                        var61 = eFrameData.realWid;
+                        var var394: Float = var61;
+                        var61 = eFrameData.realHei;
+                        var var78: Float = var61;
+                        var86 = new h2d.col.IPoint();
+                        var rpPivot = e.pivot;
+                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                            var ePivot: SpritePivot = e.pivot;
+                            var61 = Std.int(ePivot.coordX + var392);
+                            var61 = -var61;
+                            var86.x = var61;
+                            var ePivot5: SpritePivot = e.pivot;
+                            var61 = Std.int(ePivot5.coordY + var393);
+                            var61 = -var61;
+                            var86.y = var61;
                         } else {
-                            var196 = true;
-                        }
-                        if (var196) {
-                            var67 = var61 - 1;
-                            if (var60 >= 0 && var60 < var64.wid && var67 >= 0 && var67 < var64.hei) {
-                                var69 = var60 + var67 * var64.wid;
-                                var69 = var64.collisions[var69];
-                                var69 = var69 & 512;
-                                var72 = var69 != 0;
-                            } else {
-                                var72 = false;
+                            var rpPivot2 = e.pivot;
+                            if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                                var ePivot2: SpritePivot = e.pivot;
+                                var61 = Std.int(var394 * ePivot2.centerFactorX + var392);
+                                var61 = -var61;
+                                var86.x = var61;
+                                var ePivot6: SpritePivot = e.pivot;
+                                var61 = Std.int(var78 * ePivot6.centerFactorY + var393);
+                                var61 = -var61;
+                                var86.y = var61;
                             }
+                        }
+                    } else {
+                        var eRawTile: h2d.Tile = e.rawTile;
+                        var61 = eRawTile.width;
+                        var var412: Float = var61;
+                        var eRawTile2: h2d.Tile = e.rawTile;
+                        var61 = eRawTile2.height;
+                        var var414: Float = var61;
+                        var86 = new h2d.col.IPoint();
+                        var rpPivot3 = e.pivot;
+                        if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                            var ePivot7: SpritePivot = e.pivot;
+                            var61 = Std.int(ePivot7.coordX);
+                            var61 = -var61;
+                            var86.x = var61;
+                            var ePivot8: SpritePivot = e.pivot;
+                            var61 = Std.int(ePivot8.coordY);
+                            var61 = -var61;
+                            var86.y = var61;
                         } else {
-                            var72 = true;
-                        }
-                    } else {
-                        var72 = false;
-                    }
-                } else {
-                    var72 = false;
-                }
-                var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                dhAll3 = cast dh.all;
-                var var200: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var200 = dh.all[var51];
-                var200.score += (var72 ? -2.0 : 0.0);
-            }
-        }
-        var49 = dh.elementsCount;
-        for (var51 in 0...var49) {
-            var dhAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-            dhAll4 = cast dh.all;
-            if (!dh.all[var51].out) {
-                var dhAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                dhAll5 = cast dh.all;
-                var var213: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var213 = dh.all[var51];
-                var item4: Dynamic;
-                item4 = var213.item;
-                var item5: tool.CPoint;
-                item5 = var213.item;
-                var60 = this.cx;
-                var xr2: Float;
-                xr2 = this.xr;
-                var var220: Float;
-                var220 = var60 + this.xr;
-                var60 = this.cy;
-                var yr2: Float;
-                yr2 = this.yr;
-                var var223: Float;
-                var223 = var60 + this.yr;
-                var hei2: Float;
-                hei2 = this.hei;
-                var var227: Float;
-                var227 = var223 - 0.020833333333333332 * this.hei;
-                var60 = item5.cx;
-                var var230: Float;
-                var230 = var60 + 0.5;
-                var60 = item5.cy;
-                var var232: Float;
-                var232 = var60 + 0.5;
-                var dhAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                dhAll6 = cast dh.all;
-                var var234: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var234 = dh.all[var51];
-                var234.score += -Math.sqrt((var220 - var230) * (var220 - var230) + (var227 - var232) * (var227 - var232));
-            }
-        }
-        var49 = dh.elementsCount;
-        for (var51 in 0...var49) {
-            var dhAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-            dhAll7 = cast dh.all;
-            if (!dh.all[var51].out) {
-                var dhAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                dhAll8 = cast dh.all;
-                var var252: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var252 = dh.all[var51];
-                var score2: Float;
-                score2 = var252.score;
-                var dhAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                dhAll9 = cast dh.all;
-                var var79: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var79 = dh.all[var51];
-                var item6: Dynamic;
-                item6 = var79.item;
-                var252.score = score2 + ((var79.item : tool.CPoint).cy < this.cy ? 0.5 : 0.0);
-            }
-        }
-        var i: Int = 0;
-        var e: HSprite;
-        while (i < 5) {
-            i++;
-            var best: Dynamic = dh.getBest();
-            var pt: tool.CPoint;
-            pt = best;
-            if (pt != null) {
-                var51 = pt.cx;
-                var var268: Float = (var51 + 0.5) * 24.0;
-                var random2: Float = Math.random();
-                var51 = Std.random(2);
-                var51 *= 2;
-                var51 -= 1;
-                var tx: Float = var268 + random2 * 12.0 * var51;
-                var51 = pt.cy;
-                var var278: Float = (var51 + 0.5) * 24.0;
-                var random3: Float = Math.random();
-                var51 = Std.random(2);
-                var51 *= 2;
-                var51 -= 1;
-                var ty: Float = var278 + random3 * 12.0 * var51;
-                var60 = dh.elementsCount;
-                for (var61 in 0...var60) {
-                    var dhAll10: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    dhAll10 = cast dh.all;
-                    var67 = dhAll10.length;
-                    if (!dhAll10[var61].out) {
-                        var dhAll11: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                        dhAll11 = cast dh.all;
-                        var var290: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var290 = dh.all[var61];
-                        var item7: Dynamic;
-                        item7 = var290.item;
-                        if (var290.item == pt) {
-                            var dhAll12: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                            dhAll12 = cast dh.all;
-                            dh.all[var61].out = true;
+                            var rpPivot4 = e.pivot;
+                            if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                                var ePivot9: SpritePivot = e.pivot;
+                                var61 = Std.int(var412 * ePivot9.centerFactorX);
+                                var61 = -var61;
+                                var86.x = var61;
+                                var ePivot10: SpritePivot = e.pivot;
+                                var61 = Std.int(var414 * ePivot10.centerFactorY);
+                                var61 = -var61;
+                                var86.y = var61;
+                            }
                         }
                     }
-                }
-                var assetsGameElements: SpriteLib = Assets.gameElements;
-                if (0 < 0 || !assetsGameElements.groups.exists("eggLink") || (assetsGameElements.groups.get("eggLink") : LibGroup).frames.length <= 0) {
-                    throw "Unknown group " + "eggLink";
-                }
-                var var81: ((Int) -> Int) = (null == null ? Std.random : null);
-                var groups2: haxe.ds.StringMap<LibGroup> = assetsGameElements.groups;
-                var get2: Dynamic = assetsGameElements.groups.get("eggLink");
-                var var314: LibGroup = get2;
-                var frames2: Array<FrameData> = cast var314.frames;
-                var60 = var314.frames.length;
-                var60 = var81(var314.frames.length);
-                var var316: Null<Int> = var60;
-                if (var316 == null) {
-                    var316 = 0;
-                }
-                e = new HSprite(assetsGameElements, "eggLink", var316);
-                if (null != null) {
-                    null.addChild(e);
-                }
-                var ePivot3: SpritePivot = e.pivot;
-                ePivot3.centerFactorX = 0.0;
-                ePivot3.centerFactorY = 0.0;
-                ePivot3.usingFactor = true;
-                ePivot3.isUndefined = false;
-                if (null != null) {
-                    e.smooth = null;
-                }
-                var var324: pr.Level = this._level;
-                var scroller2: LightedLayers = this._level.scroller;
-                var61 = Const.DP_FOREGROUND;
-                scroller2.addChildAt(e, var61);
-                var var327: h2d.BlendMode = h2d.BlendMode.None;
-                e.blendMode = var327;
-                var var328: pr.Level = this._level;
-                this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
-                var ePivot4: SpritePivot = e.pivot;
-                ePivot4.centerFactorX = 0.05;
-                ePivot4.centerFactorY = 0.5;
-                ePivot4.usingFactor = true;
-                ePivot4.isUndefined = false;
-                var61 = this.cx;
-                var xr3: Float = this.xr;
-                var var342: Float = (var61 + this.xr) * 24.0;
-                var random4: Float = Math.random();
-                var61 = Std.random(2);
-                var61 *= 2;
-                var61 -= 1;
-                var var350: Float = var342 + random4 * 6.0 * var61;
-                var61 = this.cy;
-                var yr3: Float = this.yr;
-                var var355: Float = (var61 + this.yr) * 24.0;
-                var hei3: Float = this.hei;
-                var var359: Float = var355 - this.hei * 0.5;
-                var random5: Float = Math.random();
-                var61 = Std.random(2);
-                var61 *= 2;
-                var61 -= 1;
-                e.posChanged = true;
-                e.x = var350;
-                e.posChanged = true;
-                e.y = var359 + random5 * 5.0 * var61;
-                var eY: Float = e.y;
-                var var371: Float = ty - e.y;
-                var eX: Float = e.x;
-                var var374: Float = Math.atan2(var371, tx - e.x);
-                e.posChanged = true;
-                e.rotation = var374;
-                var eX2: Float = e.x;
-                var eY2: Float = e.y;
-                var var385: Float = Math.sqrt((eX2 - tx) * (eX2 - tx) + (eY2 - ty) * (eY2 - ty));
-                var var86: h2d.col.IPoint;
-                if (!e.destroyed && e.lib != null && e.groupName != null && e.frameData != null) {
-                    var eFrameData: FrameData;
-                    eFrameData = e.frameData;
-                    var61 = eFrameData.x;
-                    var y2: Int;
-                    y2 = eFrameData.y;
-                    e.rawTile.setPosition(var61, eFrameData.y);
-                    var61 = eFrameData.wid;
-                    var hei4: Int;
-                    hei4 = eFrameData.hei;
-                    e.rawTile.setSize(var61, eFrameData.hei);
-                    var61 = eFrameData.realX;
-                    var var392: Float;
-                    var392 = var61;
-                    var61 = eFrameData.realY;
-                    var var393: Float;
-                    var393 = var61;
-                    var61 = eFrameData.realWid;
-                    var var394: Float;
-                    var394 = var61;
-                    var61 = eFrameData.realHei;
-                    var var78: Float;
-                    var78 = var61;
-                    var86 = new h2d.col.IPoint();
-                    if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
-                        var ePivot: SpritePivot;
-                        ePivot = e.pivot;
-                        var61 = Std.int(e.pivot.coordX + var392);
-                        var61 = -var61;
-                        var86.x = var61;
-                        var ePivot5: SpritePivot;
-                        ePivot5 = e.pivot;
-                        var61 = Std.int(e.pivot.coordY + var393);
-                        var61 = -var61;
-                        var86.y = var61;
-                    } else {
-                        if (!e.pivot.isUndefined && e.pivot.usingFactor) {
-                            var ePivot2: SpritePivot;
-                            ePivot2 = e.pivot;
-                            var61 = Std.int(var394 * e.pivot.centerFactorX + var392);
-                            var61 = -var61;
-                            var86.x = var61;
-                            var ePivot6: SpritePivot;
-                            ePivot6 = e.pivot;
-                            var61 = Std.int(var78 * e.pivot.centerFactorY + var393);
-                            var61 = -var61;
-                            var86.y = var61;
-                        }
+                    e.rawTile.dx=var86.x;e.rawTile.dy=var86.y;
+                    e.posChanged = true;
+                    var eRawTile5: h2d.Tile = e.rawTile;
+                    var var61 = eRawTile5.width;
+                    e.scaleX = var385 / var61;
+                    var eColor: h3d.Vector = e.color;
+                    var var441: Null<Float> = 1.0;
+                    if (var441 == null) {
+                        var441 = 1.0;
                     }
-                } else {
-                    var eRawTile: h2d.Tile;
-                    eRawTile = e.rawTile;
-                    var61 = e.rawTile.width;
-                    var var412: Float;
-                    var412 = var61;
-                    var eRawTile2: h2d.Tile;
-                    eRawTile2 = e.rawTile;
-                    var61 = e.rawTile.height;
-                    var var414: Float;
-                    var414 = var61;
-                    var86 = new h2d.col.IPoint();
-                    if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
-                        var ePivot7: SpritePivot;
-                        ePivot7 = e.pivot;
-                        var61 = Std.int(e.pivot.coordX);
-                        var61 = -var61;
-                        var86.x = var61;
-                        var ePivot8: SpritePivot;
-                        ePivot8 = e.pivot;
-                        var61 = Std.int(e.pivot.coordY);
-                        var61 = -var61;
-                        var86.y = var61;
-                    } else {
-                        if (!e.pivot.isUndefined && e.pivot.usingFactor) {
-                            var ePivot9: SpritePivot;
-                            ePivot9 = e.pivot;
-                            var61 = Std.int(var412 * e.pivot.centerFactorX);
-                            var61 = -var61;
-                            var86.x = var61;
-                            var ePivot10: SpritePivot;
-                            ePivot10 = e.pivot;
-                            var61 = Std.int(var414 * e.pivot.centerFactorY);
-                            var61 = -var61;
-                            var86.y = var61;
-                        }
-                    }
+                    var col=Std.int(cast(var441, Float)*255.0)<<24|c;
+                    eColor.x = (col >> 16 & 255) / 255.0;
+                    eColor.y = (col >> 8 & 255) / 255.0;
+                    eColor.z = (col & 255) / 255.0;
+                    eColor.w = (col >>> 24) / 255.0;
+                    this.links.push(e);
                 }
-                var eRawTile3: h2d.Tile = e.rawTile;
-                var61 = var86.x;
-                eRawTile3.dx = var61;
-                var eRawTile4: h2d.Tile = e.rawTile;
-                var61 = var86.y;
-                eRawTile4.dy = var61;
-                e.posChanged = true;
-                var eRawTile5: h2d.Tile = e.rawTile;
-                var61 = e.rawTile.width;
-                e.scaleX = var385 / var61;
-                var eColor: h3d.Vector = e.color;
-                var var441: Null<Float> = 1.0;
-                if (var441 == null) {
-                    var441 = 1.0;
-                }
-                var61 = Std.int(cast(var441, Float) * 255.0);
-                var61 = var61 << 24;
-                var61 = var61 | c;
-                eColor.x = (var61 >> 16 & 255) / 255.0;
-                eColor.y = (var61 >> 8 & 255) / 255.0;
-                eColor.z = (var61 & 255) / 255.0;
-                eColor.w = (var61 >>> 24) / 255.0;
-                var61 = this.links.push(e);
-            }
-        }
+            }}
         this._level.scroller.over(this.core2);
         this._level.scroller.over(this.spr);
         this.veins = ([] : Array<HSprite>);
-        var assetsGameElements3: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements3.groups.exists("wallEggVein") || (assetsGameElements3.groups.get("wallEggVein") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "wallEggVein";
-        }
-        var var493: ((Int) -> Int) = (null == null ? Std.random : null);
-        var49 = (assetsGameElements3.groups.get("wallEggVein") : LibGroup).frames.length;
-        var49 = var493(var49);
-        var var499: Null<Int> = var49;
-        if (var499 == null) {
-            var499 = 0;
-        }
-        e = new HSprite(assetsGameElements3, "wallEggVein", var499);
-        if (null != null) {
-            null.addChild(e);
-        }
-        var ePivot11: SpritePivot = e.pivot;
-        ePivot11.centerFactorX = 0.0;
-        ePivot11.centerFactorY = 0.0;
-        ePivot11.usingFactor = true;
-        ePivot11.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
-        }
-        this.veins.push(e);
-        var ePivot12: SpritePivot = e.pivot;
-        ePivot12.centerFactorX = 0.5;
-        ePivot12.centerFactorY = 0.5;
-        ePivot12.usingFactor = true;
-        ePivot12.isUndefined = false;
-        var eColor2: h3d.Vector = e.color;
-        var var518: Null<Float> = 1.0;
-        if (var518 == null) {
-            var518 = 1.0;
-        }
-        var51 = Std.int(cast(var518, Float) * 255.0) << 24 | 14100572;
-        eColor2.x = (var51 >> 16 & 255) / 255.0;
-        eColor2.y = (var51 >> 8 & 255) / 255.0;
-        eColor2.z = (var51 & 255) / 255.0;
-        eColor2.w = (var51 >>> 24) / 255.0;
-        var var552: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
-        var var567: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
-        e.posChanged = true;
-        e.x = var552;
-        e.posChanged = true;
-        e.y = var567;
-        var var572: Float = Math.random() * 6.28;
-        e.posChanged = true;
-        e.rotation = var572;
-        var var580: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
-        e.posChanged = true;
-        e.scaleX = var580;
-        var var588: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
-        e.posChanged = true;
-        e.scaleY = var588;
-        e.alpha = 0.3 + Math.random() * 0.3;
-        this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);
-        var assetsGameElements4: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements4.groups.exists("wallEggVein") || (assetsGameElements4.groups.get("wallEggVein") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "wallEggVein";
-        }
-        var var614: ((Int) -> Int) = (null == null ? Std.random : null);
-        var51 = (assetsGameElements4.groups.get("wallEggVein") : LibGroup).frames.length;
-        var51 = var614(var51);
-        var var620: Null<Int> = var51;
-        if (var620 == null) {
-            var620 = 0;
-        }
-        var e1: HSprite = new HSprite(assetsGameElements4, "wallEggVein", var620);
-        if (null != null) {
-            null.addChild(e1);
-        }
-        var e1Pivot: SpritePivot = e1.pivot;
-        e1Pivot.centerFactorX = 0.0;
-        e1Pivot.centerFactorY = 0.0;
-        e1Pivot.usingFactor = true;
-        e1Pivot.isUndefined = false;
-        if (null != null) {
-            e1.smooth = null;
-        }
-        this.veins.push(e1);
-        var e1Pivot2: SpritePivot = e1.pivot;
-        e1Pivot2.centerFactorX = 0.5;
-        e1Pivot2.centerFactorY = 0.5;
-        e1Pivot2.usingFactor = true;
-        e1Pivot2.isUndefined = false;
-        var e1Color: h3d.Vector = e1.color;
-        var var639: Null<Float> = 1.0;
-        if (var639 == null) {
-            var639 = 1.0;
-        }
-        var61 = Std.int(cast(var639, Float) * 255.0) << 24 | 14100572;
-        e1Color.x = (var61 >> 16 & 255) / 255.0;
-        e1Color.y = (var61 >> 8 & 255) / 255.0;
-        e1Color.z = (var61 & 255) / 255.0;
-        e1Color.w = (var61 >>> 24) / 255.0;
-        var var677: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
-        var var694: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
-        e1.posChanged = true;
-        e1.x = var677;
-        e1.posChanged = true;
-        e1.y = var694;
-        var var699: Float = Math.random() * 6.28;
-        e1.posChanged = true;
-        e1.rotation = var699;
-        var var709: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
-        e1.posChanged = true;
-        e1.scaleX = var709;
-        var var719: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
-        e1.posChanged = true;
-        e1.scaleY = var719;
-        e1.alpha = 0.3 + Math.random() * 0.3;
-        this._level.scroller.addChildAt(e1, Const.DP_FOREGROUND);
-        var assetsGameElements5: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements5.groups.exists("wallEggVein") || (assetsGameElements5.groups.get("wallEggVein") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "wallEggVein";
-        }
-        var var746: ((Int) -> Int) = (null == null ? Std.random : null);
-        var61 = (assetsGameElements5.groups.get("wallEggVein") : LibGroup).frames.length;
-        var61 = var746(var61);
-        var var752: Null<Int> = var61;
-        if (var752 == null) {
-            var752 = 0;
-        }
-        var e11: HSprite = new HSprite(assetsGameElements5, "wallEggVein", var752);
-        if (null != null) {
-            null.addChild(e11);
-        }
-        var e11Pivot: SpritePivot = e11.pivot;
-        e11Pivot.centerFactorX = 0.0;
-        e11Pivot.centerFactorY = 0.0;
-        e11Pivot.usingFactor = true;
-        e11Pivot.isUndefined = false;
-        if (null != null) {
-            e11.smooth = null;
-        }
-        this.veins.push(e11);
-        var e11Pivot2: SpritePivot = e11.pivot;
-        e11Pivot2.centerFactorX = 0.5;
-        e11Pivot2.centerFactorY = 0.5;
-        e11Pivot2.usingFactor = true;
-        e11Pivot2.isUndefined = false;
-        var e11Color: h3d.Vector = e11.color;
-        var var772: Null<Float> = 1.0;
-        if (var772 == null) {
-            var772 = 1.0;
-        }
-        var var780: Int = Std.int(cast(var772, Float) * 255.0) << 24 | 14100572;
-        e11Color.x = (var780 >> 16 & 255) / 255.0;
-        e11Color.y = (var780 >> 8 & 255) / 255.0;
-        e11Color.z = (var780 & 255) / 255.0;
-        e11Color.w = (var780 >>> 24) / 255.0;
-        var var808: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
-        var var828: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
-        e11.posChanged = true;
-        e11.x = var808;
-        e11.posChanged = true;
-        e11.y = var828;
-        var var833: Float = Math.random() * 6.28;
-        e11.posChanged = true;
-        e11.rotation = var833;
-        var var845: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
-        e11.posChanged = true;
-        e11.scaleX = var845;
-        var var857: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
-        e11.posChanged = true;
-        e11.scaleY = var857;
-        e11.alpha = 0.3 + Math.random() * 0.3;
-        this._level.scroller.addChildAt(e11, Const.DP_FOREGROUND);
+        {    var assetsGameElements3: SpriteLib = Assets.gameElements;
+            var rpParent6: h2d.Object<Dynamic> = null;
+            var picker:Int->Int = null;
+            var rpFrame6: Int = 0;
+            if (rpFrame6 < 0 || !assetsGameElements3.groups.exists("wallEggVein") || (assetsGameElements3.groups.get("wallEggVein") : LibGroup).frames.length <= rpFrame6) {
+                throw "Unknown group " + "wallEggVein";
+            }
+            var var493: ((Int) -> Int) = (picker == null ? Std.random : picker);
+            var var499: Null<Int> = var493((assetsGameElements3.groups.get("wallEggVein") : LibGroup).frames.length);
+            var rpSmooth6: Null<Bool> = null;
+            if (var499 == null) {
+                var499 = 0;
+            }
+            var e = new HSprite(assetsGameElements3, "wallEggVein", var499);
+            if (rpParent6 != null) {
+                rpParent6.addChild(e);
+            }
+            var ePivot11: SpritePivot = e.pivot;
+            ePivot11.centerFactorX = 0.0;
+            ePivot11.centerFactorY = 0.0;
+            ePivot11.usingFactor = true;
+            ePivot11.isUndefined = false;
+            if (rpSmooth6 != null) {
+                e.smooth = rpSmooth6;
+            }
+            this.veins.push(e);
+            var ePivot12: SpritePivot = e.pivot;
+            ePivot12.centerFactorX = 0.5;
+            ePivot12.centerFactorY = 0.5;
+            ePivot12.usingFactor = true;
+            ePivot12.isUndefined = false;
+            var eColor2: h3d.Vector = e.color;
+            var var518: Null<Float> = 1.0;
+            if (var518 == null) {
+                var518 = 1.0;
+            }
+            var var51 = Std.int(cast(var518, Float) * 255.0) << 24 | 14100572;
+            eColor2.x = (var51 >> 16 & 255) / 255.0;
+            eColor2.y = (var51 >> 8 & 255) / 255.0;
+            eColor2.z = (var51 & 255) / 255.0;
+            eColor2.w = (var51 >>> 24) / 255.0;
+            var var552: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
+            var var567: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
+            e.posChanged = true;
+            e.x = var552;
+            e.posChanged = true;
+            e.y = var567;
+            var var572: Float = Math.random() * 6.28;
+            e.posChanged = true;
+            e.rotation = var572;
+            var var580: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
+            e.posChanged = true;
+            e.scaleX = var580;
+            var var588: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
+            e.posChanged = true;
+            e.scaleY = var588;
+            e.alpha = 0.3 + Math.random() * 0.3;
+            this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);}
+        {    var assetsGameElements4: SpriteLib = Assets.gameElements;
+            var rpParent5: h2d.Object<Dynamic> = null;
+            var picker:Int->Int = null;
+            var rpFrame5: Int = 0;
+            if (rpFrame5 < 0 || !assetsGameElements4.groups.exists("wallEggVein") || (assetsGameElements4.groups.get("wallEggVein") : LibGroup).frames.length <= rpFrame5) {
+                throw "Unknown group " + "wallEggVein";
+            }
+            var var614: ((Int) -> Int) = (picker == null ? Std.random : picker);
+            var var620: Null<Int> = var614((assetsGameElements4.groups.get("wallEggVein") : LibGroup).frames.length);
+            var rpSmooth5: Null<Bool> = null;
+            if (var620 == null) {
+                var620 = 0;
+            }
+            var e1: HSprite = new HSprite(assetsGameElements4, "wallEggVein", var620);
+            if (rpParent5 != null) {
+                rpParent5.addChild(e1);
+            }
+            var e1Pivot: SpritePivot = e1.pivot;
+            e1Pivot.centerFactorX = 0.0;
+            e1Pivot.centerFactorY = 0.0;
+            e1Pivot.usingFactor = true;
+            e1Pivot.isUndefined = false;
+            if (rpSmooth5 != null) {
+                e1.smooth = rpSmooth5;
+            }
+            this.veins.push(e1);
+            var e1Pivot2: SpritePivot = e1.pivot;
+            e1Pivot2.centerFactorX = 0.5;
+            e1Pivot2.centerFactorY = 0.5;
+            e1Pivot2.usingFactor = true;
+            e1Pivot2.isUndefined = false;
+            var e1Color: h3d.Vector = e1.color;
+            var var639: Null<Float> = 1.0;
+            if (var639 == null) {
+                var639 = 1.0;
+            }
+            var var61 = Std.int(cast(var639, Float) * 255.0) << 24 | 14100572;
+            e1Color.x = (var61 >> 16 & 255) / 255.0;
+            e1Color.y = (var61 >> 8 & 255) / 255.0;
+            e1Color.z = (var61 & 255) / 255.0;
+            e1Color.w = (var61 >>> 24) / 255.0;
+            var var677: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
+            var var694: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
+            e1.posChanged = true;
+            e1.x = var677;
+            e1.posChanged = true;
+            e1.y = var694;
+            var var699: Float = Math.random() * 6.28;
+            e1.posChanged = true;
+            e1.rotation = var699;
+            var var709: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
+            e1.posChanged = true;
+            e1.scaleX = var709;
+            var var719: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
+            e1.posChanged = true;
+            e1.scaleY = var719;
+            e1.alpha = 0.3 + Math.random() * 0.3;
+            this._level.scroller.addChildAt(e1, Const.DP_FOREGROUND);}
+        {    var assetsGameElements5: SpriteLib = Assets.gameElements;
+            var rpParent4: h2d.Object<Dynamic> = null;
+            var picker:Int->Int = null;
+            var rpFrame4: Int = 0;
+            if (rpFrame4 < 0 || !assetsGameElements5.groups.exists("wallEggVein") || (assetsGameElements5.groups.get("wallEggVein") : LibGroup).frames.length <= rpFrame4) {
+                throw "Unknown group " + "wallEggVein";
+            }
+            var var746: ((Int) -> Int) = (picker == null ? Std.random : picker);
+            var var752: Null<Int> = var746((assetsGameElements5.groups.get("wallEggVein") : LibGroup).frames.length);
+            var rpSmooth4: Null<Bool> = null;
+            if (var752 == null) {
+                var752 = 0;
+            }
+            var e11: HSprite = new HSprite(assetsGameElements5, "wallEggVein", var752);
+            if (rpParent4 != null) {
+                rpParent4.addChild(e11);
+            }
+            var e11Pivot: SpritePivot = e11.pivot;
+            e11Pivot.centerFactorX = 0.0;
+            e11Pivot.centerFactorY = 0.0;
+            e11Pivot.usingFactor = true;
+            e11Pivot.isUndefined = false;
+            if (rpSmooth4 != null) {
+                e11.smooth = rpSmooth4;
+            }
+            this.veins.push(e11);
+            var e11Pivot2: SpritePivot = e11.pivot;
+            e11Pivot2.centerFactorX = 0.5;
+            e11Pivot2.centerFactorY = 0.5;
+            e11Pivot2.usingFactor = true;
+            e11Pivot2.isUndefined = false;
+            var e11Color: h3d.Vector = e11.color;
+            var var772: Null<Float> = 1.0;
+            if (var772 == null) {
+                var772 = 1.0;
+            }
+            var var780: Int = Std.int(cast(var772, Float) * 255.0) << 24 | 14100572;
+            e11Color.x = (var780 >> 16 & 255) / 255.0;
+            e11Color.y = (var780 >> 8 & 255) / 255.0;
+            e11Color.z = (var780 & 255) / 255.0;
+            e11Color.w = (var780 >>> 24) / 255.0;
+            var var808: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
+            var var828: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
+            e11.posChanged = true;
+            e11.x = var808;
+            e11.posChanged = true;
+            e11.y = var828;
+            var var833: Float = Math.random() * 6.28;
+            e11.posChanged = true;
+            e11.rotation = var833;
+            var var845: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
+            e11.posChanged = true;
+            e11.scaleX = var845;
+            var var857: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
+            e11.posChanged = true;
+            e11.scaleY = var857;
+            e11.alpha = 0.3 + Math.random() * 0.3;
+            this._level.scroller.addChildAt(e11, Const.DP_FOREGROUND);}
         this.gibs = ([] : Array<{ var e: HSprite; var sy: Float; }>);
         var n: Int = 3;
-        var assetsGameElements6: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements6.groups.exists("wallEggGib") || (assetsGameElements6.groups.get("wallEggGib") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "wallEggGib";
-        }
-        var var888: ((Int) -> Int) = (null == null ? Std.random : null);
-        var67 = (assetsGameElements6.groups.get("wallEggGib") : LibGroup).frames.length;
-        var67 = var888(var67);
-        var var894: Null<Int> = var67;
-        if (var894 == null) {
-            var894 = 0;
-        }
-        e = new HSprite(assetsGameElements6, "wallEggGib", var894);
-        if (null != null) {
-            null.addChild(e);
-        }
-        var ePivot13: SpritePivot = e.pivot;
-        ePivot13.centerFactorX = 0.0;
-        ePivot13.centerFactorY = 0.0;
-        ePivot13.usingFactor = true;
-        ePivot13.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
-        }
-        e.blendMode = h2d.BlendMode.None;
-        this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
-        var ePivot14: SpritePivot = e.pivot;
-        ePivot14.centerFactorX = 0.5;
-        ePivot14.centerFactorY = 0.1;
-        ePivot14.usingFactor = true;
-        ePivot14.isUndefined = false;
-        var var932: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 0.0 / (n - 1);
-        e.posChanged = true;
-        e.x = var932;
-        var var942: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var945: Float = Math.random() * 6.0;
-        e.posChanged = true;
-        e.y = var942 + var945;
-        var var952: Float = (0.8 + Math.random()) * (Std.random(2) * 2 - 1);
-        e.posChanged = true;
-        e.scaleX = var952;
-        e.set_visible(false);
-        var eColor3: h3d.Vector = e.color;
-        var var958: Null<Float> = 1.0;
-        if (var958 == null) {
-            var958 = 1.0;
-        }
-        var69 = Std.int(cast(var958, Float) * 255.0) << 24 | c;
-        eColor3.x = (var69 >> 16 & 255) / 255.0;
-        eColor3.y = (var69 >> 8 & 255) / 255.0;
-        eColor3.z = (var69 & 255) / 255.0;
-        eColor3.w = (var69 >>> 24) / 255.0;
-        this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);
-        this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e });
-        var assetsGameElements7: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements7.groups.exists("wallEggGib") || (assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "wallEggGib";
-        }
-        var var1007: ((Int) -> Int) = (null == null ? Std.random : null);
-        var69 = (assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length;
-        var69 = var1007(var69);
-        var var1013: Null<Int> = var69;
-        if (var1013 == null) {
-            var1013 = 0;
-        }
-        e1 = new HSprite(assetsGameElements7, "wallEggGib", var1013);
-        if (null != null) {
-            null.addChild(e1);
-        }
-        var e1Pivot3: SpritePivot = e1.pivot;
-        e1Pivot3.centerFactorX = 0.0;
-        e1Pivot3.centerFactorY = 0.0;
-        e1Pivot3.usingFactor = true;
-        e1Pivot3.isUndefined = false;
-        if (null != null) {
-            e1.smooth = null;
-        }
-        e1.blendMode = h2d.BlendMode.None;
-        this._level.lDisp.applyLayerConf(e1, "MainFrontWalls");
-        var e1Pivot4: SpritePivot = e1.pivot;
-        e1Pivot4.centerFactorX = 0.5;
-        e1Pivot4.centerFactorY = 0.1;
-        e1Pivot4.usingFactor = true;
-        e1Pivot4.isUndefined = false;
-        var var1054: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 12.0 / (n - 1);
-        e1.posChanged = true;
-        e1.x = var1054;
-        var var1064: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var1067: Float = Math.random() * 6.0;
-        e1.posChanged = true;
-        e1.y = var1064 + var1067;
-        var var1076: Float = (0.8 + Math.random()) * (Std.random(2) * 2 - 1);
-        e1.posChanged = true;
-        e1.scaleX = var1076;
-        e1.set_visible(false);
-        var e1Color2: h3d.Vector = e1.color;
-        var var1082: Null<Float> = 1.0;
-        if (var1082 == null) {
-            var1082 = 1.0;
-        }
-        var71 = Std.int(cast(var1082, Float) * 255.0) << 24 | c;
-        e1Color2.x = (var71 >> 16 & 255) / 255.0;
-        e1Color2.y = (var71 >> 8 & 255) / 255.0;
-        e1Color2.z = (var71 & 255) / 255.0;
-        e1Color2.w = (var71 >>> 24) / 255.0;
-        this._level.scroller.addChildAt(e1, Const.DP_FOREGROUND);
-        this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e1 });
-        var assetsGameElements8: SpriteLib = Assets.gameElements;
-        if (0 < 0 || !assetsGameElements8.groups.exists("wallEggGib") || (assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "wallEggGib";
-        }
-        var var1139: ((Int) -> Int) = (null == null ? Std.random : null);
-        var71 = (assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length;
-        var71 = var1139(var71);
-        var var1145: Null<Int> = var71;
-        if (var1145 == null) {
-            var1145 = 0;
-        }
-        e11 = new HSprite(assetsGameElements8, "wallEggGib", var1145);
-        if (null != null) {
-            null.addChild(e11);
-        }
-        var e11Pivot3: SpritePivot = e11.pivot;
-        e11Pivot3.centerFactorX = 0.0;
-        e11Pivot3.centerFactorY = 0.0;
-        e11Pivot3.usingFactor = true;
-        e11Pivot3.isUndefined = false;
-        if (null != null) {
-            e11.smooth = null;
-        }
-        e11.blendMode = h2d.BlendMode.None;
-        this._level.lDisp.applyLayerConf(e11, "MainFrontWalls");
-        var e11Pivot4: SpritePivot = e11.pivot;
-        e11Pivot4.centerFactorX = 0.5;
-        e11Pivot4.centerFactorY = 0.1;
-        e11Pivot4.usingFactor = true;
-        e11Pivot4.isUndefined = false;
-        var var1192: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 24.0 / (n - 1);
-        e11.posChanged = true;
-        e11.x = var1192;
-        var var1203: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var1206: Float = Math.random() * 6.0;
-        e11.posChanged = true;
-        e11.y = var1203 + var1206;
-        var var1219: Float = (0.8 + Math.random()) * (Std.random(2) * 2 - 1);
-        e11.posChanged = true;
-        e11.scaleX = var1219;
-        e11.set_visible(false);
-        var e11Color2: h3d.Vector = e11.color;
-        var var1225: Null<Float> = 1.0;
-        if (var1225 == null) {
-            var1225 = 1.0;
-        }
-        var var1234: Int = Std.int(cast(var1225, Float) * 255.0) << 24 | c;
-        e11Color2.x = (var1234 >> 16 & 255) / 255.0;
-        e11Color2.y = (var1234 >> 8 & 255) / 255.0;
-        e11Color2.z = (var1234 & 255) / 255.0;
-        e11Color2.w = (var1234 >>> 24) / 255.0;
-        this._level.scroller.addChildAt(e11, Const.DP_FOREGROUND);
-        this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e11 });
+        {    var assetsGameElements6: SpriteLib = Assets.gameElements;
+            var rpParent3: h2d.Object<Dynamic> = null;
+            var picker:Int->Int = null;
+            var rpFrame3: Int = 0;
+            if (rpFrame3 < 0 || !assetsGameElements6.groups.exists("wallEggGib") || (assetsGameElements6.groups.get("wallEggGib") : LibGroup).frames.length <= rpFrame3) {
+                throw "Unknown group " + "wallEggGib";
+            }
+            var var888: ((Int) -> Int) = (picker == null ? Std.random : picker);
+            var var894: Null<Int> = var888((assetsGameElements6.groups.get("wallEggGib") : LibGroup).frames.length);
+            var rpSmooth3: Null<Bool> = null;
+            if (var894 == null) {
+                var894 = 0;
+            }
+            var e = new HSprite(assetsGameElements6, "wallEggGib", var894);
+            if (rpParent3 != null) {
+                rpParent3.addChild(e);
+            }
+            var ePivot13: SpritePivot = e.pivot;
+            ePivot13.centerFactorX = 0.0;
+            ePivot13.centerFactorY = 0.0;
+            ePivot13.usingFactor = true;
+            ePivot13.isUndefined = false;
+            if (rpSmooth3 != null) {
+                e.smooth = rpSmooth3;
+            }
+            e.blendMode = h2d.BlendMode.None;
+            this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
+            var ePivot14: SpritePivot = e.pivot;
+            ePivot14.centerFactorX = 0.5;
+            ePivot14.centerFactorY = 0.1;
+            ePivot14.usingFactor = true;
+            ePivot14.isUndefined = false;
+            var var932: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 0.0 / (n - 1);
+            e.posChanged = true;
+            e.x = var932;
+            var var942: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var var945: Float = Math.random() * 6.0;
+            e.posChanged = true;
+            e.y = var942 + var945;
+            var var952: Float = (0.8 + Math.random()) * (Std.random(2) * 2 - 1);
+            e.posChanged = true;
+            e.scaleX = var952;
+            e.set_visible(false);
+            var eColor3: h3d.Vector = e.color;
+            var var958: Null<Float> = 1.0;
+            if (var958 == null) {
+                var958 = 1.0;
+            }
+            var var69 = Std.int(cast(var958, Float) * 255.0) << 24 | c;
+            eColor3.x = (var69 >> 16 & 255) / 255.0;
+            eColor3.y = (var69 >> 8 & 255) / 255.0;
+            eColor3.z = (var69 & 255) / 255.0;
+            eColor3.w = (var69 >>> 24) / 255.0;
+            this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);
+            this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e });}
+        {    var assetsGameElements7: SpriteLib = Assets.gameElements;
+            var rpParent2: h2d.Object<Dynamic> = null;
+            var picker:Int->Int = null;
+            var rpFrame2: Int = 0;
+            if (rpFrame2 < 0 || !assetsGameElements7.groups.exists("wallEggGib") || (assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length <= rpFrame2) {
+                throw "Unknown group " + "wallEggGib";
+            }
+            var var1007: ((Int) -> Int) = (picker == null ? Std.random : picker);
+            var var1013: Null<Int> = var1007((assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length);
+            var rpSmooth2: Null<Bool> = null;
+            if (var1013 == null) {
+                var1013 = 0;
+            }
+            var e1 = new HSprite(assetsGameElements7, "wallEggGib", var1013);
+            if (rpParent2 != null) {
+                rpParent2.addChild(e1);
+            }
+            var e1Pivot3: SpritePivot = e1.pivot;
+            e1Pivot3.centerFactorX = 0.0;
+            e1Pivot3.centerFactorY = 0.0;
+            e1Pivot3.usingFactor = true;
+            e1Pivot3.isUndefined = false;
+            if (rpSmooth2 != null) {
+                e1.smooth = rpSmooth2;
+            }
+            e1.blendMode = h2d.BlendMode.None;
+            this._level.lDisp.applyLayerConf(e1, "MainFrontWalls");
+            var e1Pivot4: SpritePivot = e1.pivot;
+            e1Pivot4.centerFactorX = 0.5;
+            e1Pivot4.centerFactorY = 0.1;
+            e1Pivot4.usingFactor = true;
+            e1Pivot4.isUndefined = false;
+            var var1054: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 12.0 / (n - 1);
+            e1.posChanged = true;
+            e1.x = var1054;
+            var var1064: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var var1067: Float = Math.random() * 6.0;
+            e1.posChanged = true;
+            e1.y = var1064 + var1067;
+            var var1076: Float = (0.8 + Math.random()) * (Std.random(2) * 2 - 1);
+            e1.posChanged = true;
+            e1.scaleX = var1076;
+            e1.set_visible(false);
+            var e1Color2: h3d.Vector = e1.color;
+            var var1082: Null<Float> = 1.0;
+            if (var1082 == null) {
+                var1082 = 1.0;
+            }
+            var var71 = Std.int(cast(var1082, Float) * 255.0) << 24 | c;
+            e1Color2.x = (var71 >> 16 & 255) / 255.0;
+            e1Color2.y = (var71 >> 8 & 255) / 255.0;
+            e1Color2.z = (var71 & 255) / 255.0;
+            e1Color2.w = (var71 >>> 24) / 255.0;
+            this._level.scroller.addChildAt(e1, Const.DP_FOREGROUND);
+            this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e1 });}
+        {    var assetsGameElements8: SpriteLib = Assets.gameElements;
+            var rpParent: h2d.Object<Dynamic> = null;
+            var picker:Int->Int = null;
+            var rpFrame: Int = 0;
+            if (rpFrame < 0 || !assetsGameElements8.groups.exists("wallEggGib") || (assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length <= rpFrame) {
+                throw "Unknown group " + "wallEggGib";
+            }
+            var var1139: ((Int) -> Int) = (picker == null ? Std.random : picker);
+            var var1145: Null<Int> = var1139((assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length);
+            var rpSmooth: Null<Bool> = null;
+            if (var1145 == null) {
+                var1145 = 0;
+            }
+            var e11 = new HSprite(assetsGameElements8, "wallEggGib", var1145);
+            if (rpParent != null) {
+                rpParent.addChild(e11);
+            }
+            var e11Pivot3: SpritePivot = e11.pivot;
+            e11Pivot3.centerFactorX = 0.0;
+            e11Pivot3.centerFactorY = 0.0;
+            e11Pivot3.usingFactor = true;
+            e11Pivot3.isUndefined = false;
+            if (rpSmooth != null) {
+                e11.smooth = rpSmooth;
+            }
+            e11.blendMode = h2d.BlendMode.None;
+            this._level.lDisp.applyLayerConf(e11, "MainFrontWalls");
+            var e11Pivot4: SpritePivot = e11.pivot;
+            e11Pivot4.centerFactorX = 0.5;
+            e11Pivot4.centerFactorY = 0.1;
+            e11Pivot4.usingFactor = true;
+            e11Pivot4.isUndefined = false;
+            var var1192: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 24.0 / (n - 1);
+            e11.posChanged = true;
+            e11.x = var1192;
+            var var1203: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var var1206: Float = Math.random() * 6.0;
+            e11.posChanged = true;
+            e11.y = var1203 + var1206;
+            var var1219: Float = (0.8 + Math.random()) * (Std.random(2) * 2 - 1);
+            e11.posChanged = true;
+            e11.scaleX = var1219;
+            e11.set_visible(false);
+            var e11Color2: h3d.Vector = e11.color;
+            var var1225: Null<Float> = 1.0;
+            if (var1225 == null) {
+                var1225 = 1.0;
+            }
+            var var1234: Int = Std.int(cast(var1225, Float) * 255.0) << 24 | c;
+            e11Color2.x = (var1234 >> 16 & 255) / 255.0;
+            e11Color2.y = (var1234 >> 8 & 255) / 255.0;
+            e11Color2.z = (var1234 & 255) / 255.0;
+            e11Color2.w = (var1234 >>> 24) / 255.0;
+            this._level.scroller.addChildAt(e11, Const.DP_FOREGROUND);
+            this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e11 });}
     }
 
     public override function setDepth(layer: Int): Void {

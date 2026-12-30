@@ -87,38 +87,14 @@ class DebugScrollingGraph extends h2d.Drawable {
 
     public function setVertex(vertexNumber: Int, x: Float, y: Float, r: Float, g: Float, b: Float, a: Float): Void {
         var i: Int = vertexNumber * 8;
-        var fbuf2: Array<Single> = this.fbuf;
-        var var16: Int = i;
-        i++;
-        fbuf2[var16] = x;
-        var fbuf3: Array<Single> = this.fbuf;
-        var var18: Int = i;
-        i++;
-        fbuf3[var18] = y;
-        var fbuf4: Array<Single> = this.fbuf;
-        var var24: Int = i;
-        i++;
-        fbuf4[var24] = (0 : Single);
-        var fbuf5: Array<Single> = this.fbuf;
-        var var31: Int = i;
-        i++;
-        fbuf5[var31] = (0 : Single);
-        var fbuf6: Array<Single> = this.fbuf;
-        var var38: Int = i;
-        i++;
-        fbuf6[var38] = r;
-        var fbuf7: Array<Single> = this.fbuf;
-        var var44: Int = i;
-        i++;
-        fbuf7[var44] = g;
-        var fbuf8: Array<Single> = this.fbuf;
-        var var50: Int = i;
-        i++;
-        fbuf8[var50] = b;
-        var fbuf9: Array<Single> = this.fbuf;
-        var var56: Int = i;
-        i++;
-        fbuf9[var56] = a;
+        @:privateAccess (cast this.fbuf : hl.types.ArrayBytes<Single>).bytes[i++] = x;
+        @:privateAccess (cast this.fbuf : hl.types.ArrayBytes<Single>).bytes[i++] = y;
+        @:privateAccess (cast this.fbuf : hl.types.ArrayBytes<Single>).bytes[i++] = (0 : Single);
+        @:privateAccess (cast this.fbuf : hl.types.ArrayBytes<Single>).bytes[i++] = (0 : Single);
+        @:privateAccess (cast this.fbuf : hl.types.ArrayBytes<Single>).bytes[i++] = r;
+        @:privateAccess (cast this.fbuf : hl.types.ArrayBytes<Single>).bytes[i++] = g;
+        @:privateAccess (cast this.fbuf : hl.types.ArrayBytes<Single>).bytes[i++] = b;
+        @:privateAccess (cast this.fbuf : hl.types.ArrayBytes<Single>).bytes[i++] = a;
     }
 
     public function setQuad(quadNumber: Int, x: Float, y: Float, w: Float, h: Float, r: Float, g: Float, b: Float): Void {

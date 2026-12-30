@@ -233,676 +233,18 @@ class HeadSelector extends GridSelector {
     public override function updateRightFlow(): Void {
         var var13: { var head: tool.HeroHead; var id: String; };
         var var353: { var head: tool.HeroHead; var id: String; };
-        var nameText2: Text;
         var var383: { var head: tool.HeroHead; var id: String; };
-        var fromItem2: tool.InventItem;
-        var var397: String;
-        var langT: GetText;
-        var kind2: tool.InventItemKind;
-        var onlyName: String;
-        var var404: String;
-        var var25: String;
-        var onlyName2: String;
-        var var412: String;
-        var onlyName3: String;
-        var var421: String;
-        var onlyName4: String;
-        var var430: String;
-        var onlyName5: String;
-        var var440: String;
-        var onlyName6: String;
-        var var449: String;
-        var onlyName7: String;
-        var var458: String;
-        var onlyName8: String;
-        var var467: String;
-        var onlyName9: String;
-        var var476: String;
-        var onlyName10: String;
-        var var485: String;
-        var onlyName11: String;
-        var var494: String;
-        var onlyName12: String;
-        var var503: String;
-        var langT2: GetText;
-        var kind3: tool.InventItemKind;
-        var onlyName13: String;
-        var var522: String;
-        var var26: String;
-        var onlyName14: String;
-        var var530: String;
-        var onlyName15: String;
-        var var539: String;
-        var onlyName16: String;
-        var var548: String;
-        var onlyName17: String;
-        var var558: String;
-        var onlyName18: String;
-        var var567: String;
-        var onlyName19: String;
-        var var576: String;
-        var onlyName20: String;
-        var var585: String;
-        var onlyName21: String;
-        var var594: String;
-        var onlyName22: String;
-        var var603: String;
-        var onlyName23: String;
-        var var612: String;
-        var onlyName24: String;
-        var var621: String;
-        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind4: tool.InventItemKind;
-        var var58: Bool;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind5: tool.InventItemKind;
-        var tier12: String;
-        var langT3: GetText;
-        var kind6: tool.InventItemKind;
-        var onlyName25: String;
-        var var682: String;
-        var var27: String;
-        var onlyName26: String;
-        var var690: String;
-        var onlyName27: String;
-        var var699: String;
-        var onlyName28: String;
-        var var708: String;
-        var onlyName29: String;
-        var var718: String;
-        var onlyName30: String;
-        var var727: String;
-        var onlyName31: String;
-        var var736: String;
-        var onlyName32: String;
-        var var745: String;
-        var onlyName33: String;
-        var var754: String;
-        var onlyName34: String;
-        var var763: String;
-        var onlyName35: String;
-        var var772: String;
-        var onlyName36: String;
-        var var781: String;
-        var langT4: GetText;
-        var kind7: tool.InventItemKind;
-        var onlyName37: String;
-        var var800: String;
-        var onlyName38: String;
-        var var809: String;
-        var onlyName39: String;
-        var var818: String;
-        var onlyName40: String;
-        var var827: String;
-        var onlyName41: String;
-        var var837: String;
-        var onlyName42: String;
-        var var846: String;
-        var onlyName43: String;
-        var var855: String;
-        var onlyName44: String;
-        var var864: String;
-        var onlyName45: String;
-        var var873: String;
-        var onlyName46: String;
-        var var882: String;
-        var onlyName47: String;
-        var var891: String;
-        var onlyName48: String;
-        var var900: String;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind8: tool.InventItemKind;
-        var var85: Bool;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind9: tool.InventItemKind;
-        var langT5: GetText;
-        var kind10: tool.InventItemKind;
-        var onlyName49: String;
-        var var967: String;
-        var onlyName50: String;
-        var var976: String;
-        var onlyName51: String;
-        var var985: String;
-        var onlyName52: String;
-        var var994: String;
-        var onlyName53: String;
-        var var1004: String;
-        var onlyName54: String;
-        var var1013: String;
-        var onlyName55: String;
-        var var1022: String;
-        var onlyName56: String;
-        var var1031: String;
-        var onlyName57: String;
-        var var1040: String;
-        var onlyName58: String;
-        var var1049: String;
-        var onlyName59: String;
-        var var1058: String;
-        var onlyName60: String;
-        var var1067: String;
-        var langT6: GetText;
-        var kind11: tool.InventItemKind;
-        var onlyName61: String;
-        var var1086: String;
-        var onlyName62: String;
-        var var1095: String;
-        var onlyName63: String;
-        var var1104: String;
-        var onlyName64: String;
-        var var1113: String;
-        var onlyName65: String;
-        var var1123: String;
-        var onlyName66: String;
-        var var1132: String;
-        var onlyName67: String;
-        var var1141: String;
-        var onlyName68: String;
-        var var1150: String;
-        var onlyName69: String;
-        var var1159: String;
-        var onlyName70: String;
-        var var1168: String;
-        var onlyName71: String;
-        var var1177: String;
-        var onlyName72: String;
-        var var1186: String;
-        var langT7: GetText;
-        var kind12: tool.InventItemKind;
-        var onlyName73: String;
-        var var1205: String;
-        var onlyName74: String;
-        var var1214: String;
-        var onlyName75: String;
-        var var1223: String;
-        var onlyName76: String;
-        var var1232: String;
-        var onlyName77: String;
-        var var1242: String;
-        var onlyName78: String;
-        var var1251: String;
-        var onlyName79: String;
-        var var1260: String;
-        var onlyName80: String;
-        var var1269: String;
-        var onlyName81: String;
-        var var1278: String;
-        var onlyName82: String;
-        var var1287: String;
-        var onlyName83: String;
-        var var1296: String;
-        var onlyName84: String;
-        var var1305: String;
-        var kind13: tool.InventItemKind;
-        var onlyName85: String;
-        var var1321: String;
-        var onlyName86: String;
-        var var1330: String;
-        var onlyName87: String;
-        var var1339: String;
-        var onlyName88: String;
-        var var1348: String;
-        var onlyName89: String;
-        var var1358: String;
-        var onlyName90: String;
-        var var1367: String;
-        var onlyName91: String;
-        var var1376: String;
-        var onlyName92: String;
-        var var1385: String;
-        var onlyName93: String;
-        var var1394: String;
-        var onlyName94: String;
-        var var1403: String;
-        var onlyName95: String;
-        var var1412: String;
-        var onlyName96: String;
-        var var1421: String;
-        var langT8: GetText;
-        var kind14: tool.InventItemKind;
-        var onlyName97: String;
-        var var1435: String;
-        var onlyName98: String;
-        var var1444: String;
-        var onlyName99: String;
-        var var1453: String;
-        var onlyName100: String;
-        var var1462: String;
-        var onlyName101: String;
-        var var1472: String;
-        var onlyName102: String;
-        var var1481: String;
-        var onlyName103: String;
-        var var1490: String;
-        var onlyName104: String;
-        var var1499: String;
-        var onlyName105: String;
-        var var1508: String;
-        var onlyName106: String;
-        var var1517: String;
-        var onlyName107: String;
-        var var1526: String;
-        var onlyName108: String;
-        var var1535: String;
-        var langT9: GetText;
-        var kind15: tool.InventItemKind;
-        var onlyName109: String;
-        var var1554: String;
-        var onlyName110: String;
-        var var1563: String;
-        var onlyName111: String;
-        var var1572: String;
-        var onlyName112: String;
-        var var1581: String;
-        var onlyName113: String;
-        var var1591: String;
-        var onlyName114: String;
-        var var1600: String;
-        var onlyName115: String;
-        var var1609: String;
-        var onlyName116: String;
-        var var1618: String;
-        var onlyName117: String;
-        var var1627: String;
-        var onlyName118: String;
-        var var1636: String;
-        var onlyName119: String;
-        var var1645: String;
-        var onlyName120: String;
-        var var1654: String;
-        var langT10: GetText;
-        var kind16: tool.InventItemKind;
-        var onlyName121: String;
-        var var1673: String;
-        var onlyName122: String;
-        var var1682: String;
-        var onlyName123: String;
-        var var1691: String;
-        var onlyName124: String;
-        var var1700: String;
-        var onlyName125: String;
-        var var1710: String;
-        var onlyName126: String;
-        var var1719: String;
-        var onlyName127: String;
-        var var1728: String;
-        var onlyName128: String;
-        var var1737: String;
-        var onlyName129: String;
-        var var1746: String;
-        var onlyName130: String;
-        var var1755: String;
-        var onlyName131: String;
-        var var1764: String;
-        var onlyName132: String;
-        var var1773: String;
-        var kind17: tool.InventItemKind;
-        var onlyName133: String;
-        var var1789: String;
-        var onlyName134: String;
-        var var1798: String;
-        var onlyName135: String;
-        var var1807: String;
-        var onlyName136: String;
-        var var1816: String;
-        var onlyName137: String;
-        var var1826: String;
-        var onlyName138: String;
-        var var1835: String;
-        var onlyName139: String;
-        var var1844: String;
-        var onlyName140: String;
-        var var1853: String;
-        var onlyName141: String;
-        var var1862: String;
-        var onlyName142: String;
-        var var1871: String;
-        var onlyName143: String;
-        var var1880: String;
-        var onlyName144: String;
-        var var1889: String;
         var var1905: { var head: tool.HeroHead; var id: String; };
         var heroSkin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; };
-        var nameText3: Text;
         var var1928: { var head: tool.HeroHead; var id: String; };
-        var fromItem3: tool.InventItem;
-        var var1942: String;
-        var langT11: GetText;
-        var kind18: tool.InventItemKind;
-        var onlyName145: String;
-        var var1953: String;
-        var onlyName146: String;
-        var var1962: String;
-        var onlyName147: String;
-        var var1971: String;
-        var onlyName148: String;
-        var var1980: String;
-        var onlyName149: String;
-        var var1990: String;
-        var onlyName150: String;
-        var var1999: String;
-        var onlyName151: String;
-        var var2008: String;
-        var onlyName152: String;
-        var var2017: String;
-        var onlyName153: String;
-        var var2026: String;
-        var onlyName154: String;
-        var var2035: String;
-        var onlyName155: String;
-        var var2044: String;
-        var onlyName156: String;
-        var var2053: String;
-        var langT12: GetText;
-        var kind19: tool.InventItemKind;
-        var onlyName157: String;
-        var var2072: String;
-        var onlyName158: String;
-        var var2081: String;
-        var onlyName159: String;
-        var var2090: String;
-        var onlyName160: String;
-        var var2099: String;
-        var onlyName161: String;
-        var var2109: String;
-        var onlyName162: String;
-        var var2118: String;
-        var onlyName163: String;
-        var var2127: String;
-        var onlyName164: String;
-        var var2136: String;
-        var onlyName165: String;
-        var var2145: String;
-        var onlyName166: String;
-        var var2154: String;
-        var onlyName167: String;
-        var var2163: String;
-        var onlyName168: String;
-        var var2172: String;
-        var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind20: tool.InventItemKind;
-        var var210: Bool;
-        var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind21: tool.InventItemKind;
-        var tier13: String;
-        var langT13: GetText;
-        var kind22: tool.InventItemKind;
-        var onlyName169: String;
-        var var2237: String;
-        var onlyName170: String;
-        var var2246: String;
-        var onlyName171: String;
-        var var2255: String;
-        var onlyName172: String;
-        var var2264: String;
-        var onlyName173: String;
-        var var2274: String;
-        var onlyName174: String;
-        var var2283: String;
-        var onlyName175: String;
-        var var2292: String;
-        var onlyName176: String;
-        var var2301: String;
-        var onlyName177: String;
-        var var2310: String;
-        var onlyName178: String;
-        var var2319: String;
-        var onlyName179: String;
-        var var2328: String;
-        var onlyName180: String;
-        var var2337: String;
-        var langT14: GetText;
-        var kind23: tool.InventItemKind;
-        var onlyName181: String;
-        var var2356: String;
-        var onlyName182: String;
-        var var2365: String;
-        var onlyName183: String;
-        var var2374: String;
-        var onlyName184: String;
-        var var2383: String;
-        var onlyName185: String;
-        var var2393: String;
-        var onlyName186: String;
-        var var2402: String;
-        var onlyName187: String;
-        var var2411: String;
-        var onlyName188: String;
-        var var2420: String;
-        var onlyName189: String;
-        var var2429: String;
-        var onlyName190: String;
-        var var2438: String;
-        var onlyName191: String;
-        var var2447: String;
-        var onlyName192: String;
-        var var2456: String;
-        var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind24: tool.InventItemKind;
-        var var236: Bool;
-        var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var kind25: tool.InventItemKind;
-        var langT15: GetText;
-        var kind26: tool.InventItemKind;
-        var onlyName193: String;
-        var var2523: String;
-        var onlyName194: String;
-        var var2532: String;
-        var onlyName195: String;
-        var var2541: String;
-        var onlyName196: String;
-        var var2550: String;
-        var onlyName197: String;
-        var var2560: String;
-        var onlyName198: String;
-        var var2569: String;
-        var onlyName199: String;
-        var var2578: String;
-        var onlyName200: String;
-        var var2587: String;
-        var onlyName201: String;
-        var var2596: String;
-        var onlyName202: String;
-        var var2605: String;
-        var onlyName203: String;
-        var var2614: String;
-        var onlyName204: String;
-        var var2623: String;
-        var langT16: GetText;
-        var kind27: tool.InventItemKind;
-        var onlyName205: String;
-        var var2642: String;
-        var onlyName206: String;
-        var var2651: String;
-        var onlyName207: String;
-        var var2660: String;
-        var onlyName208: String;
-        var var2669: String;
-        var onlyName209: String;
-        var var2679: String;
-        var onlyName210: String;
-        var var2688: String;
-        var onlyName211: String;
-        var var2697: String;
-        var onlyName212: String;
-        var var2706: String;
-        var onlyName213: String;
-        var var2715: String;
-        var onlyName214: String;
-        var var2724: String;
-        var onlyName215: String;
-        var var2733: String;
-        var onlyName216: String;
-        var var2742: String;
-        var langT17: GetText;
-        var kind28: tool.InventItemKind;
-        var onlyName217: String;
-        var var2761: String;
-        var onlyName218: String;
-        var var2770: String;
-        var onlyName219: String;
-        var var2779: String;
-        var onlyName220: String;
-        var var2788: String;
-        var onlyName221: String;
-        var var2798: String;
-        var onlyName222: String;
-        var var2807: String;
-        var onlyName223: String;
-        var var2816: String;
-        var onlyName224: String;
-        var var2825: String;
-        var onlyName225: String;
-        var var2834: String;
-        var onlyName226: String;
-        var var2843: String;
-        var onlyName227: String;
-        var var2852: String;
-        var onlyName228: String;
-        var var2861: String;
-        var kind29: tool.InventItemKind;
-        var onlyName229: String;
-        var var2877: String;
-        var onlyName230: String;
-        var var2886: String;
-        var onlyName231: String;
-        var var2895: String;
-        var onlyName232: String;
-        var var2904: String;
-        var onlyName233: String;
-        var var2914: String;
-        var onlyName234: String;
-        var var2923: String;
-        var onlyName235: String;
-        var var2932: String;
-        var onlyName236: String;
-        var var2941: String;
-        var onlyName237: String;
-        var var2950: String;
-        var onlyName238: String;
-        var var2959: String;
-        var onlyName239: String;
-        var var2968: String;
-        var onlyName240: String;
-        var var2977: String;
-        var langT18: GetText;
-        var kind30: tool.InventItemKind;
-        var onlyName241: String;
-        var var2991: String;
-        var onlyName242: String;
-        var var3000: String;
-        var onlyName243: String;
-        var var3009: String;
-        var onlyName244: String;
-        var var3018: String;
-        var onlyName245: String;
-        var var3028: String;
-        var onlyName246: String;
-        var var3037: String;
-        var onlyName247: String;
-        var var3046: String;
-        var onlyName248: String;
-        var var3055: String;
-        var onlyName249: String;
-        var var3064: String;
-        var onlyName250: String;
-        var var3073: String;
-        var onlyName251: String;
-        var var3082: String;
-        var onlyName252: String;
-        var var3091: String;
-        var langT19: GetText;
-        var kind31: tool.InventItemKind;
-        var onlyName253: String;
-        var var3110: String;
-        var onlyName254: String;
-        var var3119: String;
-        var onlyName255: String;
-        var var3128: String;
-        var onlyName256: String;
-        var var3137: String;
-        var onlyName257: String;
-        var var3147: String;
-        var onlyName258: String;
-        var var3156: String;
-        var onlyName259: String;
-        var var3165: String;
-        var onlyName260: String;
-        var var3174: String;
-        var onlyName261: String;
-        var var3183: String;
-        var onlyName262: String;
-        var var3192: String;
-        var onlyName263: String;
-        var var3201: String;
-        var onlyName264: String;
-        var var3210: String;
-        var langT20: GetText;
-        var kind32: tool.InventItemKind;
-        var onlyName265: String;
-        var var3229: String;
-        var onlyName266: String;
-        var var3238: String;
-        var onlyName267: String;
-        var var3247: String;
-        var onlyName268: String;
-        var var3256: String;
-        var onlyName269: String;
-        var var3266: String;
-        var onlyName270: String;
-        var var3275: String;
-        var onlyName271: String;
-        var var3284: String;
-        var onlyName272: String;
-        var var3293: String;
-        var onlyName273: String;
-        var var3302: String;
-        var onlyName274: String;
-        var var3311: String;
-        var onlyName275: String;
-        var var3320: String;
-        var onlyName276: String;
-        var var3329: String;
-        var kind33: tool.InventItemKind;
-        var onlyName277: String;
-        var var3345: String;
-        var onlyName278: String;
-        var var3354: String;
-        var onlyName279: String;
-        var var3363: String;
-        var onlyName280: String;
-        var var3372: String;
-        var onlyName281: String;
-        var var3382: String;
-        var onlyName282: String;
-        var var3391: String;
-        var onlyName283: String;
-        var var3400: String;
-        var onlyName284: String;
-        var var3409: String;
-        var onlyName285: String;
-        var var3418: String;
-        var onlyName286: String;
-        var var3427: String;
-        var onlyName287: String;
-        var var3436: String;
-        var onlyName288: String;
-        var var3445: String;
-        var descText2: Text;
         var var3453: { var head: tool.HeroHead; var id: String; };
-        var hintText3: Text;
         var var3470: { var head: tool.HeroHead; var id: String; };
         var var3488: { var head: tool.HeroHead; var id: String; };
         if (this.isEntryLocked(super.getEntryAt(this.curX, this.curY).i)) {
             this.nameText.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ", null));
-            this.descText.set_text("???");
-            var hintText2: Text = this.hintText;
-            if (super.getEntryAt(this.curX, this.curY) == null) {
-                var13 = null;
-            } else {
-                var13 = this.heads[super.getEntryAt(this.curX, this.curY).i];
-            }
-            hintText2.set_text(tool.InventItem.fromItem(var13.id, null).getGameplayDesc(null));
+            var unknown = "???";
+            this.descText.set_text(unknown);
+            this.hintText.set_text(tool.InventItem.fromItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]).id, null).getGameplayDesc(null));
             if (super.getEntryAt(this.curX, this.curY) == null) {
                 var353 = null;
             } else {
@@ -912,229 +254,257 @@ class HeadSelector extends GridSelector {
             this.lockedSprite.get_anim().stopWithoutStateAnims(null, 0);
             this.lockedSprite.set_visible(!this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i));
         } else {
+            var var25: String;
+            var var26: String;
+            var var27: String;
             if (this.isEntryIncompatible(super.getEntryAt(this.curX, this.curY).i)) {
-                nameText2 = this.nameText;
+                var nameText2: Text = this.nameText;
                 if (super.getEntryAt(this.curX, this.curY) == null) {
                     var383 = null;
                 } else {
                     var383 = this.heads[super.getEntryAt(this.curX, this.curY).i];
                 }
-                fromItem2 = tool.InventItem.fromItem(var383.id, null);
-                var397 = "Legendary";
+                var fromItem2: tool.InventItem = tool.InventItem.fromItem(var383.id, null);
+                var tier:String = null;
+                var rpShortName = false;
+                var var397: String;
                 if (fromItem2.hasAffix("Legendary")) {
-                    langT = Lang.t;
-                    kind2 = fromItem2.kind;
+                    var langT: GetText = Lang.t;
+                    var kind2: tool.InventItemKind = fromItem2.kind;
                     switch (kind2) {
                         case Weapon(_):
-                            onlyName = fromItem2.getOnlyName(false);
+                            var onlyName: String = fromItem2.getOnlyName(rpShortName);
                             if (fromItem2.hasLevels()) {
-                                var404 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                var25 = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
-                                var404 = "";
+                                var25 = "";
                             }
-                            var25 = (onlyName : LocaleString).add(var404);
+                            var25 = (onlyName : LocaleString).add(var25);
                         case Active(_):
-                            onlyName2 = fromItem2.getOnlyName(false);
+                            var onlyName2: String = fromItem2.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem2.hasLevels()) {
-                                var412 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
-                                var412 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName2 : LocaleString).add(var412);
+                            var25 = (onlyName2 : LocaleString).add(suffixText);
                         case Talisman(_):
-                            onlyName3 = fromItem2.getOnlyName(false);
+                            var onlyName3: String = fromItem2.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem2.hasLevels()) {
-                                var421 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
-                                var421 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName3 : LocaleString).add(var421);
+                            var25 = (onlyName3 : LocaleString).add(suffixText);
                         case BagItem(_):
-                            onlyName4 = fromItem2.getOnlyName(false);
+                            var onlyName4: String = fromItem2.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem2.hasLevels()) {
-                                var430 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
-                                var430 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName4 : LocaleString).add(var430);
+                            var25 = (onlyName4 : LocaleString).add(suffixText);
                         case __D_Passive:
                             var25 = "";
                         case Consumable(_):
-                            onlyName5 = fromItem2.getOnlyName(false);
+                            var onlyName5: String = fromItem2.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem2.hasLevels()) {
-                                var440 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
-                                var440 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName5 : LocaleString).add(var440);
+                            var25 = (onlyName5 : LocaleString).add(suffixText);
                         case PreciousLoot(_):
-                            onlyName6 = fromItem2.getOnlyName(false);
+                            var onlyName6: String = fromItem2.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem2.hasLevels()) {
-                                var449 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
-                                var449 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName6 : LocaleString).add(var449);
+                            var25 = (onlyName6 : LocaleString).add(suffixText);
                         case Meta(_):
-                            onlyName7 = fromItem2.getOnlyName(false);
+                            var onlyName7: String = fromItem2.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem2.hasLevels()) {
-                                var458 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
-                                var458 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName7 : LocaleString).add(var458);
+                            var25 = (onlyName7 : LocaleString).add(suffixText);
                         case Perk(_):
-                            onlyName8 = fromItem2.getOnlyName(false);
+                            var onlyName8: String = fromItem2.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem2.hasLevels()) {
-                                var467 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
-                                var467 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName8 : LocaleString).add(var467);
+                            var25 = (onlyName8 : LocaleString).add(suffixText);
                         case Skin(_):
-                            onlyName9 = fromItem2.getOnlyName(false);
+                            var onlyName9: String = fromItem2.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem2.hasLevels()) {
-                                var476 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
-                                var476 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName9 : LocaleString).add(var476);
+                            var25 = (onlyName9 : LocaleString).add(suffixText);
                         case Head(_):
-                            onlyName10 = fromItem2.getOnlyName(false);
+                            var onlyName10: String = fromItem2.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem2.hasLevels()) {
-                                var485 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
-                                var485 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName10 : LocaleString).add(var485);
+                            var25 = (onlyName10 : LocaleString).add(suffixText);
                         case Aspect(_):
-                            onlyName11 = fromItem2.getOnlyName(false);
+                            var onlyName11: String = fromItem2.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem2.hasLevels()) {
-                                var494 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
-                                var494 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName11 : LocaleString).add(var494);
+                            var25 = (onlyName11 : LocaleString).add(suffixText);
                         case BossRushStatueUnlock(_):
-                            onlyName12 = fromItem2.getOnlyName(false);
+                            var onlyName12: String = fromItem2.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem2.hasLevels()) {
-                                var503 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                             } else {
-                                var503 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName12 : LocaleString).add(var503);
+                            var25 = (onlyName12 : LocaleString).add(suffixText);
                     }
                     var397 = langT.untranslated("{" + var25 + "@LE}");
                 } else {
                     if (fromItem2.hasAffix("Colorless")) {
-                        langT2 = Lang.t;
-                        kind3 = fromItem2.kind;
+                        var langT2: GetText = Lang.t;
+                        var kind3: tool.InventItemKind = fromItem2.kind;
                         switch (kind3) {
                             case Weapon(_):
-                                onlyName13 = fromItem2.getOnlyName(false);
+                                var onlyName13: String = fromItem2.getOnlyName(rpShortName);
                                 if (fromItem2.hasLevels()) {
-                                    var522 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    var26 = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    var522 = "";
+                                    var26 = "";
                                 }
-                                var26 = (onlyName13 : LocaleString).add(var522);
+                                var26 = (onlyName13 : LocaleString).add(var26);
                             case Active(_):
-                                onlyName14 = fromItem2.getOnlyName(false);
+                                var onlyName14: String = fromItem2.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem2.hasLevels()) {
-                                    var530 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    var530 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName14 : LocaleString).add(var530);
+                                var26 = (onlyName14 : LocaleString).add(suffixText);
                             case Talisman(_):
-                                onlyName15 = fromItem2.getOnlyName(false);
+                                var onlyName15: String = fromItem2.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem2.hasLevels()) {
-                                    var539 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    var539 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName15 : LocaleString).add(var539);
+                                var26 = (onlyName15 : LocaleString).add(suffixText);
                             case BagItem(_):
-                                onlyName16 = fromItem2.getOnlyName(false);
+                                var onlyName16: String = fromItem2.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem2.hasLevels()) {
-                                    var548 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    var548 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName16 : LocaleString).add(var548);
+                                var26 = (onlyName16 : LocaleString).add(suffixText);
                             case __D_Passive:
                                 var26 = "";
                             case Consumable(_):
-                                onlyName17 = fromItem2.getOnlyName(false);
+                                var onlyName17: String = fromItem2.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem2.hasLevels()) {
-                                    var558 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    var558 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName17 : LocaleString).add(var558);
+                                var26 = (onlyName17 : LocaleString).add(suffixText);
                             case PreciousLoot(_):
-                                onlyName18 = fromItem2.getOnlyName(false);
+                                var onlyName18: String = fromItem2.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem2.hasLevels()) {
-                                    var567 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    var567 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName18 : LocaleString).add(var567);
+                                var26 = (onlyName18 : LocaleString).add(suffixText);
                             case Meta(_):
-                                onlyName19 = fromItem2.getOnlyName(false);
+                                var onlyName19: String = fromItem2.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem2.hasLevels()) {
-                                    var576 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    var576 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName19 : LocaleString).add(var576);
+                                var26 = (onlyName19 : LocaleString).add(suffixText);
                             case Perk(_):
-                                onlyName20 = fromItem2.getOnlyName(false);
+                                var onlyName20: String = fromItem2.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem2.hasLevels()) {
-                                    var585 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    var585 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName20 : LocaleString).add(var585);
+                                var26 = (onlyName20 : LocaleString).add(suffixText);
                             case Skin(_):
-                                onlyName21 = fromItem2.getOnlyName(false);
+                                var onlyName21: String = fromItem2.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem2.hasLevels()) {
-                                    var594 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    var594 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName21 : LocaleString).add(var594);
+                                var26 = (onlyName21 : LocaleString).add(suffixText);
                             case Head(_):
-                                onlyName22 = fromItem2.getOnlyName(false);
+                                var onlyName22: String = fromItem2.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem2.hasLevels()) {
-                                    var603 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    var603 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName22 : LocaleString).add(var603);
+                                var26 = (onlyName22 : LocaleString).add(suffixText);
                             case Aspect(_):
-                                onlyName23 = fromItem2.getOnlyName(false);
+                                var onlyName23: String = fromItem2.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem2.hasLevels()) {
-                                    var612 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    var612 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName23 : LocaleString).add(var612);
+                                var26 = (onlyName23 : LocaleString).add(suffixText);
                             case BossRushStatueUnlock(_):
-                                onlyName24 = fromItem2.getOnlyName(false);
+                                var onlyName24: String = fromItem2.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem2.hasLevels()) {
-                                    var621 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                 } else {
-                                    var621 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName24 : LocaleString).add(var621);
+                                var26 = (onlyName24 : LocaleString).add(suffixText);
                         }
                         var397 = langT2.untranslated("{" + var26 + "@CL}");
                     } else {
-                        if (null == null) {
+                        var var58: Bool;
+                        if (tier == null) {
                             if (fromItem2._itemData == null) {
-                                dataItem = Data.item;
-                                kind4 = fromItem2.kind;
+                                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                var kind4: tool.InventItemKind = fromItem2.kind;
                                 switch (kind4) {
                                     case Weapon(var631):
                                         var26 = var631;
@@ -1177,14 +547,14 @@ class HeadSelector extends GridSelector {
                                 }
                                 fromItem2._itemData = dataItem.byId.get(var25);
                             }
-                            var58 = fromItem2._itemData.tier1 != null;
+                            var58 = fromItem2._itemData.tier1 != (var25 = null);
                         } else {
                             var58 = false;
                         }
                         if (var58) {
                             if (fromItem2._itemData == null) {
-                                dataItem2 = Data.item;
-                                kind5 = fromItem2.kind;
+                                var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                var kind5: tool.InventItemKind = fromItem2.kind;
                                 switch (kind5) {
                                     case Weapon(var653):
                                         var26 = var653;
@@ -1227,221 +597,245 @@ class HeadSelector extends GridSelector {
                                 }
                                 fromItem2._itemData = dataItem2.byId.get(var25);
                             }
-                            tier12 = fromItem2._itemData.tier1;
+                            var tier12: String = fromItem2._itemData.tier1;
+                            var deepShort = false;
                             if (fromItem2.hasAffix("Legendary")) {
-                                langT3 = Lang.t;
-                                kind6 = fromItem2.kind;
+                                var langT3: GetText = Lang.t;
+                                var kind6: tool.InventItemKind = fromItem2.kind;
                                 switch (kind6) {
                                     case Weapon(_):
-                                        onlyName25 = fromItem2.getOnlyName(false);
+                                        var onlyName25: String = fromItem2.getOnlyName(deepShort);
                                         if (fromItem2.hasLevels()) {
-                                            var682 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            var27 = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var682 = "";
+                                            var27 = "";
                                         }
-                                        var27 = (onlyName25 : LocaleString).add(var682);
+                                        var27 = (onlyName25 : LocaleString).add(var27);
                                     case Active(_):
-                                        onlyName26 = fromItem2.getOnlyName(false);
+                                        var onlyName26: String = fromItem2.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var690 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var690 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName26 : LocaleString).add(var690);
+                                        var27 = (onlyName26 : LocaleString).add(suffixText);
                                     case Talisman(_):
-                                        onlyName27 = fromItem2.getOnlyName(false);
+                                        var onlyName27: String = fromItem2.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var699 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var699 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName27 : LocaleString).add(var699);
+                                        var27 = (onlyName27 : LocaleString).add(suffixText);
                                     case BagItem(_):
-                                        onlyName28 = fromItem2.getOnlyName(false);
+                                        var onlyName28: String = fromItem2.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var708 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var708 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName28 : LocaleString).add(var708);
+                                        var27 = (onlyName28 : LocaleString).add(suffixText);
                                     case __D_Passive:
                                         var27 = "";
                                     case Consumable(_):
-                                        onlyName29 = fromItem2.getOnlyName(false);
+                                        var onlyName29: String = fromItem2.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var718 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var718 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName29 : LocaleString).add(var718);
+                                        var27 = (onlyName29 : LocaleString).add(suffixText);
                                     case PreciousLoot(_):
-                                        onlyName30 = fromItem2.getOnlyName(false);
+                                        var onlyName30: String = fromItem2.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var727 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var727 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName30 : LocaleString).add(var727);
+                                        var27 = (onlyName30 : LocaleString).add(suffixText);
                                     case Meta(_):
-                                        onlyName31 = fromItem2.getOnlyName(false);
+                                        var onlyName31: String = fromItem2.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var736 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var736 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName31 : LocaleString).add(var736);
+                                        var27 = (onlyName31 : LocaleString).add(suffixText);
                                     case Perk(_):
-                                        onlyName32 = fromItem2.getOnlyName(false);
+                                        var onlyName32: String = fromItem2.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var745 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var745 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName32 : LocaleString).add(var745);
+                                        var27 = (onlyName32 : LocaleString).add(suffixText);
                                     case Skin(_):
-                                        onlyName33 = fromItem2.getOnlyName(false);
+                                        var onlyName33: String = fromItem2.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var754 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var754 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName33 : LocaleString).add(var754);
+                                        var27 = (onlyName33 : LocaleString).add(suffixText);
                                     case Head(_):
-                                        onlyName34 = fromItem2.getOnlyName(false);
+                                        var onlyName34: String = fromItem2.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var763 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var763 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName34 : LocaleString).add(var763);
+                                        var27 = (onlyName34 : LocaleString).add(suffixText);
                                     case Aspect(_):
-                                        onlyName35 = fromItem2.getOnlyName(false);
+                                        var onlyName35: String = fromItem2.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var772 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var772 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName35 : LocaleString).add(var772);
+                                        var27 = (onlyName35 : LocaleString).add(suffixText);
                                     case BossRushStatueUnlock(_):
-                                        onlyName36 = fromItem2.getOnlyName(false);
+                                        var onlyName36: String = fromItem2.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var781 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var781 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName36 : LocaleString).add(var781);
+                                        var27 = (onlyName36 : LocaleString).add(suffixText);
                                 }
                                 var397 = langT3.untranslated("{" + var27 + "@LE}");
                             } else {
                                 if (fromItem2.hasAffix("Colorless")) {
-                                    langT4 = Lang.t;
-                                    kind7 = fromItem2.kind;
+                                    var langT4: GetText = Lang.t;
+                                    var kind7: tool.InventItemKind = fromItem2.kind;
                                     switch (kind7) {
                                         case Weapon(_):
-                                            onlyName37 = fromItem2.getOnlyName(false);
+                                            var onlyName37: String = fromItem2.getOnlyName(deepShort);
                                             if (fromItem2.hasLevels()) {
-                                                var800 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                var27 = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var800 = "";
+                                                var27 = "";
                                             }
-                                            var27 = (onlyName37 : LocaleString).add(var800);
+                                            var27 = (onlyName37 : LocaleString).add(var27);
                                         case Active(_):
-                                            onlyName38 = fromItem2.getOnlyName(false);
+                                            var onlyName38: String = fromItem2.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var809 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var809 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName38 : LocaleString).add(var809);
+                                            var27 = (onlyName38 : LocaleString).add(suffixText);
                                         case Talisman(_):
-                                            onlyName39 = fromItem2.getOnlyName(false);
+                                            var onlyName39: String = fromItem2.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var818 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var818 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName39 : LocaleString).add(var818);
+                                            var27 = (onlyName39 : LocaleString).add(suffixText);
                                         case BagItem(_):
-                                            onlyName40 = fromItem2.getOnlyName(false);
+                                            var onlyName40: String = fromItem2.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var827 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var827 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName40 : LocaleString).add(var827);
+                                            var27 = (onlyName40 : LocaleString).add(suffixText);
                                         case __D_Passive:
                                             var27 = "";
                                         case Consumable(_):
-                                            onlyName41 = fromItem2.getOnlyName(false);
+                                            var onlyName41: String = fromItem2.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var837 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var837 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName41 : LocaleString).add(var837);
+                                            var27 = (onlyName41 : LocaleString).add(suffixText);
                                         case PreciousLoot(_):
-                                            onlyName42 = fromItem2.getOnlyName(false);
+                                            var onlyName42: String = fromItem2.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var846 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var846 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName42 : LocaleString).add(var846);
+                                            var27 = (onlyName42 : LocaleString).add(suffixText);
                                         case Meta(_):
-                                            onlyName43 = fromItem2.getOnlyName(false);
+                                            var onlyName43: String = fromItem2.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var855 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var855 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName43 : LocaleString).add(var855);
+                                            var27 = (onlyName43 : LocaleString).add(suffixText);
                                         case Perk(_):
-                                            onlyName44 = fromItem2.getOnlyName(false);
+                                            var onlyName44: String = fromItem2.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var864 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var864 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName44 : LocaleString).add(var864);
+                                            var27 = (onlyName44 : LocaleString).add(suffixText);
                                         case Skin(_):
-                                            onlyName45 = fromItem2.getOnlyName(false);
+                                            var onlyName45: String = fromItem2.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var873 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var873 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName45 : LocaleString).add(var873);
+                                            var27 = (onlyName45 : LocaleString).add(suffixText);
                                         case Head(_):
-                                            onlyName46 = fromItem2.getOnlyName(false);
+                                            var onlyName46: String = fromItem2.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var882 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var882 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName46 : LocaleString).add(var882);
+                                            var27 = (onlyName46 : LocaleString).add(suffixText);
                                         case Aspect(_):
-                                            onlyName47 = fromItem2.getOnlyName(false);
+                                            var onlyName47: String = fromItem2.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var891 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var891 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName47 : LocaleString).add(var891);
+                                            var27 = (onlyName47 : LocaleString).add(suffixText);
                                         case BossRushStatueUnlock(_):
-                                            onlyName48 = fromItem2.getOnlyName(false);
+                                            var onlyName48: String = fromItem2.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var900 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var900 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName48 : LocaleString).add(var900);
+                                            var27 = (onlyName48 : LocaleString).add(suffixText);
                                     }
                                     var397 = langT4.untranslated("{" + var27 + "@CL}");
                                 } else {
+                                    var var85: Bool;
                                     if (tier12 == null) {
                                         if (fromItem2._itemData == null) {
-                                            dataItem3 = Data.item;
-                                            kind8 = fromItem2.kind;
+                                            var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                            var kind8: tool.InventItemKind = fromItem2.kind;
                                             switch (kind8) {
                                                 case Weapon(var913):
                                                     var27 = var913;
@@ -1484,14 +878,14 @@ class HeadSelector extends GridSelector {
                                             }
                                             fromItem2._itemData = dataItem3.byId.get(var26);
                                         }
-                                        var85 = fromItem2._itemData.tier1 != null;
+                                        var85 = fromItem2._itemData.tier1 != (var26 = null);
                                     } else {
                                         var85 = false;
                                     }
                                     if (var85) {
                                         if (fromItem2._itemData == null) {
-                                            dataItem4 = Data.item;
-                                            kind9 = fromItem2.kind;
+                                            var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                            var kind9: tool.InventItemKind = fromItem2.kind;
                                             switch (kind9) {
                                                 case Weapon(enumParam3503):
                                                     var26 = enumParam3503;
@@ -1525,420 +919,465 @@ class HeadSelector extends GridSelector {
                                         var397 = fromItem2.getHtmlName(fromItem2._itemData.tier1);
                                     } else {
                                         if (tier12 == "Brutality") {
-                                            langT5 = Lang.t;
-                                            kind10 = fromItem2.kind;
+                                            var langT5: GetText = Lang.t;
+                                            var kind10: tool.InventItemKind = fromItem2.kind;
                                             switch (kind10) {
                                                 case Weapon(_):
-                                                    onlyName49 = fromItem2.getOnlyName(false);
+                                                    var onlyName49: String = fromItem2.getOnlyName(deepShort);
                                                     if (fromItem2.hasLevels()) {
-                                                        var967 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                        var27 = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                     } else {
-                                                        var967 = "";
+                                                        var27 = "";
                                                     }
-                                                    var27 = (onlyName49 : LocaleString).add(var967);
+                                                    var27 = (onlyName49 : LocaleString).add(var27);
                                                 case Active(_):
-                                                    onlyName50 = fromItem2.getOnlyName(false);
+                                                    var onlyName50: String = fromItem2.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem2.hasLevels()) {
-                                                        var976 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                     } else {
-                                                        var976 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName50 : LocaleString).add(var976);
+                                                    var27 = (onlyName50 : LocaleString).add(suffixText);
                                                 case Talisman(_):
-                                                    onlyName51 = fromItem2.getOnlyName(false);
+                                                    var onlyName51: String = fromItem2.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem2.hasLevels()) {
-                                                        var985 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                     } else {
-                                                        var985 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName51 : LocaleString).add(var985);
+                                                    var27 = (onlyName51 : LocaleString).add(suffixText);
                                                 case BagItem(_):
-                                                    onlyName52 = fromItem2.getOnlyName(false);
+                                                    var onlyName52: String = fromItem2.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem2.hasLevels()) {
-                                                        var994 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                     } else {
-                                                        var994 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName52 : LocaleString).add(var994);
+                                                    var27 = (onlyName52 : LocaleString).add(suffixText);
                                                 case __D_Passive:
                                                     var27 = "";
                                                 case Consumable(_):
-                                                    onlyName53 = fromItem2.getOnlyName(false);
+                                                    var onlyName53: String = fromItem2.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem2.hasLevels()) {
-                                                        var1004 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                     } else {
-                                                        var1004 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName53 : LocaleString).add(var1004);
+                                                    var27 = (onlyName53 : LocaleString).add(suffixText);
                                                 case PreciousLoot(_):
-                                                    onlyName54 = fromItem2.getOnlyName(false);
+                                                    var onlyName54: String = fromItem2.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem2.hasLevels()) {
-                                                        var1013 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                     } else {
-                                                        var1013 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName54 : LocaleString).add(var1013);
+                                                    var27 = (onlyName54 : LocaleString).add(suffixText);
                                                 case Meta(_):
-                                                    onlyName55 = fromItem2.getOnlyName(false);
+                                                    var onlyName55: String = fromItem2.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem2.hasLevels()) {
-                                                        var1022 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                     } else {
-                                                        var1022 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName55 : LocaleString).add(var1022);
+                                                    var27 = (onlyName55 : LocaleString).add(suffixText);
                                                 case Perk(_):
-                                                    onlyName56 = fromItem2.getOnlyName(false);
+                                                    var onlyName56: String = fromItem2.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem2.hasLevels()) {
-                                                        var1031 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                     } else {
-                                                        var1031 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName56 : LocaleString).add(var1031);
+                                                    var27 = (onlyName56 : LocaleString).add(suffixText);
                                                 case Skin(_):
-                                                    onlyName57 = fromItem2.getOnlyName(false);
+                                                    var onlyName57: String = fromItem2.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem2.hasLevels()) {
-                                                        var1040 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                     } else {
-                                                        var1040 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName57 : LocaleString).add(var1040);
+                                                    var27 = (onlyName57 : LocaleString).add(suffixText);
                                                 case Head(_):
-                                                    onlyName58 = fromItem2.getOnlyName(false);
+                                                    var onlyName58: String = fromItem2.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem2.hasLevels()) {
-                                                        var1049 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                     } else {
-                                                        var1049 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName58 : LocaleString).add(var1049);
+                                                    var27 = (onlyName58 : LocaleString).add(suffixText);
                                                 case Aspect(_):
-                                                    onlyName59 = fromItem2.getOnlyName(false);
+                                                    var onlyName59: String = fromItem2.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem2.hasLevels()) {
-                                                        var1058 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                     } else {
-                                                        var1058 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName59 : LocaleString).add(var1058);
+                                                    var27 = (onlyName59 : LocaleString).add(suffixText);
                                                 case BossRushStatueUnlock(_):
-                                                    onlyName60 = fromItem2.getOnlyName(false);
+                                                    var onlyName60: String = fromItem2.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem2.hasLevels()) {
-                                                        var1067 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                     } else {
-                                                        var1067 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName60 : LocaleString).add(var1067);
+                                                    var27 = (onlyName60 : LocaleString).add(suffixText);
                                             }
                                             var397 = langT5.untranslated("{" + var27 + "@BR}");
                                         } else {
                                             if (tier12 == "Tactic") {
-                                                langT6 = Lang.t;
-                                                kind11 = fromItem2.kind;
+                                                var langT6: GetText = Lang.t;
+                                                var kind11: tool.InventItemKind = fromItem2.kind;
                                                 switch (kind11) {
                                                     case Weapon(_):
-                                                        onlyName61 = fromItem2.getOnlyName(false);
+                                                        var onlyName61: String = fromItem2.getOnlyName(deepShort);
                                                         if (fromItem2.hasLevels()) {
-                                                            var1086 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                            var27 = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                         } else {
-                                                            var1086 = "";
+                                                            var27 = "";
                                                         }
-                                                        var27 = (onlyName61 : LocaleString).add(var1086);
+                                                        var27 = (onlyName61 : LocaleString).add(var27);
                                                     case Active(_):
-                                                        onlyName62 = fromItem2.getOnlyName(false);
+                                                        var onlyName62: String = fromItem2.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem2.hasLevels()) {
-                                                            var1095 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                         } else {
-                                                            var1095 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName62 : LocaleString).add(var1095);
+                                                        var27 = (onlyName62 : LocaleString).add(suffixText);
                                                     case Talisman(_):
-                                                        onlyName63 = fromItem2.getOnlyName(false);
+                                                        var onlyName63: String = fromItem2.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem2.hasLevels()) {
-                                                            var1104 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                         } else {
-                                                            var1104 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName63 : LocaleString).add(var1104);
+                                                        var27 = (onlyName63 : LocaleString).add(suffixText);
                                                     case BagItem(_):
-                                                        onlyName64 = fromItem2.getOnlyName(false);
+                                                        var onlyName64: String = fromItem2.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem2.hasLevels()) {
-                                                            var1113 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                         } else {
-                                                            var1113 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName64 : LocaleString).add(var1113);
+                                                        var27 = (onlyName64 : LocaleString).add(suffixText);
                                                     case __D_Passive:
                                                         var27 = "";
                                                     case Consumable(_):
-                                                        onlyName65 = fromItem2.getOnlyName(false);
+                                                        var onlyName65: String = fromItem2.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem2.hasLevels()) {
-                                                            var1123 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                         } else {
-                                                            var1123 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName65 : LocaleString).add(var1123);
+                                                        var27 = (onlyName65 : LocaleString).add(suffixText);
                                                     case PreciousLoot(_):
-                                                        onlyName66 = fromItem2.getOnlyName(false);
+                                                        var onlyName66: String = fromItem2.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem2.hasLevels()) {
-                                                            var1132 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                         } else {
-                                                            var1132 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName66 : LocaleString).add(var1132);
+                                                        var27 = (onlyName66 : LocaleString).add(suffixText);
                                                     case Meta(_):
-                                                        onlyName67 = fromItem2.getOnlyName(false);
+                                                        var onlyName67: String = fromItem2.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem2.hasLevels()) {
-                                                            var1141 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                         } else {
-                                                            var1141 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName67 : LocaleString).add(var1141);
+                                                        var27 = (onlyName67 : LocaleString).add(suffixText);
                                                     case Perk(_):
-                                                        onlyName68 = fromItem2.getOnlyName(false);
+                                                        var onlyName68: String = fromItem2.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem2.hasLevels()) {
-                                                            var1150 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                         } else {
-                                                            var1150 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName68 : LocaleString).add(var1150);
+                                                        var27 = (onlyName68 : LocaleString).add(suffixText);
                                                     case Skin(_):
-                                                        onlyName69 = fromItem2.getOnlyName(false);
+                                                        var onlyName69: String = fromItem2.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem2.hasLevels()) {
-                                                            var1159 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                         } else {
-                                                            var1159 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName69 : LocaleString).add(var1159);
+                                                        var27 = (onlyName69 : LocaleString).add(suffixText);
                                                     case Head(_):
-                                                        onlyName70 = fromItem2.getOnlyName(false);
+                                                        var onlyName70: String = fromItem2.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem2.hasLevels()) {
-                                                            var1168 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                         } else {
-                                                            var1168 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName70 : LocaleString).add(var1168);
+                                                        var27 = (onlyName70 : LocaleString).add(suffixText);
                                                     case Aspect(_):
-                                                        onlyName71 = fromItem2.getOnlyName(false);
+                                                        var onlyName71: String = fromItem2.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem2.hasLevels()) {
-                                                            var1177 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                         } else {
-                                                            var1177 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName71 : LocaleString).add(var1177);
+                                                        var27 = (onlyName71 : LocaleString).add(suffixText);
                                                     case BossRushStatueUnlock(_):
-                                                        onlyName72 = fromItem2.getOnlyName(false);
+                                                        var onlyName72: String = fromItem2.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem2.hasLevels()) {
-                                                            var1186 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                         } else {
-                                                            var1186 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName72 : LocaleString).add(var1186);
+                                                        var27 = (onlyName72 : LocaleString).add(suffixText);
                                                 }
                                                 var397 = langT6.untranslated("{" + var27 + "@TA}");
                                             } else {
                                                 if (tier12 == "Survival") {
-                                                    langT7 = Lang.t;
-                                                    kind12 = fromItem2.kind;
+                                                    var langT7: GetText = Lang.t;
+                                                    var kind12: tool.InventItemKind = fromItem2.kind;
                                                     switch (kind12) {
                                                         case Weapon(_):
-                                                            onlyName73 = fromItem2.getOnlyName(false);
+                                                            var onlyName73: String = fromItem2.getOnlyName(deepShort);
                                                             if (fromItem2.hasLevels()) {
-                                                                var1205 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                var27 = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1205 = "";
+                                                                var27 = "";
                                                             }
-                                                            var27 = (onlyName73 : LocaleString).add(var1205);
+                                                            var27 = (onlyName73 : LocaleString).add(var27);
                                                         case Active(_):
-                                                            onlyName74 = fromItem2.getOnlyName(false);
+                                                            var onlyName74: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1214 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1214 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName74 : LocaleString).add(var1214);
+                                                            var27 = (onlyName74 : LocaleString).add(suffixText);
                                                         case Talisman(_):
-                                                            onlyName75 = fromItem2.getOnlyName(false);
+                                                            var onlyName75: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1223 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1223 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName75 : LocaleString).add(var1223);
+                                                            var27 = (onlyName75 : LocaleString).add(suffixText);
                                                         case BagItem(_):
-                                                            onlyName76 = fromItem2.getOnlyName(false);
+                                                            var onlyName76: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1232 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1232 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName76 : LocaleString).add(var1232);
+                                                            var27 = (onlyName76 : LocaleString).add(suffixText);
                                                         case __D_Passive:
                                                             var27 = "";
                                                         case Consumable(_):
-                                                            onlyName77 = fromItem2.getOnlyName(false);
+                                                            var onlyName77: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1242 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1242 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName77 : LocaleString).add(var1242);
+                                                            var27 = (onlyName77 : LocaleString).add(suffixText);
                                                         case PreciousLoot(_):
-                                                            onlyName78 = fromItem2.getOnlyName(false);
+                                                            var onlyName78: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1251 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1251 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName78 : LocaleString).add(var1251);
+                                                            var27 = (onlyName78 : LocaleString).add(suffixText);
                                                         case Meta(_):
-                                                            onlyName79 = fromItem2.getOnlyName(false);
+                                                            var onlyName79: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1260 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1260 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName79 : LocaleString).add(var1260);
+                                                            var27 = (onlyName79 : LocaleString).add(suffixText);
                                                         case Perk(_):
-                                                            onlyName80 = fromItem2.getOnlyName(false);
+                                                            var onlyName80: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1269 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1269 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName80 : LocaleString).add(var1269);
+                                                            var27 = (onlyName80 : LocaleString).add(suffixText);
                                                         case Skin(_):
-                                                            onlyName81 = fromItem2.getOnlyName(false);
+                                                            var onlyName81: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1278 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1278 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName81 : LocaleString).add(var1278);
+                                                            var27 = (onlyName81 : LocaleString).add(suffixText);
                                                         case Head(_):
-                                                            onlyName82 = fromItem2.getOnlyName(false);
+                                                            var onlyName82: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1287 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1287 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName82 : LocaleString).add(var1287);
+                                                            var27 = (onlyName82 : LocaleString).add(suffixText);
                                                         case Aspect(_):
-                                                            onlyName83 = fromItem2.getOnlyName(false);
+                                                            var onlyName83: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1296 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1296 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName83 : LocaleString).add(var1296);
+                                                            var27 = (onlyName83 : LocaleString).add(suffixText);
                                                         case BossRushStatueUnlock(_):
-                                                            onlyName84 = fromItem2.getOnlyName(false);
+                                                            var onlyName84: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1305 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1305 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName84 : LocaleString).add(var1305);
+                                                            var27 = (onlyName84 : LocaleString).add(suffixText);
                                                     }
                                                     var397 = langT7.untranslated("{" + var27 + "@SU}");
                                                 } else {
-                                                    kind13 = fromItem2.kind;
+                                                    var kind13: tool.InventItemKind = fromItem2.kind;
                                                     switch (kind13) {
                                                         case Weapon(_):
-                                                            onlyName85 = fromItem2.getOnlyName(false);
+                                                            var onlyName85: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1321 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1321 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var397 = (onlyName85 : LocaleString).add(var1321);
+                                                            var397 = (onlyName85 : LocaleString).add(suffixText);
                                                         case Active(_):
-                                                            onlyName86 = fromItem2.getOnlyName(false);
+                                                            var onlyName86: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1330 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1330 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var397 = (onlyName86 : LocaleString).add(var1330);
+                                                            var397 = (onlyName86 : LocaleString).add(suffixText);
                                                         case Talisman(_):
-                                                            onlyName87 = fromItem2.getOnlyName(false);
+                                                            var onlyName87: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1339 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1339 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var397 = (onlyName87 : LocaleString).add(var1339);
+                                                            var397 = (onlyName87 : LocaleString).add(suffixText);
                                                         case BagItem(_):
-                                                            onlyName88 = fromItem2.getOnlyName(false);
+                                                            var onlyName88: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1348 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1348 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var397 = (onlyName88 : LocaleString).add(var1348);
+                                                            var397 = (onlyName88 : LocaleString).add(suffixText);
                                                         case __D_Passive:
                                                             var397 = "";
                                                         case Consumable(_):
-                                                            onlyName89 = fromItem2.getOnlyName(false);
+                                                            var onlyName89: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1358 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1358 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var397 = (onlyName89 : LocaleString).add(var1358);
+                                                            var397 = (onlyName89 : LocaleString).add(suffixText);
                                                         case PreciousLoot(_):
-                                                            onlyName90 = fromItem2.getOnlyName(false);
+                                                            var onlyName90: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1367 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1367 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var397 = (onlyName90 : LocaleString).add(var1367);
+                                                            var397 = (onlyName90 : LocaleString).add(suffixText);
                                                         case Meta(_):
-                                                            onlyName91 = fromItem2.getOnlyName(false);
+                                                            var onlyName91: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1376 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1376 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var397 = (onlyName91 : LocaleString).add(var1376);
+                                                            var397 = (onlyName91 : LocaleString).add(suffixText);
                                                         case Perk(_):
-                                                            onlyName92 = fromItem2.getOnlyName(false);
+                                                            var onlyName92: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1385 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1385 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var397 = (onlyName92 : LocaleString).add(var1385);
+                                                            var397 = (onlyName92 : LocaleString).add(suffixText);
                                                         case Skin(_):
-                                                            onlyName93 = fromItem2.getOnlyName(false);
+                                                            var onlyName93: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1394 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1394 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var397 = (onlyName93 : LocaleString).add(var1394);
+                                                            var397 = (onlyName93 : LocaleString).add(suffixText);
                                                         case Head(_):
-                                                            onlyName94 = fromItem2.getOnlyName(false);
+                                                            var onlyName94: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1403 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1403 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var397 = (onlyName94 : LocaleString).add(var1403);
+                                                            var397 = (onlyName94 : LocaleString).add(suffixText);
                                                         case Aspect(_):
-                                                            onlyName95 = fromItem2.getOnlyName(false);
+                                                            var onlyName95: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1412 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1412 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var397 = (onlyName95 : LocaleString).add(var1412);
+                                                            var397 = (onlyName95 : LocaleString).add(suffixText);
                                                         case BossRushStatueUnlock(_):
-                                                            onlyName96 = fromItem2.getOnlyName(false);
+                                                            var onlyName96: String = fromItem2.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem2.hasLevels()) {
-                                                                var1421 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                             } else {
-                                                                var1421 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var397 = (onlyName96 : LocaleString).add(var1421);
+                                                            var397 = (onlyName96 : LocaleString).add(suffixText);
                                                     }
                                                 }
                                             }
@@ -1947,421 +1386,466 @@ class HeadSelector extends GridSelector {
                                 }
                             }
                         } else {
-                            if (null == "Brutality") {
-                                langT8 = Lang.t;
-                                kind14 = fromItem2.kind;
+                            if (tier == "Brutality") {
+                                var langT8: GetText = Lang.t;
+                                var kind14: tool.InventItemKind = fromItem2.kind;
                                 switch (kind14) {
                                     case Weapon(_):
-                                        onlyName97 = fromItem2.getOnlyName(false);
+                                        var onlyName97: String = fromItem2.getOnlyName(rpShortName);
                                         if (fromItem2.hasLevels()) {
-                                            var1435 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            var26 = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var1435 = "";
+                                            var26 = "";
                                         }
-                                        var26 = (onlyName97 : LocaleString).add(var1435);
+                                        var26 = (onlyName97 : LocaleString).add(var26);
                                     case Active(_):
-                                        onlyName98 = fromItem2.getOnlyName(false);
+                                        var onlyName98: String = fromItem2.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var1444 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var1444 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName98 : LocaleString).add(var1444);
+                                        var26 = (onlyName98 : LocaleString).add(suffixText);
                                     case Talisman(_):
-                                        onlyName99 = fromItem2.getOnlyName(false);
+                                        var onlyName99: String = fromItem2.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var1453 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var1453 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName99 : LocaleString).add(var1453);
+                                        var26 = (onlyName99 : LocaleString).add(suffixText);
                                     case BagItem(_):
-                                        onlyName100 = fromItem2.getOnlyName(false);
+                                        var onlyName100: String = fromItem2.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var1462 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var1462 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName100 : LocaleString).add(var1462);
+                                        var26 = (onlyName100 : LocaleString).add(suffixText);
                                     case __D_Passive:
                                         var26 = "";
                                     case Consumable(_):
-                                        onlyName101 = fromItem2.getOnlyName(false);
+                                        var onlyName101: String = fromItem2.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var1472 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var1472 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName101 : LocaleString).add(var1472);
+                                        var26 = (onlyName101 : LocaleString).add(suffixText);
                                     case PreciousLoot(_):
-                                        onlyName102 = fromItem2.getOnlyName(false);
+                                        var onlyName102: String = fromItem2.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var1481 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var1481 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName102 : LocaleString).add(var1481);
+                                        var26 = (onlyName102 : LocaleString).add(suffixText);
                                     case Meta(_):
-                                        onlyName103 = fromItem2.getOnlyName(false);
+                                        var onlyName103: String = fromItem2.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var1490 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var1490 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName103 : LocaleString).add(var1490);
+                                        var26 = (onlyName103 : LocaleString).add(suffixText);
                                     case Perk(_):
-                                        onlyName104 = fromItem2.getOnlyName(false);
+                                        var onlyName104: String = fromItem2.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var1499 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var1499 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName104 : LocaleString).add(var1499);
+                                        var26 = (onlyName104 : LocaleString).add(suffixText);
                                     case Skin(_):
-                                        onlyName105 = fromItem2.getOnlyName(false);
+                                        var onlyName105: String = fromItem2.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var1508 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var1508 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName105 : LocaleString).add(var1508);
+                                        var26 = (onlyName105 : LocaleString).add(suffixText);
                                     case Head(_):
-                                        onlyName106 = fromItem2.getOnlyName(false);
+                                        var onlyName106: String = fromItem2.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var1517 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var1517 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName106 : LocaleString).add(var1517);
+                                        var26 = (onlyName106 : LocaleString).add(suffixText);
                                     case Aspect(_):
-                                        onlyName107 = fromItem2.getOnlyName(false);
+                                        var onlyName107: String = fromItem2.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var1526 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var1526 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName107 : LocaleString).add(var1526);
+                                        var26 = (onlyName107 : LocaleString).add(suffixText);
                                     case BossRushStatueUnlock(_):
-                                        onlyName108 = fromItem2.getOnlyName(false);
+                                        var onlyName108: String = fromItem2.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem2.hasLevels()) {
-                                            var1535 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                         } else {
-                                            var1535 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName108 : LocaleString).add(var1535);
+                                        var26 = (onlyName108 : LocaleString).add(suffixText);
                                 }
                                 var397 = langT8.untranslated("{" + var26 + "@BR}");
                             } else {
-                                if (null == "Tactic") {
-                                    langT9 = Lang.t;
-                                    kind15 = fromItem2.kind;
+                                if (tier == "Tactic") {
+                                    var langT9: GetText = Lang.t;
+                                    var kind15: tool.InventItemKind = fromItem2.kind;
                                     switch (kind15) {
                                         case Weapon(_):
-                                            onlyName109 = fromItem2.getOnlyName(false);
+                                            var onlyName109: String = fromItem2.getOnlyName(rpShortName);
                                             if (fromItem2.hasLevels()) {
-                                                var1554 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                var26 = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var1554 = "";
+                                                var26 = "";
                                             }
-                                            var26 = (onlyName109 : LocaleString).add(var1554);
+                                            var26 = (onlyName109 : LocaleString).add(var26);
                                         case Active(_):
-                                            onlyName110 = fromItem2.getOnlyName(false);
+                                            var onlyName110: String = fromItem2.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var1563 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var1563 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName110 : LocaleString).add(var1563);
+                                            var26 = (onlyName110 : LocaleString).add(suffixText);
                                         case Talisman(_):
-                                            onlyName111 = fromItem2.getOnlyName(false);
+                                            var onlyName111: String = fromItem2.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var1572 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var1572 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName111 : LocaleString).add(var1572);
+                                            var26 = (onlyName111 : LocaleString).add(suffixText);
                                         case BagItem(_):
-                                            onlyName112 = fromItem2.getOnlyName(false);
+                                            var onlyName112: String = fromItem2.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var1581 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var1581 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName112 : LocaleString).add(var1581);
+                                            var26 = (onlyName112 : LocaleString).add(suffixText);
                                         case __D_Passive:
                                             var26 = "";
                                         case Consumable(_):
-                                            onlyName113 = fromItem2.getOnlyName(false);
+                                            var onlyName113: String = fromItem2.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var1591 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var1591 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName113 : LocaleString).add(var1591);
+                                            var26 = (onlyName113 : LocaleString).add(suffixText);
                                         case PreciousLoot(_):
-                                            onlyName114 = fromItem2.getOnlyName(false);
+                                            var onlyName114: String = fromItem2.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var1600 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var1600 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName114 : LocaleString).add(var1600);
+                                            var26 = (onlyName114 : LocaleString).add(suffixText);
                                         case Meta(_):
-                                            onlyName115 = fromItem2.getOnlyName(false);
+                                            var onlyName115: String = fromItem2.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var1609 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var1609 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName115 : LocaleString).add(var1609);
+                                            var26 = (onlyName115 : LocaleString).add(suffixText);
                                         case Perk(_):
-                                            onlyName116 = fromItem2.getOnlyName(false);
+                                            var onlyName116: String = fromItem2.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var1618 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var1618 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName116 : LocaleString).add(var1618);
+                                            var26 = (onlyName116 : LocaleString).add(suffixText);
                                         case Skin(_):
-                                            onlyName117 = fromItem2.getOnlyName(false);
+                                            var onlyName117: String = fromItem2.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var1627 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var1627 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName117 : LocaleString).add(var1627);
+                                            var26 = (onlyName117 : LocaleString).add(suffixText);
                                         case Head(_):
-                                            onlyName118 = fromItem2.getOnlyName(false);
+                                            var onlyName118: String = fromItem2.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var1636 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var1636 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName118 : LocaleString).add(var1636);
+                                            var26 = (onlyName118 : LocaleString).add(suffixText);
                                         case Aspect(_):
-                                            onlyName119 = fromItem2.getOnlyName(false);
+                                            var onlyName119: String = fromItem2.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var1645 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var1645 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName119 : LocaleString).add(var1645);
+                                            var26 = (onlyName119 : LocaleString).add(suffixText);
                                         case BossRushStatueUnlock(_):
-                                            onlyName120 = fromItem2.getOnlyName(false);
+                                            var onlyName120: String = fromItem2.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem2.hasLevels()) {
-                                                var1654 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                             } else {
-                                                var1654 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName120 : LocaleString).add(var1654);
+                                            var26 = (onlyName120 : LocaleString).add(suffixText);
                                     }
                                     var397 = langT9.untranslated("{" + var26 + "@TA}");
                                 } else {
-                                    if (null == "Survival") {
-                                        langT10 = Lang.t;
-                                        kind16 = fromItem2.kind;
+                                    if (tier == "Survival") {
+                                        var langT10: GetText = Lang.t;
+                                        var kind16: tool.InventItemKind = fromItem2.kind;
                                         switch (kind16) {
                                             case Weapon(_):
-                                                onlyName121 = fromItem2.getOnlyName(false);
+                                                var onlyName121: String = fromItem2.getOnlyName(rpShortName);
                                                 if (fromItem2.hasLevels()) {
-                                                    var1673 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    var26 = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1673 = "";
+                                                    var26 = "";
                                                 }
-                                                var26 = (onlyName121 : LocaleString).add(var1673);
+                                                var26 = (onlyName121 : LocaleString).add(var26);
                                             case Active(_):
-                                                onlyName122 = fromItem2.getOnlyName(false);
+                                                var onlyName122: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1682 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1682 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName122 : LocaleString).add(var1682);
+                                                var26 = (onlyName122 : LocaleString).add(suffixText);
                                             case Talisman(_):
-                                                onlyName123 = fromItem2.getOnlyName(false);
+                                                var onlyName123: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1691 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1691 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName123 : LocaleString).add(var1691);
+                                                var26 = (onlyName123 : LocaleString).add(suffixText);
                                             case BagItem(_):
-                                                onlyName124 = fromItem2.getOnlyName(false);
+                                                var onlyName124: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1700 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1700 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName124 : LocaleString).add(var1700);
+                                                var26 = (onlyName124 : LocaleString).add(suffixText);
                                             case __D_Passive:
                                                 var26 = "";
                                             case Consumable(_):
-                                                onlyName125 = fromItem2.getOnlyName(false);
+                                                var onlyName125: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1710 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1710 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName125 : LocaleString).add(var1710);
+                                                var26 = (onlyName125 : LocaleString).add(suffixText);
                                             case PreciousLoot(_):
-                                                onlyName126 = fromItem2.getOnlyName(false);
+                                                var onlyName126: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1719 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1719 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName126 : LocaleString).add(var1719);
+                                                var26 = (onlyName126 : LocaleString).add(suffixText);
                                             case Meta(_):
-                                                onlyName127 = fromItem2.getOnlyName(false);
+                                                var onlyName127: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1728 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1728 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName127 : LocaleString).add(var1728);
+                                                var26 = (onlyName127 : LocaleString).add(suffixText);
                                             case Perk(_):
-                                                onlyName128 = fromItem2.getOnlyName(false);
+                                                var onlyName128: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1737 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1737 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName128 : LocaleString).add(var1737);
+                                                var26 = (onlyName128 : LocaleString).add(suffixText);
                                             case Skin(_):
-                                                onlyName129 = fromItem2.getOnlyName(false);
+                                                var onlyName129: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1746 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1746 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName129 : LocaleString).add(var1746);
+                                                var26 = (onlyName129 : LocaleString).add(suffixText);
                                             case Head(_):
-                                                onlyName130 = fromItem2.getOnlyName(false);
+                                                var onlyName130: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1755 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1755 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName130 : LocaleString).add(var1755);
+                                                var26 = (onlyName130 : LocaleString).add(suffixText);
                                             case Aspect(_):
-                                                onlyName131 = fromItem2.getOnlyName(false);
+                                                var onlyName131: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1764 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1764 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName131 : LocaleString).add(var1764);
+                                                var26 = (onlyName131 : LocaleString).add(suffixText);
                                             case BossRushStatueUnlock(_):
-                                                onlyName132 = fromItem2.getOnlyName(false);
+                                                var onlyName132: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1773 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1773 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName132 : LocaleString).add(var1773);
+                                                var26 = (onlyName132 : LocaleString).add(suffixText);
                                         }
                                         var397 = langT10.untranslated("{" + var26 + "@SU}");
                                     } else {
-                                        kind17 = fromItem2.kind;
+                                        var kind17: tool.InventItemKind = fromItem2.kind;
                                         switch (kind17) {
                                             case Weapon(_):
-                                                onlyName133 = fromItem2.getOnlyName(false);
+                                                var onlyName133: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1789 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1789 = "";
+                                                    suffixText = "";
                                                 }
-                                                var397 = (onlyName133 : LocaleString).add(var1789);
+                                                var397 = (onlyName133 : LocaleString).add(suffixText);
                                             case Active(_):
-                                                onlyName134 = fromItem2.getOnlyName(false);
+                                                var onlyName134: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1798 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1798 = "";
+                                                    suffixText = "";
                                                 }
-                                                var397 = (onlyName134 : LocaleString).add(var1798);
+                                                var397 = (onlyName134 : LocaleString).add(suffixText);
                                             case Talisman(_):
-                                                onlyName135 = fromItem2.getOnlyName(false);
+                                                var onlyName135: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1807 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1807 = "";
+                                                    suffixText = "";
                                                 }
-                                                var397 = (onlyName135 : LocaleString).add(var1807);
+                                                var397 = (onlyName135 : LocaleString).add(suffixText);
                                             case BagItem(_):
-                                                onlyName136 = fromItem2.getOnlyName(false);
+                                                var onlyName136: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1816 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1816 = "";
+                                                    suffixText = "";
                                                 }
-                                                var397 = (onlyName136 : LocaleString).add(var1816);
+                                                var397 = (onlyName136 : LocaleString).add(suffixText);
                                             case __D_Passive:
                                                 var397 = "";
                                             case Consumable(_):
-                                                onlyName137 = fromItem2.getOnlyName(false);
+                                                var onlyName137: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1826 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1826 = "";
+                                                    suffixText = "";
                                                 }
-                                                var397 = (onlyName137 : LocaleString).add(var1826);
+                                                var397 = (onlyName137 : LocaleString).add(suffixText);
                                             case PreciousLoot(_):
-                                                onlyName138 = fromItem2.getOnlyName(false);
+                                                var onlyName138: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1835 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1835 = "";
+                                                    suffixText = "";
                                                 }
-                                                var397 = (onlyName138 : LocaleString).add(var1835);
+                                                var397 = (onlyName138 : LocaleString).add(suffixText);
                                             case Meta(_):
-                                                onlyName139 = fromItem2.getOnlyName(false);
+                                                var onlyName139: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1844 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1844 = "";
+                                                    suffixText = "";
                                                 }
-                                                var397 = (onlyName139 : LocaleString).add(var1844);
+                                                var397 = (onlyName139 : LocaleString).add(suffixText);
                                             case Perk(_):
-                                                onlyName140 = fromItem2.getOnlyName(false);
+                                                var onlyName140: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1853 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1853 = "";
+                                                    suffixText = "";
                                                 }
-                                                var397 = (onlyName140 : LocaleString).add(var1853);
+                                                var397 = (onlyName140 : LocaleString).add(suffixText);
                                             case Skin(_):
-                                                onlyName141 = fromItem2.getOnlyName(false);
+                                                var onlyName141: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1862 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1862 = "";
+                                                    suffixText = "";
                                                 }
-                                                var397 = (onlyName141 : LocaleString).add(var1862);
+                                                var397 = (onlyName141 : LocaleString).add(suffixText);
                                             case Head(_):
-                                                onlyName142 = fromItem2.getOnlyName(false);
+                                                var onlyName142: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1871 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1871 = "";
+                                                    suffixText = "";
                                                 }
-                                                var397 = (onlyName142 : LocaleString).add(var1871);
+                                                var397 = (onlyName142 : LocaleString).add(suffixText);
                                             case Aspect(_):
-                                                onlyName143 = fromItem2.getOnlyName(false);
+                                                var onlyName143: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1880 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1880 = "";
+                                                    suffixText = "";
                                                 }
-                                                var397 = (onlyName143 : LocaleString).add(var1880);
+                                                var397 = (onlyName143 : LocaleString).add(suffixText);
                                             case BossRushStatueUnlock(_):
-                                                onlyName144 = fromItem2.getOnlyName(false);
+                                                var onlyName144: String = fromItem2.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem2.hasLevels()) {
-                                                    var1889 = (" " : LocaleString).add(fromItem2.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem2.getNameSuffix());
                                                 } else {
-                                                    var1889 = "";
+                                                    suffixText = "";
                                                 }
-                                                var397 = (onlyName144 : LocaleString).add(var1889);
+                                                var397 = (onlyName144 : LocaleString).add(suffixText);
                                         }
                                     }
                                 }
@@ -2371,7 +1855,8 @@ class HeadSelector extends GridSelector {
                 }
                 nameText2.set_text(var397);
                 this.descText.set_text(GetText.inlineL113(Lang.t, "U35_INCOMPATIBLE_HEAD", null));
-                this.hintText.set_text("");
+                var blank = "";
+                this.hintText.set_text(blank);
                 if (super.getEntryAt(this.curX, this.curY) == null) {
                     var1905 = null;
                 } else {
@@ -2383,228 +1868,253 @@ class HeadSelector extends GridSelector {
                 heroSkin = (cast Main.ME.user.getHeroSkinInfos());
                 this.lockedSprite.set_visible(heroSkin == null || heroSkin.head);
             } else {
-                nameText3 = this.nameText;
+                var nameText3: Text = this.nameText;
                 if (super.getEntryAt(this.curX, this.curY) == null) {
                     var1928 = null;
                 } else {
                     var1928 = this.heads[super.getEntryAt(this.curX, this.curY).i];
                 }
-                fromItem3 = tool.InventItem.fromItem(var1928.id, null);
-                var1942 = "Legendary";
+                var fromItem3: tool.InventItem = tool.InventItem.fromItem(var1928.id, null);
+                var tier:String = null;
+                var rpShortName = false;
+                var var1942: String;
                 if (fromItem3.hasAffix("Legendary")) {
-                    langT11 = Lang.t;
-                    kind18 = fromItem3.kind;
+                    var langT11: GetText = Lang.t;
+                    var kind18: tool.InventItemKind = fromItem3.kind;
                     switch (kind18) {
                         case Weapon(_):
-                            onlyName145 = fromItem3.getOnlyName(false);
+                            var onlyName145: String = fromItem3.getOnlyName(rpShortName);
                             if (fromItem3.hasLevels()) {
-                                var1953 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                var25 = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
-                                var1953 = "";
+                                var25 = "";
                             }
-                            var25 = (onlyName145 : LocaleString).add(var1953);
+                            var25 = (onlyName145 : LocaleString).add(var25);
                         case Active(_):
-                            onlyName146 = fromItem3.getOnlyName(false);
+                            var onlyName146: String = fromItem3.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem3.hasLevels()) {
-                                var1962 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
-                                var1962 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName146 : LocaleString).add(var1962);
+                            var25 = (onlyName146 : LocaleString).add(suffixText);
                         case Talisman(_):
-                            onlyName147 = fromItem3.getOnlyName(false);
+                            var onlyName147: String = fromItem3.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem3.hasLevels()) {
-                                var1971 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
-                                var1971 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName147 : LocaleString).add(var1971);
+                            var25 = (onlyName147 : LocaleString).add(suffixText);
                         case BagItem(_):
-                            onlyName148 = fromItem3.getOnlyName(false);
+                            var onlyName148: String = fromItem3.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem3.hasLevels()) {
-                                var1980 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
-                                var1980 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName148 : LocaleString).add(var1980);
+                            var25 = (onlyName148 : LocaleString).add(suffixText);
                         case __D_Passive:
                             var25 = "";
                         case Consumable(_):
-                            onlyName149 = fromItem3.getOnlyName(false);
+                            var onlyName149: String = fromItem3.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem3.hasLevels()) {
-                                var1990 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
-                                var1990 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName149 : LocaleString).add(var1990);
+                            var25 = (onlyName149 : LocaleString).add(suffixText);
                         case PreciousLoot(_):
-                            onlyName150 = fromItem3.getOnlyName(false);
+                            var onlyName150: String = fromItem3.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem3.hasLevels()) {
-                                var1999 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
-                                var1999 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName150 : LocaleString).add(var1999);
+                            var25 = (onlyName150 : LocaleString).add(suffixText);
                         case Meta(_):
-                            onlyName151 = fromItem3.getOnlyName(false);
+                            var onlyName151: String = fromItem3.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem3.hasLevels()) {
-                                var2008 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
-                                var2008 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName151 : LocaleString).add(var2008);
+                            var25 = (onlyName151 : LocaleString).add(suffixText);
                         case Perk(_):
-                            onlyName152 = fromItem3.getOnlyName(false);
+                            var onlyName152: String = fromItem3.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem3.hasLevels()) {
-                                var2017 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
-                                var2017 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName152 : LocaleString).add(var2017);
+                            var25 = (onlyName152 : LocaleString).add(suffixText);
                         case Skin(_):
-                            onlyName153 = fromItem3.getOnlyName(false);
+                            var onlyName153: String = fromItem3.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem3.hasLevels()) {
-                                var2026 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
-                                var2026 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName153 : LocaleString).add(var2026);
+                            var25 = (onlyName153 : LocaleString).add(suffixText);
                         case Head(_):
-                            onlyName154 = fromItem3.getOnlyName(false);
+                            var onlyName154: String = fromItem3.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem3.hasLevels()) {
-                                var2035 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
-                                var2035 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName154 : LocaleString).add(var2035);
+                            var25 = (onlyName154 : LocaleString).add(suffixText);
                         case Aspect(_):
-                            onlyName155 = fromItem3.getOnlyName(false);
+                            var onlyName155: String = fromItem3.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem3.hasLevels()) {
-                                var2044 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
-                                var2044 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName155 : LocaleString).add(var2044);
+                            var25 = (onlyName155 : LocaleString).add(suffixText);
                         case BossRushStatueUnlock(_):
-                            onlyName156 = fromItem3.getOnlyName(false);
+                            var onlyName156: String = fromItem3.getOnlyName(rpShortName);
+                            var suffixText: String;
                             if (fromItem3.hasLevels()) {
-                                var2053 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                             } else {
-                                var2053 = "";
+                                suffixText = "";
                             }
-                            var25 = (onlyName156 : LocaleString).add(var2053);
+                            var25 = (onlyName156 : LocaleString).add(suffixText);
                     }
                     var1942 = langT11.untranslated("{" + var25 + "@LE}");
                 } else {
                     if (fromItem3.hasAffix("Colorless")) {
-                        langT12 = Lang.t;
-                        kind19 = fromItem3.kind;
+                        var langT12: GetText = Lang.t;
+                        var kind19: tool.InventItemKind = fromItem3.kind;
                         switch (kind19) {
                             case Weapon(_):
-                                onlyName157 = fromItem3.getOnlyName(false);
+                                var onlyName157: String = fromItem3.getOnlyName(rpShortName);
                                 if (fromItem3.hasLevels()) {
-                                    var2072 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    var26 = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    var2072 = "";
+                                    var26 = "";
                                 }
-                                var26 = (onlyName157 : LocaleString).add(var2072);
+                                var26 = (onlyName157 : LocaleString).add(var26);
                             case Active(_):
-                                onlyName158 = fromItem3.getOnlyName(false);
+                                var onlyName158: String = fromItem3.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem3.hasLevels()) {
-                                    var2081 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    var2081 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName158 : LocaleString).add(var2081);
+                                var26 = (onlyName158 : LocaleString).add(suffixText);
                             case Talisman(_):
-                                onlyName159 = fromItem3.getOnlyName(false);
+                                var onlyName159: String = fromItem3.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem3.hasLevels()) {
-                                    var2090 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    var2090 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName159 : LocaleString).add(var2090);
+                                var26 = (onlyName159 : LocaleString).add(suffixText);
                             case BagItem(_):
-                                onlyName160 = fromItem3.getOnlyName(false);
+                                var onlyName160: String = fromItem3.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem3.hasLevels()) {
-                                    var2099 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    var2099 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName160 : LocaleString).add(var2099);
+                                var26 = (onlyName160 : LocaleString).add(suffixText);
                             case __D_Passive:
                                 var26 = "";
                             case Consumable(_):
-                                onlyName161 = fromItem3.getOnlyName(false);
+                                var onlyName161: String = fromItem3.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem3.hasLevels()) {
-                                    var2109 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    var2109 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName161 : LocaleString).add(var2109);
+                                var26 = (onlyName161 : LocaleString).add(suffixText);
                             case PreciousLoot(_):
-                                onlyName162 = fromItem3.getOnlyName(false);
+                                var onlyName162: String = fromItem3.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem3.hasLevels()) {
-                                    var2118 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    var2118 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName162 : LocaleString).add(var2118);
+                                var26 = (onlyName162 : LocaleString).add(suffixText);
                             case Meta(_):
-                                onlyName163 = fromItem3.getOnlyName(false);
+                                var onlyName163: String = fromItem3.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem3.hasLevels()) {
-                                    var2127 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    var2127 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName163 : LocaleString).add(var2127);
+                                var26 = (onlyName163 : LocaleString).add(suffixText);
                             case Perk(_):
-                                onlyName164 = fromItem3.getOnlyName(false);
+                                var onlyName164: String = fromItem3.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem3.hasLevels()) {
-                                    var2136 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    var2136 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName164 : LocaleString).add(var2136);
+                                var26 = (onlyName164 : LocaleString).add(suffixText);
                             case Skin(_):
-                                onlyName165 = fromItem3.getOnlyName(false);
+                                var onlyName165: String = fromItem3.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem3.hasLevels()) {
-                                    var2145 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    var2145 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName165 : LocaleString).add(var2145);
+                                var26 = (onlyName165 : LocaleString).add(suffixText);
                             case Head(_):
-                                onlyName166 = fromItem3.getOnlyName(false);
+                                var onlyName166: String = fromItem3.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem3.hasLevels()) {
-                                    var2154 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    var2154 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName166 : LocaleString).add(var2154);
+                                var26 = (onlyName166 : LocaleString).add(suffixText);
                             case Aspect(_):
-                                onlyName167 = fromItem3.getOnlyName(false);
+                                var onlyName167: String = fromItem3.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem3.hasLevels()) {
-                                    var2163 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    var2163 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName167 : LocaleString).add(var2163);
+                                var26 = (onlyName167 : LocaleString).add(suffixText);
                             case BossRushStatueUnlock(_):
-                                onlyName168 = fromItem3.getOnlyName(false);
+                                var onlyName168: String = fromItem3.getOnlyName(rpShortName);
+                                var suffixText: String;
                                 if (fromItem3.hasLevels()) {
-                                    var2172 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                 } else {
-                                    var2172 = "";
+                                    suffixText = "";
                                 }
-                                var26 = (onlyName168 : LocaleString).add(var2172);
+                                var26 = (onlyName168 : LocaleString).add(suffixText);
                         }
                         var1942 = langT12.untranslated("{" + var26 + "@CL}");
                     } else {
-                        if (null == null) {
+                        var var210: Bool;
+                        if (tier == null) {
                             if (fromItem3._itemData == null) {
-                                dataItem5 = Data.item;
-                                kind20 = fromItem3.kind;
+                                var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                var kind20: tool.InventItemKind = fromItem3.kind;
                                 switch (kind20) {
                                     case Weapon(var2185):
                                         var26 = var2185;
@@ -2647,14 +2157,14 @@ class HeadSelector extends GridSelector {
                                 }
                                 fromItem3._itemData = dataItem5.byId.get(var25);
                             }
-                            var210 = fromItem3._itemData.tier1 != null;
+                            var210 = fromItem3._itemData.tier1 != (var25 = null);
                         } else {
                             var210 = false;
                         }
                         if (var210) {
                             if (fromItem3._itemData == null) {
-                                dataItem6 = Data.item;
-                                kind21 = fromItem3.kind;
+                                var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                var kind21: tool.InventItemKind = fromItem3.kind;
                                 switch (kind21) {
                                     case Weapon(var2208):
                                         var26 = var2208;
@@ -2697,221 +2207,245 @@ class HeadSelector extends GridSelector {
                                 }
                                 fromItem3._itemData = dataItem6.byId.get(var25);
                             }
-                            tier13 = fromItem3._itemData.tier1;
+                            var tier13: String = fromItem3._itemData.tier1;
+                            var deepShort = false;
                             if (fromItem3.hasAffix("Legendary")) {
-                                langT13 = Lang.t;
-                                kind22 = fromItem3.kind;
+                                var langT13: GetText = Lang.t;
+                                var kind22: tool.InventItemKind = fromItem3.kind;
                                 switch (kind22) {
                                     case Weapon(_):
-                                        onlyName169 = fromItem3.getOnlyName(false);
+                                        var onlyName169: String = fromItem3.getOnlyName(deepShort);
                                         if (fromItem3.hasLevels()) {
-                                            var2237 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            var27 = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2237 = "";
+                                            var27 = "";
                                         }
-                                        var27 = (onlyName169 : LocaleString).add(var2237);
+                                        var27 = (onlyName169 : LocaleString).add(var27);
                                     case Active(_):
-                                        onlyName170 = fromItem3.getOnlyName(false);
+                                        var onlyName170: String = fromItem3.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var2246 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2246 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName170 : LocaleString).add(var2246);
+                                        var27 = (onlyName170 : LocaleString).add(suffixText);
                                     case Talisman(_):
-                                        onlyName171 = fromItem3.getOnlyName(false);
+                                        var onlyName171: String = fromItem3.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var2255 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2255 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName171 : LocaleString).add(var2255);
+                                        var27 = (onlyName171 : LocaleString).add(suffixText);
                                     case BagItem(_):
-                                        onlyName172 = fromItem3.getOnlyName(false);
+                                        var onlyName172: String = fromItem3.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var2264 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2264 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName172 : LocaleString).add(var2264);
+                                        var27 = (onlyName172 : LocaleString).add(suffixText);
                                     case __D_Passive:
                                         var27 = "";
                                     case Consumable(_):
-                                        onlyName173 = fromItem3.getOnlyName(false);
+                                        var onlyName173: String = fromItem3.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var2274 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2274 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName173 : LocaleString).add(var2274);
+                                        var27 = (onlyName173 : LocaleString).add(suffixText);
                                     case PreciousLoot(_):
-                                        onlyName174 = fromItem3.getOnlyName(false);
+                                        var onlyName174: String = fromItem3.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var2283 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2283 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName174 : LocaleString).add(var2283);
+                                        var27 = (onlyName174 : LocaleString).add(suffixText);
                                     case Meta(_):
-                                        onlyName175 = fromItem3.getOnlyName(false);
+                                        var onlyName175: String = fromItem3.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var2292 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2292 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName175 : LocaleString).add(var2292);
+                                        var27 = (onlyName175 : LocaleString).add(suffixText);
                                     case Perk(_):
-                                        onlyName176 = fromItem3.getOnlyName(false);
+                                        var onlyName176: String = fromItem3.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var2301 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2301 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName176 : LocaleString).add(var2301);
+                                        var27 = (onlyName176 : LocaleString).add(suffixText);
                                     case Skin(_):
-                                        onlyName177 = fromItem3.getOnlyName(false);
+                                        var onlyName177: String = fromItem3.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var2310 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2310 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName177 : LocaleString).add(var2310);
+                                        var27 = (onlyName177 : LocaleString).add(suffixText);
                                     case Head(_):
-                                        onlyName178 = fromItem3.getOnlyName(false);
+                                        var onlyName178: String = fromItem3.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var2319 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2319 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName178 : LocaleString).add(var2319);
+                                        var27 = (onlyName178 : LocaleString).add(suffixText);
                                     case Aspect(_):
-                                        onlyName179 = fromItem3.getOnlyName(false);
+                                        var onlyName179: String = fromItem3.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var2328 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2328 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName179 : LocaleString).add(var2328);
+                                        var27 = (onlyName179 : LocaleString).add(suffixText);
                                     case BossRushStatueUnlock(_):
-                                        onlyName180 = fromItem3.getOnlyName(false);
+                                        var onlyName180: String = fromItem3.getOnlyName(deepShort);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var2337 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2337 = "";
+                                            suffixText = "";
                                         }
-                                        var27 = (onlyName180 : LocaleString).add(var2337);
+                                        var27 = (onlyName180 : LocaleString).add(suffixText);
                                 }
                                 var1942 = langT13.untranslated("{" + var27 + "@LE}");
                             } else {
                                 if (fromItem3.hasAffix("Colorless")) {
-                                    langT14 = Lang.t;
-                                    kind23 = fromItem3.kind;
+                                    var langT14: GetText = Lang.t;
+                                    var kind23: tool.InventItemKind = fromItem3.kind;
                                     switch (kind23) {
                                         case Weapon(_):
-                                            onlyName181 = fromItem3.getOnlyName(false);
+                                            var onlyName181: String = fromItem3.getOnlyName(deepShort);
                                             if (fromItem3.hasLevels()) {
-                                                var2356 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                var27 = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var2356 = "";
+                                                var27 = "";
                                             }
-                                            var27 = (onlyName181 : LocaleString).add(var2356);
+                                            var27 = (onlyName181 : LocaleString).add(var27);
                                         case Active(_):
-                                            onlyName182 = fromItem3.getOnlyName(false);
+                                            var onlyName182: String = fromItem3.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var2365 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var2365 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName182 : LocaleString).add(var2365);
+                                            var27 = (onlyName182 : LocaleString).add(suffixText);
                                         case Talisman(_):
-                                            onlyName183 = fromItem3.getOnlyName(false);
+                                            var onlyName183: String = fromItem3.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var2374 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var2374 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName183 : LocaleString).add(var2374);
+                                            var27 = (onlyName183 : LocaleString).add(suffixText);
                                         case BagItem(_):
-                                            onlyName184 = fromItem3.getOnlyName(false);
+                                            var onlyName184: String = fromItem3.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var2383 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var2383 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName184 : LocaleString).add(var2383);
+                                            var27 = (onlyName184 : LocaleString).add(suffixText);
                                         case __D_Passive:
                                             var27 = "";
                                         case Consumable(_):
-                                            onlyName185 = fromItem3.getOnlyName(false);
+                                            var onlyName185: String = fromItem3.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var2393 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var2393 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName185 : LocaleString).add(var2393);
+                                            var27 = (onlyName185 : LocaleString).add(suffixText);
                                         case PreciousLoot(_):
-                                            onlyName186 = fromItem3.getOnlyName(false);
+                                            var onlyName186: String = fromItem3.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var2402 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var2402 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName186 : LocaleString).add(var2402);
+                                            var27 = (onlyName186 : LocaleString).add(suffixText);
                                         case Meta(_):
-                                            onlyName187 = fromItem3.getOnlyName(false);
+                                            var onlyName187: String = fromItem3.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var2411 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var2411 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName187 : LocaleString).add(var2411);
+                                            var27 = (onlyName187 : LocaleString).add(suffixText);
                                         case Perk(_):
-                                            onlyName188 = fromItem3.getOnlyName(false);
+                                            var onlyName188: String = fromItem3.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var2420 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var2420 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName188 : LocaleString).add(var2420);
+                                            var27 = (onlyName188 : LocaleString).add(suffixText);
                                         case Skin(_):
-                                            onlyName189 = fromItem3.getOnlyName(false);
+                                            var onlyName189: String = fromItem3.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var2429 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var2429 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName189 : LocaleString).add(var2429);
+                                            var27 = (onlyName189 : LocaleString).add(suffixText);
                                         case Head(_):
-                                            onlyName190 = fromItem3.getOnlyName(false);
+                                            var onlyName190: String = fromItem3.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var2438 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var2438 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName190 : LocaleString).add(var2438);
+                                            var27 = (onlyName190 : LocaleString).add(suffixText);
                                         case Aspect(_):
-                                            onlyName191 = fromItem3.getOnlyName(false);
+                                            var onlyName191: String = fromItem3.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var2447 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var2447 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName191 : LocaleString).add(var2447);
+                                            var27 = (onlyName191 : LocaleString).add(suffixText);
                                         case BossRushStatueUnlock(_):
-                                            onlyName192 = fromItem3.getOnlyName(false);
+                                            var onlyName192: String = fromItem3.getOnlyName(deepShort);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var2456 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var2456 = "";
+                                                suffixText = "";
                                             }
-                                            var27 = (onlyName192 : LocaleString).add(var2456);
+                                            var27 = (onlyName192 : LocaleString).add(suffixText);
                                     }
                                     var1942 = langT14.untranslated("{" + var27 + "@CL}");
                                 } else {
+                                    var var236: Bool;
                                     if (tier13 == null) {
                                         if (fromItem3._itemData == null) {
-                                            dataItem7 = Data.item;
-                                            kind24 = fromItem3.kind;
+                                            var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                            var kind24: tool.InventItemKind = fromItem3.kind;
                                             switch (kind24) {
                                                 case Weapon(var2469):
                                                     var27 = var2469;
@@ -2954,14 +2488,14 @@ class HeadSelector extends GridSelector {
                                             }
                                             fromItem3._itemData = dataItem7.byId.get(var26);
                                         }
-                                        var236 = fromItem3._itemData.tier1 != null;
+                                        var236 = fromItem3._itemData.tier1 != (var26 = null);
                                     } else {
                                         var236 = false;
                                     }
                                     if (var236) {
                                         if (fromItem3._itemData == null) {
-                                            dataItem8 = Data.item;
-                                            kind25 = fromItem3.kind;
+                                            var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                            var kind25: tool.InventItemKind = fromItem3.kind;
                                             switch (kind25) {
                                                 case Weapon(enumParam3515):
                                                     var26 = enumParam3515;
@@ -2995,420 +2529,465 @@ class HeadSelector extends GridSelector {
                                         var1942 = fromItem3.getHtmlName(fromItem3._itemData.tier1);
                                     } else {
                                         if (tier13 == "Brutality") {
-                                            langT15 = Lang.t;
-                                            kind26 = fromItem3.kind;
+                                            var langT15: GetText = Lang.t;
+                                            var kind26: tool.InventItemKind = fromItem3.kind;
                                             switch (kind26) {
                                                 case Weapon(_):
-                                                    onlyName193 = fromItem3.getOnlyName(false);
+                                                    var onlyName193: String = fromItem3.getOnlyName(deepShort);
                                                     if (fromItem3.hasLevels()) {
-                                                        var2523 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                        var27 = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                     } else {
-                                                        var2523 = "";
+                                                        var27 = "";
                                                     }
-                                                    var27 = (onlyName193 : LocaleString).add(var2523);
+                                                    var27 = (onlyName193 : LocaleString).add(var27);
                                                 case Active(_):
-                                                    onlyName194 = fromItem3.getOnlyName(false);
+                                                    var onlyName194: String = fromItem3.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem3.hasLevels()) {
-                                                        var2532 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                     } else {
-                                                        var2532 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName194 : LocaleString).add(var2532);
+                                                    var27 = (onlyName194 : LocaleString).add(suffixText);
                                                 case Talisman(_):
-                                                    onlyName195 = fromItem3.getOnlyName(false);
+                                                    var onlyName195: String = fromItem3.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem3.hasLevels()) {
-                                                        var2541 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                     } else {
-                                                        var2541 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName195 : LocaleString).add(var2541);
+                                                    var27 = (onlyName195 : LocaleString).add(suffixText);
                                                 case BagItem(_):
-                                                    onlyName196 = fromItem3.getOnlyName(false);
+                                                    var onlyName196: String = fromItem3.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem3.hasLevels()) {
-                                                        var2550 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                     } else {
-                                                        var2550 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName196 : LocaleString).add(var2550);
+                                                    var27 = (onlyName196 : LocaleString).add(suffixText);
                                                 case __D_Passive:
                                                     var27 = "";
                                                 case Consumable(_):
-                                                    onlyName197 = fromItem3.getOnlyName(false);
+                                                    var onlyName197: String = fromItem3.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem3.hasLevels()) {
-                                                        var2560 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                     } else {
-                                                        var2560 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName197 : LocaleString).add(var2560);
+                                                    var27 = (onlyName197 : LocaleString).add(suffixText);
                                                 case PreciousLoot(_):
-                                                    onlyName198 = fromItem3.getOnlyName(false);
+                                                    var onlyName198: String = fromItem3.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem3.hasLevels()) {
-                                                        var2569 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                     } else {
-                                                        var2569 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName198 : LocaleString).add(var2569);
+                                                    var27 = (onlyName198 : LocaleString).add(suffixText);
                                                 case Meta(_):
-                                                    onlyName199 = fromItem3.getOnlyName(false);
+                                                    var onlyName199: String = fromItem3.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem3.hasLevels()) {
-                                                        var2578 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                     } else {
-                                                        var2578 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName199 : LocaleString).add(var2578);
+                                                    var27 = (onlyName199 : LocaleString).add(suffixText);
                                                 case Perk(_):
-                                                    onlyName200 = fromItem3.getOnlyName(false);
+                                                    var onlyName200: String = fromItem3.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem3.hasLevels()) {
-                                                        var2587 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                     } else {
-                                                        var2587 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName200 : LocaleString).add(var2587);
+                                                    var27 = (onlyName200 : LocaleString).add(suffixText);
                                                 case Skin(_):
-                                                    onlyName201 = fromItem3.getOnlyName(false);
+                                                    var onlyName201: String = fromItem3.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem3.hasLevels()) {
-                                                        var2596 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                     } else {
-                                                        var2596 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName201 : LocaleString).add(var2596);
+                                                    var27 = (onlyName201 : LocaleString).add(suffixText);
                                                 case Head(_):
-                                                    onlyName202 = fromItem3.getOnlyName(false);
+                                                    var onlyName202: String = fromItem3.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem3.hasLevels()) {
-                                                        var2605 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                     } else {
-                                                        var2605 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName202 : LocaleString).add(var2605);
+                                                    var27 = (onlyName202 : LocaleString).add(suffixText);
                                                 case Aspect(_):
-                                                    onlyName203 = fromItem3.getOnlyName(false);
+                                                    var onlyName203: String = fromItem3.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem3.hasLevels()) {
-                                                        var2614 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                     } else {
-                                                        var2614 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName203 : LocaleString).add(var2614);
+                                                    var27 = (onlyName203 : LocaleString).add(suffixText);
                                                 case BossRushStatueUnlock(_):
-                                                    onlyName204 = fromItem3.getOnlyName(false);
+                                                    var onlyName204: String = fromItem3.getOnlyName(deepShort);
+                                                    var suffixText: String;
                                                     if (fromItem3.hasLevels()) {
-                                                        var2623 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                        suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                     } else {
-                                                        var2623 = "";
+                                                        suffixText = "";
                                                     }
-                                                    var27 = (onlyName204 : LocaleString).add(var2623);
+                                                    var27 = (onlyName204 : LocaleString).add(suffixText);
                                             }
                                             var1942 = langT15.untranslated("{" + var27 + "@BR}");
                                         } else {
                                             if (tier13 == "Tactic") {
-                                                langT16 = Lang.t;
-                                                kind27 = fromItem3.kind;
+                                                var langT16: GetText = Lang.t;
+                                                var kind27: tool.InventItemKind = fromItem3.kind;
                                                 switch (kind27) {
                                                     case Weapon(_):
-                                                        onlyName205 = fromItem3.getOnlyName(false);
+                                                        var onlyName205: String = fromItem3.getOnlyName(deepShort);
                                                         if (fromItem3.hasLevels()) {
-                                                            var2642 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                            var27 = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                         } else {
-                                                            var2642 = "";
+                                                            var27 = "";
                                                         }
-                                                        var27 = (onlyName205 : LocaleString).add(var2642);
+                                                        var27 = (onlyName205 : LocaleString).add(var27);
                                                     case Active(_):
-                                                        onlyName206 = fromItem3.getOnlyName(false);
+                                                        var onlyName206: String = fromItem3.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem3.hasLevels()) {
-                                                            var2651 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                         } else {
-                                                            var2651 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName206 : LocaleString).add(var2651);
+                                                        var27 = (onlyName206 : LocaleString).add(suffixText);
                                                     case Talisman(_):
-                                                        onlyName207 = fromItem3.getOnlyName(false);
+                                                        var onlyName207: String = fromItem3.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem3.hasLevels()) {
-                                                            var2660 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                         } else {
-                                                            var2660 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName207 : LocaleString).add(var2660);
+                                                        var27 = (onlyName207 : LocaleString).add(suffixText);
                                                     case BagItem(_):
-                                                        onlyName208 = fromItem3.getOnlyName(false);
+                                                        var onlyName208: String = fromItem3.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem3.hasLevels()) {
-                                                            var2669 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                         } else {
-                                                            var2669 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName208 : LocaleString).add(var2669);
+                                                        var27 = (onlyName208 : LocaleString).add(suffixText);
                                                     case __D_Passive:
                                                         var27 = "";
                                                     case Consumable(_):
-                                                        onlyName209 = fromItem3.getOnlyName(false);
+                                                        var onlyName209: String = fromItem3.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem3.hasLevels()) {
-                                                            var2679 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                         } else {
-                                                            var2679 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName209 : LocaleString).add(var2679);
+                                                        var27 = (onlyName209 : LocaleString).add(suffixText);
                                                     case PreciousLoot(_):
-                                                        onlyName210 = fromItem3.getOnlyName(false);
+                                                        var onlyName210: String = fromItem3.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem3.hasLevels()) {
-                                                            var2688 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                         } else {
-                                                            var2688 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName210 : LocaleString).add(var2688);
+                                                        var27 = (onlyName210 : LocaleString).add(suffixText);
                                                     case Meta(_):
-                                                        onlyName211 = fromItem3.getOnlyName(false);
+                                                        var onlyName211: String = fromItem3.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem3.hasLevels()) {
-                                                            var2697 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                         } else {
-                                                            var2697 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName211 : LocaleString).add(var2697);
+                                                        var27 = (onlyName211 : LocaleString).add(suffixText);
                                                     case Perk(_):
-                                                        onlyName212 = fromItem3.getOnlyName(false);
+                                                        var onlyName212: String = fromItem3.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem3.hasLevels()) {
-                                                            var2706 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                         } else {
-                                                            var2706 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName212 : LocaleString).add(var2706);
+                                                        var27 = (onlyName212 : LocaleString).add(suffixText);
                                                     case Skin(_):
-                                                        onlyName213 = fromItem3.getOnlyName(false);
+                                                        var onlyName213: String = fromItem3.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem3.hasLevels()) {
-                                                            var2715 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                         } else {
-                                                            var2715 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName213 : LocaleString).add(var2715);
+                                                        var27 = (onlyName213 : LocaleString).add(suffixText);
                                                     case Head(_):
-                                                        onlyName214 = fromItem3.getOnlyName(false);
+                                                        var onlyName214: String = fromItem3.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem3.hasLevels()) {
-                                                            var2724 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                         } else {
-                                                            var2724 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName214 : LocaleString).add(var2724);
+                                                        var27 = (onlyName214 : LocaleString).add(suffixText);
                                                     case Aspect(_):
-                                                        onlyName215 = fromItem3.getOnlyName(false);
+                                                        var onlyName215: String = fromItem3.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem3.hasLevels()) {
-                                                            var2733 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                         } else {
-                                                            var2733 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName215 : LocaleString).add(var2733);
+                                                        var27 = (onlyName215 : LocaleString).add(suffixText);
                                                     case BossRushStatueUnlock(_):
-                                                        onlyName216 = fromItem3.getOnlyName(false);
+                                                        var onlyName216: String = fromItem3.getOnlyName(deepShort);
+                                                        var suffixText: String;
                                                         if (fromItem3.hasLevels()) {
-                                                            var2742 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                         } else {
-                                                            var2742 = "";
+                                                            suffixText = "";
                                                         }
-                                                        var27 = (onlyName216 : LocaleString).add(var2742);
+                                                        var27 = (onlyName216 : LocaleString).add(suffixText);
                                                 }
                                                 var1942 = langT16.untranslated("{" + var27 + "@TA}");
                                             } else {
                                                 if (tier13 == "Survival") {
-                                                    langT17 = Lang.t;
-                                                    kind28 = fromItem3.kind;
+                                                    var langT17: GetText = Lang.t;
+                                                    var kind28: tool.InventItemKind = fromItem3.kind;
                                                     switch (kind28) {
                                                         case Weapon(_):
-                                                            onlyName217 = fromItem3.getOnlyName(false);
+                                                            var onlyName217: String = fromItem3.getOnlyName(deepShort);
                                                             if (fromItem3.hasLevels()) {
-                                                                var2761 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                var27 = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2761 = "";
+                                                                var27 = "";
                                                             }
-                                                            var27 = (onlyName217 : LocaleString).add(var2761);
+                                                            var27 = (onlyName217 : LocaleString).add(var27);
                                                         case Active(_):
-                                                            onlyName218 = fromItem3.getOnlyName(false);
+                                                            var onlyName218: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2770 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2770 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName218 : LocaleString).add(var2770);
+                                                            var27 = (onlyName218 : LocaleString).add(suffixText);
                                                         case Talisman(_):
-                                                            onlyName219 = fromItem3.getOnlyName(false);
+                                                            var onlyName219: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2779 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2779 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName219 : LocaleString).add(var2779);
+                                                            var27 = (onlyName219 : LocaleString).add(suffixText);
                                                         case BagItem(_):
-                                                            onlyName220 = fromItem3.getOnlyName(false);
+                                                            var onlyName220: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2788 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2788 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName220 : LocaleString).add(var2788);
+                                                            var27 = (onlyName220 : LocaleString).add(suffixText);
                                                         case __D_Passive:
                                                             var27 = "";
                                                         case Consumable(_):
-                                                            onlyName221 = fromItem3.getOnlyName(false);
+                                                            var onlyName221: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2798 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2798 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName221 : LocaleString).add(var2798);
+                                                            var27 = (onlyName221 : LocaleString).add(suffixText);
                                                         case PreciousLoot(_):
-                                                            onlyName222 = fromItem3.getOnlyName(false);
+                                                            var onlyName222: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2807 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2807 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName222 : LocaleString).add(var2807);
+                                                            var27 = (onlyName222 : LocaleString).add(suffixText);
                                                         case Meta(_):
-                                                            onlyName223 = fromItem3.getOnlyName(false);
+                                                            var onlyName223: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2816 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2816 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName223 : LocaleString).add(var2816);
+                                                            var27 = (onlyName223 : LocaleString).add(suffixText);
                                                         case Perk(_):
-                                                            onlyName224 = fromItem3.getOnlyName(false);
+                                                            var onlyName224: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2825 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2825 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName224 : LocaleString).add(var2825);
+                                                            var27 = (onlyName224 : LocaleString).add(suffixText);
                                                         case Skin(_):
-                                                            onlyName225 = fromItem3.getOnlyName(false);
+                                                            var onlyName225: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2834 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2834 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName225 : LocaleString).add(var2834);
+                                                            var27 = (onlyName225 : LocaleString).add(suffixText);
                                                         case Head(_):
-                                                            onlyName226 = fromItem3.getOnlyName(false);
+                                                            var onlyName226: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2843 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2843 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName226 : LocaleString).add(var2843);
+                                                            var27 = (onlyName226 : LocaleString).add(suffixText);
                                                         case Aspect(_):
-                                                            onlyName227 = fromItem3.getOnlyName(false);
+                                                            var onlyName227: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2852 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2852 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName227 : LocaleString).add(var2852);
+                                                            var27 = (onlyName227 : LocaleString).add(suffixText);
                                                         case BossRushStatueUnlock(_):
-                                                            onlyName228 = fromItem3.getOnlyName(false);
+                                                            var onlyName228: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2861 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2861 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var27 = (onlyName228 : LocaleString).add(var2861);
+                                                            var27 = (onlyName228 : LocaleString).add(suffixText);
                                                     }
                                                     var1942 = langT17.untranslated("{" + var27 + "@SU}");
                                                 } else {
-                                                    kind29 = fromItem3.kind;
+                                                    var kind29: tool.InventItemKind = fromItem3.kind;
                                                     switch (kind29) {
                                                         case Weapon(_):
-                                                            onlyName229 = fromItem3.getOnlyName(false);
+                                                            var onlyName229: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2877 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2877 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var1942 = (onlyName229 : LocaleString).add(var2877);
+                                                            var1942 = (onlyName229 : LocaleString).add(suffixText);
                                                         case Active(_):
-                                                            onlyName230 = fromItem3.getOnlyName(false);
+                                                            var onlyName230: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2886 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2886 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var1942 = (onlyName230 : LocaleString).add(var2886);
+                                                            var1942 = (onlyName230 : LocaleString).add(suffixText);
                                                         case Talisman(_):
-                                                            onlyName231 = fromItem3.getOnlyName(false);
+                                                            var onlyName231: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2895 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2895 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var1942 = (onlyName231 : LocaleString).add(var2895);
+                                                            var1942 = (onlyName231 : LocaleString).add(suffixText);
                                                         case BagItem(_):
-                                                            onlyName232 = fromItem3.getOnlyName(false);
+                                                            var onlyName232: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2904 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2904 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var1942 = (onlyName232 : LocaleString).add(var2904);
+                                                            var1942 = (onlyName232 : LocaleString).add(suffixText);
                                                         case __D_Passive:
                                                             var1942 = "";
                                                         case Consumable(_):
-                                                            onlyName233 = fromItem3.getOnlyName(false);
+                                                            var onlyName233: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2914 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2914 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var1942 = (onlyName233 : LocaleString).add(var2914);
+                                                            var1942 = (onlyName233 : LocaleString).add(suffixText);
                                                         case PreciousLoot(_):
-                                                            onlyName234 = fromItem3.getOnlyName(false);
+                                                            var onlyName234: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2923 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2923 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var1942 = (onlyName234 : LocaleString).add(var2923);
+                                                            var1942 = (onlyName234 : LocaleString).add(suffixText);
                                                         case Meta(_):
-                                                            onlyName235 = fromItem3.getOnlyName(false);
+                                                            var onlyName235: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2932 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2932 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var1942 = (onlyName235 : LocaleString).add(var2932);
+                                                            var1942 = (onlyName235 : LocaleString).add(suffixText);
                                                         case Perk(_):
-                                                            onlyName236 = fromItem3.getOnlyName(false);
+                                                            var onlyName236: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2941 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2941 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var1942 = (onlyName236 : LocaleString).add(var2941);
+                                                            var1942 = (onlyName236 : LocaleString).add(suffixText);
                                                         case Skin(_):
-                                                            onlyName237 = fromItem3.getOnlyName(false);
+                                                            var onlyName237: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2950 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2950 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var1942 = (onlyName237 : LocaleString).add(var2950);
+                                                            var1942 = (onlyName237 : LocaleString).add(suffixText);
                                                         case Head(_):
-                                                            onlyName238 = fromItem3.getOnlyName(false);
+                                                            var onlyName238: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2959 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2959 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var1942 = (onlyName238 : LocaleString).add(var2959);
+                                                            var1942 = (onlyName238 : LocaleString).add(suffixText);
                                                         case Aspect(_):
-                                                            onlyName239 = fromItem3.getOnlyName(false);
+                                                            var onlyName239: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2968 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2968 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var1942 = (onlyName239 : LocaleString).add(var2968);
+                                                            var1942 = (onlyName239 : LocaleString).add(suffixText);
                                                         case BossRushStatueUnlock(_):
-                                                            onlyName240 = fromItem3.getOnlyName(false);
+                                                            var onlyName240: String = fromItem3.getOnlyName(deepShort);
+                                                            var suffixText: String;
                                                             if (fromItem3.hasLevels()) {
-                                                                var2977 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                             } else {
-                                                                var2977 = "";
+                                                                suffixText = "";
                                                             }
-                                                            var1942 = (onlyName240 : LocaleString).add(var2977);
+                                                            var1942 = (onlyName240 : LocaleString).add(suffixText);
                                                     }
                                                 }
                                             }
@@ -3417,421 +2996,466 @@ class HeadSelector extends GridSelector {
                                 }
                             }
                         } else {
-                            if (null == "Brutality") {
-                                langT18 = Lang.t;
-                                kind30 = fromItem3.kind;
+                            if (tier == "Brutality") {
+                                var langT18: GetText = Lang.t;
+                                var kind30: tool.InventItemKind = fromItem3.kind;
                                 switch (kind30) {
                                     case Weapon(_):
-                                        onlyName241 = fromItem3.getOnlyName(false);
+                                        var onlyName241: String = fromItem3.getOnlyName(rpShortName);
                                         if (fromItem3.hasLevels()) {
-                                            var2991 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            var26 = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var2991 = "";
+                                            var26 = "";
                                         }
-                                        var26 = (onlyName241 : LocaleString).add(var2991);
+                                        var26 = (onlyName241 : LocaleString).add(var26);
                                     case Active(_):
-                                        onlyName242 = fromItem3.getOnlyName(false);
+                                        var onlyName242: String = fromItem3.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var3000 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var3000 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName242 : LocaleString).add(var3000);
+                                        var26 = (onlyName242 : LocaleString).add(suffixText);
                                     case Talisman(_):
-                                        onlyName243 = fromItem3.getOnlyName(false);
+                                        var onlyName243: String = fromItem3.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var3009 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var3009 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName243 : LocaleString).add(var3009);
+                                        var26 = (onlyName243 : LocaleString).add(suffixText);
                                     case BagItem(_):
-                                        onlyName244 = fromItem3.getOnlyName(false);
+                                        var onlyName244: String = fromItem3.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var3018 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var3018 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName244 : LocaleString).add(var3018);
+                                        var26 = (onlyName244 : LocaleString).add(suffixText);
                                     case __D_Passive:
                                         var26 = "";
                                     case Consumable(_):
-                                        onlyName245 = fromItem3.getOnlyName(false);
+                                        var onlyName245: String = fromItem3.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var3028 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var3028 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName245 : LocaleString).add(var3028);
+                                        var26 = (onlyName245 : LocaleString).add(suffixText);
                                     case PreciousLoot(_):
-                                        onlyName246 = fromItem3.getOnlyName(false);
+                                        var onlyName246: String = fromItem3.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var3037 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var3037 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName246 : LocaleString).add(var3037);
+                                        var26 = (onlyName246 : LocaleString).add(suffixText);
                                     case Meta(_):
-                                        onlyName247 = fromItem3.getOnlyName(false);
+                                        var onlyName247: String = fromItem3.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var3046 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var3046 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName247 : LocaleString).add(var3046);
+                                        var26 = (onlyName247 : LocaleString).add(suffixText);
                                     case Perk(_):
-                                        onlyName248 = fromItem3.getOnlyName(false);
+                                        var onlyName248: String = fromItem3.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var3055 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var3055 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName248 : LocaleString).add(var3055);
+                                        var26 = (onlyName248 : LocaleString).add(suffixText);
                                     case Skin(_):
-                                        onlyName249 = fromItem3.getOnlyName(false);
+                                        var onlyName249: String = fromItem3.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var3064 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var3064 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName249 : LocaleString).add(var3064);
+                                        var26 = (onlyName249 : LocaleString).add(suffixText);
                                     case Head(_):
-                                        onlyName250 = fromItem3.getOnlyName(false);
+                                        var onlyName250: String = fromItem3.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var3073 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var3073 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName250 : LocaleString).add(var3073);
+                                        var26 = (onlyName250 : LocaleString).add(suffixText);
                                     case Aspect(_):
-                                        onlyName251 = fromItem3.getOnlyName(false);
+                                        var onlyName251: String = fromItem3.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var3082 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var3082 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName251 : LocaleString).add(var3082);
+                                        var26 = (onlyName251 : LocaleString).add(suffixText);
                                     case BossRushStatueUnlock(_):
-                                        onlyName252 = fromItem3.getOnlyName(false);
+                                        var onlyName252: String = fromItem3.getOnlyName(rpShortName);
+                                        var suffixText: String;
                                         if (fromItem3.hasLevels()) {
-                                            var3091 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                            suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                         } else {
-                                            var3091 = "";
+                                            suffixText = "";
                                         }
-                                        var26 = (onlyName252 : LocaleString).add(var3091);
+                                        var26 = (onlyName252 : LocaleString).add(suffixText);
                                 }
                                 var1942 = langT18.untranslated("{" + var26 + "@BR}");
                             } else {
-                                if (null == "Tactic") {
-                                    langT19 = Lang.t;
-                                    kind31 = fromItem3.kind;
+                                if (tier == "Tactic") {
+                                    var langT19: GetText = Lang.t;
+                                    var kind31: tool.InventItemKind = fromItem3.kind;
                                     switch (kind31) {
                                         case Weapon(_):
-                                            onlyName253 = fromItem3.getOnlyName(false);
+                                            var onlyName253: String = fromItem3.getOnlyName(rpShortName);
                                             if (fromItem3.hasLevels()) {
-                                                var3110 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                var26 = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var3110 = "";
+                                                var26 = "";
                                             }
-                                            var26 = (onlyName253 : LocaleString).add(var3110);
+                                            var26 = (onlyName253 : LocaleString).add(var26);
                                         case Active(_):
-                                            onlyName254 = fromItem3.getOnlyName(false);
+                                            var onlyName254: String = fromItem3.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var3119 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var3119 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName254 : LocaleString).add(var3119);
+                                            var26 = (onlyName254 : LocaleString).add(suffixText);
                                         case Talisman(_):
-                                            onlyName255 = fromItem3.getOnlyName(false);
+                                            var onlyName255: String = fromItem3.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var3128 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var3128 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName255 : LocaleString).add(var3128);
+                                            var26 = (onlyName255 : LocaleString).add(suffixText);
                                         case BagItem(_):
-                                            onlyName256 = fromItem3.getOnlyName(false);
+                                            var onlyName256: String = fromItem3.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var3137 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var3137 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName256 : LocaleString).add(var3137);
+                                            var26 = (onlyName256 : LocaleString).add(suffixText);
                                         case __D_Passive:
                                             var26 = "";
                                         case Consumable(_):
-                                            onlyName257 = fromItem3.getOnlyName(false);
+                                            var onlyName257: String = fromItem3.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var3147 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var3147 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName257 : LocaleString).add(var3147);
+                                            var26 = (onlyName257 : LocaleString).add(suffixText);
                                         case PreciousLoot(_):
-                                            onlyName258 = fromItem3.getOnlyName(false);
+                                            var onlyName258: String = fromItem3.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var3156 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var3156 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName258 : LocaleString).add(var3156);
+                                            var26 = (onlyName258 : LocaleString).add(suffixText);
                                         case Meta(_):
-                                            onlyName259 = fromItem3.getOnlyName(false);
+                                            var onlyName259: String = fromItem3.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var3165 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var3165 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName259 : LocaleString).add(var3165);
+                                            var26 = (onlyName259 : LocaleString).add(suffixText);
                                         case Perk(_):
-                                            onlyName260 = fromItem3.getOnlyName(false);
+                                            var onlyName260: String = fromItem3.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var3174 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var3174 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName260 : LocaleString).add(var3174);
+                                            var26 = (onlyName260 : LocaleString).add(suffixText);
                                         case Skin(_):
-                                            onlyName261 = fromItem3.getOnlyName(false);
+                                            var onlyName261: String = fromItem3.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var3183 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var3183 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName261 : LocaleString).add(var3183);
+                                            var26 = (onlyName261 : LocaleString).add(suffixText);
                                         case Head(_):
-                                            onlyName262 = fromItem3.getOnlyName(false);
+                                            var onlyName262: String = fromItem3.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var3192 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var3192 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName262 : LocaleString).add(var3192);
+                                            var26 = (onlyName262 : LocaleString).add(suffixText);
                                         case Aspect(_):
-                                            onlyName263 = fromItem3.getOnlyName(false);
+                                            var onlyName263: String = fromItem3.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var3201 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var3201 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName263 : LocaleString).add(var3201);
+                                            var26 = (onlyName263 : LocaleString).add(suffixText);
                                         case BossRushStatueUnlock(_):
-                                            onlyName264 = fromItem3.getOnlyName(false);
+                                            var onlyName264: String = fromItem3.getOnlyName(rpShortName);
+                                            var suffixText: String;
                                             if (fromItem3.hasLevels()) {
-                                                var3210 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                             } else {
-                                                var3210 = "";
+                                                suffixText = "";
                                             }
-                                            var26 = (onlyName264 : LocaleString).add(var3210);
+                                            var26 = (onlyName264 : LocaleString).add(suffixText);
                                     }
                                     var1942 = langT19.untranslated("{" + var26 + "@TA}");
                                 } else {
-                                    if (null == "Survival") {
-                                        langT20 = Lang.t;
-                                        kind32 = fromItem3.kind;
+                                    if (tier == "Survival") {
+                                        var langT20: GetText = Lang.t;
+                                        var kind32: tool.InventItemKind = fromItem3.kind;
                                         switch (kind32) {
                                             case Weapon(_):
-                                                onlyName265 = fromItem3.getOnlyName(false);
+                                                var onlyName265: String = fromItem3.getOnlyName(rpShortName);
                                                 if (fromItem3.hasLevels()) {
-                                                    var3229 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    var26 = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3229 = "";
+                                                    var26 = "";
                                                 }
-                                                var26 = (onlyName265 : LocaleString).add(var3229);
+                                                var26 = (onlyName265 : LocaleString).add(var26);
                                             case Active(_):
-                                                onlyName266 = fromItem3.getOnlyName(false);
+                                                var onlyName266: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3238 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3238 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName266 : LocaleString).add(var3238);
+                                                var26 = (onlyName266 : LocaleString).add(suffixText);
                                             case Talisman(_):
-                                                onlyName267 = fromItem3.getOnlyName(false);
+                                                var onlyName267: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3247 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3247 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName267 : LocaleString).add(var3247);
+                                                var26 = (onlyName267 : LocaleString).add(suffixText);
                                             case BagItem(_):
-                                                onlyName268 = fromItem3.getOnlyName(false);
+                                                var onlyName268: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3256 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3256 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName268 : LocaleString).add(var3256);
+                                                var26 = (onlyName268 : LocaleString).add(suffixText);
                                             case __D_Passive:
                                                 var26 = "";
                                             case Consumable(_):
-                                                onlyName269 = fromItem3.getOnlyName(false);
+                                                var onlyName269: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3266 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3266 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName269 : LocaleString).add(var3266);
+                                                var26 = (onlyName269 : LocaleString).add(suffixText);
                                             case PreciousLoot(_):
-                                                onlyName270 = fromItem3.getOnlyName(false);
+                                                var onlyName270: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3275 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3275 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName270 : LocaleString).add(var3275);
+                                                var26 = (onlyName270 : LocaleString).add(suffixText);
                                             case Meta(_):
-                                                onlyName271 = fromItem3.getOnlyName(false);
+                                                var onlyName271: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3284 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3284 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName271 : LocaleString).add(var3284);
+                                                var26 = (onlyName271 : LocaleString).add(suffixText);
                                             case Perk(_):
-                                                onlyName272 = fromItem3.getOnlyName(false);
+                                                var onlyName272: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3293 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3293 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName272 : LocaleString).add(var3293);
+                                                var26 = (onlyName272 : LocaleString).add(suffixText);
                                             case Skin(_):
-                                                onlyName273 = fromItem3.getOnlyName(false);
+                                                var onlyName273: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3302 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3302 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName273 : LocaleString).add(var3302);
+                                                var26 = (onlyName273 : LocaleString).add(suffixText);
                                             case Head(_):
-                                                onlyName274 = fromItem3.getOnlyName(false);
+                                                var onlyName274: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3311 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3311 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName274 : LocaleString).add(var3311);
+                                                var26 = (onlyName274 : LocaleString).add(suffixText);
                                             case Aspect(_):
-                                                onlyName275 = fromItem3.getOnlyName(false);
+                                                var onlyName275: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3320 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3320 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName275 : LocaleString).add(var3320);
+                                                var26 = (onlyName275 : LocaleString).add(suffixText);
                                             case BossRushStatueUnlock(_):
-                                                onlyName276 = fromItem3.getOnlyName(false);
+                                                var onlyName276: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3329 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3329 = "";
+                                                    suffixText = "";
                                                 }
-                                                var26 = (onlyName276 : LocaleString).add(var3329);
+                                                var26 = (onlyName276 : LocaleString).add(suffixText);
                                         }
                                         var1942 = langT20.untranslated("{" + var26 + "@SU}");
                                     } else {
-                                        kind33 = fromItem3.kind;
+                                        var kind33: tool.InventItemKind = fromItem3.kind;
                                         switch (kind33) {
                                             case Weapon(_):
-                                                onlyName277 = fromItem3.getOnlyName(false);
+                                                var onlyName277: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3345 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3345 = "";
+                                                    suffixText = "";
                                                 }
-                                                var1942 = (onlyName277 : LocaleString).add(var3345);
+                                                var1942 = (onlyName277 : LocaleString).add(suffixText);
                                             case Active(_):
-                                                onlyName278 = fromItem3.getOnlyName(false);
+                                                var onlyName278: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3354 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3354 = "";
+                                                    suffixText = "";
                                                 }
-                                                var1942 = (onlyName278 : LocaleString).add(var3354);
+                                                var1942 = (onlyName278 : LocaleString).add(suffixText);
                                             case Talisman(_):
-                                                onlyName279 = fromItem3.getOnlyName(false);
+                                                var onlyName279: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3363 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3363 = "";
+                                                    suffixText = "";
                                                 }
-                                                var1942 = (onlyName279 : LocaleString).add(var3363);
+                                                var1942 = (onlyName279 : LocaleString).add(suffixText);
                                             case BagItem(_):
-                                                onlyName280 = fromItem3.getOnlyName(false);
+                                                var onlyName280: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3372 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3372 = "";
+                                                    suffixText = "";
                                                 }
-                                                var1942 = (onlyName280 : LocaleString).add(var3372);
+                                                var1942 = (onlyName280 : LocaleString).add(suffixText);
                                             case __D_Passive:
                                                 var1942 = "";
                                             case Consumable(_):
-                                                onlyName281 = fromItem3.getOnlyName(false);
+                                                var onlyName281: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3382 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3382 = "";
+                                                    suffixText = "";
                                                 }
-                                                var1942 = (onlyName281 : LocaleString).add(var3382);
+                                                var1942 = (onlyName281 : LocaleString).add(suffixText);
                                             case PreciousLoot(_):
-                                                onlyName282 = fromItem3.getOnlyName(false);
+                                                var onlyName282: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3391 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3391 = "";
+                                                    suffixText = "";
                                                 }
-                                                var1942 = (onlyName282 : LocaleString).add(var3391);
+                                                var1942 = (onlyName282 : LocaleString).add(suffixText);
                                             case Meta(_):
-                                                onlyName283 = fromItem3.getOnlyName(false);
+                                                var onlyName283: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3400 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3400 = "";
+                                                    suffixText = "";
                                                 }
-                                                var1942 = (onlyName283 : LocaleString).add(var3400);
+                                                var1942 = (onlyName283 : LocaleString).add(suffixText);
                                             case Perk(_):
-                                                onlyName284 = fromItem3.getOnlyName(false);
+                                                var onlyName284: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3409 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3409 = "";
+                                                    suffixText = "";
                                                 }
-                                                var1942 = (onlyName284 : LocaleString).add(var3409);
+                                                var1942 = (onlyName284 : LocaleString).add(suffixText);
                                             case Skin(_):
-                                                onlyName285 = fromItem3.getOnlyName(false);
+                                                var onlyName285: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3418 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3418 = "";
+                                                    suffixText = "";
                                                 }
-                                                var1942 = (onlyName285 : LocaleString).add(var3418);
+                                                var1942 = (onlyName285 : LocaleString).add(suffixText);
                                             case Head(_):
-                                                onlyName286 = fromItem3.getOnlyName(false);
+                                                var onlyName286: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3427 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3427 = "";
+                                                    suffixText = "";
                                                 }
-                                                var1942 = (onlyName286 : LocaleString).add(var3427);
+                                                var1942 = (onlyName286 : LocaleString).add(suffixText);
                                             case Aspect(_):
-                                                onlyName287 = fromItem3.getOnlyName(false);
+                                                var onlyName287: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3436 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3436 = "";
+                                                    suffixText = "";
                                                 }
-                                                var1942 = (onlyName287 : LocaleString).add(var3436);
+                                                var1942 = (onlyName287 : LocaleString).add(suffixText);
                                             case BossRushStatueUnlock(_):
-                                                onlyName288 = fromItem3.getOnlyName(false);
+                                                var onlyName288: String = fromItem3.getOnlyName(rpShortName);
+                                                var suffixText: String;
                                                 if (fromItem3.hasLevels()) {
-                                                    var3445 = (" " : LocaleString).add(fromItem3.getNameSuffix());
+                                                    suffixText = (" " : LocaleString).add(fromItem3.getNameSuffix());
                                                 } else {
-                                                    var3445 = "";
+                                                    suffixText = "";
                                                 }
-                                                var1942 = (onlyName288 : LocaleString).add(var3445);
+                                                var1942 = (onlyName288 : LocaleString).add(suffixText);
                                         }
                                     }
                                 }
@@ -3840,20 +3464,8 @@ class HeadSelector extends GridSelector {
                     }
                 }
                 nameText3.set_text(var1942);
-                descText2 = this.descText;
-                if (super.getEntryAt(this.curX, this.curY) == null) {
-                    var3453 = null;
-                } else {
-                    var3453 = this.heads[super.getEntryAt(this.curX, this.curY).i];
-                }
-                descText2.set_text(tool.InventItem.fromItem(var3453.id, null).getAmbiantDesc());
-                hintText3 = this.hintText;
-                if (super.getEntryAt(this.curX, this.curY) == null) {
-                    var3470 = null;
-                } else {
-                    var3470 = this.heads[super.getEntryAt(this.curX, this.curY).i];
-                }
-                hintText3.set_text(tool.InventItem.fromItem(var3470.id, null).getGameplayDesc(null));
+                this.descText.set_text(tool.InventItem.fromItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]).id, null).getAmbiantDesc());
+                this.hintText.set_text(tool.InventItem.fromItem((super.getEntryAt(this.curX, this.curY) == null ? null : this.heads[super.getEntryAt(this.curX, this.curY).i]).id, null).getGameplayDesc(null));
                 if (super.getEntryAt(this.curX, this.curY) == null) {
                     var3488 = null;
                 } else {

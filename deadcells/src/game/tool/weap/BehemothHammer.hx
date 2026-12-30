@@ -162,34 +162,29 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
         var var94: Float = this.hammerChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
-        if (!((var94 < 0.0 ? 0.0 : (var94 > 1.0 ? 1.0 : var94)) >= 1.0) && !this.item.hasAffix("InstantCharge")) {
-            this.owner._level.viewport.shakeS(0.5, 0.8, 0.4);
-        } else {
+        if (((var94 < 0.0 ? 0.0 : (var94 > 1.0 ? 1.0 : var94)) >= 1.0) || this.item.hasAffix("InstantCharge")) {
             this.owner._level.viewport.shakeS(0.7, 1.0, 0.6);
+        } else {
+            this.owner._level.viewport.shakeS(0.5, 0.8, 0.4);
         }
         var owner3: en.Hero = this.owner;
         var var113: Float = 0.2 * this.owner.dir;
-        var var7: Int = owner3.life;
         var var132: Int;
-        var cx: Int;
-        if (var7 > 0 && !owner3.destroyed) {
-            var7 = (var113 > 0.0 ? 1 : -1);
+        if (owner3.life > 0 && !owner3.destroyed) {
+            var var7 = (var113 > 0.0 ? 1 : -1);
             var var124: Float = 0.5 + (owner3.dx + owner3.bdx + (var113 < 0.0 ? -var113 : var113)) * 5.0;
             var var126: Float;
             if (owner3.get_pf() == null) {
                 var126 = 0.0;
             } else {
-                var var130: Float;
-                var130 = owner3.cx + owner3.xr;
+                var var130: Float = owner3.cx + owner3.xr;
                 if (var7 == -1) {
                     var132 = owner3.get_pf().left;
                 } else {
-                    var pf: Platform;
-                    pf = owner3.get_pf();
+                    var pf: Platform = owner3.get_pf();
                     var132 = pf.left + pf.wid - 1 + 1;
                 }
-                var var139: Float;
-                var139 = var130 - var132;
+                var var139: Float = var130 - var132;
                 var126 = (var139 < 0.0 ? -var139 : var139);
             }
             if (var124 < var126) {
@@ -267,7 +262,8 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             if (var189 == null) {
                 var189 = 99999;
             }
-            var p: HSprite = new HSprite(Assets.fxWeapon, atkFx2);
+            var rpSoftp: Null<Bool> = null;
+            var p: HSprite = new HSprite(Assets.fxWeapon, atkFx2, 0);
             if (ownerSpr != null) {
                 ownerSpr.addChild(p);
             }
@@ -276,8 +272,8 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             pPivot.centerFactorY = 0.0;
             pPivot.usingFactor = true;
             pPivot.isUndefined = false;
-            if (null != null) {
-                p.smooth = null;
+            if (rpSoftp != null) {
+                p.smooth = rpSoftp;
             }
             p.get_anim().play(atkFx2, var189, null);
             if (cast(var191, Bool)) {
@@ -293,13 +289,11 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             (cast p.addShader(new GradientHiLo(13243412, 16754944, null)) : GradientHiLo);
         }
         if (!this.disableSounds && this.skills != null && super.get_curSkill() != null) {
-            super.playReleaseSfx(null, null, false, null, null);
+            super.playReleaseSfx(null, null);
         }
         var var228: Float = this.hammerChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
         var var265: Bool;
-        if (!((var228 < 0.0 ? 0.0 : (var228 > 1.0 ? 1.0 : var228)) >= 1.0) && !this.item.hasAffix("InstantCharge") || super.get_curSkill() == null) {
-            var265 = false;
-        } else {
+        if ((((var228 < 0.0 ? 0.0 : (var228 > 1.0 ? 1.0 : var228)) >= 1.0) || this.item.hasAffix("InstantCharge")) && super.get_curSkill() != null) {
             var cd2: tool.Cooldown = this.cd;
             var var240: Float = super.get_curSkill().chargeMaxF - 1.0;
             var var70: Bool;
@@ -310,21 +304,20 @@ class BehemothHammer extends tool.Cooldown.Weapon {
                 var70 = false;
             }
             var265 = !var70;
-        }
+        } else { var265 = false; }
         if (var265) {
             var map2: LevelMap;
             var shockWaveHit: ((Float, Float) -> Void) = (this_, x) -> {
         var area: tool.LevelAreaAffect;
         var e: tool.Team.TeamIterator;
         var e1: Entity;
-        var var88: Float;
-        var var95: Float;
         var var132: Bool;
         this.owner._level.fx.behemothAttack(this_, x);
         var cx: Int = Math.floor(this_ / 24.0);
         var cy: Int = Math.floor(x / 24.0) - 1;
         var ownerSpr: pr.Level = this.owner._level;
-        if (cx >= 0 && cx < ownerSpr.map.wid && cy >= 0 && cy < ownerSpr.map.hei) {
+                var rpMap = ownerSpr.map;
+        if (cx >= 0 && cx < rpMap.wid && cy >= 0 && cy < rpMap.hei) {
             area = ownerSpr.fastAoeAccess[cx + cy * ownerSpr.map.wid];
         } else {
             area = null;
@@ -341,8 +334,8 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         }
         while (e.hasNext()) {
             e1 = e.next();
-            var88 = (e1.cx + e1.xr) * 24.0 - this_;
-            var95 = (e1.cy + e1.yr) * 24.0 - x;
+            var var88: Float = (e1.cx + e1.xr) * 24.0 - this_;
+            var var95: Float = (e1.cy + e1.yr) * 24.0 - x;
             if (var88 * var88 + var95 * var95 <= 2304.0 && x >= (e1.cy + e1.yr) * 24.0 && !e1.cd._hasSetF(1461714944, 0.5 * e1.cd.baseFps, false)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, this.itemInf.props.power, this.owner.getRelevantTierFor(this.item));
                 a.addTag(1);
@@ -361,18 +354,14 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             var owner7: en.Hero = this.owner;
             var owner8: en.Hero = this.owner;
             this.owner._level.fx.dispLine((owner7.cx + owner7.xr) * 24.0, (owner8.cy + owner8.yr) * 24.0 - owner8.hei * 0.5, (this.owner.dir == 1 ? 0.85 : 2.29), 96.0);
-            var var315: Int = Std.int(cast(super.get_curSkillInf().props.limit, Float) + cast(super.get_curSkillInf().props.range, Float));
-            for (d in 0...var315) {
-                cx = this.owner.cx + d * this.owner.dir;
+            for (d in 0...Std.int(cast(super.get_curSkillInf().props.limit, Float) + cast(super.get_curSkillInf().props.range, Float))) {
+                var cx = this.owner.cx + d * this.owner.dir;
                 map2 = this.owner._level.map;
-                var var323: Int;
-                var323 = this.owner.cy + 1;
+                var var323: Int = this.owner.cy + 1;
                 var var356: Bool;
                 if (map2.hasColl(cx, var323)) {
-                    var map3: LevelMap;
-                    map3 = this.owner._level.map;
-                    var ownerCy: Int;
-                    ownerCy = this.owner.cy;
+                    var map3: LevelMap = this.owner._level.map;
+                    var ownerCy: Int = this.owner.cy;
                     var356 = map3.hasColl(cx, ownerCy);
                 } else {
                     var356 = true;
@@ -380,14 +369,15 @@ class BehemothHammer extends tool.Cooldown.Weapon {
                 if (var356) {
                     break;
                 }
-                var var357: Float;
-                var357 = d;
+                var var357: Float = d;
                 var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
                 curSkillInf = super.get_curSkillInf();
                 var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-                props2 = curSkillInf.props;
                 if (cast(curSkillInf.props.range, Float) < var357) {
-                    this.owner.delayer.addS(null, () -> __anon_36164(__ClosureCtx_12071.Ctx(shockWaveHit, (cx + 0.5) * 24.0, (this.owner._level.map.getGroundY(cx, this.owner.cy) + 1) * 24)), (d - 1) * 0.05);
+                    var rpDelayer = this.owner.delayer;
+                    var rpX = (cx + 0.5) * 24.0;
+                    var rpY: Float = (this.owner._level.map.getGroundY(cx, this.owner.cy) + 1) * 24;
+                    rpDelayer.addS(null, function(): Void { shockWaveHit(rpX, rpY); }, (d - 1) * 0.05);
                 }
             }
         }

@@ -363,38 +363,73 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function initSkills(): Void {
         super.initSkills();
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shuriken");
-        var ang: Array<Float> = [0.0];
+        var ang=0.0;
         this.shurikenShootAttk = super.createOldSkill("shuriken", null);
         this.shurikenShootAttk.setTimers(inf.charge, inf.coolDown * 10.0, null);
         this.shurikenShootAttk.hitFrame = inf.hitFrame;
         this.shurikenShootAttk.useSoundsFromMob(inf);
         this.curShurikenAttk = 0;
         this.shurikenShootAttk.dynOnChargeStart = function() {
-        var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            if (anim.stack[0].group != "throwShurikenLoad") {
+            var anim: AnimManager = this.spr.get_anim();
+            if (!anim.destroyed && anim.stack.length > 0) {
+                if (anim.stack[0].group != "throwShurikenLoad") {
+                    this.spr.get_anim().play("throwShurikenLoad", null, null).loop(null);
+                }
+            } else {
                 this.spr.get_anim().play("throwShurikenLoad", null, null).loop(null);
             }
-        } else {
-            this.spr.get_anim().play("throwShurikenLoad", null, null).loop(null);
-        }
-        this.updateShurikenLaunch(true);
-        this.lookAt(this.nemesisTarget);
-    };
+            this.updateShurikenLaunch(true);
+            this.lookAt(this.nemesisTarget);
+        };
         this.shurikenShootAttk.dynOnCharging = (r) -> {};
         this.shurikenShootAttk.dynOnAttackAnim = function() {
-        this.spr.get_anim().play("throwShuriken", null, null).stopOnLastFrame();
-        this.updateShurikenLaunch();
-        this._level.fx.shurikenShine(this.shuLaunch.x, this.shuLaunch.y, 16777215);
-        this.shurikenShootAttk.playReleaseSfx(null, null);
-        Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
-    };
-        this.shurikenShootAttk.dynOnExecute = function(__lam0: Float): Void { __anon_29985(__ClosureCtx_15191.Ctx(inf, ang, this), __lam0); };
+            this.spr.get_anim().play("throwShuriken", null, null).stopOnLastFrame();
+            this.updateShurikenLaunch();
+            this._level.fx.shurikenShine(this.shuLaunch.x, this.shuLaunch.y, 16777215);
+            this.shurikenShootAttk.playReleaseSfx(null, null);
+            Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
+        };
+        this.shurikenShootAttk.dynOnExecute = function(rtLiftedArg0: Float): Void {
+            var p: HSprite = this._level.fx.playTimeKeeperAttack(this, "fxThrowShuriken", 1, 16773535, 16530435);
+            var anim: AnimManager = p.get_anim();
+            var var46: Float = 0.5 * this.shurikenShootAttk.getCastSpeed();
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].speed = var46;
+            }
+            var nemesisTarget2: Entity = this.nemesisTarget;
+            var var65: Float = (nemesisTarget2.cy + nemesisTarget2.yr) * 24.0 - nemesisTarget2.hei * 0.5 - this.get_shootY();
+            var nemesisTarget3: Entity = this.nemesisTarget;
+            var var75: Float = Math.atan2(var65, (nemesisTarget3.cx + nemesisTarget3.xr) * 24.0 - this.get_shootX());
+            ang=var75;
+            if (this.dir == 1 && ang>0.785) ang=0.785; else if(this.dir==1 && ang< -0.785) ang=-0.785;
+            if(this.dir == -1 && ang>0.0 && ang<2.355) ang=2.355;else if(this.dir == -1 && ang<0.0 && ang> -2.355) ang=-2.355;
+            var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, this.brutalityTier);
+            var timeKeeperShuriken: en.bu.TimeKeeperShuriken = new en.bu.TimeKeeperShuriken(this, ad, ang, cast 1);
+            timeKeeperShuriken.init();
+            timeKeeperShuriken.initOrigin(this.get_shootX(), this.get_shootY());
+            var var185: en.mob.boss.TimeKeeper = this;
+            var185.curShurikenAttk--;
+            var curShurikenAttk2: Int = this.curShurikenAttk;
+            if (curShurikenAttk2 > 0) {
+                this.shurikenShootAttk.resetCoolDown();
+                this.shurikenShootAttk.prepare(null);
+                var shurikenShootAttk2: OldSkill = this.shurikenShootAttk;
+                if (shurikenShootAttk2.chargeF > 0.0) {
+                    var var204: Float = shurikenShootAttk2.chargeF - shurikenShootAttk2.secToFrames(0.2);
+                    shurikenShootAttk2.chargeF = (var204 > 1.0 ? var204 : 1.0);
+                }
+            } else {
+                var duration: Float = this.adaptLockDuration(inf.lockAiAfter);
+                this.lockAiS(duration);
+                var cd2: tool.Cooldown = this.cd;
+                cd2._setF(1757413376, duration * this.cd.baseFps, false);
+            }
+        };
         this.frontArea = new tool.Area(super.getOldSkillInfos("front").radius * 24.0, null);
         this.frontArea.setRelativePos(this, this.frontArea.widPx / 24.0 * 24.0 * 0.5, 0.0);
         this.symFrontArea = new tool.Area(super.getOldSkillInfos("front").radius * 24.0, null);
         this.symFrontArea.setRelativePos(this, -(this.frontArea.widPx / 24.0 * 24.0 * 0.5), 0.0);
-        inf = super.getOldSkillInfos("levelUpRadius");
+        var inf = super.getOldSkillInfos("levelUpRadius");
         this.levelUpRadiusArea = new tool.Area(inf.radius * 24.0, null);
         this.levelUpRadiusArea.setRelativePos(this, 0.0, 0.0);
         this.levelUpRadiusAttk = super.createOldSkill("levelUpRadius", null);
@@ -402,748 +437,955 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.levelUpRadiusAttk.useSoundsFromMob(inf);
         this.levelUpRadiusAttk.hitFrame = inf.hitFrame;
         this.levelUpRadiusAttk.dynOnChargeStart = function() {
-        if (this.delayedVolte != null) {
-            this.onDelayedVolteCancel();
-            this.delayedVolte = null;
-        }
-        this.levelUpRadiusAttk.playChargeSfx(null, null);
-        var arg0Cd: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1759510528);
-        if (get2 != null) {
-            arg0Cd.cdList.remove(get2);
-            get2.frames = 0.0;
-            arg0Cd.fastCheck.remove(get2.k);
-        }
-        for (ps in this.radiusSwords) {
-            ps.show(this.levelUpRadiusArea.widPx / 24.0 * 24.0 * 0.5);
-        }
-    };
+            if (this.delayedVolte != null) {
+                this.onDelayedVolteCancel();
+                this.delayedVolte = null;
+            }
+            this.levelUpRadiusAttk.playChargeSfx(null, null);
+            var arg0Cd: tool.Cooldown = this.cd;
+            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1759510528);
+            if (get2 != null) {
+                arg0Cd.cdList.remove(get2);
+                get2.frames = 0.0;
+                arg0Cd.fastCheck.remove(get2.k);
+            }
+            for (ps in this.radiusSwords) {
+                ps.show(this.levelUpRadiusArea.widPx / 24.0 * 24.0 * 0.5);
+            }
+        };
         this.levelUpRadiusAttk.dynOnCharging = function(r): Void { this._level.fx.chargeArea(this.levelUpRadiusArea, r, 1370595); };
         this.levelUpRadiusAttk.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame();
         };
         this.levelUpRadiusAttk.dynOnExecute = function(r: Float) {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var33: (Void -> Float);
-        var var35: ((Float) -> Void);
-        var o: tool.Team.TeamIterator;
-        var o1: Entity;
-        var var132: Float;
-        var var134: Float;
-        var var141: Float;
-        var var154: Float;
-        var var160: Int;
-        var var174: Float;
-        var var176: Float;
-        var var186: Float;
-        var var200: Float;
-        var p: HSprite = this._level.fx.playTimeKeeperAttack(this, "fxKingsBladeCast", 1, 16773535, 16530435);
-        var anim: AnimManager = p.get_anim();
-        var var64: Float = 0.5 * this.levelUpRadiusAttk.getCastSpeed();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = var64;
-        }
-        var arg0Cd: tool.Cooldown = this.cd;
-        var var77: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1761607680);
-        if (get2 == null || !(var77 < get2.frames) || !false) {
-            if (var77 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var77;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(1761607680, var77);
-                    arg0Cd.fastCheck.set(1761607680, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
+            var cdInst: tool.Cooldown.CdInst;
+            var var33: (Void -> Float);
+            var var35: ((Float) -> Void);
+            var o: tool.Team.TeamIterator;
+            var p: HSprite = this._level.fx.playTimeKeeperAttack(this, "fxKingsBladeCast", 1, 16773535, 16530435);
+            var anim: AnimManager = p.get_anim();
+            var var64: Float = 0.5 * this.levelUpRadiusAttk.getCastSpeed();
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].speed = var64;
             }
-        }
-        if (this.bossLevel == 2) {
-            var arg0Cd2: tool.Cooldown = this.cd;
-            var var100: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1763704832);
-            if (get3 == null || !(var100 < get3.frames) || !false) {
-                if (var100 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        arg0Cd2.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        arg0Cd2.fastCheck.remove(get3.k);
+            var arg0Cd: tool.Cooldown = this.cd;
+            var var77: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1761607680);
+            if (get2 != null && var77 < get2.frames && false) {} else {
+                if (var77 <= 0.0 && get2 != null) {
+                    if (get2 != null) {
+                        arg0Cd.cdList.remove(get2);
+                        get2.frames = 0.0;
+                        arg0Cd.fastCheck.remove(get2.k);
                     }
                 } else {
-                    if (get3 != null) {
-                        get3.frames = var100;
+                    if (get2 != null) {
+                        get2.frames = var77;
                     } else {
-                        cdInst2 = new tool.Cooldown.CdInst(1763704832, var100);
-                        arg0Cd2.fastCheck.set(1763704832, cdInst2);
-                        arg0Cd2.cdList.push(cdInst2);
+                        cdInst = new tool.Cooldown.CdInst(1761607680, var77);
+                        arg0Cd.fastCheck.set(1761607680, cdInst);
+                        arg0Cd.cdList.push(cdInst);
                     }
                 }
             }
-        }
-        var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        var var32: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var32 == null) {
-            var33 = null;
-        } else {
-            var33 = () -> cast(var32(), Float);
-        }
-        var var34: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var35 = var34;
-        tw2.create_(var33, var35, null, 0.85, null, cast 1000).update(viewport2.updateSizes);
-        this.lockAiS(99999.0);
-        var audioTmp1 = this._level.lAudio;
-        var loaderTmp1 = hxd.Res.get_loader();
-        audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_berserk_lvluploop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(function(): Bool {
-        if (!this.destroyed) {
-            return this.cd.fastCheck.exists(1761607680);
-        }
-        return false;
-        }, true, 0.0, null);
-        if (this._team == null) {
-            o = null;
-        } else {
-            var var128: tool.Team = this._team;
-            o = var128.opponentsIterator.reset(var128);
-        }
-        while (o.hasNext()) {
-            o1 = o.next();
-            if (o1 == null) {
-                var132 = 99999.0;
-            } else {
-                if (o1 == null) {
-                    var134 = 99999.0;
-                } else {
-                    var141 = this.cx + this.xr - (o1.cx + o1.xr);
-                    var154 = this.cy + this.yr - 0.020833333333333332 * this.hei - (o1.cy + o1.yr - 0.020833333333333332 * o1.hei);
-                    var134 = var141 * var141 + var154 * var154;
+            if (this.bossLevel == 2) {
+                var arg0Cd2: tool.Cooldown = this.cd;
+                var var100: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
+                var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1763704832);
+                if (get3 != null && var100 < get3.frames && false) {} else {
+                    if (var100 <= 0.0 && get3 != null) {
+                        if (get3 != null) {
+                            arg0Cd2.cdList.remove(get3);
+                            get3.frames = 0.0;
+                            arg0Cd2.fastCheck.remove(get3.k);
+                        }
+                    } else {
+                        if (get3 != null) {
+                            get3.frames = var100;
+                        } else {
+                            var cdInst2: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(1763704832, var100);
+                            arg0Cd2.fastCheck.set(1763704832, cdInst2);
+                            arg0Cd2.cdList.push(cdInst2);
+                        }
+                    }
                 }
-                var132 = Math.sqrt(var134);
             }
-            if (var132 < 4.0) {
-                if (o1 == null) {
-                    var160 = this.dir;
-                } else {
-                    var160 = ((o1.cx + o1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+            var viewport2: Viewport = this._level.viewport;
+            var tw2: Tweenie = viewport2.tw;
+            tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 0.85, null, cast 1000).update(viewport2.updateSizes);
+            this.lockAiS(99999.0);
+            var audioTmp1 = this._level.lAudio;
+            var loaderTmp1 = hxd.Res.get_loader();
+            audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/enm/enm_berserk_lvluploop.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null).holdWhile(function(): Bool {
+                if (!this.destroyed) {
+                    return this.cd.fastCheck.exists(1761607680);
                 }
+                return false;
+            }, true, (null : (hxd.snd.Channel -> Void)));
+            if (this._team == null) {
+                o = null;
+            } else {
+                var var128: tool.Team = this._team;
+                o = var128.opponentsIterator.reset(var128);
+            }
+            while (o.hasNext()) {
+                var o1=o.next();var var132:Float;
                 if (o1 == null) {
-                    var174 = 99999.0;
+                    var132 = 99999.0;
                 } else {
+                    var var134: Float;
                     if (o1 == null) {
-                        var176 = 99999.0;
+                        var134 = 99999.0;
                     } else {
-                        var186 = this.cx + this.xr - (o1.cx + o1.xr);
-                        var200 = this.cy + this.yr - 0.020833333333333332 * this.hei - (o1.cy + o1.yr - 0.020833333333333332 * o1.hei);
-                        var176 = var186 * var186 + var200 * var200;
+                        var rpHalf = 0.020833333333333332;
+                        var var141: Float = this.cx + this.xr - (o1.cx + o1.xr);
+                        var var154: Float = this.cy + this.yr - rpHalf * this.hei - (o1.cy + o1.yr - rpHalf * o1.hei);
+                        var134 = var141 * var141 + var154 * var154;
                     }
-                    var174 = Math.sqrt(var176);
+                    var132 = Math.sqrt(var134);
                 }
-                o1.bump(var160 * 0.5 * (4.0 - var174), -(0.2 + Math.random() * 0.3), null);
+                if (var132 < 4.0) {
+                    var var160 = o1==null?this.dir:((this.cx+this.xr)*24.0>(o1.cx+o1.xr)*24.0?-1:1);
+                    var var174: Float;
+                    if (o1 == null) {
+                        var174 = 99999.0;
+                    } else {
+                        var var176: Float;
+                        if (o1 == null) {
+                            var176 = 99999.0;
+                        } else {
+                            var rpHalf2 = 0.020833333333333332;
+                            var var186: Float = this.cx + this.xr - (o1.cx + o1.xr);
+                            var var200: Float = this.cy + this.yr - rpHalf2 * this.hei - (o1.cy + o1.yr - rpHalf2 * o1.hei);
+                            var176 = var186 * var186 + var200 * var200;
+                        }
+                        var174 = Math.sqrt(var176);
+                    }
+                    o1.bump(var160 * 0.5 * (4.0 - var174), -(0.2 + Math.random() * 0.3), null);
+                }
             }
-        }
-    };
+        };
         this.levelUpRadiusAttk.dynOnInterrupt = function(r: Float) {
-        for (ps in this.radiusSwords) {
-            ps.hide();
-        }
-        this.levelUpRadiusAttk.dynOnExecute(r);
-    };
-        inf = super.getOldSkillInfos("front");
-        var announced: Array<Bool> = [false];
+            for (ps in this.radiusSwords) {
+                ps.hide();
+            }
+            this.levelUpRadiusAttk.dynOnExecute(r);
+        };
+        var inf = super.getOldSkillInfos("front");
+        var announced:Bool=false;
         this.frontAttk = super.createOldSkill("front", null);
         this.frontAttk.setTimers(inf.charge, this.adaptCDDuration(inf.coolDown), null);
         this.frontAttk.hitFrame = inf.hitFrame;
         this.frontAttk.useSoundsFromMob(inf);
         this.frontAttk.canMoveDuringCharge = false;
         this.frontAttk.dynOnChargeStart = () -> {
-        var frontAttk2: OldSkill;
-        var var53: Float;
-        this.frontAttk.playChargeSfx(null, null);
-        var var9: Array<Dynamic> = announced;
-        var9[0] = false;
-        this.frontAttk.hitFrame = ((cast(this.curFrontAttk, Int) : Int) % 2 == 0 ? 14 : 16);
-        this.lookAt(this.nemesisTarget);
-        var curFrontAttk2: Null<Int> = this.curFrontAttk;
-        if (curFrontAttk2 == 0) {
-            var bossRushModifiers2: { var cdMod: Float; var enabled: Bool; var heal: Float; var lockMod: Float; } = this.bossRushModifiers;
-            if (bossRushModifiers2.enabled) {
-                this.spr.get_anim().play("atkLoadA", null, null).loop(null);
-                frontAttk2 = this.frontAttk;
-                if (frontAttk2.chargeF > 0.0) {
-                    var53 = frontAttk2.chargeF - frontAttk2.secToFrames(inf.charge * 0.3);
-                    frontAttk2.chargeF = (var53 > 1.0 ? var53 : 1.0);
+            var frontAttk2: OldSkill;
+            this.frontAttk.playChargeSfx(null, null);
+            announced = false;
+            this.frontAttk.hitFrame = ((cast(this.curFrontAttk, Int) : Int) % 2 == 0 ? 14 : 16);
+            this.lookAt(this.nemesisTarget);
+            var curFrontAttk2: Null<Int> = this.curFrontAttk;
+            if (curFrontAttk2 == 0) {
+                var bossRushModifiers2: { var cdMod: Float; var enabled: Bool; var heal: Float; var lockMod: Float; } = this.bossRushModifiers;
+                if (bossRushModifiers2.enabled) {
+                    this.spr.get_anim().play("atkLoadA", null, null).loop(null);
+                    frontAttk2 = this.frontAttk;
+                    if (frontAttk2.chargeF > 0.0) {
+                        var var53 = frontAttk2.chargeF - frontAttk2.secToFrames(inf.charge * 0.3);
+                        frontAttk2.chargeF = (var53 > 1.0 ? var53 : 1.0);
+                    }
                 }
             }
-        }
-        var curFrontAttk3: Null<Int> = this.curFrontAttk;
-        if (curFrontAttk3 == 2) {
-            this.spr.get_anim().play("atkLoadA", null, null).loop(null);
-        }
-        this.frontAttk.playChargeSfx(null, null);
-        return;
-    };
-        this.frontAttk.dynOnCharging = function(__lam0: Float): Void { __anon_29995(__ClosureCtx_15196.Ctx(this, announced), __lam0); };
+            var curFrontAttk3: Null<Int> = this.curFrontAttk;
+            if (curFrontAttk3 == 2) {
+                this.spr.get_anim().play("atkLoadA", null, null).loop(null);
+            }
+            this.frontAttk.playChargeSfx(null, null);
+            return;
+        };
+        this.frontAttk.dynOnCharging = function(rtLiftedArg0: Float): Void {
+            var var6: Bool = announced;
+            var var11: Bool;
+            if (!var6) {
+                var frontAttk2: OldSkill = this.frontAttk;
+                var var17: Float = (frontAttk2.chargeF > 0.0 ? frontAttk2.framesToSec(frontAttk2.chargeF) : 0.0);
+                var11 = var17 <= 0.32;
+            } else {
+                var11 = false;
+            }
+            if (var11) {
+                announced = true;
+                this._level.fx.attackAnnounce(this);
+            }
+        };
         this.frontAttk.dynOnAttackAnim = function() {
-        var var59: Float;
-        var var100: Float;
-        if ((cast(this.curFrontAttk, Int) : Int) % 2 == 0) {
-            this.spr.get_anim().play("atkA", null, null);
-            var fx2: Fx = this._level.fx;
-            var var45: Float = (this.cx + this.xr) * 24.0 + this.dir * 22;
-            var var53: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var arg0FrontAttk: OldSkill = this.frontAttk;
-            if (arg0FrontAttk.chargeF > 0.0) {
-                var59 = arg0FrontAttk.framesToSec(arg0FrontAttk.chargeF);
+            var var100: Float;
+            if ((cast(this.curFrontAttk, Int) : Int) % 2 == 0) {
+                this.spr.get_anim().play("atkA", null, null);
+                var fx2: Fx = this._level.fx;
+                var var45: Float = (this.cx + this.xr) * 24.0 + this.dir * 22;
+                var var53: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 72.0;
+                var arg0FrontAttk: OldSkill = this.frontAttk;
+                var var59: Float;
+                if (arg0FrontAttk.chargeF > 0.0) {
+                    var59 = arg0FrontAttk.framesToSec(arg0FrontAttk.chargeF);
+                } else {
+                    var59 = 0.0;
+                }
+                if (this._infos == null) {
+                    this._infos = Data.mob.byId.get(this.type);
+                }
+                fx2.chargeStarFree(var45, var53, var59, cast(this._infos.glowInnerColor, Int));
             } else {
-                var59 = 0.0;
+                this.spr.get_anim().play("atkB", null, null);
+                var fx3: Fx = this._level.fx;
+                var var83: Float = (this.cx + this.xr) * 24.0 - this.dir * 75;
+                var var93: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 25.0;
+                var arg0FrontAttk2: OldSkill = this.frontAttk;
+                if (arg0FrontAttk2.chargeF > 0.0) {
+                    var100 = arg0FrontAttk2.framesToSec(arg0FrontAttk2.chargeF);
+                } else {
+                    var100 = 0.0;
+                }
+                if (this._infos == null) {
+                    this._infos = Data.mob.byId.get(this.type);
+                }
+                fx3.chargeStarFree(var83, var93, var100, cast(this._infos.glowInnerColor, Int));
             }
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
+            this.move.stop();
+            this.cancelVelocities();
+            this.frontAttk.playReleaseSfx(null, null);
+            Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
+            if (this.delayedVolte != null) {
+                this.onDelayedVolteCancel();
+                this.delayedVolte = null;
             }
-            fx2.chargeStarFree(var45, var53 - 72.0, var59, cast(this._infos.glowInnerColor, Int));
-        } else {
-            this.spr.get_anim().play("atkB", null, null);
-            var fx3: Fx = this._level.fx;
-            var var83: Float = (this.cx + this.xr) * 24.0 - this.dir * 75;
-            var var93: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            var arg0FrontAttk2: OldSkill = this.frontAttk;
-            if (arg0FrontAttk2.chargeF > 0.0) {
-                var100 = arg0FrontAttk2.framesToSec(arg0FrontAttk2.chargeF);
-            } else {
-                var100 = 0.0;
-            }
-            if (this._infos == null) {
-                this._infos = Data.mob.byId.get(this.type);
-            }
-            fx3.chargeStarFree(var83, var93 + 25.0, var100, cast(this._infos.glowInnerColor, Int));
-        }
-        this.move.stop();
-        this.cancelVelocities();
-        this.frontAttk.playReleaseSfx(null, null);
-        Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
-        if (this.delayedVolte != null) {
-            this.onDelayedVolteCancel();
-            this.delayedVolte = null;
-        }
-    };
+        };
         this.frontAttk.dynOnChargeComplete = function(): Void { this.frontAttk.playReleaseSfx(null, null); };
-        this.frontAttk.dynOnExecute = function(__lam0: Float): Void { __anon_29998(__ClosureCtx_15198.Ctx(this, inf), __lam0); };
+        this.frontAttk.dynOnExecute = function(rtLiftedArg0: Float): Void {
+            var p: HSprite = this._level.fx.playTimeKeeperAttack(this, (cast(this.curFrontAttk,Int)%2==0 ? "kingsBladeFxAtkA" : "kingsBladeFxAtkB"), 1, 16773535, 16530435);
+            var anim: AnimManager = p.get_anim();
+            var var56: Float = 0.5 * this.frontAttk.getCastSpeed();
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].speed = var56;
+            }
+            var o: tool.Team.TeamIterator;
+            if (this._team == null) {
+                o = null;
+            } else {
+                var var65: tool.Team = this._team;
+                o = var65.opponentsIterator.reset(var65);
+            }
+            while (o.hasNext()) {
+                var o1: Entity = o.next();
+                var var75: Bool;
+                if (o1.life > 0) {
+                    var frontArea2: tool.Area = this.frontArea;
+                    if(o1.life<=0 || o1.destroyed){var75=false;}else{
+                        if (o1.useRectHitbox) {
+                            if (frontArea2.isCircle) {
+                                var var78: Float;
+                                if (frontArea2.relativeTo == null) {
+                                    var78 = frontArea2.x;
+                                } else {
+                                    var relativeTo2: Entity = frontArea2.relativeTo;
+                                    var78 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
+                                }
+                                var var36: Bool;
+                                if (var78 >= (o1.cx + o1.xr) * 24.0 - o1.radius - frontArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    var var106: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var106 = frontArea2.x;
+                                    } else {
+                                        var relativeTo3: Entity = frontArea2.relativeTo;
+                                        var106 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
+                                    }
+                                    var36 = var106 < (o1.cx + o1.xr) * 24.0 + o1.radius + frontArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                } else {
+                                    var36 = false;
+                                }
+                                var var38: Bool;
+                                if (var36) {
+                                    var var137: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var137 = frontArea2.y;
+                                    } else {
+                                        if (frontArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo4: Entity = frontArea2.relativeTo;
+                                            var137 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        } else {
+                                            var relativeTo5: Entity = frontArea2.relativeTo;
+                                            var137 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + frontArea2.y;
+                                        }
+                                    }
+                                    var38 = var137 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - frontArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                } else {
+                                    var38 = false;
+                                }
+                                if (var38) {
+                                    var var197: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var197 = frontArea2.y;
+                                    } else {
+                                        if (frontArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo6: Entity = frontArea2.relativeTo;
+                                            var197 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        } else {
+                                            var relativeTo7: Entity = frontArea2.relativeTo;
+                                            var197 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + frontArea2.y;
+                                        }
+                                    }
+                                    var75 = var197 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + frontArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                } else {
+                                    var75 = false;
+                                }
+                            } else {
+                                var var259: Float;
+                                if (frontArea2.relativeTo == null) {
+                                    var259 = frontArea2.x;
+                                } else {
+                                    var relativeTo8: Entity = frontArea2.relativeTo;
+                                    var259 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
+                                }
+                                var var310: Bool;
+                                if (var259 >= (o1.cx + o1.xr) * 24.0 - o1.radius - frontArea2.widPx * 0.5) {
+                                    var var285: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var285 = frontArea2.x;
+                                    } else {
+                                        var relativeTo9: Entity = frontArea2.relativeTo;
+                                        var285 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
+                                    }
+                                    var310 = var285 < (o1.cx + o1.xr) * 24.0 + o1.radius + frontArea2.widPx * 0.5;
+                                } else {
+                                    var310 = false;
+                                }
+                                var var365: Bool;
+                                if (var310) {
+                                    var var312: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var312 = frontArea2.y;
+                                    } else {
+                                        if (frontArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo10: Entity = frontArea2.relativeTo;
+                                            var312 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        } else {
+                                            var relativeTo11: Entity = frontArea2.relativeTo;
+                                            var312 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + frontArea2.y;
+                                        }
+                                    }
+                                    var365 = var312 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - frontArea2.heiPx * 0.5;
+                                } else {
+                                    var365 = false;
+                                }
+                                if (var365) {
+                                    var var367: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var367 = frontArea2.y;
+                                    } else {
+                                        if (frontArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo12: Entity = frontArea2.relativeTo;
+                                            var367 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        } else {
+                                            var relativeTo13: Entity = frontArea2.relativeTo;
+                                            var367 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + frontArea2.y;
+                                        }
+                                    }
+                                    var75 = var367 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + frontArea2.heiPx * 0.5;
+                                } else {
+                                    var75 = false;
+                                }
+                            }
+                        } else {
+                            if (frontArea2.isCircle) {
+                                var var425: Float;
+                                if (frontArea2.relativeTo == null) {
+                                    var425 = frontArea2.x;
+                                } else {
+                                    var relativeTo14: Entity = frontArea2.relativeTo;
+                                    var425 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
+                                }
+                                var var441: Float;
+                                if (frontArea2.relativeTo == null) {
+                                    var441 = frontArea2.y;
+                                } else {
+                                    if (frontArea2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo15: Entity = frontArea2.relativeTo;
+                                        var441 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                    } else {
+                                        var relativeTo16: Entity = frontArea2.relativeTo;
+                                        var441 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + frontArea2.y;
+                                    }
+                                }
+                                var var483: Float = (o1.cx + o1.xr) * 24.0;
+                                var var493: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
+                                var75 = (var425 - var483) * (var425 - var483) + (var441 - var493) * (var441 - var493) <= (frontArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (frontArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                            } else {
+                                var var521: Float;
+                                if (frontArea2.relativeTo == null) {
+                                    var521 = frontArea2.x;
+                                } else {
+                                    var relativeTo17: Entity = frontArea2.relativeTo;
+                                    var521 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
+                                }
+                                var var579: Bool;
+                                if ((o1.cx + o1.xr) * 24.0 >= var521 - frontArea2.widPx * 0.5 - o1.radius * 0.75) {
+                                    var var551: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var551 = frontArea2.x;
+                                    } else {
+                                        var relativeTo18: Entity = frontArea2.relativeTo;
+                                        var551 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
+                                    }
+                                    var579 = (o1.cx + o1.xr) * 24.0 < var551 + frontArea2.widPx * 0.5 + o1.radius * 0.75;
+                                } else {
+                                    var579 = false;
+                                }
+                                var var637: Bool;
+                                if (var579) {
+                                    var var582: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var582 = frontArea2.y;
+                                    } else {
+                                        if (frontArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo19: Entity = frontArea2.relativeTo;
+                                            var582 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        } else {
+                                            var relativeTo20: Entity = frontArea2.relativeTo;
+                                            var582 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + frontArea2.y;
+                                        }
+                                    }
+                                    var637 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var582 - frontArea2.heiPx * 0.5 - o1.radius * 0.75;
+                                } else {
+                                    var637 = false;
+                                }
+                                if (var637) {
+                                    var var640: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var640 = frontArea2.y;
+                                    } else {
+                                        if (frontArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo21: Entity = frontArea2.relativeTo;
+                                            var640 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        } else {
+                                            var relativeTo22: Entity = frontArea2.relativeTo;
+                                            var640 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + frontArea2.y;
+                                        }
+                                    }
+                                    var75 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var640 + frontArea2.heiPx * 0.5 + o1.radius * 0.75;
+                                } else {
+                                    var75 = false;
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    var75 = false;
+                }
+                if (var75) {
+                    var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, this.brutalityTier);
+                    tool.atk.AttackUtils.hit(ad, o1);
+                }
+            }
+            if (ui.Console.ME.flags.exists("area")) {
+                this._level.fx.debugArea(this.frontArea, null);
+            }
+            this.curFrontAttk++;
+            var curFrontAttk3: Int = cast(this.curFrontAttk, Int);
+            if (curFrontAttk3 < this.nFrontAttk) {
+                var dir2: Float = this.dir;
+                var life2: Int = this.life;
+                if (life2 > 0 && !this.destroyed) {
+                    var var730: Int = (dir2 > 0.0 ? 1 : -1);
+                    var var742: Float = 0.5 + (this.dx + this.bdx + (dir2 < 0.0 ? -dir2 : dir2)) * 5.0;
+                    var var745: Float;
+                    if (this.get_pf() == null) {
+                        var745 = 0.0;
+                    } else {
+                        var var751: Float = this.cx + this.xr;
+                        var var754: Int;
+                        if (var730 == -1) {
+                            var754 = this.get_pf().left;
+                        } else {
+                            var pf: Platform = this.get_pf();
+                            var754 = pf.left + pf.wid - 1 + 1;
+                        }
+                        var var763: Float = var751 - var754;
+                        var745 = (var763 < 0.0 ? -var763 : var763);
+                    }
+                    if (var742 < var745) {
+                        this.bump(dir2, 0.0, true);
+                    }
+                }
+                this.frontAttk.resetCoolDown();
+                this.frontAttk.prepare(null);
+            } else {
+                this.endFrontAttk();
+            }
+        };
         this.frontAttk.dynOnInterrupt = function(r): Void { this.endFrontAttk(); };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("hook");
-        var announced1: Array<Bool> = [false];
+        var announced1:Bool=false;
         this.hookAttack = super.createOldSkill("hook", null);
         this.hookAttack.setTimers(inf1.charge, this.adaptCDDuration(inf1.coolDown), null);
         this.hookAttack.hitFrame = inf1.hitFrame;
         this.hookAttack.useSoundsFromMob(inf1);
         this.hookAttack.dynOnChargeStart = () -> {
-        this.spr.get_anim().play("throwLoad", null, null).loop(null);
-        this.hookAttack.playChargeSfx(null, null);
-        this.lookAt(this.nemesisTarget);
-        this.fxHook = this._level.fx.playTimeKeeperAttack(this, "fxThrowLoadKingsBlade", 99999, 16773535, 16530435);
-        var anim: AnimManager = this.fxHook.get_anim();
-        var var49: Float = 0.5 * this.hookAttack.getCastSpeed();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = var49;
-        }
-        var var56: Array<Dynamic> = announced1;
-        var56[0] = false;
-        if (this.delayedVolte != null) {
-            this.onDelayedVolteCancel();
-            this.delayedVolte = null;
-        }
-        return;
-    };
-        this.hookAttack.dynOnCharging = (announced) -> {
-        var var17: Float;
-        var var11: Bool;
-        var var6: Bool = announced1[0];
-        if (!var6) {
-            var hookAttack2: OldSkill = this.hookAttack;
-            if (hookAttack2.chargeF > 0.0) {
-                var17 = hookAttack2.framesToSec(hookAttack2.chargeF);
-            } else {
-                var17 = 0.0;
+            this.spr.get_anim().play("throwLoad", null, null).loop(null);
+            this.hookAttack.playChargeSfx(null, null);
+            this.lookAt(this.nemesisTarget);
+            this.fxHook = this._level.fx.playTimeKeeperAttack(this, "fxThrowLoadKingsBlade", 99999, 16773535, 16530435);
+            var anim: AnimManager = this.fxHook.get_anim();
+            var var49: Float = 0.5 * this.hookAttack.getCastSpeed();
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].speed = var49;
             }
-            var11 = var17 <= 0.32;
-        } else {
-            var11 = false;
-        }
-        if (var11) {
-            this._level.fx.attackAnnounce(this);
-            var var21: Array<Dynamic> = announced1;
-            var21[0] = true;
-        }
-        return;
-    };
+            announced1 = false;
+            if (this.delayedVolte != null) {
+                this.onDelayedVolteCancel();
+                this.delayedVolte = null;
+            }
+            return;
+        };
+        this.hookAttack.dynOnCharging = (announced) -> {
+            var var17: Float;
+            var var11: Bool;
+            var var6: Bool = announced1;
+            if (!var6) {
+                var hookAttack2: OldSkill = this.hookAttack;
+                if (hookAttack2.chargeF > 0.0) {
+                    var17 = hookAttack2.framesToSec(hookAttack2.chargeF);
+                } else {
+                    var17 = 0.0;
+                }
+                var11 = var17 <= 0.32;
+            } else {
+                var11 = false;
+            }
+            if (var11) {
+                this._level.fx.attackAnnounce(this);
+                announced1 = true;
+            }
+            return;
+        };
         this.hookAttack.dynOnAttackAnim = function() {
-        var arg0FxHook: HSprite = this.fxHook;
-        if (arg0FxHook != null && arg0FxHook.parent != null) {
-            arg0FxHook.parent.removeChild(arg0FxHook);
-        }
-        this.fxHook = null;
-        this.spr.get_anim().play("throw", null, null).stopOnLastFrame();
-    };
-        this.hookAttack.dynOnInterrupt = function(r: Float) {
-        if (this.fxHook != null) {
             var arg0FxHook: HSprite = this.fxHook;
             if (arg0FxHook != null && arg0FxHook.parent != null) {
                 arg0FxHook.parent.removeChild(arg0FxHook);
             }
             this.fxHook = null;
-        }
-    };
+            this.spr.get_anim().play("throw", null, null).stopOnLastFrame();
+        };
+        this.hookAttack.dynOnInterrupt = function(r: Float) {
+            if (this.fxHook != null) {
+                var arg0FxHook: HSprite = this.fxHook;
+                if (arg0FxHook != null && arg0FxHook.parent != null) {
+                    arg0FxHook.parent.removeChild(arg0FxHook);
+                }
+                this.fxHook = null;
+            }
+        };
         this.hookAttack.dynOnExecute = (inf) -> {
-        var nemesisTarget3: Entity;
-        var var74: Int;
-        var var80: Float;
-        var dir2: Int;
-        var dir3: Int;
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, this.brutalityTier);
-        var nemesisTarget2: Entity = this.nemesisTarget;
-        var ang: Float = (nemesisTarget2 == null ? 0.0 : Math.atan2((nemesisTarget2.cy + nemesisTarget2.yr) * 24.0 - nemesisTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-        if (!this.isFacing(this.nemesisTarget)) {
-            ang = (this.dir == 1 ? 0.0 : 3.14);
-        } else {
-            if (ang > 0.0) {
-                nemesisTarget3 = this.nemesisTarget;
-                if (nemesisTarget3 == null) {
-                    var74 = this.dir;
-                } else {
-                    var80 = this.cx + this.xr;
-                    var74 = ((nemesisTarget3.cx + nemesisTarget3.xr) * 24.0 < var80 * 24.0 ? -1 : 1);
-                }
-                ang = (var74 == 1 ? 0.0 : 3.14);
+            var nemesisTarget3: Entity;
+            var dir2: Int;
+            var dir3: Int;
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, this.brutalityTier);
+            var nemesisTarget2: Entity = this.nemesisTarget;
+            var ang: Float = (nemesisTarget2 == null ? 0.0 : Math.atan2((nemesisTarget2.cy + nemesisTarget2.yr) * 24.0 - nemesisTarget2.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (nemesisTarget2.cx + nemesisTarget2.xr) * 24.0 - (this.cx + this.xr) * 24.0));
+            if (!this.isFacing(this.nemesisTarget)) {
+                ang = (this.dir == 1 ? 0.0 : 3.14);
             } else {
-                dir2 = this.dir;
-                if (dir2 == 1 && ang < -0.785) {
-                    ang = -0.785;
+                if (ang > 0.0) {
+                    nemesisTarget3 = this.nemesisTarget;
+                    var var74 = nemesisTarget3 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (nemesisTarget3.cx + nemesisTarget3.xr) * 24.0 ? -1 : 1);
+                    ang = (var74 == 1 ? 0.0 : 3.14);
                 } else {
-                    dir3 = this.dir;
-                    if (dir3 == -1 && ang > -2.355) {
-                        ang = -2.355;
-                    }
-                }
-            }
-        }
-        this.hook.launch(a, ang);
-        this.lockAiS(1.0);
-        var audioTmp2 = this._level.lAudio;
-        var loaderTmp2 = hxd.Res.get_loader();
-        audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_berserk_hookshot.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
-        return;
-    };
-        this.hook.onRetractStart = function() {
-        this.unlockAi();
-        this.lockAiS(0.5);
-    };
-        this.hook.onRetractComplete = function(hooked: Bool) {
-        this.unlockAi();
-        this.spr.get_anim().stopWithStateAnims();
-        if (hooked) {
-            this.bigFrontAttk.resetCoolDown();
-            this.bigFrontAttk.prepare(null);
-            var hookHooked: Entity = this.hook.hooked;
-            var var13: Int = Std.int(this.shootXHook() / 24.0);
-            hookHooked.setPosCase(var13, this.cy, null, null);
-            this.hook.hooked.setAffectS(15, 1.5);
-            this._level.fx.roots(this.hook.hooked, 1.5, 8186742, true);
-        }
-    };
-        this.hook.onHook = (inf) -> {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var var43: Float;
-        var var54: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        inf.cancelVelocities();
-        inf.setAffectS(8, cast(inf1.props.stunTime, Float));
-        inf.lookAt(this);
-        var var32: String = GetText.inlineL113(Lang.t, "Viens par ici, toi !", null);
-        var life2: Int = this.life;
-        if (life2 > 0 && !this.destroyed) {
-            this.say(var32, null, null, null);
-            if (this.lastSay != null) {
-                cd2 = this.cd;
-                cd3 = this.cd;
-                get2 = this.cd.fastCheck.get(226492416);
-                if (get2 == null) {
-                    var43 = 0.0;
-                } else {
-                    var43 = get2.frames;
-                }
-                var54 = Math.ffloor(var43 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
-                get3 = cd2.fastCheck.get(226492416);
-                if (get3 == null || !(var54 < get3.frames) || !false) {
-                    if (var54 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd2.fastCheck.remove(get3.k);
-                        }
+                    dir2 = this.dir;
+                    if (dir2 == 1 && ang < -0.785) {
+                        ang = -0.785;
                     } else {
-                        if (get3 != null) {
-                            get3.frames = var54;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(226492416, var54);
-                            cd2.fastCheck.set(226492416, cdInst);
-                            cd2.cdList.push(cdInst);
+                        dir3 = this.dir;
+                        if (dir3 == -1 && ang > -2.355) {
+                            ang = -2.355;
                         }
                     }
                 }
-                this.lastSay.hideBg();
-                this.lastSay.tf.set_textColor(16777215);
             }
-        }
-        if (this.isInDanger) {
-            this.setOutOfDanger();
-        }
-        return;
-    };
+            this.hook.launch(a, ang);
+            this.lockAiS(1.0);
+            var audioTmp2 = this._level.lAudio;
+            var loaderTmp2 = hxd.Res.get_loader();
+            audioTmp2.playEvent((cast loaderTmp2.loadCache("sfx/enm/enm_berserk_hookshot.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
+            return;
+        };
+        this.hook.onRetractStart = function() {
+            this.unlockAi();
+            this.lockAiS(0.5);
+        };
+        this.hook.onRetractComplete = function(hooked: Bool) {
+            this.unlockAi();
+            this.spr.get_anim().stopWithStateAnims();
+            if (hooked) {
+                this.bigFrontAttk.resetCoolDown();
+                this.bigFrontAttk.prepare(null);
+                var hookHooked: Entity = this.hook.hooked;
+                hookHooked.setPosCase(((Std.int(this.shootXHook() / 24.0)) : Int), this.cy, null, null);
+                this.hook.hooked.setAffectS(15, 1.5);
+                this._level.fx.roots(this.hook.hooked, 1.5, 8186742, true);
+            }
+        };
+        this.hook.onHook = (inf) -> {
+            var cd2: tool.Cooldown;
+            var cd3: tool.Cooldown;
+            var get2: tool.Cooldown.CdInst;
+            var get3: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.CdInst;
+            inf.cancelVelocities();
+            inf.setAffectS(8, cast(inf1.props.stunTime, Float));
+            inf.lookAt(this);
+            var var32: String = GetText.inlineL113(Lang.t, "Viens par ici, toi !", null);
+            var life2: Int = this.life;
+            if (life2 > 0 && !this.destroyed) {
+                this.say(var32, null, null, null);
+                if (this.lastSay != null) {
+                    cd2 = this.cd;
+                    cd3 = this.cd;
+                    get2 = this.cd.fastCheck.get(226492416);
+                    var var43: Float;
+                    if (get2 == null) {
+                        var43 = 0.0;
+                    } else {
+                        var43 = get2.frames;
+                    }
+                    var var54: Float = Math.ffloor(var43 / this.cd.baseFps * 0.7 * cd3.baseFps * 1000.0) / 1000.0;
+                    get3 = cd2.fastCheck.get(226492416);
+                    if (get3 != null && var54 < get3.frames && false) {} else {
+                        if (var54 <= 0.0 && get3 != null) {
+                            if (get3 != null) {
+                                cd2.cdList.remove(get3);
+                                get3.frames = 0.0;
+                                cd2.fastCheck.remove(get3.k);
+                            }
+                        } else {
+                            if (get3 != null) {
+                                get3.frames = var54;
+                            } else {
+                                cdInst = new tool.Cooldown.CdInst(226492416, var54);
+                                cd2.fastCheck.set(226492416, cdInst);
+                                cd2.cdList.push(cdInst);
+                            }
+                        }
+                    }
+                    this.lastSay.hideBg();
+                    this.lastSay.tf.set_textColor(16777215);
+                }
+            }
+            if (this.isInDanger) {
+                this.setOutOfDanger();
+            }
+            return;
+        };
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bigFront");
-        var announced2: Array<Bool> = [false];
+        var announced2:Bool=false;
         this.bigFrontAttk = super.createOldSkill("bigFront", null);
         this.bigFrontAttk.setTimers(inf2.charge, this.adaptCDDuration(inf2.coolDown), null);
         this.bigFrontAttk.hitFrame = inf2.hitFrame;
         this.bigFrontAttk.useSoundsFromMob(inf2);
         this.bigFrontAttk.dynOnChargeStart = () -> {
-        this.bigFrontAttk.playChargeSfx(null, null);
-        var var9: Array<Dynamic> = announced2;
-        var9[0] = false;
-        this.lookAt(this.nemesisTarget);
-        this.bigFrontAttk.playChargeSfx(null, null);
-        this.spr.get_anim().play("atkLoadA", null, null).loop(null);
-        return;
-    };
+            this.bigFrontAttk.playChargeSfx(null, null);
+            announced2 = false;
+            this.lookAt(this.nemesisTarget);
+            this.bigFrontAttk.playChargeSfx(null, null);
+            this.spr.get_anim().play("atkLoadA", null, null).loop(null);
+            return;
+        };
         this.bigFrontAttk.dynOnCharging = (announced) -> {
-        var var17: Float;
-        var var11: Bool;
-        var var6: Bool = announced2[0];
-        if (!var6) {
-            var bigFrontAttk2: OldSkill = this.bigFrontAttk;
-            if (bigFrontAttk2.chargeF > 0.0) {
-                var17 = bigFrontAttk2.framesToSec(bigFrontAttk2.chargeF);
+            var var17: Float;
+            var var11: Bool;
+            var var6: Bool = announced2;
+            if (!var6) {
+                var bigFrontAttk2: OldSkill = this.bigFrontAttk;
+                if (bigFrontAttk2.chargeF > 0.0) {
+                    var17 = bigFrontAttk2.framesToSec(bigFrontAttk2.chargeF);
+                } else {
+                    var17 = 0.0;
+                }
+                var11 = var17 <= 0.32;
             } else {
-                var17 = 0.0;
+                var11 = false;
             }
-            var11 = var17 <= 0.32;
-        } else {
-            var11 = false;
-        }
-        if (var11) {
-            var var19: Array<Dynamic> = announced2;
-            var19[0] = true;
-            this._level.fx.attackAnnounce(this);
-        }
-        return;
-    };
+            if (var11) {
+                announced2 = true;
+                this._level.fx.attackAnnounce(this);
+            }
+            return;
+        };
         this.bigFrontAttk.dynOnAttackAnim = function() {
-        var var55: Float;
-        this.spr.get_anim().play("atkA", null, null);
-        var fx2: Fx = this._level.fx;
-        var var41: Float = (this.cx + this.xr) * 24.0 + this.dir * 22;
-        var var49: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var arg0BigFrontAttk: OldSkill = this.bigFrontAttk;
-        if (arg0BigFrontAttk.chargeF > 0.0) {
-            var55 = arg0BigFrontAttk.framesToSec(arg0BigFrontAttk.chargeF);
-        } else {
-            var55 = 0.0;
-        }
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        fx2.chargeStarFree(var41, var49 - 72.0, var55, cast(this._infos.glowInnerColor, Int));
-        this.move.stop();
-        this.cancelVelocities();
-        this.bigFrontAttk.playReleaseSfx(null, null);
-        Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
-        if (this.delayedVolte != null) {
-            this.onDelayedVolteCancel();
-            this.delayedVolte = null;
-        }
-    };
+            this.spr.get_anim().play("atkA", null, null);
+            var fx2: Fx = this._level.fx;
+            var var41: Float = (this.cx + this.xr) * 24.0 + this.dir * 22;
+            var var49: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var arg0BigFrontAttk: OldSkill = this.bigFrontAttk;
+            var var55: Float;
+            if (arg0BigFrontAttk.chargeF > 0.0) {
+                var55 = arg0BigFrontAttk.framesToSec(arg0BigFrontAttk.chargeF);
+            } else {
+                var55 = 0.0;
+            }
+            if (this._infos == null) {
+                this._infos = Data.mob.byId.get(this.type);
+            }
+            fx2.chargeStarFree(var41, var49 - 72.0, var55, cast(this._infos.glowInnerColor, Int));
+            this.move.stop();
+            this.cancelVelocities();
+            this.bigFrontAttk.playReleaseSfx(null, null);
+            Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
+            if (this.delayedVolte != null) {
+                this.onDelayedVolteCancel();
+                this.delayedVolte = null;
+            }
+        };
         this.bigFrontAttk.dynOnChargeComplete = function(): Void { this.bigFrontAttk.playReleaseSfx(null, null); };
         this.bigFrontAttk.dynOnExecute = (inf) -> {
-        var o: tool.Team.TeamIterator;
-        var o1: Entity;
-        var var73: Float;
-        var relativeTo2: Entity;
-        var var101: Float;
-        var relativeTo3: Entity;
-        var var35: Bool;
-        var var132: Float;
-        var relativeTo4: Entity;
-        var relativeTo5: Entity;
-        var var37: Bool;
-        var var192: Float;
-        var relativeTo6: Entity;
-        var relativeTo7: Entity;
-        var var70: Bool;
-        var var254: Float;
-        var relativeTo8: Entity;
-        var var280: Float;
-        var relativeTo9: Entity;
-        var var305: Bool;
-        var var307: Float;
-        var relativeTo10: Entity;
-        var relativeTo11: Entity;
-        var var360: Bool;
-        var var362: Float;
-        var relativeTo12: Entity;
-        var relativeTo13: Entity;
-        var var420: Float;
-        var relativeTo14: Entity;
-        var var436: Float;
-        var relativeTo15: Entity;
-        var relativeTo16: Entity;
-        var var478: Float;
-        var var488: Float;
-        var var516: Float;
-        var relativeTo17: Entity;
-        var var546: Float;
-        var relativeTo18: Entity;
-        var var574: Bool;
-        var var577: Float;
-        var relativeTo19: Entity;
-        var relativeTo20: Entity;
-        var var632: Bool;
-        var var635: Float;
-        var relativeTo21: Entity;
-        var relativeTo22: Entity;
-        var var699: Int;
-        var var705: Float;
-        var p: HSprite = this._level.fx.playTimeKeeperAttack(this, "kingsBladeFxAtkA", 1, 16773535, 16530435);
-        var anim: AnimManager = p.get_anim();
-        var var51: Float = 0.5 * this.bigFrontAttk.getCastSpeed();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = var51;
-        }
-        if (this._team == null) {
-            o = null;
-        } else {
-            var var60: tool.Team = this._team;
-            o = var60.opponentsIterator.reset(var60);
-        }
-        while (o.hasNext()) {
-            o1 = o.next();
-            if (o1.life > 0) {
-                var frontArea2: tool.Area = this.frontArea;
-                if (o1.life > 0 && !o1.destroyed) {
-                    if (o1.useRectHitbox) {
-                        if (frontArea2.isCircle) {
-                            if (frontArea2.relativeTo == null) {
-                                var73 = frontArea2.x;
-                            } else {
-                                relativeTo2 = frontArea2.relativeTo;
-                                var73 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
-                            }
-                            if (var73 >= (o1.cx + o1.xr) * 24.0 - o1.radius - frontArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+            var o: tool.Team.TeamIterator;
+            var p: HSprite = this._level.fx.playTimeKeeperAttack(this, "kingsBladeFxAtkA", 1, 16773535, 16530435);
+            var anim: AnimManager = p.get_anim();
+            var var51: Float = 0.5 * this.bigFrontAttk.getCastSpeed();
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].speed = var51;
+            }
+            if (this._team == null) {
+                o = null;
+            } else {
+                var var60: tool.Team = this._team;
+                o = var60.opponentsIterator.reset(var60);
+            }
+            while (o.hasNext()) {
+                var o1=o.next();
+                var var70: Bool;
+                if (o1.life > 0) {
+                    var frontArea2: tool.Area = this.frontArea;
+                    if(o1.life<=0 || o1.destroyed){var70=false;}else{
+                        if (o1.useRectHitbox) {
+                            if (frontArea2.isCircle) {
+                                var var78: Float;
                                 if (frontArea2.relativeTo == null) {
-                                    var101 = frontArea2.x;
+                                    var78 = frontArea2.x;
                                 } else {
-                                    relativeTo3 = frontArea2.relativeTo;
-                                    var101 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
+                                    var relativeTo2: Entity = frontArea2.relativeTo;
+                                    var78 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
                                 }
-                                var35 = var101 < (o1.cx + o1.xr) * 24.0 + o1.radius + frontArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                            } else {
-                                var35 = false;
-                            }
-                            if (var35) {
-                                if (frontArea2.relativeTo == null) {
-                                    var132 = frontArea2.y;
-                                } else {
-                                    if (frontArea2.relativeTo.affects[0].length > 0) {
-                                        relativeTo4 = frontArea2.relativeTo;
-                                        var132 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                var var36: Bool;
+                                if (var78 >= (o1.cx + o1.xr) * 24.0 - o1.radius - frontArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    var var106: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var106 = frontArea2.x;
                                     } else {
-                                        relativeTo5 = frontArea2.relativeTo;
-                                        var132 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + frontArea2.y;
+                                        var relativeTo3: Entity = frontArea2.relativeTo;
+                                        var106 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
                                     }
-                                }
-                                var37 = var132 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - frontArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                            } else {
-                                var37 = false;
-                            }
-                            if (var37) {
-                                if (frontArea2.relativeTo == null) {
-                                    var192 = frontArea2.y;
+                                    var36 = var106 < (o1.cx + o1.xr) * 24.0 + o1.radius + frontArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
-                                    if (frontArea2.relativeTo.affects[0].length > 0) {
-                                        relativeTo6 = frontArea2.relativeTo;
-                                        var192 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
-                                    } else {
-                                        relativeTo7 = frontArea2.relativeTo;
-                                        var192 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + frontArea2.y;
-                                    }
+                                    var36 = false;
                                 }
-                                var70 = var192 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + frontArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                var var38: Bool;
+                                if (var36) {
+                                    var var137: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var137 = frontArea2.y;
+                                    } else {
+                                        if (frontArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo4: Entity = frontArea2.relativeTo;
+                                            var137 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        } else {
+                                            var relativeTo5: Entity = frontArea2.relativeTo;
+                                            var137 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + frontArea2.y;
+                                        }
+                                    }
+                                    var38 = var137 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - frontArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                } else {
+                                    var38 = false;
+                                }
+                                if (var38) {
+                                    var var197: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var197 = frontArea2.y;
+                                    } else {
+                                        if (frontArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo6: Entity = frontArea2.relativeTo;
+                                            var197 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        } else {
+                                            var relativeTo7: Entity = frontArea2.relativeTo;
+                                            var197 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + frontArea2.y;
+                                        }
+                                    }
+                                    var70 = var197 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + frontArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                } else {
+                                    var70 = false;
+                                }
                             } else {
-                                var70 = false;
+                                var var259: Float;
+                                if (frontArea2.relativeTo == null) {
+                                    var259 = frontArea2.x;
+                                } else {
+                                    var relativeTo8: Entity = frontArea2.relativeTo;
+                                    var259 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
+                                }
+                                var var310: Bool;
+                                if (var259 >= (o1.cx + o1.xr) * 24.0 - o1.radius - frontArea2.widPx * 0.5) {
+                                    var var285: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var285 = frontArea2.x;
+                                    } else {
+                                        var relativeTo9: Entity = frontArea2.relativeTo;
+                                        var285 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
+                                    }
+                                    var310 = var285 < (o1.cx + o1.xr) * 24.0 + o1.radius + frontArea2.widPx * 0.5;
+                                } else {
+                                    var310 = false;
+                                }
+                                var var365: Bool;
+                                if (var310) {
+                                    var var312: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var312 = frontArea2.y;
+                                    } else {
+                                        if (frontArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo10: Entity = frontArea2.relativeTo;
+                                            var312 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        } else {
+                                            var relativeTo11: Entity = frontArea2.relativeTo;
+                                            var312 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + frontArea2.y;
+                                        }
+                                    }
+                                    var365 = var312 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - frontArea2.heiPx * 0.5;
+                                } else {
+                                    var365 = false;
+                                }
+                                if (var365) {
+                                    var var367: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var367 = frontArea2.y;
+                                    } else {
+                                        if (frontArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo12: Entity = frontArea2.relativeTo;
+                                            var367 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        } else {
+                                            var relativeTo13: Entity = frontArea2.relativeTo;
+                                            var367 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + frontArea2.y;
+                                        }
+                                    }
+                                    var70 = var367 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + frontArea2.heiPx * 0.5;
+                                } else {
+                                    var70 = false;
+                                }
                             }
                         } else {
-                            if (frontArea2.relativeTo == null) {
-                                var254 = frontArea2.x;
-                            } else {
-                                relativeTo8 = frontArea2.relativeTo;
-                                var254 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
-                            }
-                            if (var254 >= (o1.cx + o1.xr) * 24.0 - o1.radius - frontArea2.widPx * 0.5) {
+                            if (frontArea2.isCircle) {
+                                var var425: Float;
                                 if (frontArea2.relativeTo == null) {
-                                    var280 = frontArea2.x;
+                                    var425 = frontArea2.x;
                                 } else {
-                                    relativeTo9 = frontArea2.relativeTo;
-                                    var280 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
+                                    var relativeTo14: Entity = frontArea2.relativeTo;
+                                    var425 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
                                 }
-                                var305 = var280 < (o1.cx + o1.xr) * 24.0 + o1.radius + frontArea2.widPx * 0.5;
-                            } else {
-                                var305 = false;
-                            }
-                            if (var305) {
+                                var var441: Float;
                                 if (frontArea2.relativeTo == null) {
-                                    var307 = frontArea2.y;
+                                    var441 = frontArea2.y;
                                 } else {
                                     if (frontArea2.relativeTo.affects[0].length > 0) {
-                                        relativeTo10 = frontArea2.relativeTo;
-                                        var307 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        var relativeTo15: Entity = frontArea2.relativeTo;
+                                        var441 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
                                     } else {
-                                        relativeTo11 = frontArea2.relativeTo;
-                                        var307 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + frontArea2.y;
+                                        var relativeTo16: Entity = frontArea2.relativeTo;
+                                        var441 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + frontArea2.y;
                                     }
                                 }
-                                var360 = var307 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - frontArea2.heiPx * 0.5;
+                                var var483: Float = (o1.cx + o1.xr) * 24.0;
+                                var var493: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
+                                var70 = (var425 - var483) * (var425 - var483) + (var441 - var493) * (var441 - var493) <= (frontArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (frontArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
                             } else {
-                                var360 = false;
-                            }
-                            if (var360) {
+                                var var521: Float;
                                 if (frontArea2.relativeTo == null) {
-                                    var362 = frontArea2.y;
+                                    var521 = frontArea2.x;
                                 } else {
-                                    if (frontArea2.relativeTo.affects[0].length > 0) {
-                                        relativeTo12 = frontArea2.relativeTo;
-                                        var362 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                    var relativeTo17: Entity = frontArea2.relativeTo;
+                                    var521 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
+                                }
+                                var var579: Bool;
+                                if ((o1.cx + o1.xr) * 24.0 >= var521 - frontArea2.widPx * 0.5 - o1.radius * 0.75) {
+                                    var var551: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var551 = frontArea2.x;
                                     } else {
-                                        relativeTo13 = frontArea2.relativeTo;
-                                        var362 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + frontArea2.y;
+                                        var relativeTo18: Entity = frontArea2.relativeTo;
+                                        var551 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
                                     }
-                                }
-                                var70 = var362 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + frontArea2.heiPx * 0.5;
-                            } else {
-                                var70 = false;
-                            }
-                        }
-                    } else {
-                        if (frontArea2.isCircle) {
-                            if (frontArea2.relativeTo == null) {
-                                var420 = frontArea2.x;
-                            } else {
-                                relativeTo14 = frontArea2.relativeTo;
-                                var420 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
-                            }
-                            if (frontArea2.relativeTo == null) {
-                                var436 = frontArea2.y;
-                            } else {
-                                if (frontArea2.relativeTo.affects[0].length > 0) {
-                                    relativeTo15 = frontArea2.relativeTo;
-                                    var436 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                    var579 = (o1.cx + o1.xr) * 24.0 < var551 + frontArea2.widPx * 0.5 + o1.radius * 0.75;
                                 } else {
-                                    relativeTo16 = frontArea2.relativeTo;
-                                    var436 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + frontArea2.y;
+                                    var579 = false;
                                 }
-                            }
-                            var478 = (o1.cx + o1.xr) * 24.0;
-                            var488 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                            var70 = (var420 - var478) * (var420 - var478) + (var436 - var488) * (var436 - var488) <= (frontArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (frontArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
-                        } else {
-                            if (frontArea2.relativeTo == null) {
-                                var516 = frontArea2.x;
-                            } else {
-                                relativeTo17 = frontArea2.relativeTo;
-                                var516 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
-                            }
-                            if ((o1.cx + o1.xr) * 24.0 >= var516 - frontArea2.widPx * 0.5 - o1.radius * 0.75) {
-                                if (frontArea2.relativeTo == null) {
-                                    var546 = frontArea2.x;
-                                } else {
-                                    relativeTo18 = frontArea2.relativeTo;
-                                    var546 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + frontArea2.x * frontArea2.relativeTo.dir;
-                                }
-                                var574 = (o1.cx + o1.xr) * 24.0 < var546 + frontArea2.widPx * 0.5 + o1.radius * 0.75;
-                            } else {
-                                var574 = false;
-                            }
-                            if (var574) {
-                                if (frontArea2.relativeTo == null) {
-                                    var577 = frontArea2.y;
-                                } else {
-                                    if (frontArea2.relativeTo.affects[0].length > 0) {
-                                        relativeTo19 = frontArea2.relativeTo;
-                                        var577 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                var var637: Bool;
+                                if (var579) {
+                                    var var582: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var582 = frontArea2.y;
                                     } else {
-                                        relativeTo20 = frontArea2.relativeTo;
-                                        var577 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + frontArea2.y;
+                                        if (frontArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo19: Entity = frontArea2.relativeTo;
+                                            var582 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        } else {
+                                            var relativeTo20: Entity = frontArea2.relativeTo;
+                                            var582 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + frontArea2.y;
+                                        }
                                     }
-                                }
-                                var632 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var577 - frontArea2.heiPx * 0.5 - o1.radius * 0.75;
-                            } else {
-                                var632 = false;
-                            }
-                            if (var632) {
-                                if (frontArea2.relativeTo == null) {
-                                    var635 = frontArea2.y;
+                                    var637 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var582 - frontArea2.heiPx * 0.5 - o1.radius * 0.75;
                                 } else {
-                                    if (frontArea2.relativeTo.affects[0].length > 0) {
-                                        relativeTo21 = frontArea2.relativeTo;
-                                        var635 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
-                                    } else {
-                                        relativeTo22 = frontArea2.relativeTo;
-                                        var635 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + frontArea2.y;
-                                    }
+                                    var637 = false;
                                 }
-                                var70 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var635 + frontArea2.heiPx * 0.5 + o1.radius * 0.75;
-                            } else {
-                                var70 = false;
+                                if (var637) {
+                                    var var640: Float;
+                                    if (frontArea2.relativeTo == null) {
+                                        var640 = frontArea2.y;
+                                    } else {
+                                        if (frontArea2.relativeTo.affects[0].length > 0) {
+                                            var relativeTo21: Entity = frontArea2.relativeTo;
+                                            var640 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - frontArea2.relativeTo.hei * 0.5 + frontArea2.y;
+                                        } else {
+                                            var relativeTo22: Entity = frontArea2.relativeTo;
+                                            var640 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + frontArea2.y;
+                                        }
+                                    }
+                                    var70 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var640 + frontArea2.heiPx * 0.5 + o1.radius * 0.75;
+                                } else {
+                                    var70 = false;
+                                }
                             }
                         }
                     }
                 } else {
                     var70 = false;
                 }
-            } else {
-                var70 = false;
-            }
-            if (var70) {
-                var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, this.brutalityTier);
-                o1.removeAllAffects(15);
-                tool.atk.AttackUtils.hit(ad, o1);
-                if (o1 == null) {
-                    var699 = this.dir;
-                } else {
-                    var705 = this.cx + this.xr;
-                    var699 = ((o1.cx + o1.xr) * 24.0 < var705 * 24.0 ? -1 : 1);
-                }
-                var var716: Float = var699 * 3;
-                var var721: Float = 0.2 + Math.random() * 0.3;
-                o1.bump(var716, -var721, null);
-                this.setOutOfDanger();
-                if (this.hookAttack != null) {
-                    this.hookAttack.startCooldown(null);
+                if (var70) {
+                    var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, this.brutalityTier);
+                    o1.removeAllAffects(15);
+                    tool.atk.AttackUtils.hit(ad, o1);
+                    var var699 = o1 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (o1.cx + o1.xr) * 24.0 ? -1 : 1);
+                    var var716: Float = var699 * 3;
+                    o1.bump(var716, -((0.2 + Math.random() * 0.3) : Float), null);
+                    this.setOutOfDanger();
+                    if (this.hookAttack != null) {
+                        this.hookAttack.startCooldown(null);
+                    }
                 }
             }
-        }
-        if (ui.Console.ME.flags.exists("area")) {
-            this._level.fx.debugArea(this.frontArea, null);
-        }
-        var adaptLockDuration2: Float = this.adaptLockDuration(inf2.lockAiAfter);
-        this.lockAiS(adaptLockDuration2);
-        return;
-    };
+            if (ui.Console.ME.flags.exists("area")) {
+                this._level.fx.debugArea(this.frontArea, null);
+            }
+            var adaptLockDuration2: Float = this.adaptLockDuration(inf2.lockAiAfter);
+            this.lockAiS(adaptLockDuration2);
+            return;
+        };
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("smokeBomb");
         this.smokeBombAttk = super.createOldSkill("smokeBomb", null);
         this.smokeBombAttk.setTimers(inf3.charge, this.adaptCDDuration(inf3.coolDown), null);
@@ -1154,123 +1396,109 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame();
         };
         this.smokeBombAttk.dynOnExecute = (inf) -> {
-        var nemesisTarget2: Entity;
-        var walkY2: Float;
-        var var84: Float;
-        var var91: Float;
-        var var94: Float;
-        var left3: Int;
-        var pf2: Platform;
-        var var124: en.mob.boss.TimeKeeper;
-        var levelUpRadiusArea2: tool.Area;
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        if (this.get_pf() != null) {
-            this._level.fx.smokeBombOpaque((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15132390, null);
-            var left2: Int = this.get_pf().left;
-            var pf: Platform = this.get_pf();
-            var nextX: Int = left2 + Std.random(pf.left + pf.wid - 1 - left2 + 1);
-            while (true) {
-                nemesisTarget2 = this.nemesisTarget;
-                walkY2 = this.get_pf().walkY;
-                var84 = nemesisTarget2.cx + nemesisTarget2.xr;
-                var91 = nemesisTarget2.cy + nemesisTarget2.yr - 0.020833333333333332 * nemesisTarget2.hei;
-                var94 = nextX + 0.5;
-                if (!(Math.sqrt((var84 - var94) * (var84 - var94) + (var91 - (walkY2 + 0.5)) * (var91 - (walkY2 + 0.5))) < 8.0)) {
-                    break;
+            var nemesisTarget2: Entity;
+            var var91: Float;
+            var cd2: tool.Cooldown;
+            var cd3: tool.Cooldown;
+            var get2: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.CdInst;
+            if (this.get_pf() != null) {
+                this._level.fx.smokeBombOpaque((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15132390, null);
+                var left2: Int = this.get_pf().left;
+                var pf: Platform = this.get_pf();
+                var nextX: Int = left2 + Std.random(pf.left + pf.wid - 1 - left2 + 1);
+                while (true) {
+                    nemesisTarget2 = this.nemesisTarget;
+                    var walkY2: Float = this.get_pf().walkY;
+                    var var84: Float = nemesisTarget2.cx + nemesisTarget2.xr;
+                    var91 = nemesisTarget2.cy + nemesisTarget2.yr - 0.020833333333333332 * nemesisTarget2.hei;
+                    var var94: Float = nextX + 0.5;var centerY=walkY2+0.5;
+                    if (!(Math.sqrt((var84 - var94) * (var84 - var94) + (var91 - centerY) * (var91 - centerY)) < 8.0)) {
+                        break;
+                    }
+                    var left3: Int = this.get_pf().left;
+                    var pf2: Platform = this.get_pf();
+                    nextX = left3 + Std.random(pf2.left + pf2.wid - 1 - left3 + 1);
                 }
-                left3 = this.get_pf().left;
-                pf2 = this.get_pf();
-                nextX = left3 + Std.random(pf2.left + pf2.wid - 1 - left3 + 1);
-            }
-            this.setPosCase(nextX, this.get_pf().walkY, null, null);
-            if (!this.isBeaten) {
-                for (ps in this.radiusSwords) {
-                    var124 = this;
-                    levelUpRadiusArea2 = var124.levelUpRadiusArea;
-                    ps.show(var124.levelUpRadiusArea.widPx / 24.0 * 24.0 * 0.5);
+                this.setPosCase(nextX, this.get_pf().walkY, null, null);
+                if (!this.isBeaten) {
+                    for (ps in this.radiusSwords) {
+                        ps.show(this.levelUpRadiusArea.widPx/24.0*24.0*0.5);
+                    }
+                    cd2 = this.cd;
+                    cd3 = this.cd;
+                    cd2._setF(1759510528, cast(inf3.props.stayDuration, Float) * (0.8 + Math.random() * 0.3999999999999999) * cd3.baseFps, false);
                 }
-                cd2 = this.cd;
-                cd3 = this.cd;
-                cd2._setF(1759510528, cast(inf3.props.stayDuration, Float) * (0.8 + Math.random() * 0.3999999999999999) * cd3.baseFps, false);
+                this._level.fx.berserkEndSmokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15457044);
+                this.spr.get_anim().stopWithStateAnims();
+                this.smokeBombAttk.playReleaseSfx(null, null);
+                var adaptLockDuration2: Float = this.adaptLockDuration(inf3.lockAiAfter);
+                this.lockAiS(adaptLockDuration2);
             }
-            this._level.fx.berserkEndSmokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15457044);
-            this.spr.get_anim().stopWithStateAnims();
-            this.smokeBombAttk.playReleaseSfx(null, null);
-            var adaptLockDuration2: Float = this.adaptLockDuration(inf3.lockAiAfter);
-            this.lockAiS(adaptLockDuration2);
-        }
-        return;
-    };
+            return;
+        };
         if (this.bossLevel < 2) {
             return;
         }
         var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("dash");
         this.dashHitArea = new tool.Area(this.radius * 2.0, this.hei);
         this.dashHitArea.setRelativePos(this, this.radius, 0.0);
-        var distance: Array<Float> = [0.0];
-        var rDist: Array<Float> = [0.0];
-        var announced3: Array<Bool> = [false];
+        var distance=0.0;
+        var rDist=0.0;
+        var announced3:Bool=false;
         this.dashAttk = super.createOldSkill("dash", null);
         this.dashAttk.setTimers(inf4.charge, this.adaptCDDuration(inf4.coolDown), null);
         this.dashAttk.useSoundsFromMob(inf4);
         this.dashAttk.hitFrame = inf4.hitFrame;
         this.dashAttk.dynOnChargeStart = () -> {
-        var var88: Bool;
-        this.spr.get_anim().play("dashLoad", null, null).loop(null);
-        this.dashAttk.playChargeSfx(null, null);
-        var var41: Int = (-this.dir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var41) {
-            this.onDirChange(var41);
-        }
-        this.dir = var41;
-        var var18: Array<Float> = distance;
-        var18[0] = 99.0;
-        var var21: Array<Dynamic> = announced3;
-        var21[0] = false;
-        while (true) {
-            var var58: Float = distance[0];
-            if (var58 > 0.0 && this.get_pf() != null) {
-                var pf: Platform = this.get_pf();
-                var var79: Int = Std.int(this.cx + distance[0] * this.dir);
-                var cy2: Int = this.cy;
-                var88 = !(var79 >= pf.left && pf.left + pf.wid - 1 >= var79 && cy2 >= pf.walkY && pf.collY >= cy2);
-            } else {
-                var88 = false;
+            this.spr.get_anim().play("dashLoad", null, null).loop(null);
+            this.dashAttk.playChargeSfx(null, null);
+            var var41: Int = (-this.dir >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var41) {
+                this.onDirChange(var41);
             }
-            if (!var88) {
-                break;
+            this.dir = var41;
+            distance=99.0;
+            announced3 = false;
+            while (true) {
+                var var58: Float = distance;
+                var var88: Bool;
+                if (var58 > 0.0 && this.get_pf() != null) {
+                    var pf: Platform = this.get_pf();
+                    var var79: Int = Std.int(this.cx + distance * this.dir);
+                    var cy2: Int = this.cy;
+                    var88 = !(var79 >= pf.left && pf.left + pf.wid - 1 >= var79 && cy2 >= pf.walkY && pf.collY >= cy2);
+                } else {
+                    var88 = false;
+                }
+                if (!var88) {
+                    break;
+                }
+                distance-=1.0;
             }
-            var var89: Array<Float> = distance;
-            var varrmw0: Float;
-            varrmw0 = var89[0];
-            var89[0] = varrmw0 - 1.0;
-        }
-        var var98: Array<Float> = rDist;
-        var var101: Float = distance[0];
-        var98[0] = var101 / cast(inf4.props.distance, Float);
-        if (this.delayedVolte != null) {
-            this.onDelayedVolteCancel();
-            this.delayedVolte = null;
-        }
-        this.dashAttk.playChargeSfx(null, null);
-        return;
-    };
-        this.dashAttk.dynOnCharging = function(__lam0: Float): Void { __anon_30018(__ClosureCtx_15205.Ctx(this, distance), __lam0); };
+            rDist=distance/cast(inf4.props.distance,Float);
+            if (this.delayedVolte != null) {
+                this.onDelayedVolteCancel();
+                this.delayedVolte = null;
+            }
+            this.dashAttk.playChargeSfx(null, null);
+            return;
+        };
+        this.dashAttk.dynOnCharging = function(rtLiftedArg0: Float): Void {
+            this._level.fx.timeKeeperDash((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, distance * 24.0, this.dir, rtLiftedArg0, 15637265);
+        };
         this.dashAttk.dynOnChargeComplete = function(): Void { this.dashAttk.playReleaseSfx(null, null); };
         this.dashAttk.dynOnExecute = (this_) -> {
-        Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
-        this.spr.get_anim().play("dash", null, null).loop(null);
-        this.isDashing = true;
-        this.dashAttk.playReleaseSfx(null, null);
-        this.get_mvWalk().hJump(this.dir * distance[0], 0.0, cast(inf4.props.speed, Float) * rDist[0], false);
-        this.lockAiS(99999.0);
-        this.dashAttk.playReleaseSfx(null, null);
-        this._level.fx.playTimeKeeperAttack(this, "kingsBladeFxDash", 1, 16773535, 16530435);
-        return;
-    };
+            Audio.ME.playSpeechEvent(this.battleVoices.pop(), null, null);
+            this.spr.get_anim().play("dash", null, null).loop(null);
+            this.isDashing = true;
+            this.dashAttk.playReleaseSfx(null, null);
+            this.get_mvWalk().hJump(this.dir * distance, 0.0, cast(inf4.props.speed, Float) * rDist, false);
+            this.lockAiS(99999.0);
+            this.dashAttk.playReleaseSfx(null, null);
+            this._level.fx.playTimeKeeperAttack(this, "kingsBladeFxDash", 1, 16773535, 16530435);
+            return;
+        };
         this.dashAttk.dynOnInterrupt = function(r): Void { this.endDash(true); };
     }
 

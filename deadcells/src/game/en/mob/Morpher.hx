@@ -322,31 +322,12 @@ class Morpher extends en.Mob {
     }
 
     public override function fixedUpdate(): Void {
-        var var8: Float;
-        var var9: Float;
-        var var11: Float;
-        var var65: Float;
-        var var17: Bool;
-        var var20: Bool;
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var155: Float;
-        var var178: Float;
-        var var32: Bool;
-        var eCd: tool.Cooldown;
-        var eCd2: tool.Cooldown;
-        var var187: Float;
-        var fastCheck2: haxe.ds.IntMap<Dynamic>;
-        var get4: Dynamic;
-        var var194: tool.Cooldown.CdInst;
-        var cdInst3: tool.Cooldown.CdInst;
         var var33: LevelMap;
         var var212: LevelMap;
         var cx2: Int;
         var var217: Int;
         var yr2: Float;
         var var35: LevelMap;
-        var var260: Bool;
         var var242: LevelMap;
         var var244: Int;
         var var245: Int;
@@ -356,25 +337,24 @@ class Morpher extends en.Mob {
         var var316: Int;
         var yr3: Float;
         var var336: LevelMap;
-        var var370: Bool;
         var var350: LevelMap;
         var var352: Int;
         var var353: Int;
-        var eCd3: tool.Cooldown;
-        var var450: Float;
-        var get6: tool.Cooldown.CdInst;
-        var cdInst5: tool.Cooldown.CdInst;
         super.fixedUpdate();
+        var var17: Bool;
         if (!this.willMorph() && super.getOldSkill("morph").active) {
             var gameHero: en.Hero = this._level.game.hero;
+            var var8: Float;
+            var var9: Float;
             if (gameHero == null) {
                 var8 = 99999.0;
             } else {
                 if (gameHero == null) {
                     var9 = 99999.0;
                 } else {
-                    var11 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                    var65 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                    var ctlHalf = 0.020833333333333332;
+                    var var11: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                    var var65: Float = this.cy + this.yr - ctlHalf * this.hei - (gameHero.cy + gameHero.yr - ctlHalf * gameHero.hei);
                     var9 = var11 * var11 + var65 * var65;
                 }
                 var8 = Math.sqrt(var9);
@@ -383,12 +363,12 @@ class Morpher extends en.Mob {
         } else {
             var17 = false;
         }
+        var var20: Bool;
         if (var17) {
             var viewport2: Viewport = this._level.viewport;
             var var76: Float = (this.cx + this.xr) * 24.0 - viewport2.x;
-            var9 = (var76 < 0.0 ? -var76 : var76);
-            if ((viewport2.wid >> 1) + -5 >= var9) {
-                var9 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
+            if ((var76 < 0.0 ? -var76 : var76) <= (viewport2.wid >> 1) + -5) {
+                var var9: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - viewport2.y;
                 var20 = (var9 < 0.0 ? -var9 : var9) <= ((viewport2.hei >> 1) + -5 : Float);
             } else {
                 var20 = false;
@@ -397,65 +377,28 @@ class Morpher extends en.Mob {
             var20 = false;
         }
         if (var20 && !this.cd.fastCheck.exists(662700032)) {
-            var cd2: tool.Cooldown = this.cd;
-            var9 = (0.5 + Math.random() * 0.5) * this.cd.baseFps * 1000.0;
-            var9 = Math.ffloor(var9);
-            var9 /= 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(696254464);
-            if (get2 == null || !(var9 < get2.frames) || !false) {
-                if (var9 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var9;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(696254464, var9);
-                        cd2.fastCheck.set(696254464, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            var ctlCD = this.cd;
+            var ctlRate = this.cd;
+            ctlCD._setF(696254464, (0.5 + Math.random() * 0.5) * ctlRate.baseFps, false);
             this.phase = 1;
-            var cd3: tool.Cooldown = this.cd;
-            var9 = (7.0 + Math.random()) * this.cd.baseFps * 1000.0;
-            var9 = Math.ffloor(var9);
-            var9 /= 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(662700032);
-            if (get3 == null || !(var9 < get3.frames) || !false) {
-                if (var9 <= 0.0 && get3 != null) {
-                    if (get3 != null) {
-                        cd3.cdList.remove(get3);
-                        get3.frames = 0.0;
-                        cd3.fastCheck.remove(get3.k);
-                    }
-                } else {
-                    if (get3 != null) {
-                        get3.frames = var9;
-                    } else {
-                        cdInst2 = new tool.Cooldown.CdInst(662700032, var9);
-                        cd3.fastCheck.set(662700032, cdInst2);
-                        cd3.cdList.push(cdInst2);
-                    }
-                }
-            }
+            var ctlCD = this.cd;
+            var ctlRate = this.cd;
+            ctlCD._setF(662700032, (7.0 + Math.random()) * ctlRate.baseFps, false);
             super.lookAt(this._level.game.hero);
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35982) : Array<en.mob.Morpher>)) {
+                var var32: Bool;
                 if (e != this) {
+                    var var155: Float;
+                var var9: Float;
                     if (e == null) {
-                        var9 = 99999.0;
                         var155 = 99999.0;
                     } else {
                         if (e == null) {
                             var9 = 99999.0;
                         } else {
-                            var11 = this.cx;
-                            var11 += this.xr;
-                            var11 -= e.cx + e.xr;
-                            var178 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                            var ctlHalf = 0.020833333333333332;
+                            var var11: Float = this.cx + this.xr - (e.cx + e.xr);
+                            var var178: Float = this.cy + this.yr - ctlHalf * this.hei - (e.cy + e.yr - ctlHalf * e.hei);
                             var9 = var11 * var11 + var178 * var178;
                         }
                         var155 = Math.sqrt(var9);
@@ -465,160 +408,21 @@ class Morpher extends en.Mob {
                     var32 = false;
                 }
                 if (var32) {
-                    eCd = e.cd;
-                    eCd2 = e.cd;
-                    var9 = Math.random();
-                    var187 = 9.0 + var9;
-                    var9 = eCd2.baseFps;
-                    var9 = Math.ffloor(var187 * eCd2.baseFps * 1000.0);
-                    var9 /= 1000.0;
-                    fastCheck2 = eCd.fastCheck;
-                    get4 = eCd.fastCheck.get(662700032);
-                    var194 = get4;
-                    if (var194 != null && var9 < var194.frames && false) {
-                        continue;
-                    }
-                    if (var9 <= 0.0 && var194 != null) {
-                        if (var194 != null) {
-                            eCd.cdList.remove(var194);
-                            var9 = 0.0;
-                            var194.frames = 0.0;
-                            eCd.fastCheck.remove(var194.k);
-                        }
-                    } else {
-                        if (var194 != null) {
-                            var194.frames = var9;
-                        } else {
-                            cdInst3 = new tool.Cooldown.CdInst(662700032, var9);
-                            eCd.fastCheck.set(662700032, cdInst3);
-                            eCd.cdList.push(cdInst3);
-                        }
-                    }
+                    var ctlCD = e.cd;
+                    var ctlRate = e.cd;
+                    ctlCD._setF(662700032, (9.0 + Math.random()) * ctlRate.baseFps, false);
                 }
             }
         }
-        if (this._level != null) {
-            if (this._level == null) {
-                var33 = null;
-            } else {
-                var33 = this._level.map;
-            }
-            if (var33 != null) {
-                if (this._level == null) {
-                    var212 = null;
-                } else {
-                    var212 = this._level.map;
-                }
-                cx2 = this.cx;
-                var217 = this.cy + 1;
-                if (var212.hasColl(cx2, var217)) {
-                    yr2 = this.yr;
-                    if (this._level == null) {
-                        var35 = null;
-                    } else {
-                        var35 = this._level.map;
-                    }
-                    var9 = var35.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr2 >= var9 && this.dy == 0.0) {
-                        var260 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var242 = null;
-                            } else {
-                                var242 = this._level.map;
-                            }
-                            var244 = this.cx;
-                            var245 = this.cy;
-                            var260 = var244 >= 0 && var244 < var242.wid && var245 >= 0 && var245 < var242.hei && var242.collisions[var244 + var245 * var242.wid] & 512 != 0;
-                        } else {
-                            var260 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var242 = null;
-                        } else {
-                            var242 = this._level.map;
-                        }
-                        var244 = this.cx;
-                        var245 = this.cy;
-                        var260 = var244 >= 0 && var244 < var242.wid && var245 >= 0 && var245 < var242.hei && var242.collisions[var244 + var245 * var242.wid] & 512 != 0;
-                    } else {
-                        var260 = false;
-                    }
-                }
-            } else {
-                var260 = false;
-            }
-        } else {
-            var260 = false;
-        }
-        if (var260 && this.cd.fastCheck.exists(696254464) && !this.cd._hasSetS(698351616, 99999.0, false)) {
+        var var260: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        if (var260 && this.cd.fastCheck.exists(696254464) && !this.cd._hasSetF(698351616, 99999.0 * this.cd.baseFps, false)) {
             this._level.fx.warnSpecialSkill(this);
             super.lockAiS(0.6);
             this.move.stop();
         }
+        var var370: Bool;
         if (this.phase == 1 && !this.cd.fastCheck.exists(696254464)) {
-            if (this._level != null) {
-                if (this._level == null) {
-                    var308 = null;
-                } else {
-                    var308 = this._level.map;
-                }
-                if (var308 != null) {
-                    if (this._level == null) {
-                        var311 = null;
-                    } else {
-                        var311 = this._level.map;
-                    }
-                    cx3 = this.cx;
-                    var316 = this.cy + 1;
-                    if (var311.hasColl(cx3, var316)) {
-                        yr3 = this.yr;
-                        if (this._level == null) {
-                            var336 = null;
-                        } else {
-                            var336 = this._level.map;
-                        }
-                        var11 = var336.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr3 >= var11 && this.dy == 0.0) {
-                            var370 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var350 = null;
-                                } else {
-                                    var350 = this._level.map;
-                                }
-                                var352 = this.cx;
-                                var353 = this.cy;
-                                var370 = var352 >= 0 && var352 < var350.wid && var353 >= 0 && var353 < var350.hei && var350.collisions[var352 + var353 * var350.wid] & 512 != 0;
-                            } else {
-                                var370 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var350 = null;
-                            } else {
-                                var350 = this._level.map;
-                            }
-                            var352 = this.cx;
-                            var353 = this.cy;
-                            var370 = var352 >= 0 && var352 < var350.wid && var353 >= 0 && var353 < var350.hei && var350.collisions[var352 + var353 * var350.wid] & 512 != 0;
-                        } else {
-                            var370 = false;
-                        }
-                    }
-                } else {
-                    var370 = false;
-                }
-            } else {
-                var370 = false;
-            }
+            var370 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var370 = false;
         }
@@ -642,27 +446,9 @@ class Morpher extends en.Mob {
                 super.kill();
                 for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35982) : Array<en.mob.Morpher>)) {
                     if (e.life > 0 && !e.destroyed) {
-                        eCd3 = e.cd;
-                        var450 = Math.ffloor((10.0 + Math.random() * 3.0) * e.cd.baseFps * 1000.0) / 1000.0;
-                        get6 = eCd3.fastCheck.get(662700032);
-                        if (get6 != null && var450 < get6.frames && false) {
-                            continue;
-                        }
-                        if (var450 <= 0.0 && get6 != null) {
-                            if (get6 != null) {
-                                eCd3.cdList.remove(get6);
-                                get6.frames = 0.0;
-                                eCd3.fastCheck.remove(get6.k);
-                            }
-                        } else {
-                            if (get6 != null) {
-                                get6.frames = var450;
-                            } else {
-                                cdInst5 = new tool.Cooldown.CdInst(662700032, var450);
-                                eCd3.fastCheck.set(662700032, cdInst5);
-                                eCd3.cdList.push(cdInst5);
-                            }
-                        }
+                        var ctlCD = e.cd;
+                        var ctlRate = e.cd;
+                        ctlCD._setF(662700032, (10.0 + Math.random() * 3.0) * ctlRate.baseFps, false);
                     }
                 }
             }

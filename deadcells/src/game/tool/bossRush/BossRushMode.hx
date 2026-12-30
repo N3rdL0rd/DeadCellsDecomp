@@ -255,32 +255,19 @@ class BossRushMode {
     }
 
     public function getAvailableBosses(): Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }> {
-        var currentTierBosses: Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; var tier: Int; }>;
         var length2: Int;
-        var i: Int;
         var var59: Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; var tier: Int; }>;
-        var dlc2: String;
-        var enumFromCdbId: tool.DLCId;
-        var var114: Bool;
-        var var115: Int;
-        var var116: Int;
-        var dlc3: String;
-        var enumFromCdbId2: tool.DLCId;
-        var var165: Bool;
-        var var166: Int;
-        var var167: Int;
         var result: Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }>;
-        var dataLongModeLength: Int;
         if (this.isOver()) {
             return ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }>);
         }
         var array: Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }> = ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }>);
         var data: { var baseLootLevel: Int; var bosses: Array<DynElem>; var id: String; var longModeLength: Int; var name: String; } = this.getCdbStageData(null);
+        var i: Int;
         if (this.get_isCustomRoute()) {
             if (this.customRoute.length > 0) {
-                currentTierBosses = ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; var tier: Int; }>);
-                length2 = (cast (Data.bossRush.all)).length;
-                for (i in this.skippedStage + this.currentStage...length2) {
+                var currentTierBosses: Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; var tier: Int; }>);
+                for (i in this.skippedStage + this.currentStage...(cast Data.bossRush.all : Array<{ var id: String; }>).length) {
                     var59 = ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; var tier: Int; }>);
                     for (var22 in this.customRoute) {
                         if (var22.tier == i) {
@@ -305,7 +292,11 @@ class BossRushMode {
                 array = ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }>);
             }
         } else {
-            for (b in data.bosses) {
+            var ctlBosses = (cast data.bosses : Array<{ var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }>);
+            var ctlI = 0;
+            while (ctlI < ctlBosses.length) {
+                var ctlPos = ctlI++;
+                var b = ctlBosses[ctlPos];
                 array.push({ state: 1, bossData: b });
             }
         }
@@ -314,14 +305,19 @@ class BossRushMode {
         }
         var var105: Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }> = ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }>);
         var var107: Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }> = array;
-        for (var110 in array) {
-            dlc2 = (var110.bossData : Data.BossRush_bosses).boss.dlc;
+        var ctlIdx = 0;
+        var ctlFilter = array;
+        while (ctlIdx < ctlFilter.length) {
+            var var110 = ctlFilter[ctlIdx];
+            ctlIdx++;
+            var dlc2: String = (var110.bossData : Data.BossRush_bosses).boss.dlc;
+            var var114: Bool;
             if (dlc2 != null) {
-                enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc2);
+                var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc2);
                 var114 = tool.DLC.installMaskCacheDirty;
                 if (var114) {
-                    var115 = 0;
-                    var116 = 1;
+                    var var115: Int = 0;
+                    var var116: Int = 1;
                     for (var31 in Type.allEnums(tool.DLCId)) {
                         if (Api.isDlcInstalled(tool.DLC.getSteamId(var31))) {
                             var115 = var115 | var116;
@@ -347,14 +343,15 @@ class BossRushMode {
             } else {
                 var114 = true;
             }
+            var var165: Bool;
             if (var114) {
-                dlc3 = (var110.bossData : Data.BossRush_bosses).level.dlc;
+                var dlc3: String = (var110.bossData : Data.BossRush_bosses).level.dlc;
                 if (dlc3 != null) {
-                    enumFromCdbId2 = tool.DLC.getEnumFromCdbId(dlc3);
+                    var enumFromCdbId2: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc3);
                     var165 = tool.DLC.installMaskCacheDirty;
                     if (var165) {
-                        var166 = 0;
-                        var167 = 1;
+                        var var166: Int = 0;
+                        var var167: Int = 1;
                         for (var174 in Type.allEnums(tool.DLCId)) {
                             if (Api.isDlcInstalled(tool.DLC.getSteamId(var174))) {
                                 var166 = var166 | var167;
@@ -383,32 +380,28 @@ class BossRushMode {
             } else {
                 var165 = false;
             }
-            if (var165 && this.game.user.userStats.getReachedBiomeCount(var110.bossData.level) > 0) {
+            if (var165 && (this : tool.bossRush.BossRushMode).game.user.userStats.getReachedBiomeCount(var110.bossData.level) > 0) {
                 var105.push(var110);
             }
         }
         array = var105;
-        if (array.length != 0 && (this.length == tool.bossRush.BossRushModeLength.Short || array.length >= data.longModeLength)) {
-            result = ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }>);
-            if (this.get_isCustomRoute()) {
-                result = var105;
+        if (array.length == 0 || (this.length != tool.bossRush.BossRushModeLength.Short && array.length < data.longModeLength)) {
+            tool.log.LogUtils.logError("No available bosses at stage " + this.currentStage, cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 306, className: "tool.bossRush.BossRushMode", methodName: "getAvailableBosses" });
+            return ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }>);
+        }
+        result = ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }>);
+        if (this.get_isCustomRoute()) {
+            result = var105;
+        } else {
+            if (this.length == tool.bossRush.BossRushModeLength.Short) {
+                result.push(this.rseed.arrayPick((cast var105 : Array<Dynamic>)));
             } else {
-                if (this.length == tool.bossRush.BossRushModeLength.Short) {
-                    result.push(this.rseed.arrayPick((cast var105 : Array<Dynamic>)));
-                } else {
-                    if (this.length == tool.bossRush.BossRushModeLength.Long) {
-                        i = 0;
-                        dataLongModeLength = data.longModeLength;
-                        while (i < dataLongModeLength) {
-                            i++;
-                            result.push(this.rseed.arraySplice((cast array : Array<Dynamic>)));
-                        }
+                if (this.length == tool.bossRush.BossRushModeLength.Long) {
+                    for (i in 0...data.longModeLength) {
+                        result.push(this.rseed.arraySplice((cast array : Array<Dynamic>)));
                     }
                 }
             }
-        } else {
-            tool.log.LogUtils.logError("No available bosses at stage " + this.currentStage, cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 306, className: "tool.bossRush.BossRushMode", methodName: "getAvailableBosses" });
-            return ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; }>);
         }
         tool.log.LogUtils.logInformation("Generated boss array : " + result.join(", "), cast { fileName: "src/tool/bossRush/BossRushMode.hx", lineNumber: 321, className: "tool.bossRush.BossRushMode", methodName: "getAvailableBosses" });
         return result;

@@ -1145,24 +1145,25 @@ class ItemAltar extends en.Interactive {
     }
 
     public override function preUpdate(): Void {
+        var rtSelf = this;
         super.preUpdate();
         if (!this.linked) {
             var var4: Array<en.inter.ItemAltar> = ([] : Array<en.inter.ItemAltar>);
             for (var14 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56468) : Array<en.inter.ItemAltar>)) {
                 var var32: Int;
-                if (this._level == null) {
+                if (rtSelf._level == null) {
                     var32 = -1;
                 } else {
                     var var16: LevelMap;
-                    if (this._level == null) {
+                    if (rtSelf._level == null) {
                         var16 = null;
                     } else {
-                        var16 = this._level.map;
+                        var16 = rtSelf._level.map;
                     }
                     var cx2: Int;
-                    cx2 = this.cx;
+                    cx2 = rtSelf.cx;
                     var cy2: Int;
-                    cy2 = this.cy;
+                    cy2 = rtSelf.cy;
                     var var41: Int;
                     if (cx2 >= 0 && cx2 < var16.wid && cy2 >= 0 && cy2 < var16.hei) {
                         var41 = var16.cellToRoom[cx2 + cy2 * var16.wid];
@@ -1193,37 +1194,16 @@ class ItemAltar extends en.Interactive {
                     }
                     var46 = var60;
                 }
-                if (var32 == var46 && !var14.linked && var14.cy == this.cy) {
+                if (var32 == var46 && !var14.linked && var14.cy == rtSelf.cy) {
                     var4.push(var14);
                 }
             }
             var all: Array<en.inter.ItemAltar> = var4;
-            var var25: ((Dynamic, Dynamic) -> Int);
-            var var79: Int;
-            if (all.length == 1) {
-                if (var4[0] == this) {
-                    this.linked = true;
-                } else {
-                    if (((a, b) -> Reflect.compare(a.cx, b.cx)) == null) {
-                        var25 = null;
-                    } else {
-                        var25 = (a, b) -> Reflect.compare(a.cx, b.cx);
-                    }
-                    var4.sort(var25);
-                    var79 = var4.length - 1;
-                    for (i in 0...var79) {
-                        this.drawLink(all[i], all[i + 1]);
-                    }
-                }
+            if (all.length == 1 && var4[0] == this) {
+                this.linked = true;
             } else {
-                if (((a, b) -> Reflect.compare(a.cx, b.cx)) == null) {
-                    var25 = null;
-                } else {
-                    var25 = (a, b) -> Reflect.compare(a.cx, b.cx);
-                }
-                var4.sort(var25);
-                var79 = var4.length - 1;
-                for (i in 0...var79) {
+                var4.sort((a: en.inter.ItemAltar, b: en.inter.ItemAltar) -> Reflect.compare(a.cx, b.cx));
+                for (i in 0...var4.length - 1) {
                     this.drawLink(all[i], all[i + 1]);
                 }
             }

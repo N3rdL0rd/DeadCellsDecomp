@@ -373,150 +373,155 @@ class HUD extends Process {
                 var byId2: haxe.ds.StringMap<Dynamic>;
                 byId2 = dataLevel.byId;
                 var lvl: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-                lvl = dataLevel.byId.get(time.id);
+                lvl = byId2.get(time.id);
                 if (lvl.group == 0) {
                     var gameUser: User;
                     gameUser = this.game.user;
                     var userStats2: UserStats;
                     userStats2 = gameUser.userStats;
                     var anchoredDeltaT: Null<Float>;
-                    anchoredDeltaT = gameUser.userStats.speedrunData.getAnchoredLevelDelta(time.id);
+                    anchoredDeltaT = userStats2.speedrunData.getAnchoredLevelDelta(time.id);
                     var gameUser2: User;
                     gameUser2 = this.game.user;
                     var userStats3: UserStats;
                     userStats3 = gameUser2.userStats;
                     var levelTDelta: Null<Float>;
-                    levelTDelta = gameUser2.userStats.speedrunData.getLevelDelta(time.id);
+                    levelTDelta = userStats3.speedrunData.getLevelDelta(time.id);
                     var parentFlow: h2d.Flow;
                     parentFlow = new h2d.Flow(this.speedrunTimer);
                     parentFlow.set_isVertical(false);
                     parentFlow.set_horizontalAlign(h2d.FlowAlign.Left);
                     parentFlow.set_verticalAlign(h2d.FlowAlign.Middle);
                     var var109: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                    var ctlKey4736 = "shp_levelParentFlowWidth";
                     var dataGui: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui = Data.gui;
                     var byId3: haxe.ds.StringMap<Dynamic>;
                     byId3 = dataGui.byId;
                     var get2: Dynamic;
-                    get2 = dataGui.byId.get("shp_levelParentFlowWidth");
+                    get2 = byId3.get(ctlKey4736);
                     var v02: Null<Float>;
                     v02 = (cast get2 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v02 == null) {
-                        throw "Castle - GUI : there is no float value for " + "shp_levelParentFlowWidth";
+                        throw "Castle - GUI : there is no float value for " + ctlKey4736;
                     }
                     var maxWidth: Null<Int>;
                     maxWidth = parentFlow.set_maxWidth(Std.int(var109 * cast(v02, Float)));
                     parentFlow.set_minWidth(maxWidth);
-                    var dataGui2: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataGui2 = Data.gui;
-                    var byId4: haxe.ds.StringMap<Dynamic>;
-                    byId4 = dataGui2.byId;
-                    var get3: Dynamic;
-                    get3 = dataGui2.byId.get("shp_levelParentFlowVPad");
-                    var v03: Null<Float>;
-                    v03 = (cast get3 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                    if (v03 == null) {
-                        throw "Castle - GUI : there is no float value for " + "shp_levelParentFlowVPad";
+                    {
+                        var ctlKey5606 = "shp_levelParentFlowVPad";
+                        var dataGui2: cdb.Types.IndexId<Dynamic, Dynamic>;
+                        dataGui2 = Data.gui;
+                        var byId4: haxe.ds.StringMap<Dynamic>;
+                        byId4 = dataGui2.byId;
+                        var get3: Dynamic;
+                        get3 = byId4.get(ctlKey5606);
+                        var v03: Null<Float>;
+                        v03 = (cast get3 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        if (v03 == null) {
+                            throw "Castle - GUI : there is no float value for " + ctlKey5606;
+                        }
+                        {
+                            var var131 = Std.int(this.get_pixelScale() * cast(v03, Float));
+                            parentFlow.set_paddingTop(var131);
+                            parentFlow.set_paddingBottom(var131);
+                        }
                     }
-                    var pixelScale: Float;
-                    pixelScale = this.get_pixelScale();
-                    var var47: Float;
-                    var47 = cast(v03, Float);
-                    var var131: Int;
-                    var131 = Std.int(pixelScale * var47);
-                    parentFlow.set_paddingTop(var131);
-                    parentFlow.set_paddingBottom(var131);
                     var textF1: h2d.Flow;
                     textF1 = new h2d.Flow(parentFlow);
                     textF1.set_isVertical(false);
                     textF1.set_horizontalAlign(h2d.FlowAlign.Left);
                     textF1.set_verticalAlign(h2d.FlowAlign.Middle);
                     var var141: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                    var dataGui3: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataGui3 = Data.gui;
-                    var byId5: haxe.ds.StringMap<Dynamic>;
-                    byId5 = dataGui3.byId;
-                    var get4: Dynamic;
-                    get4 = dataGui3.byId.get("shp_levelNameWidth");
-                    var v05: Null<Float>;
-                    v05 = (cast get4 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                    if (v05 == null) {
-                        throw "Castle - GUI : there is no float value for " + "shp_levelNameWidth";
-                    }
-                    var47 = cast(v05, Float);
-                    var maxWidth2: Null<Int>;
-                    maxWidth2 = textF1.set_maxWidth(Std.int(var141 * var47));
-                    textF1.set_minWidth(maxWidth2);
-                    var dataGui4: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataGui4 = Data.gui;
-                    var byId6: haxe.ds.StringMap<Dynamic>;
-                    byId6 = dataGui4.byId;
-                    var get5: Dynamic;
-                    get5 = dataGui4.byId.get("shp_levelNameTextSize");
-                    var v04: Null<Float>;
-                    v04 = (cast get5 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                    if (v04 == null) {
-                        throw "Castle - GUI : there is no float value for " + "shp_levelNameTextSize";
-                    }
-                    var47 = cast(v04, Float);
-                    var t: Text;
-                    t = new Text(textF1, null, null, var47, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
-                    t.set_text(Lang.t.get(lvl.name, null) + "\t\t");
-                    var var175: Int = (i % 2 == 0 ? Cdb.getGUIColor("shp_levelColorEven") : Cdb.getGUIColor("shp_levelColorOdd"));
-                    t.set_textColor(var175);
-                    var textDelta: h2d.Flow;
-                    textDelta = new h2d.Flow(parentFlow);
-                    textDelta.set_isVertical(false);
-                    textDelta.set_horizontalAlign(h2d.FlowAlign.Left);
-                    textDelta.set_verticalAlign(h2d.FlowAlign.Middle);
-                    var var186: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                    var dataGui5: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataGui5 = Data.gui;
-                    var byId7: haxe.ds.StringMap<Dynamic>;
-                    byId7 = dataGui5.byId;
-                    var get6: Dynamic;
-                    get6 = dataGui5.byId.get("shp_levelDeltaTWidth");
-                    var v06: Null<Float>;
-                    v06 = (cast get6 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                    if (v06 == null) {
-                        throw "Castle - GUI : there is no float value for " + "shp_levelDeltaTWidth";
-                    }
-                    var var60: Float;
-                    var60 = cast(v06, Float);
-                    var maxWidth3: Null<Int>;
-                    maxWidth3 = textDelta.set_maxWidth(Std.int(var186 * var60));
-                    textDelta.set_minWidth(maxWidth3);
-                    var dataGui6: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataGui6 = Data.gui;
-                    var byId8: haxe.ds.StringMap<Dynamic>;
-                    byId8 = dataGui6.byId;
-                    var get7: Dynamic;
-                    get7 = dataGui6.byId.get("shp_levelDeltaTTextSize");
-                    var v07: Null<Float>;
-                    v07 = (cast get7 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                    if (v07 == null) {
-                        throw "Castle - GUI : there is no float value for " + "shp_levelDeltaTTextSize";
-                    }
-                    var60 = cast(v07, Float);
-                    var tTimeDelta: Text;
-                    tTimeDelta = new Text(textDelta, null, null, var60, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
-                    var var61: Float;
-                    if (anchoredDeltaT != null && anchoredDeltaT != (cast 0)) {
-                        var var220: String;
-                        var220 = (cast(anchoredDeltaT, Float) >= 0.0 ? "+ " : "- ");
-                        var61 = cast(anchoredDeltaT, Float);
-                        var61 = Math.abs(var61);
-                        var sprTime2: String;
-                        sprTime2 = Lang.sprTime(var61, true, false);
-                        tTimeDelta.set_text(var220 + sprTime2);
-                        var61 = cast(anchoredDeltaT, Float);
-                        if (var61 < 0.0) {
-                            tTimeDelta.set_textColor(Cdb.getGUIColor("shp_goodTimeTextColor"));
-                        } else {
-                            tTimeDelta.set_textColor(Cdb.getGUIColor("shp_badTimeTextColor"));
+                    {
+                        var ctlKey7074 = "shp_levelNameWidth";
+                        var dataGui3: cdb.Types.IndexId<Dynamic, Dynamic>;
+                        dataGui3 = Data.gui;
+                        var byId5: haxe.ds.StringMap<Dynamic>;
+                        byId5 = dataGui3.byId;
+                        var get4: Dynamic;
+                        get4 = byId5.get(ctlKey7074);
+                        var v05: Null<Float>;
+                        v05 = (cast get4 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        if (v05 == null) {
+                            throw "Castle - GUI : there is no float value for " + ctlKey7074;
                         }
-                    } else {
-                        tTimeDelta.set_text("---");
+                        var maxWidth2: Null<Int>;
+                        maxWidth2 = textF1.set_maxWidth(Std.int(var141 * cast(v05, Float)));
+                        textF1.set_minWidth(maxWidth2);
+                        var ctlKey7962 = "shp_levelNameTextSize";
+                        var dataGui4: cdb.Types.IndexId<Dynamic, Dynamic>;
+                        dataGui4 = Data.gui;
+                        var byId6: haxe.ds.StringMap<Dynamic>;
+                        byId6 = dataGui4.byId;
+                        var get5: Dynamic;
+                        get5 = byId6.get(ctlKey7962);
+                        var v04: Null<Float>;
+                        v04 = (cast get5 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        if (v04 == null) {
+                            throw "Castle - GUI : there is no float value for " + ctlKey7962;
+                        }
+                        var t: Text;
+                        t = new Text(textF1, null, null, cast(v04, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
+                        t.set_text(Lang.t.get(lvl.name, null) + "\t\t");
+                        var var175: Int = (i % 2 == 0 ? Cdb.getGUIColor("shp_levelColorEven") : Cdb.getGUIColor("shp_levelColorOdd"));
+                        t.set_textColor(var175);
+                    }
+                    {
+                        var textDelta: h2d.Flow;
+                        textDelta = new h2d.Flow(parentFlow);
+                        textDelta.set_isVertical(false);
+                        textDelta.set_horizontalAlign(h2d.FlowAlign.Left);
+                        textDelta.set_verticalAlign(h2d.FlowAlign.Middle);
+                        var var186: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                        var ctlKey9506 = "shp_levelDeltaTWidth";
+                        var dataGui5: cdb.Types.IndexId<Dynamic, Dynamic>;
+                        dataGui5 = Data.gui;
+                        var byId7: haxe.ds.StringMap<Dynamic>;
+                        byId7 = dataGui5.byId;
+                        var get6: Dynamic;
+                        get6 = byId7.get(ctlKey9506);
+                        var v06: Null<Float>;
+                        v06 = (cast get6 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        if (v06 == null) {
+                            throw "Castle - GUI : there is no float value for " + ctlKey9506;
+                        }
+                        var var60: Float;
+                        var maxWidth3: Null<Int>;
+                        maxWidth3 = textDelta.set_maxWidth(Std.int(var186 * cast(v06, Float)));
+                        textDelta.set_minWidth(maxWidth3);
+                        var ctlKey10438 = "shp_levelDeltaTTextSize";
+                        var dataGui6: cdb.Types.IndexId<Dynamic, Dynamic>;
+                        dataGui6 = Data.gui;
+                        var byId8: haxe.ds.StringMap<Dynamic>;
+                        byId8 = dataGui6.byId;
+                        var get7: Dynamic;
+                        get7 = byId8.get(ctlKey10438);
+                        var v07: Null<Float>;
+                        v07 = (cast get7 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                        if (v07 == null) {
+                            throw "Castle - GUI : there is no float value for " + ctlKey10438;
+                        }
+                        var tTimeDelta: Text;
+                        tTimeDelta = new Text(textDelta, null, null, cast(v07, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
+
+                        if (anchoredDeltaT != null && anchoredDeltaT != (cast 0)) {
+                            var var220: String;
+                            var220 = (cast(anchoredDeltaT, Float) >= 0.0 ? "+ " : "- ");
+
+
+                            var sprTime2: String;
+                            sprTime2 = Lang.sprTime(Math.abs(cast(anchoredDeltaT, Float)), true, false);
+                            tTimeDelta.set_text(var220 + sprTime2);
+
+                            if (cast(anchoredDeltaT, Float) < 0.0) {
+                                tTimeDelta.set_textColor(Cdb.getGUIColor("shp_goodTimeTextColor"));
+                            } else {
+                                tTimeDelta.set_textColor(Cdb.getGUIColor("shp_badTimeTextColor"));
+                            }
+                        } else {
+                            tTimeDelta.set_text("---");
+                        }
                     }
                     var textF2: h2d.Flow;
                     textF2 = new h2d.Flow(parentFlow);
@@ -524,35 +529,35 @@ class HUD extends Process {
                     textF2.set_horizontalAlign(h2d.FlowAlign.Right);
                     textF2.set_verticalAlign(h2d.FlowAlign.Middle);
                     var var241: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+                    var ctlKey12681 = "shp_levelTimeWidth";
                     var dataGui7: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui7 = Data.gui;
                     var byId9: haxe.ds.StringMap<Dynamic>;
                     byId9 = dataGui7.byId;
                     var get8: Dynamic;
-                    get8 = dataGui7.byId.get("shp_levelTimeWidth");
+                    get8 = byId9.get(ctlKey12681);
                     var v08: Null<Float>;
                     v08 = (cast get8 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v08 == null) {
-                        throw "Castle - GUI : there is no float value for " + "shp_levelTimeWidth";
+                        throw "Castle - GUI : there is no float value for " + ctlKey12681;
                     }
-                    var61 = cast(v08, Float);
                     var maxWidth4: Null<Int>;
-                    maxWidth4 = textF2.set_maxWidth(Std.int(var241 * var61));
+                    maxWidth4 = textF2.set_maxWidth(Std.int(var241 * cast(v08, Float)));
                     textF2.set_minWidth(maxWidth4);
+                    var ctlKey13569 = "shp_levelTimeTextSize";
                     var dataGui8: cdb.Types.IndexId<Dynamic, Dynamic>;
                     dataGui8 = Data.gui;
                     var byId10: haxe.ds.StringMap<Dynamic>;
                     byId10 = dataGui8.byId;
                     var get9: Dynamic;
-                    get9 = dataGui8.byId.get("shp_levelTimeTextSize");
+                    get9 = byId10.get(ctlKey13569);
                     var v09: Null<Float>;
                     v09 = (cast get9 : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v09 == null) {
-                        throw "Castle - GUI : there is no float value for " + "shp_levelTimeTextSize";
+                        throw "Castle - GUI : there is no float value for " + ctlKey13569;
                     }
-                    var61 = cast(v09, Float);
                     var tTime: Text;
-                    tTime = new Text(textF2, null, null, var61, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
+                    tTime = new Text(textF2, null, null, cast(v09, Float), null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
                     tTime.set_text(Lang.sprTime(time.t, true, false));
                     if (cast(levelTDelta, Float) < 0.0) {
                         tTime.set_textColor(Cdb.getGUIColor("shp_bestTimeTextColor"));
@@ -582,7 +587,7 @@ class HUD extends Process {
                 var var322: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 timeFlowP.set_minWidth(Std.int(var322 * 0.09));
             }
-            this.speedrunLastTime = new Text(timeFlowP, true, null, 1.0, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
+            this.speedrunLastTime = new Text(timeFlowP, true, null, { chars: Lang.getCurrentCharset(), font: "monoUbuntu" });
             this.speedrunLastTime.set_textAlign(h2d.Align.Right);
             this.speedrunLastTime.set_textColor(Cdb.getGUIColor("shp_timeTextColor"));
         }
@@ -1159,7 +1164,7 @@ class HUD extends Process {
         this.goldCombo.setValue(heroGoldCombo, false);
         this.debtCount.setValue(this.game.data.debt, false);
         var mapId: String = this.game.curLevel.map.id;
-        var var33: String = "Bank";
+        var var33: String;
         if (mapId == "Bank" && this.game.data.debt > 0) {
             this.setDebtCountVisibility();
         }
@@ -1389,22 +1394,10 @@ class HUD extends Process {
                 } else {
                     var288 = false;
                 }
-                if (var288) {
-                    var289 = 0.25;
-                } else {
-                    var289 = this.get_maxAlpha();
-                }
-                createItemIcon2.alpha = var289;
+                createItemIcon2.alpha = var288 ? 0.25 : this.get_maxAlpha();
             }
         }
-        var perkStock3: h2d.Flow = this.perkStock;
-        var perkStock2: h2d.Flow = this.perkStock;
-        if (this.game.hero.inventory.hasPerk()) {
-            var60 = 24;
-        } else {
-            var60 = 0;
-        }
-        perkStock3.set_minWidth(perkStock2.set_minHeight(var60));
+        this.perkStock.set_minWidth(this.perkStock.set_minHeight(this.game.hero.inventory.hasPerk() ? 24 : 0));
         this.updateLifeSize(null);
         this.onResize();
         this.aspectStock.removeChildren();
@@ -1529,20 +1522,9 @@ class HUD extends Process {
     }
 
     public function onItemPick(item: tool.InventItem, fromX: Float, fromY: Float): Void {
-        var var9: String;
         var k: String;
-        var targetBounds: h2d.col.Bounds;
-        var var287: (Void -> Float);
-        var var71: ((Float) -> Void);
-        var var291: (Void -> Float);
-        var var293: ((Float) -> Void);
-        var var302: (Void -> Float);
-        var var304: ((Float) -> Void);
-        var var315: (Void -> Float);
-        var var317: ((Float) -> Void);
-        var var328: (Void -> Float);
-        var var330: ((Float) -> Void);
         var itemKind: tool.InventItemKind = item.kind;
+        var var9: String;
         switch (itemKind) {
             case Weapon(enumParam321):
                 var9 = enumParam321;
@@ -1650,10 +1632,11 @@ class HUD extends Process {
             this.heroLifeBar.unfreeze(null);
             return;
         }
-        var size: Int;
-        var ptTo: h2d.col.Point;
         var targetSkill: Skill = Std.downcast(target, Skill);
         var targetFlow: h2d.Flow = Std.downcast(target, h2d.Flow);
+        var targetBounds: h2d.col.Bounds;
+        var size: Int;
+        var ptTo: h2d.col.Point;
         if (targetSkill != null) {
             targetBounds = target.getBounds(null, null);
             var var201: Int = Skill.ICON_SIZE;
@@ -1695,52 +1678,545 @@ class HUD extends Process {
         icon.posChanged = true;
         icon.y = fromY;
         var tw2: Tweenie = this.tw;
-        
-        
-        var var70: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        icon.posChanged = true;
-        icon.x = cast(_setV, Float);
-    };
-        var71 = var70;
-        var _tween: Tween = tw2.create_(function(): Dynamic { return icon.x; }, var71, null, ptTo.x, TType.TEaseOut, 500.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return icon.x; }, function(value:Dynamic):Void { icon.posChanged = true; icon.x = cast(value, Float); }, null, ptTo.x, TType.TEaseOut, 500.0);
         var t: Tween = _tween;
         var tw3: Tweenie = this.tw;
-        
-        
-        var var292: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        icon.posChanged = true;
-        icon.y = cast(_setV, Float);
-    };
-        var293 = var292;
-        var _tween1: Tween = tw3.create_(function(): Dynamic { return icon.y; }, var293, null, ptTo.y, TType.TEaseIn, 500.0);
+        var _tween1: Tween = tw3.create_(function(): Dynamic { return icon.y; }, function(value:Dynamic):Void { icon.posChanged = true; icon.y = cast(value, Float); }, null, ptTo.y, TType.TEaseIn, 500.0);
         var tw4: Tweenie = this.tw;
-        
-        
-        var var303: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        icon.posChanged = true;
-        icon.scaleX = cast(_setV, Float);
-    };
-        var304 = var303;
-        _tween1 = tw4.create_(function(): Dynamic { return icon.scaleX; }, var304, cast 2, 1.0, TType.TEaseIn, 500.0);
+        _tween1 = tw4.create_(function(): Dynamic { return icon.scaleX; }, function(value:Dynamic):Void { icon.posChanged = true; icon.scaleX = cast(value, Float); }, (2:Float), 1.0, TType.TEaseIn, 500.0);
         var tw5: Tweenie = this.tw;
-        
-        
-        var var316: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        icon.posChanged = true;
-        icon.scaleY = cast(_setV, Float);
-    };
-        var317 = var316;
-        _tween1 = tw5.create_(function(): Dynamic { return icon.scaleY; }, var317, cast 2, 1.0, TType.TEaseIn, 500.0);
+        _tween1 = tw5.create_(function(): Dynamic { return icon.scaleY; }, function(value:Dynamic):Void { icon.posChanged = true; icon.scaleY = cast(value, Float); }, (2:Float), 1.0, TType.TEaseIn, 500.0);
         var tw6: Tweenie = this.tw;
-        
-        
-        var var329: ((Dynamic) -> Void) = (_setV) -> icon.alpha = cast(_setV, Float);
-        var330 = var329;
-        _tween1 = tw6.create_(function(): Dynamic { return icon.alpha; }, var330, cast 0, 1.0, TType.TEaseIn, 200.0);
+        _tween1 = tw6.create_(function(): Dynamic { return icon.alpha; }, function(value:Dynamic):Void { icon.alpha = cast(value, Float); }, (0:Float), 1.0, TType.TEaseIn, 200.0);
         _tween1.delayMs(50.0);
         this.heroLifeBar.freeze();
-        _tween.onUpdate = () -> __anon_37006(__ClosureCtx_24049.Ctx(item, icon, targetSkill, _tween, this));
-        _tween.onEnd = () -> __anon_37007(__ClosureCtx_24051.Ctx(item, icon, targetSkill, this));
+        _tween.onUpdate = function():Void {
+            var var9: String;
+            var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
+            var kind3: tool.InventItemKind;
+            var get3: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+            var var14: Bool;
+            var var84: tool.InventItem;
+            if (item._itemData == null) {
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var kind2: tool.InventItemKind = item.kind;
+                switch (kind2) {
+                    case Weapon(enumParam90):
+                        var9 = enumParam90;
+                    case Active(enumParam91):
+                        var9 = enumParam91;
+                    case Talisman(enumParam92):
+                        var9 = enumParam92;
+                    case BagItem(enumParam93):
+                        var9 = enumParam93;
+                    case __D_Passive:
+                        var9 = null;
+                    case Consumable(enumParam94):
+                        var9 = enumParam94;
+                    case PreciousLoot(enumParam95):
+                        var9 = enumParam95;
+                    case Meta(enumParam96):
+                        var9 = enumParam96;
+                    case Perk(enumParam97):
+                        var9 = enumParam97;
+                    case Skin(enumParam98):
+                        var9 = enumParam98;
+                    case Head(enumParam99):
+                        var9 = enumParam99;
+                    case Aspect(enumParam100):
+                        var9 = enumParam100;
+                    case BossRushStatueUnlock(enumParam101):
+                        var9 = enumParam101;
+                }
+                var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = dataItem.byId.get(var9);
+                item._itemData = (cast get2);
+            }
+            var var39: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item._itemData);
+            if (var39.group != 4 && var39.group != 5 && var39.group != 6) {
+                if (item._itemData == null) {
+                    dataItem2 = Data.item;
+                    kind3 = item.kind;
+                    switch (kind3) {
+                        case Weapon(enumParam102):
+                            var9 = enumParam102;
+                        case Active(enumParam103):
+                            var9 = enumParam103;
+                        case Talisman(enumParam104):
+                            var9 = enumParam104;
+                        case BagItem(enumParam105):
+                            var9 = enumParam105;
+                        case __D_Passive:
+                            var9 = null;
+                        case Consumable(enumParam106):
+                            var9 = enumParam106;
+                        case PreciousLoot(enumParam107):
+                            var9 = enumParam107;
+                        case Meta(enumParam108):
+                            var9 = enumParam108;
+                        case Perk(enumParam109):
+                            var9 = enumParam109;
+                        case Skin(enumParam110):
+                            var9 = enumParam110;
+                        case Head(enumParam111):
+                            var9 = enumParam111;
+                        case Aspect(enumParam112):
+                            var9 = enumParam112;
+                        case BossRushStatueUnlock(enumParam113):
+                            var9 = enumParam113;
+                    }
+                    get3 = dataItem2.byId.get(var9);
+                    item._itemData = (cast get3);
+                }
+                var var69: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item._itemData);
+                var14 = var69.group == 0 || var69.group == 1 || var69.group == 2 || var69.group == 3;
+            } else {
+                var14 = true;
+            }
+            if ((var14 && item.posID == -1) || (targetSkill != null && targetSkill.ii != null && targetSkill.ii != item)) {
+                if (icon != null && icon.parent != null) {
+                    icon.parent.removeChild(icon);
+                }
+                this.heroLifeBar.unfreeze(null);
+                _tween.endWithoutCallbacks();
+            }
+        };
+        _tween.onEnd = function():Void {
+            var var12: String;
+            var var31: Bool;
+            var kind5: tool.InventItemKind;
+            var var170: tool.InventItem;
+            var kind6: tool.InventItemKind;
+            var var191: Bool;
+            var kind7: tool.InventItemKind;
+            var var233: tool.InventItem;
+            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
+            var kind8: tool.InventItemKind;
+            var var35: String;
+            var var13: String;
+            var kind9: tool.InventItemKind;
+            var game2: pr.Game;
+            var gameHero: en.Hero;
+            var kind4: tool.InventItemKind;
+            var var300: Bool;
+            var var37: Float;
+            var perkStock3: h2d.Flow;
+            var perkStock2: h2d.Flow;
+            var var38: Null<Int>;
+            var var327: tool.InventItem;
+            var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
+            var kind10: tool.InventItemKind;
+            var kind11: tool.InventItemKind;
+            if (targetSkill != null) {
+                targetSkill.highlight();
+                var mainTier: String = this.game.hero.inventory.getMainTier(false);
+                if (item.hasAffix("BrutalityUp") || (item.hasAffix("ColorlessUp") && mainTier == "Brutality")) {
+                    this.setBrutalityTier(this.game.hero.brutalityTier);
+                }
+                if (item.hasAffix("SurvivalUp") || (item.hasAffix("ColorlessUp") && mainTier == "Survival")) {
+                    this.setSurvivalTier(this.game.hero.survivalTier);
+                }
+                if (item.hasAffix("TacticUp") || (item.hasAffix("ColorlessUp") && mainTier == "Tactic")) {
+                    this.setTacticTier(this.game.hero.tacticTier);
+                }
+                targetSkill.useItem(item);
+                if (icon != null && icon.parent != null) {
+                    icon.parent.removeChild(icon);
+                }
+            } else {
+                var kind2: tool.InventItemKind = item.kind;
+                switch (kind2) {
+                    case BagItem(var5):
+                        switch (var5) {
+                            case "BrutalityUp":
+                                this.setBrutalityTier(this.game.hero.brutalityTier);
+                            case "QuarterUp":
+                                this.keyStock.removeChildren();
+                                var var162: Int = 0;
+                                var inventoryItems2: Array<tool.InventItem> = this.game.hero.inventory.items;
+                                while (true) {
+                                    if (var162 >= inventoryItems2.length) {
+                                        break;
+                                    }
+                                    var170 = inventoryItems2[var162];
+                                    var162++;
+                                    if (!var170.hasTag("Key")) {
+                                        kind6 = var170.kind;
+                                        switch (kind6) {
+                                            case Weapon(enumParam386):
+                                                var12 = enumParam386;
+                                            case Active(enumParam387):
+                                                var12 = enumParam387;
+                                            case Talisman(enumParam388):
+                                                var12 = enumParam388;
+                                            case BagItem(enumParam389):
+                                                var12 = enumParam389;
+                                            case __D_Passive:
+                                                var12 = null;
+                                            case Consumable(enumParam390):
+                                                var12 = enumParam390;
+                                            case PreciousLoot(enumParam391):
+                                                var12 = enumParam391;
+                                            case Meta(enumParam392):
+                                                var12 = enumParam392;
+                                            case Perk(enumParam393):
+                                                var12 = enumParam393;
+                                            case Skin(enumParam394):
+                                                var12 = enumParam394;
+                                            case Head(enumParam395):
+                                                var12 = enumParam395;
+                                            case Aspect(enumParam396):
+                                                var12 = enumParam396;
+                                            case BossRushStatueUnlock(enumParam397):
+                                                var12 = enumParam397;
+                                        }
+                                        var191 = var12 == "QuarterUp";
+                                    } else {
+                                        var191 = true;
+                                    }
+                                    if (var191) {
+                                        kind7 = var170.kind;
+                                        switch (kind7) {
+                                            case Weapon(enumParam398):
+                                                var12 = enumParam398;
+                                            case Active(enumParam399):
+                                                var12 = enumParam399;
+                                            case Talisman(enumParam400):
+                                                var12 = enumParam400;
+                                            case BagItem(enumParam401):
+                                                var12 = enumParam401;
+                                            case __D_Passive:
+                                                var12 = null;
+                                            case Consumable(enumParam402):
+                                                var12 = enumParam402;
+                                            case PreciousLoot(enumParam403):
+                                                var12 = enumParam403;
+                                            case Meta(enumParam404):
+                                                var12 = enumParam404;
+                                            case Perk(enumParam405):
+                                                var12 = enumParam405;
+                                            case Skin(enumParam406):
+                                                var12 = enumParam406;
+                                            case Head(enumParam407):
+                                                var12 = enumParam407;
+                                            case Aspect(enumParam408):
+                                                var12 = enumParam408;
+                                            case BossRushStatueUnlock(enumParam409):
+                                                var12 = enumParam409;
+                                        }
+                                        Icon.createItemIcon(var12, this.keyStock);
+                                    }
+                                }
+                            case "SurvivalUp":
+                                this.setSurvivalTier(this.game.hero.survivalTier);
+                            case "TacticUp":
+                                this.setTacticTier(this.game.hero.tacticTier);
+                            default:
+                                if (item.hasTag("Key")) {
+                                    this.keyStock.removeChildren();
+                                    var var112: Int;
+                                    var112 = 0;
+                                    var inventoryItems: Array<tool.InventItem>;
+                                    inventoryItems = this.game.hero.inventory.items;
+                                    while (true) {
+                                        if (var112 >= inventoryItems.length) {
+                                            break;
+                                        }
+                                        var var118: tool.InventItem;
+                                        var118 = inventoryItems[var112];
+                                        var112++;
+                                        if (!var118.hasTag("Key")) {
+                                            var kind3: tool.InventItemKind;
+                                            kind3 = var118.kind;
+                                            switch (kind3) {
+                                                case Weapon(enumParam362):
+                                                    var12 = enumParam362;
+                                                case Active(enumParam363):
+                                                    var12 = enumParam363;
+                                                case Talisman(enumParam364):
+                                                    var12 = enumParam364;
+                                                case BagItem(enumParam365):
+                                                    var12 = enumParam365;
+                                                case __D_Passive:
+                                                    var12 = null;
+                                                case Consumable(enumParam366):
+                                                    var12 = enumParam366;
+                                                case PreciousLoot(enumParam367):
+                                                    var12 = enumParam367;
+                                                case Meta(enumParam368):
+                                                    var12 = enumParam368;
+                                                case Perk(enumParam369):
+                                                    var12 = enumParam369;
+                                                case Skin(enumParam370):
+                                                    var12 = enumParam370;
+                                                case Head(enumParam371):
+                                                    var12 = enumParam371;
+                                                case Aspect(enumParam372):
+                                                    var12 = enumParam372;
+                                                case BossRushStatueUnlock(enumParam373):
+                                                    var12 = enumParam373;
+                                            }
+                                            var31 = var12 == "QuarterUp";
+                                        } else {
+                                            var31 = true;
+                                        }
+                                        if (var31) {
+                                            kind5 = var118.kind;
+                                            switch (kind5) {
+                                                case Weapon(enumParam374):
+                                                    var12 = enumParam374;
+                                                case Active(enumParam375):
+                                                    var12 = enumParam375;
+                                                case Talisman(enumParam376):
+                                                    var12 = enumParam376;
+                                                case BagItem(enumParam377):
+                                                    var12 = enumParam377;
+                                                case __D_Passive:
+                                                    var12 = null;
+                                                case Consumable(enumParam378):
+                                                    var12 = enumParam378;
+                                                case PreciousLoot(enumParam379):
+                                                    var12 = enumParam379;
+                                                case Meta(enumParam380):
+                                                    var12 = enumParam380;
+                                                case Perk(enumParam381):
+                                                    var12 = enumParam381;
+                                                case Skin(enumParam382):
+                                                    var12 = enumParam382;
+                                                case Head(enumParam383):
+                                                    var12 = enumParam383;
+                                                case Aspect(enumParam384):
+                                                    var12 = enumParam384;
+                                                case BossRushStatueUnlock(enumParam385):
+                                                    var12 = enumParam385;
+                                            }
+                                            Icon.createItemIcon(var12, this.keyStock);
+                                        }
+                                    }
+                                }
+                        }
+                    case Perk(_):
+                        this.perkStock.removeChildren();
+                        var var225: Int = 0;
+                        var inventoryItems3: Array<tool.InventItem> = this.game.hero.inventory.items;
+                        while (true) {
+                            if (var225 >= inventoryItems3.length) {
+                                break;
+                            }
+                            var233 = inventoryItems3[var225];
+                            var225++;
+                            if (var233._itemData == null) {
+                                dataItem = Data.item;
+                                kind8 = var233.kind;
+                                switch (kind8) {
+                                    case Weapon(var238):
+                                        var35 = var238;
+                                        var13 = var238;
+                                    case Active(var239):
+                                        var35 = var239;
+                                        var13 = var239;
+                                    case Talisman(var240):
+                                        var35 = var240;
+                                        var13 = var240;
+                                    case BagItem(var241):
+                                        var35 = var241;
+                                        var13 = var241;
+                                    case __D_Passive:
+                                        var13 = null;
+                                    case Consumable(var243):
+                                        var35 = var243;
+                                        var13 = var243;
+                                    case PreciousLoot(var244):
+                                        var35 = var244;
+                                        var13 = var244;
+                                    case Meta(var245):
+                                        var35 = var245;
+                                        var13 = var245;
+                                    case Perk(var246):
+                                        var35 = var246;
+                                        var13 = var246;
+                                    case Skin(var247):
+                                        var35 = var247;
+                                        var13 = var247;
+                                    case Head(var248):
+                                        var35 = var248;
+                                        var13 = var248;
+                                    case Aspect(var249):
+                                        var35 = var249;
+                                        var13 = var249;
+                                    case BossRushStatueUnlock(var250):
+                                        var35 = var250;
+                                        var13 = var250;
+                                }
+                                var233._itemData = dataItem.byId.get(var13);
+                            }
+                            if (var233._itemData.group == 12) {
+                                kind9 = var233.kind;
+                                switch (kind9) {
+                                    case Weapon(var258):
+                                        var35 = var258;
+                                        var13 = var258;
+                                    case Active(var259):
+                                        var35 = var259;
+                                        var13 = var259;
+                                    case Talisman(var260):
+                                        var35 = var260;
+                                        var13 = var260;
+                                    case BagItem(var261):
+                                        var35 = var261;
+                                        var13 = var261;
+                                    case __D_Passive:
+                                        var13 = null;
+                                    case Consumable(var263):
+                                        var35 = var263;
+                                        var13 = var263;
+                                    case PreciousLoot(var264):
+                                        var35 = var264;
+                                        var13 = var264;
+                                    case Meta(var265):
+                                        var35 = var265;
+                                        var13 = var265;
+                                    case Perk(var266):
+                                        var35 = var266;
+                                        var13 = var266;
+                                    case Skin(var267):
+                                        var35 = var267;
+                                        var13 = var267;
+                                    case Head(var268):
+                                        var35 = var268;
+                                        var13 = var268;
+                                    case Aspect(var269):
+                                        var35 = var269;
+                                        var13 = var269;
+                                    case BossRushStatueUnlock(var270):
+                                        var35 = var270;
+                                        var13 = var270;
+                                }
+                                var createItemIcon2 = Icon.createItemIcon(var13, this.perkStock);
+                                if (this.game != null && this.game.hero != null && !this.game.hero.destroyed) {
+                                    kind4 = var233.kind;
+                                    switch (kind4) {
+                                        case Weapon(enumParam410):
+                                            var35 = enumParam410;
+                                        case Active(enumParam411):
+                                            var35 = enumParam411;
+                                        case Talisman(enumParam412):
+                                            var35 = enumParam412;
+                                        case BagItem(enumParam413):
+                                            var35 = enumParam413;
+                                        case __D_Passive:
+                                            var35 = null;
+                                        case Consumable(enumParam414):
+                                            var35 = enumParam414;
+                                        case PreciousLoot(enumParam415):
+                                            var35 = enumParam415;
+                                        case Meta(enumParam416):
+                                            var35 = enumParam416;
+                                        case Perk(enumParam417):
+                                            var35 = enumParam417;
+                                        case Skin(enumParam418):
+                                            var35 = enumParam418;
+                                        case Head(enumParam419):
+                                            var35 = enumParam419;
+                                        case Aspect(enumParam420):
+                                            var35 = enumParam420;
+                                        case BossRushStatueUnlock(enumParam421):
+                                            var35 = enumParam421;
+                                    }
+                                    var300 = this.game.hero.hasPerkCooldownFor(null, var35);
+                                } else {
+                                    var300 = false;
+                                }
+                                createItemIcon2.alpha = var300 ? 0.25 : this.get_maxAlpha();
+                            }
+                        }
+                        this.perkStock.set_minWidth(this.perkStock.set_minHeight(this.game.hero.inventory.hasPerk() ? 24 : 0));
+                        this.updateLifeSize(null);
+                        this.onResize();
+                    case Aspect(_):
+                        this.aspectStock.removeChildren();
+                        var var319: Int = 0;
+                        var inventoryItems4: Array<tool.InventItem> = this.game.hero.inventory.items;
+                        while (true) {
+                            if (var319 >= inventoryItems4.length) {
+                                break;
+                            }
+                            var327 = inventoryItems4[var319];
+                            var319++;
+                            if (var327._itemData == null) {
+                                dataItem2 = Data.item;
+                                kind10 = var327.kind;
+                                switch (kind10) {
+                                    case Weapon(enumParam422):
+                                        var13 = enumParam422;
+                                    case Active(enumParam423):
+                                        var13 = enumParam423;
+                                    case Talisman(enumParam424):
+                                        var13 = enumParam424;
+                                    case BagItem(enumParam425):
+                                        var13 = enumParam425;
+                                    case __D_Passive:
+                                        var13 = null;
+                                    case Consumable(enumParam426):
+                                        var13 = enumParam426;
+                                    case PreciousLoot(enumParam427):
+                                        var13 = enumParam427;
+                                    case Meta(enumParam428):
+                                        var13 = enumParam428;
+                                    case Perk(enumParam429):
+                                        var13 = enumParam429;
+                                    case Skin(enumParam430):
+                                        var13 = enumParam430;
+                                    case Head(enumParam431):
+                                        var13 = enumParam431;
+                                    case Aspect(enumParam432):
+                                        var13 = enumParam432;
+                                    case BossRushStatueUnlock(enumParam433):
+                                        var13 = enumParam433;
+                                }
+                                var327._itemData = dataItem2.byId.get(var13);
+                            }
+                            if (var327._itemData.group == 15) {
+                                kind11 = var327.kind;
+                                switch (kind11) {
+                                    case Weapon(enumParam434):
+                                        var13 = enumParam434;
+                                    case Active(enumParam435):
+                                        var13 = enumParam435;
+                                    case Talisman(enumParam436):
+                                        var13 = enumParam436;
+                                    case BagItem(enumParam437):
+                                        var13 = enumParam437;
+                                    case __D_Passive:
+                                        var13 = null;
+                                    case Consumable(enumParam438):
+                                        var13 = enumParam438;
+                                    case PreciousLoot(enumParam439):
+                                        var13 = enumParam439;
+                                    case Meta(enumParam440):
+                                        var13 = enumParam440;
+                                    case Perk(enumParam441):
+                                        var13 = enumParam441;
+                                    case Skin(enumParam442):
+                                        var13 = enumParam442;
+                                    case Head(enumParam443):
+                                        var13 = enumParam443;
+                                    case Aspect(enumParam444):
+                                        var13 = enumParam444;
+                                    case BossRushStatueUnlock(enumParam445):
+                                        var13 = enumParam445;
+                                }
+                                Icon.createItemIcon(var13, this.aspectStock);
+                            }
+                        }
+                        this.updateLifeSize(null);
+                    default:
+                }
+                if (icon != null && icon.parent != null) {
+                    icon.parent.removeChild(icon);
+                }
+            }
+            this.heroLifeBar.unfreeze(null);
+        };
     }
 
     public function toggleVisibilityLeftUI(b: Bool): Void {

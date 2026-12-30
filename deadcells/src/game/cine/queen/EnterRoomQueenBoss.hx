@@ -35,17 +35,18 @@ class EnterRoomQueenBoss extends GameCinematic {
         pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var var74: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var81: Int = Std.int(var74 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
+        var rpX: Float = var81;
         nameBossTxt.posChanged = true;
-        nameBossTxt.x = var81;
+        nameBossTxt.x = rpX;
         var var87: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         nameBossTxt.posChanged = true;
         nameBossTxt.y = var87 * 0.18;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
-        var musicChanged: Array<Dynamic> = [false];
+        var musicChanged = false;
         var var53: Null<Int>;
         this.onSkip = () -> {
-        var var5: Bool = musicChanged[0];
+        var var5: Bool = musicChanged;
         if (!var5) {
             var var8: Audio = Audio.ME;
             var queen2: en.mob.boss.Queen = this.queen;
@@ -58,8 +59,7 @@ class EnterRoomQueenBoss extends GameCinematic {
                 queen3._infos = Data.mob.byId.get(queen3.type);
             }
             var8.overrideMusic(get2, tool.MusicManager.get(queen3._infos.props.combatMusicIntro, null), null);
-            var var53: Array<Dynamic> = musicChanged;
-            var53[0] = true;
+            musicChanged = true;
         }
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5);
         this.queen.setNemesisTarget(this.hero);
@@ -131,7 +131,7 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
             if (!skipCine) {
                 this.cm.__add(function() {
@@ -149,16 +149,16 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 1000, null);
                 this.cm.__add(function(): Void {
 
         this.queen.say(dialogIntro1, 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
-    
+
         }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.queen.closeSay();
@@ -176,18 +176,18 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "anim");
                 this.cm.__add(function(): Void {
 
-    
+
         }, 1500, null);
                 this.cm.__add(function(): Void {
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingDownLeft, 0.5);
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 2000, null);
                 this.cm.__add(function(): Void {
         this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
@@ -199,16 +199,16 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "anim");
                 this.cm.__add(function(): Void {
 
         this.queen.say(dialogIntro2, 16715828, EnterRoomQueenBoss.textboxXOffset, 10);
-    
+
         }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "");
                 this.cm.__add(function(): Void {
         this.queen.closeSay();
@@ -233,23 +233,19 @@ class EnterRoomQueenBoss extends GameCinematic {
         var1.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
                     this.cm.__add(function(): Void {
-        musicChanged[0] = true;
+        musicChanged = true;
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
 
-    
+
         }, 2000, null);
                 this.cm.__add(function(): Void {
 
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
-    
+        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
+
         }, 0, null);
                 this.cm.__add(function(): Void {
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.Normal, 0.5);
@@ -274,33 +270,29 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
                     this.cm.__add(function(): Void {
 
-    
+
         }, 12, null);
                 }
                 this.cm.__add(function(): Void {
 
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 0.0, null, 600.0);
         _tween.end(nameBossTxt.remove);
-    
+
         }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 0, "anim");
                 this.cm.__add(function(): Void {
 
-    
+
         }, 200, null);
                 if (pr.Game.ME.isScoring()) {
                     this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
                     this.cm.__add(function(): Void {
         this.triggerEliteScoring();
@@ -327,7 +319,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         var1.overrideMusic(get2, tool.MusicManager.get(arg0Queen2._infos.props.combatMusicIntro, null), null);
     }, 0, null);
                     this.cm.__add(function(): Void {
-        musicChanged[0] = true;
+        musicChanged = true;
     }, 0, null);
                 }
             }
@@ -363,7 +355,7 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
             this.cm.__add(function() {
         var arg0Queen: en.mob.boss.Queen = this.queen;
@@ -380,18 +372,18 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "anim");
             this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
             this.cm.__add(function(): Void {
         this.queen.spr.get_anim().play("introLoop1toLoop2", null, null).onEnd(() -> this.cm.signal("anim")).play("introLoop2", 99999, true);
     }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "anim");
             var queen8: en.mob.boss.Queen = this.queen;
             if (queen8._infos == null) {
@@ -414,18 +406,14 @@ class EnterRoomQueenBoss extends GameCinematic {
             }
             this.cm.__add(function(): Void {
 
-    
+
         }, 500, null);
             this.cm.__add(function(): Void {
 
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 1.0, 400.0);
-    
+        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 1.0, null, 400.0);
+
         }, 0, null);
             this.cm.__add(function(): Void {
         this.queen.spr.get_anim().play("introLoop2toIdle", null, null).onEnd(() -> this.cm.signal("anim")).stopOnLastFrame();
@@ -442,28 +430,24 @@ class EnterRoomQueenBoss extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
 
-    
+
         }, 12, null);
             }
             this.cm.__add(function(): Void {
 
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> nameBossTxt.alpha;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> nameBossTxt.alpha = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = Tweenie.inlineL357(tw2, var5, var7, null, 0.0, 600.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return nameBossTxt.alpha; }, function(this_: Dynamic): Void { nameBossTxt.alpha = cast(this_, Float); }, null, 0.0, null, 600.0);
         _tween.end(nameBossTxt.remove);
-    
+
         }, 0, null);
             this.cm.__add(function(): Void {
 
-    
+
         }, 0, "anim");
             this.cm.__add(function(): Void {
 
-    
+
         }, 200, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.track(this.hero, false);

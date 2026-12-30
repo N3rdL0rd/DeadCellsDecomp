@@ -274,24 +274,69 @@ class GridSelector extends Process {
     }
 
     public function moveSelection(dx: Int, dy: Int, scroll: Bool = true, wrapAround: Bool = true, forceUpdate: Bool = false): Void {
-        var dy1: Array<Int> = [dy];
-        var newX: Array<Int> = [this.curX];
-        var newY: Array<Int> = [this.curY];
-        var ctx: __ClosureCtx_24660 = __ClosureCtx_24660.Ctx(dy1, wrapAround, newX, newY, this);
-        var computeMovement = (__anon_37851).bind(ctx, _, _, _, _);
+        var newX = this.curX;
+        var newY = this.curY;
+        var computeMovement = function(start: Int, change: Int, limit: Int, vertical: Bool = false): Int {
+                var newVal: Int = start;
+                var getEntry: (Void -> { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }) = () -> {
+                if (vertical) {
+                    return this.getEntryAt(newX, newVal);
+                }
+                return this.getEntryAt(newVal, newY);
+            };
+                while (true) {
+                    newVal += change;
+                    if (newVal < 0) {
+                        if (!wrapAround) {
+                            return start;
+                        }
+                        newVal = limit - 1;
+                        if (!(vertical)) {
+                            dy = -1;
+                        }
+                        if (getEntry() != null) {
+                            return newVal;
+                        }
+                    }
+                    if (newVal >= limit) {
+                        if (!wrapAround) {
+                            return start;
+                        }
+                        newVal = 0;
+                        if (!(vertical)) {
+                            dy = 1;
+                        }
+                    }
+                    if (getEntry() == null && vertical) {
+                        var var82: Int = newX;
+                        if (var82 > 0) {
+                            var tempX: Int;
+                            tempX = newX;
+                            while (tempX > 0) {
+                                tempX--;
+                                if (this.getEntryAt(tempX, newVal) != null) {
+                                    newX = tempX;
+                                    return newVal;
+                                }
+                            }
+                        }
+                    }
+                    if (getEntry() != null) {
+                        break;
+                    }
+                }
+                return newVal;
+        };
         if (dx != 0) {
-            newX[0] = computeMovement(this.curX, dx, this.get_wid());
+            newX = computeMovement(this.curX, dx, this.get_wid());
         }
-        if (dy1[0] != 0) {
-            var curY2: Int = this.curY;
-            var var59: Int = dy1[0];
-            var hei2: Int = this.hei;
-            newY[0] = computeMovement(curY2, var59, hei2, true);
+        if (dy != 0) {
+            newY = computeMovement(this.curY, dy, this.hei, true);
         }
-        if (newX[0] != this.curX || newY[0] != this.curY || forceUpdate) {
+        if (newX != this.curX || newY != this.curY || forceUpdate) {
             this.beforeUpdateSelection();
-            this.curX = newX[0];
-            this.curY = newY[0];
+            this.curX = newX;
+            this.curY = newY;
             this.updateSelection(scroll);
         }
     }
@@ -634,92 +679,9 @@ class GridSelector extends Process {
             return;
         }
         var controller3: tool.Controller.ControllerAccess = this.controller;
-        var isPressed: Bool;
-        if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-            var parent2: tool.Controller = controller3.parent;
-            var var105: Bool;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[act]) && !parent2.padIsPressed(parent2.get_bindings().padB[act]) && !parent2.padIsPressed(parent2.get_bindings().padC[act])) {
-                var var71: Int;
-                var71 = parent2.get_bindings().primary[act];
-                var var79: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var71 >= 0 ? hxd.Key.isPressed(var71) : false);
-                var var23: Bool;
-                if (!var79) {
-                    var var83: Int;
-                    var83 = parent2.get_bindings().secondary[act];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var83 >= 0) {
-                        var23 = hxd.Key.isPressed(var83);
-                    } else {
-                        var23 = false;
-                    }
-                } else {
-                    var23 = true;
-                }
-                if (!var23) {
-                    var var95: Int;
-                    var95 = parent2.get_bindings().third[act];
-                    var var25: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var95 >= 0 ? hxd.Key.isPressed(var95) : false);
-                    var105 = var25;
-                } else {
-                    var105 = true;
-                }
-            } else {
-                var105 = true;
-            }
-            isPressed = var105 || parent2.padIsPressed(parent2.defaultInputsForDir(act)[0]) || parent2.padIsPressed(parent2.defaultInputsForDir(act)[1]);
-        } else {
-            isPressed = false;
-        }
+        var isPressed: Bool = (!controller3.isInputLocked() && controller3.parent.isPressedDir(act));
         var controller2: tool.Controller.ControllerAccess = this.controller;
-        var isDown: Bool;
-        if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-            var parent3: tool.Controller = controller2.parent;
-            var var26: Bool;
-            var var203: Bool;
-            if (!parent3.padIsDown(parent3.get_bindings().padA[act]) && !parent3.padIsDown(parent3.get_bindings().padB[act]) && !parent3.padIsDown(parent3.get_bindings().padC[act])) {
-                var var165: Int;
-                var165 = parent3.get_bindings().primary[act];
-                var var175: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var165 >= 0 ? hxd.Key.isDown(var165) : false);
-                var var189: Bool;
-                if (!var175) {
-                    var var179: Int;
-                    var179 = parent3.get_bindings().secondary[act];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var179 >= 0) {
-                        var189 = hxd.Key.isDown(var179);
-                    } else {
-                        var189 = false;
-                    }
-                } else {
-                    var189 = true;
-                }
-                if (!var189) {
-                    var var193: Int;
-                    var193 = parent3.get_bindings().third[act];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var193 >= 0) {
-                        var26 = hxd.Key.isDown(var193);
-                    } else {
-                        var26 = false;
-                    }
-                    var203 = var26;
-                } else {
-                    var203 = true;
-                }
-            } else {
-                var203 = true;
-            }
-            if (!var203) {
-                var26 = parent3.padIsDown(parent3.defaultInputsForDir(act)[0]);
-                if (!var26) {
-                    var26 = parent3.padIsDown(parent3.defaultInputsForDir(act)[1]);
-                } else {
-                    var26 = true;
-                }
-            } else {
-                var26 = true;
-            }
-            isDown = var26;
-        } else {
-            isDown = false;
-        }
+        var isDown: Bool = (!controller2.isInputLocked() && controller2.parent.isDownDir(act));
         if (isPressed || isDown && !this.cd.fastCheck.exists(54525952)) {
             var wrapAround: Bool = isPressed || forceWrapAround;
             this.moveSelection(dx, dy, true, wrapAround);
@@ -730,7 +692,8 @@ class GridSelector extends Process {
                 cd2._setCd(159383552, 0.3 * this.cd.baseFps, false, null);
             }
             var cd3: Cooldown = this.cd;
-            cd3._setCd(54525952, (this.cd.fastCheck.exists(159383552) ? 0.2 : 0.06) * this.cd.baseFps, false, null);
+            var rtTimer827 = this.cd;
+            cd3._setCd(54525952, (this.cd.fastCheck.exists(159383552) ? 0.2 : 0.06) * rtTimer827.baseFps, false, null);
         }
     }
 

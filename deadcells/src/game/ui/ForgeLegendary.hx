@@ -164,574 +164,196 @@ class ForgeLegendary extends Process {
     }
 
     public function initLegendaryForge(): Void {
-        var var76: Int = Main.ME.user.itemMeta.f_getMaxUpgradeLevel() + 1;
-        for (upLevel in 1...var76) {
-            var f: FlowBox;
-            f = FlowBox.createBoxMain(this.fBars, 10, 10, 0);
-            var fBox: UIBox;
-            fBox = f.box;
-            f.box.alpha = 0.2;
+        for(upLevel in 1...Main.ME.user.itemMeta.f_getMaxUpgradeLevel()+1) {
+            var f: FlowBox = FlowBox.createBoxMain(this.fBars, 10, 10, 0);
+            var fBox: UIBox = f.box;
+            fBox.alpha = 0.2;
             f.set_horizontalAlign(h2d.FlowAlign.Left);
             f.set_verticalAlign(h2d.FlowAlign.Middle);
-            var lFlow: h2d.Flow;
-            lFlow = new h2d.Flow(f);
+            var lFlow: h2d.Flow = new h2d.Flow(f);
             lFlow.set_isVertical(true);
-            var tf: Text;
-            tf = Assets.makeText(null, null, true, lFlow);
-            var subTf: Text;
-            subTf = Assets.makeText(null, null, false, lFlow);
-            var var88: Main;
-            var88 = Main.ME;
-            var user2: User;
-            user2 = var88.user;
-            var bar2: Bar;
-            bar2 = new Bar((var88.user.itemMeta.f_isBarComplete(upLevel) ? "life" : "cell"), f);
-            var ch: { var bar: Bar; var cb: (Void -> Bool); var f: FlowBox; var previousPrct: Int; var upLevel: Int; };
-            ch = this.registerChoice(f, bar2, this.onTryToInvest.bind(upLevel), upLevel);
+            var tf: Text = Assets.makeText(null, null, true, lFlow);
+            var subTf: Text = Assets.makeText(null, null, false, lFlow);
+            var bar2: Bar = new Bar((Main.ME.user.itemMeta.f_isBarComplete(upLevel) ? "life" : "cell"), f);
+            var ch = this.registerChoice(f, bar2, this.onTryToInvest.bind(upLevel), upLevel);
             f.set_enableInteractive(true);
-            var fInteractive: h2d.Interactive;
-            fInteractive = f.interactive;
-            f.interactive.set_cursor(hxd.Cursor.Button);
+            var fInteractive: h2d.Interactive = f.interactive;
+            fInteractive.set_cursor(hxd.Cursor.Button);
             f.interactive.onPush = (this_) -> {
-        var indexOf2: Int = this.choices.indexOf(ch, null);
-        this.updateCursor(indexOf2);
-        this.isPush = true;
-        return;
-    };
-            var fInteractive3: h2d.Interactive;
-            fInteractive3 = f.interactive;
-            var fInteractive2: h2d.Interactive;
-            fInteractive2 = f.interactive;
-            fInteractive3.onRelease = f.interactive.onOut = (e) -> this.isPush = false;
+                var indexOf2: Int = this.choices.indexOf(ch, null);
+                this.updateCursor(indexOf2);
+                this.isPush = true;
+                return;
+            };
+            var fInteractive3: h2d.Interactive = f.interactive;
+            var fInteractive2: h2d.Interactive = fInteractive3;
+            fInteractive3.onRelease = f.interactive.onOut = function(e) { this.isPush = false; };
             f.interactive.onMove = (this_) -> {
-        var indexOf2: Int = this.choices.indexOf(ch, null);
-        this.updateCursor(indexOf2);
-        return;
-    };
-            var quantityText: Text;
-            quantityText = Assets.makeText(null, null, true, f);
+                var indexOf2: Int = this.choices.indexOf(ch, null);
+                this.updateCursor(indexOf2);
+                return;
+            };
+            var quantityText: Text = Assets.makeText(null, null, true, f);
             f.getProperties(quantityText).set_isAbsolute(true);
-            var steps: Array<h2d.Graphics>;
-            steps = ([] : Array<h2d.Graphics>);
-            if (0.0 < 0.05) {
-                var f_getIngameLootRatio5: Float;
-                f_getIngameLootRatio5 = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
+            var steps: Array<h2d.Graphics> = ([] : Array<h2d.Graphics>);
+            var segment = 0.05; if(segment>0.0) {
+                var f_getIngameLootRatio5: Float = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
                 var var124: Float = (Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel) < f_getIngameLootRatio5 ? Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) : Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel));
-                var var129: Float;
-                var129 = var124 / 0.05;
-                var var134: Int;
-                var134 = Std.int((var129 > 0.0 ? var129 + 0.5 : (var129 < 0.0 ? var129 - 0.5 : 0.0)));
-                var var138: Float;
-                var138 = bar2.innerWid / var134;
+                var var129: Float = var124 / 0.05;
+                var var134: Int = Std.int((var129 > 0.0 ? var129 + 0.5 : (var129 < 0.0 ? var129 - 0.5 : 0.0)));
+                var var138: Float = bar2.innerWid / var134;
                 for (var43 in 1...var134) {
                     var var144: h2d.Graphics = (steps[var43 - 1] != null ? steps[var43 - 1] : new h2d.Graphics(bar2));
                     var144.clear();
-                    var144.lineStyle(Std.int(this.get_pixelScale()), 16777215, 0.4);
-                    var var154: Float;
-                    var154 = bar2.padX + var138 * var43 - (Std.int(this.get_pixelScale()) >> 1);
-                    var var160: Float;
-                    var160 = bar2.padY + Std.int(this.get_pixelScale() * 2.0);
-                    var144.flush();
-                    var var66: Float;
-                    var66 = var154 * var144.ma;
-                    var66 += var160 * var144.mc;
-                    var66 += var144.mx;
-                    var144.addVertex(var154, var160, var144.curR, var144.curG, var144.curB, var144.curA, var66, var154 * var144.mb + var160 * var144.md + var144.my);
-                    var var179: Float;
-                    var179 = bar2.padX + var138 * var43 - (Std.int(this.get_pixelScale()) >> 1);
-                    var var189: Float;
-                    var189 = bar2.padY + bar2.innerHei - Std.int(this.get_pixelScale() * 2.0);
-                    var var68: Float;
-                    var68 = var179 * var144.ma;
-                    var68 += var189 * var144.mc;
-                    var68 += var144.mx;
-                    var144.addVertex(var179, var189, var144.curR, var144.curG, var144.curB, var144.curA, var68, var179 * var144.mb + var189 * var144.md + var144.my);
+                    var144.lineStyle(Std.int((this:ForgeLegendary).get_pixelScale()), 16777215, 0.4);
+                    {                 var var154: Float = bar2.padX + var138 * var43 - (Std.int((this:ForgeLegendary).get_pixelScale()) >> 1);
+                        var var160: Float = bar2.padY + Std.int((this:ForgeLegendary).get_pixelScale() * 2.0);
+                        var144.flush();
+                        var144.addVertex(var154, var160, var144.curR, var144.curG, var144.curB, var144.curA, var154 * var144.ma + var160 * var144.mc + var144.mx, var154 * var144.mb + var160 * var144.md + var144.my); }
+                    {                 var var179: Float = bar2.padX + var138 * var43 - (Std.int((this:ForgeLegendary).get_pixelScale()) >> 1);
+                        var var189: Float = bar2.padY + bar2.innerHei - Std.int((this:ForgeLegendary).get_pixelScale() * 2.0);
+                        var144.addVertex(var179, var189, var144.curR, var144.curG, var144.curB, var144.curA, var179 * var144.ma + var189 * var144.mc + var144.mx, var179 * var144.mb + var189 * var144.md + var144.my); }
                     if (steps[var43 - 1] == null) {
                         steps.push(var144);
                     }
                 }
             }
             f.onBeforeReflow = () -> {
-        var maxCellsOnCurrentBC: Float;
-        var var169: String;
-        var var177: Int;
-        var var181: Int;
-        var t: h2d.col.Point;
-        var i: Int;
-        var var34: tool.FxTileCache;
-        var var36: Array<Dynamic>;
-        var var37: Array<Dynamic>;
-        var var186: Int;
-        var var187: Int;
-        var var39: tool.FxTileCache.FxTile;
-        var var188: Float;
-        var var195: Float;
-        var var42: Float;
-        var var43: Float;
-        var var202: Float;
-        var var46: Float;
-        var p: HParticle;
-        var var209: Int;
-        var var38: UInt;
-        var var51: Float;
-        var var61: Float;
-        var var52: Float;
-        var var215: Float;
-        var var218: Float;
-        var var220: Float;
-        var var223: Float;
-        var var63: Float;
-        var var228: Float;
-        var var230: Float;
-        var var233: Float;
-        var var235: Float;
-        var var237: Float;
-        var var65: Float;
-        var var241: Float;
-        var var243: Float;
-        var var246: Float;
-        var var248: Float;
-        var var251: Float;
-        var var253: Int;
-        var var254: Int;
-        var var255: Int;
-        var var259: Float;
-        var var261: Int;
-        var var262: Int;
-        var var263: Int;
-        var var269: Float;
-        var pivot2: SpritePivot;
-        var lib3: SpriteLib;
-        var groupName2: String;
-        var var308: LibGroup;
-        var lib2: SpriteLib;
-        var groupName3: String;
-        var var312: LibGroup;
-        var var315: FrameData;
-        var pivot3: SpritePivot;
-        var lib4: SpriteLib;
-        var groupName4: String;
-        var var382: LibGroup;
-        var lib5: SpriteLib;
-        var groupName5: String;
-        var var387: LibGroup;
-        var var390: FrameData;
-        var pivot4: SpritePivot;
-        var lib6: SpriteLib;
-        var groupName6: String;
-        var var466: LibGroup;
-        var lib7: SpriteLib;
-        var groupName7: String;
-        var var471: LibGroup;
-        var var474: FrameData;
-        var text: Text;
-        var var649: Float;
-        var var675: h2d.Graphics;
-        var var679: ForgeLegendary;
-        var pixelScale: (Void -> Float);
-        var var685: Bar;
-        var padX2: Int;
-        var var690: Float;
-        var var691: ForgeLegendary;
-        var pixelScale2: (Void -> Float);
-        var var697: Float;
-        var padY2: Int;
-        var var700: ForgeLegendary;
-        var pixelScale3: (Void -> Float);
-        var var706: Float;
-        var ma2: Float;
-        var var106: Float;
-        var mx2: Float;
-        var var714: Bar;
-        var padX3: Int;
-        var var719: Float;
-        var var720: ForgeLegendary;
-        var pixelScale4: (Void -> Float);
-        var var727: Float;
-        var padY3: Int;
-        var var730: Bar;
-        var innerHei2: Int;
-        var var732: Int;
-        var var733: ForgeLegendary;
-        var pixelScale5: (Void -> Float);
-        var var740: Float;
-        var ma3: Float;
-        var var108: Float;
-        var mc2: Float;
-        var mx3: Float;
-        var mb2: Float;
-        var var750: Float;
-        var md2: Float;
-        var var752: Float;
-        var my2: Float;
-        var r: Float = Main.ME.user.itemMeta.f_getRawInvestedRatio(upLevel);
-        var f_getIngameLootRatio2: Float = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
-        var maxRatio: Float = (Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel) < f_getIngameLootRatio2 ? Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) : Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel));
-        var maxWidth2: Null<Int> = f.set_maxWidth(this.fb.minWidth);
-        f.set_minWidth(maxWidth2);
-        var pct: Int = Std.int(Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) * 100.0);
-        var cellInvested: Float = Main.ME.user.itemMeta.f_getInvestedCells(upLevel);
-        if (cellInvested < Main.ME.user.itemMeta.f_getMaxCellsOnCurrentBC(upLevel)) {
-            maxCellsOnCurrentBC = Main.ME.user.itemMeta.f_getMaxCellsOnCurrentBC(upLevel);
-        } else {
-            maxCellsOnCurrentBC = cellInvested;
-        }
-        tf.set_text("");
-        subTf.set_text("");
-        if (pct <= 0) {
-            if (Main.ME.user.itemMeta.f_canInvestOn(upLevel)) {
-                var169 = GetText.inlineL113(Lang.t, "::pct::% des objets trouvés seront de qualité \"::q::\".", { _pct: pct, _q: Lang.getRawItemUpgradeSuffix(upLevel, false) });
-                tf.set_text(var169);
-                tf.set_textColor(16777215);
-                var177 = Std.int(this.get_pixelScale() * 280.0);
-                tf.maxWidthWanted = var177;
+                var r: Float = Main.ME.user.itemMeta.f_getRawInvestedRatio(upLevel);
+                var f_getIngameLootRatio2: Float = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
+                var maxRatio: Float = (Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel) < f_getIngameLootRatio2 ? Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) : Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel));
+                var maxWidth2: Null<Int> = f.set_maxWidth(this.fb.minWidth);
+                f.set_minWidth(maxWidth2);
+                var pct: Int = Std.int(Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) * 100.0);
+                var cellInvested: Float = Main.ME.user.itemMeta.f_getInvestedCells(upLevel);
+                var maxCellsOnCurrentBC:Float = (cellInvested < Main.ME.user.itemMeta.f_getMaxCellsOnCurrentBC(upLevel) ? Main.ME.user.itemMeta.f_getMaxCellsOnCurrentBC(upLevel) : cellInvested);
+                tf.set_text("");
+                subTf.set_text("");
+                if (pct > 0 || Main.ME.user.itemMeta.f_canInvestOn(upLevel)) {
+                    var var169 = GetText.inlineL113(Lang.t, "::pct::% des objets trouvés seront de qualité \"::q::\".", { _pct: pct, _q: Lang.getRawItemUpgradeSuffix(upLevel, false) });
+                    tf.set_text(var169);
+                    tf.set_textColor(16777215);
+                    var var177:Float = Std.int(this.get_pixelScale() * 280.0);
+                    tf.maxWidthWanted = var177;
+                    tf.onResize();
+                    if (ch.previousPrct != -1 && ch.previousPrct < pct) {
+                        var t = this.root.globalToLocal(tf.localToGlobal(null));
+                        var i = 0;
+                        while (i < 200) {
+                            i++;
+                            var cache = Assets.fxTile;
+                            var tile = cache._fxDotWhite[Std.random(cache._fxDotWhite.length)];
+                            var px = t.x;
+                            var width:Float = Std.int(tf.get_textWidth() * tf.scaleX);
+                            var randX = Math.random() * width;
+                            var py = t.y;
+                            var height:Float = Std.int(tf.get_textHeight() * tf.scaleY);
+                            var randY = Math.random() * height;
+                            var p = this.fxPool.alloc(this.fxSb, tile, px + randX, py + randY, (null : { var __alloc: Int; }), null);
+                            var col = cast(Text.COLORS.get("CE"),Int);
+                            var ratio=1.0;
+                            {
+                                var ar:Float = ((16777215:UInt) >>> 16:UInt);
+                                var cr = ar + (((col >>> 16:UInt):Float)-ar)*ratio;
+                                p.r = Std.int(cr > 0.0 ? cr+0.5 : (cr<0.0 ? cr-0.5 : 0.0)) / 255.0;
+                                var ag:Float = (((16777215:UInt) >>> 8) & 255:UInt);
+                                var cg = ag + ((((col >>> 8) & 255:UInt):Float)-ag)*ratio;
+                                p.g = Std.int(cg > 0.0 ? cg+0.5 : (cg<0.0 ? cg-0.5 : 0.0)) / 255.0;
+                                var ab:Float = ((16777215:UInt) & 255:UInt);
+                                var cb = ab + (((col & 255:UInt):Float)-ab)*ratio;
+                                p.b = Std.int(cb > 0.0 ? cb+0.5 : (cb<0.0 ? cb-0.5 : 0.0)) / 255.0; }
+                            p.dx=(0.1+Math.random()*2.9)*(Std.random(2)*2-1);
+                            p.dy=(0.1+Math.random()*2.9)*(Std.random(2)*2-1);
+                            p.setScale((1.0+Math.random())*this.get_pixelScale());
+                            p.set_lifeS(0.1+Math.random()*0.4);
+                        }
+                    }
+                    ch.previousPrct = pct;
+                }
+                if (Main.ME.user.itemMeta.f_isBarComplete(upLevel)) {
+                    {         var primaryLeft2: HSprite = bar2.primaryLeft;
+                        primaryLeft2.set(null, "life" + "StartEnd"); }
+                    {         var primaryRight2: HSprite = bar2.primaryRight;
+                        primaryRight2.set(null, "life" + "StartEnd"); }
+                    {         var primary2: HSprite = bar2.primary;
+                        primary2.set(null, "life" + "Full"); }
+                    tf.set_textColor(2415488);
+                } else {
+                    var text: Text;
+                    var textLength: Int = tf.text.length;
+                    if (textLength == 0) {
+                        text = tf;
+                    } else {
+                        text = subTf;
+                    }
+                    var userItemMeta: tool.ItemMetaManager = Main.ME.user.itemMeta;
+                    var f_getIngameLootRatio3: Float = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
+                    var nReq: Int = userItemMeta.f_getMinBCRequiredCurrent(upLevel, f_getIngameLootRatio3);
+                    if (upLevel>1 && !Main.ME.user.itemMeta.f_isBarComplete(upLevel-1)) {
+                        text.set_textColor(16711680);
+                        text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( Jauge précédente incomplète )", null));
+                    } else if (Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel)==0.0 || (pct>0 && !Main.ME.user.itemMeta.f_canInvestOn(upLevel))) {
+                        text.set_textColor(16711680);
+                        if (nReq == 1) {
+                            text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( ::num:: Cellule de boss requise )", { _num: nReq }));
+                        } else {
+                            text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( ::num:: Cellules de boss requises )", { _num: nReq }));
+                        }
+                    }
+                }
                 tf.onResize();
-                var181 = ch.previousPrct;
-                if (var181 != -1 && ch.previousPrct < pct) {
-                    t = this.root.globalToLocal(tf.localToGlobal(null));
-                    i = 0;
-                    while (i < 200) {
-                        i++;
-                        var34 = Assets.fxTile;
-                        var36 = var34._fxDotWhite;
-                        var37 = var34._fxDotWhite;
-                        var186 = var37.length;
-                        var187 = Std.random(var37.length);
-                        var39 = var36[var187];
-                        var188 = t.x;
-                        var195 = Std.int(tf.get_textWidth() * tf.scaleX);
-                        var42 = Math.random();
-                        var43 = t.y;
-                        var202 = Std.int(tf.get_textHeight() * tf.scaleY);
-                        var46 = Math.random();
-                        p = this.fxPool.alloc(this.fxSb, var39, var188 + var42 * var195, var43 + var46 * var202, false, null, null);
-                        var209 = cast(Text.COLORS.get("CE"), Int);
-                        var38 = 16777215;
-                        var38 = (var38 >>> 16);
-                        var51 = var38;
-                        var38 = (var209 >>> 16);
-                        var61 = var38;
-                        var52 = var51 + (var61 - var51) * 1.0;
-                        var215 = (var51 + (var61 - var51) * 1.0 > 0.0 ? var52 + 0.5 : (var52 < 0.0 ? var52 - 0.5 : 0.0));
-                        var38 = Std.int(var215);
-                        var218 = var38;
-                        var220 = var218 / 255.0;
-                        p.r = var220;
-                        var38 = 16777215;
-                        var38 = var38 >>> 8;
-                        var38 = (var38 & 255 : UInt);
-                        var223 = var38;
-                        var38 = var209 >>> 8;
-                        var38 = (var38 & 255 : UInt);
-                        var63 = var38;
-                        var228 = var223 + (var63 - var223) * 1.0;
-                        var230 = (var223 + (var63 - var223) * 1.0 > 0.0 ? var228 + 0.5 : (var228 < 0.0 ? var228 - 0.5 : 0.0));
-                        var38 = Std.int(var230);
-                        var233 = var38;
-                        var235 = var233 / 255.0;
-                        p.g = var235;
-                        var38 = 16777215;
-                        var38 = (var38 & 255 : UInt);
-                        var237 = var38;
-                        var38 = (var209 & 255 : UInt);
-                        var65 = var38;
-                        var241 = var237 + (var65 - var237) * 1.0;
-                        var243 = (var237 + (var65 - var237) * 1.0 > 0.0 ? var241 + 0.5 : (var241 < 0.0 ? var241 - 0.5 : 0.0));
-                        var38 = Std.int(var243);
-                        var246 = var38;
-                        var248 = var246 / 255.0;
-                        p.b = var248;
-                        var51 = Math.random();
-                        var51 *= 2.9;
-                        var251 = 0.1 + var51;
-                        var253 = Std.random(2);
-                        var38 = 2;
-                        var254 = var253 * var38;
-                        var38 = 1;
-                        var255 = var254 - var38;
-                        var51 = var255;
-                        p.dx = var251 * var51;
-                        var51 = Math.random();
-                        var51 *= 2.9;
-                        var259 = 0.1 + var51;
-                        var261 = Std.random(2);
-                        var38 = 2;
-                        var262 = var261 * var38;
-                        var38 = 1;
-                        var263 = var262 - var38;
-                        var51 = var263;
-                        p.dy = var259 * var51;
-                        var269 = (1.0 + Math.random()) * this.get_pixelScale();
-                        p.setScale(var269);
-                        var51 = Math.random();
-                        var51 *= 0.4;
-                        p.set_lifeS(0.1 + var51);
-                    }
-                }
-                ch.previousPrct = pct;
-            }
-        } else {
-            var169 = GetText.inlineL113(Lang.t, "::pct::% des objets trouvés seront de qualité \"::q::\".", { _pct: pct, _q: Lang.getRawItemUpgradeSuffix(upLevel, false) });
-            tf.set_text(var169);
-            tf.set_textColor(16777215);
-            var177 = Std.int(this.get_pixelScale() * 280.0);
-            tf.maxWidthWanted = var177;
-            tf.onResize();
-            var181 = ch.previousPrct;
-            if (var181 != -1 && ch.previousPrct < pct) {
-                t = this.root.globalToLocal(tf.localToGlobal(null));
-                i = 0;
-                while (i < 200) {
-                    i++;
-                    var34 = Assets.fxTile;
-                    var36 = var34._fxDotWhite;
-                    var37 = var34._fxDotWhite;
-                    var186 = var37.length;
-                    var187 = Std.random(var37.length);
-                    var39 = var36[var187];
-                    var188 = t.x;
-                    var195 = Std.int(tf.get_textWidth() * tf.scaleX);
-                    var42 = Math.random();
-                    var43 = t.y;
-                    var202 = Std.int(tf.get_textHeight() * tf.scaleY);
-                    var46 = Math.random();
-                    p = this.fxPool.alloc(this.fxSb, var39, var188 + var42 * var195, var43 + var46 * var202, false, null, null);
-                    var209 = cast(Text.COLORS.get("CE"), Int);
-                    var38 = 16777215;
-                    var38 = (var38 >>> 16);
-                    var51 = var38;
-                    var38 = (var209 >>> 16);
-                    var61 = var38;
-                    var52 = var51 + (var61 - var51) * 1.0;
-                    var215 = (var51 + (var61 - var51) * 1.0 > 0.0 ? var52 + 0.5 : (var52 < 0.0 ? var52 - 0.5 : 0.0));
-                    var38 = Std.int(var215);
-                    var218 = var38;
-                    var220 = var218 / 255.0;
-                    p.r = var220;
-                    var38 = 16777215;
-                    var38 = var38 >>> 8;
-                    var38 = (var38 & 255 : UInt);
-                    var223 = var38;
-                    var38 = var209 >>> 8;
-                    var38 = (var38 & 255 : UInt);
-                    var63 = var38;
-                    var228 = var223 + (var63 - var223) * 1.0;
-                    var230 = (var223 + (var63 - var223) * 1.0 > 0.0 ? var228 + 0.5 : (var228 < 0.0 ? var228 - 0.5 : 0.0));
-                    var38 = Std.int(var230);
-                    var233 = var38;
-                    var235 = var233 / 255.0;
-                    p.g = var235;
-                    var38 = 16777215;
-                    var38 = (var38 & 255 : UInt);
-                    var237 = var38;
-                    var38 = (var209 & 255 : UInt);
-                    var65 = var38;
-                    var241 = var237 + (var65 - var237) * 1.0;
-                    var243 = (var237 + (var65 - var237) * 1.0 > 0.0 ? var241 + 0.5 : (var241 < 0.0 ? var241 - 0.5 : 0.0));
-                    var38 = Std.int(var243);
-                    var246 = var38;
-                    var248 = var246 / 255.0;
-                    p.b = var248;
-                    var51 = Math.random();
-                    var51 *= 2.9;
-                    var251 = 0.1 + var51;
-                    var253 = Std.random(2);
-                    var38 = 2;
-                    var254 = var253 * var38;
-                    var38 = 1;
-                    var255 = var254 - var38;
-                    var51 = var255;
-                    p.dx = var251 * var51;
-                    var51 = Math.random();
-                    var51 *= 2.9;
-                    var259 = 0.1 + var51;
-                    var261 = Std.random(2);
-                    var38 = 2;
-                    var262 = var261 * var38;
-                    var38 = 1;
-                    var263 = var262 - var38;
-                    var51 = var263;
-                    p.dy = var259 * var51;
-                    var269 = (1.0 + Math.random()) * this.get_pixelScale();
-                    p.setScale(var269);
-                    var51 = Math.random();
-                    var51 *= 0.4;
-                    p.set_lifeS(0.1 + var51);
-                }
-            }
-            ch.previousPrct = pct;
-        }
-        if (Main.ME.user.itemMeta.f_isBarComplete(upLevel)) {
-            var primaryLeft2: HSprite = bar2.primaryLeft;
-            var var283: String = "life" + "StartEnd";
-                        primaryLeft2.set(null, var283);
-            var primaryRight2: HSprite = bar2.primaryRight;
-            var var351: String = "life" + "StartEnd";
-                        primaryRight2.set(null, var351);
-            var primary2: HSprite = bar2.primary;
-            var var435: String = "life" + "Full";
-                        primary2.set(null, var435);
-            tf.set_textColor(2415488);
-        } else {
-            var textLength: Int = tf.text.length;
-            if (textLength == 0) {
-                text = tf;
-            } else {
-                text = subTf;
-            }
-            var userItemMeta: tool.ItemMetaManager = Main.ME.user.itemMeta;
-            var f_getIngameLootRatio3: Float = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
-            var nReq: Int = userItemMeta.f_getMinBCRequiredCurrent(upLevel, f_getIngameLootRatio3);
-            if (upLevel > 1) {
-                if (!Main.ME.user.itemMeta.f_isBarComplete(upLevel - 1)) {
-                    text.set_textColor(16711680);
-                    text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( Jauge précédente incomplète )", null));
-                } else {
-                    if (Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel) != 0.0) {
-                        if (pct > 0 && !Main.ME.user.itemMeta.f_canInvestOn(upLevel)) {
-                            text.set_textColor(16711680);
-                            if (nReq == 1) {
-                                text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( ::num:: Cellule de boss requise )", { _num: nReq }));
-                            } else {
-                                text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( ::num:: Cellules de boss requises )", { _num: nReq }));
-                            }
-                        }
-                    } else {
-                        text.set_textColor(16711680);
-                        if (nReq == 1) {
-                            text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( ::num:: Cellule de boss requise )", { _num: nReq }));
-                        } else {
-                            text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( ::num:: Cellules de boss requises )", { _num: nReq }));
+                subTf.onResize();
+                var var575: Int = Std.int(cast(f.maxWidth, Int) * 0.6);
+                lFlow.getProperties(tf).minWidth = var575;
+                var var21: Int = Std.int(cast(f.maxWidth, Int) * 0.6);
+                lFlow.getProperties(subTf).minWidth = var21;
+                var var592: Int = Std.int(this.get_pixelScale() * 7.0);
+                lFlow.set_verticalSpacing(var592);
+                lFlow.reflow();
+                quantityText.set_text(Lang.t.untranslated(cellInvested + "/" + maxCellsOnCurrentBC));
+                quantityText.onResize();
+                var wid = Std.int(cast(f.minWidth,Int)*0.35*maxRatio);
+                var hei = Std.int(this.get_pixelScale()*12.0);
+                bar2.setInnerSize(wid,hei);
+                bar2.updatePrimary(0.0, cellInvested / maxCellsOnCurrentBC);
+                var visible: Bool = bar2.set_visible(maxRatio != 0.0);
+                quantityText.set_visible(visible);
+                var segment = 0.05; if(segment>0.0) {
+                    var f_getIngameLootRatio5: Float = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
+                    var var124: Float = (Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel) < f_getIngameLootRatio5 ? Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) : Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel));
+                    var var129: Float = var124 / 0.05;
+                    var var134: Int = Std.int((var129 > 0.0 ? var129 + 0.5 : (var129 < 0.0 ? var129 - 0.5 : 0.0)));
+                    var var138: Float = bar2.innerWid / var134;
+                    for (var43 in 1...var134) {
+                        var var144: h2d.Graphics = (steps[var43 - 1] != null ? steps[var43 - 1] : new h2d.Graphics(bar2));
+                        var144.clear();
+                        var144.lineStyle(Std.int((this:ForgeLegendary).get_pixelScale()), 16777215, 0.4);
+                        {                 var var154: Float = bar2.padX + var138 * var43 - (Std.int((this:ForgeLegendary).get_pixelScale()) >> 1);
+                            var var160: Float = bar2.padY + Std.int((this:ForgeLegendary).get_pixelScale() * 2.0);
+                            var144.flush();
+                            var144.addVertex(var154, var160, var144.curR, var144.curG, var144.curB, var144.curA, var154 * var144.ma + var160 * var144.mc + var144.mx, var154 * var144.mb + var160 * var144.md + var144.my); }
+                        {                 var var179: Float = bar2.padX + var138 * var43 - (Std.int((this:ForgeLegendary).get_pixelScale()) >> 1);
+                            var var189: Float = bar2.padY + bar2.innerHei - Std.int((this:ForgeLegendary).get_pixelScale() * 2.0);
+                            var144.addVertex(var179, var189, var144.curR, var144.curG, var144.curB, var144.curA, var179 * var144.ma + var189 * var144.mc + var144.mx, var179 * var144.mb + var189 * var144.md + var144.my); }
+                        if (steps[var43 - 1] == null) {
+                            steps.push(var144);
                         }
                     }
                 }
-            } else {
-                if (Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel) != 0.0) {
-                    if (pct > 0 && !Main.ME.user.itemMeta.f_canInvestOn(upLevel)) {
-                        text.set_textColor(16711680);
-                        if (nReq == 1) {
-                            text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( ::num:: Cellule de boss requise )", { _num: nReq }));
-                        } else {
-                            text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( ::num:: Cellules de boss requises )", { _num: nReq }));
-                        }
-                    }
-                } else {
-                    text.set_textColor(16711680);
-                    if (nReq == 1) {
-                        text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( ::num:: Cellule de boss requise )", { _num: nReq }));
-                    } else {
-                        text.set_text(GetText.inlineL113(Lang.t, "VERROUILLÉ ( ::num:: Cellules de boss requises )", { _num: nReq }));
-                    }
-                }
-            }
-        }
-        tf.onResize();
-        subTf.onResize();
-        var var575: Int = Std.int(cast(f.maxWidth, Int) * 0.6);
-        lFlow.getProperties(tf).minWidth = var575;
-        var var21: Int = Std.int(cast(f.maxWidth, Int) * 0.6);
-        lFlow.getProperties(subTf).minWidth = var21;
-        var var592: Int = Std.int(this.get_pixelScale() * 7.0);
-        var38 = lFlow.set_verticalSpacing(var592);
-        lFlow.reflow();
-        var langT: GetText = Lang.t;
-        var var597: hl.Ref<Int> = new hl.Ref(var38);
-        var var601: String = (@:privateAccess String.__alloc__(Native.n19131_ftos(cellInvested, var597), var38)) + "/";
-        var var602: hl.Ref<Int> = new hl.Ref(var38);
-        var var605: String = var601 + (@:privateAccess String.__alloc__(Native.n19131_ftos(maxCellsOnCurrentBC, var602), var38));
-        var untranslated2: String = langT.untranslated(var605);
-        quantityText.set_text(untranslated2);
-        quantityText.onResize();
-        var38 = cast(f.minWidth, Int);
-        var var612: Float = var38;
-        var38 = Std.int(var612 * 0.35 * maxRatio);
-        var var621: Int = Std.int(this.get_pixelScale() * 12.0);
-        bar2.setInnerSize(var38, var621);
-        bar2.updatePrimary(0.0, cellInvested / maxCellsOnCurrentBC);
-        var visible: Bool = bar2.set_visible(maxRatio != 0.0);
-        quantityText.set_visible(visible);
-        if (0.0 < 0.05) {
-            var f_getIngameLootRatio4: Float = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
-            if (Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel) < f_getIngameLootRatio4) {
-                var649 = Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel);
-            } else {
-                var649 = Main.ME.user.itemMeta.f_getMaxLootRatio(upLevel);
-            }
-            var var656: Float = var649 / 0.05;
-            var var662: Int = Std.int((var656 > 0.0 ? var656 + 0.5 : (var656 < 0.0 ? var656 - 0.5 : 0.0)));
-            var var666: Float = bar2.innerWid / var662;
-            for (var94 in 1...var662) {
-                if (steps[var94 - 1] != null) {
-                    var675 = steps[var94 - 1];
-                } else {
-                    var675 = new h2d.Graphics(bar2);
-                }
-                var675.clear();
-                var679 = this;
-                pixelScale = var679.get_pixelScale;
-                var675.lineStyle(Std.int(var679.get_pixelScale()), 16777215, 0.4);
-                var685 = bar2;
-                padX2 = var685.padX;
-                var690 = var685.padX + var666 * var94;
-                var691 = this;
-                pixelScale2 = var691.get_pixelScale;
-                var697 = var690 - (Std.int(var691.get_pixelScale()) >> 1);
-                padY2 = bar2.padY;
-                var700 = this;
-                pixelScale3 = var700.get_pixelScale;
-                var706 = padY2 + Std.int(var700.get_pixelScale() * 2.0);
-                var675.flush();
-                ma2 = var675.ma;
-                var106 = var697 * var675.ma;
-                var106 += var706 * var675.mc;
-                mx2 = var675.mx;
-                var106 += var675.mx;
-                var675.addVertex(var697, var706, var675.curR, var675.curG, var675.curB, var675.curA, var106, var697 * var675.mb + var706 * var675.md + var675.my);
-                var714 = bar2;
-                padX3 = var714.padX;
-                var719 = var714.padX + var666 * var94;
-                var720 = this;
-                pixelScale4 = var720.get_pixelScale;
-                var727 = var719 - (Std.int(var720.get_pixelScale()) >> 1);
-                padY3 = bar2.padY;
-                var730 = bar2;
-                innerHei2 = var730.innerHei;
-                var732 = padY3 + var730.innerHei;
-                var733 = this;
-                pixelScale5 = var733.get_pixelScale;
-                var740 = var732 - Std.int(var733.get_pixelScale() * 2.0);
-                ma3 = var675.ma;
-                var108 = var727 * var675.ma;
-                mc2 = var675.mc;
-                var108 += var740 * var675.mc;
-                mx3 = var675.mx;
-                var108 += var675.mx;
-                mb2 = var675.mb;
-                var750 = var727 * var675.mb;
-                md2 = var675.md;
-                var752 = var750 + var740 * var675.md;
-                my2 = var675.my;
-                var675.addVertex(var727, var740, var675.curR, var675.curG, var675.curB, var675.curA, var108, var752 + var675.my);
-                if (steps[var94 - 1] == null) {
-                    steps.push(var675);
-                }
-            }
-        }
-        return;
-    };
+                return;
+            };
             f.onAfterReflow = () -> {
-        var var26: Float = bar2.x - Std.int(quantityText.get_textWidth() * quantityText.scaleX) - Std.int(this.get_pixelScale() * 3.0);
-        var y2: Float = bar2.y;
-        var outerHei2: Int = bar2.outerHei;
-        var textHeight: Int = quantityText.get_textHeight();
-        var var32: Text = quantityText;
-        var var37: Float = y2 + (outerHei2 - Std.int(textHeight * var32.scaleY) >> 1);
-        quantityText.posChanged = true;
-        quantityText.x = var26;
-        quantityText.posChanged = true;
-        quantityText.y = var37;
-        return;
-    };
+                var var26: Float = bar2.x - Std.int(quantityText.get_textWidth() * quantityText.scaleX) - Std.int(this.get_pixelScale() * 3.0);
+                var y2: Float = bar2.y;
+                var outerHei2: Int = bar2.outerHei;
+                var textHeight: Int = quantityText.get_textHeight();
+                var var37: Float = y2 + (outerHei2 - Std.int(textHeight * quantityText.scaleY) >> 1);
+                quantityText.posChanged = true;
+                quantityText.x = var26;
+                quantityText.posChanged = true;
+                quantityText.y = var37;
+                return;
+            };
         }
         this.fBars.addChild(this.cursor);
         this.fBars.getProperties(this.cursor).set_isAbsolute(true);
@@ -804,39 +426,7 @@ class ForgeLegendary extends Process {
         if (cd2.fastCheck.exists(50331648)) {
             var23 = true;
         } else {
-            var var25: Float = Math.ffloor(var91 * 1000.0);
-            var25 /= 1000.0;
-            var var27: CdInst = cd2._getCdObject(50331648);
-            if (var27 == null || !(var25 < var27.frames) || !false) {
-                if (var25 <= 0.0) {
-                    if (var27 != null) {
-                        cd2.cdList.remove(var27);
-                        var27.frames = 0.0;
-                        var27.cb = null;
-                        cd2.fastCheck.remove(var27.k);
-                    }
-                } else {
-                    cd2.fastCheck.set(50331648, true);
-                    if (var27 != null) {
-                        var27.frames = var25;
-                    } else {
-                        cd2.cdList.push(new CdInst(50331648, var25));
-                    }
-                }
-                var zzCb1: (Void -> Dynamic) = null;
-                if (zzCb1 != null) {
-                    if (var25 <= 0.0) {
-                        (zzCb1 : () -> Dynamic)();
-                    } else {
-                        var var100: CdInst;
-                        var100 = cd2._getCdObject(50331648);
-                        if (var100 == null) {
-                            throw 'cannot bind onComplete(${50331648}): cooldown ${50331648} isn\'t running';
-                        }
-                        var100.cb = null;
-                    }
-                }
-            }
+            cd2._setCd(50331648, var91, false, null);
             var23 = false;
         }
         if (!var23) {
@@ -844,7 +434,7 @@ class ForgeLegendary extends Process {
             var from: h2d.col.Point = this.root.globalToLocal(this.count.icon.localToGlobal(null));
             var to: h2d.col.Point = this.root.globalToLocal(bar.localToGlobal(null));
             var tx: Float = to.x + bar.padX + bar.innerWid * bar.primaryPos.to;
-            var icon: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile("iconCell", 0, (null : libs.heaps.slib.TileFlipMode)), null);
+            var icon: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile("iconCell", 0, 0.0, 0.0, null), null);
             var pixelScale2: Float = this.get_pixelScale();
             icon.posChanged = true;
             icon.scaleX = pixelScale2;
@@ -857,102 +447,58 @@ class ForgeLegendary extends Process {
             icon.posChanged = true;
             icon.y = from.y;
             var tw2: Tweenie = this.tw;
-            
-            
-            
-            
-
-            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return icon.scaleX; }, function(_setV: Dynamic) {
+            var _tween: Tween = tw2.create_(function(): Dynamic { return icon.scaleX; }, function(_setV: Dynamic) {
         icon.posChanged = true;
         icon.scaleX = cast(_setV, Float);
-    }, null, icon.scaleX * 0.75, 100.0);
+    }, null, icon.scaleX * 0.75, null, 100.0);
             var tw3: Tweenie = this.tw;
-            
-            
-            
-            
-
-            _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return icon.scaleY; }, function(_setV: Dynamic) {
+            _tween = tw3.create_(function(): Dynamic { return icon.scaleY; }, function(_setV: Dynamic) {
         icon.posChanged = true;
         icon.scaleY = cast(_setV, Float);
-    }, null, icon.scaleY * 0.75, 100.0);
+    }, null, icon.scaleY * 0.75, null, 100.0);
             var tw4: Tweenie = this.tw;
-            
-            
-            
-            
-
-            _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return icon.x; }, function(_setV: Dynamic) {
+            _tween = tw4.create_(function(): Dynamic { return icon.x; }, function(_setV: Dynamic) {
         icon.posChanged = true;
         icon.x = cast(_setV, Float);
-    }, null, tx, 100.0);
+    }, null, tx, null, 100.0);
             var tw5: Tweenie = this.tw;
-            var var156: (Void -> Dynamic) = () -> icon.y;
-            var var157: (Void -> Float) = (var156 == null ? null : () -> cast(var156(), Float));
-            var var158: ((Dynamic) -> Void) = function(_setV: Dynamic) {
+            _tween = tw5.create_(function(): Dynamic { return icon.y; }, function(_setV: Dynamic) {
         icon.posChanged = true;
         icon.y = cast(_setV, Float);
-    };
-            var var159: ((Float) -> Void);
-            var159 = var158;
-            _tween = Tweenie.inlineL357(tw5, var157, var159, null, to.y, 100.0);
+    }, null, to.y, null, 100.0);
             var tween: Tween = _tween;
             _tween.onEnd = () -> {
-        var assetsFxTile: tool.FxTileCache;
-        var var19: Array<Dynamic>;
-        var var21: tool.FxTileCache.FxTile;
-        var tX: Float;
-        var tY: Float;
-        var var62: Bar;
-        var innerHei2: Int;
-        var var67: Float;
-        var var70: Float;
-        var p: HParticle;
-        var get2: Int;
-        var var79: Float;
-        var var41: Float;
-        var var31: Float;
-        var var97: Float;
-        var var43: Float;
-        var var104: Float;
-        var var116: Float;
-        var var45: Float;
-        var var121: Float;
         var var156: ForgeLegendary;
         var pixelScale: (Void -> Float);
-        var root2: h2d.Layers = this.root;
-        var var4: Bar = bar;
-        var var5: Float = bar.padX;
-        var5 += bar.innerWid * bar.primaryPos.to;
-        var t: h2d.col.Point = root2.globalToLocal(var4.localToGlobal(new h2d.col.Point(var5, bar.padY)));
-        for (i in 0...20) {
-            assetsFxTile = Assets.fxTile;
-            var19 = assetsFxTile._fxDotWhite;
-            var21 = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
-            tX = t.x;
-            tY = t.y;
-            var62 = bar;
-            innerHei2 = var62.innerHei;
-            var67 = tY + var62.innerHei / 20.0 * i;
-            var70 = Math.random() * 3.0;
-            p = this.fxPool.alloc(this.fxSb, var21, tX, var67 + var70, false, null, null);
-            get2 = cast(Text.COLORS.get("CE"), Int);
-            var79 = 16777215 >>> 16;
-            var41 = (get2 >>> 16);
-            var31 = var79 + (var41 - var79) * 1.0;
-            p.r = Std.int((var79 + (var41 - var79) * 1.0 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) / 255.0;
-            var97 = 16777215 >>> 8 & 255;
-            var43 = (get2 >>> 8 & 255);
-            var104 = var97 + (var43 - var97) * 1.0;
-            p.g = Std.int((var97 + (var43 - var97) * 1.0 > 0.0 ? var104 + 0.5 : (var104 < 0.0 ? var104 - 0.5 : 0.0))) / 255.0;
-            var116 = 16777215 & 255;
-            var45 = (get2 & 255 : UInt);
-            var121 = var116 + (var45 - var116) * 1.0;
-            p.b = Std.int((var116 + (var45 - var116) * 1.0 > 0.0 ? var121 + 0.5 : (var121 < 0.0 ? var121 - 0.5 : 0.0))) / 255.0;
+        var t = this.root.globalToLocal(bar.localToGlobal(new h2d.col.Point(bar.padX + bar.innerWid * bar.primaryPos.to, bar.padY)));
+                for (i in 0...20) {
+            var assetsFxTile: tool.FxTileCache = Assets.fxTile;
+            var var21: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
+            var tX: Float = t.x;
+            var tY: Float = t.y;
+            var var62: Bar = bar;
+            var innerHei2: Int = var62.innerHei;
+            var var67: Float = tY + innerHei2 / 20.0 * i;
+            var var70: Float = Math.random() * 3.0;
+            var p: HParticle = this.fxPool.alloc(this.fxSb, var21, tX, var67 + var70, (null : { var __alloc: Int; }), null);
+            var get2: Int = cast(Text.COLORS.get("CE"), Int);
+            var rpBlend = 1.0;
+                    var var79: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var var41: Float = ((get2 >>> 16) : UInt);
+            var var31: Float = var79 + (var41 - var79) * rpBlend;
+            p.r = Std.int((var31 > 0.0 ? var31 + 0.5 : (var31 < 0.0 ? var31 - 0.5 : 0.0))) / 255.0;
+            var var97: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var var43: Float = ((get2 >>> 8 & 255) : UInt);
+            var var104: Float = var97 + (var43 - var97) * rpBlend;
+            p.g = Std.int((var104 > 0.0 ? var104 + 0.5 : (var104 < 0.0 ? var104 - 0.5 : 0.0))) / 255.0;
+            var var116: Float = (((16777215 : UInt) & 255) : UInt);
+            var var45: Float = (get2 & 255 : UInt);
+            var var121: Float = var116 + (var45 - var116) * rpBlend;
+            p.b = Std.int((var121 > 0.0 ? var121 + 0.5 : (var121 < 0.0 ? var121 - 0.5 : 0.0))) / 255.0;
             p.dx = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
             p.dy = (0.1 + Math.random() * 0.9) * (Std.random(2) * 2 - 1);
             var156 = this;
-            pixelScale = var156.get_pixelScale;
+
             p.scaleX = p.scaleY = var156.get_pixelScale();
             p.set_lifeS(0.1 + Math.random() * 0.19999999999999998);
         }
@@ -962,7 +508,8 @@ class ForgeLegendary extends Process {
         return;
     };
         }
-        if (0.0 < 0.05 && Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) != old) {
+        var rpMin = 0.0;
+        if (rpMin < 0.05 && Main.ME.user.itemMeta.f_getIngameLootRatio(upLevel) != old) {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/upgrade_new_item.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         } else {
             var cd3: Cooldown = this.cd;

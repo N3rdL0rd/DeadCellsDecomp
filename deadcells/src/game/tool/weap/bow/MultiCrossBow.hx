@@ -51,64 +51,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
         if (propsBump > 0.0) {
             var var40: Float = b.dir * cast(this.get_curSkillInf().props.bump, Float);
             var var43: Float = 0.9 + Math.random() * 0.20000000000000007;
-            if (e._level != null) {
-                if (e._level == null) {
-                    var18 = null;
-                } else {
-                    var18 = e._level.map;
-                }
-                if (var18 != null) {
-                    if (e._level == null) {
-                        var47 = null;
-                    } else {
-                        var47 = e._level.map;
-                    }
-                    eCx = e.cx;
-                    var52 = e.cy + 1;
-                    if (var47.hasColl(eCx, var52)) {
-                        eYr = e.yr;
-                        if (e._level == null) {
-                            var20 = null;
-                        } else {
-                            var20 = e._level.map;
-                        }
-                        groundYr = var20.getGroundYr(e.cx, e.cy, e.xr, e.yr);
-                        if (eYr >= groundYr && e.dy == 0.0) {
-                            var27 = true;
-                        } else {
-                            if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                if (e._level == null) {
-                                    var78 = null;
-                                } else {
-                                    var78 = e._level.map;
-                                }
-                                var80 = e.cx;
-                                var81 = e.cy;
-                                var27 = var80 >= 0 && var80 < var78.wid && var81 >= 0 && var81 < var78.hei && var78.collisions[var80 + var81 * var78.wid] & 512 != 0;
-                            } else {
-                                var27 = false;
-                            }
-                        }
-                    } else {
-                        if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                            if (e._level == null) {
-                                var78 = null;
-                            } else {
-                                var78 = e._level.map;
-                            }
-                            var80 = e.cx;
-                            var81 = e.cy;
-                            var27 = var80 >= 0 && var80 < var78.wid && var81 >= 0 && var81 < var78.hei && var78.collisions[var80 + var81 * var78.wid] & 512 != 0;
-                        } else {
-                            var27 = false;
-                        }
-                    }
-                } else {
-                    var27 = false;
-                }
-            } else {
-                var27 = false;
-            }
+            var27 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var var104: Float = var40 * var43 * (var27 ? 1.0 : 1.4) * e.getDiminishingFactor(31, 30, 90, null);
             e.bump(var104, 0.0, null);
         }
@@ -123,16 +66,19 @@ class MultiCrossBow extends tool.weap.BaseBow {
         }
         var b: en.Bullet = new en.Bullet(this.owner, atk, a, var71, "smallArrow");
         b.init();
-        b.shootFromWeapon(this, cast 0, cast -2);
+        b.shootFromWeapon(this, 0, -2);
         b.maxDist = (cast 11) * 24.0;
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), 0.1 + Math.random() * 0.30000000000000004, null);
         var bSpr: HSprite = b.spr;
+        var ctlGroup: SpriteLib = null;
+        var ctlRandom = Std.random;
         var lib2: SpriteLib = bSpr.lib;
-        if (0 < 0 || !lib2.groups.exists("smallBolt") || (lib2.groups.get("smallBolt") : LibGroup).frames.length <= 0) {
+        var ctlFrame = 0;
+        if (ctlFrame < 0 || !lib2.groups.exists("smallBolt") || (lib2.groups.get("smallBolt") : LibGroup).frames.length <= ctlFrame) {
             throw "Unknown group " + "smallBolt";
         }
-        var var97: Int = (Std.random == null ? Std.random : Std.random)((lib2.groups.get("smallBolt") : LibGroup).frames.length);
-                bSpr.set(null, "smallBolt", var97);
+        var var97: Int = (ctlRandom == null ? Std.random : ctlRandom)((lib2.groups.get("smallBolt") : LibGroup).frames.length);
+                bSpr.set(ctlGroup, "smallBolt", var97);
         var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
         var var168: Null<Float> = 1.5;
         if (var168 == null) {
@@ -144,7 +90,7 @@ class MultiCrossBow extends tool.weap.BaseBow {
         this.owner.onInvisibilityBreakingAction();
         this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), a, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
         if (!this.disableSounds) {
-            super.playReleaseSfx(null, null, false, null, null);
+            super.playReleaseSfx(null, null);
         }
         super.executeAffixes();
         this.affixesDone = false;

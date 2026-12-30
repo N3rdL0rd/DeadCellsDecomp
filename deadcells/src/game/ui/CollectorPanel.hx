@@ -272,113 +272,13 @@ class CollectorPanel extends Process {
     }
 
     public function makeDesc(data: tool.ItemMetaManager.ItemProgress, flow: h2d.Flow): (Void -> Void) {
-        var var15: String;
-        var var107: String;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind2: tool.InventItemKind;
-        var var23: String;
-        var var22: String;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind3: tool.InventItemKind;
-        var tier22: String;
-        var var25: Bool;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind4: tool.InventItemKind;
-        var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind5: tool.InventItemKind;
-        var var26: Bool;
-        var var198: Bool;
-        var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind6: tool.InventItemKind;
-        var var29: String;
-        var tier13: String;
-        var var237: String;
-        var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind7: tool.InventItemKind;
-        var tier23: String;
-        var var260: Bool;
-        var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind8: tool.InventItemKind;
-        var dataItem9: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind9: tool.InventItemKind;
-        var var30: Bool;
-        var var306: Bool;
-        var dataItem10: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind10: tool.InventItemKind;
-        var var32: String;
-        var tier14: String;
-        var var346: String;
-        var dataItem11: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind11: tool.InventItemKind;
-        var tier24: String;
-        var var369: Bool;
-        var dataItem12: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind12: tool.InventItemKind;
-        var dataItem13: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind13: tool.InventItemKind;
-        var var33: Bool;
-        var var415: Bool;
-        var dataItem14: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind14: tool.InventItemKind;
-        var var35: String;
-        var tier15: String;
-        var var455: String;
-        var dataItem15: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind15: tool.InventItemKind;
-        var var478: Bool;
-        var dataItem16: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind16: tool.InventItemKind;
-        var var36: String;
-        var tier16: String;
-        var dataItem17: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind17: tool.InventItemKind;
-        var tier25: String;
-        var var37: Bool;
-        var dataItem18: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind18: tool.InventItemKind;
-        var tier17: String;
-        var var562: String;
-        var dataItem19: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind19: tool.InventItemKind;
-        var var38: Bool;
-        var dataItem20: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind20: tool.InventItemKind;
-        var var39: String;
-        var tier18: String;
-        var dataItem21: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind21: tool.InventItemKind;
-        var tier26: String;
         var var40: Bool;
-        var dataItem22: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind22: tool.InventItemKind;
-        var tier19: String;
-        var var668: String;
-        var dataItem23: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind23: tool.InventItemKind;
-        var var41: Bool;
-        var dataItem24: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind24: tool.InventItemKind;
-        var tier110: String;
-        var var714: String;
-        var dataItem25: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var iKind25: tool.InventItemKind;
-        var var42: Bool;
-        var var790: String;
-        var itemDlc: String;
-        var enumFromCdbId: tool.DLCId;
-        var var848: Bool;
-        var var75: Int;
-        var var76: Int;
-        var steamId: Int;
-        var isDlcInstalled2: Bool;
-        var var890: Bool;
-        var dlcEnum: tool.DLCId;
-        var n: Int;
         var i: tool.InventItem = tool.InventItem.fromItem(data.itemId, null);
         var fTitle: h2d.Flow = new h2d.Flow(flow);
         if (i._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
             var iKind: tool.InventItemKind = i.kind;
+            var var15: String;
             switch (iKind) {
                 case Weapon(enumParam940):
                     var15 = enumParam940;
@@ -410,199 +310,156 @@ class CollectorPanel extends Process {
             i._itemData = dataItem.byId.get(var15);
         }
         var group2: Int = i._itemData.group;
+        var var107: String;
         if (group2 == 9) {
             var107 = Lang.t.get("Amélioration {permanente@PE}", null);
         } else {
+            var rpTier0 = "Brutality";
             if (i._itemData == null) {
-                dataItem2 = Data.item;
-                iKind2 = i.kind;
-                switch (iKind2) {
-                    case Weapon(var16):
-                        var23 = var16;
-                        var22 = var16;
-                    case Active(var113):
-                        var23 = var113;
-                        var22 = var113;
-                    case Talisman(var114):
-                        var23 = var114;
-                        var22 = var114;
-                    case BagItem(var115):
-                        var23 = var115;
-                        var22 = var115;
+                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                var iKind: tool.InventItemKind = i.kind;
+                var var15: String;
+                switch (iKind) {
+                    case Weapon(enumParam940):
+                        var15 = enumParam940;
+                    case Active(enumParam941):
+                        var15 = enumParam941;
+                    case Talisman(enumParam942):
+                        var15 = enumParam942;
+                    case BagItem(enumParam943):
+                        var15 = enumParam943;
                     case __D_Passive:
-                        var22 = null;
-                    case Consumable(var117):
-                        var23 = var117;
-                        var22 = var117;
-                    case PreciousLoot(var118):
-                        var23 = var118;
-                        var22 = var118;
-                    case Meta(var119):
-                        var23 = var119;
-                        var22 = var119;
-                    case Perk(var120):
-                        var23 = var120;
-                        var22 = var120;
-                    case Skin(var121):
-                        var23 = var121;
-                        var22 = var121;
-                    case Head(var122):
-                        var23 = var122;
-                        var22 = var122;
-                    case Aspect(var123):
-                        var23 = var123;
-                        var22 = var123;
-                    case BossRushStatueUnlock(var124):
-                        var23 = var124;
-                        var22 = var124;
+                        var15 = null;
+                    case Consumable(enumParam944):
+                        var15 = enumParam944;
+                    case PreciousLoot(enumParam945):
+                        var15 = enumParam945;
+                    case Meta(enumParam946):
+                        var15 = enumParam946;
+                    case Perk(enumParam947):
+                        var15 = enumParam947;
+                    case Skin(enumParam948):
+                        var15 = enumParam948;
+                    case Head(enumParam949):
+                        var15 = enumParam949;
+                    case Aspect(enumParam950):
+                        var15 = enumParam950;
+                    case BossRushStatueUnlock(enumParam951):
+                        var15 = enumParam951;
                 }
-                i._itemData = dataItem2.byId.get(var22);
+                i._itemData = dataItem.byId.get(var15);
             }
-            var tier12: String = i._itemData.tier1;
-            var var130: String = "Brutality";
-            if (tier12 != "Brutality") {
+            var var25: Bool;
+            if (i._itemData.tier1 != rpTier0) {
                 if (i._itemData == null) {
-                    dataItem3 = Data.item;
-                    iKind3 = i.kind;
-                    switch (iKind3) {
-                        case Weapon(var135):
-                            var23 = var135;
-                            var130 = var135;
-                        case Active(var136):
-                            var23 = var136;
-                            var130 = var136;
-                        case Talisman(var137):
-                            var23 = var137;
-                            var130 = var137;
-                        case BagItem(var138):
-                            var23 = var138;
-                            var130 = var138;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var iKind: tool.InventItemKind = i.kind;
+                    var var15: String;
+                    switch (iKind) {
+                        case Weapon(enumParam940):
+                            var15 = enumParam940;
+                        case Active(enumParam941):
+                            var15 = enumParam941;
+                        case Talisman(enumParam942):
+                            var15 = enumParam942;
+                        case BagItem(enumParam943):
+                            var15 = enumParam943;
                         case __D_Passive:
-                            var130 = null;
-                        case Consumable(var140):
-                            var23 = var140;
-                            var130 = var140;
-                        case PreciousLoot(var141):
-                            var23 = var141;
-                            var130 = var141;
-                        case Meta(var142):
-                            var23 = var142;
-                            var130 = var142;
-                        case Perk(var143):
-                            var23 = var143;
-                            var130 = var143;
-                        case Skin(var144):
-                            var23 = var144;
-                            var130 = var144;
-                        case Head(var145):
-                            var23 = var145;
-                            var130 = var145;
-                        case Aspect(var146):
-                            var23 = var146;
-                            var130 = var146;
-                        case BossRushStatueUnlock(var147):
-                            var23 = var147;
-                            var130 = var147;
+                            var15 = null;
+                        case Consumable(enumParam944):
+                            var15 = enumParam944;
+                        case PreciousLoot(enumParam945):
+                            var15 = enumParam945;
+                        case Meta(enumParam946):
+                            var15 = enumParam946;
+                        case Perk(enumParam947):
+                            var15 = enumParam947;
+                        case Skin(enumParam948):
+                            var15 = enumParam948;
+                        case Head(enumParam949):
+                            var15 = enumParam949;
+                        case Aspect(enumParam950):
+                            var15 = enumParam950;
+                        case BossRushStatueUnlock(enumParam951):
+                            var15 = enumParam951;
                     }
-                    i._itemData = dataItem3.byId.get(var130);
+                    i._itemData = dataItem.byId.get(var15);
                 }
-                tier22 = i._itemData.tier2;
-                var130 = "Brutality";
-                var25 = tier22 == "Brutality";
+                var25 = i._itemData.tier2 == rpTier0;
             } else {
                 var25 = true;
             }
+            var var198: Bool;
             if (var25) {
                 if (i._itemData == null) {
-                    dataItem4 = Data.item;
-                    iKind4 = i.kind;
-                    switch (iKind4) {
-                        case Weapon(var157):
-                            var23 = var157;
-                            var130 = var157;
-                        case Active(var158):
-                            var23 = var158;
-                            var130 = var158;
-                        case Talisman(var159):
-                            var23 = var159;
-                            var130 = var159;
-                        case BagItem(var160):
-                            var23 = var160;
-                            var130 = var160;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var iKind: tool.InventItemKind = i.kind;
+                    var var15: String;
+                    switch (iKind) {
+                        case Weapon(enumParam940):
+                            var15 = enumParam940;
+                        case Active(enumParam941):
+                            var15 = enumParam941;
+                        case Talisman(enumParam942):
+                            var15 = enumParam942;
+                        case BagItem(enumParam943):
+                            var15 = enumParam943;
                         case __D_Passive:
-                            var130 = null;
-                        case Consumable(var162):
-                            var23 = var162;
-                            var130 = var162;
-                        case PreciousLoot(var163):
-                            var23 = var163;
-                            var130 = var163;
-                        case Meta(var164):
-                            var23 = var164;
-                            var130 = var164;
-                        case Perk(var165):
-                            var23 = var165;
-                            var130 = var165;
-                        case Skin(var166):
-                            var23 = var166;
-                            var130 = var166;
-                        case Head(var167):
-                            var23 = var167;
-                            var130 = var167;
-                        case Aspect(var168):
-                            var23 = var168;
-                            var130 = var168;
-                        case BossRushStatueUnlock(var169):
-                            var23 = var169;
-                            var130 = var169;
+                            var15 = null;
+                        case Consumable(enumParam944):
+                            var15 = enumParam944;
+                        case PreciousLoot(enumParam945):
+                            var15 = enumParam945;
+                        case Meta(enumParam946):
+                            var15 = enumParam946;
+                        case Perk(enumParam947):
+                            var15 = enumParam947;
+                        case Skin(enumParam948):
+                            var15 = enumParam948;
+                        case Head(enumParam949):
+                            var15 = enumParam949;
+                        case Aspect(enumParam950):
+                            var15 = enumParam950;
+                        case BossRushStatueUnlock(enumParam951):
+                            var15 = enumParam951;
                     }
-                    i._itemData = dataItem4.byId.get(var130);
+                    i._itemData = dataItem.byId.get(var15);
                 }
+                var var26: Bool;
                 if (i._itemData.tier1 != null) {
                     if (i._itemData == null) {
-                        dataItem5 = Data.item;
-                        iKind5 = i.kind;
-                        switch (iKind5) {
-                            case Weapon(var179):
-                                var23 = var179;
-                                var130 = var179;
-                            case Active(var180):
-                                var23 = var180;
-                                var130 = var180;
-                            case Talisman(var181):
-                                var23 = var181;
-                                var130 = var181;
-                            case BagItem(var182):
-                                var23 = var182;
-                                var130 = var182;
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var iKind: tool.InventItemKind = i.kind;
+                        var var15: String;
+                        switch (iKind) {
+                            case Weapon(enumParam940):
+                                var15 = enumParam940;
+                            case Active(enumParam941):
+                                var15 = enumParam941;
+                            case Talisman(enumParam942):
+                                var15 = enumParam942;
+                            case BagItem(enumParam943):
+                                var15 = enumParam943;
                             case __D_Passive:
-                                var130 = null;
-                            case Consumable(var184):
-                                var23 = var184;
-                                var130 = var184;
-                            case PreciousLoot(var185):
-                                var23 = var185;
-                                var130 = var185;
-                            case Meta(var186):
-                                var23 = var186;
-                                var130 = var186;
-                            case Perk(var187):
-                                var23 = var187;
-                                var130 = var187;
-                            case Skin(var188):
-                                var23 = var188;
-                                var130 = var188;
-                            case Head(var189):
-                                var23 = var189;
-                                var130 = var189;
-                            case Aspect(var190):
-                                var23 = var190;
-                                var130 = var190;
-                            case BossRushStatueUnlock(var191):
-                                var23 = var191;
-                                var130 = var191;
+                                var15 = null;
+                            case Consumable(enumParam944):
+                                var15 = enumParam944;
+                            case PreciousLoot(enumParam945):
+                                var15 = enumParam945;
+                            case Meta(enumParam946):
+                                var15 = enumParam946;
+                            case Perk(enumParam947):
+                                var15 = enumParam947;
+                            case Skin(enumParam948):
+                                var15 = enumParam948;
+                            case Head(enumParam949):
+                                var15 = enumParam949;
+                            case Aspect(enumParam950):
+                                var15 = enumParam950;
+                            case BossRushStatueUnlock(enumParam951):
+                                var15 = enumParam951;
                         }
-                        i._itemData = dataItem5.byId.get(var130);
+                        i._itemData = dataItem.byId.get(var15);
                     }
                     var26 = i._itemData.tier2 != null;
                 } else {
@@ -615,196 +472,152 @@ class CollectorPanel extends Process {
             if (var198) {
                 var107 = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR}", null)));
             } else {
+                var rpTier1 = "Tactic";
                 if (i._itemData == null) {
-                    dataItem6 = Data.item;
-                    iKind6 = i.kind;
-                    switch (iKind6) {
-                        case Weapon(var219):
-                            var29 = var219;
-                            var23 = var219;
-                        case Active(var220):
-                            var29 = var220;
-                            var23 = var220;
-                        case Talisman(var221):
-                            var29 = var221;
-                            var23 = var221;
-                        case BagItem(var222):
-                            var29 = var222;
-                            var23 = var222;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var iKind: tool.InventItemKind = i.kind;
+                    var var15: String;
+                    switch (iKind) {
+                        case Weapon(enumParam940):
+                            var15 = enumParam940;
+                        case Active(enumParam941):
+                            var15 = enumParam941;
+                        case Talisman(enumParam942):
+                            var15 = enumParam942;
+                        case BagItem(enumParam943):
+                            var15 = enumParam943;
                         case __D_Passive:
-                            var23 = null;
-                        case Consumable(var224):
-                            var29 = var224;
-                            var23 = var224;
-                        case PreciousLoot(var225):
-                            var29 = var225;
-                            var23 = var225;
-                        case Meta(var226):
-                            var29 = var226;
-                            var23 = var226;
-                        case Perk(var227):
-                            var29 = var227;
-                            var23 = var227;
-                        case Skin(var228):
-                            var29 = var228;
-                            var23 = var228;
-                        case Head(var229):
-                            var29 = var229;
-                            var23 = var229;
-                        case Aspect(var230):
-                            var29 = var230;
-                            var23 = var230;
-                        case BossRushStatueUnlock(var231):
-                            var29 = var231;
-                            var23 = var231;
+                            var15 = null;
+                        case Consumable(enumParam944):
+                            var15 = enumParam944;
+                        case PreciousLoot(enumParam945):
+                            var15 = enumParam945;
+                        case Meta(enumParam946):
+                            var15 = enumParam946;
+                        case Perk(enumParam947):
+                            var15 = enumParam947;
+                        case Skin(enumParam948):
+                            var15 = enumParam948;
+                        case Head(enumParam949):
+                            var15 = enumParam949;
+                        case Aspect(enumParam950):
+                            var15 = enumParam950;
+                        case BossRushStatueUnlock(enumParam951):
+                            var15 = enumParam951;
                     }
-                    i._itemData = dataItem6.byId.get(var23);
+                    i._itemData = dataItem.byId.get(var15);
                 }
-                tier13 = i._itemData.tier1;
-                var237 = "Tactic";
-                if (tier13 != "Tactic") {
+                var var260: Bool;
+                if (i._itemData.tier1 != rpTier1) {
                     if (i._itemData == null) {
-                        dataItem7 = Data.item;
-                        iKind7 = i.kind;
-                        switch (iKind7) {
-                            case Weapon(var242):
-                                var29 = var242;
-                                var237 = var242;
-                            case Active(var243):
-                                var29 = var243;
-                                var237 = var243;
-                            case Talisman(var244):
-                                var29 = var244;
-                                var237 = var244;
-                            case BagItem(var245):
-                                var29 = var245;
-                                var237 = var245;
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var iKind: tool.InventItemKind = i.kind;
+                        var var15: String;
+                        switch (iKind) {
+                            case Weapon(enumParam940):
+                                var15 = enumParam940;
+                            case Active(enumParam941):
+                                var15 = enumParam941;
+                            case Talisman(enumParam942):
+                                var15 = enumParam942;
+                            case BagItem(enumParam943):
+                                var15 = enumParam943;
                             case __D_Passive:
-                                var237 = null;
-                            case Consumable(var247):
-                                var29 = var247;
-                                var237 = var247;
-                            case PreciousLoot(var248):
-                                var29 = var248;
-                                var237 = var248;
-                            case Meta(var249):
-                                var29 = var249;
-                                var237 = var249;
-                            case Perk(var250):
-                                var29 = var250;
-                                var237 = var250;
-                            case Skin(var251):
-                                var29 = var251;
-                                var237 = var251;
-                            case Head(var252):
-                                var29 = var252;
-                                var237 = var252;
-                            case Aspect(var253):
-                                var29 = var253;
-                                var237 = var253;
-                            case BossRushStatueUnlock(var254):
-                                var29 = var254;
-                                var237 = var254;
+                                var15 = null;
+                            case Consumable(enumParam944):
+                                var15 = enumParam944;
+                            case PreciousLoot(enumParam945):
+                                var15 = enumParam945;
+                            case Meta(enumParam946):
+                                var15 = enumParam946;
+                            case Perk(enumParam947):
+                                var15 = enumParam947;
+                            case Skin(enumParam948):
+                                var15 = enumParam948;
+                            case Head(enumParam949):
+                                var15 = enumParam949;
+                            case Aspect(enumParam950):
+                                var15 = enumParam950;
+                            case BossRushStatueUnlock(enumParam951):
+                                var15 = enumParam951;
                         }
-                        i._itemData = dataItem7.byId.get(var237);
+                        i._itemData = dataItem.byId.get(var15);
                     }
-                    tier23 = i._itemData.tier2;
-                    var237 = "Tactic";
-                    var260 = tier23 == "Tactic";
+                    var260 = i._itemData.tier2 == rpTier1;
                 } else {
                     var260 = true;
                 }
+                var var306: Bool;
                 if (var260) {
                     if (i._itemData == null) {
-                        dataItem8 = Data.item;
-                        iKind8 = i.kind;
-                        switch (iKind8) {
-                            case Weapon(var265):
-                                var29 = var265;
-                                var237 = var265;
-                            case Active(var266):
-                                var29 = var266;
-                                var237 = var266;
-                            case Talisman(var267):
-                                var29 = var267;
-                                var237 = var267;
-                            case BagItem(var268):
-                                var29 = var268;
-                                var237 = var268;
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var iKind: tool.InventItemKind = i.kind;
+                        var var15: String;
+                        switch (iKind) {
+                            case Weapon(enumParam940):
+                                var15 = enumParam940;
+                            case Active(enumParam941):
+                                var15 = enumParam941;
+                            case Talisman(enumParam942):
+                                var15 = enumParam942;
+                            case BagItem(enumParam943):
+                                var15 = enumParam943;
                             case __D_Passive:
-                                var237 = null;
-                            case Consumable(var270):
-                                var29 = var270;
-                                var237 = var270;
-                            case PreciousLoot(var271):
-                                var29 = var271;
-                                var237 = var271;
-                            case Meta(var272):
-                                var29 = var272;
-                                var237 = var272;
-                            case Perk(var273):
-                                var29 = var273;
-                                var237 = var273;
-                            case Skin(var274):
-                                var29 = var274;
-                                var237 = var274;
-                            case Head(var275):
-                                var29 = var275;
-                                var237 = var275;
-                            case Aspect(var276):
-                                var29 = var276;
-                                var237 = var276;
-                            case BossRushStatueUnlock(var277):
-                                var29 = var277;
-                                var237 = var277;
+                                var15 = null;
+                            case Consumable(enumParam944):
+                                var15 = enumParam944;
+                            case PreciousLoot(enumParam945):
+                                var15 = enumParam945;
+                            case Meta(enumParam946):
+                                var15 = enumParam946;
+                            case Perk(enumParam947):
+                                var15 = enumParam947;
+                            case Skin(enumParam948):
+                                var15 = enumParam948;
+                            case Head(enumParam949):
+                                var15 = enumParam949;
+                            case Aspect(enumParam950):
+                                var15 = enumParam950;
+                            case BossRushStatueUnlock(enumParam951):
+                                var15 = enumParam951;
                         }
-                        i._itemData = dataItem8.byId.get(var237);
+                        i._itemData = dataItem.byId.get(var15);
                     }
+                    var var30: Bool;
                     if (i._itemData.tier1 != null) {
                         if (i._itemData == null) {
-                            dataItem9 = Data.item;
-                            iKind9 = i.kind;
-                            switch (iKind9) {
-                                case Weapon(var287):
-                                    var29 = var287;
-                                    var237 = var287;
-                                case Active(var288):
-                                    var29 = var288;
-                                    var237 = var288;
-                                case Talisman(var289):
-                                    var29 = var289;
-                                    var237 = var289;
-                                case BagItem(var290):
-                                    var29 = var290;
-                                    var237 = var290;
+                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                            var iKind: tool.InventItemKind = i.kind;
+                            var var15: String;
+                            switch (iKind) {
+                                case Weapon(enumParam940):
+                                    var15 = enumParam940;
+                                case Active(enumParam941):
+                                    var15 = enumParam941;
+                                case Talisman(enumParam942):
+                                    var15 = enumParam942;
+                                case BagItem(enumParam943):
+                                    var15 = enumParam943;
                                 case __D_Passive:
-                                    var237 = null;
-                                case Consumable(var292):
-                                    var29 = var292;
-                                    var237 = var292;
-                                case PreciousLoot(var293):
-                                    var29 = var293;
-                                    var237 = var293;
-                                case Meta(var294):
-                                    var29 = var294;
-                                    var237 = var294;
-                                case Perk(var295):
-                                    var29 = var295;
-                                    var237 = var295;
-                                case Skin(var296):
-                                    var29 = var296;
-                                    var237 = var296;
-                                case Head(var297):
-                                    var29 = var297;
-                                    var237 = var297;
-                                case Aspect(var298):
-                                    var29 = var298;
-                                    var237 = var298;
-                                case BossRushStatueUnlock(var299):
-                                    var29 = var299;
-                                    var237 = var299;
+                                    var15 = null;
+                                case Consumable(enumParam944):
+                                    var15 = enumParam944;
+                                case PreciousLoot(enumParam945):
+                                    var15 = enumParam945;
+                                case Meta(enumParam946):
+                                    var15 = enumParam946;
+                                case Perk(enumParam947):
+                                    var15 = enumParam947;
+                                case Skin(enumParam948):
+                                    var15 = enumParam948;
+                                case Head(enumParam949):
+                                    var15 = enumParam949;
+                                case Aspect(enumParam950):
+                                    var15 = enumParam950;
+                                case BossRushStatueUnlock(enumParam951):
+                                    var15 = enumParam951;
                             }
-                            i._itemData = dataItem9.byId.get(var237);
+                            i._itemData = dataItem.byId.get(var15);
                         }
                         var30 = i._itemData.tier2 != null;
                     } else {
@@ -817,196 +630,152 @@ class CollectorPanel extends Process {
                 if (var306) {
                     var107 = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Tactique@TA}", null)));
                 } else {
+                    var rpTier2 = "Survival";
                     if (i._itemData == null) {
-                        dataItem10 = Data.item;
-                        iKind10 = i.kind;
-                        switch (iKind10) {
-                            case Weapon(var328):
-                                var32 = var328;
-                                var29 = var328;
-                            case Active(var329):
-                                var32 = var329;
-                                var29 = var329;
-                            case Talisman(var330):
-                                var32 = var330;
-                                var29 = var330;
-                            case BagItem(var331):
-                                var32 = var331;
-                                var29 = var331;
+                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var iKind: tool.InventItemKind = i.kind;
+                        var var15: String;
+                        switch (iKind) {
+                            case Weapon(enumParam940):
+                                var15 = enumParam940;
+                            case Active(enumParam941):
+                                var15 = enumParam941;
+                            case Talisman(enumParam942):
+                                var15 = enumParam942;
+                            case BagItem(enumParam943):
+                                var15 = enumParam943;
                             case __D_Passive:
-                                var29 = null;
-                            case Consumable(var333):
-                                var32 = var333;
-                                var29 = var333;
-                            case PreciousLoot(var334):
-                                var32 = var334;
-                                var29 = var334;
-                            case Meta(var335):
-                                var32 = var335;
-                                var29 = var335;
-                            case Perk(var336):
-                                var32 = var336;
-                                var29 = var336;
-                            case Skin(var337):
-                                var32 = var337;
-                                var29 = var337;
-                            case Head(var338):
-                                var32 = var338;
-                                var29 = var338;
-                            case Aspect(var339):
-                                var32 = var339;
-                                var29 = var339;
-                            case BossRushStatueUnlock(var340):
-                                var32 = var340;
-                                var29 = var340;
+                                var15 = null;
+                            case Consumable(enumParam944):
+                                var15 = enumParam944;
+                            case PreciousLoot(enumParam945):
+                                var15 = enumParam945;
+                            case Meta(enumParam946):
+                                var15 = enumParam946;
+                            case Perk(enumParam947):
+                                var15 = enumParam947;
+                            case Skin(enumParam948):
+                                var15 = enumParam948;
+                            case Head(enumParam949):
+                                var15 = enumParam949;
+                            case Aspect(enumParam950):
+                                var15 = enumParam950;
+                            case BossRushStatueUnlock(enumParam951):
+                                var15 = enumParam951;
                         }
-                        i._itemData = dataItem10.byId.get(var29);
+                        i._itemData = dataItem.byId.get(var15);
                     }
-                    tier14 = i._itemData.tier1;
-                    var346 = "Survival";
-                    if (tier14 != "Survival") {
+                    var var369: Bool;
+                    if (i._itemData.tier1 != rpTier2) {
                         if (i._itemData == null) {
-                            dataItem11 = Data.item;
-                            iKind11 = i.kind;
-                            switch (iKind11) {
-                                case Weapon(var351):
-                                    var32 = var351;
-                                    var346 = var351;
-                                case Active(var352):
-                                    var32 = var352;
-                                    var346 = var352;
-                                case Talisman(var353):
-                                    var32 = var353;
-                                    var346 = var353;
-                                case BagItem(var354):
-                                    var32 = var354;
-                                    var346 = var354;
+                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                            var iKind: tool.InventItemKind = i.kind;
+                            var var15: String;
+                            switch (iKind) {
+                                case Weapon(enumParam940):
+                                    var15 = enumParam940;
+                                case Active(enumParam941):
+                                    var15 = enumParam941;
+                                case Talisman(enumParam942):
+                                    var15 = enumParam942;
+                                case BagItem(enumParam943):
+                                    var15 = enumParam943;
                                 case __D_Passive:
-                                    var346 = null;
-                                case Consumable(var356):
-                                    var32 = var356;
-                                    var346 = var356;
-                                case PreciousLoot(var357):
-                                    var32 = var357;
-                                    var346 = var357;
-                                case Meta(var358):
-                                    var32 = var358;
-                                    var346 = var358;
-                                case Perk(var359):
-                                    var32 = var359;
-                                    var346 = var359;
-                                case Skin(var360):
-                                    var32 = var360;
-                                    var346 = var360;
-                                case Head(var361):
-                                    var32 = var361;
-                                    var346 = var361;
-                                case Aspect(var362):
-                                    var32 = var362;
-                                    var346 = var362;
-                                case BossRushStatueUnlock(var363):
-                                    var32 = var363;
-                                    var346 = var363;
+                                    var15 = null;
+                                case Consumable(enumParam944):
+                                    var15 = enumParam944;
+                                case PreciousLoot(enumParam945):
+                                    var15 = enumParam945;
+                                case Meta(enumParam946):
+                                    var15 = enumParam946;
+                                case Perk(enumParam947):
+                                    var15 = enumParam947;
+                                case Skin(enumParam948):
+                                    var15 = enumParam948;
+                                case Head(enumParam949):
+                                    var15 = enumParam949;
+                                case Aspect(enumParam950):
+                                    var15 = enumParam950;
+                                case BossRushStatueUnlock(enumParam951):
+                                    var15 = enumParam951;
                             }
-                            i._itemData = dataItem11.byId.get(var346);
+                            i._itemData = dataItem.byId.get(var15);
                         }
-                        tier24 = i._itemData.tier2;
-                        var346 = "Survival";
-                        var369 = tier24 == "Survival";
+                        var369 = i._itemData.tier2 == rpTier2;
                     } else {
                         var369 = true;
                     }
+                    var var415: Bool;
                     if (var369) {
                         if (i._itemData == null) {
-                            dataItem12 = Data.item;
-                            iKind12 = i.kind;
-                            switch (iKind12) {
-                                case Weapon(var374):
-                                    var32 = var374;
-                                    var346 = var374;
-                                case Active(var375):
-                                    var32 = var375;
-                                    var346 = var375;
-                                case Talisman(var376):
-                                    var32 = var376;
-                                    var346 = var376;
-                                case BagItem(var377):
-                                    var32 = var377;
-                                    var346 = var377;
+                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                            var iKind: tool.InventItemKind = i.kind;
+                            var var15: String;
+                            switch (iKind) {
+                                case Weapon(enumParam940):
+                                    var15 = enumParam940;
+                                case Active(enumParam941):
+                                    var15 = enumParam941;
+                                case Talisman(enumParam942):
+                                    var15 = enumParam942;
+                                case BagItem(enumParam943):
+                                    var15 = enumParam943;
                                 case __D_Passive:
-                                    var346 = null;
-                                case Consumable(var379):
-                                    var32 = var379;
-                                    var346 = var379;
-                                case PreciousLoot(var380):
-                                    var32 = var380;
-                                    var346 = var380;
-                                case Meta(var381):
-                                    var32 = var381;
-                                    var346 = var381;
-                                case Perk(var382):
-                                    var32 = var382;
-                                    var346 = var382;
-                                case Skin(var383):
-                                    var32 = var383;
-                                    var346 = var383;
-                                case Head(var384):
-                                    var32 = var384;
-                                    var346 = var384;
-                                case Aspect(var385):
-                                    var32 = var385;
-                                    var346 = var385;
-                                case BossRushStatueUnlock(var386):
-                                    var32 = var386;
-                                    var346 = var386;
+                                    var15 = null;
+                                case Consumable(enumParam944):
+                                    var15 = enumParam944;
+                                case PreciousLoot(enumParam945):
+                                    var15 = enumParam945;
+                                case Meta(enumParam946):
+                                    var15 = enumParam946;
+                                case Perk(enumParam947):
+                                    var15 = enumParam947;
+                                case Skin(enumParam948):
+                                    var15 = enumParam948;
+                                case Head(enumParam949):
+                                    var15 = enumParam949;
+                                case Aspect(enumParam950):
+                                    var15 = enumParam950;
+                                case BossRushStatueUnlock(enumParam951):
+                                    var15 = enumParam951;
                             }
-                            i._itemData = dataItem12.byId.get(var346);
+                            i._itemData = dataItem.byId.get(var15);
                         }
+                        var var33: Bool;
                         if (i._itemData.tier1 != null) {
                             if (i._itemData == null) {
-                                dataItem13 = Data.item;
-                                iKind13 = i.kind;
-                                switch (iKind13) {
-                                    case Weapon(var396):
-                                        var32 = var396;
-                                        var346 = var396;
-                                    case Active(var397):
-                                        var32 = var397;
-                                        var346 = var397;
-                                    case Talisman(var398):
-                                        var32 = var398;
-                                        var346 = var398;
-                                    case BagItem(var399):
-                                        var32 = var399;
-                                        var346 = var399;
+                                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                var iKind: tool.InventItemKind = i.kind;
+                                var var15: String;
+                                switch (iKind) {
+                                    case Weapon(enumParam940):
+                                        var15 = enumParam940;
+                                    case Active(enumParam941):
+                                        var15 = enumParam941;
+                                    case Talisman(enumParam942):
+                                        var15 = enumParam942;
+                                    case BagItem(enumParam943):
+                                        var15 = enumParam943;
                                     case __D_Passive:
-                                        var346 = null;
-                                    case Consumable(var401):
-                                        var32 = var401;
-                                        var346 = var401;
-                                    case PreciousLoot(var402):
-                                        var32 = var402;
-                                        var346 = var402;
-                                    case Meta(var403):
-                                        var32 = var403;
-                                        var346 = var403;
-                                    case Perk(var404):
-                                        var32 = var404;
-                                        var346 = var404;
-                                    case Skin(var405):
-                                        var32 = var405;
-                                        var346 = var405;
-                                    case Head(var406):
-                                        var32 = var406;
-                                        var346 = var406;
-                                    case Aspect(var407):
-                                        var32 = var407;
-                                        var346 = var407;
-                                    case BossRushStatueUnlock(var408):
-                                        var32 = var408;
-                                        var346 = var408;
+                                        var15 = null;
+                                    case Consumable(enumParam944):
+                                        var15 = enumParam944;
+                                    case PreciousLoot(enumParam945):
+                                        var15 = enumParam945;
+                                    case Meta(enumParam946):
+                                        var15 = enumParam946;
+                                    case Perk(enumParam947):
+                                        var15 = enumParam947;
+                                    case Skin(enumParam948):
+                                        var15 = enumParam948;
+                                    case Head(enumParam949):
+                                        var15 = enumParam949;
+                                    case Aspect(enumParam950):
+                                        var15 = enumParam950;
+                                    case BossRushStatueUnlock(enumParam951):
+                                        var15 = enumParam951;
                                 }
-                                i._itemData = dataItem13.byId.get(var346);
+                                i._itemData = dataItem.byId.get(var15);
                             }
                             var33 = i._itemData.tier2 != null;
                         } else {
@@ -1019,200 +788,154 @@ class CollectorPanel extends Process {
                     if (var415) {
                         var107 = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Survie@SU}", null)));
                     } else {
+                        var rpTier3 = "Brutality";
                         if (i._itemData == null) {
-                            dataItem14 = Data.item;
-                            iKind14 = i.kind;
-                            switch (iKind14) {
-                                case Weapon(var437):
-                                    var35 = var437;
-                                    var32 = var437;
-                                case Active(var438):
-                                    var35 = var438;
-                                    var32 = var438;
-                                case Talisman(var439):
-                                    var35 = var439;
-                                    var32 = var439;
-                                case BagItem(var440):
-                                    var35 = var440;
-                                    var32 = var440;
+                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                            var iKind: tool.InventItemKind = i.kind;
+                            var var15: String;
+                            switch (iKind) {
+                                case Weapon(enumParam940):
+                                    var15 = enumParam940;
+                                case Active(enumParam941):
+                                    var15 = enumParam941;
+                                case Talisman(enumParam942):
+                                    var15 = enumParam942;
+                                case BagItem(enumParam943):
+                                    var15 = enumParam943;
                                 case __D_Passive:
-                                    var32 = null;
-                                case Consumable(var442):
-                                    var35 = var442;
-                                    var32 = var442;
-                                case PreciousLoot(var443):
-                                    var35 = var443;
-                                    var32 = var443;
-                                case Meta(var444):
-                                    var35 = var444;
-                                    var32 = var444;
-                                case Perk(var445):
-                                    var35 = var445;
-                                    var32 = var445;
-                                case Skin(var446):
-                                    var35 = var446;
-                                    var32 = var446;
-                                case Head(var447):
-                                    var35 = var447;
-                                    var32 = var447;
-                                case Aspect(var448):
-                                    var35 = var448;
-                                    var32 = var448;
-                                case BossRushStatueUnlock(var449):
-                                    var35 = var449;
-                                    var32 = var449;
+                                    var15 = null;
+                                case Consumable(enumParam944):
+                                    var15 = enumParam944;
+                                case PreciousLoot(enumParam945):
+                                    var15 = enumParam945;
+                                case Meta(enumParam946):
+                                    var15 = enumParam946;
+                                case Perk(enumParam947):
+                                    var15 = enumParam947;
+                                case Skin(enumParam948):
+                                    var15 = enumParam948;
+                                case Head(enumParam949):
+                                    var15 = enumParam949;
+                                case Aspect(enumParam950):
+                                    var15 = enumParam950;
+                                case BossRushStatueUnlock(enumParam951):
+                                    var15 = enumParam951;
                             }
-                            i._itemData = dataItem14.byId.get(var32);
+                            i._itemData = dataItem.byId.get(var15);
                         }
-                        tier15 = i._itemData.tier1;
-                        var455 = "Brutality";
-                        if (tier15 != "Brutality") {
+                        var var478: Bool;
+                        if (i._itemData.tier1 != rpTier3) {
                             if (i._itemData == null) {
-                                dataItem15 = Data.item;
-                                iKind15 = i.kind;
-                                switch (iKind15) {
-                                    case Weapon(var460):
-                                        var35 = var460;
-                                        var455 = var460;
-                                    case Active(var461):
-                                        var35 = var461;
-                                        var455 = var461;
-                                    case Talisman(var462):
-                                        var35 = var462;
-                                        var455 = var462;
-                                    case BagItem(var463):
-                                        var35 = var463;
-                                        var455 = var463;
+                                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                var iKind: tool.InventItemKind = i.kind;
+                                var var15: String;
+                                switch (iKind) {
+                                    case Weapon(enumParam940):
+                                        var15 = enumParam940;
+                                    case Active(enumParam941):
+                                        var15 = enumParam941;
+                                    case Talisman(enumParam942):
+                                        var15 = enumParam942;
+                                    case BagItem(enumParam943):
+                                        var15 = enumParam943;
                                     case __D_Passive:
-                                        var455 = null;
-                                    case Consumable(var465):
-                                        var35 = var465;
-                                        var455 = var465;
-                                    case PreciousLoot(var466):
-                                        var35 = var466;
-                                        var455 = var466;
-                                    case Meta(var467):
-                                        var35 = var467;
-                                        var455 = var467;
-                                    case Perk(var468):
-                                        var35 = var468;
-                                        var455 = var468;
-                                    case Skin(var469):
-                                        var35 = var469;
-                                        var455 = var469;
-                                    case Head(var470):
-                                        var35 = var470;
-                                        var455 = var470;
-                                    case Aspect(var471):
-                                        var35 = var471;
-                                        var455 = var471;
-                                    case BossRushStatueUnlock(var472):
-                                        var35 = var472;
-                                        var455 = var472;
+                                        var15 = null;
+                                    case Consumable(enumParam944):
+                                        var15 = enumParam944;
+                                    case PreciousLoot(enumParam945):
+                                        var15 = enumParam945;
+                                    case Meta(enumParam946):
+                                        var15 = enumParam946;
+                                    case Perk(enumParam947):
+                                        var15 = enumParam947;
+                                    case Skin(enumParam948):
+                                        var15 = enumParam948;
+                                    case Head(enumParam949):
+                                        var15 = enumParam949;
+                                    case Aspect(enumParam950):
+                                        var15 = enumParam950;
+                                    case BossRushStatueUnlock(enumParam951):
+                                        var15 = enumParam951;
                                 }
-                                i._itemData = dataItem15.byId.get(var455);
+                                i._itemData = dataItem.byId.get(var15);
                             }
-                            var478 = i._itemData.tier2 == "Brutality";
+                            var478 = i._itemData.tier2 == rpTier3;
                         } else {
                             var478 = true;
                         }
+                        var var37: Bool;
                         if (var478) {
+                            var rpTier4 = "Tactic";
                             if (i._itemData == null) {
-                                dataItem16 = Data.item;
-                                iKind16 = i.kind;
-                                switch (iKind16) {
-                                    case Weapon(var484):
-                                        var36 = var484;
-                                        var35 = var484;
-                                    case Active(var485):
-                                        var36 = var485;
-                                        var35 = var485;
-                                    case Talisman(var486):
-                                        var36 = var486;
-                                        var35 = var486;
-                                    case BagItem(var487):
-                                        var36 = var487;
-                                        var35 = var487;
+                                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                var iKind: tool.InventItemKind = i.kind;
+                                var var15: String;
+                                switch (iKind) {
+                                    case Weapon(enumParam940):
+                                        var15 = enumParam940;
+                                    case Active(enumParam941):
+                                        var15 = enumParam941;
+                                    case Talisman(enumParam942):
+                                        var15 = enumParam942;
+                                    case BagItem(enumParam943):
+                                        var15 = enumParam943;
                                     case __D_Passive:
-                                        var35 = null;
-                                    case Consumable(var489):
-                                        var36 = var489;
-                                        var35 = var489;
-                                    case PreciousLoot(var490):
-                                        var36 = var490;
-                                        var35 = var490;
-                                    case Meta(var491):
-                                        var36 = var491;
-                                        var35 = var491;
-                                    case Perk(var492):
-                                        var36 = var492;
-                                        var35 = var492;
-                                    case Skin(var493):
-                                        var36 = var493;
-                                        var35 = var493;
-                                    case Head(var494):
-                                        var36 = var494;
-                                        var35 = var494;
-                                    case Aspect(var495):
-                                        var36 = var495;
-                                        var35 = var495;
-                                    case BossRushStatueUnlock(var496):
-                                        var36 = var496;
-                                        var35 = var496;
+                                        var15 = null;
+                                    case Consumable(enumParam944):
+                                        var15 = enumParam944;
+                                    case PreciousLoot(enumParam945):
+                                        var15 = enumParam945;
+                                    case Meta(enumParam946):
+                                        var15 = enumParam946;
+                                    case Perk(enumParam947):
+                                        var15 = enumParam947;
+                                    case Skin(enumParam948):
+                                        var15 = enumParam948;
+                                    case Head(enumParam949):
+                                        var15 = enumParam949;
+                                    case Aspect(enumParam950):
+                                        var15 = enumParam950;
+                                    case BossRushStatueUnlock(enumParam951):
+                                        var15 = enumParam951;
                                 }
-                                i._itemData = dataItem16.byId.get(var35);
+                                i._itemData = dataItem.byId.get(var15);
                             }
-                            tier16 = i._itemData.tier1;
-                            var35 = "Tactic";
-                            if (tier16 != "Tactic") {
+                            if (i._itemData.tier1 != rpTier4) {
                                 if (i._itemData == null) {
-                                    dataItem17 = Data.item;
-                                    iKind17 = i.kind;
-                                    switch (iKind17) {
-                                        case Weapon(var506):
-                                            var36 = var506;
-                                            var35 = var506;
-                                        case Active(var507):
-                                            var36 = var507;
-                                            var35 = var507;
-                                        case Talisman(var508):
-                                            var36 = var508;
-                                            var35 = var508;
-                                        case BagItem(var509):
-                                            var36 = var509;
-                                            var35 = var509;
+                                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                    var iKind: tool.InventItemKind = i.kind;
+                                    var var15: String;
+                                    switch (iKind) {
+                                        case Weapon(enumParam940):
+                                            var15 = enumParam940;
+                                        case Active(enumParam941):
+                                            var15 = enumParam941;
+                                        case Talisman(enumParam942):
+                                            var15 = enumParam942;
+                                        case BagItem(enumParam943):
+                                            var15 = enumParam943;
                                         case __D_Passive:
-                                            var35 = null;
-                                        case Consumable(var511):
-                                            var36 = var511;
-                                            var35 = var511;
-                                        case PreciousLoot(var512):
-                                            var36 = var512;
-                                            var35 = var512;
-                                        case Meta(var513):
-                                            var36 = var513;
-                                            var35 = var513;
-                                        case Perk(var514):
-                                            var36 = var514;
-                                            var35 = var514;
-                                        case Skin(var515):
-                                            var36 = var515;
-                                            var35 = var515;
-                                        case Head(var516):
-                                            var36 = var516;
-                                            var35 = var516;
-                                        case Aspect(var517):
-                                            var36 = var517;
-                                            var35 = var517;
-                                        case BossRushStatueUnlock(var518):
-                                            var36 = var518;
-                                            var35 = var518;
+                                            var15 = null;
+                                        case Consumable(enumParam944):
+                                            var15 = enumParam944;
+                                        case PreciousLoot(enumParam945):
+                                            var15 = enumParam945;
+                                        case Meta(enumParam946):
+                                            var15 = enumParam946;
+                                        case Perk(enumParam947):
+                                            var15 = enumParam947;
+                                        case Skin(enumParam948):
+                                            var15 = enumParam948;
+                                        case Head(enumParam949):
+                                            var15 = enumParam949;
+                                        case Aspect(enumParam950):
+                                            var15 = enumParam950;
+                                        case BossRushStatueUnlock(enumParam951):
+                                            var15 = enumParam951;
                                     }
-                                    i._itemData = dataItem17.byId.get(var35);
+                                    i._itemData = dataItem.byId.get(var15);
                                 }
-                                tier25 = i._itemData.tier2;
-                                var35 = "Tactic";
-                                var37 = tier25 == "Tactic";
+                                var37 = i._itemData.tier2 == rpTier4;
                             } else {
                                 var37 = true;
                             }
@@ -1222,200 +945,153 @@ class CollectorPanel extends Process {
                         if (var37) {
                             var107 = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR} / {Tactique@TA}", null)));
                         } else {
+                            var rpTier5 = "Brutality";
                             if (i._itemData == null) {
-                                dataItem18 = Data.item;
-                                iKind18 = i.kind;
-                                switch (iKind18) {
-                                    case Weapon(var544):
-                                        var36 = var544;
-                                        var35 = var544;
-                                    case Active(var545):
-                                        var36 = var545;
-                                        var35 = var545;
-                                    case Talisman(var546):
-                                        var36 = var546;
-                                        var35 = var546;
-                                    case BagItem(var547):
-                                        var36 = var547;
-                                        var35 = var547;
+                                var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                var iKind: tool.InventItemKind = i.kind;
+                                var var15: String;
+                                switch (iKind) {
+                                    case Weapon(enumParam940):
+                                        var15 = enumParam940;
+                                    case Active(enumParam941):
+                                        var15 = enumParam941;
+                                    case Talisman(enumParam942):
+                                        var15 = enumParam942;
+                                    case BagItem(enumParam943):
+                                        var15 = enumParam943;
                                     case __D_Passive:
-                                        var35 = null;
-                                    case Consumable(var549):
-                                        var36 = var549;
-                                        var35 = var549;
-                                    case PreciousLoot(var550):
-                                        var36 = var550;
-                                        var35 = var550;
-                                    case Meta(var551):
-                                        var36 = var551;
-                                        var35 = var551;
-                                    case Perk(var552):
-                                        var36 = var552;
-                                        var35 = var552;
-                                    case Skin(var553):
-                                        var36 = var553;
-                                        var35 = var553;
-                                    case Head(var554):
-                                        var36 = var554;
-                                        var35 = var554;
-                                    case Aspect(var555):
-                                        var36 = var555;
-                                        var35 = var555;
-                                    case BossRushStatueUnlock(var556):
-                                        var36 = var556;
-                                        var35 = var556;
+                                        var15 = null;
+                                    case Consumable(enumParam944):
+                                        var15 = enumParam944;
+                                    case PreciousLoot(enumParam945):
+                                        var15 = enumParam945;
+                                    case Meta(enumParam946):
+                                        var15 = enumParam946;
+                                    case Perk(enumParam947):
+                                        var15 = enumParam947;
+                                    case Skin(enumParam948):
+                                        var15 = enumParam948;
+                                    case Head(enumParam949):
+                                        var15 = enumParam949;
+                                    case Aspect(enumParam950):
+                                        var15 = enumParam950;
+                                    case BossRushStatueUnlock(enumParam951):
+                                        var15 = enumParam951;
                                 }
-                                i._itemData = dataItem18.byId.get(var35);
+                                i._itemData = dataItem.byId.get(var15);
                             }
-                            tier17 = i._itemData.tier1;
-                            var562 = "Brutality";
-                            if (tier17 != "Brutality") {
+                            var var38: Bool;
+                            if (i._itemData.tier1 != rpTier5) {
                                 if (i._itemData == null) {
-                                    dataItem19 = Data.item;
-                                    iKind19 = i.kind;
-                                    switch (iKind19) {
-                                        case Weapon(var567):
-                                            var36 = var567;
-                                            var562 = var567;
-                                        case Active(var568):
-                                            var36 = var568;
-                                            var562 = var568;
-                                        case Talisman(var569):
-                                            var36 = var569;
-                                            var562 = var569;
-                                        case BagItem(var570):
-                                            var36 = var570;
-                                            var562 = var570;
+                                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                    var iKind: tool.InventItemKind = i.kind;
+                                    var var15: String;
+                                    switch (iKind) {
+                                        case Weapon(enumParam940):
+                                            var15 = enumParam940;
+                                        case Active(enumParam941):
+                                            var15 = enumParam941;
+                                        case Talisman(enumParam942):
+                                            var15 = enumParam942;
+                                        case BagItem(enumParam943):
+                                            var15 = enumParam943;
                                         case __D_Passive:
-                                            var562 = null;
-                                        case Consumable(var572):
-                                            var36 = var572;
-                                            var562 = var572;
-                                        case PreciousLoot(var573):
-                                            var36 = var573;
-                                            var562 = var573;
-                                        case Meta(var574):
-                                            var36 = var574;
-                                            var562 = var574;
-                                        case Perk(var575):
-                                            var36 = var575;
-                                            var562 = var575;
-                                        case Skin(var576):
-                                            var36 = var576;
-                                            var562 = var576;
-                                        case Head(var577):
-                                            var36 = var577;
-                                            var562 = var577;
-                                        case Aspect(var578):
-                                            var36 = var578;
-                                            var562 = var578;
-                                        case BossRushStatueUnlock(var579):
-                                            var36 = var579;
-                                            var562 = var579;
+                                            var15 = null;
+                                        case Consumable(enumParam944):
+                                            var15 = enumParam944;
+                                        case PreciousLoot(enumParam945):
+                                            var15 = enumParam945;
+                                        case Meta(enumParam946):
+                                            var15 = enumParam946;
+                                        case Perk(enumParam947):
+                                            var15 = enumParam947;
+                                        case Skin(enumParam948):
+                                            var15 = enumParam948;
+                                        case Head(enumParam949):
+                                            var15 = enumParam949;
+                                        case Aspect(enumParam950):
+                                            var15 = enumParam950;
+                                        case BossRushStatueUnlock(enumParam951):
+                                            var15 = enumParam951;
                                     }
-                                    i._itemData = dataItem19.byId.get(var562);
+                                    i._itemData = dataItem.byId.get(var15);
                                 }
-                                var38 = i._itemData.tier2 == "Brutality";
+                                var38 = i._itemData.tier2 == rpTier5;
                             } else {
                                 var38 = true;
                             }
                             if (var38) {
+                                var rpTier6 = "Survival";
                                 if (i._itemData == null) {
-                                    dataItem20 = Data.item;
-                                    iKind20 = i.kind;
-                                    switch (iKind20) {
-                                        case Weapon(var590):
-                                            var39 = var590;
-                                            var36 = var590;
-                                        case Active(var591):
-                                            var39 = var591;
-                                            var36 = var591;
-                                        case Talisman(var592):
-                                            var39 = var592;
-                                            var36 = var592;
-                                        case BagItem(var593):
-                                            var39 = var593;
-                                            var36 = var593;
+                                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                    var iKind: tool.InventItemKind = i.kind;
+                                    var var15: String;
+                                    switch (iKind) {
+                                        case Weapon(enumParam940):
+                                            var15 = enumParam940;
+                                        case Active(enumParam941):
+                                            var15 = enumParam941;
+                                        case Talisman(enumParam942):
+                                            var15 = enumParam942;
+                                        case BagItem(enumParam943):
+                                            var15 = enumParam943;
                                         case __D_Passive:
-                                            var36 = null;
-                                        case Consumable(var595):
-                                            var39 = var595;
-                                            var36 = var595;
-                                        case PreciousLoot(var596):
-                                            var39 = var596;
-                                            var36 = var596;
-                                        case Meta(var597):
-                                            var39 = var597;
-                                            var36 = var597;
-                                        case Perk(var598):
-                                            var39 = var598;
-                                            var36 = var598;
-                                        case Skin(var599):
-                                            var39 = var599;
-                                            var36 = var599;
-                                        case Head(var600):
-                                            var39 = var600;
-                                            var36 = var600;
-                                        case Aspect(var601):
-                                            var39 = var601;
-                                            var36 = var601;
-                                        case BossRushStatueUnlock(var602):
-                                            var39 = var602;
-                                            var36 = var602;
+                                            var15 = null;
+                                        case Consumable(enumParam944):
+                                            var15 = enumParam944;
+                                        case PreciousLoot(enumParam945):
+                                            var15 = enumParam945;
+                                        case Meta(enumParam946):
+                                            var15 = enumParam946;
+                                        case Perk(enumParam947):
+                                            var15 = enumParam947;
+                                        case Skin(enumParam948):
+                                            var15 = enumParam948;
+                                        case Head(enumParam949):
+                                            var15 = enumParam949;
+                                        case Aspect(enumParam950):
+                                            var15 = enumParam950;
+                                        case BossRushStatueUnlock(enumParam951):
+                                            var15 = enumParam951;
                                     }
-                                    i._itemData = dataItem20.byId.get(var36);
+                                    i._itemData = dataItem.byId.get(var15);
                                 }
-                                tier18 = i._itemData.tier1;
-                                var36 = "Survival";
-                                if (tier18 != "Survival") {
+                                if (i._itemData.tier1 != rpTier6) {
                                     if (i._itemData == null) {
-                                        dataItem21 = Data.item;
-                                        iKind21 = i.kind;
-                                        switch (iKind21) {
-                                            case Weapon(var612):
-                                                var39 = var612;
-                                                var36 = var612;
-                                            case Active(var613):
-                                                var39 = var613;
-                                                var36 = var613;
-                                            case Talisman(var614):
-                                                var39 = var614;
-                                                var36 = var614;
-                                            case BagItem(var615):
-                                                var39 = var615;
-                                                var36 = var615;
+                                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                        var iKind: tool.InventItemKind = i.kind;
+                                        var var15: String;
+                                        switch (iKind) {
+                                            case Weapon(enumParam940):
+                                                var15 = enumParam940;
+                                            case Active(enumParam941):
+                                                var15 = enumParam941;
+                                            case Talisman(enumParam942):
+                                                var15 = enumParam942;
+                                            case BagItem(enumParam943):
+                                                var15 = enumParam943;
                                             case __D_Passive:
-                                                var36 = null;
-                                            case Consumable(var617):
-                                                var39 = var617;
-                                                var36 = var617;
-                                            case PreciousLoot(var618):
-                                                var39 = var618;
-                                                var36 = var618;
-                                            case Meta(var619):
-                                                var39 = var619;
-                                                var36 = var619;
-                                            case Perk(var620):
-                                                var39 = var620;
-                                                var36 = var620;
-                                            case Skin(var621):
-                                                var39 = var621;
-                                                var36 = var621;
-                                            case Head(var622):
-                                                var39 = var622;
-                                                var36 = var622;
-                                            case Aspect(var623):
-                                                var39 = var623;
-                                                var36 = var623;
-                                            case BossRushStatueUnlock(var624):
-                                                var39 = var624;
-                                                var36 = var624;
+                                                var15 = null;
+                                            case Consumable(enumParam944):
+                                                var15 = enumParam944;
+                                            case PreciousLoot(enumParam945):
+                                                var15 = enumParam945;
+                                            case Meta(enumParam946):
+                                                var15 = enumParam946;
+                                            case Perk(enumParam947):
+                                                var15 = enumParam947;
+                                            case Skin(enumParam948):
+                                                var15 = enumParam948;
+                                            case Head(enumParam949):
+                                                var15 = enumParam949;
+                                            case Aspect(enumParam950):
+                                                var15 = enumParam950;
+                                            case BossRushStatueUnlock(enumParam951):
+                                                var15 = enumParam951;
                                         }
-                                        i._itemData = dataItem21.byId.get(var36);
+                                        i._itemData = dataItem.byId.get(var15);
                                     }
-                                    tier26 = i._itemData.tier2;
-                                    var36 = "Survival";
-                                    var40 = tier26 == "Survival";
+                                    var40 = i._itemData.tier2 == rpTier6;
                                 } else {
                                     var40 = true;
                                 }
@@ -1425,174 +1101,154 @@ class CollectorPanel extends Process {
                             if (var40) {
                                 var107 = ((Lang.getGroupName(cast(i.getGroup(), Int)) : LocaleString).add(Lang.t.untranslated(" ")) : LocaleString).add(StringTools.trim(Lang.t.get(" {Brutalité@BR} / {Survie@SU}", null)));
                             } else {
+                                var rpTier7 = "Tactic";
                                 if (i._itemData == null) {
-                                    dataItem22 = Data.item;
-                                    iKind22 = i.kind;
-                                    switch (iKind22) {
-                                        case Weapon(var650):
-                                            var39 = var650;
-                                            var36 = var650;
-                                        case Active(var651):
-                                            var39 = var651;
-                                            var36 = var651;
-                                        case Talisman(var652):
-                                            var39 = var652;
-                                            var36 = var652;
-                                        case BagItem(var653):
-                                            var39 = var653;
-                                            var36 = var653;
+                                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                    var iKind: tool.InventItemKind = i.kind;
+                                    var var15: String;
+                                    switch (iKind) {
+                                        case Weapon(enumParam940):
+                                            var15 = enumParam940;
+                                        case Active(enumParam941):
+                                            var15 = enumParam941;
+                                        case Talisman(enumParam942):
+                                            var15 = enumParam942;
+                                        case BagItem(enumParam943):
+                                            var15 = enumParam943;
                                         case __D_Passive:
-                                            var36 = null;
-                                        case Consumable(var655):
-                                            var39 = var655;
-                                            var36 = var655;
-                                        case PreciousLoot(var656):
-                                            var39 = var656;
-                                            var36 = var656;
-                                        case Meta(var657):
-                                            var39 = var657;
-                                            var36 = var657;
-                                        case Perk(var658):
-                                            var39 = var658;
-                                            var36 = var658;
-                                        case Skin(var659):
-                                            var39 = var659;
-                                            var36 = var659;
-                                        case Head(var660):
-                                            var39 = var660;
-                                            var36 = var660;
-                                        case Aspect(var661):
-                                            var39 = var661;
-                                            var36 = var661;
-                                        case BossRushStatueUnlock(var662):
-                                            var39 = var662;
-                                            var36 = var662;
+                                            var15 = null;
+                                        case Consumable(enumParam944):
+                                            var15 = enumParam944;
+                                        case PreciousLoot(enumParam945):
+                                            var15 = enumParam945;
+                                        case Meta(enumParam946):
+                                            var15 = enumParam946;
+                                        case Perk(enumParam947):
+                                            var15 = enumParam947;
+                                        case Skin(enumParam948):
+                                            var15 = enumParam948;
+                                        case Head(enumParam949):
+                                            var15 = enumParam949;
+                                        case Aspect(enumParam950):
+                                            var15 = enumParam950;
+                                        case BossRushStatueUnlock(enumParam951):
+                                            var15 = enumParam951;
                                     }
-                                    i._itemData = dataItem22.byId.get(var36);
+                                    i._itemData = dataItem.byId.get(var15);
                                 }
-                                tier19 = i._itemData.tier1;
-                                var668 = "Tactic";
-                                if (tier19 != "Tactic") {
+                                var var41: Bool;
+                                if (i._itemData.tier1 != rpTier7) {
                                     if (i._itemData == null) {
-                                        dataItem23 = Data.item;
-                                        iKind23 = i.kind;
-                                        switch (iKind23) {
-                                            case Weapon(var673):
-                                                var39 = var673;
-                                                var668 = var673;
-                                            case Active(var674):
-                                                var39 = var674;
-                                                var668 = var674;
-                                            case Talisman(var675):
-                                                var39 = var675;
-                                                var668 = var675;
-                                            case BagItem(var676):
-                                                var39 = var676;
-                                                var668 = var676;
+                                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                        var iKind: tool.InventItemKind = i.kind;
+                                        var var15: String;
+                                        switch (iKind) {
+                                            case Weapon(enumParam940):
+                                                var15 = enumParam940;
+                                            case Active(enumParam941):
+                                                var15 = enumParam941;
+                                            case Talisman(enumParam942):
+                                                var15 = enumParam942;
+                                            case BagItem(enumParam943):
+                                                var15 = enumParam943;
                                             case __D_Passive:
-                                                var668 = null;
-                                            case Consumable(var678):
-                                                var39 = var678;
-                                                var668 = var678;
-                                            case PreciousLoot(var679):
-                                                var39 = var679;
-                                                var668 = var679;
-                                            case Meta(var680):
-                                                var39 = var680;
-                                                var668 = var680;
-                                            case Perk(var681):
-                                                var39 = var681;
-                                                var668 = var681;
-                                            case Skin(var682):
-                                                var39 = var682;
-                                                var668 = var682;
-                                            case Head(var683):
-                                                var39 = var683;
-                                                var668 = var683;
-                                            case Aspect(var684):
-                                                var39 = var684;
-                                                var668 = var684;
-                                            case BossRushStatueUnlock(var685):
-                                                var39 = var685;
-                                                var668 = var685;
+                                                var15 = null;
+                                            case Consumable(enumParam944):
+                                                var15 = enumParam944;
+                                            case PreciousLoot(enumParam945):
+                                                var15 = enumParam945;
+                                            case Meta(enumParam946):
+                                                var15 = enumParam946;
+                                            case Perk(enumParam947):
+                                                var15 = enumParam947;
+                                            case Skin(enumParam948):
+                                                var15 = enumParam948;
+                                            case Head(enumParam949):
+                                                var15 = enumParam949;
+                                            case Aspect(enumParam950):
+                                                var15 = enumParam950;
+                                            case BossRushStatueUnlock(enumParam951):
+                                                var15 = enumParam951;
                                         }
-                                        i._itemData = dataItem23.byId.get(var668);
+                                        i._itemData = dataItem.byId.get(var15);
                                     }
-                                    var41 = i._itemData.tier2 == "Tactic";
+                                    var41 = i._itemData.tier2 == rpTier7;
                                 } else {
                                     var41 = true;
                                 }
+                                var var42: Bool;
                                 if (var41) {
+                                    var rpTier8 = "Survival";
                                     if (i._itemData == null) {
-                                        dataItem24 = Data.item;
-                                        iKind24 = i.kind;
-                                        switch (iKind24) {
-                                            case Weapon(enumParam952):
-                                                var39 = enumParam952;
-                                            case Active(enumParam953):
-                                                var39 = enumParam953;
-                                            case Talisman(enumParam954):
-                                                var39 = enumParam954;
-                                            case BagItem(enumParam955):
-                                                var39 = enumParam955;
+                                        var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                        var iKind: tool.InventItemKind = i.kind;
+                                        var var15: String;
+                                        switch (iKind) {
+                                            case Weapon(enumParam940):
+                                                var15 = enumParam940;
+                                            case Active(enumParam941):
+                                                var15 = enumParam941;
+                                            case Talisman(enumParam942):
+                                                var15 = enumParam942;
+                                            case BagItem(enumParam943):
+                                                var15 = enumParam943;
                                             case __D_Passive:
-                                                var39 = null;
-                                            case Consumable(enumParam956):
-                                                var39 = enumParam956;
-                                            case PreciousLoot(enumParam957):
-                                                var39 = enumParam957;
-                                            case Meta(enumParam958):
-                                                var39 = enumParam958;
-                                            case Perk(enumParam959):
-                                                var39 = enumParam959;
-                                            case Skin(enumParam960):
-                                                var39 = enumParam960;
-                                            case Head(enumParam961):
-                                                var39 = enumParam961;
-                                            case Aspect(enumParam962):
-                                                var39 = enumParam962;
-                                            case BossRushStatueUnlock(enumParam963):
-                                                var39 = enumParam963;
+                                                var15 = null;
+                                            case Consumable(enumParam944):
+                                                var15 = enumParam944;
+                                            case PreciousLoot(enumParam945):
+                                                var15 = enumParam945;
+                                            case Meta(enumParam946):
+                                                var15 = enumParam946;
+                                            case Perk(enumParam947):
+                                                var15 = enumParam947;
+                                            case Skin(enumParam948):
+                                                var15 = enumParam948;
+                                            case Head(enumParam949):
+                                                var15 = enumParam949;
+                                            case Aspect(enumParam950):
+                                                var15 = enumParam950;
+                                            case BossRushStatueUnlock(enumParam951):
+                                                var15 = enumParam951;
                                         }
-                                        i._itemData = dataItem24.byId.get(var39);
+                                        i._itemData = dataItem.byId.get(var15);
                                     }
-                                    tier110 = i._itemData.tier1;
-                                    var714 = "Survival";
-                                    if (tier110 != "Survival") {
+                                    if (i._itemData.tier1 != rpTier8) {
                                         if (i._itemData == null) {
-                                            dataItem25 = Data.item;
-                                            iKind25 = i.kind;
-                                            switch (iKind25) {
-                                                case Weapon(enumParam964):
-                                                    var714 = enumParam964;
-                                                case Active(enumParam965):
-                                                    var714 = enumParam965;
-                                                case Talisman(enumParam966):
-                                                    var714 = enumParam966;
-                                                case BagItem(enumParam967):
-                                                    var714 = enumParam967;
+                                            var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                            var iKind: tool.InventItemKind = i.kind;
+                                            var var15: String;
+                                            switch (iKind) {
+                                                case Weapon(enumParam940):
+                                                    var15 = enumParam940;
+                                                case Active(enumParam941):
+                                                    var15 = enumParam941;
+                                                case Talisman(enumParam942):
+                                                    var15 = enumParam942;
+                                                case BagItem(enumParam943):
+                                                    var15 = enumParam943;
                                                 case __D_Passive:
-                                                    var714 = null;
-                                                case Consumable(enumParam968):
-                                                    var714 = enumParam968;
-                                                case PreciousLoot(enumParam969):
-                                                    var714 = enumParam969;
-                                                case Meta(enumParam970):
-                                                    var714 = enumParam970;
-                                                case Perk(enumParam971):
-                                                    var714 = enumParam971;
-                                                case Skin(enumParam972):
-                                                    var714 = enumParam972;
-                                                case Head(enumParam973):
-                                                    var714 = enumParam973;
-                                                case Aspect(enumParam974):
-                                                    var714 = enumParam974;
-                                                case BossRushStatueUnlock(enumParam975):
-                                                    var714 = enumParam975;
+                                                    var15 = null;
+                                                case Consumable(enumParam944):
+                                                    var15 = enumParam944;
+                                                case PreciousLoot(enumParam945):
+                                                    var15 = enumParam945;
+                                                case Meta(enumParam946):
+                                                    var15 = enumParam946;
+                                                case Perk(enumParam947):
+                                                    var15 = enumParam947;
+                                                case Skin(enumParam948):
+                                                    var15 = enumParam948;
+                                                case Head(enumParam949):
+                                                    var15 = enumParam949;
+                                                case Aspect(enumParam950):
+                                                    var15 = enumParam950;
+                                                case BossRushStatueUnlock(enumParam951):
+                                                    var15 = enumParam951;
                                             }
-                                            i._itemData = dataItem25.byId.get(var714);
+                                            i._itemData = dataItem.byId.get(var15);
                                         }
-                                        var42 = i._itemData.tier2 == "Survival";
+                                        var42 = i._itemData.tier2 == rpTier8;
                                     } else {
                                         var42 = true;
                                     }
@@ -1611,7 +1267,8 @@ class CollectorPanel extends Process {
             }
         }
         var title: Text = Assets.makeText(var107, null, true, fTitle);
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth1: Null<Bool> = null;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (flow != null) {
             flow.addChild(hSprite);
         }
@@ -1620,25 +1277,27 @@ class CollectorPanel extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite.smooth = zzSmooth1;
         }
         var line1: HSprite = hSprite;
-        var v02: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var rpGuiKey = "co_alphaLine";
+        var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
         line1.alpha = cast(v02, Float);
         var desc: Text = Assets.makeText(i.getGameplayDesc(null), null, true, flow);
         var fLore: h2d.Flow = new h2d.Flow(flow);
+        var var790: String;
         if ((cast Data.item.byId.get(data.itemId) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).ambiantDesc != null) {
             var790 = Lang.t.get((cast Data.item.byId.get(data.itemId) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).ambiantDesc, null);
         } else {
             var790 = Lang.t.untranslated("");
         }
         var lore: Text = Assets.makeText(var790, Text.COLORS.get("ST"), true, fLore);
-        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth2: Null<Bool> = null;
+        var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (flow != null) {
             flow.addChild(hSprite2);
         }
@@ -1647,14 +1306,14 @@ class CollectorPanel extends Process {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
         if (zzSmooth2 != null) {
             hSprite2.smooth = zzSmooth2;
         }
         var line2: HSprite = hSprite2;
-        var v03: Null<Float> = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var rpGuiKey2 = "co_alphaLine";
+        var v03: Null<Float> = (cast Data.gui.byId.get(rpGuiKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v03 == null) {
-            throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+            throw "Castle - GUI : there is no float value for " + rpGuiKey2;
         }
         line2.alpha = cast(v03, Float);
         var status: Text = Assets.makeText(null, null, true, flow);
@@ -1664,24 +1323,24 @@ class CollectorPanel extends Process {
             if (item.commonProps.reqItem != null && !user.itemMeta.hasUnlockedItem(item.commonProps.reqItem)) {
                 status.set_text(GetText.inlineL113(Lang.t, "{Verrouillé@LO} : débloquer \"::name::\"", { _name: Lang.t.get((item.commonProps : Data.Item_commonProps).reqItem.name, null) }));
             } else {
+                var var890: Bool;
                 if ((cast item : Data.Item).dlc != null) {
-                    itemDlc = item.dlc;
+                    var itemDlc: String = item.dlc;
+                    var var848: Bool;
                     if (itemDlc != null) {
-                        enumFromCdbId = tool.DLC.getEnumFromCdbId(itemDlc);
-                        var848 = tool.DLC.installMaskCacheDirty;
-                        if (var848) {
-                            var75 = 0;
-                            var76 = 1;
+                        var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(itemDlc);
+                        if (tool.DLC.installMaskCacheDirty) {
+                            var var75: Int = 0;
+                            var var76: Int = 1;
                             for (var83 in Type.allEnums(tool.DLCId)) {
-                                steamId = tool.DLC.getSteamId(var83);
-                                isDlcInstalled2 = Api.isDlcInstalled(steamId);
+                                var steamId: Int = tool.DLC.getSteamId(var83);
+                                var isDlcInstalled2: Bool = Api.isDlcInstalled(steamId);
                                 if (isDlcInstalled2) {
                                     var75 = var75 | var76;
                                 }
                                 var76 = var76 << 1;
                             }
                             tool.DLC.installMask = var75;
-                            var848 = false;
                             tool.DLC.installMaskCacheDirty = false;
                         }
                         switch (enumFromCdbId) {
@@ -1704,11 +1363,11 @@ class CollectorPanel extends Process {
                     var890 = false;
                 }
                 if (var890) {
-                    dlcEnum = tool.DLC.getEnumFromCdbId(item.dlc);
+                    var dlcEnum: tool.DLCId = tool.DLC.getEnumFromCdbId(item.dlc);
                     status.set_text(GetText.inlineL113(Lang.t, "{Locked@LO}: requires DLC ::dlcName:: || DLC possession warning", { _dlcName: tool.DLC.getDLCName(dlcEnum) }));
                 } else {
                     if (user.itemMeta.countUnlockedItems() < cast(item.commonProps.reqUnlocks, Int)) {
-                        n = (cast(item.commonProps.reqUnlocks, Int) : Int) - user.itemMeta.countUnlockedItems();
+                        var n: Int = (cast(item.commonProps.reqUnlocks, Int) : Int) - user.itemMeta.countUnlockedItems();
                         if (n > 1) {
                             status.set_text(GetText.inlineL113(Lang.t, "{Verrouillé@LO} : débloquer ::n:: objets supplémentaires", { _n: n }));
                         } else {
@@ -1731,7 +1390,8 @@ class CollectorPanel extends Process {
         fTitle.set_verticalAlign(h2d.FlowAlign.Middle);
         var maxWidth2: Int = cast(flow.maxWidth, Int);
         var var49: Int = fTitle.paddingLeft * 2;
-        title.maxWidthWanted = maxWidth2 - var49;
+            var width:Float = maxWidth2 - var49;
+        title.maxWidthWanted = width;
         title.onResize();
         title.onResize();
         fTitle.reflow();
@@ -1739,11 +1399,13 @@ class CollectorPanel extends Process {
         var var60: Float = this.get_pixelScale() * 6.0;
         var var61: Int = cast(maxWidth5, Int);
         var var62: Int = Std.int(var60);
+        var rpPos: Float = var61 - var62;
         line1.posChanged = true;
-        line1.scaleX = var61 - var62;
+        line1.scaleX = rpPos;
         var pixelScale: Float = this.get_pixelScale();
+        var rpPos2: Float = pixelScale;
         line1.posChanged = true;
-        line1.scaleY = pixelScale;
+        line1.scaleY = rpPos2;
         var var77: Int = Std.int(this.get_pixelScale() * 3.0);
         flow.getProperties(line1).paddingLeft = var77;
         var var84: Int = Std.int(this.get_pixelScale() * 5.0);
@@ -1752,7 +1414,8 @@ class CollectorPanel extends Process {
         flow.getProperties(desc).minHeight = var93;
         var maxWidth3: Int = cast(flow.maxWidth, Int);
         var var103: Int = flow.getProperties(desc).paddingLeft * 2;
-        desc.maxWidthWanted = maxWidth3 - var103;
+            var width:Float = maxWidth3 - var103;
+        desc.maxWidthWanted = width;
         desc.onResize();
         desc.onResize();
         var var113: Int = Std.int(this.get_pixelScale() * 5.0);
@@ -1762,7 +1425,8 @@ class CollectorPanel extends Process {
         fLore.set_verticalAlign(h2d.FlowAlign.Bottom);
         var maxWidth6: Int = cast(flow.maxWidth, Int);
         var var132: Int = fLore.paddingLeft * 2;
-        lore.maxWidthWanted = maxWidth6 - var132;
+            var width:Float = maxWidth6 - var132;
+        lore.maxWidthWanted = width;
         lore.onResize();
         lore.onResize();
         fLore.reflow();
@@ -1770,11 +1434,13 @@ class CollectorPanel extends Process {
         var var144: Float = this.get_pixelScale() * 6.0;
         var var145: Int = cast(maxWidth7, Int);
         var var146: Int = Std.int(var144);
+        var rpPos3: Float = var145 - var146;
         line2.posChanged = true;
-        line2.scaleX = var145 - var146;
+        line2.scaleX = rpPos3;
         var pixelScale2: Float = this.get_pixelScale();
+        var rpPos4: Float = pixelScale2;
         line2.posChanged = true;
-        line2.scaleY = pixelScale2;
+        line2.scaleY = rpPos4;
         var var163: Int = Std.int(this.get_pixelScale() * 3.0);
         flow.getProperties(line2).paddingLeft = var163;
         var var171: Int = Std.int(this.get_pixelScale() * 5.0);
@@ -1783,7 +1449,8 @@ class CollectorPanel extends Process {
         flow.getProperties(status).minHeight = var180;
         var maxWidth4: Int = cast(flow.maxWidth, Int);
         var var190: Int = flow.getProperties(status).paddingLeft * 2;
-        status.maxWidthWanted = maxWidth4 - var190;
+            var width:Float = maxWidth4 - var190;
+        status.maxWidthWanted = width;
         status.onResize();
         status.onResize();
         return;
@@ -2482,50 +2149,7 @@ class CollectorPanel extends Process {
         this.fxPool.update(this.tmod * 0.5, null);
         if (this.controller != null) {
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            var var130: Bool;
-            if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-                var parent2: tool.Controller;
-                parent2 = controller4.parent;
-                if (!parent2.padIsPressed(parent2.get_bindings().padA[16]) && !parent2.padIsPressed(parent2.get_bindings().padB[16]) && !parent2.padIsPressed(parent2.get_bindings().padC[16])) {
-                    var var96: Int;
-                    var96 = parent2.get_bindings().primary[16];
-                    var var104: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var96 >= 0) {
-                        var104 = hxd.Key.isPressed(var96);
-                    } else {
-                        var104 = false;
-                    }
-                    var var22: Bool;
-                    if (!var104) {
-                        var var108: Int;
-                        var108 = parent2.get_bindings().secondary[16];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var108 >= 0) {
-                            var22 = hxd.Key.isPressed(var108);
-                        } else {
-                            var22 = false;
-                        }
-                    } else {
-                        var22 = true;
-                    }
-                    if (!var22) {
-                        var var120: Int;
-                        var120 = parent2.get_bindings().third[16];
-                        var var24: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var120 >= 0) {
-                            var24 = hxd.Key.isPressed(var120);
-                        } else {
-                            var24 = false;
-                        }
-                        var130 = var24;
-                    } else {
-                        var130 = true;
-                    }
-                } else {
-                    var130 = true;
-                }
-            } else {
-                var130 = false;
-            }
+            var var130: Bool = controller4.isPressed(16);
             if (var130) {
                 this.close();
                 return;
@@ -2554,103 +2178,10 @@ class CollectorPanel extends Process {
                 }
                 var var248: Bool;
                 if (!var140) {
-                    var controller2: tool.Controller.ControllerAccess;
-                    controller2 = this.controller;
-                    var var243: Bool;
-                    if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                        var parent3: tool.Controller;
-                        parent3 = controller2.parent;
-                        var var223: Bool;
-                        if (!parent3.padIsDown(parent3.get_bindings().padA[10]) && !parent3.padIsDown(parent3.get_bindings().padB[10]) && !parent3.padIsDown(parent3.get_bindings().padC[10])) {
-                            var var187: Int;
-                            var187 = parent3.get_bindings().primary[10];
-                            var var197: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var187 >= 0) {
-                                var197 = hxd.Key.isDown(var187);
-                            } else {
-                                var197 = false;
-                            }
-                            var var33: Bool;
-                            if (!var197) {
-                                var var201: Int;
-                                var201 = parent3.get_bindings().secondary[10];
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var201 >= 0) {
-                                    var33 = hxd.Key.isDown(var201);
-                                } else {
-                                    var33 = false;
-                                }
-                            } else {
-                                var33 = true;
-                            }
-                            if (!var33) {
-                                var var213: Int;
-                                var213 = parent3.get_bindings().third[10];
-                                var var34: Bool;
-                                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var213 >= 0) {
-                                    var34 = hxd.Key.isDown(var213);
-                                } else {
-                                    var34 = false;
-                                }
-                                var223 = var34;
-                            } else {
-                                var223 = true;
-                            }
-                        } else {
-                            var223 = true;
-                        }
-                        var243 = var223 || parent3.padIsDown(parent3.defaultInputsForDir(10)[0]) || parent3.padIsDown(parent3.defaultInputsForDir(10)[1]);
-                    } else {
-                        var243 = false;
-                    }
+                    var var243: Bool = this.controller.isDownDir(10);
                     var248 = var243 && !this.cd.fastCheck.exists(54525952);
                 } else {
-                    var controller5: tool.Controller.ControllerAccess;
-                    controller5 = this.controller;
-                    if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-                        var parent4: tool.Controller;
-                        parent4 = controller5.parent;
-                        var var328: Bool;
-                        if (!parent4.padIsPressed(parent4.get_bindings().padA[10]) && !parent4.padIsPressed(parent4.get_bindings().padB[10]) && !parent4.padIsPressed(parent4.get_bindings().padC[10])) {
-                            var var290: Int;
-                            var290 = parent4.get_bindings().primary[10];
-                            var var300: Bool;
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var290 >= 0) {
-                                var300 = hxd.Key.isPressed(var290);
-                            } else {
-                                var300 = false;
-                            }
-                            var var314: Bool;
-                            if (!var300) {
-                                var var304: Int;
-                                var304 = parent4.get_bindings().secondary[10];
-                                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var304 >= 0) {
-                                    var314 = hxd.Key.isPressed(var304);
-                                } else {
-                                    var314 = false;
-                                }
-                            } else {
-                                var314 = true;
-                            }
-                            if (!var314) {
-                                var var318: Int;
-                                var318 = parent4.get_bindings().third[10];
-                                var var37: Bool;
-                                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var318 >= 0) {
-                                    var37 = hxd.Key.isPressed(var318);
-                                } else {
-                                    var37 = false;
-                                }
-                                var328 = var37;
-                            } else {
-                                var328 = true;
-                            }
-                        } else {
-                            var328 = true;
-                        }
-                        var248 = var328 || parent4.padIsPressed(parent4.defaultInputsForDir(10)[0]) || parent4.padIsPressed(parent4.defaultInputsForDir(10)[1]);
-                    } else {
-                        var248 = false;
-                    }
+                    var248 = this.controller.isPressedDir(10);
                 }
                 if (var248) {
                     var var350: Bool;
@@ -2665,8 +2196,6 @@ class CollectorPanel extends Process {
                                 cd2.cdList.remove(var40);
                                 var40.frames = 0.0;
                                 var40.cb = null;
-                                var k2: Int;
-                                k2 = var40.k;
                                 cd2.fastCheck.remove(var40.k);
                                 break;
                             }
@@ -2690,12 +2219,10 @@ class CollectorPanel extends Process {
                         this.cpBaseX = Math.NaN;
                     }
                     this.metaList.tryDecSel();
-                    var cd3: Cooldown;
-                    cd3 = this.cd;
-                    cd3._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
-                    var cd4: Cooldown;
-                    cd4 = this.cd;
-                    cd4._setCd(58720256, 0.3 * this.cd.baseFps, false, null);
+                    var cooldownOwner2 = this.cd;
+                    var cooldownRate2 = this.cd;
+                    cooldownOwner2._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * cooldownRate2.baseFps, false, null);
+                    this.cd._setCd(58720256, 0.3 * this.cd.baseFps, false, null);
                 }
                 var metaList5: MetaList;
                 metaList5 = this.metaList;
@@ -2720,103 +2247,10 @@ class CollectorPanel extends Process {
                 }
                 var var609: Bool;
                 if (!var488) {
-                    var controller6: tool.Controller.ControllerAccess;
-                    controller6 = this.controller;
-                    var var602: Bool;
-                    if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
-                        var parent5: tool.Controller;
-                        parent5 = controller6.parent;
-                        var var582: Bool;
-                        if (!parent5.padIsDown(parent5.get_bindings().padA[12]) && !parent5.padIsDown(parent5.get_bindings().padB[12]) && !parent5.padIsDown(parent5.get_bindings().padC[12])) {
-                            var var544: Int;
-                            var544 = parent5.get_bindings().primary[12];
-                            var var554: Bool;
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var544 >= 0) {
-                                var554 = hxd.Key.isDown(var544);
-                            } else {
-                                var554 = false;
-                            }
-                            var var568: Bool;
-                            if (!var554) {
-                                var var558: Int;
-                                var558 = parent5.get_bindings().secondary[12];
-                                if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var558 >= 0) {
-                                    var568 = hxd.Key.isDown(var558);
-                                } else {
-                                    var568 = false;
-                                }
-                            } else {
-                                var568 = true;
-                            }
-                            if (!var568) {
-                                var var572: Int;
-                                var572 = parent5.get_bindings().third[12];
-                                var var51: Bool;
-                                if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var572 >= 0) {
-                                    var51 = hxd.Key.isDown(var572);
-                                } else {
-                                    var51 = false;
-                                }
-                                var582 = var51;
-                            } else {
-                                var582 = true;
-                            }
-                        } else {
-                            var582 = true;
-                        }
-                        var602 = var582 || parent5.padIsDown(parent5.defaultInputsForDir(12)[0]) || parent5.padIsDown(parent5.defaultInputsForDir(12)[1]);
-                    } else {
-                        var602 = false;
-                    }
+                    var var602: Bool = this.controller.isDownDir(12);
                     var609 = var602 && !this.cd.fastCheck.exists(54525952);
                 } else {
-                    var controller7: tool.Controller.ControllerAccess;
-                    controller7 = this.controller;
-                    if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
-                        var parent6: tool.Controller;
-                        parent6 = controller7.parent;
-                        var var689: Bool;
-                        if (!parent6.padIsPressed(parent6.get_bindings().padA[12]) && !parent6.padIsPressed(parent6.get_bindings().padB[12]) && !parent6.padIsPressed(parent6.get_bindings().padC[12])) {
-                            var var651: Int;
-                            var651 = parent6.get_bindings().primary[12];
-                            var var661: Bool;
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var651 >= 0) {
-                                var661 = hxd.Key.isPressed(var651);
-                            } else {
-                                var661 = false;
-                            }
-                            var var675: Bool;
-                            if (!var661) {
-                                var var665: Int;
-                                var665 = parent6.get_bindings().secondary[12];
-                                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var665 >= 0) {
-                                    var675 = hxd.Key.isPressed(var665);
-                                } else {
-                                    var675 = false;
-                                }
-                            } else {
-                                var675 = true;
-                            }
-                            if (!var675) {
-                                var var679: Int;
-                                var679 = parent6.get_bindings().third[12];
-                                var var52: Bool;
-                                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var679 >= 0) {
-                                    var52 = hxd.Key.isPressed(var679);
-                                } else {
-                                    var52 = false;
-                                }
-                                var689 = var52;
-                            } else {
-                                var689 = true;
-                            }
-                        } else {
-                            var689 = true;
-                        }
-                        var609 = var689 || parent6.padIsPressed(parent6.defaultInputsForDir(12)[0]) || parent6.padIsPressed(parent6.defaultInputsForDir(12)[1]);
-                    } else {
-                        var609 = false;
-                    }
+                    var609 = this.controller.isPressedDir(12);
                 }
                 if (var609) {
                     var var711: Bool;
@@ -2831,8 +2265,6 @@ class CollectorPanel extends Process {
                                 cd5.cdList.remove(var717);
                                 var717.frames = 0.0;
                                 var717.cb = null;
-                                var k3: Int;
-                                k3 = var717.k;
                                 cd5.fastCheck.remove(var717.k);
                                 break;
                             }
@@ -2856,111 +2288,15 @@ class CollectorPanel extends Process {
                         this.cpBaseX = Math.NaN;
                     }
                     this.metaList.tryIncSel();
-                    var cd6: Cooldown;
-                    cd6 = this.cd;
-                    cd6._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
-                    var cd7: Cooldown;
-                    cd7 = this.cd;
-                    cd7._setCd(58720256, 0.3 * this.cd.baseFps, false, null);
+                    var cooldownOwner = this.cd;
+                    var cooldownRate = this.cd;
+                    cooldownOwner._setCd(54525952, (this.cd.fastCheck.exists(58720256) ? 0.06 : 0.2) * cooldownRate.baseFps, false, null);
+                    this.cd._setCd(58720256, 0.3 * this.cd.baseFps, false, null);
                 } else {
-                    var controller8: tool.Controller.ControllerAccess;
-                    controller8 = this.controller;
-                    var var958: Bool;
-                    if (!controller8.manualLock && !controller8.parent.isLocked && (controller8.parent.exclusiveId == null || controller8.parent.exclusiveId == controller8.id) && !(Sys.time() < controller8.parent.suspendTimer)) {
-                        var parent7: tool.Controller;
-                        parent7 = controller8.parent;
-                        var var938: Bool;
-                        if (!parent7.padIsDown(parent7.get_bindings().padA[10]) && !parent7.padIsDown(parent7.get_bindings().padB[10]) && !parent7.padIsDown(parent7.get_bindings().padC[10])) {
-                            var var899: Int;
-                            var899 = parent7.get_bindings().primary[10];
-                            var var909: Bool;
-                            if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var899 >= 0) {
-                                var909 = hxd.Key.isDown(var899);
-                            } else {
-                                var909 = false;
-                            }
-                            var var923: Bool;
-                            if (!var909) {
-                                var var913: Int;
-                                var913 = parent7.get_bindings().secondary[10];
-                                if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var913 >= 0) {
-                                    var923 = hxd.Key.isDown(var913);
-                                } else {
-                                    var923 = false;
-                                }
-                            } else {
-                                var923 = true;
-                            }
-                            if (!var923) {
-                                var var927: Int;
-                                var927 = parent7.get_bindings().third[10];
-                                var var937: Bool;
-                                if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var927 >= 0) {
-                                    var937 = hxd.Key.isDown(var927);
-                                } else {
-                                    var937 = false;
-                                }
-                                var938 = var937;
-                            } else {
-                                var938 = true;
-                            }
-                        } else {
-                            var938 = true;
-                        }
-                        var958 = var938 || parent7.padIsDown(parent7.defaultInputsForDir(10)[0]) || parent7.padIsDown(parent7.defaultInputsForDir(10)[1]);
-                    } else {
-                        var958 = false;
-                    }
+                    var var958: Bool = this.controller.isDownDir(10);
                     var var1061: Bool;
                     if (!var958) {
-                        var controller3: tool.Controller.ControllerAccess;
-                        controller3 = this.controller;
-                        var var1058: Bool;
-                        if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                            var parent8: tool.Controller;
-                            parent8 = controller3.parent;
-                            var var1038: Bool;
-                            if (!parent8.padIsDown(parent8.get_bindings().padA[12]) && !parent8.padIsDown(parent8.get_bindings().padB[12]) && !parent8.padIsDown(parent8.get_bindings().padC[12])) {
-                                var var1000: Int;
-                                var1000 = parent8.get_bindings().primary[12];
-                                var var1010: Bool;
-                                if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1000 >= 0) {
-                                    var1010 = hxd.Key.isDown(var1000);
-                                } else {
-                                    var1010 = false;
-                                }
-                                var var1024: Bool;
-                                if (!var1010) {
-                                    var var1014: Int;
-                                    var1014 = parent8.get_bindings().secondary[12];
-                                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1014 >= 0) {
-                                        var1024 = hxd.Key.isDown(var1014);
-                                    } else {
-                                        var1024 = false;
-                                    }
-                                } else {
-                                    var1024 = true;
-                                }
-                                if (!var1024) {
-                                    var var1028: Int;
-                                    var1028 = parent8.get_bindings().third[12];
-                                    var var53: Bool;
-                                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1028 >= 0) {
-                                        var53 = hxd.Key.isDown(var1028);
-                                    } else {
-                                        var53 = false;
-                                    }
-                                    var1038 = var53;
-                                } else {
-                                    var1038 = true;
-                                }
-                            } else {
-                                var1038 = true;
-                            }
-                            var1058 = var1038 || parent8.padIsDown(parent8.defaultInputsForDir(12)[0]) || parent8.padIsDown(parent8.defaultInputsForDir(12)[1]);
-                        } else {
-                            var1058 = false;
-                        }
+                        var var1058: Bool = this.controller.isDownDir(12);
                         var1061 = !var1058;
                     } else {
                         var1061 = false;
@@ -2975,108 +2311,16 @@ class CollectorPanel extends Process {
                                 cd8.cdList.remove(var1068);
                                 var1068.frames = 0.0;
                                 var1068.cb = null;
-                                var k4: Int;
-                                k4 = var1068.k;
                                 cd8.fastCheck.remove(var1068.k);
                                 break;
                             }
                         }
                     }
                 }
-                var controller9: tool.Controller.ControllerAccess;
-                controller9 = this.controller;
-                var var1160: Bool;
-                if (!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer)) {
-                    var parent9: tool.Controller;
-                    parent9 = controller9.parent;
-                    if (!parent9.padIsPressed(parent9.get_bindings().padA[14]) && !parent9.padIsPressed(parent9.get_bindings().padB[14]) && !parent9.padIsPressed(parent9.get_bindings().padC[14])) {
-                        var var1121: Int;
-                        var1121 = parent9.get_bindings().primary[14];
-                        var var1131: Bool;
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1121 >= 0) {
-                            var1131 = hxd.Key.isPressed(var1121);
-                        } else {
-                            var1131 = false;
-                        }
-                        var var1145: Bool;
-                        if (!var1131) {
-                            var var1135: Int;
-                            var1135 = parent9.get_bindings().secondary[14];
-                            if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1135 >= 0) {
-                                var1145 = hxd.Key.isPressed(var1135);
-                            } else {
-                                var1145 = false;
-                            }
-                        } else {
-                            var1145 = true;
-                        }
-                        if (!var1145) {
-                            var var1149: Int;
-                            var1149 = parent9.get_bindings().third[14];
-                            var var1159: Bool;
-                            if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1149 >= 0) {
-                                var1159 = hxd.Key.isPressed(var1149);
-                            } else {
-                                var1159 = false;
-                            }
-                            var1160 = var1159;
-                        } else {
-                            var1160 = true;
-                        }
-                    } else {
-                        var1160 = true;
-                    }
-                } else {
-                    var1160 = false;
-                }
+                var var1160: Bool = this.controller.isPressed(14);
                 var var1253: Bool;
                 if (!var1160) {
-                    var controller10: tool.Controller.ControllerAccess;
-                    controller10 = this.controller;
-                    var var1244: Bool;
-                    if (!controller10.manualLock && !controller10.parent.isLocked && (controller10.parent.exclusiveId == null || controller10.parent.exclusiveId == controller10.id) && !(Sys.time() < controller10.parent.suspendTimer)) {
-                        var parent10: tool.Controller;
-                        parent10 = controller10.parent;
-                        if (!parent10.padIsDown(parent10.get_bindings().padA[14]) && !parent10.padIsDown(parent10.get_bindings().padB[14]) && !parent10.padIsDown(parent10.get_bindings().padC[14])) {
-                            var var1205: Int;
-                            var1205 = parent10.get_bindings().primary[14];
-                            var var1215: Bool;
-                            if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1205 >= 0) {
-                                var1215 = hxd.Key.isDown(var1205);
-                            } else {
-                                var1215 = false;
-                            }
-                            var var1229: Bool;
-                            if (!var1215) {
-                                var var1219: Int;
-                                var1219 = parent10.get_bindings().secondary[14];
-                                if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1219 >= 0) {
-                                    var1229 = hxd.Key.isDown(var1219);
-                                } else {
-                                    var1229 = false;
-                                }
-                            } else {
-                                var1229 = true;
-                            }
-                            if (!var1229) {
-                                var var1233: Int;
-                                var1233 = parent10.get_bindings().third[14];
-                                var var1243: Bool;
-                                if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1233 >= 0) {
-                                    var1243 = hxd.Key.isDown(var1233);
-                                } else {
-                                    var1243 = false;
-                                }
-                                var1244 = var1243;
-                            } else {
-                                var1244 = true;
-                            }
-                        } else {
-                            var1244 = true;
-                        }
-                    } else {
-                        var1244 = false;
-                    }
+                    var var1244: Bool = this.controller.isDown(14);
                     var1253 = var1244 && this.cd.fastCheck.exists(67108864);
                 } else {
                     var1253 = true;
@@ -3108,8 +2352,6 @@ class CollectorPanel extends Process {
                                 cd9.cdList.remove(var1281);
                                 var1281.frames = 0.0;
                                 var1281.cb = null;
-                                var k5: Int;
-                                k5 = var1281.k;
                                 cd9.fastCheck.remove(var1281.k);
                                 break;
                             }
@@ -3119,54 +2361,9 @@ class CollectorPanel extends Process {
                 }
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var var1374: Bool;
-            if (!controller11.manualLock && !controller11.parent.isLocked && (controller11.parent.exclusiveId == null || controller11.parent.exclusiveId == controller11.id) && !(Sys.time() < controller11.parent.suspendTimer)) {
-                var parent11: tool.Controller;
-                parent11 = controller11.parent;
-                if (!parent11.padIsPressed(parent11.get_bindings().padA[21]) && !parent11.padIsPressed(parent11.get_bindings().padB[21]) && !parent11.padIsPressed(parent11.get_bindings().padC[21])) {
-                    var var1335: Int;
-                    var1335 = parent11.get_bindings().primary[21];
-                    var var1345: Bool;
-                    if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1335 >= 0) {
-                        var1345 = hxd.Key.isPressed(var1335);
-                    } else {
-                        var1345 = false;
-                    }
-                    var var1359: Bool;
-                    if (!var1345) {
-                        var var1349: Int;
-                        var1349 = parent11.get_bindings().secondary[21];
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1349 >= 0) {
-                            var1359 = hxd.Key.isPressed(var1349);
-                        } else {
-                            var1359 = false;
-                        }
-                    } else {
-                        var1359 = true;
-                    }
-                    if (!var1359) {
-                        var var1363: Int;
-                        var1363 = parent11.get_bindings().third[21];
-                        var var1373: Bool;
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1363 >= 0) {
-                            var1373 = hxd.Key.isPressed(var1363);
-                        } else {
-                            var1373 = false;
-                        }
-                        var1374 = var1373;
-                    } else {
-                        var1374 = true;
-                    }
-                } else {
-                    var1374 = true;
-                }
-            } else {
-                var1374 = false;
-            }
+            var var1374: Bool = controller11.isPressed(21);
             if (var1374) {
-                var filterEntries2: Bool;
-                filterEntries2 = this.filterEntries;
-                this.filterEntries = !filterEntries2;
+                this.filterEntries = !this.filterEntries;
                 this.metaList.filterEntries(this.filterEntries, null);
                 var var54: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; };
                 var54 = { acts: [14], label: Lang.t.get("Valider", null), cond: null };
@@ -3592,13 +2789,24 @@ class MetaList extends h2d.Flow {
     }
 
     public function select(index: Int, instant: Bool = false, scroll: Bool = true, callback: (Void -> Void) = null): Void {
+        var var16: ListEntry;
+        var var31: ListEntry;
+        var var33: ListEntry;
+        var var36: ListEntry;
+        var var39: ListEntry;
+        var var48: ListEntry;
+        var var55: ListEntry;
+        var var57: ListEntry;
+        var var60: ListEntry;
+        var var356: ListEntry;
+        var var389: ListEntry;
         var prevIndex: Int = this.selIndex;
         this.selIndex = index;
         var var12: ListEntry;
         if (this.entries.length == 0) {
             var12 = null;
         } else {
-            var var16: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            var16 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var12 = var16;
         }
         if (var12 == null || CollectorPanel.ME == null) {
@@ -3611,7 +2819,7 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var95 = null;
         } else {
-            var var31: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            var31 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var95 = var31;
         }
         var95.data.isNew = false;
@@ -3619,7 +2827,7 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var114 = null;
         } else {
-            var var33: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            var33 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var114 = var33;
         }
         var114.newTag.set_visible(false);
@@ -3628,7 +2836,7 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var134 = null;
         } else {
-            var var36: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            var36 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var134 = var36;
         }
         var ptY: Float = this.listFlow.globalToLocal(var134.localToGlobal(null)).y;
@@ -3636,10 +2844,10 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var155 = null;
         } else {
-            var var39: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            var39 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var155 = var39;
         }
-        var var40: h2d.Tile = (CollectorPanel.ME.canInvest(var155.data) ? Assets.ui.getTile("boxSelect", 0, 0.0, 0.0, null) : Assets.ui.getTile("boxSelectRed", 0, 0.0, 0.0, null));
+        var var40: h2d.Tile = (CollectorPanel.ME.canInvest(var155.data) ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
         this.selCursor.tile = var40;
         CollectorPanel.ME.updateItemDesc();
         var selCursor3: h2d.TileGroup.ScaleGrid = this.selCursor;
@@ -3647,7 +2855,7 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var188 = null;
         } else {
-            var var48: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            var48 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var188 = var48;
         }
         selCursor3.set_width(Std.int((var188.get_wid() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
@@ -3656,7 +2864,7 @@ class MetaList extends h2d.Flow {
         if (this.entries.length == 0) {
             var215 = null;
         } else {
-            var var55: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+            var55 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
             var215 = var55;
         }
         selCursor2.set_height(Std.int((var215.get_hei() + 6.0 * Main.ME.pixelScale) / Main.ME.pixelScale));
@@ -3666,7 +2874,7 @@ class MetaList extends h2d.Flow {
             if (this.entries.length == 0) {
                 var246 = null;
             } else {
-                var var57: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+                var57 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                 var246 = var57;
             }
             var var263: Float = newY + ptY + var246.get_hei();
@@ -3675,7 +2883,7 @@ class MetaList extends h2d.Flow {
                 if (this.entries.length == 0) {
                     var278 = null;
                 } else {
-                    var var60: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+                    var60 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                     var278 = var60;
                 }
                 newY = -(ptY + var278.get_hei() - this.listMask.height * 0.75);
@@ -3699,16 +2907,17 @@ class MetaList extends h2d.Flow {
                 var tw2: Tweenie;
                 tw2 = CollectorPanel.ME.tw;
                 var v02: Null<Float>;
-                v02 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var rtGui4510 = "ts_speedCursor";
+                v02 = (cast Data.gui.byId.get(rtGui4510) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v02 == null) {
-                    throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                    throw "Castle - GUI : there is no float value for " + rtGui4510;
                 }
-                
 
-                
-                
 
-                
+
+
+
+
 
                 _tween = tw2.create_(function(): Dynamic { return this.listFlow.y; }, function(_setV: Dynamic) {
         var arg0ListFlow: h2d.Flow = this.listFlow;
@@ -3721,7 +2930,7 @@ class MetaList extends h2d.Flow {
             if (this.entries.length == 0) {
                 var347 = null;
             } else {
-                var var356: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+                var356 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                 var347 = var356;
             }
             var var365: Float = newY + ptY + var347.get_hei();
@@ -3730,23 +2939,24 @@ class MetaList extends h2d.Flow {
                 if (this.entries.length == 0) {
                     var380 = null;
                 } else {
-                    var var389: ListEntry = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
+                    var389 = (this.entries[this.selIndex].visible == false ? null : this.entries[this.selIndex]);
                     var380 = var389;
                 }
                 newY = -(ptY + var380.get_hei() - this.listMask.height);
                 var tw3: Tweenie;
                 tw3 = CollectorPanel.ME.tw;
                 var v03: Null<Float>;
-                v03 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var rtGui6114 = "ts_speedCursor";
+                v03 = (cast Data.gui.byId.get(rtGui6114) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v03 == null) {
-                    throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                    throw "Castle - GUI : there is no float value for " + rtGui6114;
                 }
-                
 
-                
-                
 
-                
+
+
+
+
 
                 _tween = tw3.create_(function(): Dynamic { return this.listFlow.y; }, function(_setV: Dynamic) {
         var arg0ListFlow: h2d.Flow = this.listFlow;
@@ -3759,22 +2969,23 @@ class MetaList extends h2d.Flow {
                     var tw4: Tweenie;
                     tw4 = CollectorPanel.ME.tw;
                     var v04: Null<Float>;
-                    v04 = (cast Data.gui.byId.get("ts_speedCursor") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                    var rtGui6984 = "ts_speedCursor";
+                    v04 = (cast Data.gui.byId.get(rtGui6984) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                     if (v04 == null) {
-                        throw "Castle - GUI : there is no float value for " + "ts_speedCursor";
+                        throw "Castle - GUI : there is no float value for " + rtGui6984;
                     }
-                    
 
-                    
-                    
 
-                    
+
+
+
+
 
                     _tween = tw4.create_(function(): Dynamic { return this.listFlow.y; }, function(_setV: Dynamic) {
         var arg0ListFlow: h2d.Flow = this.listFlow;
         arg0ListFlow.posChanged = true;
         arg0ListFlow.y = cast(_setV, Float);
-    }, null, -ptY, TType.TEaseOut, cast(v04, Float) * 1000.0);
+    }, null, newY, TType.TEaseOut, cast(v04, Float) * 1000.0);
                 }
             }
         }
@@ -3783,10 +2994,10 @@ class MetaList extends h2d.Flow {
         var boxScroller2: UIBox = this.boxScroller;
         var hei2: Int = boxScroller2.hei;
         var var461: Float = boxScroller2.padV * boxScroller2.get_pixelScale();
-        
-        
-        
-        
+
+
+
+
 
         _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;

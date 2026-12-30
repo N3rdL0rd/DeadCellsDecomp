@@ -833,89 +833,15 @@ if (t <= 0.0) {
     }
 
     public override function fixedUpdate(): Void {
-        var var3: Float;
-        var var12: Float;
-        var x2: Float;
-        var y2: Float;
-        var var178: Float;
-        var var186: Float;
-        var var192: Float;
-        var x3: Float;
-        var y3: Float;
-        var var195: Float;
-        var var196: Float;
-        var x4: Float;
-        var y4: Float;
-        var var216: Float;
-        var var226: Float;
-        var var232: Float;
-        var x5: Float;
-        var y5: Float;
-        var var235: Float;
-        var var236: Float;
-        var a: Float;
-        var var285: Float;
-        var var297: Float;
-        var var298: Float;
-        var var304: Float;
-        var var310: Float;
-        var var316: Float;
-        var origin5: tool.FPoint;
-        var var37: Null<Float>;
-        var var43: Null<Float>;
-        var x6: Float;
-        var y6: Float;
-        var var334: Float;
-        var var342: Float;
-        var var348: Float;
-        var x7: Float;
-        var y7: Float;
-        var var351: Float;
-        var var352: Float;
-        var var361: Float;
-        var origin3: tool.FPoint;
-        var targetX2: Null<Float>;
-        var targetY2: Null<Float>;
-        var x8: Float;
-        var y8: Float;
-        var var372: Float;
-        var var382: Float;
-        var var388: Float;
-        var x9: Float;
-        var y9: Float;
-        var var391: Float;
-        var var392: Float;
-        var var400: Float;
-        var r: Float;
-        var sf: Float;
-        var tdt: Float;
         var var63: LevelMap;
         var var446: LevelMap;
         var cx2: Int;
         var var450: Int;
         var yr2: Float;
         var var65: LevelMap;
-        var var71: Bool;
         var var477: LevelMap;
         var var479: Int;
         var var480: Int;
-        var var502: LevelMap;
-        var var522: Bool;
-        var var78: Bool;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var557: Bool;
-        var var571: Bool;
-        var get5: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var var592: Bool;
-        var cdInst3: tool.Cooldown.CdInst;
-        var get3: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
-        var get7: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
-        var get4: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; };
-        var get8: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
-        var propsPower: Dynamic;
-        var var684: Float;
         var typeof2: Type.ValueType;
         var var105: String;
         var var102: Array<Float>;
@@ -925,41 +851,44 @@ if (t <= 0.0) {
         var var741: Float;
         var var757: Float;
         var var772: Float;
-        var var805: Int;
-        var hero2: en.Hero;
-        var var806: Int;
-        var create2: en.mob.S_HeroChicken;
         super.fixedUpdate();
         if (this.dx > 0.0) {
-            if (this.onDirChange != null && this.dir != 1) {
-                this.onDirChange(1);
+            var rpDir = 1;
+            if (this.onDirChange != null && this.dir != rpDir) {
+                this.onDirChange(rpDir);
             }
-            this.dir = 1;
+            this.dir = rpDir;
         }
         if (this.dx < 0.0) {
-            if (this.onDirChange != null && this.dir != -1) {
-                this.onDirChange(-1);
+            var rpDir = -1;
+            if (this.onDirChange != null && this.dir != rpDir) {
+                this.onDirChange(rpDir);
             }
-            this.dir = -1;
+            this.dir = rpDir;
         }
         if (this.useFakePhysics) {
             var var134: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.origin.y, (this.cx + this.xr) * 24.0 - this.origin.x);
-            var3 = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
-            var12 = var134;
+            var var3: Float = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
+            var rpFirst:Float;
+            var rpSecond:Float;
+            rpFirst = var3;
+            rpSecond = rpFirst;
+            var var12 = var134;
             while (var12 < -3.141592653589793) {
                 var12 += 6.283185307179586;
             }
             while (var12 > 3.141592653589793) {
                 var12 -= 6.283185307179586;
             }
-            var var148: Float = var3;
+            rpFirst = var12;
+            var var148: Float = rpSecond;
             while (var148 < -3.141592653589793) {
                 var148 += 6.283185307179586;
             }
             while (var148 > 3.141592653589793) {
                 var148 -= 6.283185307179586;
             }
-            var var154: Float = var12 - var148;
+            var var154: Float = rpFirst - var148;
             while (var154 < -3.141592653589793) {
                 var154 += 6.283185307179586;
             }
@@ -968,180 +897,130 @@ if (t <= 0.0) {
             }
             var var160: Float = (var154 < 0.0 ? -var154 : var154);
             var origin4: tool.FPoint = this.origin;
+            var rpE: Entity = null;
             var var20: Null<Float> = (this.cx + this.xr) * 24.0;
             var var21: Null<Float> = (this.cy + this.yr) * 24.0;
-            if (null != null) {
-                x2 = origin4.x;
-                y2 = origin4.y;
-                var178 = (null.cx + null.xr) * 24.0;
-                var186 = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            var var192: Float;
+            if (rpE != null) {
+                var x2: Float = origin4.x;
+                var y2: Float = origin4.y;
+                var var178: Float = (rpE.cx + rpE.xr) * 24.0;
+                var var186: Float = (rpE.cy + rpE.yr) * 24.0 - rpE.hei * 0.5;
                 var192 = Math.sqrt((var178 - x2) * (var178 - x2) + (var186 - y2) * (var186 - y2));
             } else {
-                x3 = origin4.x;
-                y3 = origin4.y;
-                var195 = cast(var20, Float);
-                var196 = cast(var21, Float);
+                var x3: Float = origin4.x;
+                var y3: Float = origin4.y;
+                var var195: Float = cast(var20, Float);
+                var var196: Float = cast(var21, Float);
                 var192 = Math.sqrt((x3 - var195) * (x3 - var195) + (y3 - var196) * (y3 - var196));
             }
             var var205: Float = var192 * Math.cos(var160);
             var origin2: tool.FPoint = this.origin;
+            var rpE: Entity = null;
             var targetX: Null<Float> = this.target.x;
             var targetY: Null<Float> = this.target.y;
-            if (null != null) {
-                x4 = origin2.x;
-                y4 = origin2.y;
-                var216 = (null.cx + null.xr) * 24.0;
-                var226 = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+            var var232: Float;
+            if (rpE != null) {
+                var x4: Float = origin2.x;
+                var y4: Float = origin2.y;
+                var var216: Float = (rpE.cx + rpE.xr) * 24.0;
+                var var226: Float = (rpE.cy + rpE.yr) * 24.0 - rpE.hei * 0.5;
                 var232 = Math.sqrt((var216 - x4) * (var216 - x4) + (var226 - y4) * (var226 - y4));
             } else {
-                x5 = origin2.x;
-                y5 = origin2.y;
-                var235 = cast(targetX, Float);
-                var236 = cast(targetY, Float);
+                var x5: Float = origin2.x;
+                var y5: Float = origin2.y;
+                var var235: Float = cast(targetX, Float);
+                var var236: Float = cast(targetY, Float);
                 var232 = Math.sqrt((x5 - var235) * (x5 - var235) + (y5 - var236) * (y5 - var236));
             }
             var var244: Float = var205 / var232;
             if ((var244 < 0.0 ? 0.0 : (var244 > 1.0 ? 1.0 : var244)) >= 0.95) {
                 this.disableFakePhysics();
             } else {
-                a = Math.atan2(this.target.y - (this.cy + this.yr) * 24.0, this.target.x - (this.cx + this.xr) * 24.0);
-                var285 = Math.atan2((this.cy + this.yr) * 24.0 - this.origin.y, (this.cx + this.xr) * 24.0 - this.origin.x);
-                var297 = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
-                var298 = var285;
+                var a: Float = Math.atan2(this.target.y - (this.cy + this.yr) * 24.0, this.target.x - (this.cx + this.xr) * 24.0);
+                var var285: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.origin.y, (this.cx + this.xr) * 24.0 - this.origin.x);
+                var var297: Float = Math.atan2(this.target.y - this.origin.y, this.target.x - this.origin.x);
+                var rpSecond = var297;
+                var var298: Float = var285;
                 while (var298 < -3.141592653589793) {
                     var298 += 6.283185307179586;
                 }
                 while (var298 > 3.141592653589793) {
                     var298 -= 6.283185307179586;
                 }
-                var304 = var297;
+                var rpFirst = var298;
+                var var304: Float = rpSecond;
                 while (var304 < -3.141592653589793) {
                     var304 += 6.283185307179586;
                 }
                 while (var304 > 3.141592653589793) {
                     var304 -= 6.283185307179586;
                 }
-                var310 = var298 - var304;
+                var var310: Float = rpFirst - var304;
                 while (var310 < -3.141592653589793) {
                     var310 += 6.283185307179586;
                 }
                 while (var310 > 3.141592653589793) {
                     var310 -= 6.283185307179586;
                 }
-                var316 = (var310 < 0.0 ? -var310 : var310);
-                origin5 = this.origin;
-                var37 = (this.cx + this.xr) * 24.0;
-                var43 = (this.cy + this.yr) * 24.0;
-                if (null != null) {
-                    x6 = origin5.x;
-                    y6 = origin5.y;
-                    var334 = (null.cx + null.xr) * 24.0;
-                    var342 = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+                var var316: Float = (var310 < 0.0 ? -var310 : var310);
+                var origin5: tool.FPoint = this.origin;
+                var rpE: Entity = null;
+                var var37: Null<Float> = (this.cx + this.xr) * 24.0;
+                var var43: Null<Float> = (this.cy + this.yr) * 24.0;
+                var var348: Float;
+                if (rpE != null) {
+                    var x6: Float = origin5.x;
+                    var y6: Float = origin5.y;
+                    var var334: Float = (rpE.cx + rpE.xr) * 24.0;
+                    var var342: Float = (rpE.cy + rpE.yr) * 24.0 - rpE.hei * 0.5;
                     var348 = Math.sqrt((var334 - x6) * (var334 - x6) + (var342 - y6) * (var342 - y6));
                 } else {
-                    x7 = origin5.x;
-                    y7 = origin5.y;
-                    var351 = cast(var37, Float);
-                    var352 = cast(var43, Float);
+                    var x7: Float = origin5.x;
+                    var y7: Float = origin5.y;
+                    var var351: Float = cast(var37, Float);
+                    var var352: Float = cast(var43, Float);
                     var348 = Math.sqrt((x7 - var351) * (x7 - var351) + (y7 - var352) * (y7 - var352));
                 }
-                var361 = var348 * Math.cos(var316);
-                origin3 = this.origin;
-                targetX2 = this.target.x;
-                targetY2 = this.target.y;
-                if (null != null) {
-                    x8 = origin3.x;
-                    y8 = origin3.y;
-                    var372 = (null.cx + null.xr) * 24.0;
-                    var382 = (null.cy + null.yr) * 24.0 - null.hei * 0.5;
+                var var361: Float = var348 * Math.cos(var316);
+                var origin3: tool.FPoint = this.origin;
+                var rpE: Entity = null;
+                var targetX2: Null<Float> = this.target.x;
+                var targetY2: Null<Float> = this.target.y;
+                var var388: Float;
+                if (rpE != null) {
+                    var x8: Float = origin3.x;
+                    var y8: Float = origin3.y;
+                    var var372: Float = (rpE.cx + rpE.xr) * 24.0;
+                    var var382: Float = (rpE.cy + rpE.yr) * 24.0 - rpE.hei * 0.5;
                     var388 = Math.sqrt((var372 - x8) * (var372 - x8) + (var382 - y8) * (var382 - y8));
                 } else {
-                    x9 = origin3.x;
-                    y9 = origin3.y;
-                    var391 = cast(targetX2, Float);
-                    var392 = cast(targetY2, Float);
+                    var x9: Float = origin3.x;
+                    var y9: Float = origin3.y;
+                    var var391: Float = cast(targetX2, Float);
+                    var var392: Float = cast(targetY2, Float);
                     var388 = Math.sqrt((x9 - var391) * (x9 - var391) + (y9 - var392) * (y9 - var392));
                 }
-                var400 = var361 / var388;
-                r = (var400 < 0.0 ? 0.0 : (var400 > 1.0 ? 1.0 : var400));
-                sf = 1.0;
+                var var400: Float = var361 / var388;
+                var r: Float = (var400 < 0.0 ? 0.0 : (var400 > 1.0 ? 1.0 : var400));
+                var sf: Float = 1.0;
                 if (this.target.y < this.origin.y - 48.0) {
                     sf *= 0.55 + 0.45 * Math.sin(3.141592653589793 * (0.5 + 0.5 * r));
                 }
-                tdt = (this.affects[24].length > 0 ? 0.05 : 1.0);
+                var tdt: Float = (this.affects[24].length > 0 ? 0.05 : 1.0);
                 this.dx = Math.cos(a) * this.baseSpd * sf * tdt;
                 this.dy = (Math.sin(a) * this.baseSpd * sf - this.curvePow * 0.6) * tdt;
                 this.curvePow *= Math.pow((r <= 0.7 ? 0.92 : 0.82), tdt);
             }
         } else {
-            if (this._level != null) {
-                if (this._level == null) {
-                    var63 = null;
-                } else {
-                    var63 = this._level.map;
-                }
-                if (var63 != null) {
-                    if (this._level == null) {
-                        var446 = null;
-                    } else {
-                        var446 = this._level.map;
-                    }
-                    cx2 = this.cx;
-                    var450 = this.cy + 1;
-                    if (var446.hasColl(cx2, var450)) {
-                        yr2 = this.yr;
-                        if (this._level == null) {
-                            var65 = null;
-                        } else {
-                            var65 = this._level.map;
-                        }
-                        var3 = var65.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= var3 && this.dy == 0.0) {
-                            var71 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var477 = null;
-                                } else {
-                                    var477 = this._level.map;
-                                }
-                                var479 = this.cx;
-                                var480 = this.cy;
-                                var71 = var479 >= 0 && var479 < var477.wid && var480 >= 0 && var480 < var477.hei && var477.collisions[var479 + var480 * var477.wid] & 512 != 0;
-                            } else {
-                                var71 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var477 = null;
-                            } else {
-                                var477 = this._level.map;
-                            }
-                            var479 = this.cx;
-                            var480 = this.cy;
-                            var71 = var479 >= 0 && var479 < var477.wid && var480 >= 0 && var480 < var477.hei && var477.collisions[var479 + var480 * var477.wid] & 512 != 0;
-                        } else {
-                            var71 = false;
-                        }
-                    }
-                } else {
-                    var71 = false;
-                }
-            } else {
-                var71 = false;
-            }
+            var var71: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (var71) {
                 this.dx *= this.frict;
             }
         }
+        var var522: Bool;
         if (!this.cd.fastCheck.exists(367001600) && !this.useFakePhysics) {
-            if (this._level == null) {
-                var502 = null;
-            } else {
-                var502 = this._level.map;
-            }
+            var var502: LevelMap = (this._level == null ? null : this._level.map);
             var cx3: Int = this.cx;
             var cy2: Int = this.cy;
             var522 = var502.hasColl(cx3, cy2);
@@ -1152,70 +1031,18 @@ if (t <= 0.0) {
             super.destroy();
         }
         this.onFixedUpdate();
+        var var557: Bool;
         if (this.isAboutToExplode()) {
-            var cd2: tool.Cooldown = this.cd;
-            var var535: Float = 0.1 * this.cd.baseFps;
-            if (cd2.fastCheck.exists(975175680)) {
-                var78 = true;
-            } else {
-                var12 = Math.ffloor(var535 * 1000.0);
-                var12 /= 1000.0;
-                get2 = cd2.fastCheck.get(975175680);
-                if (get2 == null || !(var12 < get2.frames) || !false) {
-                    if (var12 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var12;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(975175680, var12);
-                            cd2.fastCheck.set(975175680, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var78 = false;
-            }
-            var557 = !var78;
+            var557 = !this.cd._hasSetF(975175680, 0.1 * this.cd.baseFps, false);
         } else {
             var557 = false;
         }
         if (var557) {
             super.colorBlink(cast(this.color, Int), null, null);
         }
+        var var592: Bool;
         if (this.isAboutToExplode()) {
-            var cd3: tool.Cooldown = this.cd;
-            var var567: Float = 99999.0 * this.cd.baseFps;
-            if (cd3.fastCheck.exists(977272832)) {
-                var571 = true;
-            } else {
-                var12 = Math.ffloor(var567 * 1000.0);
-                var12 /= 1000.0;
-                get5 = cd3.fastCheck.get(977272832);
-                if (get5 == null || !(var12 < get5.frames) || !false) {
-                    if (var12 <= 0.0 && get5 != null) {
-                        if (get5 != null) {
-                            cd3.cdList.remove(get5);
-                            get5.frames = 0.0;
-                            cd3.fastCheck.remove(get5.k);
-                        }
-                    } else {
-                        if (get5 != null) {
-                            get5.frames = var12;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(977272832, var12);
-                            cd3.fastCheck.set(977272832, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var571 = false;
-            }
-            var592 = !var571;
+            var592 = !this.cd._hasSetF(977272832, 99999.0 * this.cd.baseFps, false);
         } else {
             var592 = false;
         }
@@ -1223,133 +1050,96 @@ if (t <= 0.0) {
             this.onAboutToExplode();
         }
         if (this.canTrigger() && !this.cd.fastCheck.exists(369098752) && this.canTrigger() && !this.destroyed && !this.cd.fastCheck.exists(973078528)) {
-            var cd4: tool.Cooldown = this.cd;
-            var var613: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0);
-            var12 = 1000.0;
-            var var614: Float = var613 / 1000.0;
-            var get6: tool.Cooldown.CdInst = cd4.fastCheck.get(973078528);
-            if (get6 == null || !(var614 < get6.frames) || !false) {
-                if (var614 <= 0.0 && get6 != null) {
-                    if (get6 != null) {
-                        cd4.cdList.remove(get6);
-                        get6.frames = 0.0;
-                        cd4.fastCheck.remove(get6.k);
-                    }
-                } else {
-                    if (get6 != null) {
-                        get6.frames = var614;
-                    } else {
-                        cdInst3 = new tool.Cooldown.CdInst(973078528, var614);
-                        cd4.fastCheck.set(973078528, cdInst3);
-                        cd4.cdList.push(cdInst3);
-                    }
-                }
-            }
+            this.cd._setF(973078528, 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
+            var self = this;
             if (super.hasReceivedAffix("OilDeploy")) {
-                get3 = Data.affix.byId.get("OilDeploy");
+                var get3: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; } = Data.affix.byId.get("OilDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get3.props.radius, Float)), (inf, var2) -> {
-        if (this.sightCheckCase(inf, var2, false, null)) {
-            this._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
+        if (self.sightCheckCase(inf, var2, (null:Null<Int>))) {
+            self._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
             }
             if (super.hasReceivedAffix("PoisonDeploy")) {
-                get7 = Data.affix.byId.get("PoisonDeploy");
+                var get7: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; } = Data.affix.byId.get("PoisonDeploy");
                 Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get7.props.radius, Float)), (inf, var2) -> {
-        if (this.sightCheckCase(inf, var2, false, null)) {
-            var var10: pr.Level = this._level;
+        if (self.sightCheckCase(inf, var2, (null:Null<Int>))) {
+            var var10: pr.Level = self._level;
             var var25: Float = 0.7 + Math.random() * 0.5;
-            var var34: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-            var10.addAreaAffectS(inf, var2, var25 * cast(get7.props.aoeDuration, Float), 90, cast(get7.props.duration, Float), Const.scaleHeroValueToTier(get7.props.dps, Std.int(var34)) * this.dmgMul, null);
+            var var34: Float = (self.brutalityTier + self.survivalTier + self.tacticTier) / 3.0;
+            var10.addAreaAffectS(inf, var2, var25 * cast(get7.props.aoeDuration, Float), 90, cast(get7.props.duration, Float), Const.scaleHeroValueToTier(get7.props.dps, Std.int(var34)) * self.dmgMul, null);
         }
         return;
     });
             }
             if (super.hasReceivedAffix("MiracleOfLife") && Math.random() < cast((cast Data.affix.byId.get("MiracleOfLife") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct, Float)) {
-                get4 = Data.mob.byId.get("S_HeroChicken");
-                get8 = Data.affix.byId.get("MiracleOfLife");
-                propsPower = get8.props.power;
+                var get4: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get("S_HeroChicken");
+                var get8: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; } = Data.affix.byId.get("MiracleOfLife");
+                var propsPower: Dynamic = get8.props.power;
+                var trR0_var2: libs.Rand = null;
+                var trR0_var3: Bool = false;
+                var var684: Float;
                 if (propsPower == null) {
                     var684 = 0.0;
                 } else {
-                    typeof2 = Type.typeof(propsPower);
-                    switch (typeof2) {
+                    var trR0_typeof2: Type.ValueType = Type.typeof(propsPower);
+                    switch (trR0_typeof2) {
                         case TInt, TFloat:
                             var684 = cast(propsPower, Float);
                         case TBool:
                             var684 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var99):
-                            if (var99 != hl.types.ArrayBase) {
-                                if (var99 != String) {
-                                    var684 = 0.0;
+                        case TClass(Array):
+                            var trR0_var15: Array<Float> = propsPower;
+                            if (trR0_var15.length == 1) {
+                                if (trR0_var3 || Cdb.NO_RANDOM) {
+                                    var684 = trR0_var15[0];
                                 } else {
-                                    if (propsPower == null) {
-                                        var105 = null;
+                                    var trR0_var41: Float = trR0_var15[0];
+                                    var trR0_var19: Float;
+                                    if (trR0_var2 == null) {
+                                        trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var105 = Std.string(propsPower);
+                                        var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
+                                        trR0_var2.seed = trR0_var51;
+                                        trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var684 = cast(Std.parseInt("0x" + var105.substr(1, 999)), Int);
+                                    var trR0_var63: Float = trR0_var41 * trR0_var19;
+                                    var684 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
                                 }
                             } else {
-                                var102 = propsPower;
-                                if (var102.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var702 = var102[0];
-                                        if (null == null) {
-                                            var12 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var715 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var715;
-                                            var12 = 0.9 + ((Std.int(var715) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var728 = var702 * var12;
-                                        if (Type.typeof(var102[0]) == Type.ValueType.TInt) {
-                                            var741 = Std.int((var728 > 0.0 ? var728 + 0.5 : (var728 < 0.0 ? var728 - 0.5 : 0.0)));
-                                        } else {
-                                            var741 = var728;
-                                        }
-                                        var684 = var741;
-                                    } else {
-                                        var684 = var102[0];
-                                    }
+                                if (trR0_var3) {
+                                    var684 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        var684 = (var102[0] + var102[1]) * 0.5;
+                                    if (trR0_var2 == null) {
+                                        var trR0_var94: Float = trR0_var15[0];
+                                        var trR0_var100: Float = trR0_var15[1];
+                                        var684 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
                                     } else {
-                                        if (null == null) {
-                                            var757 = var102[0];
-                                            var684 = var757 + Math.random() * (var102[1] - var757);
-                                        } else {
-                                            var772 = var102[0];
-                                            var12 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var12;
-                                            var684 = var772 + ((Std.int(var12) & 1073741823) : Int) % 10007 / 10007.0 * (var102[1] - var772);
-                                        }
+                                        var trR0_var110: Float = trR0_var15[0];
+                                        var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
+                                        trR0_var2.seed = trR0_var118;
+                                        var684 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
                                     }
                                 }
                             }
+                        case TClass(String):
+                            var684 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                         default:
                             var684 = 0.0;
                     }
                 }
-                var805 = Std.int((var684 > 0.0 ? var684 + 0.5 : (var684 < 0.0 ? var684 - 0.5 : 0.0)));
-                hero2 = pr.Game.ME.hero;
-                var806 = 0;
-                while (var806 < var805) {
-                    var806++;
-                    create2 = (cast en.Mob.create(get4.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
+                var var805: Int = Std.int((var684 > 0.0 ? var684 + 0.5 : (var684 < 0.0 ? var684 - 0.5 : 0.0)));
+                var hero2: en.Hero = pr.Game.ME.hero;
+            for (rpI in 0...var805) {
+                    var create2: en.mob.S_HeroChicken = (cast en.Mob.create(get4.id, this._level, this.cx, this.cy, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0)) : en.mob.S_HeroChicken);
                     hero2.addSideKick(create2);
                     create2.set_team(hero2._team);
                     create2.parent = hero2;
                     create2.dx = 0.2 * hero2.dir;
-                    var12 = 0.4 + Math.random() * 0.4;
-                    var12 *= Std.random(2) * 2 - 1;
-                    create2.bump(var12, -(0.5 + Math.random() * 0.30000000000000004), null);
-                    var12 = cast(get8.props.duration, Float);
-                    var12 *= 0.9 + Math.random() * 0.09999999999999998;
-                    create2.setDurationS(var12);
+                    create2.bump((0.4 + Math.random() * 0.4) * (Std.random(2) * 2 - 1), -(0.5 + Math.random() * 0.30000000000000004), null);
+                    create2.setDurationS(cast(get8.props.duration, Float) * (0.9 + Math.random() * 0.09999999999999998));
                 }
             }
             if (this.explodeSound != null) {
@@ -1357,7 +1147,7 @@ if (t <= 0.0) {
             }
             super.destroy();
         }
-        if (this.color != null && !this.cd.fastCheck.exists(364904448)) {
+        if ((this.color != null : Bool) && !this.cd.fastCheck.exists(364904448)) {
             this._level.fx.tailLine(this, cast(this.color, Int), 0.8, 1.0, cast 1, this.offTailX, this.offTailY);
         }
     }

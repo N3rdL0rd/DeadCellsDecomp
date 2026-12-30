@@ -52,6 +52,7 @@ class PerkSelect extends Process {
     public function new(hero: en.Hero, source: Entity) {
         this.onClose = null;
         this.cpBaseX = Math.NaN;
+        var view = this;
         super(Main.ME);
         this.hero = hero;
         this.source = source;
@@ -74,24 +75,14 @@ class PerkSelect extends Process {
         if (var23 == 0) {
             this.title.set_text(Lang.t.get("NOMBRE MAXIMUM DE MUTATIONS ATTEINT", null));
         } else {
-            var title2: Text = this.title;
-            var23 = this.getMaxPerksHere();
-            var23 -= this.hero.inventory.countItemGroup(12);
-            var var166: String;
-            if (var23 > 1) {
-                var langT: GetText;
-                langT = Lang.t;
-                var23 = this.getMaxPerksHere();
-                var23 -= this.hero.inventory.countItemGroup(12);
-                var166 = langT.get("CHOISISSEZ ::n:: MUTATIONS", { _n: var23 });
-            } else {
-                var166 = Lang.t.get("CHOISISSEZ 1 MUTATION", null);
-            }
-            title2.set_text(var166);
+            this.title.set_text(this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) > 1
+            ? Lang.t.get("CHOISISSEZ ::n:: MUTATIONS", { _n: this.getMaxPerksHere() - this.hero.inventory.countItemGroup(12) })
+            : Lang.t.get("CHOISISSEZ 1 MUTATION", null));
         }
         this.title.set_textAlign(h2d.Align.MultilineCenter);
-        var fbMain2: FlowBox = this.fbMain;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth0: Null<Bool> = null;
+        var fbMain2: h2d.Object<Dynamic> = this.fbMain;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fbMain2 != null) {
             fbMain2.addChild(hSprite);
         }
@@ -100,17 +91,16 @@ class PerkSelect extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
         this.line.alpha = 0.2;
-        var var56: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(3);
-        var56[0] = cast { acts: [22, 23], label: Lang.t.get("Changer de catégorie", null), cond: (null : (Void -> Bool)) };
-        var56[1] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
-        var56[2] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var56));
+        var controls: Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = [
+        cast { acts: [22, 23], label: Lang.t.get("Changer de catégorie", null), cond: (null : (Void -> Bool)) },
+        cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) },
+        cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }];
+        super.createControlLabel(controls);
         this.fCount = new h2d.Flow(null);
         this.fCount.set_horizontalAlign(h2d.FlowAlign.Right);
         this.root.addChildAt(this.fCount, 1);
@@ -124,14 +114,15 @@ class PerkSelect extends Process {
         this.perkMask.addChild(this.boxScroller);
         var var77: Null<Float> = 0.5;
         var var78: Null<Float> = 0.5;
-        var perkMask3: h2d.Mask = this.perkMask;
+        var zzSmooth1: Null<Bool> = null;
+        var perkMask3: h2d.Object<Dynamic> = this.perkMask;
         if (var78 == null) {
             var78 = 0.0;
         }
         if (var77 == null) {
             var77 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
+        var hSprite3: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
         if (perkMask3 != null) {
             perkMask3.addChild(hSprite3);
         }
@@ -140,237 +131,105 @@ class PerkSelect extends Process {
         pivot3.centerFactorY = cast(var78, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite3.smooth = zzSmooth1;
         }
         this.sliderScroller = hSprite3;
         this.perkInter = new h2d.Interactive(0.0, 0.0, this.perkMask, null);
         this.perkInter.onWheel = function(e: hxd.Event) {
-        var var39: Bool;
-        var var14: HSprite;
-        var pivot2: Float;
-        var var53: UIBox;
-        var var18: Float;
-        var var66: Float;
-        var var73: h2d.Flow;
-        var var77: Float;
-        var hSprite2: Float;
-        var var85: h2d.Flow;
-        var var89: Float;
-        var var93: Float;
-        var var96: Float;
-        var var98: h2d.Flow;
-        var var102: Float;
-        var var110: h2d.Flow;
-        var var111: Int;
-        var var114: Int;
-        var var24: Tweenie;
-        var var119: Float;
-        var var120: UIBox;
-        var var121: Int;
-        var var126: Float;
-        var var26: (Void -> Dynamic);
-        var var127: (Void -> Float);
-        var var27: ((Dynamic) -> Void);
-        var var28: ((Float) -> Void);
-        var _tween: Tween;
-        if (this.controller != null) {
-            var arg0Controller: tool.Controller.ControllerAccess = this.controller;
-            var39 = arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer;
-        } else {
-            var39 = true;
-        }
-        if (var39) {
-            return;
-        }
-        if (e.wheelDelta > 0.0) {
-            var perkFlowY: Float = this.perkFlow.y;
-            if (!(-this.perkFlow.get_outerHeight() + this.perkMask.height < perkFlowY)) {
-                if (e.wheelDelta < 1.0 && this.perkFlow.y < 0.0) {
-                    var14 = this.sliderScroller;
-                    pivot2 = this.boxScroller.y;
-                    var53 = this.boxScroller;
-                    var18 = var53.hei + Std.int(var53.padV * var53.get_pixelScale()) * 2;
-                    var66 = this.perkFlow.y / (this.perkFlow.get_outerHeight() - this.perkMask.height);
-                    var14.posChanged = true;
-                    var14.y = pivot2 + var18 * -var66;
-                    if (e.wheelDelta > 0.0) {
-                        var73 = this.perkFlow;
-                        var77 = this.get_pixelScale() * 20.0;
-                        hSprite2 = var73.y - Std.int(var77);
-                        var73.posChanged = true;
-                        var73.y = hSprite2;
-                    } else {
-                        if (e.wheelDelta < 1.0) {
-                            var85 = this.perkFlow;
-                            var89 = this.get_pixelScale() * 20.0;
-                            var93 = var85.y + Std.int(var89);
-                            var85.posChanged = true;
-                            var85.y = var93;
-                        }
-                    }
-                    var96 = this.perkFlow.y;
-                    if (var96 > 0.0) {
-                        var98 = this.perkFlow;
-                        var98.posChanged = true;
-                        var98.y = 0.0;
-                    }
-                    var102 = this.perkFlow.y;
-                    if (var102 < -this.perkFlow.get_outerHeight() + this.perkMask.height) {
-                        var110 = this.perkFlow;
-                        var111 = this.perkFlow.get_outerHeight();
-                        var114 = this.perkMask.height;
-                        var110.posChanged = true;
-                        var110.y = -var111 + var114;
-                    }
-                    var24 = this.tw;
-                    var119 = this.boxScroller.y;
-                    var120 = this.boxScroller;
-                    var121 = var120.hei;
-                    var126 = var120.padV * var120.get_pixelScale();
-                    var26 = () -> this.sliderScroller.y;
-                    if (var26 == null) {
-                        var127 = null;
-                    } else {
-                        var127 = (__anon_6276).bind(var26);
-                    }
-                    var27 = function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
-        arg0SliderScroller.y = cast(_setV, Float);
-        };
-                    var28 = var27;
-                    _tween = Tweenie.inlineL357(var24, var127, var28, null, var119 + (var121 + Std.int(var126) * 2) * -(this.perkFlow.y / (this.perkFlow.get_outerHeight() - this.perkMask.height)), 200.0);
-                }
+            var var39: Bool;
+            var var14: HSprite;
+            var pivot2: Float;
+            var var53: UIBox;
+            var var18: Float;
+            var var66: Float;
+            var var73: h2d.Flow;
+            var var77: Float;
+            var hSprite2: Float;
+            var var85: h2d.Flow;
+            var var89: Float;
+            var var93: Float;
+            var var96: Float;
+            var var98: h2d.Flow;
+            var var102: Float;
+            var var110: h2d.Flow;
+            var var111: Int;
+            var var114: Int;
+            var var24: Tweenie;
+            var var119: Float;
+            var var120: UIBox;
+            var var121: Int;
+            var var126: Float;
+            var var26: (Void -> Dynamic);
+            var var127: (Void -> Float);
+            var var27: ((Dynamic) -> Void);
+            var var28: ((Float) -> Void);
+            var _tween: Tween;
+            if (view.controller != null) {
+                var arg0Controller: tool.Controller.ControllerAccess = view.controller;
+                var39 = arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer;
             } else {
-                var14 = this.sliderScroller;
-                pivot2 = this.boxScroller.y;
-                var53 = this.boxScroller;
-                var18 = var53.hei + Std.int(var53.padV * var53.get_pixelScale()) * 2;
-                var66 = this.perkFlow.y / (this.perkFlow.get_outerHeight() - this.perkMask.height);
-                var14.posChanged = true;
-                var14.y = pivot2 + var18 * -var66;
-                if (e.wheelDelta > 0.0) {
-                    var73 = this.perkFlow;
-                    var77 = this.get_pixelScale() * 20.0;
-                    hSprite2 = var73.y - Std.int(var77);
-                    var73.posChanged = true;
-                    var73.y = hSprite2;
-                } else {
-                    if (e.wheelDelta < 1.0) {
-                        var85 = this.perkFlow;
-                        var89 = this.get_pixelScale() * 20.0;
-                        var93 = var85.y + Std.int(var89);
-                        var85.posChanged = true;
-                        var85.y = var93;
-                    }
-                }
-                var96 = this.perkFlow.y;
-                if (var96 > 0.0) {
-                    var98 = this.perkFlow;
-                    var98.posChanged = true;
-                    var98.y = 0.0;
-                }
-                var102 = this.perkFlow.y;
-                if (var102 < -this.perkFlow.get_outerHeight() + this.perkMask.height) {
-                    var110 = this.perkFlow;
-                    var111 = this.perkFlow.get_outerHeight();
-                    var114 = this.perkMask.height;
-                    var110.posChanged = true;
-                    var110.y = -var111 + var114;
-                }
-                var24 = this.tw;
-                var119 = this.boxScroller.y;
-                var120 = this.boxScroller;
-                var121 = var120.hei;
-                var126 = var120.padV * var120.get_pixelScale();
-                var26 = () -> this.sliderScroller.y;
-                if (var26 == null) {
-                    var127 = null;
-                } else {
-                    var127 = (__anon_6276).bind(var26);
-                }
-                var27 = function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
-        arg0SliderScroller.y = cast(_setV, Float);
-        };
-                var28 = var27;
-                _tween = Tweenie.inlineL357(var24, var127, var28, null, var119 + (var121 + Std.int(var126) * 2) * -(this.perkFlow.y / (this.perkFlow.get_outerHeight() - this.perkMask.height)), 200.0);
+                var39 = true;
             }
-        } else {
-            if (e.wheelDelta < 1.0 && this.perkFlow.y < 0.0) {
-                var14 = this.sliderScroller;
-                pivot2 = this.boxScroller.y;
-                var53 = this.boxScroller;
-                var18 = var53.hei + Std.int(var53.padV * var53.get_pixelScale()) * 2;
-                var66 = this.perkFlow.y / (this.perkFlow.get_outerHeight() - this.perkMask.height);
-                var14.posChanged = true;
-                var14.y = pivot2 + var18 * -var66;
-                if (e.wheelDelta > 0.0) {
-                    var73 = this.perkFlow;
-                    var77 = this.get_pixelScale() * 20.0;
-                    hSprite2 = var73.y - Std.int(var77);
-                    var73.posChanged = true;
-                    var73.y = hSprite2;
-                } else {
-                    if (e.wheelDelta < 1.0) {
-                        var85 = this.perkFlow;
-                        var89 = this.get_pixelScale() * 20.0;
-                        var93 = var85.y + Std.int(var89);
-                        var85.posChanged = true;
-                        var85.y = var93;
-                    }
-                }
-                var96 = this.perkFlow.y;
-                if (var96 > 0.0) {
-                    var98 = this.perkFlow;
-                    var98.posChanged = true;
-                    var98.y = 0.0;
-                }
-                var102 = this.perkFlow.y;
-                if (var102 < -this.perkFlow.get_outerHeight() + this.perkMask.height) {
-                    var110 = this.perkFlow;
-                    var111 = this.perkFlow.get_outerHeight();
-                    var114 = this.perkMask.height;
-                    var110.posChanged = true;
-                    var110.y = -var111 + var114;
-                }
-                var24 = this.tw;
-                var119 = this.boxScroller.y;
-                var120 = this.boxScroller;
-                var121 = var120.hei;
-                var126 = var120.padV * var120.get_pixelScale();
-                var26 = () -> this.sliderScroller.y;
-                if (var26 == null) {
-                    var127 = null;
-                } else {
-                    var127 = () -> cast(var26(), Float);
-                }
-                var27 = function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
-        arg0SliderScroller.y = cast(_setV, Float);
-        };
-                var28 = var27;
-                _tween = Tweenie.inlineL357(var24, var127, var28, null, var119 + (var121 + Std.int(var126) * 2) * -(this.perkFlow.y / (this.perkFlow.get_outerHeight() - this.perkMask.height)), 200.0);
+            if (var39) {
+                return;
             }
-        }
-    };
+            if (e.wheelDelta > 0.0 && view.perkFlow.y > -view.perkFlow.get_outerHeight() + view.perkMask.height || e.wheelDelta < 1.0 && view.perkFlow.y < 0.0) {
+                var slider = view.sliderScroller;
+                var top = view.boxScroller.y;
+                var box = view.boxScroller;
+                var extent: Float = box.hei + Std.int(box.padV * box.get_pixelScale()) * 2;
+                var position = top + extent * -(view.perkFlow.y / (view.perkFlow.get_outerHeight() - view.perkMask.height));
+                slider.posChanged = true;
+                slider.y = position;
+                if (e.wheelDelta > 0.0) {
+                    var f = view.perkFlow;
+                    var step = view.get_pixelScale() * 20.0;
+                    var nextY = f.y - Std.int(step);
+                    f.posChanged = true;
+                    f.y = nextY;
+                } else if (e.wheelDelta < 1.0) {
+                    var f = view.perkFlow;
+                    var step = view.get_pixelScale() * 20.0;
+                    var nextY = f.y + Std.int(step);
+                    f.posChanged = true;
+                    f.y = nextY;
+                }
+                if (view.perkFlow.y > 0.0) {
+                    var f = view.perkFlow;
+                    f.posChanged = true;
+                    f.y = 0.0;
+                }
+                if (view.perkFlow.y < -view.perkFlow.get_outerHeight() + view.perkMask.height) {
+                    var f = view.perkFlow;
+                    var clampY: Float = -view.perkFlow.get_outerHeight() + view.perkMask.height;
+                    f.posChanged = true;
+                    f.y = clampY;
+                }
+                var manager = view.tw;
+                var from = view.boxScroller.y;
+                var bounds = view.boxScroller;
+                var base = bounds.hei;
+                var padding = bounds.padV * bounds.get_pixelScale();
+                var tween = manager.create_(function(): Dynamic { return view.sliderScroller.y; }, function(_setV: Dynamic) {
+                    var marker = view.sliderScroller;
+                    marker.posChanged = true;
+                    marker.y = cast(_setV, Float);
+                }, null, from + (base + Std.int(padding) * 2) * -(view.perkFlow.y / (view.perkFlow.get_outerHeight() - view.perkMask.height)), null, 200.0);
+            }
+        };
         this.perkFlow = new h2d.Flow(this.perkMask);
         this.perkFlow.set_isVertical(true);
         this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, this.perkFlow);
         this.perkFlow.getProperties(this.selection).set_isAbsolute(true);
         var var271: Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }> = ([] : Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }>);
         for (var95 in (cast (cast (Data.item.all)) : Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }>)) {
-            if (var95.group == 12 && this.isVisible(var95.id) && var95.droppable) {
+            if (var95.group == 12 && view.isVisible(var95.id) && var95.droppable) {
                 var271.push(var95);
             }
         }
         var perkItems: Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }> = var271;
-        var var97: ((Dynamic, Dynamic) -> Int) = (__anon_37307 == null ? null : __anon_37307);
-        perkItems.sort(var97);
+        perkItems.sort(__anon_37307);
         this.perks = ([] : Array<{ var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; }>);
         var texts: Array<Text> = ([] : Array<Text>);
         var lines: Array<HSprite> = ([] : Array<HSprite>);
@@ -392,9 +251,9 @@ class PerkSelect extends Process {
                         }
                     }
                 }
-                var perkFlow6: h2d.Flow;
-                perkFlow6 = this.perkFlow;
-                l = new HSprite(Assets.ui, "walterWhite");
+                var zzSmooth2: Null<Bool> = null;
+                var perkFlow6: h2d.Object<Dynamic> = this.perkFlow;
+                l = new HSprite(Assets.ui, "walterWhite", 0);
                 if (perkFlow6 != null) {
                     perkFlow6.addChild(l);
                 }
@@ -404,14 +263,14 @@ class PerkSelect extends Process {
                 lPivot.centerFactorY = 0.0;
                 lPivot.usingFactor = true;
                 lPivot.isUndefined = false;
-                var zzSmooth2: Null<Bool> = null;
                 if (zzSmooth2 != null) {
                     l.smooth = zzSmooth2;
                 }
                 var v02: Null<Float>;
-                v02 = (cast Data.gui.byId.get("co_alphaLine") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                var rpGuiKey = "co_alphaLine";
+                v02 = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
                 if (v02 == null) {
-                    throw "Castle - GUI : there is no float value for " + "co_alphaLine";
+                    throw "Castle - GUI : there is no float value for " + rpGuiKey;
                 }
                 l.alpha = cast(v02, Float);
                 lines.push(l);
@@ -436,75 +295,54 @@ class PerkSelect extends Process {
             }
         }
         this.perkFlow.onBeforeReflow = () -> {
-        this.perkFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        var var28: Int = 0;
-        while (true) {
-            var length2: Int = texts.length;
-            if (var28 >= length2) {
-                break;
+            view.perkFlow.set_verticalSpacing(Std.int(view.get_pixelScale() * 2.0));
+            var var28: Int = 0;
+            while (var28 < texts.length) {
+                var t: Text = texts[var28];
+                var28++;
+                t.onResize();
+                var var31: PerkSelect = view;
+                var pixelScale2: Float = var31.get_pixelScale();
+                var var9: Int = Std.int(pixelScale2 * 5.0);
+                var var35: PerkSelect = view;
+                var35.perkFlow.getProperties(t).paddingLeft = var9;
             }
-            var t: Text = texts[var28];
-            var28++;
-            t.onResize();
-            var var31: PerkSelect = this;
-            var pixelScale: (Void -> Float) = var31.get_pixelScale;
-            var pixelScale2: Float = var31.get_pixelScale();
-            var var9: Int = Std.int(pixelScale2 * 5.0);
-            var var35: PerkSelect = this;
-            var perkFlow2: h2d.Flow = var35.perkFlow;
-            var35.perkFlow.getProperties(t).paddingLeft = var9;
-        }
-        var var36: Int = 0;
-        while (true) {
-            var length3: Int = lines.length;
-            if (var36 >= length3) {
-                break;
+            var var36: Int = 0;
+            while (var36 < lines.length) {
+                var l: HSprite = lines[var36];
+                var36++;
+                var var43: PerkSelect = view;
+                var perkMaskWidth: Int = var43.perkMask.width;
+                var var45: PerkSelect = view;
+                var pixelScale4: Float = var45.get_pixelScale();
+                var var51: Float = perkMaskWidth - Std.int(pixelScale4 * 6.0);
+                l.posChanged = true;
+                l.scaleX = var51;
+                var pivot2: PerkSelect = view;
+                var pixelScale6: Float = pivot2.get_pixelScale();
+                l.posChanged = true;
+                l.scaleY = pixelScale6;
+                var var56: PerkSelect = view;
+                var pixelScale8: Float = var56.get_pixelScale();
+                var var61: Int = Std.int(pixelScale8 * 3.0);
+                var var62: PerkSelect = view;
+                var properties2: h2d.Flow.FlowProperties = var62.perkFlow.getProperties(l);
+                properties2.paddingLeft = var61;
+                var var65: PerkSelect = view;
+                var pixelScale10: Float = var65.get_pixelScale();
+                var var69: Int = Std.int(pixelScale10 * 3.0);
+                view.perkFlow.getProperties(l).paddingBottom = view.perkFlow.getProperties(l).paddingTop = var69;
             }
-            var l: HSprite = lines[var36];
-            var36++;
-            var var43: PerkSelect = this;
-            var perkMask2: h2d.Mask = var43.perkMask;
-            var perkMaskWidth: Int = var43.perkMask.width;
-            var var45: PerkSelect = this;
-            var pixelScale3: (Void -> Float) = var45.get_pixelScale;
-            var pixelScale4: Float = var45.get_pixelScale();
-            var var51: Float = perkMaskWidth - Std.int(pixelScale4 * 6.0);
-            l.posChanged = true;
-            l.scaleX = var51;
-            var pivot2: PerkSelect = this;
-            var pixelScale5: (Void -> Float) = pivot2.get_pixelScale;
-            var pixelScale6: Float = pivot2.get_pixelScale();
-            l.posChanged = true;
-            l.scaleY = pixelScale6;
-            var var56: PerkSelect = this;
-            var pixelScale7: (Void -> Float) = var56.get_pixelScale;
-            var pixelScale8: Float = var56.get_pixelScale();
-            var var61: Int = Std.int(pixelScale8 * 3.0);
-            var var62: PerkSelect = this;
-            var perkFlow3: h2d.Flow = var62.perkFlow;
-            var properties2: h2d.Flow.FlowProperties = var62.perkFlow.getProperties(l);
-            properties2.paddingLeft = var61;
-            var var65: PerkSelect = this;
-            var pixelScale9: (Void -> Float) = var65.get_pixelScale;
-            var pixelScale10: Float = var65.get_pixelScale();
-            var var69: Int = Std.int(pixelScale10 * 3.0);
-            var var70: PerkSelect = this;
-            var perkFlow4: h2d.Flow = var70.perkFlow;
-            var properties3: h2d.Flow.FlowProperties = var70.perkFlow.getProperties(l);
-            var var73: PerkSelect = this;
-            var perkFlow5: h2d.Flow = var73.perkFlow;
-            var properties: h2d.Flow.FlowProperties = var73.perkFlow.getProperties(l);
-            properties.paddingTop = var69;
-            properties3.paddingBottom = var69;
-        }
-        for (p in this.perks) {
-            p.fb.reflow();
-        }
-        return;
-    };
+            for (p in view.perks) {
+                p.fb.reflow();
+            }
+            return;
+        };
         var var370: Null<Int> = 0;
         var var372: Null<Float> = cast 0;
         var var108: Null<Float> = cast 0;
+        var zzSmooth3: Null<Bool> = null;
+        var zzParent0: h2d.Object<Dynamic> = null;
         if (var108 == null) {
             var108 = 0.0;
         }
@@ -515,7 +353,6 @@ class PerkSelect extends Process {
             var370 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, "gradientTop", var370);
-        var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite2);
         }
@@ -524,7 +361,6 @@ class PerkSelect extends Process {
         pivot4.centerFactorY = cast(var108, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        var zzSmooth3: Null<Bool> = null;
         if (zzSmooth3 != null) {
             hSprite2.smooth = zzSmooth3;
         }
@@ -545,6 +381,8 @@ class PerkSelect extends Process {
         var var426: Null<Int> = 0;
         var var428: Null<Float> = cast 0;
         var var430: Null<Float> = cast 0;
+        var zzSmooth4: Null<Bool> = null;
+        var zzParent1: h2d.Object<Dynamic> = null;
         if (var430 == null) {
             var430 = 0.0;
         }
@@ -555,7 +393,6 @@ class PerkSelect extends Process {
             var426 = 0;
         }
         var hSprite4: HSprite = new HSprite(Assets.ui, "gradientTop", var426);
-        var zzParent1: h2d.Object<Dynamic> = null;
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite4);
         }
@@ -564,7 +401,6 @@ class PerkSelect extends Process {
         pivot5.centerFactorY = cast(var430, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        var zzSmooth4: Null<Bool> = null;
         if (zzSmooth4 != null) {
             hSprite4.smooth = zzSmooth4;
         }
@@ -591,39 +427,19 @@ class PerkSelect extends Process {
         fbMain3.y -= var495;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
-        
-        
-        
-        
-
-        var fbMainY: Float = this.fbMain.y;
-        var var509: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fbMain.y; }, function(_setV: Dynamic) {
-        var arg0FbMain: FlowBox = this.fbMain;
-        arg0FbMain.posChanged = true;
-        arg0FbMain.y = cast(_setV, Float);
-    }, null, fbMainY + var509, TType.TBurnIn, 150.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return view.fbMain.y; }, function(_setV: Dynamic) {
+            var arg0FbMain: FlowBox = view.fbMain;
+            arg0FbMain.posChanged = true;
+            arg0FbMain.y = cast(_setV, Float);
+        }, null, this.fbMain.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        
-        var var17: (Void -> Float);
-        var var19: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fCount.alpha; }, function(_setV: Dynamic): Void { this.fCount.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
-        var arg0Tw2: Tweenie = this.tw;
-        var var16: (Void -> Dynamic) = () -> this.fControlLabel.alpha;
-        if (var16 == null) {
-            var17 = null;
-        } else {
-            var17 = () -> cast(var16(), Float);
-        }
-        var var18: ((Dynamic) -> Void) = (_setV) -> this.fControlLabel.alpha = cast(_setV, Float);
-        var19 = var18;
-        _tween = Tweenie.inlineL357(arg0Tw2, var17, var19, null, 1.0, 100.0);
-    };
+            var var17: (Void -> Float);
+            var var19: ((Float) -> Void);
+            var arg0Tw: Tweenie = view.tw;
+            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return view.fCount.alpha; }, function(_setV: Dynamic): Void { view.fCount.alpha = cast(_setV, Float); }, null, 1.0, null, 100.0);
+            var arg0Tw2: Tweenie = view.tw;
+            _tween = arg0Tw2.create_(function(): Dynamic { return view.fControlLabel.alpha; }, function(_setV: Dynamic): Void { view.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, null, 100.0);
+        };
     }
 
     public function addPerk(ii: tool.InventItem): { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; } {

@@ -500,43 +500,27 @@ class Swamp extends BiomeDisp {
                 cx = Std.int(zone.left + x * 6);
                 t = super.addTile(this.groupGameplayProps, "floorTile", cx, cy, cast 0, 0.5, cast 0, 0.5, null, null, null, null, null, null);
                 levelFx = this.level.fx;
+                var rtxe: Null<Float> = null;
+                var rtye: Null<Float> = null;
+                var rttickSe: Null<Float> = null;
                 e = new Emitter("waterPool", 60);
-                if (null != null) {
-                    e.x = cast(null, Float);
-                }
-                if (null != null) {
-                    e.y = cast(null, Float);
-                }
-                if (null != null) {
-                    e.tickS = cast(null, Float);
-                }
+                if (rtxe != null) e.x = rtxe;
+                if (rtye != null) e.y = rtye;
+                if (rttickSe != null) e.tickS = rttickSe;
                 e.padding = 100;
                 emitters2 = cast levelFx.emitters;
                 levelFx.emitters.push(e);
-                var35 = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = levelFx.viewport;
-        var x2: Float = e.x;
-        var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    };
-                e.activeCond = var35;
+                e.activeCond = () -> {
+                    var viewport2 = levelFx.viewport;
+                    var x2 = e.x;
+                    var y2 = e.y;
+                    var padding2 = e.padding;
+                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2) return false;
+                    if (viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) return false;
+                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2) return false;
+                    if (viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) return false;
+                    return true;
+                };
                 var14 = cx;
                 var14 -= 1.5;
                 var14 *= 24.0;
@@ -599,25 +583,17 @@ class Swamp extends BiomeDisp {
                 if (!hasRoof) {
                     continue;
                 }
-                rng2 = this.rng;
-                var200 = rect.wid - 1;
-                var203 = (rng2.seed * 16807.0) % 2147483647.0;
+                var rng2 = this.rng;
+                var var200 = rect.wid - 1;
+                var var203 = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = var203;
-                n = 2 + ((Std.int(var203) & 1073741823) : Int) % ((var200 - 2 + 1) : Int);
-                var14 = rect.wid * 24;
-                var37 = n + 1;
-                dx = var14 / var37;
-                var37 = rect.hei;
-                var37 *= 0.5;
-                var37 *= 24.0;
-                var59 = n + 1;
-                dy = var37 / var59;
-                var225 = ([] : Array<Int>);
+                var n = 2 + ((Std.int(var203) & 1073741823) : Int) % ((var200 - 2 + 1) : Int);
+                var dx = (rect.wid * 24 : Float) / (n + 1);
+                var dy = rect.hei * 0.5 * 24.0 / (n + 1);
+                var var225 = ([] : Array<Int>);
                 for (i in 0...n) {
-                    rng3 = this.rng;
-                    var59 = rng3.seed;
-                    var59 = rng3.seed * 16807.0;
-                    var59 %= 2147483647.0;
+                    var rng3 = this.rng;
+                    var var59 = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = var59;
                     var60 = i + 1;
                     var60 *= dy;
@@ -629,7 +605,7 @@ class Swamp extends BiomeDisp {
                 for (i in 0...n) {
                     var59 = rect.x * 24;
                     var59 += dx * (i + 1);
-                    px = Std.int(var59);
+                    var px = Std.int(var59);
                     this.addSuspendedCage(px, rect.y * 24, cast(heights.pop(), Int));
                 }
             }
@@ -643,22 +619,17 @@ class Swamp extends BiomeDisp {
             }
         }
         for (rect in var66) {
-            rectX = rect.x;
-            var14 = rect.wid;
-            var14 *= 0.5;
-            px1 = (rectX + var14) * 24.0;
-            var288 = rect.y;
-            var288 = rect.y * 24;
+            var px1 = (rect.x + rect.wid * 0.5) * 24.0;
+            var var288 = rect.y * 24;
             t = this.level.slib.getTileRandom("topPillarSwamp", 0.5, cast 0, this.rng.random, null);
-            var60 = var288;
-            super.addPixelTile(this.groupBackWallProps, t, px1, var60, 262144, null, null, null, null, null);
-            i1 = 1;
-            rectHei = rect.hei;
+            super.addPixelTile(this.groupBackWallProps, t, px1, var288, 262144, null, null, null, null, null);
+            var i1 = 1;
+            var rectHei = rect.hei;
             while (i1 < rectHei) {
                 i1++;
-                py = var288 + 24;
+                var288 += 24;
                 t = this.level.slib.getTileRandom("pillarSwamp", 0.5, cast 0, this.rng.random, null);
-                super.addPixelTile(this.groupBackWallProps, t, px1, py, 262144, null, null, null, null, null);
+                super.addPixelTile(this.groupBackWallProps, t, px1, var288, 262144, null, null, null, null, null);
             }
         }
     }

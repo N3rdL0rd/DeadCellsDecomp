@@ -92,17 +92,14 @@ class PurpleGarden extends BiomeDisp {
 
     public function renderBgGrids(): Void {
         var levelSlib: SpriteLib = this.level.slib;
-        if (0 < 0 || !levelSlib.groups.exists("bgGrille") || (levelSlib.groups.get("bgGrille") : LibGroup).frames.length <= 0) {
+        var rpFrame = 0;
+        if (rpFrame < 0 || !levelSlib.groups.exists("bgGrille") || (levelSlib.groups.get("bgGrille") : LibGroup).frames.length <= rpFrame) {
             return;
         }
         var grids: Array<Grid> = ([] : Array<Grid>);
-        var cx: Int;
-        var cy: Int;
         var addToGrids: ((Int, Int) -> Void) = function(cx: Int, cy: Int) {
-        var lastGrid: Grid;
-        var gridsLength: Int = grids.length;
-        for (i in 0...gridsLength) {
-            lastGrid = grids[grids.length - (i + 1)];
+        for (i in 0...grids.length) {
+            var lastGrid: Grid = grids[grids.length - (i + 1)];
             if (lastGrid.yPos == cy && lastGrid.rightPos == cx - 1) {
                 lastGrid.rightPos = cx;
                 return;
@@ -111,37 +108,20 @@ class PurpleGarden extends BiomeDisp {
         var newGrid: Grid = new Grid(cx, cy);
         grids.push(newGrid);
     };
-        var lmapRooms: Array<Room> = cast this.lmap.rooms;
-        var var26: Int;
-        var var30: Int;
-        for (room in lmapRooms) {
+
+        for (room in (cast this.lmap.rooms : Array<Room>)) {
             if (room.rGroup == 116 && room.name != "towerBase" && room.name != "towerTop" && room.name != "towerTopLore") {
                 continue;
             }
-            var roomHei: Int;
-            roomHei = room.hei;
-            for (y in 0...roomHei) {
-                var roomWid: Int;
-                roomWid = room.wid;
-                for (x in 0...roomWid) {
-                    var26 = room.x;
-                    cx = room.x + x;
-                    cy = room.y + y;
-                    var flagsToTest: Int;
-                    flagsToTest = (room.name == "start" ? 2568 : 2570);
-                    var expectedResult: Int;
-                    expectedResult = 512;
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
-                    if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                        var30 = cx + cy * lmap3.wid;
-                        var30 = lmap3.decoGrid[var30];
-                    } else {
-                        var30 = 0;
-                    }
-                    var30 = var30 & flagsToTest;
-                    if (var30 == expectedResult) {
-                        addToGrids(cx, cy);
+            for (y in 0...room.hei) {
+                for (x in 0...room.wid) {
+                    var cx = room.x + x;
+                    var cy = room.y + y;
+                    var flagsToTest: Int = (room.name == "start" ? 2568 : 2570);
+                    var expectedResult: Int = 512;
+                    var lmap3: LevelMap = this.lmap;
+                    if ((cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0) & flagsToTest == expectedResult) {
+                            addToGrids(cx, cy);
                     }
                 }
             }
@@ -149,176 +129,85 @@ class PurpleGarden extends BiomeDisp {
         var i: Int = 0;
         var minHoleLength: Int = 3;
         var maxHoleLength: Int = 6;
-        var var25: Int;
-        var var28: Int;
         while (i < grids.length) {
             var curGrid: Grid = grids[i];
             var rng2: Rand = this.rng;
-            var var39: Float = rng2.seed;
-            var39 = rng2.seed * 16807.0;
+            var var39: Float = rng2.seed * 16807.0;
             var39 %= 2147483647.0;
             rng2.seed = var39;
-            var var41: Float;
-            var41 = ((Std.int(var39) & 1073741823) : Int) % 100;
-            var var42: Float;
-            var42 = 90.0 / curGrid.get_length();
+            var var41: Float = ((Std.int(var39) & 1073741823) : Int) % 100;
+            var var42: Float = 90.0 / curGrid.get_length();
             if (var41 < var42) {
                 i++;
             } else {
                 var rng3: Rand = this.rng;
                 var length2: Int = curGrid.get_length();
                 var var96: Int = maxHoleLength - 1;
-                var41 = rng3.seed;
                 var41 = rng3.seed * 16807.0;
                 var41 %= 2147483647.0;
                 rng3.seed = var41;
-                var var97: Int = Std.int(var41);
-                var25 = 1073741823;
-                var var98: Int = var97 & 1073741823;
-                if (length2 < var96) {
-                    var25 = length2;
-                } else {
-                    var25 = var96;
-                }
-                var holeLength: Int = var98 % var25 + minHoleLength;
+                var holeLength: Int = (Std.int(var41) & 1073741823) % (length2 < var96 ? length2 : var96) + minHoleLength;
                 if (curGrid.get_length() < holeLength) {
                     holeLength = curGrid.get_length();
                 }
                 var rng4: Rand = this.rng;
-                var25 = curGrid.get_length();
-                var25 += 1;
-                var25 -= holeLength;
-                var42 = rng4.seed;
+                var var25 = curGrid.get_length() + 1 - holeLength;
                 var42 = rng4.seed * 16807.0;
                 var42 %= 2147483647.0;
                 rng4.seed = var42;
-                var26 = Std.int(var42);
-                var26 = var26 & 1073741823;
-                var26 = var26 % var25;
+                var var26 = (Std.int(var42) & 1073741823) % var25;
                 grids.remove(curGrid);
                 var hasAddedGrid: Bool = false;
                 if (var26 > 0) {
-                    var leftGrid: Grid;
-                    leftGrid = new Grid(curGrid.leftPos, curGrid.yPos, var26 + 1);
+                    var leftGrid: Grid = new Grid(curGrid.leftPos, curGrid.yPos, var26 + 1);
                     grids.insert(i, leftGrid);
                     i++;
                 }
-                var28 = curGrid.get_length();
-                if (var26 + holeLength < var28) {
-                    var var106: Int;
-                    var106 = curGrid.leftPos + var26 + holeLength;
-                    var28 = curGrid.yPos;
-                    var30 = curGrid.get_length();
-                    var30 -= var26 + holeLength;
-                    var rightGrid: Grid;
-                    rightGrid = new Grid(var106, var28, var30);
+                if (var26 + holeLength < curGrid.get_length()) {
+                    var rightGrid: Grid = new Grid(curGrid.leftPos + var26 + holeLength, curGrid.yPos, curGrid.get_length() - (var26 + holeLength));
                     grids.insert(i, rightGrid);
                     i++;
                 }
             }
         }
         for (grid in grids) {
-            var t: h2d.Tile;
-            t = null;
-            var lmap4: LevelMap;
-            lmap4 = this.lmap;
-            var var116: Int;
-            var116 = grid.leftPos - 1;
-            var gridYPos: Int;
-            gridYPos = grid.yPos;
-            var var121: Bool;
-            if (var116 >= 0 && var116 < lmap4.wid && gridYPos >= 0 && gridYPos < lmap4.hei) {
-                var collisions2: Array<Int>;
-                collisions2 = lmap4.collisions;
-                var wid2: Int;
-                wid2 = lmap4.wid;
-                var25 = var116 + gridYPos * wid2;
-                var26 = collisions2.length;
-                if ((var116 + gridYPos * wid2 : UInt) >= (var26 : UInt)) {
-                    var25 = 0;
-                } else {
-                    var25 = collisions2[var25];
-                }
-                var25 = var25 & 1;
-                var121 = var25 != 0;
-            } else {
-                var121 = true;
-            }
+            var t: h2d.Tile = null;
+            {
+            var lmap4: LevelMap = this.lmap;
+            var var116: Int = grid.leftPos - 1;
+            var gridYPos: Int = grid.yPos;
+            var var121: Bool = lmap4.hasColl(var116, gridYPos);
             if (var121) {
                 t = this.level.slib.getTile("bgGrille", 0, 0.0, 1.0, null);
             } else {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var26 = grid.leftPos;
-                var26 = grid.leftPos - 1;
-                var var127: Int;
-                var127 = grid.yPos + 1;
-                var var131: Bool;
-                if (var26 >= 0 && var26 < lmap2.wid && var127 >= 0 && var127 < lmap2.hei) {
-                    var collisions3: Array<Int>;
-                    collisions3 = lmap2.collisions;
-                    var wid3: Int;
-                    wid3 = lmap2.wid;
-                    var28 = var26 + var127 * wid3;
-                    if ((var26 + var127 * wid3 : UInt) >= (collisions3.length : UInt)) {
-                        var28 = 0;
-                    } else {
-                        var28 = collisions3[var28];
-                    }
-                    var28 = var28 & 1;
-                    var131 = var28 != 0;
-                } else {
-                    var131 = true;
-                }
+                var lmap2: LevelMap = this.lmap;
+                var var26 = grid.leftPos - 1;
+                var var127: Int = grid.yPos + 1;
+                var var131: Bool = lmap2.hasColl(var26, var127);
                 if (!var131) {
                     t = this.level.slib.getTile("bgGrille", 0, 0.0, 1.0, null);
                 } else {
                     t = this.level.slib.getTile("bgGrille", 0, 0.0, 1.0, null);
                 }
             }
-            var26 = grid.leftPos;
             this.groupBackProps.add(grid.leftPos * 24, (grid.yPos + 1) * 24, t);
-            var gridRightPos: Int;
-            gridRightPos = grid.rightPos;
-            for (x1 in grid.leftPos + 1...gridRightPos) {
+            }
+            for (x1 in grid.leftPos + 1...grid.rightPos) {
                 t = this.level.slib.getTileRandom("bgGrille", 0.0, 1.0, this.rng.random, null);
                 this.groupBackProps.add(x1 * 24, (grid.yPos + 1) * 24, t);
             }
             t = null;
-            var lmap5: LevelMap;
-            lmap5 = this.lmap;
-            var var172: Int;
-            var172 = grid.rightPos + 1;
-            var gridYPos2: Int;
-            gridYPos2 = grid.yPos;
-            var var187: Bool;
-            if (var172 >= 0 && var172 < lmap5.wid && gridYPos2 >= 0 && gridYPos2 < lmap5.hei) {
-                var26 = var172 + gridYPos2 * lmap5.wid;
-                var26 = lmap5.collisions[var26];
-                var26 = var26 & 1;
-                var187 = var26 != 0;
-            } else {
-                var187 = true;
-            }
+            var lmap5: LevelMap = this.lmap;
+            var var172: Int = grid.rightPos + 1;
+            var gridYPos2: Int = grid.yPos;
+            var var187: Bool = lmap5.hasColl(var172, gridYPos2);
             if (var187) {
                 t = this.level.slib.getTile("bgGrille", 0, 0.0, 1.0, null);
             } else {
-                var lmap6: LevelMap;
-                lmap6 = this.lmap;
-                var var198: Int;
-                var198 = grid.rightPos + 1;
-                var var200: Int;
-                var200 = grid.yPos + 1;
-                var var203: Bool;
-                if (var198 >= 0 && var198 < lmap6.wid && var200 >= 0 && var200 < lmap6.hei) {
-                    var var57: Int;
-                    var57 = var198 + var200 * lmap6.wid;
-                    var57 = lmap6.collisions[var57];
-                    var57 = var57 & 1;
-                    var203 = var57 != 0;
-                } else {
-                    var203 = true;
-                }
+                var lmap6: LevelMap = this.lmap;
+                var var198: Int = grid.rightPos + 1;
+                var var200: Int = grid.yPos + 1;
+                var var203: Bool = lmap6.hasColl(var198, var200);
                 if (!var203) {
                     t = this.level.slib.getTile("bgGrille", 0, 0.0, 1.0, null);
                 } else {

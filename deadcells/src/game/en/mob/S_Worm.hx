@@ -377,131 +377,23 @@ class S_Worm extends en.Mob {
     }
 
     public override function behaviourAi(): Void {
+        var rpOwner = this;
         var var132: Bool;
         if (super.get_pf() != null) {
-            var var21: Bool;
-            if (this._level != null) {
-                var var5: LevelMap = (this._level == null ? null : this._level.map);
-                if (var5 != null) {
-                    var var90: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var92: Int;
-                    var92 = this.cy + 1;
-                    var var114: LevelMap;
-                    var var116: Int;
-                    var var117: Int;
-                    if (var90.hasColl(cx2, var92)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var11: LevelMap = (this._level == null ? null : this._level.map);
-                        var groundYr: Float;
-                        groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var21 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var114 = null;
-                                } else {
-                                    var114 = this._level.map;
-                                }
-                                var116 = this.cx;
-                                var117 = this.cy;
-                                var21 = var116 >= 0 && var116 < var114.wid && var117 >= 0 && var117 < var114.hei && var114.collisions[var116 + var117 * var114.wid] & 512 != 0;
-                            } else {
-                                var21 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var114 = null;
-                            } else {
-                                var114 = this._level.map;
-                            }
-                            var116 = this.cx;
-                            var117 = this.cy;
-                            var21 = var116 >= 0 && var116 < var114.wid && var117 >= 0 && var117 < var114.hei && var114.collisions[var116 + var117 * var114.wid] & 512 != 0;
-                        } else {
-                            var21 = false;
-                        }
-                    }
-                } else {
-                    var21 = false;
-                }
-            } else {
-                var21 = false;
-            }
+            var var21: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var132 = !var21;
         } else {
             var132 = true;
         }
-        if (!var132 && !super.hasSkillCharging()) {
+        if (var132 || super.hasSkillCharging()) return;
             if (this.aTarget == null) {
                 super.behaviour_platformPatrol();
             } else {
-                var var196: Bool;
-                if (this._level != null) {
-                    var var137: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var137 != null) {
-                        var var140: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx3: Int;
-                        cx3 = this.cx;
-                        var var145: Int;
-                        var145 = this.cy + 1;
-                        var var176: LevelMap;
-                        var var178: Int;
-                        var var179: Int;
-                        if (var140.hasColl(cx3, var145)) {
-                            var yr3: Float;
-                            yr3 = this.yr;
-                            var var165: LevelMap = (this._level == null ? null : this._level.map);
-                            var groundYr2: Float;
-                            groundYr2 = var165.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr3 >= groundYr2 && this.dy == 0.0) {
-                                var196 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var176 = null;
-                                    } else {
-                                        var176 = this._level.map;
-                                    }
-                                    var178 = this.cx;
-                                    var179 = this.cy;
-                                    var196 = var178 >= 0 && var178 < var176.wid && var179 >= 0 && var179 < var176.hei && var176.collisions[var178 + var179 * var176.wid] & 512 != 0;
-                                } else {
-                                    var196 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var176 = null;
-                                } else {
-                                    var176 = this._level.map;
-                                }
-                                var178 = this.cx;
-                                var179 = this.cy;
-                                var196 = var178 >= 0 && var178 < var176.wid && var179 >= 0 && var179 < var176.hei && var176.collisions[var178 + var179 * var176.wid] & 512 != 0;
-                            } else {
-                                var196 = false;
-                            }
-                        }
-                    } else {
-                        var196 = false;
-                    }
-                } else {
-                    var196 = false;
-                }
-                var var28: Float;
-                var var34: Float;
-                var var36: Float;
+                var var196: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var var39: Bool;
                 if (var196 && super.get_mvWalk().curJump == null && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf()) {
-                    var aTarget3: Entity;
-                    aTarget3 = this.aTarget;
+                    var aTarget3: Entity = this.aTarget;
+                var var28: Float;
                     var var202: Float;
                     if (aTarget3 == null) {
                         var202 = 99999.0;
@@ -509,11 +401,12 @@ class S_Worm extends en.Mob {
                         if (aTarget3 == null) {
                             var28 = 99999.0;
                         } else {
-                            var34 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                            var var211: Float;
-                            var211 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                            var36 = aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei;
-                            var28 = var34 * var34 + (var211 - var36) * (var211 - var36);
+                            var ctlHalf = 0.020833333333333332;
+                            var var34 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                            var var211: Float = this.cy + this.yr - ctlHalf * this.hei;
+                            var var36: Float = aTarget3.cy + aTarget3.yr - ctlHalf * aTarget3.hei;
+                            var rpDy = var211 - var36;
+                            var28 = var34 * var34 + rpDy * rpDy;
                         }
                         var202 = Math.sqrt(var28);
                     }
@@ -523,14 +416,13 @@ class S_Worm extends en.Mob {
                 }
                 var var244: Bool;
                 if (var39 && super.getOldSkill("teleport").isReady() && !this.cd.fastCheck.exists(-2097152000)) {
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
-                    var28 = this.cd.baseFps;
+                    var cd2: tool.Cooldown = this.cd;
+                    var rpFrames = 0.3 * this.cd.baseFps;
                     var var45: Bool;
                     if (cd2.fastCheck.exists(-2092957696)) {
                         var45 = true;
                     } else {
-                        cd2._setF(-2092957696, 0.3 * var28, false);
+                        cd2._setF(-2092957696, rpFrames, false);
                         var45 = false;
                     }
                     var244 = !var45;
@@ -538,116 +430,50 @@ class S_Worm extends en.Mob {
                     var244 = false;
                 }
                 if (var244 && !super.moveBlocked()) {
-                    var pfCells: Array<Int>;
-                    pfCells = ([] : Array<Int>);
-                    var pf2: Platform;
-                    pf2 = this.aTarget.get_pf();
+                    var pfCells: Array<Int> = ([] : Array<Int>);
+                    var pf2: Platform = this.aTarget.get_pf();
                     var x: { function hasNext(): Bool; function next(): Int; };
                     x = new IntIterator(pf2.left, pf2.left + pf2.wid - 1 + 1);
                     while (x.hasNext()) {
-                        var x2: Int;
-                        x2 = x.next();
+                        var x2: Int = x.next();
                         pfCells.push(x2);
                     }
-                    var dh: tool.DecisionHelper<Dynamic>;
-                    dh = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
-                    var dhElementsCount: Int;
-                    dhElementsCount = dh.elementsCount;
-                    for (var265 in 0...dhElementsCount) {
+                    var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
+                    for (var265 in 0...dh.elementsCount) {
                         if (!dh.all[var265].out) {
-                            var var272: tool.DecisionHelper.DecisionElement<Dynamic>;
-                            var272 = dh.all[var265];
-                            var score2: Float;
-                            score2 = var272.score;
-                            var var56: tool.DecisionHelper.DecisionElement<Dynamic>;
-                            var56 = dh.all[var265];
-                            var item2: Dynamic;
-                            item2 = var56.item;
-                            var272.score = score2 + (cast(var56.item, Int) == this.aTarget.cx ? -10.0 : 0.0);
+                            var var272: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var265];
+                        var272.score += (cast(dh.all[var265].item, Int) == rpOwner.aTarget.cx ? -10.0 : 0.0);
                         }
                     }
-                    var dhElementsCount2: Int;
-                    dhElementsCount2 = dh.elementsCount;
-                    for (var287 in 0...dhElementsCount2) {
+                    for (var287 in 0...dh.elementsCount) {
                         if (!dh.all[var287].out) {
-                            var var296: tool.DecisionHelper.DecisionElement<Dynamic>;
-                            var296 = dh.all[var287];
-                            var item3: Dynamic;
-                            item3 = var296.item;
-                            var item4: Int;
-                            item4 = cast(var296.item, Int);
-                            var aTarget4: Entity;
-                            aTarget4 = this.aTarget;
-                            var var303: Int;
-                            var303 = item4 - this.aTarget.cx;
-                            var var306: tool.DecisionHelper.DecisionElement<Dynamic>;
-                            var306 = dh.all[var287];
+                            var var296: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var287];
+                            var item3: Dynamic = var296.item;
+                            var item4: Int = cast(item3, Int);
+                            var aTarget4: Entity = rpOwner.aTarget;
+                            var var303: Int = item4 - aTarget4.cx;
+                            var var306: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var287];
                             var306.score += ((var303 < 0 ? -var303 : var303) <= 5 ? -5.0 : 0.0);
                         }
                     }
-                    var dhElementsCount3: Int;
-                    dhElementsCount3 = dh.elementsCount;
-                    for (var316 in 0...dhElementsCount3) {
+                    for (var316 in 0...dh.elementsCount) {
                         if (!dh.all[var316].out) {
-                            var var325: tool.DecisionHelper.DecisionElement<Dynamic>;
-                            var325 = dh.all[var316];
-                            var item5: Dynamic;
-                            item5 = var325.item;
-                            var item6: Int;
-                            item6 = cast(var325.item, Int);
+                            var var325: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var316];
+                            var item5: Dynamic = var325.item;
+                            var item6: Int = cast(item5, Int);
                             var var342: Bool;
-                            if (this.aTarget.cx < item6) {
-                                var aTarget5: Entity;
-                                aTarget5 = this.aTarget;
-                                var var333: Int;
-                                if (aTarget5 == null) {
-                                    var333 = this.dir;
-                                } else {
-                                    var cx4: Int;
-                                    cx4 = this.cx;
-                                    var cx5: Float;
-                                    cx5 = this.cx;
-                                    var28 = this.xr;
-                                    var var336: Float;
-                                    var336 = cx5 + var28;
-                                    var cx6: Int;
-                                    cx6 = aTarget5.cx;
-                                    var28 = aTarget5.cx;
-                                    var xr2: Float;
-                                    xr2 = aTarget5.xr;
-                                    var28 += aTarget5.xr;
-                                    var28 *= 24.0;
-                                    var333 = (var28 < var336 * 24.0 ? -1 : 1);
-                                }
+                            if (rpOwner.aTarget.cx < item6) {
+                                var aTarget5: Entity = rpOwner.aTarget;
+                                var var333 = (aTarget5 == null ? rpOwner.dir : ((rpOwner.cx + rpOwner.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1));
                                 var342 = var333 == -1;
                             } else {
                                 var342 = false;
                             }
                             var var57: Bool;
                             if (!var342) {
-                                if (item6 < this.aTarget.cx) {
-                                    var aTarget6: Entity;
-                                    aTarget6 = this.aTarget;
-                                    var var346: Int;
-                                    if (aTarget6 == null) {
-                                        var346 = this.dir;
-                                    } else {
-                                        var cx7: Int;
-                                        cx7 = this.cx;
-                                        var cx8: Float;
-                                        cx8 = this.cx;
-                                        var28 = this.xr;
-                                        var var349: Float;
-                                        var349 = cx8 + var28;
-                                        var cx9: Int;
-                                        cx9 = aTarget6.cx;
-                                        var28 = aTarget6.cx;
-                                        var xr3: Float;
-                                        xr3 = aTarget6.xr;
-                                        var28 += aTarget6.xr;
-                                        var28 *= 24.0;
-                                        var346 = (var28 < var349 * 24.0 ? -1 : 1);
-                                    }
+                                if (item6 < rpOwner.aTarget.cx) {
+                                    var aTarget6: Entity = rpOwner.aTarget;
+                                var var346 = (aTarget6 == null ? rpOwner.dir : ((rpOwner.cx + rpOwner.xr) * 24.0 > (aTarget6.cx + aTarget6.xr) * 24.0 ? -1 : 1));
                                     var57 = var346 == 1;
                                 } else {
                                     var57 = false;
@@ -655,185 +481,64 @@ class S_Worm extends en.Mob {
                             } else {
                                 var57 = true;
                             }
-                            var var357: tool.DecisionHelper.DecisionElement<Dynamic>;
-                            var357 = dh.all[var316];
+                            var var357: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var316];
                             var357.score += (var57 ? 3.0 : 0.0);
                         }
                     }
-                    var dhElementsCount4: Int;
-                    dhElementsCount4 = dh.elementsCount;
-                    for (var364 in 0...dhElementsCount4) {
+                    for (var364 in 0...dh.elementsCount) {
                         if (!dh.all[var364].out) {
-                            var var373: tool.DecisionHelper.DecisionElement<Dynamic>;
-                            var373 = dh.all[var364];
-                            var item7: Dynamic;
-                            item7 = var373.item;
-                            var item8: Int;
-                            item8 = cast(var373.item, Int);
-                            var aTarget7: Entity;
-                            aTarget7 = this.aTarget;
-                            var var380: Int;
-                            var380 = item8 - this.aTarget.cx;
-                            var var383: tool.DecisionHelper.DecisionElement<Dynamic>;
-                            var383 = dh.all[var364];
+                            var var373: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var364];
+                            var item7: Dynamic = var373.item;
+                            var item8: Int = cast(item7, Int);
+                            var aTarget7: Entity = rpOwner.aTarget;
+                            var var380: Int = item8 - aTarget7.cx;
+                            var var383: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var364];
                             var383.score += -(var380 < 0 ? -var380 : var380);
                         }
                     }
-                    var x1: Null<Int>;
-                    x1 = dh.getBest();
+                var x1: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
                     if (x1 != null) {
                         if (this.teleportTo == null) {
                             this.teleportTo = new tool.CPoint(0, 0);
                         }
-                        var teleportTo2: tool.CPoint;
-                        teleportTo2 = this.teleportTo;
-                        var walkY2: Int;
-                        walkY2 = this.aTarget.get_pf().walkY;
+                        var teleportTo2: tool.CPoint = this.teleportTo;
+                        var walkY2: Int = this.aTarget.get_pf().walkY;
                         teleportTo2.cx = cast(x1, Int);
                         teleportTo2.cy = walkY2;
                         super.getOldSkill("teleport").prepare(null);
                         return;
                     }
                 }
-                var var465: Bool;
-                if (this._level != null) {
-                    var var405: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var405 != null) {
-                        var var408: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx10: Int;
-                        cx10 = this.cx;
-                        var var413: Int;
-                        var413 = this.cy + 1;
-                        var var445: LevelMap;
-                        var var447: Int;
-                        var var448: Int;
-                        if (var408.hasColl(cx10, var413)) {
-                            var yr4: Float;
-                            yr4 = this.yr;
-                            var var433: LevelMap = (this._level == null ? null : this._level.map);
-                            var28 = var433.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr4 >= var28 && this.dy == 0.0) {
-                                var465 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var445 = null;
-                                    } else {
-                                        var445 = this._level.map;
-                                    }
-                                    var447 = this.cx;
-                                    var448 = this.cy;
-                                    var465 = var447 >= 0 && var447 < var445.wid && var448 >= 0 && var448 < var445.hei && var445.collisions[var447 + var448 * var445.wid] & 512 != 0;
-                                } else {
-                                    var465 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var445 = null;
-                                } else {
-                                    var445 = this._level.map;
-                                }
-                                var447 = this.cx;
-                                var448 = this.cy;
-                                var465 = var447 >= 0 && var447 < var445.wid && var448 >= 0 && var448 < var445.hei && var445.collisions[var447 + var448 * var445.wid] & 512 != 0;
-                            } else {
-                                var465 = false;
-                            }
-                        }
-                    } else {
-                        var465 = false;
-                    }
-                } else {
-                    var465 = false;
-                }
+                var var465: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var var476: Bool;
                 if (var465) {
-                    var aTarget8: Entity;
-                    aTarget8 = this.aTarget;
-                    var dir2: Int;
-                    dir2 = this.dir;
-                    var var468: Int = (aTarget8 == null ? this.dir : ((aTarget8.cx + aTarget8.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    var aTarget8: Entity = this.aTarget;
+                    var dir2: Int = this.dir;
+                    var var468: Int = (aTarget8 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget8.cx + aTarget8.xr) * 24.0 ? -1 : 1));
                     var476 = dir2 == var468;
                 } else {
                     var476 = false;
                 }
                 var var61: Bool;
                 if (var476 && super.get_pf() == this.aTarget.get_pf() && !super.getOldSkill("cc").isReady() && super.getOldSkill("jumpAbove").isReady()) {
-                    var pf3: Platform;
-                    pf3 = super.get_pf();
-                    var cx11: Int;
-                    cx11 = this.cx;
+                    var pf3: Platform = super.get_pf();
+                    var cx11: Int = this.cx;
                     var var491: Int = (this.dir == -1 ? cx11 - pf3.left : pf3.left + pf3.wid - 1 - cx11);
-                    var34 = cast(super.getOldSkillInfos("jumpAbove").props.distance, Float);
-                    var61 = var491 >= var34;
+                    var rpDistance: Float = var491;
+                    var var34 = cast(super.getOldSkillInfos("jumpAbove").props.distance, Float);
+                    var61 = rpDistance >= var34;
                 } else {
                     var61 = false;
                 }
                 if (var61) {
                     super.getOldSkill("jumpAbove").prepare(null);
                 } else {
-                    var var65: Bool;
-                    if (this._level != null) {
-                        var var504: LevelMap = (this._level == null ? null : this._level.map);
-                        if (var504 != null) {
-                            var var507: LevelMap = (this._level == null ? null : this._level.map);
-                            var cx12: Int;
-                            cx12 = this.cx;
-                            var var512: Int;
-                            var512 = this.cy + 1;
-                            var var544: LevelMap;
-                            var var546: Int;
-                            var var547: Int;
-                            if (var507.hasColl(cx12, var512)) {
-                                var yr5: Float;
-                                yr5 = this.yr;
-                                var var532: LevelMap = (this._level == null ? null : this._level.map);
-                                var34 = var532.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                if (yr5 >= var34 && this.dy == 0.0) {
-                                    var65 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var544 = null;
-                                        } else {
-                                            var544 = this._level.map;
-                                        }
-                                        var546 = this.cx;
-                                        var547 = this.cy;
-                                        var65 = var546 >= 0 && var546 < var544.wid && var547 >= 0 && var547 < var544.hei && var544.collisions[var546 + var547 * var544.wid] & 512 != 0;
-                                    } else {
-                                        var65 = false;
-                                    }
-                                }
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var544 = null;
-                                    } else {
-                                        var544 = this._level.map;
-                                    }
-                                    var546 = this.cx;
-                                    var547 = this.cy;
-                                    var65 = var546 >= 0 && var546 < var544.wid && var547 >= 0 && var547 < var544.hei && var544.collisions[var546 + var547 * var544.wid] & 512 != 0;
-                                } else {
-                                    var65 = false;
-                                }
-                            }
-                        } else {
-                            var65 = false;
-                        }
-                    } else {
-                        var65 = false;
-                    }
+                    var var65: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     var var66: Bool;
                     if (var65) {
-                        var aTarget9: Entity;
-                        aTarget9 = this.aTarget;
-                        var dir3: Int;
-                        dir3 = this.dir;
-                        var var566: Int = (aTarget9 == null ? this.dir : ((aTarget9.cx + aTarget9.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        var aTarget9: Entity = this.aTarget;
+                        var dir3: Int = this.dir;
+                        var var566: Int = (aTarget9 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget9.cx + aTarget9.xr) * 24.0 ? -1 : 1));
                         var66 = dir3 == var566;
                     } else {
                         var66 = false;
@@ -841,10 +546,8 @@ class S_Worm extends en.Mob {
                     var var67: Bool;
                     if (var66) {
                         var var575: LevelMap = (this._level == null ? null : this._level.map);
-                        var var579: Int;
-                        var579 = this.cx + this.dir;
-                        var cy2: Int;
-                        cy2 = this.cy;
+                        var var579: Int = this.cx + this.dir;
+                        var cy2: Int = this.cy;
                         var67 = var575.hasColl(var579, cy2);
                     } else {
                         var67 = false;
@@ -852,10 +555,8 @@ class S_Worm extends en.Mob {
                     var var622: Bool;
                     if (var67) {
                         var var598: LevelMap = (this._level == null ? null : this._level.map);
-                        var var602: Int;
-                        var602 = this.cx + this.dir;
-                        var var605: Int;
-                        var605 = this.cy - 1;
+                        var var602: Int = this.cx + this.dir;
+                        var var605: Int = this.cy - 1;
                         var622 = !(var598.hasColl(var602, var605));
                     } else {
                         var622 = false;
@@ -863,66 +564,12 @@ class S_Worm extends en.Mob {
                     if (var622 && !this.cd._hasSetF(-2076180480, this.cd.baseFps, false)) {
                         super.bump(this.dir * 0.3, -0.5, null);
                     } else {
-                        var var722: Bool;
-                        if (this._level != null) {
-                            var var660: LevelMap = (this._level == null ? null : this._level.map);
-                            if (var660 != null) {
-                                var var663: LevelMap = (this._level == null ? null : this._level.map);
-                                var cx13: Int;
-                                cx13 = this.cx;
-                                var var668: Int;
-                                var668 = this.cy + 1;
-                                var var702: LevelMap;
-                                var var704: Int;
-                                var var705: Int;
-                                if (var663.hasColl(cx13, var668)) {
-                                    var yr6: Float;
-                                    yr6 = this.yr;
-                                    var var688: LevelMap = (this._level == null ? null : this._level.map);
-                                    var36 = var688.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                    if (yr6 >= var36 && this.dy == 0.0) {
-                                        var722 = true;
-                                    } else {
-                                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                            if (this._level == null) {
-                                                var702 = null;
-                                            } else {
-                                                var702 = this._level.map;
-                                            }
-                                            var704 = this.cx;
-                                            var705 = this.cy;
-                                            var722 = var704 >= 0 && var704 < var702.wid && var705 >= 0 && var705 < var702.hei && var702.collisions[var704 + var705 * var702.wid] & 512 != 0;
-                                        } else {
-                                            var722 = false;
-                                        }
-                                    }
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var702 = null;
-                                        } else {
-                                            var702 = this._level.map;
-                                        }
-                                        var704 = this.cx;
-                                        var705 = this.cy;
-                                        var722 = var704 >= 0 && var704 < var702.wid && var705 >= 0 && var705 < var702.hei && var702.collisions[var704 + var705 * var702.wid] & 512 != 0;
-                                    } else {
-                                        var722 = false;
-                                    }
-                                }
-                            } else {
-                                var722 = false;
-                            }
-                        } else {
-                            var722 = false;
-                        }
+                        var var722: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                         var var72: Bool;
                         if (var722) {
-                            var aTarget10: Entity;
-                            aTarget10 = this.aTarget;
-                            var dir4: Int;
-                            dir4 = this.dir;
-                            var var725: Int = (aTarget10 == null ? this.dir : ((aTarget10.cx + aTarget10.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                            var aTarget10: Entity = this.aTarget;
+                            var dir4: Int = this.dir;
+                            var var725: Int = (aTarget10 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget10.cx + aTarget10.xr) * 24.0 ? -1 : 1));
                             var72 = dir4 == var725;
                         } else {
                             var72 = false;
@@ -930,10 +577,8 @@ class S_Worm extends en.Mob {
                         var var762: Bool;
                         if (var72) {
                             var var738: LevelMap = (this._level == null ? null : this._level.map);
-                            var var742: Int;
-                            var742 = this.cx + this.dir;
-                            var var745: Int;
-                            var745 = this.cy + 1;
+                            var var742: Int = this.cx + this.dir;
+                            var var745: Int = this.cy + 1;
                             var762 = !(var738.hasColl(var742, var745));
                         } else {
                             var762 = false;
@@ -941,10 +586,8 @@ class S_Worm extends en.Mob {
                         var var75: Bool;
                         if (var762) {
                             var var764: LevelMap = (this._level == null ? null : this._level.map);
-                            var var768: Int;
-                            var768 = this.cx + this.dir;
-                            var var771: Int;
-                            var771 = this.cy + 2;
+                            var var768: Int = this.cx + this.dir;
+                            var var771: Int = this.cy + 2;
                             var75 = var764.hasColl(var768, var771);
                         } else {
                             var75 = false;
@@ -952,15 +595,12 @@ class S_Worm extends en.Mob {
                         if (var75 && !this.cd._hasSetF(-2076180480, this.cd.baseFps, false)) {
                             super.bump(this.dir * 0.3, -0.2, null);
                         } else {
-                            var aTarget11: Entity;
-                            aTarget11 = this.aTarget;
-                            var dir5: Int;
-                            dir5 = this.dir;
-                            var var827: Int = (aTarget11 == null ? this.dir : ((aTarget11.cx + aTarget11.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                            var aTarget11: Entity = this.aTarget;
+                            var dir5: Int = this.dir;
+                            var var827: Int = (aTarget11 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget11.cx + aTarget11.xr) * 24.0 ? -1 : 1));
                             var var874: Bool;
                             if (dir5 == var827) {
-                                var aTarget2: Entity;
-                                aTarget2 = this.aTarget;
+                                var aTarget2: Entity = this.aTarget;
                                 var var841: Float;
                                 if (aTarget2 == null) {
                                     var841 = 99999.0;
@@ -969,10 +609,9 @@ class S_Worm extends en.Mob {
                                     if (aTarget2 == null) {
                                         var843 = 99999.0;
                                     } else {
-                                        var var851: Float;
-                                        var851 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
-                                        var var864: Float;
-                                        var864 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei);
+                                        var ctlHalf = 0.020833333333333332;
+                                        var var851: Float = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                                        var var864: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget2.cy + aTarget2.yr - ctlHalf * aTarget2.hei);
                                         var843 = var851 * var851 + var864 * var864;
                                     }
                                     var841 = Math.sqrt(var843);
@@ -983,10 +622,8 @@ class S_Worm extends en.Mob {
                             }
                             var var84: Bool;
                             if (var874 && super.getOldSkill("jump").isReady() && super.get_pf() != null) {
-                                var pf4: Platform;
-                                pf4 = super.get_pf();
-                                var cx14: Int;
-                                cx14 = this.cx;
+                                var pf4: Platform = super.get_pf();
+                                var cx14: Int = this.cx;
                                 var var884: Int = (this.dir == -1 ? cx14 - pf4.left : pf4.left + pf4.wid - 1 - cx14);
                                 var84 = var884 > 3;
                             } else {
@@ -995,8 +632,7 @@ class S_Worm extends en.Mob {
                             if (var84) {
                                 super.getOldSkill("jump").prepare(null);
                             } else {
-                                var aTarget12: Entity;
-                                aTarget12 = this.aTarget;
+                                var aTarget12: Entity = this.aTarget;
                                 var var897: Float;
                                 if (aTarget12 == null) {
                                     var897 = 99999.0;
@@ -1005,46 +641,32 @@ class S_Worm extends en.Mob {
                                     if (aTarget12 == null) {
                                         var899 = 99999.0;
                                     } else {
-                                        var var909: Float;
-                                        var909 = this.cx + this.xr - (aTarget12.cx + aTarget12.xr);
-                                        var var924: Float;
-                                        var924 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget12.cy + aTarget12.yr - 0.020833333333333332 * aTarget12.hei);
+                                        var ctlHalf = 0.020833333333333332;
+                                        var var909: Float = this.cx + this.xr - (aTarget12.cx + aTarget12.xr);
+                                        var var924: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget12.cy + aTarget12.yr - ctlHalf * aTarget12.hei);
                                         var899 = var909 * var909 + var924 * var924;
                                     }
                                     var897 = Math.sqrt(var899);
                                 }
                                 if (var897 > 2.0) {
-                                    if (this.cx < this.aTarget.cx) {
-                                        var cx15: Int;
-                                        cx15 = this.cx;
-                                        var pf5: Platform;
-                                        pf5 = super.get_pf();
+                var rpGoal = this.aTarget.cx;
+                                    if (this.cx < rpGoal) {
+                                        var cx15: Int = this.cx;
+                                        var pf5: Platform = super.get_pf();
                                         if (cx15 < pf5.left + pf5.wid - 1) {
-                                            var move2: tool.AutoMove;
-                                            move2 = this.move;
-                                            var pf6: Platform;
-                                            pf6 = super.get_pf();
-                                            var var944: Int;
-                                            var944 = pf6.left + pf6.wid - 1;
-                                            var aTargetCx: Int;
-                                            aTargetCx = this.aTarget.cx;
-                                            var var947: Int = (var944 < aTargetCx ? var944 : aTargetCx);
-                                            var pf: Platform;
-                                            pf = super.get_pf();
-                                            move2.goto(var947, pf.walkY);
+                                            var move2: tool.AutoMove = this.move;
+                                            var pf6: Platform = super.get_pf();
+                                            var var944: Int = pf6.left + pf6.wid - 1;
+                                            var aTargetCx: Int = this.aTarget.cx;
+                                            move2.goto((var944 < aTargetCx ? var944 : aTargetCx), super.get_pf().walkY);
                                         }
                                     } else {
-                                        if (super.get_pf().left < this.cx) {
-                                            var move3: tool.AutoMove;
-                                            move3 = this.move;
-                                            var left2: Int;
-                                            left2 = super.get_pf().left;
-                                            var aTargetCx2: Int;
-                                            aTargetCx2 = this.aTarget.cx;
-                                            var var958: Int = (aTargetCx2 < left2 ? left2 : aTargetCx2);
-                                            var pf7: Platform;
-                                            pf7 = super.get_pf();
-                                            move3.goto(var958, pf7.walkY);
+                    var rpHere = this.cx;
+                                        if (super.get_pf().left < rpHere) {
+                                            var move3: tool.AutoMove = this.move;
+                                            var left2: Int = super.get_pf().left;
+                                            var aTargetCx2: Int = this.aTarget.cx;
+                                            move3.goto((aTargetCx2 < left2 ? left2 : aTargetCx2), super.get_pf().walkY);
                                         }
                                     }
                                 } else {
@@ -1055,8 +677,6 @@ class S_Worm extends en.Mob {
                     }
                 }
             }
-            return;
-        }
     }
 
     public override function getEntityCLIDS(): Array<Int> {

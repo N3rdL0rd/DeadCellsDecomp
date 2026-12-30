@@ -142,21 +142,42 @@ class Distillery extends BiomeDisp {
             var ymin: Int = r.y + 2;
             var ymax: Int = r.y + 10;
             var subFrames: Array<Int> = [1, 2, 2, 1, 2];
-            var frontFrame: Array<Int> = [-1];
-            var addScroller: ((Int, Int) -> Void) = (function(__a0: Int, __a1: Int): Void { __anon_32900(ymin, ymax, subFrames, frontFrame, this, __a0, __a1); });
+            var frontFrame = -1;
+            var rpSelf = this;
+            var addScroller = function(__a0:Int, __a1:Int):Void {
+            for (i in 0...5) {
+                var subFrame: Int;
+                if (i == 4) {
+                    subFrame = ((frontFrame + 1) : Int) % (subFrames[i] : Int);
+                    frontFrame = subFrame;
+                } else {
+                    var rng2: Rand;
+                    rng2 = rpSelf.rng;
+                    var var51: Float;
+                    var51 = (rng2.seed * 16807.0) % 2147483647.0;
+                    rng2.seed = var51;
+                    subFrame = ((Std.int(var51) & 1073741823) : Int) % ((subFrames[i] - 1 + 1) : Int);
+                }
+                var frame: Int;
+                frame = 6 - i;
+                var xSpeed: Float;
+                xSpeed = 0.6 + 0.35 * (i / 4.0);
+                var tile: h2d.Tile;
+                tile = hxd.Res.load('scroller/distillery/corridorArches_${frame}_$subFrame.png').toImage().toTile();
+                var bg: h2d.Bitmap;
+                bg = rpSelf.addBgScroller(__a0, __a1, ymin, ymax, tile, xSpeed, 1.0, (null:Null<Float>), null);
+                bg.blendMode = h2d.BlendMode.Alpha;
+            }
+                };
             var setFlags: Int = 262160;
             super.addPixelTile(this.groupBackWallProps, startTile, x, y, setFlags, null, null, null, null, null);
             super.addPixelTile(this.groupArchesAdd, startLight, x, y, null, null, null, null, null, null);
             x += startTile.width;
-            var i: Int = 0;
-            while (i < middleCount) {
-                i++;
+            for (i in 0...middleCount) {
                 super.addPixelTile(this.groupBackWallProps, middleTile, x, y, setFlags, null, null, null, null, null);
                 super.addPixelTile(this.groupArchesAdd, middleLight, x, y, null, null, null, null, null, null);
-                var xmin: Int;
-                xmin = Std.int((x - middleTile.width * 0.5) / 24.0);
-                var xmax: Int;
-                xmax = Std.int((x + middleTile.width * 0.5) / 24.0);
+                var xmin: Int = Std.int((x - middleTile.width * 0.5) / 24.0);
+                var xmax: Int = Std.int((x + middleTile.width * 0.5) / 24.0);
                 addScroller(xmin, xmax);
                 x += middleTile.width;
             }
@@ -167,100 +188,70 @@ class Distillery extends BiomeDisp {
             super.addPixelTile(this.groupArchesAdd, endLight, x, y, null, null, null, null, null, null);
             var flameY: Int = y + 115 - startTile.height;
             x = (r.x + 1) * 24 + shiftX;
-            var var269: Int = middleCount + 2;
-            for (i in 0...var269) {
+            for (i in 0...middleCount + 2) {
                 this.addLamp(x + 49.0 + i * 264, flameY, true);
             }
             var levelFx: Fx = this.level.fx;
+            var rtxe: Null<Float> = null;
+            var rtye: Null<Float> = null;
+            var rttickSe: Null<Float> = null;
             var e: Emitter = new Emitter("arche", 60);
-            if (null != null) {
-                e.x = cast(null, Float);
-            }
-            if (null != null) {
-                e.y = cast(null, Float);
-            }
-            if (null != null) {
-                e.tickS = cast(null, Float);
-            }
+            if (rtxe != null) e.x = rtxe;
+            if (rtye != null) e.y = rtye;
+            if (rttickSe != null) e.tickS = rttickSe;
             e.padding = 100;
             levelFx.emitters.push(e);
             e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = levelFx.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
         var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
+                if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) return false;
+                if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) return false;
+                return true;
     };
             var end: Float = x + startTile.width + middleCount * middleTile.width + endTile.width;
             var width: Float = end - x;
+            var rpW:Null<Float> = null; var rpH:Null<Float> = null;
             e.x = x;
             e.y = y;
-            if (null != null) {
-                e.wid = cast(null, Float);
-            }
-            if (null != null) {
-                e.hei = cast(null, Float);
-            }
-            if (null == null && null != null) {
-                e.hei = cast(null, Float);
-            }
+            if (rpW != null) e.wid = cast(rpW, Float);
+            if (rpH != null) e.hei = cast(rpH, Float);
+            if (rpH == null && rpW != null) e.hei = cast(rpW, Float);
             e.padding = Std.int(width + 50.0);
             e.tickS = 0.2;
-            e.onUpdate = () -> __anon_32902(__ClosureCtx_18515.Ctx(this.level.fx.distilleryArche, this.sbDisplaceFx, this.sbEmberFx, e.x, e.y, width, startTile.height));
+            e.onUpdate = this.level.fx.distilleryArche.bind(this.sbDisplaceFx, this.sbEmberFx, e.x, e.y, width, startTile.height);
             return;
         }
-        var var306: Int = r.x + r.wid;
-        for (cx in r.x...var306) {
-            var var310: Int;
-            var310 = r.y + r.hei;
-            for (cy in r.y...var310) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
+        for (cx in r.x...(r.x + r.wid)) {
+            for (cy in r.y...(r.y + r.hei)) {
+                var lmap2: LevelMap = this.lmap;
                 var df: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
                 if (df & 512 != 0 && df & 2097152 == 0) {
-                    var px: Float;
-                    px = 0.0;
-                    var py: Float;
-                    py = 0.0;
-                    var cancel: Bool;
-                    cancel = false;
+                    var px: Float = 0.0;
+                    var py: Float = 0.0;
+                    var cancel: Bool = false;
                     if (df & 49152 != 0) {
-                        var lmap3: LevelMap;
-                        lmap3 = this.lmap;
-                        var var342: Int = (cx - 1 >= 0 && cx - 1 < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx - 1 + cy * lmap3.wid] : 0);
+                        var lmap3: LevelMap = this.lmap;
+                    var rpCX = cx - 1;
+                        var var342: Int = (rpCX >= 0 && rpCX < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[rpCX + cy * lmap3.wid] : 0);
                         var hasLeftSpace: Bool;
                         if (var342 & 512 != 0) {
-                            var lmap4: LevelMap;
-                            lmap4 = this.lmap;
-                            var var360: Int = (cx - 1 >= 0 && cx - 1 < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx - 1 + cy * lmap4.wid] : 0);
+                            var lmap4: LevelMap = this.lmap;
+                    var rpCX = cx - 1;
+                            var var360: Int = (rpCX >= 0 && rpCX < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[rpCX + cy * lmap4.wid] : 0);
                             hasLeftSpace = var360 & 131072 == 0;
                         } else {
                             hasLeftSpace = false;
                         }
-                        var lmap6: LevelMap;
-                        lmap6 = this.lmap;
-                        var var380: Int = (cx + 1 >= 0 && cx + 1 < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + 1 + cy * lmap6.wid] : 0);
+                        var lmap6: LevelMap = this.lmap;
+                    var rpCX = cx + 1;
+                        var var380: Int = (rpCX >= 0 && rpCX < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[rpCX + cy * lmap6.wid] : 0);
                         var hasRightSpace: Bool;
                         if (var380 & 512 != 0) {
-                            var lmap5: LevelMap;
-                            lmap5 = this.lmap;
-                            var var398: Int = (cx + 1 >= 0 && cx + 1 < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx + 1 + cy * lmap5.wid] : 0);
+                            var lmap5: LevelMap = this.lmap;
+                    var rpCX = cx + 1;
+                            var var398: Int = (rpCX >= 0 && rpCX < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[rpCX + cy * lmap5.wid] : 0);
                             hasRightSpace = var398 & 131072 == 0;
                         } else {
                             hasRightSpace = false;
@@ -270,10 +261,8 @@ class Distillery extends BiomeDisp {
                         }
                         var var421: Int;
                         if (hasLeftSpace && hasRightSpace) {
-                            var rng2: Rand;
-                            rng2 = this.rng;
-                            var var411: Float;
-                            var411 = (rng2.seed * 16807.0) % 2147483647.0;
+                            var rng2: Rand = this.rng;
+                            var var411: Float = (rng2.seed * 16807.0) % 2147483647.0;
                             rng2.seed = var411;
                             var421 = ((Std.int(var411) & 1073741823) : Int) % 2 * 2 - 1;
                         } else {
@@ -285,16 +274,12 @@ class Distillery extends BiomeDisp {
                         cancel = true;
                     }
                     if (!cancel) {
-                        var mdist: Int;
-                        mdist = 96;
+                        var mdist: Int = 96;
                         mdist *= mdist;
-                        var skip: Bool;
-                        skip = false;
+                        var skip: Bool = false;
                         for (p in this.lightPoints) {
-                            var pCx: Float;
-                            pCx = p.cx;
-                            var pCy: Float;
-                            pCy = p.cy;
+                            var pCx: Float = p.cx;
+                            var pCy: Float = p.cy;
                             if ((pCx - px) * (pCx - px) + (pCy - py) * (pCy - py) < mdist) {
                                 skip = true;
                                 break;
@@ -303,18 +288,13 @@ class Distillery extends BiomeDisp {
                         if (skip) {
                             continue;
                         }
-                        var lp: tool.CPoint;
-                        lp = new tool.CPoint(Std.int(px), Std.int(py));
+                        var lp: tool.CPoint = new tool.CPoint(Std.int(px), Std.int(py));
                         super.addCandle(lp.cx, lp.cy);
                         this.lightPoints.push(lp);
-                        var lmap7: LevelMap;
-                        lmap7 = this.lmap;
-                        var var461: Int;
-                        var461 = cx + cy * lmap7.wid;
-                        var decoGrid2: Array<Int>;
-                        decoGrid2 = lmap7.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid2[var461];
+                        var lmap7: LevelMap = this.lmap;
+                        var var461: Int = cx + cy * lmap7.wid;
+                        var decoGrid2: Array<Int> = lmap7.decoGrid;
+                        var varrmw0: Int = decoGrid2[var461];
                         decoGrid2[var461] = varrmw0 | 524288;
                     }
                 }
@@ -323,40 +303,20 @@ class Distillery extends BiomeDisp {
     }
 
     public override function decorateLevel(): Void {
-        var i: Int;
-        var tile: h2d.Tile;
-        var var88: Float;
-        var info: { var frame: Int; var h: Float; var w: Float; };
-        var var34: ((Dynamic, Dynamic) -> Int);
-        var var112: ((Dynamic, Dynamic) -> Int);
-        var hasRoof: Bool;
-        var rectWid: Int;
-        var lmap2: LevelMap;
-        var var144: Int;
-        var var146: Int;
-        var var63: Bool;
-        var perlin: hxd.Perlin;
-        var threshold: Float;
-        var addBottles: ((Bool) -> Void);
-        var var54: Rectangle;
-        var var262: Float;
-        var py: Array<Int>;
-        var placeTile: ((String) -> Int);
-        var count: Int;
-        var diff: Int;
         super.decorateLevel();
         this.archInfo = ([] : Array<{ var frame: Int; var h: Float; var w: Float; }>);
         var levelSlib: SpriteLib = this.level.slib;
-        if (0 < 0 || !levelSlib.groups.exists("arche") || (levelSlib.groups.get("arche") : LibGroup).frames.length <= 0) {
+        var rpIndex = 0;
+        if (rpIndex < 0 || !levelSlib.groups.exists("arche") || (levelSlib.groups.get("arche") : LibGroup).frames.length <= rpIndex) {
             throw "Unknown group " + "arche";
         }
         var archCount: Int = (levelSlib.groups.get("arche") : LibGroup).frames.length;
         var minWidth: Float = Math.POSITIVE_INFINITY;
         var minHeight: Float = Math.POSITIVE_INFINITY;
+        var i: Int;
         for (i in 0...archCount) {
-            tile = this.level.slib.getTile("arche", i);
-            var88 = tile.width / 24.0;
-            info = { w: var88, h: tile.height / 24.0, frame: i };
+            var tile: h2d.Tile = this.level.slib.getTile("arche", i);
+            var info = { w: tile.width / 24.0, h: tile.height / 24.0, frame: i };
             this.archInfo.push(info);
             if (info.w < minWidth) {
                 minWidth = info.w;
@@ -366,23 +326,13 @@ class Distillery extends BiomeDisp {
             }
         }
         var archInfo2: Array<{ var frame: Int; var h: Float; var w: Float; }> = cast this.archInfo;
-        if (__anon_32903 == null) {
-            var34 = null;
-        } else {
-            var34 = __anon_32903;
-        }
-        archInfo2.sort(var34);
+        archInfo2.sort(function(a,b) {var dh = Std.int(b.h - a.h); if (dh == 0) return Std.int(b.w - a.w); return dh;});
         this.zones = ([] : Array<{ var h: Int; var w: Int; var x: Int; var y: Int; }>);
         for (dp in this.lmap.listDecoPlatforms(Math.floor(minWidth), 512, 6422528)) {
             this.parsePlatform(dp.cx, dp.cy, dp.wid, Std.int(minWidth), Std.int(minHeight));
         }
         var zones2: Array<{ var h: Int; var w: Int; var x: Int; var y: Int; }> = cast this.zones;
-        if (__anon_32905 == null) {
-            var112 = null;
-        } else {
-            var112 = __anon_32905;
-        }
-        zones2.sort(var112);
+        zones2.sort(function(a,b) {var h = b.h - a.h; if (h == 0) return b.w - a.w; return h;});
         for (zone in this.zones) {
             this.drawArches(zone.x, zone.y, zone.w, zone.h);
         }
@@ -390,20 +340,21 @@ class Distillery extends BiomeDisp {
         var selector: Selector = new Selector(8, 262282, Compare.Equal, null, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(selector, SplitMode.Vertical);
         for (rect in rects) {
-            if (rect.hei >= 7 && rect.wid >= 2 && this.lmap.getRoomAt(rect.x, rect.y).rType != "Shop") {
-                hasRoof = true;
-                rectWid = rect.wid;
-                for (i in 0...rectWid) {
+            if (!(rect.hei >= 7 && rect.wid >= 2 && this.lmap.getRoomAt(rect.x, rect.y).rType != "Shop")) { continue; }
+                var hasRoof: Bool = true;
+                for (i in 0...rect.wid) {
                     if (hasRoof) {
-                        lmap2 = this.lmap;
-                        var144 = rect.x + i;
-                        var146 = rect.y - 1;
+                        var lmap2: LevelMap = this.lmap;
+                        var var144: Int = rect.x + i;
+                        var var146: Int = rect.y - 1;
                         if (var144 >= 0 && var144 < lmap2.wid && var146 >= 0 && var146 < lmap2.hei) {
-                            if (var144 < 0 || var144 >= lmap2.wid || var146 < 0 || var146 >= lmap2.hei || lmap2.collisions[var144 + var146 * lmap2.wid] & 225 == 1) {
+                            if (lmap2.hasCollEq(var144, var146, 225, 1)) {
+                                var var63: Bool;
                                 if (var144 >= 0 && var144 < lmap2.wid && var146 >= 0 && var146 < lmap2.hei) {
                                     if (lmap2.collisions[var144 + var146 * lmap2.wid] & 8 != 0) {
-                                        if (var144 < 0 || var144 >= lmap2.wid || var146 + 1 < 0 || var146 + 1 >= lmap2.hei || lmap2.collisions[var144 + (var146 + 1) * lmap2.wid] & 1 != 0) {
-                                            var63 = var144 >= 0 && var144 < lmap2.wid && var146 - 1 >= 0 && var146 - 1 < lmap2.hei && lmap2.collisions[var144 + (var146 - 1) * lmap2.wid] & 512 != 0;
+                                        if (lmap2.hasColl(var144, var146 + 1)) {
+                                            var rpAbove = var146 - 1;
+                                            var63 = var144 >= 0 && var144 < lmap2.wid && rpAbove >= 0 && rpAbove < lmap2.hei && lmap2.collisions[var144 + rpAbove * lmap2.wid] & 512 != 0;
                                         } else {
                                             var63 = true;
                                         }
@@ -430,49 +381,56 @@ class Distillery extends BiomeDisp {
                 if (!hasRoof) {
                     continue;
                 }
-                perlin = new hxd.Perlin();
-                threshold = 0.65;
-                addBottles = (function(__a0: Bool): Void { __anon_32907(rect, perlin, threshold, this, __a0); });
+                var perlin: hxd.Perlin = new hxd.Perlin();
+                var threshold: Float = 0.65;
+            var addBottles = function(front:Bool):Void {
+                for (dx in 0...Math.floor(rect.wid / 2.0)) {
+                    var p = (perlin.perlin(this.level.map.seed, (rect.x + dx) * 0.3, 0.0, 4) + 1.0) * 0.5;
+                    if (p >= threshold) continue;
+                    var rpX = rect.x + dx * 2;
+                    var rng2 = this.rng;
+                    var rpSeed1 = (rng2.seed * 16807.0) % 2147483647.0;
+                    rng2.seed = rpSeed1;
+                    var px = Std.int((rpX + 2.0 * (0.2 + ((Std.int(rpSeed1) & 1073741823) : Int) % 10007 / 10007.0 * 0.6000000000000001)) * 24.0);
+                    var py = rect.y * 24;
+                    var rng3 = this.rng;
+                    var rpMax = rect.hei * 24 * 0.5;
+                    var rpSeed2 = (rng3.seed * 16807.0) % 2147483647.0;
+                    rng3.seed = rpSeed2;
+                    var height = Std.int(48.0 + ((Std.int(rpSeed2) & 1073741823) : Int) % 10007 / 10007.0 * (rpMax - 48.0));
+                    this.addSuspendedBottle(px, py, height, front);
+                }
+            };
                 addBottles(true);
                 addBottles(false);
-            }
         }
-        selector = new Selector(8, 278554, Compare.Equal, null, null);
-        rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.Vertical);
-        var var228: Int = 0;
-        while (var228 < rects.length) {
-            if ((var228 : UInt) >= (rects.length : UInt)) {
-                var rect1: Rectangle = null;
-                var54 = null;
-            } else {
-                var rect2: Rectangle = rects[var228];
-                var54 = rect2;
-            }
-            var228++;
-            if (var54.hei >= 5 && var54.hei <= 15 && var54.wid >= 3) {
+        var selector = new Selector(8, 278554, Compare.Equal, null, null);
+        var rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.Vertical);
+        for (var54 in rects) {
+            if (!(var54.hei >= 5 && var54.hei <= 15 && var54.wid >= 3)) { continue; }
                 var hasCeiling: Bool = this.lmap.hasZoneDecoFlag(DecoFlag.Ceiling, var54.x, var54.y, var54.wid, 1, true);
                 var hasGround: Bool = this.lmap.hasZoneDecoFlag(DecoFlag.OnGround, var54.x, var54.y + var54.hei - 1, var54.wid, 1, true);
-                if (hasCeiling && hasGround) {
-                    var262 = var54.x + var54.wid * 0.5;
-                    py = [var54.y * 24];
-                    placeTile = (__lam0: String) -> __anon_32908(__ClosureCtx_18527.Ctx(this, var262 * 24.0, py), __lam0);
-                    count = Math.floor((var54.hei - 2) / 3.0);
-                    diff = var54.hei - 2 - count * 3;
+                if (!(hasCeiling && hasGround)) { continue; }
+                    var var262: Float = (var54.x + var54.wid * 0.5) * 24.0;
+            var py = var54.y * 24;
+            var placeTile = function(px: String):Int {
+                var t = this.level.slib.getTileRandom(px, 0.5, cast 0, this.rng.random, null);
+                this.addPixelTile(this.groupBackWallProps, t, var262, py, 262144, null, null, null, null, null);
+                return py += t.height;
+            };
+                    var count: Int = Math.floor((var54.hei - 2) / 3.0);
+                    var diff: Int = var54.hei - 2 - count * 3;
                     placeTile("columnTileTop");
                     if (diff > 0) {
                         placeTile("columnTile1");
                     }
-                    i = 0;
-                    while (i < count) {
-                        i++;
+            for (i in 0...count) {
                         placeTile("columnTile3");
                     }
                     if (diff > 1) {
                         placeTile("columnTile1");
                     }
                     placeTile("columnTileBase");
-                }
-            }
         }
     }
 
@@ -855,27 +813,27 @@ class Distillery extends BiomeDisp {
     }
 
     public function archParallaxCallback(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
-        var addToScroller: ((String, Int, Float, ?Null<Int>) -> h2d.Bitmap) = (function(__a0: String, __a1: Int, __a2: Float, ?__a3: Int): h2d.Bitmap { return __anon_32913(xmin, xmax, ymin, ymax, this, __a0, __a1, __a2, __a3); });
+        var addToScroller = function(rtName: String, rtIndex: Int, rtSpeed: Float, rtFrame: Int = -1): h2d.Bitmap {
+            var archHeight: Int = (ymax - ymin) * 24;
+            var delta: Int = Std.int(((512 - archHeight) : Int) / 2);
+            var filename: String = rtName + rtIndex + "_" + delta;
+            if (rtFrame >= 0) {
+                filename = filename + "_" + rtFrame;
+            }
+            var tile: h2d.Tile = hxd.Res.load(filename + ".png").toImage().toTile();
+            return this.addBgScroller(xmin, xmax, ymin, ymax, tile, rtSpeed, 1.0, true, null, null);
+        };
         var addFogToScroller: ((Int, Float) -> h2d.Bitmap) = (index, speedX) -> addToScroller("scroller/distillery/fog", index, speedX);
-        var addArchToScroller: ((Int, Float, ?Null<Int>) -> h2d.Bitmap) = function(index: Int, speedX: Float, frame: Int = -1): h2d.Bitmap {
-        var var7: Int = frame;
-        var var3: hl.Ref<Int> = new hl.Ref(var7);
-        return addToScroller("scroller/distillery/arche", index, speedX, var7);
-    };
+        var addArchToScroller = function(index: Int, speedX: Float, frame: Int = -1): h2d.Bitmap {
+            return addToScroller("scroller/distillery/arche", index, speedX, frame);
+        };
         var bg5: h2d.Bitmap = addArchToScroller(5, 0.6);
         var fog3: h2d.Bitmap = addFogToScroller(3, 0.7);
         var bg4: h2d.Bitmap = addArchToScroller(4, 0.6);
         var fog2: h2d.Bitmap = addFogToScroller(2, 0.8);
         var bg3: h2d.Bitmap = addArchToScroller(3, 0.65);
         var fog1: h2d.Bitmap = addFogToScroller(1, 0.1);
-        var rng2: Rand = this.rng;
-        var var49: Float = (rng2.seed * 16807.0) % 2147483647.0;
-        rng2.seed = var49;
-        var var26: Int = Std.int(var49);
-        var26 = var26 & 1073741823;
-        var26 = var26 % 3;
-        var var53: hl.Ref<Int> = new hl.Ref(var26);
-        var bg2: h2d.Bitmap = addArchToScroller(2, 0.75, var26);
+        var bg2: h2d.Bitmap = addArchToScroller(2, 0.75, this.rng.random(3));
         var fog0: h2d.Bitmap = addFogToScroller(0, 0.1);
         var bg1: h2d.Bitmap = addArchToScroller(1, 0.85);
         var bg0: h2d.Bitmap = addArchToScroller(0, 0.95);

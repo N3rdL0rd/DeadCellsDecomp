@@ -124,253 +124,13 @@ class WiggleWhip extends tool.Cooldown.Weapon {
             var var7: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks: Array<Int> = ownerController.getMovementSticks(null);
             var leftDeadZone2: Null<Float> = ownerController.leftDeadZone;
-            var var83: Float;
-            if (!ownerController.manualLock && !ownerController.parent.isLocked && (ownerController.parent.exclusiveId == null || ownerController.parent.exclusiveId == ownerController.id) && !(Sys.time() < ownerController.parent.suspendTimer)) {
-                var parent3: tool.Controller;
-                parent3 = ownerController.parent;
-                var var24: Int;
-                var24 = parent3.get_bindings().primary[11];
-                var var91: Bool;
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var24 >= 0) {
-                    var91 = hxd.Key.isDown(var24);
-                } else {
-                    var91 = false;
-                }
-                var var29: Bool;
-                if (!var91) {
-                    var var95: Int;
-                    var95 = parent3.get_bindings().secondary[11];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var95 >= 0) {
-                        var29 = hxd.Key.isDown(var95);
-                    } else {
-                        var29 = false;
-                    }
-                } else {
-                    var29 = true;
-                }
-                var var31: Bool;
-                if (!var29) {
-                    var var107: Int;
-                    var107 = parent3.get_bindings().third[11];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var107 >= 0) {
-                        var31 = hxd.Key.isDown(var107);
-                    } else {
-                        var31 = false;
-                    }
-                } else {
-                    var31 = true;
-                }
-                if (!(!var31 && !parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11])) || parent3.padIsDown(parent3.get_bindings().padC[11])) {
-                    var83 = -1.0 * var7;
-                } else {
-                    var parent2: tool.Controller;
-                    parent2 = ownerController.parent;
-                    var var146: Int;
-                    var146 = parent2.get_bindings().primary[13];
-                    var var156: Bool;
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var146 >= 0) {
-                        var156 = hxd.Key.isDown(var146);
-                    } else {
-                        var156 = false;
-                    }
-                    var var34: Bool;
-                    if (!var156) {
-                        var var160: Int;
-                        var160 = parent2.get_bindings().secondary[13];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var160 >= 0) {
-                            var34 = hxd.Key.isDown(var160);
-                        } else {
-                            var34 = false;
-                        }
-                    } else {
-                        var34 = true;
-                    }
-                    var var36: Bool;
-                    if (!var34) {
-                        var var172: Int;
-                        var172 = parent2.get_bindings().third[13];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var172 >= 0) {
-                            var36 = hxd.Key.isDown(var172);
-                        } else {
-                            var36 = false;
-                        }
-                    } else {
-                        var36 = true;
-                    }
-                    if (!(!var36 && !parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13])) || parent2.padIsDown(parent2.get_bindings().padC[13])) {
-                        var83 = 1.0 * var7;
-                    } else {
-                        if (ownerController.parent.gc == null) {
-                            var83 = 0.0;
-                        } else {
-                            var var210: Float;
-                            var210 = 0.0;
-                            for (var214 in movementSticks) {
-                                var parentGc: GamePad;
-                                parentGc = ownerController.parent.gc;
-                                var var220: Float;
-                                if (leftDeadZone2 == null) {
-                                    var220 = -1.0;
-                                } else {
-                                    var var221: Float;
-                                    var221 = cast(leftDeadZone2, Float);
-                                    var220 = (var221 < 0.0 ? 0.0 : (var221 > 1.0 ? 1.0 : var221));
-                                }
-                                var var239: Float;
-                                if (parentGc.device != null) {
-                                    var var224: Int;
-                                    var224 = GamePad.MAPPING[var214];
-                                    var var233: Float;
-                                    if (var224 > -1 && var224 < parentGc.device.values.length) {
-                                        var233 = parentGc.device.values[var224];
-                                    } else {
-                                        var233 = 0.0;
-                                    }
-                                    var var238: Float;
-                                    if (var220 < 0.0) {
-                                        var238 = parentGc.deadZone;
-                                    } else {
-                                        var238 = var220;
-                                    }
-                                    var239 = (-var238 < var233 && var233 < var238 ? 0.0 : var233);
-                                } else {
-                                    var239 = 0.0;
-                                }
-                                var210 += var239;
-                            }
-                            var83 = var210 * var7;
-                        }
-                    }
-                }
-            } else {
-                var83 = 0.0;
-            }
+            var var83: Float = ownerController.axisValue(11, 13, movementSticks, leftDeadZone2, var7);
             var lx: Float = var83;
             var ownerController2: tool.Controller.ControllerAccess = this.owner.controller;
             var var249: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
             var movementSticks2: Array<Int> = ownerController2.getMovementSticks(true);
             var leftDeadZone3: Null<Float> = ownerController2.leftDeadZone;
-            var var267: Float;
-            if (!ownerController2.manualLock && !ownerController2.parent.isLocked && (ownerController2.parent.exclusiveId == null || ownerController2.parent.exclusiveId == ownerController2.id) && !(Sys.time() < ownerController2.parent.suspendTimer)) {
-                var parent4: tool.Controller;
-                parent4 = ownerController2.parent;
-                var var271: Int;
-                var271 = parent4.get_bindings().primary[12];
-                var var281: Bool;
-                if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var271 >= 0) {
-                    var281 = hxd.Key.isDown(var271);
-                } else {
-                    var281 = false;
-                }
-                var var295: Bool;
-                if (!var281) {
-                    var var285: Int;
-                    var285 = parent4.get_bindings().secondary[12];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var285 >= 0) {
-                        var295 = hxd.Key.isDown(var285);
-                    } else {
-                        var295 = false;
-                    }
-                } else {
-                    var295 = true;
-                }
-                var var309: Bool;
-                if (!var295) {
-                    var var299: Int;
-                    var299 = parent4.get_bindings().third[12];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var299 >= 0) {
-                        var309 = hxd.Key.isDown(var299);
-                    } else {
-                        var309 = false;
-                    }
-                } else {
-                    var309 = true;
-                }
-                if (!(!var309 && !parent4.padIsDown(parent4.get_bindings().padA[12]) && !parent4.padIsDown(parent4.get_bindings().padB[12])) || parent4.padIsDown(parent4.get_bindings().padC[12])) {
-                    var267 = -1.0 * var249;
-                } else {
-                    var parent5: tool.Controller;
-                    parent5 = ownerController2.parent;
-                    var var341: Int;
-                    var341 = parent5.get_bindings().primary[10];
-                    var var351: Bool;
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var341 >= 0) {
-                        var351 = hxd.Key.isDown(var341);
-                    } else {
-                        var351 = false;
-                    }
-                    var var364: Bool;
-                    if (!var351) {
-                        var var355: Int;
-                        var355 = parent5.get_bindings().secondary[10];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var355 >= 0) {
-                            var364 = hxd.Key.isDown(var355);
-                        } else {
-                            var364 = false;
-                        }
-                    } else {
-                        var364 = true;
-                    }
-                    var var378: Bool;
-                    if (!var364) {
-                        var var368: Int;
-                        var368 = parent5.get_bindings().third[10];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var368 >= 0) {
-                            var378 = hxd.Key.isDown(var368);
-                        } else {
-                            var378 = false;
-                        }
-                    } else {
-                        var378 = true;
-                    }
-                    if (!(!var378 && !parent5.padIsDown(parent5.get_bindings().padA[10]) && !parent5.padIsDown(parent5.get_bindings().padB[10])) || parent5.padIsDown(parent5.get_bindings().padC[10])) {
-                        var267 = 1.0 * var249;
-                    } else {
-                        if (ownerController2.parent.gc == null) {
-                            var267 = 0.0;
-                        } else {
-                            var var409: Float;
-                            var409 = 0.0;
-                            for (var413 in movementSticks2) {
-                                var parentGc2: GamePad;
-                                parentGc2 = ownerController2.parent.gc;
-                                var var420: Float;
-                                if (leftDeadZone3 == null) {
-                                    var420 = -1.0;
-                                } else {
-                                    var var421: Float;
-                                    var421 = cast(leftDeadZone3, Float);
-                                    var420 = (var421 < 0.0 ? 0.0 : (var421 > 1.0 ? 1.0 : var421));
-                                }
-                                var var444: Float;
-                                if (parentGc2.device != null) {
-                                    var var428: Int;
-                                    var428 = GamePad.MAPPING[var413];
-                                    var var438: Float;
-                                    if (var428 > -1 && var428 < parentGc2.device.values.length) {
-                                        var438 = parentGc2.device.values[var428];
-                                    } else {
-                                        var438 = 0.0;
-                                    }
-                                    var var443: Float;
-                                    if (var420 < 0.0) {
-                                        var443 = parentGc2.deadZone;
-                                    } else {
-                                        var443 = var420;
-                                    }
-                                    var444 = (-var443 < var438 && var438 < var443 ? 0.0 : var438);
-                                } else {
-                                    var444 = 0.0;
-                                }
-                                var409 += var444;
-                            }
-                            var267 = var409 * var249;
-                        }
-                    }
-                }
-            } else {
-                var267 = 0.0;
-            }
+            var var267: Float = ownerController2.axisValue(12, 10, movementSticks2, leftDeadZone3, var249);
             var ly: Float = -var267;
             var intensity: Float = lx * lx + ly * ly;
             var angle: Float = Math.atan2(ly, lx);
@@ -444,27 +204,28 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 diffY = var575 - this.chainHitPosY;
                 var tanAngle: Float;
                 tanAngle = Math.tan(currentAngle);
-                if (!((diffY < 0.0 ? -diffY : diffY) < (diffX < 0.0 ? -diffX : diffX)) && tanAngle != 0.0) {
+                if (!((diffX < 0.0 ? -diffX : diffX) > (diffY < 0.0 ? -diffY : diffY)) && tanAngle != 0.0) {
                     var diffX1: Float;
                     diffX1 = diffY / tanAngle;
                 } else {
                     var diffY1: Float;
                     diffY1 = diffX * tanAngle;
                 }
+                var rtBody = this;
                 var chainDx2: Float;
-                chainDx2 = this.chainDx;
+                chainDx2 = rtBody.chainDx;
                 var var606: Float;
                 var606 = Math.cos(bounceAngle);
                 var chainDy2: Float;
                 chainDy2 = this.chainDy;
-                this.chainDx = chainDx2 + var606 * (chainDy2 < 0.0 ? -chainDy2 : chainDy2) * this.bouncePct;
+                rtBody.chainDx = chainDx2 + var606 * (chainDy2 < 0.0 ? -chainDy2 : chainDy2) * this.bouncePct;
                 var chainDy3: Float;
-                chainDy3 = this.chainDy;
+                chainDy3 = rtBody.chainDy;
                 var var611: Float;
                 var611 = Math.sin(bounceAngle);
                 var chainDx3: Float;
                 chainDx3 = this.chainDx;
-                this.chainDy = chainDy3 + var611 * (chainDx3 < 0.0 ? -chainDx3 : chainDx3) * this.bouncePct;
+                rtBody.chainDy = chainDy3 + var611 * (chainDx3 < 0.0 ? -chainDx3 : chainDx3) * this.bouncePct;
             } else {
                 var var620: Float;
                 var620 = Math.cos(2.0 * currentAngle - ancientAngle) * oldR;

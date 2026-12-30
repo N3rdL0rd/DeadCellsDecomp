@@ -351,7 +351,7 @@ abstract BossRush_bosses({ var boss: String; var level: String; var props: { @:o
 }
 
 abstract Level_specificLoots_kind(Dynamic) from Dynamic to Dynamic {
-    public static var NAMES: Array<Dynamic> = ["Weapon", "Active", "WeaponOrActive", "Talisman", "ChosenTier"];
+    public static var NAMES: Array<String> = ["Weapon", "Active", "WeaponOrActive", "Talisman", "ChosenTier"];
 }
 
 abstract Room_group(Dynamic) from Dynamic to Dynamic {

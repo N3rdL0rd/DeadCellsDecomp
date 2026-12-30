@@ -673,11 +673,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var15 = new h2d.col.IPoint();
-            if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+            var rpPivot = bg2.pivot;
+            if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
                 var15.x = -Std.int(bg2.pivot.coordX + realX2);
                 var15.y = -Std.int(bg2.pivot.coordY + realY2);
             } else {
-                if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                var rpPivot2 = bg2.pivot;
+                if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
                     var15.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
                     var15.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
                 }
@@ -686,11 +688,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth: Float = bg2.rawTile.width;
             var rawTileHeight: Float = bg2.rawTile.height;
             var15 = new h2d.col.IPoint();
-            if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+            var rpPivot3 = bg2.pivot;
+            if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
                 var15.x = -Std.int(bg2.pivot.coordX);
                 var15.y = -Std.int(bg2.pivot.coordY);
             } else {
-                if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                var rpPivot4 = bg2.pivot;
+                if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
                     var15.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
                     var15.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
                 }
@@ -714,11 +718,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid3: Float = frameData3.realWid;
             var realHei4: Float = frameData3.realHei;
             var150 = new h2d.col.IPoint();
-            if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
+            var rpPivot5 = bg3.pivot;
+            if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
                 var150.x = -Std.int(bg3.pivot.coordX + realX3);
                 var150.y = -Std.int(bg3.pivot.coordY + realY3);
             } else {
-                if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
+                var rpPivot6 = bg3.pivot;
+                if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
                     var150.x = -Std.int(realWid3 * bg3.pivot.centerFactorX + realX3);
                     var150.y = -Std.int(realHei4 * bg3.pivot.centerFactorY + realY3);
                 }
@@ -727,11 +733,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth2: Float = bg3.rawTile.width;
             var rawTileHeight2: Float = bg3.rawTile.height;
             var150 = new h2d.col.IPoint();
-            if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
+            var rpPivot7 = bg3.pivot;
+            if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
                 var150.x = -Std.int(bg3.pivot.coordX);
                 var150.y = -Std.int(bg3.pivot.coordY);
             } else {
-                if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
+                var rpPivot8 = bg3.pivot;
+                if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
                     var150.x = -Std.int(rawTileWidth2 * bg3.pivot.centerFactorX);
                     var150.y = -Std.int(rawTileHeight2 * bg3.pivot.centerFactorY);
                 }
@@ -755,11 +763,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid4: Float = frameData4.realWid;
             var realHei5: Float = frameData4.realHei;
             var244 = new h2d.col.IPoint();
-            if (!bg4.pivot.isUndefined && !bg4.pivot.usingFactor) {
+            var rpPivot9 = bg4.pivot;
+            if (!rpPivot9.isUndefined && !rpPivot9.usingFactor) {
                 var244.x = -Std.int(bg4.pivot.coordX + realX4);
                 var244.y = -Std.int(bg4.pivot.coordY + realY4);
             } else {
-                if (!bg4.pivot.isUndefined && bg4.pivot.usingFactor) {
+                var rpPivot10 = bg4.pivot;
+                if (!rpPivot10.isUndefined && rpPivot10.usingFactor) {
                     var244.x = -Std.int(realWid4 * bg4.pivot.centerFactorX + realX4);
                     var244.y = -Std.int(realHei5 * bg4.pivot.centerFactorY + realY4);
                 }
@@ -768,11 +778,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth3: Float = bg4.rawTile.width;
             var rawTileHeight3: Float = bg4.rawTile.height;
             var244 = new h2d.col.IPoint();
-            if (!bg4.pivot.isUndefined && !bg4.pivot.usingFactor) {
+            var rpPivot11 = bg4.pivot;
+            if (!rpPivot11.isUndefined && !rpPivot11.usingFactor) {
                 var244.x = -Std.int(bg4.pivot.coordX);
                 var244.y = -Std.int(bg4.pivot.coordY);
             } else {
-                if (!bg4.pivot.isUndefined && bg4.pivot.usingFactor) {
+                var rpPivot12 = bg4.pivot;
+                if (!rpPivot12.isUndefined && rpPivot12.usingFactor) {
                     var244.x = -Std.int(rawTileWidth3 * bg4.pivot.centerFactorX);
                     var244.y = -Std.int(rawTileHeight3 * bg4.pivot.centerFactorY);
                 }
@@ -796,11 +808,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid5: Float = frameData5.realWid;
             var realHei6: Float = frameData5.realHei;
             var340 = new h2d.col.IPoint();
-            if (!bg5.pivot.isUndefined && !bg5.pivot.usingFactor) {
+            var rpPivot13 = bg5.pivot;
+            if (!rpPivot13.isUndefined && !rpPivot13.usingFactor) {
                 var340.x = -Std.int(bg5.pivot.coordX + realX5);
                 var340.y = -Std.int(bg5.pivot.coordY + realY5);
             } else {
-                if (!bg5.pivot.isUndefined && bg5.pivot.usingFactor) {
+                var rpPivot14 = bg5.pivot;
+                if (!rpPivot14.isUndefined && rpPivot14.usingFactor) {
                     var340.x = -Std.int(realWid5 * bg5.pivot.centerFactorX + realX5);
                     var340.y = -Std.int(realHei6 * bg5.pivot.centerFactorY + realY5);
                 }
@@ -809,11 +823,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth4: Float = bg5.rawTile.width;
             var rawTileHeight4: Float = bg5.rawTile.height;
             var340 = new h2d.col.IPoint();
-            if (!bg5.pivot.isUndefined && !bg5.pivot.usingFactor) {
+            var rpPivot15 = bg5.pivot;
+            if (!rpPivot15.isUndefined && !rpPivot15.usingFactor) {
                 var340.x = -Std.int(bg5.pivot.coordX);
                 var340.y = -Std.int(bg5.pivot.coordY);
             } else {
-                if (!bg5.pivot.isUndefined && bg5.pivot.usingFactor) {
+                var rpPivot16 = bg5.pivot;
+                if (!rpPivot16.isUndefined && rpPivot16.usingFactor) {
                     var340.x = -Std.int(rawTileWidth4 * bg5.pivot.centerFactorX);
                     var340.y = -Std.int(rawTileHeight4 * bg5.pivot.centerFactorY);
                 }
@@ -837,11 +853,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid6: Float = frameData6.realWid;
             var realHei7: Float = frameData6.realHei;
             var434 = new h2d.col.IPoint();
-            if (!bg6.pivot.isUndefined && !bg6.pivot.usingFactor) {
+            var rpPivot17 = bg6.pivot;
+            if (!rpPivot17.isUndefined && !rpPivot17.usingFactor) {
                 var434.x = -Std.int(bg6.pivot.coordX + realX6);
                 var434.y = -Std.int(bg6.pivot.coordY + realY6);
             } else {
-                if (!bg6.pivot.isUndefined && bg6.pivot.usingFactor) {
+                var rpPivot18 = bg6.pivot;
+                if (!rpPivot18.isUndefined && rpPivot18.usingFactor) {
                     var434.x = -Std.int(realWid6 * bg6.pivot.centerFactorX + realX6);
                     var434.y = -Std.int(realHei7 * bg6.pivot.centerFactorY + realY6);
                 }
@@ -850,11 +868,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth5: Float = bg6.rawTile.width;
             var rawTileHeight5: Float = bg6.rawTile.height;
             var434 = new h2d.col.IPoint();
-            if (!bg6.pivot.isUndefined && !bg6.pivot.usingFactor) {
+            var rpPivot19 = bg6.pivot;
+            if (!rpPivot19.isUndefined && !rpPivot19.usingFactor) {
                 var434.x = -Std.int(bg6.pivot.coordX);
                 var434.y = -Std.int(bg6.pivot.coordY);
             } else {
-                if (!bg6.pivot.isUndefined && bg6.pivot.usingFactor) {
+                var rpPivot20 = bg6.pivot;
+                if (!rpPivot20.isUndefined && rpPivot20.usingFactor) {
                     var434.x = -Std.int(rawTileWidth5 * bg6.pivot.centerFactorX);
                     var434.y = -Std.int(rawTileHeight5 * bg6.pivot.centerFactorY);
                 }
@@ -878,11 +898,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid7: Float = frameData7.realWid;
             var realHei8: Float = frameData7.realHei;
             var528 = new h2d.col.IPoint();
-            if (!bg7.pivot.isUndefined && !bg7.pivot.usingFactor) {
+            var rpPivot21 = bg7.pivot;
+            if (!rpPivot21.isUndefined && !rpPivot21.usingFactor) {
                 var528.x = -Std.int(bg7.pivot.coordX + realX7);
                 var528.y = -Std.int(bg7.pivot.coordY + realY7);
             } else {
-                if (!bg7.pivot.isUndefined && bg7.pivot.usingFactor) {
+                var rpPivot22 = bg7.pivot;
+                if (!rpPivot22.isUndefined && rpPivot22.usingFactor) {
                     var528.x = -Std.int(realWid7 * bg7.pivot.centerFactorX + realX7);
                     var528.y = -Std.int(realHei8 * bg7.pivot.centerFactorY + realY7);
                 }
@@ -891,11 +913,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth6: Float = bg7.rawTile.width;
             var rawTileHeight6: Float = bg7.rawTile.height;
             var528 = new h2d.col.IPoint();
-            if (!bg7.pivot.isUndefined && !bg7.pivot.usingFactor) {
+            var rpPivot23 = bg7.pivot;
+            if (!rpPivot23.isUndefined && !rpPivot23.usingFactor) {
                 var528.x = -Std.int(bg7.pivot.coordX);
                 var528.y = -Std.int(bg7.pivot.coordY);
             } else {
-                if (!bg7.pivot.isUndefined && bg7.pivot.usingFactor) {
+                var rpPivot24 = bg7.pivot;
+                if (!rpPivot24.isUndefined && rpPivot24.usingFactor) {
                     var528.x = -Std.int(rawTileWidth6 * bg7.pivot.centerFactorX);
                     var528.y = -Std.int(rawTileHeight6 * bg7.pivot.centerFactorY);
                 }
@@ -919,11 +943,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid8: Float = frameData8.realWid;
             var realHei9: Float = frameData8.realHei;
             var622 = new h2d.col.IPoint();
-            if (!bg8.pivot.isUndefined && !bg8.pivot.usingFactor) {
+            var rpPivot25 = bg8.pivot;
+            if (!rpPivot25.isUndefined && !rpPivot25.usingFactor) {
                 var622.x = -Std.int(bg8.pivot.coordX + realX8);
                 var622.y = -Std.int(bg8.pivot.coordY + realY8);
             } else {
-                if (!bg8.pivot.isUndefined && bg8.pivot.usingFactor) {
+                var rpPivot26 = bg8.pivot;
+                if (!rpPivot26.isUndefined && rpPivot26.usingFactor) {
                     var622.x = -Std.int(realWid8 * bg8.pivot.centerFactorX + realX8);
                     var622.y = -Std.int(realHei9 * bg8.pivot.centerFactorY + realY8);
                 }
@@ -932,11 +958,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth7: Float = bg8.rawTile.width;
             var rawTileHeight7: Float = bg8.rawTile.height;
             var622 = new h2d.col.IPoint();
-            if (!bg8.pivot.isUndefined && !bg8.pivot.usingFactor) {
+            var rpPivot27 = bg8.pivot;
+            if (!rpPivot27.isUndefined && !rpPivot27.usingFactor) {
                 var622.x = -Std.int(bg8.pivot.coordX);
                 var622.y = -Std.int(bg8.pivot.coordY);
             } else {
-                if (!bg8.pivot.isUndefined && bg8.pivot.usingFactor) {
+                var rpPivot28 = bg8.pivot;
+                if (!rpPivot28.isUndefined && rpPivot28.usingFactor) {
                     var622.x = -Std.int(rawTileWidth7 * bg8.pivot.centerFactorX);
                     var622.y = -Std.int(rawTileHeight7 * bg8.pivot.centerFactorY);
                 }
@@ -960,11 +988,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid9: Float = frameData9.realWid;
             var realHei10: Float = frameData9.realHei;
             var716 = new h2d.col.IPoint();
-            if (!bg9.pivot.isUndefined && !bg9.pivot.usingFactor) {
+            var rpPivot29 = bg9.pivot;
+            if (!rpPivot29.isUndefined && !rpPivot29.usingFactor) {
                 var716.x = -Std.int(bg9.pivot.coordX + realX9);
                 var716.y = -Std.int(bg9.pivot.coordY + realY9);
             } else {
-                if (!bg9.pivot.isUndefined && bg9.pivot.usingFactor) {
+                var rpPivot30 = bg9.pivot;
+                if (!rpPivot30.isUndefined && rpPivot30.usingFactor) {
                     var716.x = -Std.int(realWid9 * bg9.pivot.centerFactorX + realX9);
                     var716.y = -Std.int(realHei10 * bg9.pivot.centerFactorY + realY9);
                 }
@@ -973,11 +1003,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth8: Float = bg9.rawTile.width;
             var rawTileHeight8: Float = bg9.rawTile.height;
             var716 = new h2d.col.IPoint();
-            if (!bg9.pivot.isUndefined && !bg9.pivot.usingFactor) {
+            var rpPivot31 = bg9.pivot;
+            if (!rpPivot31.isUndefined && !rpPivot31.usingFactor) {
                 var716.x = -Std.int(bg9.pivot.coordX);
                 var716.y = -Std.int(bg9.pivot.coordY);
             } else {
-                if (!bg9.pivot.isUndefined && bg9.pivot.usingFactor) {
+                var rpPivot32 = bg9.pivot;
+                if (!rpPivot32.isUndefined && rpPivot32.usingFactor) {
                     var716.x = -Std.int(rawTileWidth8 * bg9.pivot.centerFactorX);
                     var716.y = -Std.int(rawTileHeight8 * bg9.pivot.centerFactorY);
                 }
@@ -1006,11 +1038,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid10: Float = frameData10.realWid;
             var realHei11: Float = frameData10.realHei;
             var817 = new h2d.col.IPoint();
-            if (!bg10.pivot.isUndefined && !bg10.pivot.usingFactor) {
+            var rpPivot33 = bg10.pivot;
+            if (!rpPivot33.isUndefined && !rpPivot33.usingFactor) {
                 var817.x = -Std.int(bg10.pivot.coordX + realX10);
                 var817.y = -Std.int(bg10.pivot.coordY + realY10);
             } else {
-                if (!bg10.pivot.isUndefined && bg10.pivot.usingFactor) {
+                var rpPivot34 = bg10.pivot;
+                if (!rpPivot34.isUndefined && rpPivot34.usingFactor) {
                     var817.x = -Std.int(realWid10 * bg10.pivot.centerFactorX + realX10);
                     var817.y = -Std.int(realHei11 * bg10.pivot.centerFactorY + realY10);
                 }
@@ -1019,11 +1053,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth9: Float = bg10.rawTile.width;
             var rawTileHeight9: Float = bg10.rawTile.height;
             var817 = new h2d.col.IPoint();
-            if (!bg10.pivot.isUndefined && !bg10.pivot.usingFactor) {
+            var rpPivot35 = bg10.pivot;
+            if (!rpPivot35.isUndefined && !rpPivot35.usingFactor) {
                 var817.x = -Std.int(bg10.pivot.coordX);
                 var817.y = -Std.int(bg10.pivot.coordY);
             } else {
-                if (!bg10.pivot.isUndefined && bg10.pivot.usingFactor) {
+                var rpPivot36 = bg10.pivot;
+                if (!rpPivot36.isUndefined && rpPivot36.usingFactor) {
                     var817.x = -Std.int(rawTileWidth9 * bg10.pivot.centerFactorX);
                     var817.y = -Std.int(rawTileHeight9 * bg10.pivot.centerFactorY);
                 }
@@ -1047,11 +1083,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid11: Float = frameData11.realWid;
             var realHei12: Float = frameData11.realHei;
             var911 = new h2d.col.IPoint();
-            if (!bg11.pivot.isUndefined && !bg11.pivot.usingFactor) {
+            var rpPivot37 = bg11.pivot;
+            if (!rpPivot37.isUndefined && !rpPivot37.usingFactor) {
                 var911.x = -Std.int(bg11.pivot.coordX + realX11);
                 var911.y = -Std.int(bg11.pivot.coordY + realY11);
             } else {
-                if (!bg11.pivot.isUndefined && bg11.pivot.usingFactor) {
+                var rpPivot38 = bg11.pivot;
+                if (!rpPivot38.isUndefined && rpPivot38.usingFactor) {
                     var911.x = -Std.int(realWid11 * bg11.pivot.centerFactorX + realX11);
                     var911.y = -Std.int(realHei12 * bg11.pivot.centerFactorY + realY11);
                 }
@@ -1060,11 +1098,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth10: Float = bg11.rawTile.width;
             var rawTileHeight10: Float = bg11.rawTile.height;
             var911 = new h2d.col.IPoint();
-            if (!bg11.pivot.isUndefined && !bg11.pivot.usingFactor) {
+            var rpPivot39 = bg11.pivot;
+            if (!rpPivot39.isUndefined && !rpPivot39.usingFactor) {
                 var911.x = -Std.int(bg11.pivot.coordX);
                 var911.y = -Std.int(bg11.pivot.coordY);
             } else {
-                if (!bg11.pivot.isUndefined && bg11.pivot.usingFactor) {
+                var rpPivot40 = bg11.pivot;
+                if (!rpPivot40.isUndefined && rpPivot40.usingFactor) {
                     var911.x = -Std.int(rawTileWidth10 * bg11.pivot.centerFactorX);
                     var911.y = -Std.int(rawTileHeight10 * bg11.pivot.centerFactorY);
                 }
@@ -1088,11 +1128,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid12: Float = frameData12.realWid;
             var realHei13: Float = frameData12.realHei;
             var1005 = new h2d.col.IPoint();
-            if (!bg12.pivot.isUndefined && !bg12.pivot.usingFactor) {
+            var rpPivot41 = bg12.pivot;
+            if (!rpPivot41.isUndefined && !rpPivot41.usingFactor) {
                 var1005.x = -Std.int(bg12.pivot.coordX + realX12);
                 var1005.y = -Std.int(bg12.pivot.coordY + realY12);
             } else {
-                if (!bg12.pivot.isUndefined && bg12.pivot.usingFactor) {
+                var rpPivot42 = bg12.pivot;
+                if (!rpPivot42.isUndefined && rpPivot42.usingFactor) {
                     var1005.x = -Std.int(realWid12 * bg12.pivot.centerFactorX + realX12);
                     var1005.y = -Std.int(realHei13 * bg12.pivot.centerFactorY + realY12);
                 }
@@ -1101,11 +1143,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth11: Float = bg12.rawTile.width;
             var rawTileHeight11: Float = bg12.rawTile.height;
             var1005 = new h2d.col.IPoint();
-            if (!bg12.pivot.isUndefined && !bg12.pivot.usingFactor) {
+            var rpPivot43 = bg12.pivot;
+            if (!rpPivot43.isUndefined && !rpPivot43.usingFactor) {
                 var1005.x = -Std.int(bg12.pivot.coordX);
                 var1005.y = -Std.int(bg12.pivot.coordY);
             } else {
-                if (!bg12.pivot.isUndefined && bg12.pivot.usingFactor) {
+                var rpPivot44 = bg12.pivot;
+                if (!rpPivot44.isUndefined && rpPivot44.usingFactor) {
                     var1005.x = -Std.int(rawTileWidth11 * bg12.pivot.centerFactorX);
                     var1005.y = -Std.int(rawTileHeight11 * bg12.pivot.centerFactorY);
                 }
@@ -1129,11 +1173,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid13: Float = frameData13.realWid;
             var realHei14: Float = frameData13.realHei;
             var1099 = new h2d.col.IPoint();
-            if (!bg13.pivot.isUndefined && !bg13.pivot.usingFactor) {
+            var rpPivot45 = bg13.pivot;
+            if (!rpPivot45.isUndefined && !rpPivot45.usingFactor) {
                 var1099.x = -Std.int(bg13.pivot.coordX + realX13);
                 var1099.y = -Std.int(bg13.pivot.coordY + realY13);
             } else {
-                if (!bg13.pivot.isUndefined && bg13.pivot.usingFactor) {
+                var rpPivot46 = bg13.pivot;
+                if (!rpPivot46.isUndefined && rpPivot46.usingFactor) {
                     var1099.x = -Std.int(realWid13 * bg13.pivot.centerFactorX + realX13);
                     var1099.y = -Std.int(realHei14 * bg13.pivot.centerFactorY + realY13);
                 }
@@ -1142,11 +1188,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth12: Float = bg13.rawTile.width;
             var rawTileHeight12: Float = bg13.rawTile.height;
             var1099 = new h2d.col.IPoint();
-            if (!bg13.pivot.isUndefined && !bg13.pivot.usingFactor) {
+            var rpPivot47 = bg13.pivot;
+            if (!rpPivot47.isUndefined && !rpPivot47.usingFactor) {
                 var1099.x = -Std.int(bg13.pivot.coordX);
                 var1099.y = -Std.int(bg13.pivot.coordY);
             } else {
-                if (!bg13.pivot.isUndefined && bg13.pivot.usingFactor) {
+                var rpPivot48 = bg13.pivot;
+                if (!rpPivot48.isUndefined && rpPivot48.usingFactor) {
                     var1099.x = -Std.int(rawTileWidth12 * bg13.pivot.centerFactorX);
                     var1099.y = -Std.int(rawTileHeight12 * bg13.pivot.centerFactorY);
                 }
@@ -1237,7 +1285,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             lE3.posChanged = true;
             lE3.scaleY = 1.0 + var1248 * var1252;
         }
-        i = 0;
+        var i = 0;
         for (e in this.grass) {
             var var1262: Float;
             var1262 = 6.28 * i;
@@ -1261,7 +1309,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var1280 = Math.sin(var1265 + this.ftime * 0.01);
             var eE: HSpriteBE;
             eE = e.e;
-            e.e.rotation = var1274 + 0.1 * var1280;
+            eE.rotation = var1274 + 0.1 * var1280;
             var eS: Float;
             eS = e.s;
             var var1288: Float;
@@ -1272,7 +1320,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var1292 = Math.cos(var1288 + this.ftime * 0.1);
             var eE2: HSpriteBE;
             eE2 = e.e;
-            e.e.scaleX = eS * (1.0 + 0.03 * var1292);
+            eE2.scaleX = eS * (1.0 + 0.03 * var1292);
             var eS2: Float;
             eS2 = e.s;
             var var1302: Float;
@@ -1290,7 +1338,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var1322 = Math.cos(var1265 + this.ftime * 0.1 + i * 0.2);
             var eE3: HSpriteBE;
             eE3 = e.e;
-            e.e.x = eOx + 0.66 * var1322;
+            eE3.x = eOx + 0.66 * var1322;
             var bg14: HSprite;
             bg14 = this.bg;
             var var1345: h2d.col.IPoint;
@@ -1320,7 +1368,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var realHei3: Float;
                 realHei3 = frameData14.realHei;
                 var1345 = new h2d.col.IPoint();
-                if (!bg14.pivot.isUndefined && !bg14.pivot.usingFactor) {
+                var rpPivot49 = bg14.pivot;
+                if (!rpPivot49.isUndefined && !rpPivot49.usingFactor) {
                     var pivot2: SpritePivot;
                     pivot2 = bg14.pivot;
                     var1345.x = -Std.int(bg14.pivot.coordX + realX15);
@@ -1328,7 +1377,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     pivot3 = bg14.pivot;
                     var1345.y = -Std.int(bg14.pivot.coordY + realY15);
                 } else {
-                    if (!bg14.pivot.isUndefined && bg14.pivot.usingFactor) {
+                    var rpPivot50 = bg14.pivot;
+                    if (!rpPivot50.isUndefined && rpPivot50.usingFactor) {
                         var pivot4: SpritePivot;
                         pivot4 = bg14.pivot;
                         var1345.x = -Std.int(realWid15 * bg14.pivot.centerFactorX + realX15);
@@ -1347,7 +1397,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                 var rawTileHeight13: Float;
                 rawTileHeight13 = bg14.rawTile.height;
                 var1345 = new h2d.col.IPoint();
-                if (!bg14.pivot.isUndefined && !bg14.pivot.usingFactor) {
+                var rpPivot51 = bg14.pivot;
+                if (!rpPivot51.isUndefined && !rpPivot51.usingFactor) {
                     var pivot6: SpritePivot;
                     pivot6 = bg14.pivot;
                     var1345.x = -Std.int(bg14.pivot.coordX);
@@ -1355,7 +1406,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     pivot7 = bg14.pivot;
                     var1345.y = -Std.int(bg14.pivot.coordY);
                 } else {
-                    if (!bg14.pivot.isUndefined && bg14.pivot.usingFactor) {
+                    var rpPivot52 = bg14.pivot;
+                    if (!rpPivot52.isUndefined && rpPivot52.usingFactor) {
                         var pivot8: SpritePivot;
                         pivot8 = bg14.pivot;
                         var1345.x = -Std.int(rawTileWidth13 * bg14.pivot.centerFactorX);
@@ -1365,31 +1417,16 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
                     }
                 }
             }
-            var rawTile4: h2d.Tile;
-            rawTile4 = bg14.rawTile;
-            var x2: Int;
-            x2 = var1345.x;
-            rawTile4.dx = var1345.x;
-            var rawTile5: h2d.Tile;
-            rawTile5 = bg14.rawTile;
-            var y3: Int;
-            y3 = var1345.y;
-            rawTile5.dy = var1345.y;
-            var eE4: HSpriteBE;
-            eE4 = e.e;
-            var rawTile6: h2d.Tile;
-            rawTile6 = bg14.rawTile;
-            var rawTileHeight14: Float;
-            rawTileHeight14 = bg14.rawTile.height;
-            var eOy: Float;
-            eOy = e.oy;
-            eE4.y = rawTileHeight14 + e.oy;
+            bg14.rawTile.dx = var1345.x;
+            bg14.rawTile.dy = var1345.y;
+            e.e.y = bg14.rawTile.height + e.oy;
             i++;
         }
         var var1455: Bool;
         if (!this.gameOverVersion) {
             var cd2: Cooldown = this.cd;
-            var var1422: Float = (4.0 + Math.random() * 6.0) * this.cd.baseFps;
+            var rpBat = this.cd;
+            var var1422: Float = (4.0 + Math.random() * 6.0) * rpBat.baseFps;
             var var47: Bool;
             if (cd2.fastCheck.exists(314572800)) {
                 var47 = true;
@@ -1746,11 +1783,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid2: Float = frameData2.realWid;
             var realHei2: Float = frameData2.realHei;
             var15 = new h2d.col.IPoint();
-            if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+            var checkedPivot = bg2.pivot;
+            if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
                 var15.x = -Std.int(bg2.pivot.coordX + realX2);
                 var15.y = -Std.int(bg2.pivot.coordY + realY2);
             } else {
-                if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                var checkedPivot2 = bg2.pivot;
+                if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
                     var15.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
                     var15.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
                 }
@@ -1759,11 +1798,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth: Float = bg2.rawTile.width;
             var rawTileHeight: Float = bg2.rawTile.height;
             var15 = new h2d.col.IPoint();
-            if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+            var checkedPivot3 = bg2.pivot;
+            if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
                 var15.x = -Std.int(bg2.pivot.coordX);
                 var15.y = -Std.int(bg2.pivot.coordY);
             } else {
-                if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                var checkedPivot4 = bg2.pivot;
+                if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
                     var15.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
                     var15.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
                 }
@@ -1784,11 +1825,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid3: Float = frameData3.realWid;
             var realHei3: Float = frameData3.realHei;
             var133 = new h2d.col.IPoint();
-            if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
+            var checkedPivot5 = bg3.pivot;
+            if (!checkedPivot5.isUndefined && !checkedPivot5.usingFactor) {
                 var133.x = -Std.int(bg3.pivot.coordX + realX3);
                 var133.y = -Std.int(bg3.pivot.coordY + realY3);
             } else {
-                if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
+                var checkedPivot6 = bg3.pivot;
+                if (!checkedPivot6.isUndefined && checkedPivot6.usingFactor) {
                     var133.x = -Std.int(realWid3 * bg3.pivot.centerFactorX + realX3);
                     var133.y = -Std.int(realHei3 * bg3.pivot.centerFactorY + realY3);
                 }
@@ -1797,11 +1840,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth3: Float = bg3.rawTile.width;
             var rawTileHeight2: Float = bg3.rawTile.height;
             var133 = new h2d.col.IPoint();
-            if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
+            var checkedPivot7 = bg3.pivot;
+            if (!checkedPivot7.isUndefined && !checkedPivot7.usingFactor) {
                 var133.x = -Std.int(bg3.pivot.coordX);
                 var133.y = -Std.int(bg3.pivot.coordY);
             } else {
-                if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
+                var checkedPivot8 = bg3.pivot;
+                if (!checkedPivot8.isUndefined && checkedPivot8.usingFactor) {
                     var133.x = -Std.int(rawTileWidth3 * bg3.pivot.centerFactorX);
                     var133.y = -Std.int(rawTileHeight2 * bg3.pivot.centerFactorY);
                 }
@@ -1811,19 +1856,15 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg3.rawTile.dy = var133.y;
         var rawTileHeight3: Int = bg3.rawTile.height;
         var var203: Float = Math.random() * 33.0;
-        var p: HParticle = this.pool.alloc(this.sb_fxSmoke, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", 0.0, 0.0, null, null)), var113, rawTileHeight3 - var203, false, null, null);
-        var var212: Float = 16777215 >>> 16;
-        var var220: Float = var212 + ((202020 >>> 16) - var212) * 0.99;
-        p.r = Std.int((var220 > 0.0 ? var220 + 0.5 : (var220 < 0.0 ? var220 - 0.5 : 0.0))) / 255.0;
-        var var235: Float = 16777215 >>> 8 & 255;
-        var var244: Float = var235 + ((202020 >>> 8 & 255) - var235) * 0.99;
-        p.g = Std.int((var244 > 0.0 ? var244 + 0.5 : (var244 < 0.0 ? var244 - 0.5 : 0.0))) / 255.0;
-        var var257: Float = 16777215 & 255;
-        var var263: Float = var257 + ((202020 & 255) - var257) * 0.99;
-        p.b = Std.int((var263 > 0.0 ? var263 + 0.5 : (var263 < 0.0 ? var263 - 0.5 : 0.0))) / 255.0;
+        var p: HParticle = this.pool.alloc(this.sb_fxSmoke, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", (null : ((Int) -> Int)), null)), var113, rawTileHeight3 - var203, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        var var212: Float = (((16777215 : UInt) >>> 16) : UInt);
+        p.r = libs.MLib.round(var212 + ((((202020 : UInt) >>> 16) : UInt) - var212) * 0.99) / 255.0;
+        var var235: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        p.g = libs.MLib.round(var235 + ((((202020 : UInt) >>> 8 & 255) : UInt) - var235) * 0.99) / 255.0;
+        var var257: Float = (((16777215 : UInt) & 255) : UInt);
+        p.b = libs.MLib.round(var257 + ((((202020 : UInt) & 255) : UInt) - var257) * 0.99) / 255.0;
         p.setFadeS(0.05 + Math.random() * 0.09999999999999999, 0.6, 2.0);
-        var var283: Float = Math.random() * 1.5;
-        p.scaleX = p.scaleY = 2.5 + var283;
+        p.scaleX = p.scaleY = 2.5 + Math.random() * 1.5;
         p.dx = 0.1 + Math.random() * 0.19999999999999998;
         p.dy = -(0.02 + Math.random() * 0.18000000000000002);
         p.rotation = Math.random() * 6.28;
@@ -1841,11 +1882,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid4: Float = frameData4.realWid;
             var realHei4: Float = frameData4.realHei;
             var339 = new h2d.col.IPoint();
-            if (!bg4.pivot.isUndefined && !bg4.pivot.usingFactor) {
+            var checkedPivot9 = bg4.pivot;
+            if (!checkedPivot9.isUndefined && !checkedPivot9.usingFactor) {
                 var339.x = -Std.int(bg4.pivot.coordX + realX4);
                 var339.y = -Std.int(bg4.pivot.coordY + realY4);
             } else {
-                if (!bg4.pivot.isUndefined && bg4.pivot.usingFactor) {
+                var checkedPivot10 = bg4.pivot;
+                if (!checkedPivot10.isUndefined && checkedPivot10.usingFactor) {
                     var339.x = -Std.int(realWid4 * bg4.pivot.centerFactorX + realX4);
                     var339.y = -Std.int(realHei4 * bg4.pivot.centerFactorY + realY4);
                 }
@@ -1854,11 +1897,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth4: Float = bg4.rawTile.width;
             var rawTileHeight4: Float = bg4.rawTile.height;
             var339 = new h2d.col.IPoint();
-            if (!bg4.pivot.isUndefined && !bg4.pivot.usingFactor) {
+            var checkedPivot11 = bg4.pivot;
+            if (!checkedPivot11.isUndefined && !checkedPivot11.usingFactor) {
                 var339.x = -Std.int(bg4.pivot.coordX);
                 var339.y = -Std.int(bg4.pivot.coordY);
             } else {
-                if (!bg4.pivot.isUndefined && bg4.pivot.usingFactor) {
+                var checkedPivot12 = bg4.pivot;
+                if (!checkedPivot12.isUndefined && checkedPivot12.usingFactor) {
                     var339.x = -Std.int(rawTileWidth4 * bg4.pivot.centerFactorX);
                     var339.y = -Std.int(rawTileHeight4 * bg4.pivot.centerFactorY);
                 }
@@ -1879,11 +1924,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var realWid5: Float = frameData5.realWid;
             var realHei5: Float = frameData5.realHei;
             var431 = new h2d.col.IPoint();
-            if (!bg5.pivot.isUndefined && !bg5.pivot.usingFactor) {
+            var checkedPivot13 = bg5.pivot;
+            if (!checkedPivot13.isUndefined && !checkedPivot13.usingFactor) {
                 var431.x = -Std.int(bg5.pivot.coordX + realX5);
                 var431.y = -Std.int(bg5.pivot.coordY + realY5);
             } else {
-                if (!bg5.pivot.isUndefined && bg5.pivot.usingFactor) {
+                var checkedPivot14 = bg5.pivot;
+                if (!checkedPivot14.isUndefined && checkedPivot14.usingFactor) {
                     var431.x = -Std.int(realWid5 * bg5.pivot.centerFactorX + realX5);
                     var431.y = -Std.int(realHei5 * bg5.pivot.centerFactorY + realY5);
                 }
@@ -1892,11 +1939,13 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTileWidth6: Float = bg5.rawTile.width;
             var rawTileHeight5: Float = bg5.rawTile.height;
             var431 = new h2d.col.IPoint();
-            if (!bg5.pivot.isUndefined && !bg5.pivot.usingFactor) {
+            var checkedPivot15 = bg5.pivot;
+            if (!checkedPivot15.isUndefined && !checkedPivot15.usingFactor) {
                 var431.x = -Std.int(bg5.pivot.coordX);
                 var431.y = -Std.int(bg5.pivot.coordY);
             } else {
-                if (!bg5.pivot.isUndefined && bg5.pivot.usingFactor) {
+                var checkedPivot16 = bg5.pivot;
+                if (!checkedPivot16.isUndefined && checkedPivot16.usingFactor) {
                     var431.x = -Std.int(rawTileWidth6 * bg5.pivot.centerFactorX);
                     var431.y = -Std.int(rawTileHeight5 * bg5.pivot.centerFactorY);
                 }
@@ -1906,19 +1955,15 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg5.rawTile.dy = var431.y;
         var rawTileHeight6: Int = bg5.rawTile.height;
         var var503: Float = Math.random() * 33.0;
-        p = this.pool.alloc(this.sb_fxSmoke, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", 0.0, 0.0, null, null)), var410, rawTileHeight6 - var503, false, null, null);
-        var var525: Float = 16777215 >>> 16;
-        var var533: Float = var525 + ((202020 >>> 16) - var525) * 0.99;
-        p.r = Std.int((var533 > 0.0 ? var533 + 0.5 : (var533 < 0.0 ? var533 - 0.5 : 0.0))) / 255.0;
-        var var548: Float = 16777215 >>> 8 & 255;
-        var var558: Float = var548 + ((202020 >>> 8 & 255) - var548) * 0.99;
-        p.g = Std.int((var558 > 0.0 ? var558 + 0.5 : (var558 < 0.0 ? var558 - 0.5 : 0.0))) / 255.0;
-        var var571: Float = 16777215 & 255;
-        var var579: Float = var571 + ((202020 & 255) - var571) * 0.99;
-        p.b = Std.int((var579 > 0.0 ? var579 + 0.5 : (var579 < 0.0 ? var579 - 0.5 : 0.0))) / 255.0;
+        p = this.pool.alloc(this.sb_fxSmoke, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxBlurrySmoke", (null : ((Int) -> Int)), null)), var410, rawTileHeight6 - var503, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        var var525: Float = (((16777215 : UInt) >>> 16) : UInt);
+        p.r = libs.MLib.round(var525 + ((((202020 : UInt) >>> 16) : UInt) - var525) * 0.99) / 255.0;
+        var var548: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        p.g = libs.MLib.round(var548 + ((((202020 : UInt) >>> 8 & 255) : UInt) - var548) * 0.99) / 255.0;
+        var var571: Float = (((16777215 : UInt) & 255) : UInt);
+        p.b = libs.MLib.round(var571 + ((((202020 : UInt) & 255) : UInt) - var571) * 0.99) / 255.0;
         p.setFadeS(0.05 + Math.random() * 0.09999999999999999, 0.6, 2.0);
-        var var599: Float = Math.random() * 1.5;
-        p.scaleX = p.scaleY = 2.5 + var599;
+        p.scaleX = p.scaleY = 2.5 + Math.random() * 1.5;
         p.dx = 0.1 + Math.random() * 0.19999999999999998;
         p.dy = -(0.02 + Math.random() * 0.18000000000000002);
         p.rotation = Math.random() * 6.28;

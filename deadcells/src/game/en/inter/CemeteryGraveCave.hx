@@ -274,83 +274,108 @@ class CemeteryGraveCave extends en.Interactive {
         by.cancelMainSkills(null);
         by.cancelVelocities();
         by.interruptHeroSkills();
-        var standX: Float;
         if (this.hasKey()) {
             var gc: GameCinematic = new GameCinematic();
-            standX = (this.cx + this.xr) * 24.0 - 36.0;
+            var standX = (this.cx + this.xr) * 24.0 - 36.0;
             var keySpr: h2d.Bitmap = this.getKeySprite();
-            var var12: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-            var12[0] = cast { inner: -32640 };
-            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var12);
-            var glowPower: Array<Float> = [4.0];
-            var glowPowerTween: Array<Tween> = [null];
-            var glowData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [null];
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{inner:-32640}];
+            var glowPower=4.0;
+            var glowPowerTween:Tween=null;
+            var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = null;
             this.consumeKey();
             gc.cm.__beginNewQueue();
-            gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
+            gc.cm.__add(function(): Void { this._level.viewport.track(this, null); }, 0, null);
             if (by.cx != standX) {
-                gc.cm.__add(() -> __anon_23487(__ClosureCtx_9687.Ctx(by, gc, standX)), 0, null);
+                gc.cm.__add(function(): Void {
+                    gc.heroWalkUntil(by, standX, null, (null : (Void -> Void)));
+                }, 0, null);
                 gc.cm.__add(function() {}, 0, "");
             }
-            var audioRecv = Audio.ME;
-            var loader: hxd.res.Loader = hxd.Res.get_loader();
-            gc.cm.__add(() -> audioRecv.playJingle((cast loader.loadCache("sfx/cine/insert_cavern_key.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0), 0, null);
-            gc.cm.__add(() -> by.lookAt(this), 0, null);
+            gc.cm.__add(function(): Void {         var audioRecv = Audio.ME;        var loader: hxd.res.Loader = hxd.Res.get_loader();audioRecv.playJingle((cast loader.loadCache("sfx/cine/insert_cavern_key.wav", hxd.res.Sound) : hxd.res.Sound), 4.0, 1.0, 4.0); }, 0, null);
+            gc.cm.__add(function(): Void { by.lookAt(this); }, 0, null);
             gc.cm.__add(function() {}, 100, null);
-            gc.cm.__add(() -> this._level.scroller.addChildAt(keySpr, Const.DP_FOREGROUND), 0, null);
+            gc.cm.__add(function(): Void { this._level.scroller.addChildAt(keySpr, Const.DP_FOREGROUND); }, 0, null);
             gc.cm.__add(function() { by.spr.get_anim().play("carryItem", null, null).stopOnLastFrame(); }, 0, null);
-            gc.cm.__add(() -> __anon_23494(__ClosureCtx_9693.Ctx(by, keySpr, this)), 0, null);
-            gc.cm.__add(() -> __anon_23497(__ClosureCtx_9693.Ctx(by, keySpr, this)), 0, null);
+            gc.cm.__add(function(): Void {         var tw2: Tweenie = this.tw;
+                var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return keySpr.x; }, function(keyValue: Dynamic) {
+                    keySpr.posChanged = true;
+                    keySpr.x = cast(keyValue, Float);
+                }, (by.cx + by.xr) * 24.0 + by.dir * 20, (by.cx + by.xr) * 24.0, 300.0); }, 0, null);
+            gc.cm.__add(function(): Void {         var tw2: Tweenie = this.tw;
+                var _tween: Tween = Tweenie.inlineL357(tw2, function():Dynamic {return keySpr.y;}, function(keyValue: Dynamic) {
+                    keySpr.posChanged = true;
+                    keySpr.y = cast(keyValue, Float);
+                }, (by.cy + by.yr) * 24.0 - by.hei * 0.5, by.get_headY() - 30.0, 450.0); }, 0, null);
             gc.cm.__add(function() {}, 450, null);
-            gc.cm.__add(() -> this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568), 0, null);
+            gc.cm.__add(function(): Void { this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568); }, 0, null);
             gc.cm.__add(function() {}, 800, null);
-            gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
-            gc.cm.__add(() -> __anon_23504(__ClosureCtx_9691.Ctx(keySpr, this)), 0, null);
-            gc.cm.__add(() -> __anon_23507(__ClosureCtx_9691.Ctx(keySpr, this)), 0, null);
+            gc.cm.__add(function(): Void { by.spr.get_anim().stopWithStateAnims(); }, 0, null);
+            gc.cm.__add(function(): Void {
+                var tw2: Tweenie = this.tw;
+                var _tween: Tween = tw2.create_(function(): Dynamic { return keySpr.x; }, function(this_: Dynamic) {
+                    keySpr.posChanged = true;
+                    keySpr.x = cast(this_, Float);
+                }, null, (this.cx + this.xr) * 24.0 + 7.0, TType.TEase, 800.0);
+            }, 0, null);
+            gc.cm.__add(function(): Void {
+                var tw2: Tweenie = this.tw;
+                var _tween: Tween = tw2.create_(function(): Dynamic { return keySpr.y; }, function(this_: Dynamic) {
+                    keySpr.posChanged = true;
+                    keySpr.y = cast(this_, Float);
+                }, null, (this.cy + this.yr) * 24.0 - 60.0, TType.TEase, 800.0);
+            }, 0, null);
             gc.cm.__add(function() {}, 800, null);
-            gc.cm.__add(() -> this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568), 0, null);
-            gc.cm.__add(() -> this._level.scroller.addChildAt(keySpr, Const.DP_ROOM_BACK), 0, null);
-            gc.cm.__add(() -> this._level.lDisp.applyLayerConf(keySpr, "MainBackWalls"), 0, null);
-            gc.cm.__add(() -> this.glow.setGlowDatas(cast colorsData), 0, null);
-            gc.cm.__add(() -> __anon_23515(__ClosureCtx_9701.Ctx(glowPower, glowPowerTween, this)), 0, null);
-            gc.cm.__add(() -> __anon_23518(__ClosureCtx_9705.Ctx(glowPower, glowPowerTween, glowData, this)), 0, null);
+            gc.cm.__add(function(): Void { this._level.fx.majorItemShine(keySpr.x, keySpr.y, 2596568); }, 0, null);
+            gc.cm.__add(function(): Void { this._level.scroller.addChildAt(keySpr, Const.DP_ROOM_BACK); }, 0, null);
+            gc.cm.__add(function(): Void { this._level.lDisp.applyLayerConf(keySpr, "MainBackWalls"); }, 0, null);
+            gc.cm.__add(function(): Void { this.glow.setGlowDatas(cast colorsData); }, 0, null);
+            gc.cm.__add(function(): Void {         var tw2: Tweenie = this.tw;
+                var _tween=tw2.create_(function():Dynamic {return glowPower;}, function(newPower:Dynamic) {glowPower=cast(newPower,Float);},4.0,1.0,TType.TEaseOut,800.0);
+                glowPowerTween = _tween; }, 0, null);
+            gc.cm.__add(function(): Void {         glowPowerTween.onUpdate = function() {
+                    var currentGlow: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = this.glow.getGlowData(0);
+                    glowData = currentGlow;
+                    glowData.power = glowPower;
+                    this.glow.setGlowDatas([glowData]);
+                }; }, 0, null);
             gc.cm.__add(function() {}, 200, null);
-            gc.cm.__add(() -> this.openDoor(by), 0, null);
+            gc.cm.__add(function(): Void { this.openDoor(by); }, 0, null);
             gc.cm.__add(function() {}, 500, null);
-            gc.cm.__add(() -> this._level.viewport.track(by, null), 0, null);
+            gc.cm.__add(function(): Void { this._level.viewport.track(by, null); }, 0, null);
             gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
-            gc.cm.__add(() -> by.cancelVelocities(), 0, null);
-            gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
+            gc.cm.__add(function(): Void { by.cancelVelocities(); }, 0, null);
+            gc.cm.__add(function(): Void { by.spr.get_anim().stopWithStateAnims(); }, 0, null);
             gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
-        var byCd: tool.Cooldown = by.cd;
-        byCd._setF(538968064, 0.15 * by.cd.baseFps, false);
-    }, 0, null);
-            gc.cm.__add(() -> by.lookAt(this), 0, null);
+                var byCd: tool.Cooldown = by.cd;
+                byCd._setF(538968064, 0.15 * by.cd.baseFps, false);
+            }, 0, null);
+            gc.cm.__add(function(): Void { by.lookAt(this); }, 0, null);
         } else {
             var gc1: GameCinematic = new GameCinematic();
-            standX = (this.cx + this.xr) * 24.0 - 36.0;
+            var standX = (this.cx + this.xr) * 24.0 - 36.0;
             gc1.cm.__beginNewQueue();
             gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
             if (by.cx != standX) {
-                gc1.cm.__add(() -> __anon_23530(__ClosureCtx_9687.Ctx(by, gc1, standX)), 0, null);
+                gc1.cm.__add(function(): Void {
+                    gc1.heroWalkUntil(by, standX, null, (null : (Void -> Void)));
+                }, 0, null);
                 gc1.cm.__add(function() {}, 0, "");
             }
             gc1.cm.__add(() -> by.lookAt(this), 0, null);
             gc1.cm.__add(function() {}, 100, null);
             gc1.cm.__add(function() { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
             gc1.cm.__add(() -> {
-        var var9: String = GetText.inlineL113(Lang.t, "Drôle d'idée d'avoir placé une tombe sous terre...", null);
-        this.narrate(by, var9, null);
-        return;
-    }, 0, null);
+                var var9: String = GetText.inlineL113(Lang.t, "Drôle d'idée d'avoir placé une tombe sous terre...", null);
+                this.narrate(by, var9, null);
+                return;
+            }, 0, null);
             gc1.cm.__add(function() {}, 0, "");
             gc1.cm.__add(function() { by.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
             gc1.cm.__add(() -> {
-        var var9: String = GetText.inlineL113(Lang.t, "Et puis le trou qui sert à placer un artefact pour ouvrir la porte...Pas très discret !", null);
-        this.narrate(by, var9, null);
-        return;
-    }, 0, null);
+                var var9: String = GetText.inlineL113(Lang.t, "Et puis le trou qui sert à placer un artefact pour ouvrir la porte...Pas très discret !", null);
+                this.narrate(by, var9, null);
+                return;
+            }, 0, null);
             gc1.cm.__add(function() {}, 0, "");
             gc1.cm.__add(() -> this.closeSay(), 0, null);
             gc1.cm.__add(() -> this._level.viewport.track(by, null), 0, null);
@@ -358,10 +383,11 @@ class CemeteryGraveCave extends en.Interactive {
             gc1.cm.__add(() -> by.cancelVelocities(), 0, null);
             gc1.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
             gc1.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
-        var byCd: tool.Cooldown = by.cd;
-        byCd._setF(538968064, 0.15 * by.cd.baseFps, false);
-    }, 0, null);
+                var cdInst: tool.Cooldown.CdInst;
+                var cdInst: tool.Cooldown.CdInst;
+                var byCd: tool.Cooldown = by.cd;
+                byCd._setF(538968064, 0.15 * by.cd.baseFps, false);
+            }, 0, null);
             gc1.cm.__add(() -> by.lookAt(this), 0, null);
         }
     }

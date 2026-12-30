@@ -194,20 +194,39 @@ class Necromant extends en.Mob {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("melee");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, true, null);
-        atk.dynOnChargeStart = function(): Void { __anon_28338(__ClosureCtx_13531.Ctx(inf, atk, this)); };
-        atk.dynOnAttackAnim = function(): Void { __anon_28339(__ClosureCtx_13531.Ctx(inf, atk, this)); };
-        atk.dynOnChargeComplete = function(): Void { __anon_28340(__ClosureCtx_13531.Ctx(inf, atk, this)); };
-        atk.dynOnTouchEntity = function(__lam0: Entity): Void { __anon_28341(__ClosureCtx_13533.Ctx(inf, this), __lam0); };
-        var reviveTarget: Array<Entity> = [null];
+        atk.dynOnChargeStart = function(): Void {
+            var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
+            if (!loop2.destroyed && loop2.stack.length > 0) {
+                loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+            }
+            atk.playChargeSfx(null, null);
+            this.isFleeing = false;
+        };
+        atk.dynOnAttackAnim = function(): Void {
+            var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+            }
+            atk.playReleaseSfx(null, null);
+        };
+        atk.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * inf.radius * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
+        };
+        atk.dynOnTouchEntity = function(this_: Entity): Void {
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+            if (a.isSuccess()) {
+                this_.bump(this.dir * cast(inf.props.bump, Float), -0.2, null);
+            }
+        };
+        var reviveTarget: Entity = null;
         this.reviveSkillInf = super.getOldSkillInfos("revive");
         this.reviveSkill = super.createOldSkill("revive", null);
         this.reviveSkill.useSoundsFromMob(this.reviveSkillInf);
         this.reviveSkill.setTimers(this.reviveSkillInf.charge, this.reviveSkillInf.coolDown, this.reviveSkillInf.lockAiAfter);
         this.reviveSkill.dynOnChargeStart = () -> {
         var reviveTarget_: Entity = this.getReviveTarget();
-        var var4: Array<Entity> = reviveTarget;
-        var4[0] = reviveTarget_;
-        var var6: Entity = reviveTarget[0];
+        reviveTarget = reviveTarget_;
+        var var6: Entity = reviveTarget;
         if (var6 == null) {
             this.reviveSkill.interrupt();
             return;
@@ -227,10 +246,10 @@ class Necromant extends en.Mob {
     };
         this.reviveSkill.dynOnChargeComplete = () -> {
         this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, this.reviveSkill.getCastSpeed(), null);
-        var var16: Entity = reviveTarget[0];
+        var var16: Entity = reviveTarget;
         var var21: { function activateByNecromant(a0: en.mob.Necromant): Entity; } = cast(var16, en.interfaces.INecromancable);
         var revivedEntity: Entity = var21.activateByNecromant(this);
-        this._level.lAudio.playEventAt(this.reviveSkill.sfxRelease, (reviveTarget[0].cx + reviveTarget[0].xr) * 24.0, (reviveTarget[0].cy + reviveTarget[0].yr) * 24.0 - reviveTarget[0].hei * 0.5, null, null, null);
+        this._level.lAudio.playEventAt(this.reviveSkill.sfxRelease, (reviveTarget.cx + reviveTarget.xr) * 24.0, (reviveTarget.cy + reviveTarget.yr) * 24.0 - reviveTarget.hei * 0.5, null, null, null);
         if (revivedEntity != null) {
             this.revivedEntities.push(revivedEntity);
         }
@@ -242,32 +261,19 @@ class Necromant extends en.Mob {
         }
         return;
     };
-        inf = super.getOldSkillInfos("placeBarrier");
+        var inf = super.getOldSkillInfos("placeBarrier");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk1.addFrontCircle(inf.radius, true, inf.props.distance);
         atk1.canUse = function(): Bool {
-        var pf: Platform;
-        var targetBarrierCx: Int;
-        var var5: Int;
-        var var22: Int;
-        if (this.get_pf() != null) {
-            pf = this.get_pf();
-            targetBarrierCx = this.getTargetBarrierCx();
-            var arg0ATarget: Entity = this.aTarget;
-            if (arg0ATarget == null) {
-                var5 = this.dir;
-            } else {
-                var5 = ((arg0ATarget.cx + arg0ATarget.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+            if (this.get_pf() != null) {
+                var pf = this.get_pf();
+                var targetBarrierCx = this.getTargetBarrierCx();
+                var target = this.aTarget;
+                var rel = target == null ? this.dir : (((this.cx + this.xr) * 24.0 > (target.cx + target.xr) * 24.0) ? -1 : 1);
+                var dist = -rel == -1 ? targetBarrierCx - pf.left : pf.left + pf.wid - 1 - targetBarrierCx;
+                return dist >= 4;
             }
-        } else {
             return false;
-        }
-        if (-var5 == -1) {
-            var22 = targetBarrierCx - pf.left;
-        } else {
-            var22 = pf.left + pf.wid - 1 - targetBarrierCx;
-        }
-        return var22 >= 4;
     };
         atk1.dynOnChargeStart = () -> {
         var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
@@ -286,29 +292,27 @@ class Necromant extends en.Mob {
         return;
     };
         atk1.dynOnChargeComplete = () -> {
-        var var18: Float;
-        var var19: Bool;
-        var var43: Bool;
-        var var52: Float;
         var targetCx: Int = this.getTargetBarrierCx();
         if (targetCx == -1) {
             atk1.interrupt();
             return;
         }
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
+            var var43: Bool;
             if (!Std.is(e, en.Mob) && !Std.is(e, en.Pet)) {
+                var var19: Bool;
                 if (Std.is(e, en.Hero)) {
-                    var18 = e.cx - targetCx;
+                    var var18: Float = e.cx - targetCx;
                     var19 = (var18 < 0.0 ? -var18 : var18) <= (cast(inf.props.range, Int) : Float);
                 } else {
                     var19 = false;
                 }
-                var43 = var19 && this.get_pf().walkY >= e.cy;
+                var43 = var19 && e.cy <= this.get_pf().walkY;
             } else {
                 var43 = true;
             }
             if (var43) {
-                var52 = -(targetCx < e.cx ? -1 : 1) * cast(inf.props.bump, Float);
+                var var52: Float = -(targetCx < e.cx ? -1 : 1) * cast(inf.props.bump, Float);
                 e.bump(var52, 0.0, true);
             }
         }

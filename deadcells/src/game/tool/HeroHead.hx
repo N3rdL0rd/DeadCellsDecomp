@@ -1670,15 +1670,13 @@ class HeroHead implements hxbit.Serializable {
     public function tailEyeFx(color: Int): Void {
         var var8: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
         var var9: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
-        var var10: Bool;
-        var lhp: tool.FPoint;
         var wrap: ((Float, Float, Float) -> Float);
         var sqrt: ((Float) -> Float);
         var sin: ((Float) -> Float);
         var signMod: ((Float, Float) -> Float);
         var sign: ((Float) -> Int);
         var round: ((Float) -> Int);
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float);
+        var rnd: ((Float, Float, ?Bool) -> Float);
         var randRange: ((Float, Float, (Void -> Float)) -> Float);
         var rand: ((Null<Int>, (Void -> Float)) -> Int);
         var rad: ((Float) -> Float);
@@ -1689,7 +1687,7 @@ class HeroHead implements hxbit.Serializable {
         var lerp: ((Float, Float, Float) -> Float);
         var isNaN: ((Float) -> Bool);
         var isEven: ((Int) -> Bool);
-        var irnd: ((Int, Int, ?Null<Bool>) -> Int);
+        var irnd: ((Int, Int, ?Bool) -> Int);
         var int: ((Int) -> Int);
         var imin: ((Int, Int) -> Int);
         var floor: ((Float) -> Int);
@@ -1698,53 +1696,11 @@ class HeroHead implements hxbit.Serializable {
         var dist: ((Float, Float) -> Float);
         var deg: ((Float) -> Float);
         var cos: ((Float) -> Float);
-        var fxLineWhite: tool.FxTileCache.FxTile;
-        var fx: Float;
-        var fy: Float;
-        var tx: Float;
-        var ty: Float;
-        var c: Int;
-        var fxClass: Fx;
         var clamp: ((Float, Float, Float) -> Float);
         var ceil: ((Float) -> Int);
         var brightnessInt: ((Int, Float) -> Int);
         var atan2: ((Float, Float) -> Float);
         var abs: ((Float) -> Float);
-        var PIHALF: Float;
-        var PI2: Float;
-        var PI: Float;
-        var GRID: Int;
-        var d: Float;
-        var ang: Float;
-        var p: HParticle;
-        var pT: h2d.Tile;
-        var var147: Float;
-        var var152: Float;
-        var var166: Float;
-        var var173: Float;
-        var var185: Float;
-        var var190: Float;
-        var d1: Float;
-        var var352: Float;
-        var var355: hl.Ref<Bool>;
-        var var357: Float;
-        var var360: Float;
-        var var95: Bool;
-        var var365: hl.Ref<Bool>;
-        var var373: Float;
-        var var378: Float;
-        var var379: Float;
-        var var394: Float;
-        var var402: Float;
-        var var415: Float;
-        var var420: Float;
-        var var421: Float;
-        var var433: Float;
-        var var446: Float;
-        var heroSpr: HSprite;
-        var alpha2: Float;
-        var var98: Bool;
-        var var457: hl.Ref<Bool>;
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var8 = null;
         } else {
@@ -1757,6 +1713,7 @@ class HeroHead implements hxbit.Serializable {
                 var8 = this.forcedCustomHead;
             }
         }
+        var var10: Bool;
         if (var8 != null) {
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 var9 = null;
@@ -1777,11 +1734,26 @@ class HeroHead implements hxbit.Serializable {
         if (var10) {
             return;
         }
+        var lhp: tool.FPoint;
         if (this.forcedPos != null) {
             lhp = this.forcedPos;
         } else {
             lhp = this.hero.lastHeadPos;
         }
+        var fxLineWhite: tool.FxTileCache.FxTile;
+        var fx: Float;
+        var fy: Float;
+        var tx: Float;
+        var ty: Float;
+        var c: Int;
+        var fxClass: Fx;
+        var PIHALF: Float;
+        var PI2: Float;
+        var PI: Float;
+        var GRID: Int;
+        var d: Float;
+        var ang: Float;
+        var p: HParticle;
         if (this.eye != null && this.eye.visible) {
             wrap = MLib.fwrap;
             sqrt = Math.sqrt;
@@ -1793,6 +1765,7 @@ class HeroHead implements hxbit.Serializable {
             randRange = MLib.frandRange;
             rand = MLib.rand;
             rad = MLib.toRad;
+            var rpPower = Math.pow;
             mod = MLib.sMod;
             min = MLib.fmin;
             max = MLib.fmax;
@@ -1830,20 +1803,21 @@ class HeroHead implements hxbit.Serializable {
             d = sqrt((fx - tx) * (fx - tx) + (fy - ty) * (fy - ty));
             ang = atan2(ty - fy, tx - fx);
             if (d >= 1.0) {
-                p = fxClass.allocMid(fxLineWhite, fx + this.eyeDir * 4.0, fy, (null : { var __alloc: Int; }));
-                pT = p.t;
+                p = fxClass.allocMid(fxLineWhite, fx + (this : tool.HeroHead).eyeDir * 4.0, fy, (null : { var __alloc: Int; }));
+                var pT: h2d.Tile = p.t;
                 pT.dx = -Std.int(0.0 * pT.width);
                 pT.dy = -Std.int(0.5 * pT.height);
                 p.animXr = 0.0;
                 p.animYr = 0.5;
-                var147 = 16777215 >>> 16;
-                var152 = var147 + (((c >>> 16)) - var147) * 1.0;
+                var rtChannelWeight169: Float = 1.0;
+                var var147: Float = (((16777215 : UInt) >>> 16) : UInt);
+                var var152: Float = var147 + (((c >>> 16) : UInt) - var147) * rtChannelWeight169;
                 p.r = Std.int((var152 > 0.0 ? var152 + 0.5 : (var152 < 0.0 ? var152 - 0.5 : 0.0))) / 255.0;
-                var166 = 16777215 >>> 8 & 255;
-                var173 = var166 + (((c >>> 8 & 255)) - var166) * 1.0;
+                var var166: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                var var173: Float = var166 + (((c >>> 8 & 255) : UInt) - var166) * rtChannelWeight169;
                 p.g = Std.int((var173 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0))) / 255.0;
-                var185 = 16777215 & 255;
-                var190 = var185 + (((c & 255 : UInt)) - var185) * 1.0;
+                var var185: Float = (((16777215 : UInt) & 255) : UInt);
+                var var190: Float = var185 + (((c & 255) : UInt) - var185) * rtChannelWeight169;
                 p.b = Std.int((var190 > 0.0 ? var190 + 0.5 : (var190 < 0.0 ? var190 - 0.5 : 0.0))) / 255.0;
                 p.rotation = ang;
                 p.setFadeS(0.35, 0.0, 0.1);
@@ -1863,6 +1837,7 @@ class HeroHead implements hxbit.Serializable {
         randRange = MLib.frandRange;
         rand = MLib.rand;
         rad = MLib.toRad;
+        var rpPower2 = Math.pow;
         mod = MLib.sMod;
         min = MLib.fmin;
         max = MLib.fmax;
@@ -1912,17 +1887,18 @@ class HeroHead implements hxbit.Serializable {
             pT2.dy = -Std.int(0.5 * pT2.height);
             p.animXr = 0.0;
             p.animYr = 0.5;
-            var var267: Float = 16777215 >>> 16;
-            var var273: Float = var267 + ((((color >>> 16 : UInt))) - var267) * 1.0;
+            var rtChannelWeight245: Float = 1.0;
+            var var267: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var var273: Float = var267 + (((color >>> 16) : UInt) - var267) * rtChannelWeight245;
             p.r = Std.int((var273 > 0.0 ? var273 + 0.5 : (var273 < 0.0 ? var273 - 0.5 : 0.0))) / 255.0;
-            var var288: Float = 16777215 >>> 8 & 255;
-            var var296: Float = var288 + ((((color >>> 8 & 255 : UInt))) - var288) * 1.0;
+            var var288: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var var296: Float = var288 + (((color >>> 8 & 255) : UInt) - var288) * rtChannelWeight245;
             p.g = Std.int((var296 > 0.0 ? var296 + 0.5 : (var296 < 0.0 ? var296 - 0.5 : 0.0))) / 255.0;
-            var var309: Float = 16777215 & 255;
-            var var315: Float = var309 + (((color & 255 : UInt)) - var309) * 1.0;
+            var var309: Float = (((16777215 : UInt) & 255) : UInt);
+            var var315: Float = var309 + (((color & 255) : UInt) - var309) * rtChannelWeight245;
             p.b = Std.int((var315 > 0.0 ? var315 + 0.5 : (var315 < 0.0 ? var315 - 0.5 : 0.0))) / 255.0;
             p.rotation = ang;
-            p.setFadeS(0.6 * this.hero.spr.alpha, 0.0, 0.3);
+            p.setFadeS(0.6 * (this : tool.HeroHead).hero.spr.alpha, 0.0, 0.3);
             p.scaleX = 1.5 * d / p.t.width;
             p.scaleY = 1.5;
             p.scaleYMul = 0.95;
@@ -1930,37 +1906,29 @@ class HeroHead implements hxbit.Serializable {
         }
         var n: Int = 1 + ceil(d * 0.1);
         for (i in 0...n) {
-            d1 = d * i / n;
-            var352 = fx + cos(ang) * d1;
-            var10 = true;
-            var355 = new hl.Ref(var10);
-            var357 = var352 + rnd(0.0, 2.0, var10);
-            var360 = fy + sin(ang) * d1;
-            var95 = true;
-            var365 = new hl.Ref(var95);
-            p = fxClass.allocBgNormal(fxDotWhite, var357, var360 - 3.0 + rnd(0.0, 2.0, var95), (null : { var __alloc: Int; }));
-            var373 = 16777215 >>> 16;
-            var378 = (((c >>> 16)) - var373) * 1.0;
-            var379 = var373 + var378;
-            p.r = Std.int((var373 + var378 > 0.0 ? var379 + 0.5 : (var379 < 0.0 ? var379 - 0.5 : 0.0))) / 255.0;
-            var394 = 16777215 >>> 8 & 255;
-            var402 = var394 + (((c >>> 8 & 255)) - var394) * 1.0;
+            var d1: Float = d * i / n;
+            p = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang) * d1 + rnd(0.0, 2.0, true), fy + sin(ang) * d1 - 3.0 + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
+            var rtChannelWeight272: Float = 1.0;
+            var var373: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var var378: Float = (((c >>> 16) : UInt) - var373) * rtChannelWeight272;
+            var var379: Float = var373 + var378;
+            p.r = Std.int((var379 > 0.0 ? var379 + 0.5 : (var379 < 0.0 ? var379 - 0.5 : 0.0))) / 255.0;
+            var var394: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var var402: Float = var394 + (((c >>> 8 & 255) : UInt) - var394) * rtChannelWeight272;
             p.g = Std.int((var402 > 0.0 ? var402 + 0.5 : (var402 < 0.0 ? var402 - 0.5 : 0.0))) / 255.0;
-            var415 = 16777215 & 255;
-            var420 = (((c & 255 : UInt)) - var415) * 1.0;
-            var421 = var415 + var420;
-            p.b = Std.int((var415 + var420 > 0.0 ? var421 + 0.5 : (var421 < 0.0 ? var421 - 0.5 : 0.0))) / 255.0;
-            var433 = min(3.0, d1 * 0.7);
+            var var415: Float = (((16777215 : UInt) & 255) : UInt);
+            var var420: Float = (((c & 255) : UInt) - var415) * rtChannelWeight272;
+            var var421: Float = var415 + var420;
+            p.b = Std.int((var421 > 0.0 ? var421 + 0.5 : (var421 < 0.0 ? var421 - 0.5 : 0.0))) / 255.0;
+            var var433: Float = min(3.0, d1 * 0.7);
             p.moveAng(ang, var433);
             p.gy = -rnd(0.05, 0.08);
-            var446 = rnd(0.3, 0.7);
-            heroSpr = heroHead.hero.spr;
-            alpha2 = heroSpr.alpha;
-            p.a = var446 * heroSpr.alpha;
+            var var446: Float = rnd(0.3, 0.7);
+            var heroSpr: HSprite = heroHead.hero.spr;
+            var alpha2: Float = heroSpr.alpha;
+            p.a = var446 * alpha2;
             p.scaleX = p.scaleY = rnd(1.5, 2.5);
-            var98 = true;
-            var457 = new hl.Ref(var98);
-            p.dr = rnd(0.0, 0.1, var98);
+            p.dr = rnd(0.0, 0.1, true);
             p.frictX = p.frictY = 0.97;
             p.rotation = rnd(0.0, 6.28);
             p.scaleMul = 0.98;

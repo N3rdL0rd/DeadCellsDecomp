@@ -67,7 +67,7 @@ class Katana extends tool.Cooldown.Weapon {
         if (this.nextIsChargeAtk) {
             this.owner._level.viewport.bumpDir(this.owner.dir, 0.5);
             this.tryTeleport();
-            super.playReleaseSfx(null, null, false, null, null);
+            super.playReleaseSfx(null, null);
             this.katanaChargeF = 0;
             var owner4: en.Hero = this.owner;
             var owner2: en.Hero = this.owner;
@@ -77,20 +77,11 @@ class Katana extends tool.Cooldown.Weapon {
                 owner5 = this.owner;
                 var owner3: en.Hero;
                 owner3 = this.owner;
-                var fx2: Fx;
-                fx2 = this.owner._level.fx;
-                var var111: Float;
-                var111 = (owner5.cx + owner5.xr) * 24.0 + -this.owner.dir * 10 * 24;
-                var var120: Float;
-                var120 = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5;
-                var ownerDir: Int;
-                ownerDir = this.owner.dir;
-                var var125: Float = (this.owner.dir == 1 ? 0.0 : Math.PI);
-                fx2.katanaZeroHitLine(var111, var120, ownerDir, var125);
+                this.owner._level.fx.katanaZeroHitLine((owner5.cx + owner5.xr) * 24.0 + -this.owner.dir * 10 * 24, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5, this.owner.dir, (this.owner.dir == 1 ? 0.0 : Math.PI));
             }
             this.nextIsChargeAtk = false;
             tpAtk = true;
-            this.owner._level.fx.playWeaponFx(this.owner, "fxBeheadedKatanaA", 1.0, null, null, null);
+            this.owner._level.fx.playWeaponFx(this.owner, "fxBeheadedKatanaA", (null : Array<Int>), null, null);
             var ownerCd: tool.Cooldown = this.owner.cd;
             var ownerCd2: tool.Cooldown = this.owner.cd;
             ownerCd._setF(1038090240, cast(super.get_curSkillInf().props.duration, Float) * ownerCd2.baseFps, false);
@@ -106,10 +97,7 @@ class Katana extends tool.Cooldown.Weapon {
                 pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/stomp_char3.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
                 this.owner._level.viewport.shakeS(0.3, 0.5, 0.3);
             }
-            var owner8: en.Hero = this.owner;
-            var ownerDir2: Int = this.owner.dir;
-            var propsBump: Float = cast(super.get_curSkillInf().props.bump, Float);
-            (cast owner8 : Entity).bump(ownerDir2 * propsBump, 0.0, null);
+            this.owner.bump(this.owner.dir * cast(super.get_curSkillInf().props.bump, Float), 0.0, null);
         }
         var anyHit: Bool = false;
         var e: tool.Team.TeamIterator;
@@ -160,11 +148,7 @@ class Katana extends tool.Cooldown.Weapon {
                         var e1Cx: Float;
                         e1Cx = e1.cx;
                         if (Math.max(this.currentEnd + 1, this.currentStart + 1) >= e1Cx) {
-                            var atkTpDmgMul2: Float;
-                            atkTpDmgMul2 = this.atkTpDmgMul;
-                            var var300: Float;
-                            var300 = this.katanaChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
-                            this.atkTpDmgMul = atkTpDmgMul2 + (var300 < 0.0 ? 0.0 : (var300 > 1.0 ? 1.0 : var300));
+                            this.atkTpDmgMul += { var var300 = this.katanaChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float); (var300 < 0.0 ? 0.0 : (var300 > 1.0 ? 1.0 : var300)); };
                             if (Std.is(e1, en.Mob)) {
                                 var var64: en.Mob;
                                 var64 = (cast e1 : en.Mob);
@@ -185,15 +169,27 @@ class Katana extends tool.Cooldown.Weapon {
                 }
             }
             if (this.owner.dir == 1) {
-                var mobsToHit2: Array<en.Mob>;
-                mobsToHit2 = cast this.mobsToHit;
-                var var73: ((Dynamic, Dynamic) -> Int) = (__anon_36210 == null ? null : __anon_36210);
-                mobsToHit2.sort(var73);
+                this.mobsToHit.sort(function(a: en.Mob, b: en.Mob): Int {
+                    var var2: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
+                    var var13: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
+                    if (var2 < var13) {
+                        return -1;
+                    }
+                    var var21: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
+                    var var29: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
+                    return (var29 < var21 ? 1 : 0);
+                });
             } else {
-                var mobsToHit3: Array<en.Mob>;
-                mobsToHit3 = cast this.mobsToHit;
-                var var341: ((Dynamic, Dynamic) -> Int) = (__anon_36212 == null ? null : __anon_36212);
-                mobsToHit3.sort(var341);
+                this.mobsToHit.sort(function(a: en.Mob, b: en.Mob): Int {
+                    var var2: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
+                    var var13: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
+                    if (var13 < var2) {
+                        return -1;
+                    }
+                    var var21: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);
+                    var var29: Float = (b.spr != null ? b.spr.x : (b.cx + b.xr) * 24.0);
+                    return (var21 < var29 ? 1 : 0);
+                });
             }
             this.katanaChargeF = 0;
         } else {
@@ -208,7 +204,7 @@ class Katana extends tool.Cooldown.Weapon {
             while (e.hasNext()) {
                 e1 = e.next();
                 if (super.canHit(e1, null)) {
-                    super.playHitSfx(null, null, false, null, null);
+                    super.playHitSfx(null, null);
                     this.hitFromWeapon(e1);
                     anyHit = true;
                 }

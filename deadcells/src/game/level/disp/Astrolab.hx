@@ -587,173 +587,178 @@ class Astrolab extends BiomeDisp {
 
     public function renderBackground(): Void {
         var atlas: SpriteLib = this.level.slib;
-        var scrollY: Float = 0.02;
-        var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.02, 0.02);
-        var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("skyGradient", 0, cast 0, cast 0, null), p);
-        var var22: Float = p.vwid;
-        var pBounds: h2d.col.Bounds = p.bounds;
-        sky.posChanged = true;
-        sky.scaleX = ((pBounds.xMax - pBounds.xMin - var22) * p.scrollX + var22) / sky.tile.width;
-        var22 = p.vhei;
-        var pBounds2: h2d.col.Bounds = p.bounds;
-        sky.posChanged = true;
-        sky.scaleY = ((pBounds2.yMax - pBounds2.yMin - var22) * p.scrollY + var22) / sky.tile.height;
-        sky.blendMode = h2d.BlendMode.None;
-        var sx: Float = 0.03;
-        var sy: Float = 0.03;
-        p = super.createParallax(Const.DP_BACKGROUND, sx, sy);
-        var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
-        var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
-        p.posChanged = true;
-        p.x = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.5;
-        p.posChanged = true;
-        p.y = (lmapBounds.yMax - lmapBounds.yMin) * 0.5;
-        if (atlas.pages.length > 1) {
-            throw "Cannot access tile when there is multiple pages";
-        }
-        var hSpriteBatch: HSpriteBatch = new HSpriteBatch(atlas.pages[0], p);
-        hSpriteBatch.blendMode = h2d.BlendMode.Alpha;
-        var var38: Null<Int> = 0;
-        var var115: Null<Float> = 0.5;
-        var var117: Null<Float> = 0.5;
-        if (var117 == null) {
-            var117 = 0.0;
-        }
-        if (var115 == null) {
-            var115 = 0.0;
-        }
-        if (var38 == null) {
-            var38 = 0;
-        }
-        if (hSpriteBatch.tile.isDisposed() && atlas.pages.length == 1) {
-            hSpriteBatch.tile.setTexture(atlas.pages[0].innerTex);
-        }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(hSpriteBatch, atlas, "galaxie", var38);
-        var pivot2: SpritePivot = hSpriteBE.pivot;
-        pivot2.centerFactorX = cast(var115, Float);
-        pivot2.centerFactorY = cast(var117, Float);
-        pivot2.usingFactor = true;
-        pivot2.isUndefined = false;
-        hSpriteBE.updateTile();
-        var viewport: Viewport = this.level.viewport;
-        var viewportWid: Float = viewport.wid;
-        var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
-        var wid: Float = (lmapBounds3.xMax - lmapBounds3.xMin - viewportWid) * sx + viewportWid;
-        var viewportHei: Float = viewport.hei;
-        var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
-        var hei: Float = (lmapBounds4.yMax - lmapBounds4.yMin - viewportHei) * sy + viewportHei;
-        var nstars: Int = Std.int(wid * hei / 576.0);
-        var i: Int = 0;
-        while (i < nstars) {
-            i++;
-            var var145: Null<Int> = 0;
-            var var147: Null<Float> = cast 0;
-            var var149: Null<Float> = cast 0;
-            if (var149 == null) {
-                var149 = 0.0;
+        {
+            var scrollY: Float = 0.02;
+            var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.02, 0.02);
+            var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("skyGradient", 0, cast 0, cast 0, null), p);
+            {
+                var var22: Float = p.vwid;
+                var pBounds: h2d.col.Bounds = p.bounds;
+                sky.posChanged = true;
+                sky.scaleX = ((pBounds.xMax - pBounds.xMin - var22) * p.scrollX + var22) / sky.tile.width;
             }
-            if (var147 == null) {
-                var147 = 0.0;
+            {
+                var var22 = p.vhei;
+                var pBounds2: h2d.col.Bounds = p.bounds;
+                sky.posChanged = true;
+                sky.scaleY = ((pBounds2.yMax - pBounds2.yMin - var22) * p.scrollY + var22) / sky.tile.height;
             }
-            if (var145 == null) {
-                var145 = 0;
+            sky.blendMode = h2d.BlendMode.None;
+            {
+                var sx: Float = 0.03;
+                var sy: Float = 0.03;
+                p = super.createParallax(Const.DP_BACKGROUND, sx, sy);
+                var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
+                var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
+                p.posChanged = true;
+                p.x = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.5;
+                p.posChanged = true;
+                p.y = (lmapBounds.yMax - lmapBounds.yMin) * 0.5;
+                if (atlas.pages.length > 1) {
+                    throw "Cannot access tile when there is multiple pages";
+                }
+                var hSpriteBatch: HSpriteBatch = new HSpriteBatch(atlas.pages[0], p);
+                hSpriteBatch.blendMode = h2d.BlendMode.Alpha;
+                var var38: Null<Int> = 0;
+                var var115: Null<Float> = 0.5;
+                var var117: Null<Float> = 0.5;
+                if (var117 == null) {
+                    var117 = 0.0;
+                }
+                if (var115 == null) {
+                    var115 = 0.0;
+                }
+                if (var38 == null) {
+                    var38 = 0;
+                }
+                if (hSpriteBatch.tile.isDisposed() && atlas.pages.length == 1) {
+                    hSpriteBatch.tile.setTexture(atlas.pages[0].innerTex);
+                }
+                var hSpriteBE: HSpriteBE = new HSpriteBE(hSpriteBatch, atlas, "galaxie", var38);
+                var pivot2: SpritePivot = hSpriteBE.pivot;
+                pivot2.centerFactorX = cast(var115, Float);
+                pivot2.centerFactorY = cast(var117, Float);
+                pivot2.usingFactor = true;
+                pivot2.isUndefined = false;
+                hSpriteBE.updateTile();
+                var viewport: Viewport = this.level.viewport;
+                var viewportWid: Float = viewport.wid;
+                var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
+                var wid: Float = (lmapBounds3.xMax - lmapBounds3.xMin - viewportWid) * sx + viewportWid;
+                var viewportHei: Float = viewport.hei;
+                var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
+                var hei: Float = (lmapBounds4.yMax - lmapBounds4.yMin - viewportHei) * sy + viewportHei;
+                var nstars: Int = Std.int(wid * hei / 576.0);
+                for (i in 0...nstars) {
+                    var var145: Null<Int> = 0;
+                    var var147: Null<Float> = cast 0;
+                    var var149: Null<Float> = cast 0;
+                    if (var149 == null) {
+                        var149 = 0.0;
+                    }
+                    if (var147 == null) {
+                        var147 = 0.0;
+                    }
+                    if (var145 == null) {
+                        var145 = 0;
+                    }
+                    if (hSpriteBatch.tile.isDisposed() && atlas.pages.length == 1) {
+                        hSpriteBatch.tile.setTexture(atlas.pages[0].innerTex);
+                    }
+                    var e: HSpriteBE = new HSpriteBE(hSpriteBatch, atlas, "bg/star", var145);
+                    var ePivot: SpritePivot = e.pivot;
+                    ePivot.centerFactorX = cast(var147, Float);
+                    ePivot.centerFactorY = cast(var149, Float);
+                    ePivot.usingFactor = true;
+                    ePivot.isUndefined = false;
+                    e.updateTile();
+                    var rng2: Rand = this.rng;
+                    var seed2: Float = rng2.seed;
+                    var var176: Float = (seed2 * 16807.0) % 2147483647.0;
+                    rng2.seed = var176;
+                    var var182: Float = ((Std.int(var176) & 1073741823) : Int) % 10007 / 10007.0;
+                    var var185: Int = Type.enumIndex(Type.typeof(6405550));
+                    var var229: Int = switch (var185) {
+                        case 1:
+                            var rpFirst:UInt = cast(6405550, UInt);
+                            var rpLast:UInt = cast(14155417, UInt);
+                            var var189: Float = rpFirst >>> 16;
+                            var var62: Float = var189 + ((rpLast >>> 16) - var189) * var182;
+                            var var198: Float = rpFirst >>> 8 & 255;
+                            var var64: Float = var198 + ((rpLast >>> 8 & 255) - var198) * var182;
+                            var var207: Float = rpFirst & 255;
+                            var var66: Float = var207 + ((rpLast & 255) - var207) * var182;
+                            var var217: Int = Std.int((var62 > 0.0 ? var62 + 0.5 : (var62 < 0.0 ? var62 - 0.5 : 0.0))) << 16;
+                            var var69: Int = Std.int((var64 > 0.0 ? var64 + 0.5 : (var64 < 0.0 ? var64 - 0.5 : 0.0))) << 8;
+                            var var223: Int = var217 | var69;
+                            var223 | Std.int((var66 > 0.0 ? var66 + 0.5 : (var66 < 0.0 ? var66 - 0.5 : 0.0)));
+                        case 4:
+                            var var71: { var b: Int; var g: Int; var r: Int; } = cast 6405550;
+                            var var72: { var b: Int; var g: Int; var r: Int; } = cast 14155417;
+                            var var233: Float = (var182 < 0.0 ? 0.0 : (var182 > 1.0 ? 1.0 : var182));
+                            var var235: Float = var233;
+                            var var244: Int = Std.int(var71.r + (var72.r - var71.r) * var233);
+                            var var253: Int = Std.int(var71.g + (var72.g - var71.g) * var233);
+                            cast({ r: var244, g: var253, b: Std.int(var71.b + (var72.b - var71.b) * var233) }, Int);
+                        default:
+                            throw "error";
+                    };
+                    var rtChannelWeight115: Float = 1.0;
+                    var var266: Float = (((16777215 : UInt) >>> 16) : UInt);
+                    var var271: Float = (((var229 >>> 16) : UInt) - var266) * rtChannelWeight115;
+                    var var272: Float = var266 + var271;
+                    e.r = Std.int((var272 > 0.0 ? var272 + 0.5 : (var272 < 0.0 ? var272 - 0.5 : 0.0))) / 255.0;
+                    var var287: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                    var var295: Float = var287 + (((var229 >>> 8 & 255) : UInt) - var287) * rtChannelWeight115;
+                    e.g = Std.int((var295 > 0.0 ? var295 + 0.5 : (var295 < 0.0 ? var295 - 0.5 : 0.0))) / 255.0;
+                    var var308: Float = (((16777215 : UInt) & 255) : UInt);
+                    var var313: Float = (((var229 & 255) : UInt) - var308) * rtChannelWeight115;
+                    var var314: Float = var308 + var313;
+                    e.b = Std.int((var314 > 0.0 ? var314 + 0.5 : (var314 < 0.0 ? var314 - 0.5 : 0.0))) / 255.0;
+                    var rng4: Rand = this.rng;
+                    var seed3: Float = rng4.seed;
+                    var var328: Float = (seed3 * 16807.0) % 2147483647.0;
+                    rng4.seed = var328;
+                    var var342: Float = Std.int(((Std.int(var328) & 1073741823) : Int) % 10007 / 10007.0 * wid - wid * 0.5);
+                    var rng3: Rand = this.rng;
+                    var seed4: Float = rng3.seed;
+                    var var347: Float = (seed4 * 16807.0) % 2147483647.0;
+                    rng3.seed = var347;
+                    var var361: Float = Std.int(((Std.int(var347) & 1073741823) : Int) % 10007 / 10007.0 * hei - hei * 0.5);
+                    e.x = var342;
+                    e.y = var361;
+                    var rng5: Rand = this.rng;
+                    var seed5: Float = rng5.seed;
+                    var var367: Float = (seed5 * 16807.0) % 2147483647.0;
+                    rng5.seed = var367;
+                    e.a = 0.5 + ((Std.int(var367) & 1073741823) : Int) % 10007 / 10007.0 * 0.5;
+                }
             }
-            if (hSpriteBatch.tile.isDisposed() && atlas.pages.length == 1) {
-                hSpriteBatch.tile.setTexture(atlas.pages[0].innerTex);
+            p = super.createParallax(Const.DP_BACKGROUND, 0.04, 0.04);
+            var lmapBounds5: h2d.col.Bounds = this.lmap.bounds;
+            var lmapBounds6: h2d.col.Bounds = this.lmap.bounds;
+            p.posChanged = true;
+            p.x = (lmapBounds5.xMax - lmapBounds5.xMin) * 0.33;
+            p.posChanged = true;
+            p.y = (lmapBounds6.yMax - lmapBounds6.yMin) * 0.33;
+            var scat: Scatterer = new Scatterer(p);
+            var sun: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/moon", 0, 0.5, 0.5, null), scat);
+            super.applyScatterConf(scat, this.lmap.biome.scatterConf);
+            sun.blendMode = h2d.BlendMode.None;
+            p = super.createParallax(Const.DP_BACKGROUND, 0.045, 0.045);
+            var lmapBounds7: h2d.col.Bounds = this.lmap.bounds;
+            var lmapBounds8: h2d.col.Bounds = this.lmap.bounds;
+            p.posChanged = true;
+            p.x = (lmapBounds7.xMax - lmapBounds7.xMin) * 0.5;
+            p.posChanged = true;
+            p.y = (lmapBounds8.yMax - lmapBounds8.yMin) * 0.5;
+            p.addChild(this.bgParticles);
+            if (atlas.pages.length > 1) {
+                throw "Cannot access tile when there is multiple pages";
             }
-            var e: HSpriteBE = new HSpriteBE(hSpriteBatch, atlas, "bg/star", var145);
-            var ePivot: SpritePivot = e.pivot;
-            ePivot.centerFactorX = cast(var147, Float);
-            ePivot.centerFactorY = cast(var149, Float);
-            ePivot.usingFactor = true;
-            ePivot.isUndefined = false;
-            e.updateTile();
-            var rng2: Rand = this.rng;
-            var seed2: Float = rng2.seed;
-            var var176: Float = (rng2.seed * 16807.0) % 2147483647.0;
-            rng2.seed = var176;
-            var var182: Float = ((Std.int(var176) & 1073741823) : Int) % 10007 / 10007.0;
-            var var185: Int = Type.enumIndex(Type.typeof(6405550));
-            var var229: Int;
-            switch (var185) {
-                case 1:
-                    var var189: Float = 6405550 >>> 16;
-                    var var62: Float = var189 + ((14155417 >>> 16) - var189) * var182;
-                    var var198: Float = 6405550 >>> 8 & 255;
-                    var var64: Float = var198 + ((14155417 >>> 8 & 255) - var198) * var182;
-                    var var207: Float = 6405550 & 255;
-                    var var66: Float = var207 + ((14155417 & 255) - var207) * var182;
-                    var var217: Int = Std.int((var62 > 0.0 ? var62 + 0.5 : (var62 < 0.0 ? var62 - 0.5 : 0.0))) << 16;
-                    var var69: Int = Std.int((var64 > 0.0 ? var64 + 0.5 : (var64 < 0.0 ? var64 - 0.5 : 0.0)));
-                    var69 = var69 << 8;
-                    var var223: Int = var217 | var69;
-                    var69 = Std.int((var66 > 0.0 ? var66 + 0.5 : (var66 < 0.0 ? var66 - 0.5 : 0.0)));
-                    var229 = var223 | var69;
-                case 4:
-                    var var71: { var b: Int; var g: Int; var r: Int; } = cast 6405550;
-                    var var72: { var b: Int; var g: Int; var r: Int; } = cast 14155417;
-                    var var233: Float = (var182 < 0.0 ? 0.0 : (var182 > 1.0 ? 1.0 : var182));
-                    var var235: Float = var233;
-                    var var244: Int = Std.int(var71.r + (var72.r - var71.r) * var233);
-                    var var253: Int = Std.int(var71.g + (var72.g - var71.g) * var233);
-                    var229 = cast({ r: var244, g: var253, b: Std.int(var71.b + (var72.b - var71.b) * var233) }, Int);
-                default:
-                    throw "error";
-            }
-            var var266: Float = 16777215 >>> 16;
-            var var271: Float = ((((var229 >>> 16 : UInt))) - var266) * 1.0;
-            var var272: Float = var266 + var271;
-            e.r = Std.int((var266 + var271 > 0.0 ? var272 + 0.5 : (var272 < 0.0 ? var272 - 0.5 : 0.0))) / 255.0;
-            var var287: Float = 16777215 >>> 8 & 255;
-            var var295: Float = var287 + ((((var229 >>> 8 & 255 : UInt))) - var287) * 1.0;
-            e.g = Std.int((var295 > 0.0 ? var295 + 0.5 : (var295 < 0.0 ? var295 - 0.5 : 0.0))) / 255.0;
-            var var308: Float = 16777215 & 255;
-            var var313: Float = (((var229 & 255 : UInt)) - var308) * 1.0;
-            var var314: Float = var308 + var313;
-            e.b = Std.int((var308 + var313 > 0.0 ? var314 + 0.5 : (var314 < 0.0 ? var314 - 0.5 : 0.0))) / 255.0;
-            var rng4: Rand = this.rng;
-            var seed3: Float = rng4.seed;
-            var var328: Float = (rng4.seed * 16807.0) % 2147483647.0;
-            rng4.seed = var328;
-            var var342: Float = Std.int(((Std.int(var328) & 1073741823) : Int) % 10007 / 10007.0 * wid - wid * 0.5);
-            var rng3: Rand = this.rng;
-            var seed4: Float = rng3.seed;
-            var var347: Float = (rng3.seed * 16807.0) % 2147483647.0;
-            rng3.seed = var347;
-            var var361: Float = Std.int(((Std.int(var347) & 1073741823) : Int) % 10007 / 10007.0 * hei - hei * 0.5);
-            e.x = var342;
-            e.y = var361;
-            var rng5: Rand = this.rng;
-            var seed5: Float = rng5.seed;
-            var var367: Float = (rng5.seed * 16807.0) % 2147483647.0;
-            rng5.seed = var367;
-            e.a = 0.5 + ((Std.int(var367) & 1073741823) : Int) % 10007 / 10007.0 * 0.5;
-        }
-        p = super.createParallax(Const.DP_BACKGROUND, 0.04, 0.04);
-        var lmapBounds5: h2d.col.Bounds = this.lmap.bounds;
-        var lmapBounds6: h2d.col.Bounds = this.lmap.bounds;
-        p.posChanged = true;
-        p.x = (lmapBounds5.xMax - lmapBounds5.xMin) * 0.33;
-        p.posChanged = true;
-        p.y = (lmapBounds6.yMax - lmapBounds6.yMin) * 0.33;
-        var scat: Scatterer = new Scatterer(p);
-        var sun: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/moon", 0, 0.5, 0.5, null), scat);
-        super.applyScatterConf(scat, this.lmap.biome.scatterConf);
-        sun.blendMode = h2d.BlendMode.None;
-        p = super.createParallax(Const.DP_BACKGROUND, 0.045, 0.045);
-        var lmapBounds7: h2d.col.Bounds = this.lmap.bounds;
-        var lmapBounds8: h2d.col.Bounds = this.lmap.bounds;
-        p.posChanged = true;
-        p.x = (lmapBounds7.xMax - lmapBounds7.xMin) * 0.5;
-        p.posChanged = true;
-        p.y = (lmapBounds8.yMax - lmapBounds8.yMin) * 0.5;
-        p.addChild(this.bgParticles);
-        if (atlas.pages.length > 1) {
-            throw "Cannot access tile when there is multiple pages";
         }
         var p1: ParallaxBatch = super.createParallaxBatch(atlas.pages[0], Const.DP_BACKGROUND);
         var nlayers: Int = 12;
-        var var32: Float;
         var onSkyCloudAdd: (({ var py: Float; }, Int) -> Void) = function(e, i: Int) {
         var var40: Int;
         var ePy: Float = e.py;
@@ -778,9 +783,7 @@ class Astrolab extends BiomeDisp {
         for (i in 0...nlayers) {
             var var435: Float;
             var435 = -0.3 * (i / (nlayers - 1)) + 0.5;
-            var32 = i;
-            var32 /= nlayers - 1;
-            scrollY = -0.30000000000000004 * var32 + 0.4;
+            var scrollY = -0.30000000000000004 * (i / (nlayers - 1)) + 0.4;
             var l: ParallaxLayer;
             l = p1.createLayer(nlayers - i, var435, scrollY);
             var var445: Array<h2d.Tile>;
@@ -790,19 +793,7 @@ class Astrolab extends BiomeDisp {
             }
             var lmapBounds9: h2d.col.Bounds;
             lmapBounds9 = this.lmap.bounds;
-            var yMin2: Float;
-            yMin2 = lmapBounds9.yMin;
-            var var461: Float;
-            var461 = lmapBounds9.yMax - lmapBounds9.yMin;
-            var var465: Float;
-            var465 = dy / scrollY;
-            var var470: Null<Float>;
-            var470 = 0.7;
-            var rngRandom: ((Int) -> Int);
-            rngRandom = this.rng.random;
-            var var87: ((ParallaxElement, Int) -> Void);
-            var87 = onSkyCloudAdd;
-            l.hfill(var445, var461 * 0.75 - var465, null, null, var470, rngRandom, var87);
+            l.hfill(var445, (lmapBounds9.yMax - lmapBounds9.yMin) * 0.75 - dy / scrollY, null, null, 0.7, this.rng.random, onSkyCloudAdd);
         }
     }
 

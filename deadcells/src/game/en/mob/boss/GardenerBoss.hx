@@ -673,65 +673,54 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var115: Float;
         var var123: Float;
         var power2: Dynamic = inf.power;
+        var trR0_var2: libs.Rand = null;
+        var trR0_var3: Bool = false;
         if (power2 == null) {
             var8 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(power2);
-            switch (typeof2) {
+            var trR0_typeof2: Type.ValueType = Type.typeof(power2);
+            switch (trR0_typeof2) {
                 case TInt, TFloat:
                     var8 = cast(power2, Float);
                 case TBool:
                     var8 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                case TClass(var15):
-                    if (var15 != hl.types.ArrayBase) {
-                        if (var15 != String) {
-                            var8 = 0.0;
+                case TClass(Array):
+                    var trR0_var15: Array<Float>;
+                    trR0_var15 = power2;
+                    if (trR0_var15.length == 1) {
+                        if (trR0_var3 || Cdb.NO_RANDOM) {
+                            var8 = trR0_var15[0];
                         } else {
-                            if (power2 == null) {
-                                var30 = null;
+                            var trR0_var41: Float = trR0_var15[0];
+                            var trR0_var19: Float;
+                            if (trR0_var2 == null) {
+                                trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var30 = Std.string(power2);
+                                var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
+                                trR0_var2.seed = trR0_var51;
+                                trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var8 = cast(Std.parseInt("0x" + var30.substr(1, 999)), Int);
+                            var trR0_var63: Float = trR0_var41 * trR0_var19;
+                            var8 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
                         }
                     } else {
-                        var18 = power2;
-                        if (var18.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var46 = var18[0];
-                                if (null == null) {
-                                    var22 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var56 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var56;
-                                    var22 = 0.9 + ((Std.int(var56) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var68 = var46 * var22;
-                                if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
-                                    var81 = Std.int((var68 > 0.0 ? var68 + 0.5 : (var68 < 0.0 ? var68 - 0.5 : 0.0)));
-                                } else {
-                                    var81 = var68;
-                                }
-                                var8 = var81;
-                            } else {
-                                var8 = var18[0];
-                            }
+                        if (trR0_var3) {
+                            var8 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var8 = (var18[0] + var18[1]) * 0.5;
+                            if (trR0_var2 == null) {
+                                var trR0_var94: Float = trR0_var15[0];
+                                var trR0_var100: Float = trR0_var15[1];
+                                var8 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
                             } else {
-                                if (null == null) {
-                                    var99 = var18[0];
-                                    var8 = var99 + Math.random() * (var18[1] - var99);
-                                } else {
-                                    var115 = var18[0];
-                                    var123 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var123;
-                                    var8 = var115 + ((Std.int(var123) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var115);
-                                }
+                                var trR0_var110: Float = trR0_var15[0];
+                                var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
+                                trR0_var2.seed = trR0_var118;
+                                var8 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
                             }
                         }
                     }
+                case TClass(String):
+                    var8 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
                 default:
                     var8 = 0.0;
             }
@@ -824,14 +813,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         atkPitchFork.dynOnChargeComplete = () -> {
         atkPitchFork.playReleaseSfx(null, null);
-        var fx2: Fx = this._level.fx;
-        var var29: Float = (this.cx + this.xr) * 24.0 + 12.0 * this.dir;
-        var var34: Float = this.cy + this.yr;
-        var dir2: Int = this.dir;
-        var var38: Null<Float> = 1.0;
-        var var16: Float = this.currentSpeed;
-        var16 *= atkPitchFork.getCastSpeed();
-        var p: HParticle = fx2.playEnmAnim("fxGardenerAtkFork", var29, var34 * 24.0, dir2, var38, var16, true, 0.7);
+        var p: HParticle = this._level.fx.playEnmAnim("fxGardenerAtkFork", (this.cx + this.xr) * 24.0 + 12.0 * this.dir, (this.cy + this.yr) * 24.0, this.dir, 1.0, this.currentSpeed * atkPitchFork.getCastSpeed(), true, 0.7);
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
@@ -848,65 +830,54 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var115: Float;
         var var123: Float;
         var power2: Dynamic = inf1.power;
+        var trR1_var2: libs.Rand = null;
+        var trR1_var3: Bool = false;
         if (power2 == null) {
             var8 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(power2);
-            switch (typeof2) {
+            var trR1_typeof2: Type.ValueType = Type.typeof(power2);
+            switch (trR1_typeof2) {
                 case TInt, TFloat:
                     var8 = cast(power2, Float);
                 case TBool:
                     var8 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                case TClass(var15):
-                    if (var15 != hl.types.ArrayBase) {
-                        if (var15 != String) {
-                            var8 = 0.0;
+                case TClass(Array):
+                    var trR1_var15: Array<Float>;
+                    trR1_var15 = power2;
+                    if (trR1_var15.length == 1) {
+                        if (trR1_var3 || Cdb.NO_RANDOM) {
+                            var8 = trR1_var15[0];
                         } else {
-                            if (power2 == null) {
-                                var30 = null;
+                            var trR1_var41: Float = trR1_var15[0];
+                            var trR1_var19: Float;
+                            if (trR1_var2 == null) {
+                                trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var30 = Std.string(power2);
+                                var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
+                                trR1_var2.seed = trR1_var51;
+                                trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var8 = cast(Std.parseInt("0x" + var30.substr(1, 999)), Int);
+                            var trR1_var63: Float = trR1_var41 * trR1_var19;
+                            var8 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
                         }
                     } else {
-                        var18 = power2;
-                        if (var18.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var46 = var18[0];
-                                if (null == null) {
-                                    var22 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var56 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var56;
-                                    var22 = 0.9 + ((Std.int(var56) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var68 = var46 * var22;
-                                if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
-                                    var81 = Std.int((var68 > 0.0 ? var68 + 0.5 : (var68 < 0.0 ? var68 - 0.5 : 0.0)));
-                                } else {
-                                    var81 = var68;
-                                }
-                                var8 = var81;
-                            } else {
-                                var8 = var18[0];
-                            }
+                        if (trR1_var3) {
+                            var8 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var8 = (var18[0] + var18[1]) * 0.5;
+                            if (trR1_var2 == null) {
+                                var trR1_var94: Float = trR1_var15[0];
+                                var trR1_var100: Float = trR1_var15[1];
+                                var8 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
                             } else {
-                                if (null == null) {
-                                    var99 = var18[0];
-                                    var8 = var99 + Math.random() * (var18[1] - var99);
-                                } else {
-                                    var115 = var18[0];
-                                    var123 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var123;
-                                    var8 = var115 + ((Std.int(var123) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var115);
-                                }
+                                var trR1_var110: Float = trR1_var15[0];
+                                var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
+                                trR1_var2.seed = trR1_var118;
+                                var8 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
                             }
                         }
                     }
+                case TClass(String):
+                    var8 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
                 default:
                     var8 = 0.0;
             }
@@ -958,65 +929,54 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var115: Float;
         var var123: Float;
         var power2: Dynamic = inf2.power;
+        var trR2_var2: libs.Rand = null;
+        var trR2_var3: Bool = false;
         if (power2 == null) {
             var8 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(power2);
-            switch (typeof2) {
+            var trR2_typeof2: Type.ValueType = Type.typeof(power2);
+            switch (trR2_typeof2) {
                 case TInt, TFloat:
                     var8 = cast(power2, Float);
                 case TBool:
                     var8 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                case TClass(var15):
-                    if (var15 != hl.types.ArrayBase) {
-                        if (var15 != String) {
-                            var8 = 0.0;
+                case TClass(Array):
+                    var trR2_var15: Array<Float>;
+                    trR2_var15 = power2;
+                    if (trR2_var15.length == 1) {
+                        if (trR2_var3 || Cdb.NO_RANDOM) {
+                            var8 = trR2_var15[0];
                         } else {
-                            if (power2 == null) {
-                                var30 = null;
+                            var trR2_var41: Float = trR2_var15[0];
+                            var trR2_var19: Float;
+                            if (trR2_var2 == null) {
+                                trR2_var19 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var30 = Std.string(power2);
+                                var trR2_var51: Float = (trR2_var2.seed * 16807.0) % 2147483647.0;
+                                trR2_var2.seed = trR2_var51;
+                                trR2_var19 = 0.9 + ((Std.int(trR2_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var8 = cast(Std.parseInt("0x" + var30.substr(1, 999)), Int);
+                            var trR2_var63: Float = trR2_var41 * trR2_var19;
+                            var8 = (Type.typeof(trR2_var15[0]) == Type.ValueType.TInt ? Std.int((trR2_var63 > 0.0 ? trR2_var63 + 0.5 : (trR2_var63 < 0.0 ? trR2_var63 - 0.5 : 0.0))) : trR2_var63);
                         }
                     } else {
-                        var18 = power2;
-                        if (var18.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var46 = var18[0];
-                                if (null == null) {
-                                    var22 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var56 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var56;
-                                    var22 = 0.9 + ((Std.int(var56) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var68 = var46 * var22;
-                                if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
-                                    var81 = Std.int((var68 > 0.0 ? var68 + 0.5 : (var68 < 0.0 ? var68 - 0.5 : 0.0)));
-                                } else {
-                                    var81 = var68;
-                                }
-                                var8 = var81;
-                            } else {
-                                var8 = var18[0];
-                            }
+                        if (trR2_var3) {
+                            var8 = (trR2_var15[0] + trR2_var15[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var8 = (var18[0] + var18[1]) * 0.5;
+                            if (trR2_var2 == null) {
+                                var trR2_var94: Float = trR2_var15[0];
+                                var trR2_var100: Float = trR2_var15[1];
+                                var8 = trR2_var94 + Math.random() * (trR2_var100 - trR2_var94);
                             } else {
-                                if (null == null) {
-                                    var99 = var18[0];
-                                    var8 = var99 + Math.random() * (var18[1] - var99);
-                                } else {
-                                    var115 = var18[0];
-                                    var123 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var123;
-                                    var8 = var115 + ((Std.int(var123) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var115);
-                                }
+                                var trR2_var110: Float = trR2_var15[0];
+                                var trR2_var118: Float = (trR2_var2.seed * 16807.0) % 2147483647.0;
+                                trR2_var2.seed = trR2_var118;
+                                var8 = trR2_var110 + ((Std.int(trR2_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR2_var15[1] - trR2_var110);
                             }
                         }
                     }
+                case TClass(String):
+                    var8 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
                 default:
                     var8 = 0.0;
             }
@@ -1066,65 +1026,54 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var115: Float;
         var var123: Float;
         var power2: Dynamic = inf3.power;
+        var trR3_var2: libs.Rand = null;
+        var trR3_var3: Bool = false;
         if (power2 == null) {
             var8 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(power2);
-            switch (typeof2) {
+            var trR3_typeof2: Type.ValueType = Type.typeof(power2);
+            switch (trR3_typeof2) {
                 case TInt, TFloat:
                     var8 = cast(power2, Float);
                 case TBool:
                     var8 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                case TClass(var15):
-                    if (var15 != hl.types.ArrayBase) {
-                        if (var15 != String) {
-                            var8 = 0.0;
+                case TClass(Array):
+                    var trR3_var15: Array<Float>;
+                    trR3_var15 = power2;
+                    if (trR3_var15.length == 1) {
+                        if (trR3_var3 || Cdb.NO_RANDOM) {
+                            var8 = trR3_var15[0];
                         } else {
-                            if (power2 == null) {
-                                var30 = null;
+                            var trR3_var41: Float = trR3_var15[0];
+                            var trR3_var19: Float;
+                            if (trR3_var2 == null) {
+                                trR3_var19 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var30 = Std.string(power2);
+                                var trR3_var51: Float = (trR3_var2.seed * 16807.0) % 2147483647.0;
+                                trR3_var2.seed = trR3_var51;
+                                trR3_var19 = 0.9 + ((Std.int(trR3_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var8 = cast(Std.parseInt("0x" + var30.substr(1, 999)), Int);
+                            var trR3_var63: Float = trR3_var41 * trR3_var19;
+                            var8 = (Type.typeof(trR3_var15[0]) == Type.ValueType.TInt ? Std.int((trR3_var63 > 0.0 ? trR3_var63 + 0.5 : (trR3_var63 < 0.0 ? trR3_var63 - 0.5 : 0.0))) : trR3_var63);
                         }
                     } else {
-                        var18 = power2;
-                        if (var18.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var46 = var18[0];
-                                if (null == null) {
-                                    var22 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var56 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var56;
-                                    var22 = 0.9 + ((Std.int(var56) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var68 = var46 * var22;
-                                if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
-                                    var81 = Std.int((var68 > 0.0 ? var68 + 0.5 : (var68 < 0.0 ? var68 - 0.5 : 0.0)));
-                                } else {
-                                    var81 = var68;
-                                }
-                                var8 = var81;
-                            } else {
-                                var8 = var18[0];
-                            }
+                        if (trR3_var3) {
+                            var8 = (trR3_var15[0] + trR3_var15[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var8 = (var18[0] + var18[1]) * 0.5;
+                            if (trR3_var2 == null) {
+                                var trR3_var94: Float = trR3_var15[0];
+                                var trR3_var100: Float = trR3_var15[1];
+                                var8 = trR3_var94 + Math.random() * (trR3_var100 - trR3_var94);
                             } else {
-                                if (null == null) {
-                                    var99 = var18[0];
-                                    var8 = var99 + Math.random() * (var18[1] - var99);
-                                } else {
-                                    var115 = var18[0];
-                                    var123 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var123;
-                                    var8 = var115 + ((Std.int(var123) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var115);
-                                }
+                                var trR3_var110: Float = trR3_var15[0];
+                                var trR3_var118: Float = (trR3_var2.seed * 16807.0) % 2147483647.0;
+                                trR3_var2.seed = trR3_var118;
+                                var8 = trR3_var110 + ((Std.int(trR3_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR3_var15[1] - trR3_var110);
                             }
                         }
                     }
+                case TClass(String):
+                    var8 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
                 default:
                     var8 = 0.0;
             }
@@ -1209,14 +1158,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
         atkShovel.dynOnChargeComplete = () -> {
         atkShovel.playReleaseSfx(null, null);
-        var fx2: Fx = this._level.fx;
-        var var22: Float = this.cx + this.xr;
-        var var29: Float = this.cy + this.yr;
-        var dir2: Int = this.dir;
-        var var33: Null<Float> = 1.0;
-        var var16: Float = this.currentSpeed;
-        var16 *= atkShovel.getCastSpeed();
-        var p: HParticle = fx2.playEnmAnim("fxGardenerAtkShovel", var22 * 24.0, var29 * 24.0, dir2, var33, var16, true, 0.7);
+        var p: HParticle = this._level.fx.playEnmAnim("fxGardenerAtkShovel", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, this.currentSpeed * atkShovel.getCastSpeed(), true, 0.7);
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
@@ -1233,65 +1175,54 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var125: Float;
         var var133: Float;
         var power2: Dynamic = inf4.power;
+        var trR4_var2: libs.Rand = null;
+        var trR4_var3: Bool = false;
         if (power2 == null) {
             var8 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(power2);
-            switch (typeof2) {
+            var trR4_typeof2: Type.ValueType = Type.typeof(power2);
+            switch (trR4_typeof2) {
                 case TInt, TFloat:
                     var8 = cast(power2, Float);
                 case TBool:
                     var8 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                case TClass(var15):
-                    if (var15 != hl.types.ArrayBase) {
-                        if (var15 != String) {
-                            var8 = 0.0;
+                case TClass(Array):
+                    var trR4_var15: Array<Float>;
+                    trR4_var15 = power2;
+                    if (trR4_var15.length == 1) {
+                        if (trR4_var3 || Cdb.NO_RANDOM) {
+                            var8 = trR4_var15[0];
                         } else {
-                            if (power2 == null) {
-                                var30 = null;
+                            var trR4_var41: Float = trR4_var15[0];
+                            var trR4_var19: Float;
+                            if (trR4_var2 == null) {
+                                trR4_var19 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var30 = Std.string(power2);
+                                var trR4_var51: Float = (trR4_var2.seed * 16807.0) % 2147483647.0;
+                                trR4_var2.seed = trR4_var51;
+                                trR4_var19 = 0.9 + ((Std.int(trR4_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var8 = cast(Std.parseInt("0x" + var30.substr(1, 999)), Int);
+                            var trR4_var63: Float = trR4_var41 * trR4_var19;
+                            var8 = (Type.typeof(trR4_var15[0]) == Type.ValueType.TInt ? Std.int((trR4_var63 > 0.0 ? trR4_var63 + 0.5 : (trR4_var63 < 0.0 ? trR4_var63 - 0.5 : 0.0))) : trR4_var63);
                         }
                     } else {
-                        var18 = power2;
-                        if (var18.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var56 = var18[0];
-                                if (null == null) {
-                                    var22 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var66 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var66;
-                                    var22 = 0.9 + ((Std.int(var66) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var78 = var56 * var22;
-                                if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
-                                    var91 = Std.int((var78 > 0.0 ? var78 + 0.5 : (var78 < 0.0 ? var78 - 0.5 : 0.0)));
-                                } else {
-                                    var91 = var78;
-                                }
-                                var8 = var91;
-                            } else {
-                                var8 = var18[0];
-                            }
+                        if (trR4_var3) {
+                            var8 = (trR4_var15[0] + trR4_var15[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var8 = (var18[0] + var18[1]) * 0.5;
+                            if (trR4_var2 == null) {
+                                var trR4_var94: Float = trR4_var15[0];
+                                var trR4_var100: Float = trR4_var15[1];
+                                var8 = trR4_var94 + Math.random() * (trR4_var100 - trR4_var94);
                             } else {
-                                if (null == null) {
-                                    var109 = var18[0];
-                                    var8 = var109 + Math.random() * (var18[1] - var109);
-                                } else {
-                                    var125 = var18[0];
-                                    var133 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var133;
-                                    var8 = var125 + ((Std.int(var133) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var125);
-                                }
+                                var trR4_var110: Float = trR4_var15[0];
+                                var trR4_var118: Float = (trR4_var2.seed * 16807.0) % 2147483647.0;
+                                trR4_var2.seed = trR4_var118;
+                                var8 = trR4_var110 + ((Std.int(trR4_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR4_var15[1] - trR4_var110);
                             }
                         }
                     }
+                case TClass(String):
+                    var8 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
                 default:
                     var8 = 0.0;
             }
@@ -1391,65 +1322,54 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var115: Float;
         var var123: Float;
         var power2: Dynamic = inf5.power;
+        var trR5_var2: libs.Rand = null;
+        var trR5_var3: Bool = false;
         if (power2 == null) {
             var8 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(power2);
-            switch (typeof2) {
+            var trR5_typeof2: Type.ValueType = Type.typeof(power2);
+            switch (trR5_typeof2) {
                 case TInt, TFloat:
                     var8 = cast(power2, Float);
                 case TBool:
                     var8 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                case TClass(var15):
-                    if (var15 != hl.types.ArrayBase) {
-                        if (var15 != String) {
-                            var8 = 0.0;
+                case TClass(Array):
+                    var trR5_var15: Array<Float>;
+                    trR5_var15 = power2;
+                    if (trR5_var15.length == 1) {
+                        if (trR5_var3 || Cdb.NO_RANDOM) {
+                            var8 = trR5_var15[0];
                         } else {
-                            if (power2 == null) {
-                                var30 = null;
+                            var trR5_var41: Float = trR5_var15[0];
+                            var trR5_var19: Float;
+                            if (trR5_var2 == null) {
+                                trR5_var19 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var30 = Std.string(power2);
+                                var trR5_var51: Float = (trR5_var2.seed * 16807.0) % 2147483647.0;
+                                trR5_var2.seed = trR5_var51;
+                                trR5_var19 = 0.9 + ((Std.int(trR5_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var8 = cast(Std.parseInt("0x" + var30.substr(1, 999)), Int);
+                            var trR5_var63: Float = trR5_var41 * trR5_var19;
+                            var8 = (Type.typeof(trR5_var15[0]) == Type.ValueType.TInt ? Std.int((trR5_var63 > 0.0 ? trR5_var63 + 0.5 : (trR5_var63 < 0.0 ? trR5_var63 - 0.5 : 0.0))) : trR5_var63);
                         }
                     } else {
-                        var18 = power2;
-                        if (var18.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var46 = var18[0];
-                                if (null == null) {
-                                    var22 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var56 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var56;
-                                    var22 = 0.9 + ((Std.int(var56) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var68 = var46 * var22;
-                                if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
-                                    var81 = Std.int((var68 > 0.0 ? var68 + 0.5 : (var68 < 0.0 ? var68 - 0.5 : 0.0)));
-                                } else {
-                                    var81 = var68;
-                                }
-                                var8 = var81;
-                            } else {
-                                var8 = var18[0];
-                            }
+                        if (trR5_var3) {
+                            var8 = (trR5_var15[0] + trR5_var15[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var8 = (var18[0] + var18[1]) * 0.5;
+                            if (trR5_var2 == null) {
+                                var trR5_var94: Float = trR5_var15[0];
+                                var trR5_var100: Float = trR5_var15[1];
+                                var8 = trR5_var94 + Math.random() * (trR5_var100 - trR5_var94);
                             } else {
-                                if (null == null) {
-                                    var99 = var18[0];
-                                    var8 = var99 + Math.random() * (var18[1] - var99);
-                                } else {
-                                    var115 = var18[0];
-                                    var123 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var123;
-                                    var8 = var115 + ((Std.int(var123) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var115);
-                                }
+                                var trR5_var110: Float = trR5_var15[0];
+                                var trR5_var118: Float = (trR5_var2.seed * 16807.0) % 2147483647.0;
+                                trR5_var2.seed = trR5_var118;
+                                var8 = trR5_var110 + ((Std.int(trR5_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR5_var15[1] - trR5_var110);
                             }
                         }
                     }
+                case TClass(String):
+                    var8 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
                 default:
                     var8 = 0.0;
             }
@@ -1550,112 +1470,63 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (bossRushModifiers3.sicklesOnEveryAttack) {
                 inf = this.getOldSkillInfos("sickle");
                 infPower = inf.power;
+                var trR6_var2: libs.Rand = null;
+                var trR6_var3: Bool = false;
                 if (infPower == null) {
                     var16 = 0.0;
                 } else {
-                    typeof2 = Type.typeof(infPower);
-                    switch (typeof2) {
+                    var trR6_typeof2: Type.ValueType = Type.typeof(infPower);
+                    switch (trR6_typeof2) {
                         case TInt, TFloat:
                             var16 = cast(infPower, Float);
                         case TBool:
                             var16 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var23):
-                            if (var23 != hl.types.ArrayBase) {
-                                if (var23 != String) {
-                                    var16 = 0.0;
+                        case TClass(Array):
+                            var trR6_var15: Array<Float>;
+                            trR6_var15 = infPower;
+                            if (trR6_var15.length == 1) {
+                                if (trR6_var3 || Cdb.NO_RANDOM) {
+                                    var16 = trR6_var15[0];
                                 } else {
-                                    if (infPower == null) {
-                                        var37 = null;
+                                    var trR6_var41: Float = trR6_var15[0];
+                                    var trR6_var19: Float;
+                                    if (trR6_var2 == null) {
+                                        trR6_var19 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var37 = Std.string(infPower);
+                                        var trR6_var51: Float = (trR6_var2.seed * 16807.0) % 2147483647.0;
+                                        trR6_var2.seed = trR6_var51;
+                                        trR6_var19 = 0.9 + ((Std.int(trR6_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var16 = cast(Std.parseInt("0x" + var37.substr(1, 999)), Int);
+                                    var trR6_var63: Float = trR6_var41 * trR6_var19;
+                                    var16 = (Type.typeof(trR6_var15[0]) == Type.ValueType.TInt ? Std.int((trR6_var63 > 0.0 ? trR6_var63 + 0.5 : (trR6_var63 < 0.0 ? trR6_var63 - 0.5 : 0.0))) : trR6_var63);
                                 }
                             } else {
-                                var26 = infPower;
-                                if (var26.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var67 = var26[0];
-                                        if (null == null) {
-                                            var30 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var77 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var77;
-                                            var30 = 0.9 + ((Std.int(var77) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var89 = var67 * var30;
-                                        if (Type.typeof(var26[0]) == Type.ValueType.TInt) {
-                                            var102 = Std.int((var89 > 0.0 ? var89 + 0.5 : (var89 < 0.0 ? var89 - 0.5 : 0.0)));
-                                        } else {
-                                            var102 = var89;
-                                        }
-                                        var16 = var102;
-                                    } else {
-                                        var16 = var26[0];
-                                    }
+                                if (trR6_var3) {
+                                    var16 = (trR6_var15[0] + trR6_var15[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        var16 = (var26[0] + var26[1]) * 0.5;
+                                    if (trR6_var2 == null) {
+                                        var trR6_var94: Float = trR6_var15[0];
+                                        var trR6_var100: Float = trR6_var15[1];
+                                        var16 = trR6_var94 + Math.random() * (trR6_var100 - trR6_var94);
                                     } else {
-                                        if (null == null) {
-                                            var120 = var26[0];
-                                            var16 = var120 + Math.random() * (var26[1] - var120);
-                                        } else {
-                                            var136 = var26[0];
-                                            var144 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var144;
-                                            var16 = var136 + ((Std.int(var144) & 1073741823) : Int) % 10007 / 10007.0 * (var26[1] - var136);
-                                        }
+                                        var trR6_var110: Float = trR6_var15[0];
+                                        var trR6_var118: Float = (trR6_var2.seed * 16807.0) % 2147483647.0;
+                                        trR6_var2.seed = trR6_var118;
+                                        var16 = trR6_var110 + ((Std.int(trR6_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR6_var15[1] - trR6_var110);
                                     }
                                 }
                             }
+                        case TClass(String):
+                            var16 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
                         default:
                             var16 = 0.0;
                     }
                 }
                 atk = tool.atk.AttackUtils.createFromMob(this, var16, null);
                 sickle = this.doThrowSickle(atk, Math.PI * 5.0 / 4.0, cast(inf.props.speed, Float));
-                sickleCd = sickle.cd;
-                var188 = Math.ffloor(0.1 * sickle.cd.baseFps * 1000.0) / 1000.0;
-                get2 = sickleCd.fastCheck.get(1971322880);
-                if (get2 == null || !(var188 < get2.frames) || !false) {
-                    if (var188 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            sickleCd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            sickleCd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var188;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(1971322880, var188);
-                            sickleCd.fastCheck.set(1971322880, cdInst);
-                            sickleCd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                sickle.cd._setF(1971322880, 0.1 * sickle.cd.baseFps, false);
                 sickle = this.doThrowSickle(atk, Math.PI * 7.0 / 4.0, cast(inf.props.speed, Float));
-                sickleCd2 = sickle.cd;
-                var223 = Math.ffloor(0.1 * sickle.cd.baseFps * 1000.0) / 1000.0;
-                get3 = sickleCd2.fastCheck.get(1971322880);
-                if (get3 == null || !(var223 < get3.frames) || !false) {
-                    if (var223 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            sickleCd2.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            sickleCd2.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var223;
-                        } else {
-                            cdInst2 = new tool.Cooldown.CdInst(1971322880, var223);
-                            sickleCd2.fastCheck.set(1971322880, cdInst2);
-                            sickleCd2.cdList.push(cdInst2);
-                        }
-                    }
-                }
+                sickle.cd._setF(1971322880, 0.1 * sickle.cd.baseFps, false);
             }
         }
         return;
@@ -1705,65 +1576,54 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var115: Float;
         var var123: Float;
         var power2: Dynamic = inf7.power;
+        var trR7_var2: libs.Rand = null;
+        var trR7_var3: Bool = false;
         if (power2 == null) {
             var8 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(power2);
-            switch (typeof2) {
+            var trR7_typeof2: Type.ValueType = Type.typeof(power2);
+            switch (trR7_typeof2) {
                 case TInt, TFloat:
                     var8 = cast(power2, Float);
                 case TBool:
                     var8 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                case TClass(var15):
-                    if (var15 != hl.types.ArrayBase) {
-                        if (var15 != String) {
-                            var8 = 0.0;
+                case TClass(Array):
+                    var trR7_var15: Array<Float>;
+                    trR7_var15 = power2;
+                    if (trR7_var15.length == 1) {
+                        if (trR7_var3 || Cdb.NO_RANDOM) {
+                            var8 = trR7_var15[0];
                         } else {
-                            if (power2 == null) {
-                                var30 = null;
+                            var trR7_var41: Float = trR7_var15[0];
+                            var trR7_var19: Float;
+                            if (trR7_var2 == null) {
+                                trR7_var19 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var30 = Std.string(power2);
+                                var trR7_var51: Float = (trR7_var2.seed * 16807.0) % 2147483647.0;
+                                trR7_var2.seed = trR7_var51;
+                                trR7_var19 = 0.9 + ((Std.int(trR7_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var8 = cast(Std.parseInt("0x" + var30.substr(1, 999)), Int);
+                            var trR7_var63: Float = trR7_var41 * trR7_var19;
+                            var8 = (Type.typeof(trR7_var15[0]) == Type.ValueType.TInt ? Std.int((trR7_var63 > 0.0 ? trR7_var63 + 0.5 : (trR7_var63 < 0.0 ? trR7_var63 - 0.5 : 0.0))) : trR7_var63);
                         }
                     } else {
-                        var18 = power2;
-                        if (var18.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var46 = var18[0];
-                                if (null == null) {
-                                    var22 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var56 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var56;
-                                    var22 = 0.9 + ((Std.int(var56) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var68 = var46 * var22;
-                                if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
-                                    var81 = Std.int((var68 > 0.0 ? var68 + 0.5 : (var68 < 0.0 ? var68 - 0.5 : 0.0)));
-                                } else {
-                                    var81 = var68;
-                                }
-                                var8 = var81;
-                            } else {
-                                var8 = var18[0];
-                            }
+                        if (trR7_var3) {
+                            var8 = (trR7_var15[0] + trR7_var15[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var8 = (var18[0] + var18[1]) * 0.5;
+                            if (trR7_var2 == null) {
+                                var trR7_var94: Float = trR7_var15[0];
+                                var trR7_var100: Float = trR7_var15[1];
+                                var8 = trR7_var94 + Math.random() * (trR7_var100 - trR7_var94);
                             } else {
-                                if (null == null) {
-                                    var99 = var18[0];
-                                    var8 = var99 + Math.random() * (var18[1] - var99);
-                                } else {
-                                    var115 = var18[0];
-                                    var123 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var123;
-                                    var8 = var115 + ((Std.int(var123) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var115);
-                                }
+                                var trR7_var110: Float = trR7_var15[0];
+                                var trR7_var118: Float = (trR7_var2.seed * 16807.0) % 2147483647.0;
+                                trR7_var2.seed = trR7_var118;
+                                var8 = trR7_var110 + ((Std.int(trR7_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR7_var15[1] - trR7_var110);
                             }
                         }
                     }
+                case TClass(String):
+                    var8 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
                 default:
                     var8 = 0.0;
             }
@@ -1836,74 +1696,63 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (bossRushModifiers3.sicklesOnEveryAttack) {
                 inf = this.getOldSkillInfos("sickle");
                 infPower = inf.power;
+                var trR8_var2: libs.Rand = null;
+                var trR8_var3: Bool = false;
                 if (infPower == null) {
                     var16 = 0.0;
                 } else {
-                    typeof2 = Type.typeof(infPower);
-                    switch (typeof2) {
+                    var trR8_typeof2: Type.ValueType = Type.typeof(infPower);
+                    switch (trR8_typeof2) {
                         case TInt, TFloat:
                             var16 = cast(infPower, Float);
                         case TBool:
                             var16 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var23):
-                            if (var23 != hl.types.ArrayBase) {
-                                if (var23 != String) {
-                                    var16 = 0.0;
+                        case TClass(Array):
+                            var trR8_var15: Array<Float>;
+                            trR8_var15 = infPower;
+                            if (trR8_var15.length == 1) {
+                                if (trR8_var3 || Cdb.NO_RANDOM) {
+                                    var16 = trR8_var15[0];
                                 } else {
-                                    if (infPower == null) {
-                                        var37 = null;
+                                    var trR8_var41: Float = trR8_var15[0];
+                                    var trR8_var19: Float;
+                                    if (trR8_var2 == null) {
+                                        trR8_var19 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var37 = Std.string(infPower);
+                                        var trR8_var51: Float = (trR8_var2.seed * 16807.0) % 2147483647.0;
+                                        trR8_var2.seed = trR8_var51;
+                                        trR8_var19 = 0.9 + ((Std.int(trR8_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var16 = cast(Std.parseInt("0x" + var37.substr(1, 999)), Int);
+                                    var trR8_var63: Float = trR8_var41 * trR8_var19;
+                                    var16 = (Type.typeof(trR8_var15[0]) == Type.ValueType.TInt ? Std.int((trR8_var63 > 0.0 ? trR8_var63 + 0.5 : (trR8_var63 < 0.0 ? trR8_var63 - 0.5 : 0.0))) : trR8_var63);
                                 }
                             } else {
-                                var26 = infPower;
-                                if (var26.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var67 = var26[0];
-                                        if (null == null) {
-                                            var30 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var77 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var77;
-                                            var30 = 0.9 + ((Std.int(var77) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var89 = var67 * var30;
-                                        if (Type.typeof(var26[0]) == Type.ValueType.TInt) {
-                                            var102 = Std.int((var89 > 0.0 ? var89 + 0.5 : (var89 < 0.0 ? var89 - 0.5 : 0.0)));
-                                        } else {
-                                            var102 = var89;
-                                        }
-                                        var16 = var102;
-                                    } else {
-                                        var16 = var26[0];
-                                    }
+                                if (trR8_var3) {
+                                    var16 = (trR8_var15[0] + trR8_var15[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        var16 = (var26[0] + var26[1]) * 0.5;
+                                    if (trR8_var2 == null) {
+                                        var trR8_var94: Float = trR8_var15[0];
+                                        var trR8_var100: Float = trR8_var15[1];
+                                        var16 = trR8_var94 + Math.random() * (trR8_var100 - trR8_var94);
                                     } else {
-                                        if (null == null) {
-                                            var120 = var26[0];
-                                            var16 = var120 + Math.random() * (var26[1] - var120);
-                                        } else {
-                                            var136 = var26[0];
-                                            var144 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var144;
-                                            var16 = var136 + ((Std.int(var144) & 1073741823) : Int) % 10007 / 10007.0 * (var26[1] - var136);
-                                        }
+                                        var trR8_var110: Float = trR8_var15[0];
+                                        var trR8_var118: Float = (trR8_var2.seed * 16807.0) % 2147483647.0;
+                                        trR8_var2.seed = trR8_var118;
+                                        var16 = trR8_var110 + ((Std.int(trR8_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR8_var15[1] - trR8_var110);
                                     }
                                 }
                             }
+                        case TClass(String):
+                            var16 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
                         default:
                             var16 = 0.0;
                     }
                 }
                 atk = tool.atk.AttackUtils.createFromMob(this, var16, null);
                 sickle = this.doThrowSickle(atk, Math.PI * 5.0 / 4.0, cast(inf.props.speed, Float));
-                sickle.cd._setS(1971322880, 0.1, false);
+                sickle.cd._setF(1971322880, 0.1 * sickle.cd.baseFps, false);
                 sickle = this.doThrowSickle(atk, Math.PI * 7.0 / 4.0, cast(inf.props.speed, Float));
-                sickle.cd._setS(1971322880, 0.1, false);
+                sickle.cd._setF(1971322880, 0.1 * sickle.cd.baseFps, false);
             }
         }
         return;
@@ -1928,65 +1777,54 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var115: Float;
         var var123: Float;
         var power2: Dynamic = inf9.power;
+        var trR9_var2: libs.Rand = null;
+        var trR9_var3: Bool = false;
         if (power2 == null) {
             var8 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(power2);
-            switch (typeof2) {
+            var trR9_typeof2: Type.ValueType = Type.typeof(power2);
+            switch (trR9_typeof2) {
                 case TInt, TFloat:
                     var8 = cast(power2, Float);
                 case TBool:
                     var8 = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                case TClass(var15):
-                    if (var15 != hl.types.ArrayBase) {
-                        if (var15 != String) {
-                            var8 = 0.0;
+                case TClass(Array):
+                    var trR9_var15: Array<Float>;
+                    trR9_var15 = power2;
+                    if (trR9_var15.length == 1) {
+                        if (trR9_var3 || Cdb.NO_RANDOM) {
+                            var8 = trR9_var15[0];
                         } else {
-                            if (power2 == null) {
-                                var30 = null;
+                            var trR9_var41: Float = trR9_var15[0];
+                            var trR9_var19: Float;
+                            if (trR9_var2 == null) {
+                                trR9_var19 = 0.9 + Math.random() * 0.20000000000000007;
                             } else {
-                                var30 = Std.string(power2);
+                                var trR9_var51: Float = (trR9_var2.seed * 16807.0) % 2147483647.0;
+                                trR9_var2.seed = trR9_var51;
+                                trR9_var19 = 0.9 + ((Std.int(trR9_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                             }
-                            var8 = cast(Std.parseInt("0x" + var30.substr(1, 999)), Int);
+                            var trR9_var63: Float = trR9_var41 * trR9_var19;
+                            var8 = (Type.typeof(trR9_var15[0]) == Type.ValueType.TInt ? Std.int((trR9_var63 > 0.0 ? trR9_var63 + 0.5 : (trR9_var63 < 0.0 ? trR9_var63 - 0.5 : 0.0))) : trR9_var63);
                         }
                     } else {
-                        var18 = power2;
-                        if (var18.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var46 = var18[0];
-                                if (null == null) {
-                                    var22 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var56 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var56;
-                                    var22 = 0.9 + ((Std.int(var56) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var68 = var46 * var22;
-                                if (Type.typeof(var18[0]) == Type.ValueType.TInt) {
-                                    var81 = Std.int((var68 > 0.0 ? var68 + 0.5 : (var68 < 0.0 ? var68 - 0.5 : 0.0)));
-                                } else {
-                                    var81 = var68;
-                                }
-                                var8 = var81;
-                            } else {
-                                var8 = var18[0];
-                            }
+                        if (trR9_var3) {
+                            var8 = (trR9_var15[0] + trR9_var15[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var8 = (var18[0] + var18[1]) * 0.5;
+                            if (trR9_var2 == null) {
+                                var trR9_var94: Float = trR9_var15[0];
+                                var trR9_var100: Float = trR9_var15[1];
+                                var8 = trR9_var94 + Math.random() * (trR9_var100 - trR9_var94);
                             } else {
-                                if (null == null) {
-                                    var99 = var18[0];
-                                    var8 = var99 + Math.random() * (var18[1] - var99);
-                                } else {
-                                    var115 = var18[0];
-                                    var123 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var123;
-                                    var8 = var115 + ((Std.int(var123) & 1073741823) : Int) % 10007 / 10007.0 * (var18[1] - var115);
-                                }
+                                var trR9_var110: Float = trR9_var15[0];
+                                var trR9_var118: Float = (trR9_var2.seed * 16807.0) % 2147483647.0;
+                                trR9_var2.seed = trR9_var118;
+                                var8 = trR9_var110 + ((Std.int(trR9_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR9_var15[1] - trR9_var110);
                             }
                         }
                     }
+                case TClass(String):
+                    var8 = cast(Std.parseInt("0x" + (power2 == null ? null : Std.string(power2)).substr(1, 999)), Int);
                 default:
                     var8 = 0.0;
             }
@@ -2248,199 +2086,97 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function behaviourAi(): Void {
         var var21: Float;
-        if (!super.aiLocked() && !this.isWateringIntroAnim && !this.isAngryIntroAnim) {
-            if (this._level.game.hero.life <= 0) {
-                if (this.onCeiling) {
-                    this.cancelCeilingWalk();
-                } else {
-                    this.phaseName = en.mob.boss.Phase.Wait;
-                    this.action = en.mob.boss.BossAction.Idle;
+        if (super.aiLocked() || this.isWateringIntroAnim || this.isAngryIntroAnim) {
+            var gameHero: en.Hero = this._level.game.hero;
+            var var22: Bool;
+            var22 = gameHero._level != null && (gameHero._level == null ? null : gameHero._level.map) != null && ((gameHero._level == null ? null : gameHero._level.map).hasColl(gameHero.cx, gameHero.cy + 1) && gameHero.yr >= (gameHero._level == null ? null : gameHero._level.map).getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr) && gameHero.dy == 0.0 || !gameHero.ignoreSlopes && Math.abs(gameHero.dy) < 0.1 && ({ var slopeMap: LevelMap = (gameHero._level == null ? null : gameHero._level.map); var slopeX: Int = gameHero.cx; var slopeY: Int = gameHero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+            if (var22 == true && this.isWateringIntroAnim) {
+                this.isWateringIntroAnim = false;
+                this.isAngryIntroAnim = true;
+                var i: Int;
+                i = 0;
+                var var105: Int;
+                var105 = 20 + Std.random(11);
+                while (i < var105) {
+                    i++;
+                    var gameHero2: en.Hero;
+                    gameHero2 = this._level.game.hero;
+                    var gameHero3: en.Hero;
+                    gameHero3 = this._level.game.hero;
+                    var fx2: Fx;
+                    fx2 = this._level.fx;
+                    var cx3: Int;
+                    cx3 = gameHero2.cx;
+                    var cx4: Float;
+                    cx4 = gameHero2.cx;
+                    var21 = gameHero2.xr;
+                    var var113: Float;
+                    var113 = cx4 + var21;
+                    var cy2: Int;
+                    cy2 = gameHero3.cy;
+                    var21 = gameHero3.cy;
+                    var yr3: Float;
+                    yr3 = gameHero3.yr;
+                    var21 += gameHero3.yr;
+                    var21 *= 24.0;
+                    fx2.swampRosesPetals(var113 * 24.0, var21, 8661076, cast -3);
                 }
-                return;
-            }
-            if (!this._level.game.hasCinematic() && !this.isBeaten) {
-                if (this.nemesisTarget != null) {
-                    if (this.move.canGoto(this.nemesisTarget.cx, this.cy)) {
-                        super.setAttackTarget(this.nemesisTarget);
-                    } else {
-                        if (this.aTarget == null || !this.move.goto(this.aTarget.cx, this.cy)) {
-                            var doorSocle: en.active.EtheralDoorSocle;
-                            doorSocle = super.getNearestEtheralDoor();
-                            if (doorSocle != null) {
-                                super.setAttackTarget(doorSocle);
-                                this.move.goto(doorSocle.cx, this.cy);
-                            }
-                        }
+                var cd2: tool.Cooldown;
+                cd2 = this.cd;
+                cd2._setF(2023751680, 1.5 * this.cd.baseFps, false);
+                var cd3: tool.Cooldown;
+                cd3 = this.cd;
+                cd3._setF(2025848832, 2.75 * this.cd.baseFps, false);
+                for (mush in (cast pr.Level.inlineL41(this._level.entitiesByClass, 6950) : Array<en.mob.boss.gardener.Mushroom>)) {
+                    if (mush.gardenerBoss == null) {
+                        mush.gardenerBoss = this;
                     }
                 }
-                if (this.queuedOldSkill == null) {
-                    if (this.affects[15].length <= 0) {
-                        if (this.affects[8].length <= 0) {
-                            if (this.affects[23].length <= 0) {
-                                this.doActionAi();
-                            }
-                        }
-                    }
-                }
-                return;
-            }
-            this.spr.get_anim().stopWithStateAnims();
-            var var243: Bool;
-            if (this._level != null) {
-                var var182: LevelMap = (this._level == null ? null : this._level.map);
-                if (var182 != null) {
-                    var var185: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx5: Int;
-                    cx5 = this.cx;
-                    var var190: Int;
-                    var190 = this.cy + 1;
-                    var var223: LevelMap;
-                    var var225: Int;
-                    var var226: Int;
-                    if (var185.hasColl(cx5, var190)) {
-                        var yr4: Float;
-                        yr4 = this.yr;
-                        var var210: LevelMap = (this._level == null ? null : this._level.map);
-                        var21 = var210.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr4 >= var21 && this.dy == 0.0) {
-                            var243 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var223 = null;
-                                } else {
-                                    var223 = this._level.map;
-                                }
-                                var225 = this.cx;
-                                var226 = this.cy;
-                                var243 = var225 >= 0 && var225 < var223.wid && var226 >= 0 && var226 < var223.hei && var223.collisions[var225 + var226 * var223.wid] & 512 != 0;
-                            } else {
-                                var243 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var223 = null;
-                            } else {
-                                var223 = this._level.map;
-                            }
-                            var225 = this.cx;
-                            var226 = this.cy;
-                            var243 = var225 >= 0 && var225 < var223.wid && var226 >= 0 && var226 < var223.hei && var223.collisions[var225 + var226 * var223.wid] & 512 != 0;
-                        } else {
-                            var243 = false;
-                        }
-                    }
-                } else {
-                    var243 = false;
-                }
-            } else {
-                var243 = false;
-            }
-            if (!var243) {
-                this.fallFloorStun(true);
             }
             return;
         }
-        var gameHero: en.Hero = this._level.game.hero;
-        var var22: Bool;
-        if (gameHero._level != null) {
-            var var7: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
-            if (var7 != null) {
-                var var56: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
-                var cx2: Int;
-                cx2 = gameHero.cx;
-                var var58: Int;
-                var58 = gameHero.cy + 1;
-                var var81: LevelMap;
-                var var83: Int;
-                var var84: Int;
-                if (var56.hasColl(cx2, var58)) {
-                    var yr2: Float;
-                    yr2 = gameHero.yr;
-                    var var12: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
-                    var groundYr: Float;
-                    groundYr = var12.getGroundYr(gameHero.cx, gameHero.cy, gameHero.xr, gameHero.yr);
-                    if (yr2 >= groundYr && gameHero.dy == 0.0) {
-                        var22 = true;
-                    } else {
-                        if (!gameHero.ignoreSlopes && Math.abs(gameHero.dy) < 0.1) {
-                            if (gameHero._level == null) {
-                                var81 = null;
-                            } else {
-                                var81 = gameHero._level.map;
-                            }
-                            var83 = gameHero.cx;
-                            var84 = gameHero.cy;
-                            var22 = var83 >= 0 && var83 < var81.wid && var84 >= 0 && var84 < var81.hei && var81.collisions[var83 + var84 * var81.wid] & 512 != 0;
-                        } else {
-                            var22 = false;
-                        }
-                    }
-                } else {
-                    if (!gameHero.ignoreSlopes && Math.abs(gameHero.dy) < 0.1) {
-                        if (gameHero._level == null) {
-                            var81 = null;
-                        } else {
-                            var81 = gameHero._level.map;
-                        }
-                        var83 = gameHero.cx;
-                        var84 = gameHero.cy;
-                        var22 = var83 >= 0 && var83 < var81.wid && var84 >= 0 && var84 < var81.hei && var81.collisions[var83 + var84 * var81.wid] & 512 != 0;
-                    } else {
-                        var22 = false;
-                    }
-                }
+        if (this._level.game.hero.life <= 0) {
+            if (this.onCeiling) {
+                this.cancelCeilingWalk();
             } else {
-                var22 = false;
+                this.phaseName = en.mob.boss.Phase.Wait;
+                this.action = en.mob.boss.BossAction.Idle;
             }
-        } else {
-            var22 = false;
+            return;
         }
-        if (var22 == true && this.isWateringIntroAnim) {
-            this.isWateringIntroAnim = false;
-            this.isAngryIntroAnim = true;
-            var i: Int;
-            i = 0;
-            var var105: Int;
-            var105 = 20 + Std.random(11);
-            while (i < var105) {
-                i++;
-                var gameHero2: en.Hero;
-                gameHero2 = this._level.game.hero;
-                var gameHero3: en.Hero;
-                gameHero3 = this._level.game.hero;
-                var fx2: Fx;
-                fx2 = this._level.fx;
-                var cx3: Int;
-                cx3 = gameHero2.cx;
-                var cx4: Float;
-                cx4 = gameHero2.cx;
-                var21 = gameHero2.xr;
-                var var113: Float;
-                var113 = cx4 + var21;
-                var cy2: Int;
-                cy2 = gameHero3.cy;
-                var21 = gameHero3.cy;
-                var yr3: Float;
-                yr3 = gameHero3.yr;
-                var21 += gameHero3.yr;
-                var21 *= 24.0;
-                fx2.swampRosesPetals(var113 * 24.0, var21, 8661076, cast -3);
-            }
-            var cd2: tool.Cooldown;
-            cd2 = this.cd;
-            cd2._setF(2023751680, 1.5 * this.cd.baseFps, false);
-            var cd3: tool.Cooldown;
-            cd3 = this.cd;
-            cd3._setF(2025848832, 2.75 * this.cd.baseFps, false);
-            for (mush in (cast pr.Level.inlineL41(this._level.entitiesByClass, 6950) : Array<en.mob.boss.gardener.Mushroom>)) {
-                if (mush.gardenerBoss == null) {
-                    mush.gardenerBoss = this;
+        if (!this._level.game.hasCinematic() && !this.isBeaten) {
+            if (this.nemesisTarget != null) {
+                if (this.move.canGoto(this.nemesisTarget.cx, this.cy)) {
+                    super.setAttackTarget(this.nemesisTarget);
+                } else {
+                    if (this.aTarget == null || !this.move.goto(this.aTarget.cx, this.cy)) {
+                        var doorSocle: en.active.EtheralDoorSocle;
+                        doorSocle = super.getNearestEtheralDoor();
+                        if (doorSocle != null) {
+                            super.setAttackTarget(doorSocle);
+                            this.move.goto(doorSocle.cx, this.cy);
+                        }
+                    }
                 }
             }
+            if (this.queuedOldSkill == null) {
+                if (this.affects[15].length <= 0) {
+                    if (this.affects[8].length <= 0) {
+                        if (this.affects[23].length <= 0) {
+                            this.doActionAi();
+                        }
+                    }
+                }
+            }
+            return;
         }
+        this.spr.get_anim().stopWithStateAnims();
+        var var243: Bool;
+        var243 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        if (!var243) {
+            this.fallFloorStun(true);
+        }
+        return;
     }
 
     public function doActionAi(): Void {
@@ -3908,59 +3644,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function sickles(nbLoop: Int, speed: Float): Void {
         var var21: Bool;
         if (this.nbSickle >= nbLoop) {
-            if (this._level != null) {
-                var var7: LevelMap = (this._level == null ? null : this._level.map);
-                if (var7 != null) {
-                    var var62: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var65: Int;
-                    var65 = this.cy + 1;
-                    var var88: LevelMap;
-                    var var90: Int;
-                    var var91: Int;
-                    if (cx2 < 0 || cx2 >= var62.wid || var65 < 0 || var65 >= var62.hei || var62.collisions[cx2 + var65 * var62.wid] & 1 != 0) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var11: LevelMap = (this._level == null ? null : this._level.map);
-                        var groundYr: Float;
-                        groundYr = var11.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var21 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var88 = null;
-                                } else {
-                                    var88 = this._level.map;
-                                }
-                                var90 = this.cx;
-                                var91 = this.cy;
-                                var21 = var90 >= 0 && var90 < var88.wid && var91 >= 0 && var91 < var88.hei && var88.collisions[var90 + var91 * var88.wid] & 512 != 0;
-                            } else {
-                                var21 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var88 = null;
-                            } else {
-                                var88 = this._level.map;
-                            }
-                            var90 = this.cx;
-                            var91 = this.cy;
-                            var21 = var90 >= 0 && var90 < var88.wid && var91 >= 0 && var91 < var88.hei && var88.collisions[var90 + var91 * var88.wid] & 512 != 0;
-                        } else {
-                            var21 = false;
-                        }
-                    }
-                } else {
-                    var21 = false;
-                }
-            } else {
-                var21 = false;
-            }
+            var21 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var21 = false;
         }
@@ -3982,8 +3666,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (-0.6 * this.currentSpeed < this.dx) {
                     this.dx -= 0.15 * this.currentSpeed;
                 }
-                var spr2: HSprite;
-                spr2 = this.spr;
+                var spr2: HSprite = this.spr;
                 spr2.posChanged = true;
                 spr2.scaleX = -1.0;
                 if (this.onDirChange != null && this.dir != -1) {
@@ -3992,8 +3675,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.dir = -1;
             }
             if (this.cx < this.mainRoomCenterX + this.roomOffsetX) {
-                var spr3: HSprite;
-                spr3 = this.spr;
+                var spr3: HSprite = this.spr;
                 spr3.posChanged = true;
                 spr3.scaleX = 1.0;
                 if (this.dx < 0.6 * this.currentSpeed) {
@@ -4005,64 +3687,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.dir = 1;
             }
             this.action = en.mob.boss.BossAction.Sickles;
-            var var34: Bool;
-            if (this._level != null) {
-                var var158: LevelMap = (this._level == null ? null : this._level.map);
-                if (var158 != null) {
-                    var var161: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx3: Int;
-                    cx3 = this.cx;
-                    var var166: Int;
-                    var166 = this.cy + 1;
-                    var var198: LevelMap;
-                    var var200: Int;
-                    var var201: Int;
-                    if (cx3 < 0 || cx3 >= var161.wid || var166 < 0 || var166 >= var161.hei || var161.collisions[cx3 + var166 * var161.wid] & 1 != 0) {
-                        var yr3: Float;
-                        yr3 = this.yr;
-                        var var186: LevelMap = (this._level == null ? null : this._level.map);
-                        var groundYr2: Float;
-                        groundYr2 = var186.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr3 >= groundYr2 && this.dy == 0.0) {
-                            var34 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var198 = null;
-                                } else {
-                                    var198 = this._level.map;
-                                }
-                                var200 = this.cx;
-                                var201 = this.cy;
-                                var34 = var200 >= 0 && var200 < var198.wid && var201 >= 0 && var201 < var198.hei && var198.collisions[var200 + var201 * var198.wid] & 512 != 0;
-                            } else {
-                                var34 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var198 = null;
-                            } else {
-                                var198 = this._level.map;
-                            }
-                            var200 = this.cx;
-                            var201 = this.cy;
-                            var34 = var200 >= 0 && var200 < var198.wid && var201 >= 0 && var201 < var198.hei && var198.collisions[var200 + var201 * var198.wid] & 512 != 0;
-                        } else {
-                            var34 = false;
-                        }
-                    }
-                } else {
-                    var34 = false;
-                }
-            } else {
-                var34 = false;
-            }
+            var var34: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var var224: Bool;
             if (var34) {
-                var anim: AnimManager;
-                anim = this.spr.get_anim();
+                var anim: AnimManager = this.spr.get_anim();
                 var var37: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
                 var224 = var37 != "run";
             } else {
@@ -4072,64 +3700,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.cy = this.roomFloorY;
                 this.spr.get_anim().play("run", null, null).loop(null);
             } else {
-                var var46: Bool;
-                if (this._level != null) {
-                    var var235: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var235 != null) {
-                        var var238: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx4: Int;
-                        cx4 = this.cx;
-                        var var243: Int;
-                        var243 = this.cy + 1;
-                        var var274: LevelMap;
-                        var var276: Int;
-                        var var277: Int;
-                        if (cx4 < 0 || cx4 >= var238.wid || var243 < 0 || var243 >= var238.hei || var238.collisions[cx4 + var243 * var238.wid] & 1 != 0) {
-                            var yr4: Float;
-                            yr4 = this.yr;
-                            var var263: LevelMap = (this._level == null ? null : this._level.map);
-                            var groundYr3: Float;
-                            groundYr3 = var263.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr4 >= groundYr3 && this.dy == 0.0) {
-                                var46 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var274 = null;
-                                    } else {
-                                        var274 = this._level.map;
-                                    }
-                                    var276 = this.cx;
-                                    var277 = this.cy;
-                                    var46 = var276 >= 0 && var276 < var274.wid && var277 >= 0 && var277 < var274.hei && var274.collisions[var276 + var277 * var274.wid] & 512 != 0;
-                                } else {
-                                    var46 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var274 = null;
-                                } else {
-                                    var274 = this._level.map;
-                                }
-                                var276 = this.cx;
-                                var277 = this.cy;
-                                var46 = var276 >= 0 && var276 < var274.wid && var277 >= 0 && var277 < var274.hei && var274.collisions[var276 + var277 * var274.wid] & 512 != 0;
-                            } else {
-                                var46 = false;
-                            }
-                        }
-                    } else {
-                        var46 = false;
-                    }
-                } else {
-                    var46 = false;
-                }
+                var var46: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 var var308: Bool;
                 if (var46 == false) {
-                    var anim2: AnimManager;
-                    anim2 = this.spr.get_anim();
+                    var anim2: AnimManager = this.spr.get_anim();
                     var var306: String = (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[0].group : null);
                     var308 = var306 != "fall";
                 } else {
@@ -4140,69 +3714,14 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
         } else {
-            var var378: Bool;
-            if (this._level != null) {
-                var var319: LevelMap = (this._level == null ? null : this._level.map);
-                if (var319 != null) {
-                    var var322: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx5: Int;
-                    cx5 = this.cx;
-                    var var327: Int;
-                    var327 = this.cy + 1;
-                    var var358: LevelMap;
-                    var var360: Int;
-                    var var361: Int;
-                    if (cx5 < 0 || cx5 >= var322.wid || var327 < 0 || var327 >= var322.hei || var322.collisions[cx5 + var327 * var322.wid] & 1 != 0) {
-                        var yr5: Float;
-                        yr5 = this.yr;
-                        var var347: LevelMap = (this._level == null ? null : this._level.map);
-                        var groundYr4: Float;
-                        groundYr4 = var347.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr5 >= groundYr4 && this.dy == 0.0) {
-                            var378 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var358 = null;
-                                } else {
-                                    var358 = this._level.map;
-                                }
-                                var360 = this.cx;
-                                var361 = this.cy;
-                                var378 = var360 >= 0 && var360 < var358.wid && var361 >= 0 && var361 < var358.hei && var358.collisions[var360 + var361 * var358.wid] & 512 != 0;
-                            } else {
-                                var378 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var358 = null;
-                            } else {
-                                var358 = this._level.map;
-                            }
-                            var360 = this.cx;
-                            var361 = this.cy;
-                            var378 = var360 >= 0 && var360 < var358.wid && var361 >= 0 && var361 < var358.hei && var358.collisions[var360 + var361 * var358.wid] & 512 != 0;
-                        } else {
-                            var378 = false;
-                        }
-                    }
-                } else {
-                    var378 = false;
-                }
-            } else {
-                var378 = false;
-            }
-            var var49: Float;
+            var var378: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (var378) {
+                var var49: Float;
                 if (!this.cd.fastCheck.exists(2040528896) && !this.sicklesFloatingAround) {
-                    var cd2: tool.Cooldown;
-                    cd2 = this.cd;
+                    var cd2: tool.Cooldown = this.cd;
                     var49 = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     var49 /= 1000.0;
-                    var get2: tool.Cooldown.CdInst;
-                    get2 = cd2.fastCheck.get(2040528896);
+                    var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2040528896);
                     if (get2 == null || !(var49 < get2.frames) || !false) {
                         if (var49 <= 0.0 && get2 != null) {
                             if (get2 != null) {
@@ -4214,8 +3733,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (get2 != null) {
                                 get2.frames = var49;
                             } else {
-                                var cdInst: tool.Cooldown.CdInst;
-                                cdInst = new tool.Cooldown.CdInst(2040528896, var49);
+                                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(2040528896, var49);
                                 cd2.fastCheck.set(2040528896, cdInst);
                                 cd2.cdList.push(cdInst);
                             }
@@ -4223,16 +3741,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     this.spr.get_anim().play("jumpLoad", null, null).loop(null);
                 }
-                var anim3: AnimManager;
-                anim3 = this.spr.get_anim();
+                var anim3: AnimManager = this.spr.get_anim();
                 var var425: String = (!anim3.destroyed && anim3.stack.length > 0 ? anim3.stack[0].group : null);
                 if (var425 == "jumpLoad" && !this.cd.fastCheck.exists(2044723200) && !this.sicklesFloatingAround) {
-                    var cd3: tool.Cooldown;
-                    cd3 = this.cd;
+                    var cd3: tool.Cooldown = this.cd;
                     var49 = Math.ffloor(0.4 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     var49 /= 1000.0;
-                    var get3: tool.Cooldown.CdInst;
-                    get3 = cd3.fastCheck.get(2044723200);
+                    var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2044723200);
                     if (get3 == null || !(var49 < get3.frames) || !false) {
                         if (var49 <= 0.0 && get3 != null) {
                             if (get3 != null) {
@@ -4244,19 +3759,16 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (get3 != null) {
                                 get3.frames = var49;
                             } else {
-                                var cdInst2: tool.Cooldown.CdInst;
-                                cdInst2 = new tool.Cooldown.CdInst(2044723200, var49);
+                                var cdInst2: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(2044723200, var49);
                                 cd3.fastCheck.set(2044723200, cdInst2);
                                 cd3.cdList.push(cdInst2);
                             }
                         }
                     }
-                    var cd4: tool.Cooldown;
-                    cd4 = this.cd;
+                    var cd4: tool.Cooldown = this.cd;
                     var49 = Math.ffloor(0.7 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     var49 /= 1000.0;
-                    var get4: tool.Cooldown.CdInst;
-                    get4 = cd4.fastCheck.get(2046820352);
+                    var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(2046820352);
                     if (get4 == null || !(var49 < get4.frames) || !false) {
                         if (var49 <= 0.0 && get4 != null) {
                             if (get4 != null) {
@@ -4268,8 +3780,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (get4 != null) {
                                 get4.frames = var49;
                             } else {
-                                var cdInst3: tool.Cooldown.CdInst;
-                                cdInst3 = new tool.Cooldown.CdInst(2046820352, var49);
+                                var cdInst3: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(2046820352, var49);
                                 cd4.fastCheck.set(2046820352, cdInst3);
                                 cd4.cdList.push(cdInst3);
                             }
@@ -4281,67 +3792,13 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.bump(0.0, -0.5, true);
                 }
             } else {
-                var var555: Bool;
-                if (this._level != null) {
-                    var var494: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var494 != null) {
-                        var var497: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx6: Int;
-                        cx6 = this.cx;
-                        var var502: Int;
-                        var502 = this.cy + 1;
-                        var var535: LevelMap;
-                        var var537: Int;
-                        var var538: Int;
-                        if (cx6 < 0 || cx6 >= var497.wid || var502 < 0 || var502 >= var497.hei || var497.collisions[cx6 + var502 * var497.wid] & 1 != 0) {
-                            var yr6: Float;
-                            yr6 = this.yr;
-                            var var522: LevelMap = (this._level == null ? null : this._level.map);
-                            var49 = var522.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr6 >= var49 && this.dy == 0.0) {
-                                var555 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var535 = null;
-                                    } else {
-                                        var535 = this._level.map;
-                                    }
-                                    var537 = this.cx;
-                                    var538 = this.cy;
-                                    var555 = var537 >= 0 && var537 < var535.wid && var538 >= 0 && var538 < var535.hei && var535.collisions[var537 + var538 * var535.wid] & 512 != 0;
-                                } else {
-                                    var555 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var535 = null;
-                                } else {
-                                    var535 = this._level.map;
-                                }
-                                var537 = this.cx;
-                                var538 = this.cy;
-                                var555 = var537 >= 0 && var537 < var535.wid && var538 >= 0 && var538 < var535.hei && var535.collisions[var537 + var538 * var535.wid] & 512 != 0;
-                            } else {
-                                var555 = false;
-                            }
-                        }
-                    } else {
-                        var555 = false;
-                    }
-                } else {
-                    var555 = false;
-                }
+                var var555: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (var555 == false && !this.cd.fastCheck.exists(2048917504) && !this.cd.fastCheck.exists(2044723200) && !this.sicklesFloatingAround) {
                     this.cd._setS(2048917504, 1.0 / this.currentSpeed, false);
-                    var cd6: tool.Cooldown;
-                    cd6 = this.cd;
+                    var cd6: tool.Cooldown = this.cd;
                     cd6._unsetK(2046820352);
                     this.spr.get_anim().stopWithStateAnims();
-                    var oldSkill: OldSkill;
-                    oldSkill = super.getOldSkill("sickleAtkB");
+                    var oldSkill: OldSkill = super.getOldSkill("sickleAtkB");
                     if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "sickleAtkB";
                     }
@@ -4370,26 +3827,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function sickleThrow(airSickle: Bool = false): Void {
         var var90: Float;
-        var typeof2: Type.ValueType;
-        var var38: String;
-        var var28: Array<Float>;
-        var var105: Float;
-        var var15: Float;
-        var var115: Float;
-        var var127: Float;
-        var var140: Float;
-        var var156: Float;
-        var var171: Float;
-        var var46: LevelMap;
-        var var246: LevelMap;
-        var cx2: Int;
-        var var250: Int;
-        var yr2: Float;
-        var var49: LevelMap;
         var var296: Bool;
-        var var278: LevelMap;
-        var var280: Int;
-        var var281: Int;
         if (!this.cd.fastCheck.exists(1986002944)) {
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(1988100096);
@@ -4398,145 +3836,81 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.action = en.mob.boss.BossAction.Attack;
             var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("sickle");
             var infPower: Dynamic = inf.power;
+            var trR0_var2: libs.Rand = null;
+            var trR0_var3: Bool = false;
             if (infPower == null) {
                 var90 = 0.0;
             } else {
-                typeof2 = Type.typeof(infPower);
-                switch (typeof2) {
+                var trR0_typeof2: Type.ValueType = Type.typeof(infPower);
+                switch (trR0_typeof2) {
                     case TInt, TFloat:
                         var90 = cast(infPower, Float);
                     case TBool:
                         var90 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var25):
-                        if (var25 != hl.types.ArrayBase) {
-                            if (var25 != String) {
-                                var90 = 0.0;
+                    case TClass(Array):
+                        var trR0_var15: Array<Float>;
+                        trR0_var15 = infPower;
+                        if (trR0_var15.length == 1) {
+                            if (trR0_var3 || Cdb.NO_RANDOM) {
+                                var90 = trR0_var15[0];
                             } else {
-                                if (infPower == null) {
-                                    var38 = null;
+                                var trR0_var41: Float = trR0_var15[0];
+                                var trR0_var19: Float;
+                                if (trR0_var2 == null) {
+                                    trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
                                 } else {
-                                    var38 = Std.string(infPower);
+                                    var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
+                                    trR0_var2.seed = trR0_var51;
+                                    trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                 }
-                                var90 = cast(Std.parseInt("0x" + var38.substr(1, 999)), Int);
+                                var trR0_var63: Float = trR0_var41 * trR0_var19;
+                                var90 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
                             }
                         } else {
-                            var28 = infPower;
-                            if (var28.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var105 = var28[0];
-                                    if (null == null) {
-                                        var15 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var115 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var115;
-                                        var15 = 0.9 + ((Std.int(var115) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var127 = var105 * var15;
-                                    if (Type.typeof(var28[0]) == Type.ValueType.TInt) {
-                                        var140 = Std.int((var127 > 0.0 ? var127 + 0.5 : (var127 < 0.0 ? var127 - 0.5 : 0.0)));
-                                    } else {
-                                        var140 = var127;
-                                    }
-                                    var90 = var140;
-                                } else {
-                                    var90 = var28[0];
-                                }
+                            if (trR0_var3) {
+                                var90 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
                             } else {
-                                if (false) {
-                                    var90 = (var28[0] + var28[1]) * 0.5;
+                                if (trR0_var2 == null) {
+                                    var trR0_var94: Float = trR0_var15[0];
+                                    var trR0_var100: Float = trR0_var15[1];
+                                    var90 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
                                 } else {
-                                    if (null == null) {
-                                        var156 = var28[0];
-                                        var90 = var156 + Math.random() * (var28[1] - var156);
-                                    } else {
-                                        var171 = var28[0];
-                                        var15 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var15;
-                                        var90 = var171 + ((Std.int(var15) & 1073741823) : Int) % 10007 / 10007.0 * (var28[1] - var171);
-                                    }
+                                    var trR0_var110: Float = trR0_var15[0];
+                                    var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
+                                    trR0_var2.seed = trR0_var118;
+                                    var90 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
                                 }
                             }
                         }
+                    case TClass(String):
+                        var90 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
                     default:
                         var90 = 0.0;
                 }
             }
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var90, null);
-            var angle: Float = Math.PI / 4.0;
-            if (!airSickle) {
-                angle += Math.PI / 8.0;
+            {
+                var angle: Float = Math.PI / 4.0;
+                if (!airSickle) {
+                    angle += Math.PI / 8.0;
+                }
+                var sickle: en.mob.boss.gardener.Sickle = this.doThrowSickle(a, angle, cast(inf.props.speed, Float));
+                this.sicklesAr.push(sickle);
             }
-            var sickle: en.mob.boss.gardener.Sickle = this.doThrowSickle(a, angle, cast(inf.props.speed, Float));
-            this.sicklesAr.push(sickle);
-            angle = Math.PI * 3.0 / 4.0;
-            if (!airSickle) {
-                angle -= Math.PI / 8.0;
+            {
+                var angle = Math.PI * 3.0 / 4.0;
+                if (!airSickle) {
+                    angle = angle - Math.PI / 8.0;
+                }
+                var sickle2: en.mob.boss.gardener.Sickle = this.doThrowSickle(a, angle, cast(inf.props.speed, Float));
+                this.sicklesAr.push(sickle2);
             }
-            var sickle2: en.mob.boss.gardener.Sickle = this.doThrowSickle(a, angle, cast(inf.props.speed, Float));
-            this.sicklesAr.push(sickle2);
             if (this.bossRushModifiers.enabled && this.bossRushModifiers.sicklesOnEveryAttack) {
                 this.doThrowSickle(a, Math.PI * 5.0 / 4.0, cast(inf.props.speed, Float) * 0.8);
                 this.doThrowSickle(a, Math.PI * 7.0 / 4.0, cast(inf.props.speed, Float) * 0.8);
             }
             this.sicklesFloatingAround = true;
-            if (this._level != null) {
-                if (this._level == null) {
-                    var46 = null;
-                } else {
-                    var46 = this._level.map;
-                }
-                if (var46 != null) {
-                    if (this._level == null) {
-                        var246 = null;
-                    } else {
-                        var246 = this._level.map;
-                    }
-                    cx2 = this.cx;
-                    var250 = this.cy + 1;
-                    if (var246.hasColl(cx2, var250)) {
-                        yr2 = this.yr;
-                        if (this._level == null) {
-                            var49 = null;
-                        } else {
-                            var49 = this._level.map;
-                        }
-                        var15 = var49.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= var15 && this.dy == 0.0) {
-                            var296 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var278 = null;
-                                } else {
-                                    var278 = this._level.map;
-                                }
-                                var280 = this.cx;
-                                var281 = this.cy;
-                                var296 = var280 >= 0 && var280 < var278.wid && var281 >= 0 && var281 < var278.hei && var278.collisions[var280 + var281 * var278.wid] & 512 != 0;
-                            } else {
-                                var296 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var278 = null;
-                            } else {
-                                var278 = this._level.map;
-                            }
-                            var280 = this.cx;
-                            var281 = this.cy;
-                            var296 = var280 >= 0 && var280 < var278.wid && var281 >= 0 && var281 < var278.hei && var278.collisions[var280 + var281 * var278.wid] & 512 != 0;
-                        } else {
-                            var296 = false;
-                        }
-                    }
-                } else {
-                    var296 = false;
-                }
-            } else {
-                var296 = false;
-            }
+            var296 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (var296) {
                 this.lockAiS(1.0);
             }
@@ -4723,12 +4097,14 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().stopWithStateAnims();
             this.spr.get_anim().play("shovelBurry", null, null).stopOnLastFrame();
             this.spr.get_anim().stack[0].speed = cast(super.getOldSkillInfos("shovelBurry").chargeAnimSpd, Float) * this.currentSpeed;
-            this.cd._setS(2034237440, cast(super.getOldSkillInfos("shovelBurry").execAnimSpd, Float) / this.currentSpeed, false);
+            var rpCd = this.cd;
+            var rpBase = this.cd;
+            rpCd._setF(2034237440, cast(super.getOldSkillInfos("shovelBurry").execAnimSpd, Float) / this.currentSpeed * rpBase.baseFps, false);
             return;
         }
         if (!this.isBuried && this.cd.fastCheck.exists(2034237440) && !this.cd.fastCheck.exists(1992294400)) {
             this.spr.get_anim().resumeCurrentAnim();
-            if (!this.cd._hasSetS(2036334592, 0.75, false)) {
+            if (!this.cd._hasSetF(2036334592, 0.75 * this.cd.baseFps, false)) {
                 this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
                 var audioTmp16 = this._level.lAudio;
                 var loaderTmp16 = hxd.Res.get_loader();
@@ -4737,12 +4113,10 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(2034237440);
             var var188: Float = (get4 == null ? 0.0 : get4.frames);
             if (var188 / this.cd.baseFps < 1.0 / this.currentSpeed && this.mushes.length > 0) {
-                var var42: en.mob.boss.gardener.Mushroom;
-                var42 = this.mushes[0];
-                var distXFirstMush: Float;
-                distXFirstMush = ((var42.cx + var42.xr) * 24.0 - (this.cx + this.xr) * 24.0) / 100.0;
+                var var42: en.mob.boss.gardener.Mushroom = this.mushes[0];
+                var distXFirstMush: Float = ((var42.cx + var42.xr) * 24.0 - (this.cx + this.xr) * 24.0) / 100.0;
                 this.dx = distXFirstMush;
-                if (!this.cd._hasSetS(2038431744, 0.25, false)) {
+                if (!this.cd._hasSetF(2038431744, 0.25 * this.cd.baseFps, false)) {
                     var audioTmp17 = this._level.lAudio;
                     var loaderTmp17 = hxd.Res.get_loader();
                     audioTmp17.playEventAt((cast loaderTmp17.loadCache("sfx/enm/enm_gardener_shovelDig.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -4756,19 +4130,16 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         } else {
             if (this.isBuried) {
-                var var425: Float;
                 var var437: HSprite;
                 var var451: HSprite;
-                if (this.mushes.length > 0) {
-                    if (!this.mushes[0].willBeThrown && !this.cd.fastCheck.exists(1994391552)) {
+                if (this.mushes.length > 0 && !this.mushes[0].willBeThrown && !this.cd.fastCheck.exists(1994391552)) {
                         this.action = en.mob.boss.BossAction.ShovelUp;
                         this.spr.get_anim().stopWithStateAnims();
                         this.mushes[0].willBeThrown = true;
                         var audioTmp18 = this._level.lAudio;
                         var loaderTmp18 = hxd.Res.get_loader();
                         audioTmp18.playEventAt((cast loaderTmp18.loadCache("sfx/enm/enm_gardener_digUp.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-                        var oldSkill: OldSkill;
-                        oldSkill = super.getOldSkill("shovelUp");
+                        var oldSkill: OldSkill = super.getOldSkill("shovelUp");
                         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                             throw "Not a OldMobSkill: " + "shovelUp";
                         }
@@ -4789,24 +4160,28 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             super.setAffectResist(133, 1.0);
                             super.setAffectResist(93, 1.0);
                             super.setAffectResist(9, 1.0);
-                            this.cd._setS(2011168768, super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed, false);
-                            var425 = this._level.game.hero.cx - this.roomOffsetX + this.xr;
+            var rpCd = this.cd;
+            var rpBase = this.cd;
+                            rpCd._setF(2011168768, super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed * rpBase.baseFps, false);
+                            var var425 = this._level.game.hero.cx - this.roomOffsetX + this.xr;
                             if (this.mainRoomCenterX < var425) {
                                 this.cx = this._level.game.hero.cx - 4;
-                                if (this.onDirChange != null && this.dir != 1) {
-                                    this.onDirChange(1);
+                    var rpDir = 1;
+                                if (this.onDirChange != null && this.dir != rpDir) {
+                                    this.onDirChange(rpDir);
                                 }
-                                this.dir = 1;
+                                this.dir = rpDir;
                                 var437 = this.spr;
                                 var437.posChanged = true;
                                 var437.scaleX = 1.0;
                                 this.xr = 0.5;
                             } else {
                                 this.cx = this._level.game.hero.cx + 4;
-                                if (this.onDirChange != null && this.dir != -1) {
-                                    this.onDirChange(-1);
+                    var rpDir = -1;
+                                if (this.onDirChange != null && this.dir != rpDir) {
+                                    this.onDirChange(rpDir);
                                 }
-                                this.dir = -1;
+                                this.dir = rpDir;
                                 var451 = this.spr;
                                 var451.posChanged = true;
                                 var451.scaleX = -1.0;
@@ -4821,54 +4196,6 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             audioTmp19.playEventAt((cast loaderTmp19.loadCache("sfx/enm/enm_gardener_rise.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                         }
                     }
-                } else {
-                    if (!this.cd.fastCheck.exists(2011168768) && !this.cd.fastCheck.exists(2019557376) && !this.cd.fastCheck.exists(2013265920) && !super.isChargingSkill("shovel") && this.action != en.mob.boss.BossAction.ShovelAppear && this.action != en.mob.boss.BossAction.ShovelAtk) {
-                        if (this.nbShovel >= nbLoop) {
-                            this.nbShovel = 0;
-                            this.nextStep(null);
-                            return;
-                        }
-                        this.action = en.mob.boss.BossAction.ShovelAppear;
-                        this.nbShovel++;
-                        this.set_isHittable(true);
-                        super.setAffectResist(15, 1.0);
-                        super.setAffectResist(23, 1.0);
-                        super.setAffectResist(46, 1.0);
-                        super.setAffectResist(133, 1.0);
-                        super.setAffectResist(93, 1.0);
-                        super.setAffectResist(9, 1.0);
-                        this.cd._setS(2011168768, super.getOldSkillInfos("shovelAppear").coolDown / this.currentSpeed, false);
-                        var425 = this._level.game.hero.cx - this.roomOffsetX + this.xr;
-                        if (this.mainRoomCenterX < var425) {
-                            this.cx = this._level.game.hero.cx - 4;
-                            if (this.onDirChange != null && this.dir != 1) {
-                                this.onDirChange(1);
-                            }
-                            this.dir = 1;
-                            var437 = this.spr;
-                            var437.posChanged = true;
-                            var437.scaleX = 1.0;
-                            this.xr = 0.5;
-                        } else {
-                            this.cx = this._level.game.hero.cx + 4;
-                            if (this.onDirChange != null && this.dir != -1) {
-                                this.onDirChange(-1);
-                            }
-                            this.dir = -1;
-                            var451 = this.spr;
-                            var451.posChanged = true;
-                            var451.scaleX = -1.0;
-                            this.xr = 0.5;
-                        }
-                        this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
-                        this.spr.get_anim().stopWithStateAnims();
-                        this.spr.get_anim().play("shovelAppear", null, null);
-                        this.spr.get_anim().stack[0].speed = this.currentSpeed;
-                        var audioTmp20 = this._level.lAudio;
-                        var loaderTmp20 = hxd.Res.get_loader();
-                        audioTmp20.playEventAt((cast loaderTmp20.loadCache("sfx/enm/enm_gardener_rise.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-                    }
-                }
             }
         }
     }

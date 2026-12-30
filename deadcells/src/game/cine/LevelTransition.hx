@@ -127,384 +127,268 @@ class LevelTransition extends GameCinematic {
             hero.onTeleportation();
             this.cm.__beginNewQueue();
             this.cm.__add(function(): Void {
-        Main.ME.fadeOut(this.multFade);
-    }, 0, null);
+                Main.ME.fadeOut(this.multFade);
+            }, 0, null);
             this.cm.__add(function(): Void {
-        hero.collisionMode = CollisionMode.IgnoreWalls;
-    }, 0, null);
+                hero.collisionMode = CollisionMode.IgnoreWalls;
+            }, 0, null);
             this.cm.__add(function(): Void {
-
-        this.heroWalkUntil(hero, this.walk.to * 24, null, () -> this.cm.signal(null));
-    
-        }, 0, null);
+                this.heroWalkUntil(hero, this.walk.to * 24, null, () -> this.cm.signal(null));
+            }, 0, null);
             this.cm.__add(function(): Void {
-
-    
-        }, 0, "");
+            }, 0, "");
             if (this.walk.exit != null) {
                 this.cm.__add(function(): Void {
-        this.walk.exit.close();
-    }, 0, null);
+                    this.walk.exit.close();
+                }, 0, null);
             }
             this.cm.__add(function(): Void {
-        hero.collisionMode = CollisionMode.Normal;
-    }, 0, null);
+                hero.collisionMode = CollisionMode.Normal;
+            }, 0, null);
             if (this.onEnteredLevel != null) {
                 this.cm.__add(function(): Void {
-        this.onEnteredLevel();
-    }, 0, null);
+                    this.onEnteredLevel();
+                }, 0, null);
             }
             this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+                this.destroyed = true;
+            }, 0, null);
         } else {
             if (this.jump != null) {
-                var hero1: en.Hero;
-                hero1 = pr.Game.ME.hero;
+                var hero1: en.Hero = pr.Game.ME.hero;
                 hero1.onTeleportation();
-                var oldFrict: Float;
-                oldFrict = 0.0;
-                var hero1Cd: tool.Cooldown;
-                hero1Cd = hero1.cd;
+                var oldFrict: Float = 0.0;
+                var hero1Cd: tool.Cooldown = hero1.cd;
                 var var80: Float;
                 hero1Cd._setF(815792128, 99999.0 * hero1.cd.baseFps, false);
-                var moonwalkEasterEgg: Bool;
-                moonwalkEasterEgg = false;
+                var moonwalkEasterEgg: Bool = false;
                 if (pr.Game.ME.user.userStats.hasSeenMob("Queen")) {
                     moonwalkEasterEgg = Std.random(1001) <= 0;
                 }
-                var lastTw: Array<Tween>;
-                lastTw = ([] : Array<Tween>);
+                var lastTw: Array<Tween> = ([] : Array<Tween>);
                 var setIsAlwaysUpdated: ((Bool) -> Void);
-                setIsAlwaysUpdated = (value) -> hero1.isAlwaysUpdated = value;
+                setIsAlwaysUpdated = function(value:Bool):Void { hero1.isAlwaysUpdated = value; };
                 this.cm.__beginNewQueue();
                 this.cm.__add(function(): Void {
-        hero1.heroHead.cineHeadMode = tool.HeadMode.Normal;
-    }, 0, null);
+                    hero1.heroHead.cineHeadMode = tool.HeadMode.Normal;
+                }, 0, null);
                 this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.stopTracking();
-    }, 0, null);
+                    pr.Game.ME.curLevel.viewport.stopTracking();
+                }, 0, null);
                 this.cm.__add(function(): Void {
-
-        var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.x = curLevelViewport.tx = 758.0;
-        curLevelViewport.y = curLevelViewport.ty = 570.0;
-        curLevelViewport.dx = curLevelViewport.dy = 0.0;
-        curLevelViewport.updateRealPos();
-        curLevelViewport.oldRealX = curLevelViewport.realX;
-        curLevelViewport.oldRealY = curLevelViewport.realY;
-    
-        }, 0, null);
+                    var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
+                    curLevelViewport.x = curLevelViewport.tx = 758.0;
+                    curLevelViewport.y = curLevelViewport.ty = 570.0;
+                    curLevelViewport.dx = curLevelViewport.dy = 0.0;
+                    curLevelViewport.updateRealPos();
+                    curLevelViewport.oldRealX = curLevelViewport.realX;
+                    curLevelViewport.oldRealY = curLevelViewport.realY;
+                }, 0, null);
                 this.cm.__add(function(): Void {
-        hero1.hasGravity = false;
-    }, 0, null);
+                    hero1.hasGravity = false;
+                }, 0, null);
                 this.cm.__add(function(): Void {
-        setIsAlwaysUpdated(true);
-    }, 0, null);
+                    setIsAlwaysUpdated(true);
+                }, 0, null);
                 this.cm.__add(function(): Void {
-        hero1.setPosCase(this.jump.startCx, this.jump.startCy, null, null);
-    }, 0, null);
+                    hero1.setPosCase(this.jump.startCx, this.jump.startCy, null, null);
+                }, 0, null);
                 this.cm.__add(function(): Void {
-        Main.ME.fadeOut(this.multFade);
-    }, 0, null);
+                    Main.ME.fadeOut(this.multFade);
+                }, 0, null);
                 this.cm.__add(function(): Void {
-        pr.Game.ME.hud.hide(true);
-    }, 0, null);
+                    pr.Game.ME.hud.hide(true);
+                }, 0, null);
                 this.cm.__add(function(): Void {
-        this.topBar.set_visible(this.bottomBar.set_visible(true));
-    }, 0, null);
+                    this.topBar.set_visible(this.bottomBar.set_visible(true));
+                }, 0, null);
                 this.cm.__add(function() {
-        var var6: ((Float) -> Void);
-        var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.bars;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.bars = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = arg0Tw.create_(var4, var6, cast 0, 1.0, TType.TEaseOut, 400.0);
-    }, 0, null);
+                    var var6: ((Float) -> Void);
+                    var arg0Tw: Tweenie = this.tw;
+                    var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 400.0);
+                }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
-        }, 500, null);
+                }, 500, null);
                 if (this.jump.delay != null) {
                     this.cm.__add(function(): Void {
-        this.delayer.addS(null, () -> this.cm.signal("beginDelay"), cast(this.jump.delay, Int));
-    }, 0, null);
+                        this.delayer.addS(null, () -> this.cm.signal("beginDelay"), cast(this.jump.delay, Int));
+                    }, 0, null);
                     this.cm.__add(function(): Void {
-
-    
-        }, 0, "beginDelay");
+                    }, 0, "beginDelay");
                 }
                 if (moonwalkEasterEgg) {
                     this.cm.__add(function(): Void {
-        hero1.spr.get_anim().playOverlap("moonwalk", 1.0);
-    }, 0, null);
+                        hero1.spr.get_anim().playOverlap("moonwalk", 1.0);
+                    }, 0, null);
                 }
                 this.cm.__add(function(): Void {
-        hero1.collisionMode = CollisionMode.Normal;
-    }, 0, null);
+                    hero1.collisionMode = CollisionMode.Normal;
+                }, 0, null);
                 this.cm.__add(function(): Void {
-        hero1.hasGravity = true;
-    }, 0, null);
+                    hero1.hasGravity = true;
+                }, 0, null);
                 this.cm.__add(function(): Void {
-        hero1.dy = -2.0;
-    }, 0, null);
+                    hero1.dy = -2.0;
+                }, 0, null);
                 this.cm.__add(function(): Void {
-
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> hero1.gravity;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (hero) -> hero1.gravity = cast(hero, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, 0.0, TType.TLoop, cast 750);
-    
-        }, 0, null);
+                    var var7: ((Float) -> Void);
+                    var tw2: Tweenie = this.tw;
+                    var _tween: Tween = tw2.create_(function(): Dynamic { return hero1.gravity; }, function(hero: Dynamic): Void { hero1.gravity = cast(hero, Float); }, null, 0.0, TType.TLoop, cast 750);
+                }, 0, null);
                 this.cm.__add(function(): Void {
-
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> hero1.dx;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (hero) -> hero1.dx = cast(hero, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, cast 0, 0.35, TType.TEase, cast 500);
-    
-        }, 0, null);
+                    var var7: ((Float) -> Void);
+                    var tw2: Tweenie = this.tw;
+                    var _tween: Tween = tw2.create_(function(): Dynamic { return hero1.dx; }, function(hero: Dynamic): Void { hero1.dx = cast(hero, Float); }, cast 0, 0.35, TType.TEase, cast 500);
+                }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
-        }, 500, null);
+                }, 500, null);
                 this.cm.__add(function(): Void {
-
-        var var7: ((Float) -> Void);
-        var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> hero1.dx;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (hero) -> hero1.dx = cast(hero, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, 0.35, 0.0, TType.TEase, cast 1500);
-        var var16: Array<Dynamic> = lastTw;
-        var16[0] = _tween;
-    
-        }, 0, null);
+                    var var7: ((Float) -> Void);
+                    var tw2: Tweenie = this.tw;
+                    var _tween: Tween = tw2.create_(function(): Dynamic { return hero1.dx; }, function(hero: Dynamic): Void { hero1.dx = cast(hero, Float); }, 0.35, 0.0, TType.TEase, cast 1500);
+                    lastTw[0] = _tween;
+                }, 0, null);
                 this.cm.__add(function(): Void {
-
-        lastTw[0].update(function() {
-        var var4: LevelMap;
-        var var49: LevelMap;
-        var cx2: Int;
-        var var54: Int;
-        var yr2: Float;
-        var var10: LevelMap;
-        var cx3: Int;
-        var cy2: Int;
-        var var15: Float;
-        var dy2: Float;
-        var var88: LevelMap;
-        var var92: Int;
-        var var94: Int;
-        var var20: Bool;
-        if (hero1._level != null) {
-            if (hero1._level == null) {
-                var4 = null;
-            } else {
-                var4 = hero1._level.map;
-            }
-            if (var4 != null) {
-                if (hero1._level == null) {
-                    var49 = null;
-                } else {
-                    var49 = hero1._level.map;
-                }
-                cx2 = hero1.cx;
-                var54 = hero1.cy + 1;
-                if (var49.hasColl(cx2, var54)) {
-                    yr2 = hero1.yr;
-                    if (hero1._level == null) {
-                        var10 = null;
-                    } else {
-                        var10 = hero1._level.map;
-                    }
-                    cx3 = hero1.cx;
-                    cy2 = hero1.cy;
-                    var15 = hero1.xr;
-                    var15 = var10.getGroundYr(cx3, cy2, var15, hero1.yr);
-                    if (yr2 >= var15) {
-                        dy2 = hero1.dy;
-                        if (dy2 != 0.0) {
-                            if (!hero1.ignoreSlopes && Math.abs(hero1.dy) < 0.1) {
+                    lastTw[0].update(function() {
+                        var var20: Bool;
+                        if (hero1._level != null) {
+                            var var4: LevelMap;
+                            if (hero1._level == null) {
+                                var4 = null;
+                            } else {
+                                var4 = hero1._level.map;
+                            }
+                            if (var4 != null) {
+                                var var49: LevelMap;
                                 if (hero1._level == null) {
-                                    var88 = null;
+                                    var49 = null;
                                 } else {
-                                    var88 = hero1._level.map;
+                                    var49 = hero1._level.map;
                                 }
-                                var92 = hero1.cx;
-                                var94 = hero1.cy;
-                                var20 = var92 >= 0 && var92 < var88.wid && var94 >= 0 && var94 < var88.hei && var88.collisions[var92 + var94 * var88.wid] & 512 != 0;
+                                var cx2: Int = hero1.cx;
+                                var var54: Int = hero1.cy + 1;
+                                var var88: LevelMap;
+                                var var92: Int;
+                                var var94: Int;
+                                var20 = (var49.hasColl(cx2,var54) &&
+                                hero1.yr >= (hero1._level == null ? null : hero1._level.map).getGroundYr(hero1.cx,hero1.cy,hero1.xr,hero1.yr) && hero1.dy == 0.0) || (!hero1.ignoreSlopes && Math.abs(hero1.dy)<0.1 && {
+                                    var map = hero1._level == null ? null : hero1._level.map;
+                                    var x = hero1.cx;
+                                    var y = hero1.cy;
+                                    x >= 0 && x < map.wid && y >= 0 && y < map.hei && map.collisions[x+y*map.wid] & 512 != 0;
+                                });
                             } else {
                                 var20 = false;
                             }
                         } else {
-                            var20 = true;
-                        }
-                    } else {
-                        if (!hero1.ignoreSlopes && Math.abs(hero1.dy) < 0.1) {
-                            if (hero1._level == null) {
-                                var88 = null;
-                            } else {
-                                var88 = hero1._level.map;
-                            }
-                            var92 = hero1.cx;
-                            var94 = hero1.cy;
-                            var20 = var92 >= 0 && var92 < var88.wid && var94 >= 0 && var94 < var88.hei && var88.collisions[var92 + var94 * var88.wid] & 512 != 0;
-                        } else {
                             var20 = false;
                         }
-                    }
-                } else {
-                    if (!hero1.ignoreSlopes && Math.abs(hero1.dy) < 0.1) {
-                        if (hero1._level == null) {
-                            var88 = null;
-                        } else {
-                            var88 = hero1._level.map;
+                        if (var20) {
+                            lastTw[0].endWithoutCallbacks();
+                            if (moonwalkEasterEgg) {
+                                hero1.spr.get_anim().clearOverlapAnim();
+                                var direction = -1;
+                                if (hero1.onDirChange != null && hero1.dir != direction) {
+                                    hero1.onDirChange(direction);
+                                }
+                                hero1.dir = direction;
+                            }
+                            pr.Game.ME.curLevel.fx.landSmoke((hero1.cx + hero1.xr) * 24.0, (hero1.cy + hero1.yr) * 24.0, 20);
+                            hero1.spr.get_anim().play("land", null, null).stopOnLastFrame();
+                            hero1.gravity = 0.065;
+                            pr.Game.ME.curLevel.viewport.bumpAng(-Math.PI * 0.5, cast 1);
+                            pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 0.5);
+                            this.cm.signal("touchGround");
                         }
-                        var92 = hero1.cx;
-                        var94 = hero1.cy;
-                        var20 = var92 >= 0 && var92 < var88.wid && var94 >= 0 && var94 < var88.hei && var88.collisions[var92 + var94 * var88.wid] & 512 != 0;
-                    } else {
-                        var20 = false;
+                    });
+                }, 0, null);
+                this.cm.__add(function(): Void {
+                }, 0, "touchGround");
+                this.cm.__add(function(): Void {
+                }, 500, null);
+                this.cm.__add(function(): Void {
+                    var play2: AnimManager = (hero1).spr.get_anim().play("rise", null, null);
+                    if (!play2.destroyed && play2.stack.length > 0) {
+                        play2.stack[play2.stack.length - 1].speed = 0.75;
                     }
-                }
-            } else {
-                var20 = false;
-            }
-        } else {
-            var20 = false;
-        }
-        if (var20) {
-            lastTw[0].endWithoutCallbacks();
-            if (moonwalkEasterEgg) {
-                hero1.spr.get_anim().clearOverlapAnim();
-                if (hero1.onDirChange != null && hero1.dir != -1) {
-                    hero1.onDirChange(-1);
-                }
-                hero1.dir = -1;
-            }
-            pr.Game.ME.curLevel.fx.landSmoke((hero1.cx + hero1.xr) * 24.0, (hero1.cy + hero1.yr) * 24.0, 20);
-            hero1.spr.get_anim().play("land", null, null).stopOnLastFrame();
-            hero1.gravity = 0.065;
-            pr.Game.ME.curLevel.viewport.bumpAng(-Math.PI * 0.5, cast 1);
-            pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 0.5);
-            this.cm.signal("touchGround");
-        }
-    });
-    
-        }, 0, null);
+                }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
-        }, 0, "touchGround");
+                    setIsAlwaysUpdated(false);
+                }, 0, null);
                 this.cm.__add(function(): Void {
-
-    
-        }, 500, null);
-                this.cm.__add(function(): Void {
-
-        var play2: AnimManager = (hero1).spr.get_anim().play("rise", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.75;
-        }
-    
-        }, 0, null);
-                this.cm.__add(function(): Void {
-        setIsAlwaysUpdated(false);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-
-        this.hideBars(function() {
-        var cd2: tool.Cooldown = hero1.cd;
-        cd2._unsetK(815792128);
-        pr.Game.ME.hud.show(null);
-        pr.Game.ME.curLevel.viewport.track(hero1, null);
-        if (this.onEnteredLevel != null) {
-            this.onEnteredLevel();
-        }
-        this.destroyed = true;
-    });
-    
-        }, 0, null);
+                    this.hideBars(function() {
+                        var cd2: tool.Cooldown = hero1.cd;
+                        cd2._unsetK(815792128);
+                        pr.Game.ME.hud.show(null);
+                        pr.Game.ME.curLevel.viewport.track(hero1, null);
+                        if (this.onEnteredLevel != null) {
+                            this.onEnteredLevel();
+                        }
+                        this.destroyed = true;
+                    });
+                }, 0, null);
             } else {
                 if (this.climb != null) {
-                    var hero2: en.Hero;
-                    hero2 = pr.Game.ME.hero;
+                    var hero2: en.Hero = pr.Game.ME.hero;
                     hero2.heroHead.cineHeadMode = tool.HeadMode.Normal;
                     hero2.onTeleportation();
                     this.cm.__beginNewQueue();
                     this.cm.__add(function(): Void {
-        hero2.setPosCase(this.climb.cx, this.climb.cy + 3, null, null);
-    }, 0, null);
+                        hero2.setPosCase(this.climb.cx, this.climb.cy + 3, null, null);
+                    }, 0, null);
                     this.cm.__add(function(): Void {
-        hero2.collisionMode = CollisionMode.None;
-    }, 0, null);
+                        hero2.collisionMode = CollisionMode.None;
+                    }, 0, null);
                     this.cm.__add(function(): Void {
-        Main.ME.fadeOut(this.multFade);
-    }, 0, null);
+                        Main.ME.fadeOut(this.multFade);
+                    }, 0, null);
                     this.cm.__add(function(): Void {
-
-    
-        }, 1000, null);
+                    }, 1000, null);
                     this.cm.__add(function(): Void {
-        hero2.setPosCase(this.climb.cx, this.climb.cy, null, null);
-    }, 0, null);
+                        hero2.setPosCase(this.climb.cx, this.climb.cy, null, null);
+                    }, 0, null);
                     this.cm.__add(() -> {
-        var play2: AnimManager = hero2.spr.get_anim().play("endClimb", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.5;
-        }
-        play2.onEnd(function(): Void {
-
-        (this.cm.signal)("climb");
-    
-        });
-        return;
-    }, 0, null);
+                        var play2: AnimManager = hero2.spr.get_anim().play("endClimb", null, null);
+                        if (!play2.destroyed && play2.stack.length > 0) {
+                            play2.stack[play2.stack.length - 1].speed = 0.5;
+                        }
+                        var signal = this.cm.signal;
+                        play2.onEnd(function(): Void {
+                            signal("climb");
+                        });
+                        return;
+                    }, 0, null);
                     this.cm.__add(function(): Void {
-
-    
-        }, 0, "climb");
+                    }, 0, "climb");
                     this.cm.__add(() -> {
-        var play2: AnimManager = hero2.spr.get_anim().play("rise", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = 0.5;
-        }
-        play2.onEnd(function(): Void {
-
-        (this.cm.signal)("rise");
-    
-        });
-        return;
-    }, 0, null);
+                        var play2: AnimManager = hero2.spr.get_anim().play("rise", null, null);
+                        if (!play2.destroyed && play2.stack.length > 0) {
+                            play2.stack[play2.stack.length - 1].speed = 0.5;
+                        }
+                        var signal = this.cm.signal;
+                        play2.onEnd(function(): Void {
+                            signal("rise");
+                        });
+                        return;
+                    }, 0, null);
                     this.cm.__add(function(): Void {
-
-    
-        }, 0, "rise");
+                    }, 0, "rise");
                     if (this.climb.exit != null) {
                         this.cm.__add(function(): Void {
-        this.climb.exit.close();
-    }, 0, null);
+                            this.climb.exit.close();
+                        }, 0, null);
                     }
                     this.cm.__add(function(): Void {
-        hero2.collisionMode = CollisionMode.Normal;
-    }, 0, null);
+                        hero2.collisionMode = CollisionMode.Normal;
+                    }, 0, null);
                     if (this.onEnteredLevel != null) {
                         this.cm.__add(function(): Void {
-        this.onEnteredLevel();
-    }, 0, null);
+                            this.onEnteredLevel();
+                        }, 0, null);
                     }
                     this.cm.__add(function(): Void {
-        this.destroyed = true;
-    }, 0, null);
+                        this.destroyed = true;
+                    }, 0, null);
                 } else {
                     this.destroyed = true;
                 }

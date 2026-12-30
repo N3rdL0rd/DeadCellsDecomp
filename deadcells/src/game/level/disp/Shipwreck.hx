@@ -1277,7 +1277,7 @@ class Shipwreck extends DynamicBiomeDisp {
 
     public function renderWaterInBackground(cx: Int, cy: Int, width: Int, height: Int, waterColor: Int, waterColorLight: Int): Void {
         var padding: Int = 5;
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var waterTile: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/water.png", hxd.res.Image); }) : hxd.res.Image).toTile();
         var x: Int = cx * 24;
         var y: Int = cy * 24;
@@ -1292,19 +1292,15 @@ class Shipwreck extends DynamicBiomeDisp {
             b.x = x;
             b.posChanged = true;
             b.y = y;
-            var bTile2: h2d.Tile;
-            bTile2 = b.tile;
-            var var79: Float;
-            var79 = width * 24 + padding * 2;
+            var bTile2: h2d.Tile = b.tile;
+            var var79: Float = width * 24 + padding * 2;
             var var84: Int;
             if (var79 > 0.0) {
-                var var81: Int;
-                var81 = Std.int(var79 + 0.5);
+                var var81: Int = Std.int(var79 + 0.5);
                 var84 = (var81 < var79 ? var81 + 1 : var81);
             } else {
                 if (var79 < 0.0) {
-                    var var88: Int;
-                    var88 = Std.int(var79 - 0.5);
+                    var var88: Int = Std.int(var79 - 0.5);
                     var84 = (var88 < var79 ? var88 + 1 : var88);
                 } else {
                     var84 = 0;
@@ -1313,13 +1309,11 @@ class Shipwreck extends DynamicBiomeDisp {
             var96 = height * 24 + padding;
             var var102: Int;
             if (var96 > 0.0) {
-                var var99: Int;
-                var99 = Std.int(var96 + 0.5);
+                var var99: Int = Std.int(var96 + 0.5);
                 var102 = (var99 < var96 ? var99 + 1 : var99);
             } else {
                 if (var96 < 0.0) {
-                    var var106: Int;
-                    var106 = Std.int(var96 - 0.5);
+                    var var106: Int = Std.int(var96 - 0.5);
                     var102 = (var106 < var96 ? var106 + 1 : var106);
                 } else {
                     var102 = 0;
@@ -1327,10 +1321,9 @@ class Shipwreck extends DynamicBiomeDisp {
             }
             bTile2.setSize(var84, var102);
             b.set_tileWrap(true);
-            var bColor: h3d.Vector;
-            bColor = b.color;
-            var var117: Int;
-            var117 = Std.int(255.0) << 24 | waterColor;
+            var bColor: h3d.Vector = b.color;
+            var rpAlpha = 255.0;
+            var var117: Int = Std.int(rpAlpha) << 24 | waterColor;
             bColor.x = (var117 >> 16 & 255) / 255.0;
             bColor.y = (var117 >> 8 & 255) / 255.0;
             bColor.z = (var117 & 255) / 255.0;
@@ -1349,41 +1342,26 @@ class Shipwreck extends DynamicBiomeDisp {
         b1.posChanged = true;
         b1.scaleX = width * 24;
         var levelFx: Fx = this.level.fx;
+        var rtxe: Null<Float> = null;
+        var rtye: Null<Float> = null;
+        var rttickSe: Null<Float> = null;
         var e: Emitter = new Emitter("waterTexture", 60);
-        if (null != null) {
-            e.x = cast(null, Float);
-        }
-        if (null != null) {
-            e.y = cast(null, Float);
-        }
-        if (null != null) {
-            e.tickS = cast(null, Float);
-        }
+        if (rtxe != null) e.x = rtxe;
+        if (rtye != null) e.y = rtye;
+        if (rttickSe != null) e.tickS = rttickSe;
         e.padding = 100;
         levelFx.emitters.push(e);
         e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = levelFx.viewport;
-        var x2: Float = e.x;
-        var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    };
+            var viewport2 = levelFx.viewport;
+            var x2 = e.x;
+            var y2 = e.y;
+            var padding2 = e.padding;
+            if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2) return false;
+            if (viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) return false;
+            if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2) return false;
+            if (viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) return false;
+            return true;
+        };
         var var53: Null<Float> = (width * 24 : Float);
         var var57: Null<Float> = (height * 24 : Float);
         e.x = x;
@@ -1426,14 +1404,10 @@ class Shipwreck extends DynamicBiomeDisp {
         }
         return;
     };
-        var t: Array<Int> = [0];
+        var t: Int = 0;
         e.onUpdate = () -> {
         var length2: Int;
         var e: { var b: h2d.Bitmap; var dx: Float; };
-        var bTile: h2d.Tile;
-        var var27: Float;
-        var var37: Float;
-        var var41: Int;
         var levelFx2: Float;
         if ((hxd.Timer.frameCount : Int) % 2 == 0) {
             var i: Int = 0;
@@ -1445,56 +1419,40 @@ class Shipwreck extends DynamicBiomeDisp {
                 }
                 e = bArray[var23];
                 var23++;
-                bTile = e.b.tile;
-                var27 = e.dx + i * 30;
-                var37 = Math.cos(t[0] * 0.02 + i);
-                var41 = Std.int(var27 + var37 * 4.0);
-                levelFx2 = Math.cos(i * 1.5 + t[0] * 0.06);
+                var bTile: h2d.Tile = e.b.tile;
+                var var27: Float = e.dx + i * 30;
+                var var37: Float = Math.cos(t * 0.02 + i);
+                var var41: Int = Std.int(var27 + var37 * 4.0);
+                levelFx2 = Math.cos(i * 1.5 + t * 0.06);
                 bTile.setPosition(var41, Std.int(4.0 + levelFx2 * 4.0));
                 e.dx -= 0.15;
                 i++;
             }
-            var var62: Array<Int> = t;
-            var62[0]++;
+            t++;
         }
         return;
     };
         var levelFx2: Fx = this.level.fx;
+        var rtxe1: Null<Float> = null;
+        var rtye1: Null<Float> = null;
+        var rttickSe1: Null<Float> = null;
         var e1: Emitter = new Emitter("waterPool", 60);
-        if (null != null) {
-            e1.x = cast(null, Float);
-        }
-        if (null != null) {
-            e1.y = cast(null, Float);
-        }
-        if (null != null) {
-            e1.tickS = cast(null, Float);
-        }
+        if (rtxe1 != null) e1.x = rtxe1;
+        if (rtye1 != null) e1.y = rtye1;
+        if (rttickSe1 != null) e1.tickS = rttickSe1;
         e1.padding = 100;
         levelFx2.emitters.push(e1);
         e1.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = levelFx2.viewport;
-        var x2: Float = e1.x;
-        var y2: Float = e1.y;
-        var padding2: Int = e1.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e1.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e1.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    };
+            var viewport2 = levelFx2.viewport;
+            var x2 = e1.x;
+            var y2 = e1.y;
+            var padding2 = e1.padding;
+            if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2) return false;
+            if (viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e1.wid) return false;
+            if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2) return false;
+            if (viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e1.hei) return false;
+            return true;
+        };
         var var65: Null<Float> = (width * 24 : Float);
         var var67: Null<Float> = (height * 24 : Float);
         e1.x = x;
@@ -1510,19 +1468,16 @@ class Shipwreck extends DynamicBiomeDisp {
         }
         e1.tickS = 0.5;
         e1.onUpdate = () -> {
-        var var18: Bool;
-        var var21: Int;
-        var var169: Int;
-        var levelViewport2: Viewport;
-        var var198: Float;
-        var var26: Bool;
         var pixelX: Float = e1.x + rnd(6.0, e1.wid - 6.0);
         var pixelY: Float = e1.y + rnd(3.0, e1.hei - 6.0);
         var levelViewport: Viewport = this.level.viewport;
+                var rpPad = 100;
         var var43: Float = pixelX - levelViewport.x;
-        if (((levelViewport.wid >> 1) + 100 : Float) >= (var43 < 0.0 ? -var43 : var43)) {
+        var var18: Bool;
+        var rpAbsvar43 = var43 < 0.0 ? -var43 : var43;
+                if (((levelViewport.wid >> 1) + rpPad : Float) >= rpAbsvar43) {
             var var50: Float = pixelY - levelViewport.y;
-            var18 = (var50 < 0.0 ? -var50 : var50) <= ((levelViewport.hei >> 1) + 100 : Float);
+            var18 = (var50 < 0.0 ? -var50 : var50) <= ((levelViewport.hei >> 1) + rpPad : Float);
         } else {
             var18 = false;
         }
@@ -1532,10 +1487,12 @@ class Shipwreck extends DynamicBiomeDisp {
         pixelX = e1.x + rnd(6.0, e1.wid - 6.0);
         pixelY = e1.y + rnd(3.0, e1.hei - 6.0);
         var levelViewport3: Viewport = this.level.viewport;
+                var rpPad3 = 100;
         var var87: Float = pixelX - levelViewport3.x;
-        if (((levelViewport3.wid >> 1) + 100 : Float) >= (var87 < 0.0 ? -var87 : var87)) {
+        var rpAbsvar87 = var87 < 0.0 ? -var87 : var87;
+                if (((levelViewport3.wid >> 1) + rpPad3 : Float) >= rpAbsvar87) {
             var var96: Float = pixelY - levelViewport3.y;
-            var18 = (var96 < 0.0 ? -var96 : var96) <= ((levelViewport3.hei >> 1) + 100 : Float);
+            var18 = (var96 < 0.0 ? -var96 : var96) <= ((levelViewport3.hei >> 1) + rpPad3 : Float);
         } else {
             var18 = false;
         }
@@ -1545,10 +1502,12 @@ class Shipwreck extends DynamicBiomeDisp {
         pixelX = e1.x + rnd(2.0, e1.wid - 2.0);
         pixelY = e1.y + rnd(3.0, e1.hei);
         var levelViewport4: Viewport = this.level.viewport;
+                var rpPad4 = 100;
         var var132: Float = pixelX - levelViewport4.x;
-        if (((levelViewport4.wid >> 1) + 100 : Float) >= (var132 < 0.0 ? -var132 : var132)) {
+        var rpAbsvar132 = var132 < 0.0 ? -var132 : var132;
+                if (((levelViewport4.wid >> 1) + rpPad4 : Float) >= rpAbsvar132) {
             var var141: Float = pixelY - levelViewport4.y;
-            var18 = (var141 < 0.0 ? -var141 : var141) <= ((levelViewport4.hei >> 1) + 100 : Float);
+            var18 = (var141 < 0.0 ? -var141 : var141) <= ((levelViewport4.hei >> 1) + rpPad4 : Float);
         } else {
             var18 = false;
         }
@@ -1557,12 +1516,13 @@ class Shipwreck extends DynamicBiomeDisp {
         }
         var i: Int = 0;
         var var160: Float = 0.3 * e1.wid / 24.0;
+        var var21: Int;
         if (var160 > 0.0) {
             var var164: Int = Std.int(var160 + 0.5);
             var21 = (var164 < var160 ? var164 + 1 : var164);
         } else {
             if (var160 < 0.0) {
-                var169 = Std.int(var160 - 0.5);
+                var var169: Int = Std.int(var160 - 0.5);
                 var21 = (var169 < var160 ? var169 + 1 : var169);
             } else {
                 var21 = 0;
@@ -1570,28 +1530,17 @@ class Shipwreck extends DynamicBiomeDisp {
         }
         while (i < var21) {
             i++;
-            var x2: Float = e1.x;
-            var var176: ((Float, Float, ?Null<Bool>) -> Float) = rnd;
-            var var178: Emitter = e1;
-            var wid2: Float = var178.wid;
-            var var182: Float = var176(14.0, var178.wid - 14.0);
-            pixelX = x2 + var182;
-            var y2: Float = e1.y;
-            var var186: ((Float, Float, ?Null<Bool>) -> Float) = rnd;
-            var18 = true;
-            var var189: hl.Ref<Bool> = new hl.Ref(var18);
-            var var190: Float = var186(0.0, 1.0, var18);
-            pixelY = y2 + var190;
-            var var192: Shipwreck = this;
-            var level2: pr.Level = var192.level;
-            levelViewport2 = var192.level.viewport;
-            var x3: Float = levelViewport2.x;
-            var var196: Float = pixelX - levelViewport2.x;
-            var198 = (var196 < 0.0 ? -var196 : var196);
-            var wid3: Int = levelViewport2.wid;
-            if ((levelViewport2.wid >> 1) + 100 >= var198) {
+            pixelX = e1.x + rnd(14.0, e1.wid - 14.0);
+                    pixelY = e1.y + rnd(0.0, 1.0, true);
+                    var levelViewport2: Viewport = this.level.viewport;
+                var rpPad2 = 100;
+                    var var196: Float = pixelX - levelViewport2.x;
+            var var198: Float = (var196 < 0.0 ? -var196 : var196);
+
+            var var26: Bool;
+            if ((levelViewport2.wid >> 1) + rpPad2 >= var198) {
                 var var204: Float = pixelY - levelViewport2.y;
-                var26 = (var204 < 0.0 ? -var204 : var204) <= ((levelViewport2.hei >> 1) + 100 : Float);
+                var26 = (var204 < 0.0 ? -var204 : var204) <= ((levelViewport2.hei >> 1) + rpPad2 : Float);
             } else {
                 var26 = false;
             }
@@ -1607,46 +1556,31 @@ class Shipwreck extends DynamicBiomeDisp {
         while (bubblesEmitterX < x + width * 24) {
             while (bubblesEmitterY < y + height * 24) {
                 var levelFx3: Fx = this.level.fx;
+                var rtxbubblesEmitter: Null<Float> = null;
+                var rtybubblesEmitter: Null<Float> = null;
+                var rttickSbubblesEmitter: Null<Float> = null;
                 var bubblesEmitter: Emitter = new Emitter("waterBubbles", 60);
-                if (null != null) {
-                    bubblesEmitter.x = cast(null, Float);
-                }
-                if (null != null) {
-                    bubblesEmitter.y = cast(null, Float);
-                }
-                if (null != null) {
-                    bubblesEmitter.tickS = cast(null, Float);
-                }
+                if (rtxbubblesEmitter != null) bubblesEmitter.x = rtxbubblesEmitter;
+                if (rtybubblesEmitter != null) bubblesEmitter.y = rtybubblesEmitter;
+                if (rttickSbubblesEmitter != null) bubblesEmitter.tickS = rttickSbubblesEmitter;
                 bubblesEmitter.padding = 100;
                 levelFx3.emitters.push(bubblesEmitter);
                 bubblesEmitter.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = levelFx3.viewport;
-        var x2: Float = bubblesEmitter.x;
-        var y2: Float = bubblesEmitter.y;
-        var padding2: Int = bubblesEmitter.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = bubblesEmitter.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = bubblesEmitter.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    };
+                    var viewport2 = levelFx3.viewport;
+                    var x2 = bubblesEmitter.x;
+                    var y2 = bubblesEmitter.y;
+                    var padding2 = bubblesEmitter.padding;
+                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2) return false;
+                    if (viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + bubblesEmitter.wid) return false;
+                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2) return false;
+                    if (viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + bubblesEmitter.hei) return false;
+                    return true;
+                };
                 bubblesEmitter.x = bubblesEmitterX;
                 bubblesEmitter.y = bubblesEmitterY;
                 bubblesEmitter.setSize(bubblesEmitterSize, bubblesEmitterSize);
                 bubblesEmitter.tickS = 1.5;
-                bubblesEmitter.onUpdate = () -> this.level.fx.shipwreckSeaBubbles(bubblesEmitter.x, bubblesEmitter.y, bubblesEmitter.wid, bubblesEmitter.hei, this.bubblesFxSb);
+                bubblesEmitter.onUpdate = function(): Void { this.level.fx.shipwreckSeaBubbles(bubblesEmitter.x, bubblesEmitter.y, bubblesEmitter.wid, bubblesEmitter.hei, this.bubblesFxSb); };
                 bubblesEmitterY += bubblesEmitterSize;
             }
             bubblesEmitterX += bubblesEmitterSize;

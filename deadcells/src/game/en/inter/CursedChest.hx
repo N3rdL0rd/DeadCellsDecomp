@@ -930,64 +930,7 @@ class CursedChest extends en.Interactive {
             var eye13: HSprite = this.eye1;
             eye13.posChanged = true;
             eye13.y = this.eye0.y;
-            if (this._level != null) {
-                if (this._level == null) {
-                    var547 = null;
-                } else {
-                    var547 = this._level.map;
-                }
-                if (var547 != null) {
-                    if (this._level == null) {
-                        var550 = null;
-                    } else {
-                        var550 = this._level.map;
-                    }
-                    cx2 = this.cx;
-                    var553 = this.cy + 1;
-                    if (var550.hasColl(cx2, var553)) {
-                        yr2 = this.yr;
-                        if (this._level == null) {
-                            var40 = null;
-                        } else {
-                            var40 = this._level.map;
-                        }
-                        var27 = var40.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= var27 && this.dy == 0.0) {
-                            var47 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var579 = null;
-                                } else {
-                                    var579 = this._level.map;
-                                }
-                                var581 = this.cx;
-                                var582 = this.cy;
-                                var47 = var581 >= 0 && var581 < var579.wid && var582 >= 0 && var582 < var579.hei && var579.collisions[var581 + var582 * var579.wid] & 512 != 0;
-                            } else {
-                                var47 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var579 = null;
-                            } else {
-                                var579 = this._level.map;
-                            }
-                            var581 = this.cx;
-                            var582 = this.cy;
-                            var47 = var581 >= 0 && var581 < var579.wid && var582 >= 0 && var582 < var579.hei && var579.collisions[var581 + var582 * var579.wid] & 512 != 0;
-                        } else {
-                            var47 = false;
-                        }
-                    }
-                } else {
-                    var47 = false;
-                }
-            } else {
-                var47 = false;
-            }
+            var47 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (var47 && afraid && !this.cd._hasSetS(140509184, (0.1 + Math.random() * 0.19999999999999998), false)) {
                 if (!this.cd._hasSetS(1199570944, (0.2 + Math.random() * 0.39999999999999997), false)) {
                     this.dx = Math.random() * 0.04 * (this.originX < (this.cx + this.xr) * 24.0 ? -1 : 1);
@@ -1048,7 +991,7 @@ class CursedChest extends en.Interactive {
         chainRight3.posChanged = true;
         chainRight3.scaleY = (1.0 + (this.originY - (this.cy + this.yr) * 24.0) * 0.02) * (1.0 - this.chainFall);
         if (!this.isOpen) {
-            this.godRays.a = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.03);
+            var ctlRays = this.godRays; ctlRays.a = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.03);
         } else {
             if (this.isOpen && this.godRays.a > 0.0) {
                 godRays2 = this.godRays;

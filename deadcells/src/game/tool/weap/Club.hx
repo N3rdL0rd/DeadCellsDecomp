@@ -142,13 +142,12 @@ class Club extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
+        var self = this;
         super.onExecute();
         if ((super.get_cycle() : Int) % 2 == 0) {
             return false;
         }
         var isHeavyHit: Bool = this._isFullCharge;
-        var var11: Float;
-        var var18: Float;
         if (isHeavyHit) {
             this.owner._level.viewport.shakeS(0.3, 0.8, 0.4);
             this.owner._level.viewport.bumpAng(Math.PI * 0.5, cast 1);
@@ -157,28 +156,23 @@ class Club extends tool.Cooldown.Weapon {
             this.owner._level.viewport.shakeS(0.5, 0.3, 0.4);
             this.owner._level.viewport.bumpDir(this.owner.dir, cast 1);
             var owner2: en.Hero = this.owner;
-            var ownerDir: Int = this.owner.dir;
-            var11 = cast(super.get_curSkillInf().props.speed, Float);
-            var var102: Float = ownerDir * var11;
+            var var102 = this.owner.dir * cast(super.get_curSkillInf().props.speed, Float);
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var106: Int;
-                var106 = (var102 > 0.0 ? 1 : -1);
-                var11 = 0.5 + (owner2.dx + owner2.bdx + (var102 < 0.0 ? -var102 : var102)) * 5.0;
+                var var106: Int = (var102 > 0.0 ? 1 : -1);
+                var var11 = 0.5 + (owner2.dx + owner2.bdx + (var102 < 0.0 ? -var102 : var102)) * 5.0;
                 var var111: Float;
                 if (owner2.get_pf() == null) {
                     var111 = 0.0;
                 } else {
-                    var18 = owner2.cx + owner2.xr;
+                    var var18: Float = owner2.cx + owner2.xr;
                     var var115: Int;
                     if (var106 == -1) {
                         var115 = owner2.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner2.get_pf();
+                        var pf: Platform = owner2.get_pf();
                         var115 = pf.left + pf.wid - 1 + 1;
                     }
-                    var var122: Float;
-                    var122 = var18 - var115;
+                    var var122: Float = var18 - var115;
                     var111 = (var122 < 0.0 ? -var122 : var122);
                 }
                 if (var11 < var111) {
@@ -189,58 +183,7 @@ class Club extends tool.Cooldown.Weapon {
         var var33: Bool;
         if (super.get_cycle() != 1) {
             var owner3: en.Hero = this.owner;
-            if (owner3._level != null) {
-                var var26: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                if (var26 != null) {
-                    var var133: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                    var cx2: Int;
-                    cx2 = owner3.cx;
-                    var var138: Int;
-                    var138 = owner3.cy + 1;
-                    var var164: LevelMap;
-                    var var166: Int;
-                    var var167: Int;
-                    if (var133.hasColl(cx2, var138)) {
-                        var yr2: Float;
-                        yr2 = owner3.yr;
-                        var var27: LevelMap = (owner3._level == null ? null : owner3._level.map);
-                        var11 = var27.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
-                        if (yr2 >= var11 && owner3.dy == 0.0) {
-                            var33 = true;
-                        } else {
-                            if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                                if (owner3._level == null) {
-                                    var164 = null;
-                                } else {
-                                    var164 = owner3._level.map;
-                                }
-                                var166 = owner3.cx;
-                                var167 = owner3.cy;
-                                var33 = var166 >= 0 && var166 < var164.wid && var167 >= 0 && var167 < var164.hei && var164.collisions[var166 + var167 * var164.wid] & 512 != 0;
-                            } else {
-                                var33 = false;
-                            }
-                        }
-                    } else {
-                        if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                            if (owner3._level == null) {
-                                var164 = null;
-                            } else {
-                                var164 = owner3._level.map;
-                            }
-                            var166 = owner3.cx;
-                            var167 = owner3.cy;
-                            var33 = var166 >= 0 && var166 < var164.wid && var167 >= 0 && var167 < var164.hei && var164.collisions[var166 + var167 * var164.wid] & 512 != 0;
-                        } else {
-                            var33 = false;
-                        }
-                    }
-                } else {
-                    var33 = false;
-                }
-            } else {
-                var33 = false;
-            }
+            var33 = owner3._level != null && (owner3._level == null ? null : owner3._level.map) != null && ((owner3._level == null ? null : owner3._level.map).hasColl(owner3.cx, owner3.cy + 1) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0 || !owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1 && ({ var slopeMap: LevelMap = (owner3._level == null ? null : owner3._level.map); var slopeX: Int = owner3.cx; var slopeY: Int = owner3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var33 = false;
         }
@@ -251,136 +194,73 @@ class Club extends tool.Cooldown.Weapon {
         var var41: Bool;
         if (props2.offsetX != null) {
             var owner4: en.Hero = this.owner;
-            if (owner4._level != null) {
-                var var194: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                if (var194 != null) {
-                    var var197: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                    var cx3: Int;
-                    cx3 = owner4.cx;
-                    var var202: Int;
-                    var202 = owner4.cy + 1;
-                    var var236: LevelMap;
-                    var var238: Int;
-                    var var239: Int;
-                    if (var197.hasColl(cx3, var202)) {
-                        var yr3: Float;
-                        yr3 = owner4.yr;
-                        var var222: LevelMap = (owner4._level == null ? null : owner4._level.map);
-                        var18 = var222.getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr);
-                        if (yr3 >= var18 && owner4.dy == 0.0) {
-                            var41 = true;
-                        } else {
-                            if (!owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1) {
-                                if (owner4._level == null) {
-                                    var236 = null;
-                                } else {
-                                    var236 = owner4._level.map;
-                                }
-                                var238 = owner4.cx;
-                                var239 = owner4.cy;
-                                var41 = var238 >= 0 && var238 < var236.wid && var239 >= 0 && var239 < var236.hei && var236.collisions[var238 + var239 * var236.wid] & 512 != 0;
-                            } else {
-                                var41 = false;
-                            }
-                        }
-                    } else {
-                        if (!owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1) {
-                            if (owner4._level == null) {
-                                var236 = null;
-                            } else {
-                                var236 = owner4._level.map;
-                            }
-                            var238 = owner4.cx;
-                            var239 = owner4.cy;
-                            var41 = var238 >= 0 && var238 < var236.wid && var239 >= 0 && var239 < var236.hei && var236.collisions[var238 + var239 * var236.wid] & 512 != 0;
-                        } else {
-                            var41 = false;
-                        }
-                    }
-                } else {
-                    var41 = false;
-                }
-            } else {
-                var41 = false;
-            }
+            var41 = owner4._level != null && (owner4._level == null ? null : owner4._level.map) != null && ((owner4._level == null ? null : owner4._level.map).hasColl(owner4.cx, owner4.cy + 1) && owner4.yr >= (owner4._level == null ? null : owner4._level.map).getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr) && owner4.dy == 0.0 || !owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1 && ({ var slopeMap: LevelMap = (owner4._level == null ? null : owner4._level.map); var slopeX: Int = owner4.cx; var slopeY: Int = owner4.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var41 = false;
         }
         if (var41) {
-            var ownerCx: Float = this.owner.cx;
-            var ownerDir2: Int = this.owner.dir;
-            var propsOffsetX2: Float = cast(super.get_curSkillInf().props.offsetX, Float);
-            var var267: Float = ownerCx + ownerDir2 * propsOffsetX2;
-            var targetCX: Int = Std.int(var267);
+            var targetCX = Std.int(this.owner.cx + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float));
             var owner5: en.Hero = this.owner;
-            var var272: Float = owner5.cx + owner5.xr;
-            var ownerDir3: Int = this.owner.dir;
-            var propsOffsetX: Float = cast(super.get_curSkillInf().props.offsetX, Float);
-            var targetPX: Float = var272 * 24.0 + ownerDir3 * propsOffsetX * 24.0;
-            if (this.owner.sightCheckCase(targetCX, this.owner.cy, false, null)) {
-                var owner6: en.Hero;
-                owner6 = this.owner;
+            var targetPX = (owner5.cx + owner5.xr) * 24.0 + this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float) * 24.0;
+            if (this.owner.sightCheckCase(targetCX, this.owner.cy, (null : Null<Int>))) {
+                var owner6: en.Hero = this.owner;
                 this.owner._level.fx.groundStones(targetPX, (owner6.cy + owner6.yr) * 24.0, null, super.get_curSkillInf().props.scale);
             }
             if (isHeavyHit) {
-                var owner7: en.Hero;
-                owner7 = this.owner;
-                var ownerCx2: Int;
-                ownerCx2 = this.owner.cx;
-                var ownerDir4: Int;
-                ownerDir4 = this.owner.dir;
-                var propsOffsetX3: Float;
-                propsOffsetX3 = cast(super.get_curSkillInf().props.offsetX, Float);
-                owner7.breakBreakableGround(ownerCx2 + Std.int(ownerDir4 * propsOffsetX3), this.owner.cy);
+                var owner7: en.Hero = this.owner;
+                var ownerCx2: Int = this.owner.cx;
+                var rpDelta = this.owner.dir * cast(super.get_curSkillInf().props.offsetX, Float);
+                owner7.breakBreakableGround(ownerCx2 + Std.int(rpDelta), this.owner.cy);
             }
         } else {
             var var319: Int = this.owner.cx + this.owner.dir * 0;
             var cy: Int = this.owner.cy;
             var map2: LevelMap = this.owner._level.map;
+                var spotK: Int = 11;
             var var327: Int = var319 + cy * map2.wid;
             var var50: Bool;
             if (var327 >= map2.fastSpots.length) {
                 var50 = false;
             } else {
-                var var51: SpotFlags;
-                var51 = map2.fastSpots[var327];
-                var spotK: Int = 11;
+                var var51: SpotFlags = map2.fastSpots[var327];
                 if (var51 != null && (spotK > 31 ? var51.high : var51.low) & 1 << spotK != 0) { var50 = true; } else { var50 = false; }
             }
             if (var50) {
-                this.owner._level.delayer.addS(null, () -> __anon_36172(__ClosureCtx_22777.Ctx(this, var319, cy)), 0.0);
+                this.owner._level.delayer.addS(null, function(): Void {
+                    self.owner._level.fx.landSmoke(var319, cy, 20);
+                }, 0.0);
             }
             var var345: Int = this.owner.cx + this.owner.dir;
-            cy = this.owner.cy;
+            var cy = this.owner.cy;
             var map3: LevelMap = this.owner._level.map;
+                var spotK2: Int = 11;
             var var353: Int = var345 + cy * map3.wid;
             var var356: Bool;
             if (var353 >= map3.fastSpots.length) {
                 var356 = false;
             } else {
-                var var359: SpotFlags;
-                var359 = map3.fastSpots[var353];
-                var spotK2: Int = 11;
+                var var359: SpotFlags = map3.fastSpots[var353];
                 if (var359 != null && (spotK2 > 31 ? var359.high : var359.low) & 1 << spotK2 != 0) { var356 = true; } else { var356 = false; }
             }
             if (var356) {
-                this.owner._level.delayer.addS(null, () -> __anon_36173(__ClosureCtx_22777.Ctx(this, var345, cy)), 0.05);
+                this.owner._level.delayer.addS(null, function(): Void {
+                    self.owner._level.fx.landSmoke(var345, cy, 20);
+                }, 0.05);
             }
             var var381: Int = this.owner.cx + this.owner.dir * 2;
-            cy = this.owner.cy;
+            var cy = this.owner.cy;
             var map4: LevelMap = this.owner._level.map;
+                var spotK3: Int = 11;
             var var389: Int = var381 + cy * map4.wid;
             var var392: Bool;
             if (var389 >= map4.fastSpots.length) {
                 var392 = false;
             } else {
-                var var395: SpotFlags;
-                var395 = map4.fastSpots[var389];
-                var spotK3: Int = 11;
+                var var395: SpotFlags = map4.fastSpots[var389];
                 if (var395 != null && (spotK3 > 31 ? var395.high : var395.low) & 1 << spotK3 != 0) { var392 = true; } else { var392 = false; }
             }
             if (var392) {
-                this.owner._level.delayer.addS(null, () -> this.owner._level.fx.landSmoke(var381, cy, 20), 0.1);
+                this.owner._level.delayer.addS(null, () -> self.owner._level.fx.landSmoke(var381, cy, 20), 0.1);
             }
         }
         var anyHit: Bool = false;
@@ -393,8 +273,7 @@ class Club extends tool.Cooldown.Weapon {
             e = var412.opponentsIterator.reset(var412);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e1: Entity = e.next();
             if (super.canHit(e1, null)) {
                 this.hitFromWeapon(e1);
                 anyHit = !Std.is(e1, en.inter.BreakableProp);
@@ -402,7 +281,7 @@ class Club extends tool.Cooldown.Weapon {
         }
         if (anyHit && isHeavyHit) {
             super.stopCritFeedback();
-            super.playHitSfx(null, null, false, null, null);
+            super.playHitSfx(null, null);
             this.owner._level.lAudio.playEvent(this.brokenSfx, 1.0, 1.0, null);
             this.owner.transformInventoryItem(this.item, null);
             var var440: Int = this.owner.spr.group.frames.length - this.owner.spr.frame;
@@ -411,19 +290,9 @@ class Club extends tool.Cooldown.Weapon {
             if (!play2.destroyed && play2.stack.length > 0) {
                 play2.stack[play2.stack.length - 1].speed = animSpd2;
             }
-            var var468: Int = this.owner.spr.group.frames.length - var440;
+            var spentFrames: Int = this.owner.spr.group.frames.length - var440;
             var framesLength: Int = this.owner.spr.group.frames.length;
-            var var475: Int;
-            if (var468 < 0) {
-                var475 = 0;
-            } else {
-                if (framesLength < var468) {
-                    var475 = framesLength;
-                } else {
-                    var475 = var468;
-                }
-            }
-            var spentFrames: Int = var475;
+            spentFrames = spentFrames < 0 ? 0 : (framesLength < spentFrames ? framesLength : spentFrames);
             var ratio: Float = spentFrames / this.owner.spr.group.frames.length;
             this.owner.spr.get_anim().setPlayRatio(ratio);
             this.owner.spr.setFrame(spentFrames);

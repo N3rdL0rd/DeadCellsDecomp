@@ -469,19 +469,19 @@ class Controller {
         if (!this.padIsDown(this.get_bindings().padA[act]) && !this.padIsDown(this.get_bindings().padB[act]) && !this.padIsDown(this.get_bindings().padC[act])) {
             var var59: Int = this.get_bindings().primary[act];
             var var68: Bool;
-            if (this.mode & tool.Controller.ENABLE_KEY != 0 && var59 >= 0) {
-                var68 = hxd.Key.isDown(var59);
-            } else {
+            if (this.mode & tool.Controller.ENABLE_KEY == 0 || var59 < 0) {
                 var68 = false;
+            } else {
+                var68 = hxd.Key.isDown(var59);
             }
             var var17: Bool;
             if (!var68) {
                 var var72: Int;
                 var72 = this.get_bindings().secondary[act];
-                if (this.mode & tool.Controller.ENABLE_KEY != 0 && var72 >= 0) {
-                    var17 = hxd.Key.isDown(var72);
-                } else {
+                if (this.mode & tool.Controller.ENABLE_KEY == 0 || var72 < 0) {
                     var17 = false;
+                } else {
+                    var17 = hxd.Key.isDown(var72);
                 }
             } else {
                 var17 = true;
@@ -490,12 +490,13 @@ class Controller {
                 var var84: Int;
                 var84 = this.get_bindings().third[act];
                 var var19: Bool;
-                if (this.mode & tool.Controller.ENABLE_KEY != 0 && var84 >= 0) {
-                    var19 = hxd.Key.isDown(var84);
-                } else {
+                if (this.mode & tool.Controller.ENABLE_KEY == 0 || var84 < 0) {
                     var19 = false;
+                } else {
+                    var19 = hxd.Key.isDown(var84);
                 }
-                var94 = var19;
+                var ctlTmp: Bool = var19;
+                var94 = ctlTmp;
             } else {
                 var94 = true;
             }
@@ -515,32 +516,16 @@ class Controller {
             }
         } else {
             var var166: Float;
-            if (Sys.time() >= this.suspendTimer) {
-                if (this.needRelease[act]) {
-                    this.needRelease[act] = false;
-                } else {
-                    if (this.longPressLock.exists(act)) {
-                        this.longPressLock.remove(act);
-                    }
-                    if (this.pressTimers[act] != -1.0) {
-                        if (this.framePresses[act] < 0) {
-                            var166 = Sys.time();
-                            if (tool.Controller.SHORT_PRESS >= var166 - this.pressTimers[act]) {
-                                this.hasAnyPress = true;
-                                this.framePresses[act] = 1;
-                            }
-                        }
-                        this.pressTimers[act] = -1.0;
-                    }
-                }
+            if (Sys.time() >= this.suspendTimer && this.needRelease[act]) {
+                this.needRelease[act] = false;
             } else {
                 if (this.longPressLock.exists(act)) {
                     this.longPressLock.remove(act);
                 }
                 if (this.pressTimers[act] != -1.0) {
                     if (this.framePresses[act] < 0) {
-                        var166 = Sys.time();
-                        if (tool.Controller.SHORT_PRESS >= var166 - this.pressTimers[act]) {
+
+                        if (Sys.time() - this.pressTimers[act] <= tool.Controller.SHORT_PRESS) {
                             this.hasAnyPress = true;
                             this.framePresses[act] = 1;
                         }

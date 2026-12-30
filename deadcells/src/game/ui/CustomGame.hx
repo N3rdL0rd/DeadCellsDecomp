@@ -490,53 +490,53 @@ class CustomGame extends Process {
         this.widgets = ([] : Array<Pkg_ui_CustomGame_CGWidget>);
         if (this.curPage == CGPage.CGMain) {
             this.createButtonWidget(GetText.inlineL113(Lang.t, "Présélection de configuration", null), null, function() {
-        var var3: Int;
-        var var1: CGPage = CGPage.CGPresets;
-        this.curPage = var1;
-        if (var1 == CGPage.CGMain) {
-            var3 = this.curWidgetIdMain;
-        } else {
-            var3 = 0;
-        }
-        this.curWidgetId = var3;
-        this.onResize();
-    });
+                var var3: Int;
+                var var1: CGPage = CGPage.CGPresets;
+                this.curPage = var1;
+                if (var1 == CGPage.CGMain) {
+                    var3 = this.curWidgetIdMain;
+                } else {
+                    var3 = 0;
+                }
+                this.curWidgetId = var3;
+                this.onResize();
+            });
             this.createButtonWidget(GetText.inlineL113(Lang.t, "Équipement", null), null, function() {
-        var var3: Int;
-        var var1: CGPage = CGPage.CGItems;
-        this.curPage = var1;
-        if (var1 == CGPage.CGMain) {
-            var3 = this.curWidgetIdMain;
-        } else {
-            var3 = 0;
-        }
-        this.curWidgetId = var3;
-        this.onResize();
-    });
+                var var3: Int;
+                var var1: CGPage = CGPage.CGItems;
+                this.curPage = var1;
+                if (var1 == CGPage.CGMain) {
+                    var3 = this.curWidgetIdMain;
+                } else {
+                    var3 = 0;
+                }
+                this.curWidgetId = var3;
+                this.onResize();
+            });
             this.createButtonWidget(GetText.inlineL113(Lang.t, "Options avancées", null), null, function() {
-        var var3: Int;
-        var var1: CGPage = CGPage.CGDetails;
-        this.curPage = var1;
-        if (var1 == CGPage.CGMain) {
-            var3 = this.curWidgetIdMain;
-        } else {
-            var3 = 0;
-        }
-        this.curWidgetId = var3;
-        this.onResize();
-    });
+                var var3: Int;
+                var var1: CGPage = CGPage.CGDetails;
+                this.curPage = var1;
+                if (var1 == CGPage.CGMain) {
+                    var3 = this.curWidgetIdMain;
+                } else {
+                    var3 = 0;
+                }
+                this.curWidgetId = var3;
+                this.onResize();
+            });
             this.createButtonWidget(GetText.inlineL113(Lang.t, "Alternate binding profile || Alt binding", null), null, function() {
-        var var3: Int;
-        var var1: CGPage = CGPage.CGBindings;
-        this.curPage = var1;
-        if (var1 == CGPage.CGMain) {
-            var3 = this.curWidgetIdMain;
-        } else {
-            var3 = 0;
-        }
-        this.curWidgetId = var3;
-        this.onResize();
-    });
+                var var3: Int;
+                var var1: CGPage = CGPage.CGBindings;
+                this.curPage = var1;
+                if (var1 == CGPage.CGMain) {
+                    var3 = this.curWidgetIdMain;
+                } else {
+                    var3 = 0;
+                }
+                this.curWidgetId = var3;
+                this.onResize();
+            });
             this.mainFlow.addSpacing(25);
             var preset: CGPreset = this.cgData.getPreset();
             var var114: String = GetText.inlineL113(Lang.t, "Lancer la partie personnalisée", null);
@@ -551,7 +551,6 @@ class CustomGame extends Process {
             var allEnums2: Array<CGPreset> = Type.allEnums(CGPreset);
             while (var27 < allEnums2.length) {
                 var length2: Int;
-                length2 = allEnums2.length;
                 var i1: CGPreset;
                 i1 = allEnums2[var27];
                 var27++;
@@ -565,9 +564,7 @@ class CustomGame extends Process {
                 var user3: User;
                 var user4: User;
                 var langT: GetText;
-                var var249: String;
                 var langT2: GetText;
-                var var257: String;
                 var get2: Dynamic;
                 var presetCustom2: ((Int) -> Void);
                 var var265: (Void -> Void);
@@ -622,53 +619,37 @@ class CustomGame extends Process {
                 var var568: String;
                 switch (i1) {
                     case SpeedRun:
-                        user2 = this.user;
-                        if (!this.cgData.canUseSpeedRunPreset(this.user)) {
-                            continue;
+                        if (this.cgData.canUseSpeedRunPreset(this.user)) {
+                            this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), GetText.inlineL113(Lang.t, "Timer permanent, tous les éléments débloqués... Ferez vous le meilleur temps ?", null), this.presetSpeedRun, null);
                         }
-                        this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), GetText.inlineL113(Lang.t, "Timer permanent, tous les éléments débloqués... Ferez vous le meilleur temps ?", null), this.presetSpeedRun, null);
                     case FullBrut:
-                        presetOnlyTier2 = this.presetOnlyTier;
-                        var164 = (__anon_36599).bind(this.presetOnlyTier);
+                        var164 = this.presetOnlyTier.bind("Brutality");
                         this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), GetText.inlineL113(Lang.t, "Que des armes et des compétences de type Brutalité", null), var164, null);
                     case FullTact:
-                        presetOnlyTier3 = this.presetOnlyTier;
-                        var174 = (__anon_36600).bind(this.presetOnlyTier);
+                        var174 = this.presetOnlyTier.bind("Tactic");
                         this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), GetText.inlineL113(Lang.t, "Que des armes et des compétences de type Tactique", null), var174, null);
                     case FullSurv:
-                        presetOnlyTier4 = this.presetOnlyTier;
-                        var184 = (__anon_36601).bind(this.presetOnlyTier);
+                        var184 = this.presetOnlyTier.bind("Survival");
                         this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), GetText.inlineL113(Lang.t, "Que des armes et des compétences de type Survie", null), var184, null);
                     case FullCaC:
                         this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), GetText.inlineL113(Lang.t, "Que des armes et des compétences au corps à corps", null), this.presetFullCloseCombat, null);
                     case FullDistance:
                         this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), GetText.inlineL113(Lang.t, "Que des armes et des compétences à distance, sans limite de munitions !", null), this.presetFullDistance, null);
                     case GlassNinja:
-                        user3 = this.user;
-                        if (!this.cgData.canUseGlassNinjaPreset(this.user)) {
-                            continue;
+                        if (this.cgData.canUseGlassNinjaPreset(this.user)) {
+                            this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), GetText.inlineL113(Lang.t, "Soyez un ninja surpuissant, mais terriblement fragile !", null), this.presetGlassNinja, null);
                         }
-                        this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), GetText.inlineL113(Lang.t, "Soyez un ninja surpuissant, mais terriblement fragile !", null), this.presetGlassNinja, null);
                     case Megafection:
                         this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), GetText.inlineL113(Lang.t, "Tout est fait pour vous octroyer une mort rapide : pas de potion, infection décuplée, monstres et portes explosives...", null), this.presetMegafection, null);
                     case FireAndFlame:
-                        user4 = this.user;
-                        if (!this.cgData.canUseFireAndFlame(this.user)) {
-                            continue;
+                        if (this.cgData.canUseFireAndFlame(this.user)) {
+                            this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), GetText.inlineL113(Lang.t, "Seul le feu les purifieras tous !", null), this.presetFireAndFlame, null);
                         }
-                        this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), GetText.inlineL113(Lang.t, "Seul le feu les purifieras tous !", null), this.presetFireAndFlame, null);
                     case CustomPreset1:
-                        langT = Lang.t;
-                        var249 = GetText.inlineL113(langT, "Présélections personnalisées", null);
-                        this.createSimpleText(null, var249);
-                        langT2 = Lang.t;
-                        var257 = GetText.inlineL113(langT2, "Tout changement de paramètres s'enregistrera automatiquement dans la présélection personnalisée sélectionnée.", null);
-                        get2 = Text.COLORS.get("ST");
-                        this.createSimpleText(null, var257, get2);
-                        presetCustom2 = this.presetCustom;
-                        var265 = (__anon_36602).bind(this.presetCustom);
+                        this.createSimpleText(null, GetText.inlineL113(Lang.t, "Présélections personnalisées", null));
+                        this.createSimpleText(null, GetText.inlineL113(Lang.t, "Tout changement de paramètres s'enregistrera automatiquement dans la présélection personnalisée sélectionnée.", null), (Text.COLORS.get("ST") : Null<Int>));
+                        var265 = this.presetCustom.bind(1);
                         customPresetNameCache2 = cast this.customPresetNameCache;
-                        var37 = customPresetNameCache2.length;
                         if (customPresetNameCache2[0] == null) {
                             var269 = null;
                         } else {
@@ -685,10 +666,8 @@ class CustomGame extends Process {
                         }
                         this.createPresetRadioWidget(i1, var280, GetText.inlineL113(Lang.t, "Vos paramètres, vos règles !", null), var265, 1).hasAlt = true;
                     case CustomPreset2:
-                        presetCustom3 = this.presetCustom;
-                        var296 = (__anon_36603).bind(this.presetCustom);
+                        var296 = this.presetCustom.bind(2);
                         customPresetNameCache3 = cast this.customPresetNameCache;
-                        var37 = customPresetNameCache3.length;
                         if (customPresetNameCache3[1] == null) {
                             var301 = null;
                         } else {
@@ -705,10 +684,8 @@ class CustomGame extends Process {
                         }
                         this.createPresetRadioWidget(i1, var312, GetText.inlineL113(Lang.t, "Vos paramètres, vos règles !", null), var296, 2).hasAlt = true;
                     case CustomPreset3:
-                        presetCustom4 = this.presetCustom;
-                        var328 = (__anon_36604).bind(this.presetCustom);
+                        var328 = this.presetCustom.bind(3);
                         customPresetNameCache4 = cast this.customPresetNameCache;
-                        var37 = customPresetNameCache4.length;
                         if (customPresetNameCache4[2] == null) {
                             var333 = null;
                         } else {
@@ -725,10 +702,8 @@ class CustomGame extends Process {
                         }
                         this.createPresetRadioWidget(i1, var344, GetText.inlineL113(Lang.t, "Vos paramètres, vos règles !", null), var328, 3).hasAlt = true;
                     case CustomPreset4:
-                        presetCustom5 = this.presetCustom;
-                        var360 = (__anon_36605).bind(this.presetCustom);
+                        var360 = this.presetCustom.bind(4);
                         customPresetNameCache5 = cast this.customPresetNameCache;
-                        var37 = customPresetNameCache5.length;
                         if (customPresetNameCache5[3] == null) {
                             var365 = null;
                         } else {
@@ -745,10 +720,8 @@ class CustomGame extends Process {
                         }
                         this.createPresetRadioWidget(i1, var376, GetText.inlineL113(Lang.t, "Vos paramètres, vos règles !", null), var360, 4).hasAlt = true;
                     case CustomPreset5:
-                        presetCustom6 = this.presetCustom;
-                        var392 = (__anon_36606).bind(this.presetCustom);
+                        var392 = this.presetCustom.bind(5);
                         customPresetNameCache6 = cast this.customPresetNameCache;
-                        var37 = customPresetNameCache6.length;
                         if (customPresetNameCache6[4] == null) {
                             var397 = null;
                         } else {
@@ -765,10 +738,8 @@ class CustomGame extends Process {
                         }
                         this.createPresetRadioWidget(i1, var408, GetText.inlineL113(Lang.t, "Vos paramètres, vos règles !", null), var392, 5).hasAlt = true;
                     case CustomPreset6:
-                        presetCustom7 = this.presetCustom;
-                        var424 = (__anon_36607).bind(this.presetCustom);
+                        var424 = this.presetCustom.bind(6);
                         customPresetNameCache7 = cast this.customPresetNameCache;
-                        var37 = customPresetNameCache7.length;
                         if (customPresetNameCache7[5] == null) {
                             var429 = null;
                         } else {
@@ -785,10 +756,8 @@ class CustomGame extends Process {
                         }
                         this.createPresetRadioWidget(i1, var440, GetText.inlineL113(Lang.t, "Vos paramètres, vos règles !", null), var424, 6).hasAlt = true;
                     case CustomPreset7:
-                        presetCustom8 = this.presetCustom;
-                        var456 = (__anon_36608).bind(this.presetCustom);
+                        var456 = this.presetCustom.bind(7);
                         customPresetNameCache8 = cast this.customPresetNameCache;
-                        var37 = customPresetNameCache8.length;
                         if (customPresetNameCache8[6] == null) {
                             var461 = null;
                         } else {
@@ -805,10 +774,8 @@ class CustomGame extends Process {
                         }
                         this.createPresetRadioWidget(i1, var472, GetText.inlineL113(Lang.t, "Vos paramètres, vos règles !", null), var456, 7).hasAlt = true;
                     case CustomPreset8:
-                        presetCustom9 = this.presetCustom;
-                        var488 = (__anon_36609).bind(this.presetCustom);
+                        var488 = this.presetCustom.bind(8);
                         customPresetNameCache9 = cast this.customPresetNameCache;
-                        var37 = customPresetNameCache9.length;
                         if (customPresetNameCache9[7] == null) {
                             var493 = null;
                         } else {
@@ -825,10 +792,8 @@ class CustomGame extends Process {
                         }
                         this.createPresetRadioWidget(i1, var504, GetText.inlineL113(Lang.t, "Vos paramètres, vos règles !", null), var488, 8).hasAlt = true;
                     case CustomPreset9:
-                        presetCustom10 = this.presetCustom;
-                        var520 = (__anon_36610).bind(this.presetCustom);
+                        var520 = this.presetCustom.bind(9);
                         customPresetNameCache10 = cast this.customPresetNameCache;
-                        var37 = customPresetNameCache10.length;
                         if (customPresetNameCache10[8] == null) {
                             var525 = null;
                         } else {
@@ -845,10 +810,8 @@ class CustomGame extends Process {
                         }
                         this.createPresetRadioWidget(i1, var536, GetText.inlineL113(Lang.t, "Vos paramètres, vos règles !", null), var520, 9).hasAlt = true;
                     case CustomPreset10:
-                        presetCustom11 = this.presetCustom;
-                        var552 = (__anon_36611).bind(this.presetCustom);
+                        var552 = this.presetCustom.bind(10);
                         customPresetNameCache11 = cast this.customPresetNameCache;
-                        var37 = customPresetNameCache11.length;
                         if (customPresetNameCache11[9] == null) {
                             var557 = null;
                         } else {
@@ -887,9 +850,9 @@ class CustomGame extends Process {
                     cgDataRandomSkin = this.cgData.randomSkin;
                     var var48: ((Bool) -> Bool);
                     var48 = function(b: Bool): Bool {
-        this.cgData.randomSkin = b;
-        return b;
-    };
+                        this.cgData.randomSkin = b;
+                        return b;
+                    };
                     var var49: ((Bool) -> Void);
                     var49 = var48;
                     this.createToggleWidget(get3, var643, cgDataRandomSkin, var49);
@@ -901,9 +864,9 @@ class CustomGame extends Process {
                     cgDataRandomSkinEveryLevel = this.cgData.randomSkinEveryLevel;
                     var var659: ((Bool) -> Bool);
                     var659 = function(b: Bool): Bool {
-        this.cgData.randomSkinEveryLevel = b;
-        return b;
-    };
+                        this.cgData.randomSkinEveryLevel = b;
+                        return b;
+                    };
                     var var660: ((Bool) -> Void);
                     var660 = var659;
                     this.createToggleWidget(get4, var656, cgDataRandomSkinEveryLevel, var660);
@@ -919,9 +882,9 @@ class CustomGame extends Process {
                     cgDataRandomHead = this.cgData.randomHead;
                     var var686: ((Bool) -> Bool);
                     var686 = function(b: Bool): Bool {
-        this.cgData.randomHead = b;
-        return b;
-    };
+                        this.cgData.randomHead = b;
+                        return b;
+                    };
                     var var687: ((Bool) -> Void);
                     var687 = var686;
                     this.createToggleWidget(get5, var683, cgDataRandomHead, var687);
@@ -933,9 +896,9 @@ class CustomGame extends Process {
                     cgDataRandomHeadEveryLevel = this.cgData.randomHeadEveryLevel;
                     var var701: ((Bool) -> Bool);
                     var701 = function(b: Bool): Bool {
-        this.cgData.randomHeadEveryLevel = b;
-        return b;
-    };
+                        this.cgData.randomHeadEveryLevel = b;
+                        return b;
+                    };
                     var var702: ((Bool) -> Void);
                     var702 = var701;
                     this.createToggleWidget(get6, var698, cgDataRandomHeadEveryLevel, var702);
@@ -946,72 +909,46 @@ class CustomGame extends Process {
                     this.createSimpleText(null, GetText.inlineL113(Lang.t, "Si une option est décoché, le jeu se basera sur la progression de la sauvegarde en cours.", null), Text.COLORS.get("ST"));
                     this.createSimpleText(Assets.gameElements.getTile("metaLock"), GetText.inlineL113(Lang.t, "= Désactivera l'obtention de Haut Fait", null), Text.COLORS.get("ST"));
                     this.createSimpleText(null, GetText.inlineL113(Lang.t, "Modifications Méta", null));
-                    var var751: String;
-                    var751 = GetText.inlineL113(Lang.t, "Nombre de potions maximum", null);
-                    var var762: Array<h2d.Tile>;
-                    var762 = [Assets.getItem("Flask1"), Assets.getItem("Flask2"), Assets.getItem("Flask3"), Assets.getItem("Flask4")];
-                    var var764: Bool;
-                    var764 = this.cgData.numMaxPotions >= 0;
-                    var var45: Int;
-                    var45 = this.cgData.numMaxPotions;
-                    var var47: Int;
-                    var47 = this.user.itemMeta.getHealingsCount();
-                    var var51: ((Int) -> Int);
-                    var51 = function(v: Int): Int {
-        this.cgData.numMaxPotions = v;
-        return v;
-    };
-                    var var767: ((Int) -> Void);
-                    var767 = var51;
-                    this.createCustomSlider(var751, var762, var764, var45, var47, var767);
-                    var var773: String;
-                    var773 = GetText.inlineL113(Lang.t, "Niveau du Sauvetage de l'or", null);
-                    var var786: Array<h2d.Tile>;
-                    var786 = [Assets.getItem("Money1"), Assets.getItem("Money2"), Assets.getItem("Money3"), Assets.getItem("Money4"), Assets.getItem("Money5")];
-                    var var788: Bool;
-                    var788 = this.cgData.numSaveMoney >= 0;
-                    var45 = this.cgData.numSaveMoney;
-                    var47 = this.user.itemMeta.getMetaMoneyCount();
-                    var var792: ((Int) -> Int);
-                    var792 = function(v: Int): Int {
-        this.cgData.numSaveMoney = v;
-        return v;
-    };
-                    var var793: ((Int) -> Void);
-                    var793 = var792;
-                    this.createCustomSlider(var773, var786, var788, var45, var47, var793);
-                    var var799: String;
-                    var799 = GetText.inlineL113(Lang.t, "Niveau du Recyclage", null);
-                    var var806: Array<h2d.Tile>;
-                    var806 = [Assets.getItem("Recycling1"), Assets.getItem("Recycling2")];
-                    var var808: Bool;
-                    var808 = this.cgData.numRecycling >= 0;
-                    var45 = this.cgData.numRecycling;
-                    var47 = this.user.itemMeta.getRecycleCount();
-                    var var812: ((Int) -> Int);
-                    var812 = function(v: Int): Int {
-        this.cgData.numRecycling = v;
-        return v;
-    };
-                    var var813: ((Int) -> Void);
-                    var813 = var812;
-                    this.createCustomSlider(var799, var806, var808, var45, var47, var813);
-                    var var819: String;
-                    var819 = GetText.inlineL113(Lang.t, "Niveau de la Forge Avancée", null);
-                    var var824: Array<h2d.Tile>;
-                    var824 = [Assets.getItem("ForgeRefine1")];
-                    var var826: Bool;
-                    var826 = this.cgData.numForgeRefine >= 0;
-                    var45 = this.cgData.numForgeRefine;
-                    var47 = this.user.itemMeta.getForgeRefineProgress();
-                    var var830: ((Int) -> Int);
-                    var830 = function(v: Int): Int {
-        this.cgData.numForgeRefine = v;
-        return v;
-    };
-                    var var831: ((Int) -> Void);
-                    var831 = var830;
-                    this.createCustomSlider(var819, var824, var826, var45, var47, var831);
+                    {                 var var751: String;
+                        var751 = GetText.inlineL113(Lang.t, "Nombre de potions maximum", null);
+                        var var762: Array<h2d.Tile>;
+                        var762 = [Assets.getItem("Flask1"), Assets.getItem("Flask2"), Assets.getItem("Flask3"), Assets.getItem("Flask4")];
+                        var var764: Bool;
+                        var764 = this.cgData.numMaxPotions >= 0;
+                        this.createCustomSlider(var751, var762, var764, this.cgData.numMaxPotions, this.user.itemMeta.getHealingsCount(), function(v: Int): Int {
+                            this.cgData.numMaxPotions = v;
+                            return v;
+                        });
+                        var var773: String;
+                        var773 = GetText.inlineL113(Lang.t, "Niveau du Sauvetage de l'or", null);
+                        var var786: Array<h2d.Tile>;
+                        var786 = [Assets.getItem("Money1"), Assets.getItem("Money2"), Assets.getItem("Money3"), Assets.getItem("Money4"), Assets.getItem("Money5")];
+                        var var788: Bool;
+                        var788 = this.cgData.numSaveMoney >= 0;
+                        this.createCustomSlider(var773, var786, var788, this.cgData.numSaveMoney, this.user.itemMeta.getMetaMoneyCount(), function(v: Int): Int {
+                            this.cgData.numSaveMoney = v;
+                            return v;
+                        });
+                        var var799: String;
+                        var799 = GetText.inlineL113(Lang.t, "Niveau du Recyclage", null);
+                        var var806: Array<h2d.Tile>;
+                        var806 = [Assets.getItem("Recycling1"), Assets.getItem("Recycling2")];
+                        var var808: Bool;
+                        var808 = this.cgData.numRecycling >= 0;
+                        this.createCustomSlider(var799, var806, var808, this.cgData.numRecycling, this.user.itemMeta.getRecycleCount(), function(v: Int): Int {
+                            this.cgData.numRecycling = v;
+                            return v;
+                        });
+                        var var819: String;
+                        var819 = GetText.inlineL113(Lang.t, "Niveau de la Forge Avancée", null);
+                        var var824: Array<h2d.Tile>;
+                        var824 = [Assets.getItem("ForgeRefine1")];
+                        var var826: Bool;
+                        var826 = this.cgData.numForgeRefine >= 0;
+                        this.createCustomSlider(var819, var824, var826, this.cgData.numForgeRefine, this.user.itemMeta.getForgeRefineProgress(), function(v: Int): Int {
+                            this.cgData.numForgeRefine = v;
+                            return v;
+                        }); }
                     this.createVariousMetaWidget();
                     this.createSimpleText(null, GetText.inlineL113(Lang.t, "Modifications diverses", null));
                     var cgw: Pkg_ui_CustomGame_CGWidget;
@@ -1020,166 +957,122 @@ class CustomGame extends Process {
                         var861 = GetText.inlineL113(Lang.t, "Seed fixe", null);
                         var var866: String;
                         var866 = GetText.inlineL113(Lang.t, "La génération des niveaux ne sera plus aléatoire.\nLes salles de lore seront désactivés.", null);
-                        var45 = this.cgData.fixedSeed;
-                        var cgDataFixedSeed: Int;
-                        cgDataFixedSeed = this.cgData.fixedSeed;
-                        var var870: ((Int) -> Int);
-                        var870 = function(v: Int): Int {
-        this.cgData.fixedSeed = v;
-        return v;
-    };
-                        var var871: ((Int) -> Void);
-                        var871 = var870;
-                        this.createNumberWidget(var861, var866, var45, 6, cgDataFixedSeed != -1, var871);
+                        this.createNumberWidget(var861,var866,this.cgData.fixedSeed,6,this.cgData.fixedSeed != -1,function(v: Int): Int {
+                            this.cgData.fixedSeed = v;
+                            return v;
+                        });
                     } else {
-                        cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en obtenant les 4 Runes.", null), __anon_36623);
-                        var v02: Null<Float>;
-                        v02 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                        if (v02 == null) {
-                            throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
-                        }
-                        var var888: Float;
-                        var888 = cast(v02, Float) * 0.01;
-                        var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        if (var45 > 0) {
-                            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var45 = hxd.Window.getInstance().get_width();
-                        }
-                        cgw.set_paddingLeft(Std.int(var888 * var45 * 1.5));
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en obtenant les 4 Runes.", null), __anon_36623);
+                            var v02: Null<Float>;
+                            var rpGuiKey = "op_paddingLeftMain";
+                            v02 = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            if (v02 == null) {
+                                throw "Castle - GUI : there is no float value for " + rpGuiKey;
+                            }
+                            var var888: Float;
+                            var888 = cast(v02, Float) * 0.01;
+                            var padding = var888 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                     }
-                    var var898: String;
-                    var898 = GetText.inlineL113(Lang.t, "Timer par défaut", null);
-                    var var903: String;
-                    var903 = GetText.inlineL113(Lang.t, "Le timer s'arrêtera dans les salles spéciales et quand les interfaces sont ouvertes.", null);
-                    var var62: (Void -> Int);
-                    var62 = function(): Int {
-        this.cgData.timerPermanent = 0;
-        return 0;
-    };
-                    var var904: (Void -> Void);
-                    var904 = var62;
-                    this.createRadioWidget(var898, var903, var904, this.cgData.timerPermanent == 0);
-                    var var912: String;
-                    var912 = GetText.inlineL113(Lang.t, "Timer semi-permanent", null);
-                    var var917: String;
-                    var917 = GetText.inlineL113(Lang.t, "Le timer ne s'arrêtera plus dans les salles spéciales.", null);
-                    var var918: (Void -> Int);
-                    var918 = function(): Int {
-        this.cgData.timerPermanent = 1;
-        return 1;
-    };
-                    var var919: (Void -> Void);
-                    var919 = var918;
-                    this.createRadioWidget(var912, var917, var919, this.cgData.timerPermanent == 1);
-                    var var927: String;
-                    var927 = GetText.inlineL113(Lang.t, "Timer permanent", null);
-                    var var932: String;
-                    var932 = GetText.inlineL113(Lang.t, "Le timer ne s'arrêtera plus dans les salles spéciales et quand les interfaces seront ouvertes.", null);
-                    var var933: (Void -> Int);
-                    var933 = function(): Int {
-        this.cgData.timerPermanent = 2;
-        return 2;
-    };
-                    var var934: (Void -> Void);
-                    var934 = var933;
-                    this.createRadioWidget(var927, var932, var934, this.cgData.timerPermanent == 2);
-                    var var942: String;
-                    var942 = GetText.inlineL113(Lang.t, "Nombre de Cellules de Boss activés", null);
-                    var var955: Array<h2d.Tile>;
-                    var955 = [Assets.getItem("BossRune1"), Assets.getItem("BossRune2"), Assets.getItem("BossRune3"), Assets.getItem("BossRune4"), Assets.getItem("BossRune5")];
-                    var var957: Bool;
-                    var957 = this.cgData.numBossCells >= 0;
-                    var45 = this.cgData.numBossCells;
-                    var47 = this.user.br_numGot();
-                    var var960: ((Int) -> Int);
-                    var960 = function(v: Int): Int {
-        this.cgData.numBossCells = v;
-        return v;
-    };
-                    var var961: ((Int) -> Void);
-                    var961 = var960;
-                    this.createCustomSlider(var942, var955, var957, var45, var47, var961);
-                    var get7: String;
-                    get7 = Lang.t.get("Nombre de malédiction d'un coffre maudit", null);
-                    var45 = this.cgData.cursedChestNumCurse;
-                    if (var45 != 1) {
-                        var45 = this.cgData.cursedChestNumCurse;
-                    } else {
-                        var45 = Std.int(cast 10);
-                    }
-                    var cgDataCursedChestNumCurse: Int;
-                    cgDataCursedChestNumCurse = this.cgData.cursedChestNumCurse;
-                    var var976: ((Int) -> Int);
-                    var976 = function(v: Int): Int {
-        this.cgData.cursedChestNumCurse = v;
-        return v;
-    };
-                    var var977: ((Int) -> Void);
-                    var977 = var976;
-                    this.createNumberWidget(get7, null, var45, 3, cgDataCursedChestNumCurse != -1, var977).disableAchievement();
-                    var get8: String;
-                    get8 = Lang.t.get("Nombre d'or au départ", null);
-                    var var986: Bool;
-                    var986 = this.cgData.startingMoney >= 0;
-                    var45 = this.cgData.startingMoney;
-                    var var990: ((Int) -> Int);
-                    var990 = function(v: Int): Int {
-        this.cgData.startingMoney = v;
-        return v;
-    };
-                    var var991: ((Int) -> Void);
-                    var991 = var990;
-                    this.createSliderWidget(get8, null, var986, var45, 0, 50000, 1000, var991).disableAchievement();
-                    var get9: String;
-                    get9 = Lang.t.get("Augmenter le Nombre de mutations maximum", null);
-                    var var1000: Bool;
-                    var1000 = this.cgData.mutationLimit >= 0;
-                    var45 = this.cgData.mutationLimit;
-                    var var1004: ((Int) -> Int);
-                    var1004 = function(v: Int): Int {
-        this.cgData.mutationLimit = v;
-        return v;
-    };
-                    var var1005: ((Int) -> Void);
-                    var1005 = var1004;
-                    this.createSliderWidget(get9, null, var1000, var45, 4, 11, 1, var1005).disableAchievement();
-                    var get10: String;
-                    get10 = Lang.t.get("Toutes les armes et les compétences incolores", null);
-                    var cgDataColorless: Bool;
-                    cgDataColorless = this.cgData.colorless;
-                    var var1015: ((Bool) -> Bool);
-                    var1015 = function(b: Bool): Bool {
-        this.cgData.colorless = b;
-        return b;
-    };
-                    var var1016: ((Bool) -> Void);
-                    var1016 = var1015;
-                    this.createToggleWidget(get10, null, cgDataColorless, var1016).disableAchievement();
-                    var get11: String;
-                    get11 = Lang.t.get("U30_CUSTOM_MODE_LEGENDARY_OPTION", null);
-                    var cgDataLegendary: Bool;
-                    cgDataLegendary = this.cgData.legendary;
-                    var var1026: ((Bool) -> Bool);
-                    var1026 = function(b: Bool): Bool {
-        this.cgData.legendary = b;
-        return b;
-    };
-                    var var1027: ((Bool) -> Void);
-                    var1027 = var1026;
-                    this.createToggleWidget(get11, null, cgDataLegendary, var1027).disableAchievement();
-                    var get12: String;
-                    get12 = Lang.t.get("Autoriser le maniement de deux armes ou actifs de même type", null);
-                    var cgDataAuthorizeDoublons: Bool;
-                    cgDataAuthorizeDoublons = this.cgData.authorizeDoublons;
-                    var var1037: ((Bool) -> Bool);
-                    var1037 = function(b: Bool): Bool {
-        this.cgData.authorizeDoublons = b;
-        return b;
-    };
-                    var var1038: ((Bool) -> Void);
-                    var1038 = var1037;
-                    this.createToggleWidget(get12, null, cgDataAuthorizeDoublons, var1038).disableAchievement();
+                    {                 var var898: String;
+                        var898 = GetText.inlineL113(Lang.t, "Timer par défaut", null);
+                        var var903: String;
+                        var903 = GetText.inlineL113(Lang.t, "Le timer s'arrêtera dans les salles spéciales et quand les interfaces sont ouvertes.", null);
+                        var var62: (Void -> Int);
+                        var62 = function(): Int {
+                            this.cgData.timerPermanent = 0;
+                            return 0;
+                        };
+                        var var904: (Void -> Void);
+                        var904 = var62;
+                        this.createRadioWidget(var898, var903, var904, this.cgData.timerPermanent == 0);
+                        var var912: String;
+                        var912 = GetText.inlineL113(Lang.t, "Timer semi-permanent", null);
+                        var var917: String;
+                        var917 = GetText.inlineL113(Lang.t, "Le timer ne s'arrêtera plus dans les salles spéciales.", null);
+                        var var918: (Void -> Int);
+                        var918 = function(): Int {
+                            this.cgData.timerPermanent = 1;
+                            return 1;
+                        };
+                        var var919: (Void -> Void);
+                        var919 = var918;
+                        this.createRadioWidget(var912, var917, var919, this.cgData.timerPermanent == 1);
+                        var var927: String;
+                        var927 = GetText.inlineL113(Lang.t, "Timer permanent", null);
+                        var var932: String;
+                        var932 = GetText.inlineL113(Lang.t, "Le timer ne s'arrêtera plus dans les salles spéciales et quand les interfaces seront ouvertes.", null);
+                        var var933: (Void -> Int);
+                        var933 = function(): Int {
+                            this.cgData.timerPermanent = 2;
+                            return 2;
+                        };
+                        var var934: (Void -> Void);
+                        var934 = var933;
+                        this.createRadioWidget(var927, var932, var934, this.cgData.timerPermanent == 2);
+                        var var942: String;
+                        var942 = GetText.inlineL113(Lang.t, "Nombre de Cellules de Boss activés", null);
+                        var var955: Array<h2d.Tile>;
+                        var955 = [Assets.getItem("BossRune1"), Assets.getItem("BossRune2"), Assets.getItem("BossRune3"), Assets.getItem("BossRune4"), Assets.getItem("BossRune5")];
+                        var var957: Bool;
+                        var957 = this.cgData.numBossCells >= 0;
+                        this.createCustomSlider(var942, var955, var957, this.cgData.numBossCells, this.user.br_numGot(), function(v: Int): Int {
+                            this.cgData.numBossCells = v;
+                            return v;
+                        });
+                        var get7: String;
+                        get7 = Lang.t.get("Nombre de malédiction d'un coffre maudit", null);
+                        this.createNumberWidget(get7,null,this.cgData.cursedChestNumCurse!=1 ? this.cgData.cursedChestNumCurse : Std.int(cast 10),3,this.cgData.cursedChestNumCurse != -1,function(v: Int): Int {
+                            this.cgData.cursedChestNumCurse = v;
+                            return v;
+                        }).disableAchievement();
+                        var get8: String;
+                        get8 = Lang.t.get("Nombre d'or au départ", null);
+                        this.createSliderWidget(get8,null,this.cgData.startingMoney>=0,this.cgData.startingMoney,0,50000,1000,function(v: Int): Int {
+                            this.cgData.startingMoney = v;
+                            return v;
+                        }).disableAchievement();
+                        var get9: String;
+                        get9 = Lang.t.get("Augmenter le Nombre de mutations maximum", null);
+                        this.createSliderWidget(get9,null,this.cgData.mutationLimit>=0,this.cgData.mutationLimit,4,11,1,function(v: Int): Int {
+                            this.cgData.mutationLimit = v;
+                            return v;
+                        }).disableAchievement();
+                        var get10: String;
+                        get10 = Lang.t.get("Toutes les armes et les compétences incolores", null);
+                        var cgDataColorless: Bool;
+                        var desc:String = null;                 cgDataColorless = this.cgData.colorless;
+                        var var1015: ((Bool) -> Bool);
+                        var1015 = function(b: Bool): Bool {
+                            this.cgData.colorless = b;
+                            return b;
+                        };
+                        var var1016: ((Bool) -> Void);
+                        var1016 = var1015;
+                        this.createToggleWidget(get10, desc, cgDataColorless, var1016).disableAchievement();
+                        var get11: String;
+                        get11 = Lang.t.get("U30_CUSTOM_MODE_LEGENDARY_OPTION", null);
+                        var cgDataLegendary: Bool;
+                        var desc:String = null;                 cgDataLegendary = this.cgData.legendary;
+                        var var1026: ((Bool) -> Bool);
+                        var1026 = function(b: Bool): Bool {
+                            this.cgData.legendary = b;
+                            return b;
+                        };
+                        var var1027: ((Bool) -> Void);
+                        var1027 = var1026;
+                        this.createToggleWidget(get11, desc, cgDataLegendary, var1027).disableAchievement();
+                        var get12: String;
+                        get12 = Lang.t.get("Autoriser le maniement de deux armes ou actifs de même type", null);
+                        var cgDataAuthorizeDoublons: Bool;
+                        var desc:String = null;                 cgDataAuthorizeDoublons = this.cgData.authorizeDoublons;
+                        var var1037: ((Bool) -> Bool);
+                        var1037 = function(b: Bool): Bool {
+                            this.cgData.authorizeDoublons = b;
+                            return b;
+                        };
+                        var var1038: ((Bool) -> Void);
+                        var1038 = var1037;
+                        this.createToggleWidget(get12, desc, cgDataAuthorizeDoublons, var1038).disableAchievement(); }
                     if (this.user.itemMeta.hasUnlockedItem("ShopCategories")) {
                         var get13: String;
                         get13 = Lang.t.get("Utiliser les anciennes catégories pour les magasins.", null);
@@ -1189,106 +1082,77 @@ class CustomGame extends Process {
                         cgDataOldShopCategories = this.cgData.oldShopCategories;
                         var var1056: ((Bool) -> Bool);
                         var1056 = function(b: Bool): Bool {
-        this.cgData.oldShopCategories = b;
-        return b;
-    };
+                            this.cgData.oldShopCategories = b;
+                            return b;
+                        };
                         var var1057: ((Bool) -> Void);
                         var1057 = var1056;
                         this.createToggleWidget(get13, var1053, cgDataOldShopCategories, var1057);
                     } else {
-                        cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en terminant la recherche \"::researchName::\".", { _researchName: Lang.t.get((cast Data.item.byId.get("ShopCategories") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).name, null) }), __anon_36635);
-                        var v03: Null<Float>;
-                        v03 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                        if (v03 == null) {
-                            throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
-                        }
-                        var var1088: Float;
-                        var1088 = cast(v03, Float) * 0.01;
-                        var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        if (var45 > 0) {
-                            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var45 = hxd.Window.getInstance().get_width();
-                        }
-                        cgw.set_paddingLeft(Std.int(var1088 * var45 * 1.5));
-                    }
-                    for (i in 1...4) {
-                        var user5: User;
-                        user5 = this.user;
-                        if (this.user.itemMeta.f_getUnlockedLootRatio(i) > 0.0) {
-                            var langT3: GetText;
-                            langT3 = Lang.t;
-                            var rawItemUpgradeSuffix: String;
-                            rawItemUpgradeSuffix = Lang.getRawItemUpgradeSuffix(i, false);
-                            var var1105: String;
-                            var1105 = GetText.inlineL113(langT3, "Pourcentage des objets trouvés de qualité ::q::", { _q: rawItemUpgradeSuffix });
-                            var langT4: GetText;
-                            langT4 = Lang.t;
-                            var var1110: String;
-                            var1110 = GetText.inlineL113(langT4, "Maximum basé sur votre sauvegarde actuelle", null);
-                            var cgData2: CustomGameData;
-                            cgData2 = this.cgData;
-                            var var1119: Bool;
-                            var1119 = this.cgData.prctForge[i - 1] >= 0.0;
-                            var cgData3: CustomGameData;
-                            cgData3 = this.cgData;
-                            var cgDataPrctForge: Array<Float>;
-                            cgDataPrctForge = this.cgData.prctForge;
-                            var var1123: Int;
-                            var1123 = i - 1;
-                            var var1140: Float;
-                            if (cgDataPrctForge[var1123] >= 0.0) {
-                                var cgData4: CustomGameData;
-                                cgData4 = this.cgData;
-                                var1140 = this.cgData.prctForge[i - 1] * 100.0;
-                            } else {
-                                var user6: User;
-                                user6 = this.user;
-                                var1140 = this.user.itemMeta.f_getUnlockedLootRatio(i) * 100.0;
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en terminant la recherche \"::researchName::\".", { _researchName: Lang.t.get((cast Data.item.byId.get("ShopCategories") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).name, null) }), __anon_36635);
+                            var v03: Null<Float>;
+                            var rpGuiKey2 = "op_paddingLeftMain";
+                            v03 = (cast Data.gui.byId.get(rpGuiKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            if (v03 == null) {
+                                throw "Castle - GUI : there is no float value for " + rpGuiKey2;
                             }
-                            var var1145: Int;
-                            var1145 = Std.int(var1140);
-                            var user7: User;
-                            user7 = this.user;
-                            var f_getUnlockedLootRatio2: Float;
-                            f_getUnlockedLootRatio2 = this.user.itemMeta.f_getUnlockedLootRatio(i);
-                            var var72: Int;
-                            var72 = Std.int(f_getUnlockedLootRatio2 * 100.0);
-                            var var75: __ClosureCtx_23812;
-                            var75 = __ClosureCtx_23812.Ctx(this, i);
-                            var var74: ((Int) -> Float);
-                            var74 = (__anon_36636).bind(var75, _);
-                            var var1150: ((Int) -> Void);
-                            var1150 = var74;
-                            this.createSliderWidget(var1105, var1110, var1119, var1145, 0, var72, 5, var1150);
-                        }
+                            var var1088: Float;
+                            var1088 = cast(v03, Float) * 0.01;
+                            var padding = var1088 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                     }
-                    var45 = this.user.br_numGot();
-                    if (var45 >= 1) {
+                    { var from=1; var last=4; while(from<last) { var i=from++;
+                            if (this.user.itemMeta.f_getUnlockedLootRatio(i) > 0.0) {
+                                var langT3: GetText;
+                                langT3 = Lang.t;
+                                var var1105: String;
+                                var1105 = GetText.inlineL113(langT3, "Pourcentage des objets trouvés de qualité ::q::", { _q: Lang.getRawItemUpgradeSuffix(i,false) });
+                                var langT4: GetText;
+                                langT4 = Lang.t;
+                                var var1110: String;
+                                var1110 = GetText.inlineL113(langT4, "Maximum basé sur votre sauvegarde actuelle", null);
+                                var var1119: Bool;
+                                var1119 = this.cgData.prctForge[i - 1] >= 0.0;
+                                var var1140: Float;
+                                if (this.cgData.prctForge[i-1] >= 0.0) {
+                                    var1140 = this.cgData.prctForge[i - 1] * 100.0;
+                                } else {
+                                    var1140 = this.user.itemMeta.f_getUnlockedLootRatio(i) * 100.0;
+                                }
+                                var var1145: Int;
+                                var1145 = Std.int(var1140);
+                                var f_getUnlockedLootRatio2: Float;
+                                f_getUnlockedLootRatio2 = this.user.itemMeta.f_getUnlockedLootRatio(i);
+                                var high = f_getUnlockedLootRatio2 * 100.0;
+                                this.createSliderWidget(var1105,var1110,var1119,var1145,0,Std.int(high),5,function(v:Int):Float {
+                                    return this.cgData.prctForge[i-1] = (v == -1 ? v : v / 100.0);
+                                });
+                            }
+                        }
+                    } if (this.user.br_numGot() >= 1) {
                         var var1157: String;
                         var1157 = GetText.inlineL113(Lang.t, "Désactiver les Armes Légendaires", null);
                         var cgDataLegendariesDisabled: Bool;
-                        cgDataLegendariesDisabled = this.cgData.legendariesDisabled;
+                        var desc:String = null;                     cgDataLegendariesDisabled = this.cgData.legendariesDisabled;
                         var var1161: ((Bool) -> Bool);
                         var1161 = function(b: Bool): Bool {
-        this.cgData.legendariesDisabled = b;
-        return b;
-    };
+                            this.cgData.legendariesDisabled = b;
+                            return b;
+                        };
                         var var1162: ((Bool) -> Void);
                         var1162 = var1161;
-                        this.createToggleWidget(var1157, null, cgDataLegendariesDisabled, var1162);
+                        this.createToggleWidget(var1157, desc, cgDataLegendariesDisabled, var1162);
                         var var1168: String;
                         var1168 = GetText.inlineL113(Lang.t, "Désactiver la Forge Mineure", null);
                         var cgDataForgeUndergroundDisabled: Bool;
-                        cgDataForgeUndergroundDisabled = this.cgData.forgeUndergroundDisabled;
+                        var desc:String = null;                     cgDataForgeUndergroundDisabled = this.cgData.forgeUndergroundDisabled;
                         var var1172: ((Bool) -> Bool);
                         var1172 = function(b: Bool): Bool {
-        this.cgData.forgeUndergroundDisabled = b;
-        return b;
-    };
+                            this.cgData.forgeUndergroundDisabled = b;
+                            return b;
+                        };
                         var var1173: ((Bool) -> Void);
                         var1173 = var1172;
-                        this.createToggleWidget(var1168, null, cgDataForgeUndergroundDisabled, var1173);
+                        this.createToggleWidget(var1168, desc, cgDataForgeUndergroundDisabled, var1173);
                         var get14: String;
                         get14 = Lang.t.get("Fontaine de soin permanente", null);
                         var var1184: String;
@@ -1297,61 +1161,45 @@ class CustomGame extends Process {
                         cgDataUnlockFountain = this.cgData.unlockFountain;
                         var var1187: ((Bool) -> Bool);
                         var1187 = function(b: Bool): Bool {
-        this.cgData.unlockFountain = b;
-        return b;
-    };
+                            this.cgData.unlockFountain = b;
+                            return b;
+                        };
                         var var1188: ((Bool) -> Void);
                         var1188 = var1187;
                         this.createToggleWidget(get14, var1184, cgDataUnlockFountain, var1188).disableAchievement();
                     } else {
-                        cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(0) }), __anon_36641);
-                        var v04: Null<Float>;
-                        v04 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                        if (v04 == null) {
-                            throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
-                        }
-                        var var1212: Float;
-                        var1212 = cast(v04, Float) * 0.01;
-                        var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        if (var45 > 0) {
-                            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var45 = hxd.Window.getInstance().get_width();
-                        }
-                        cgw.set_paddingLeft(Std.int(var1212 * var45 * 1.5));
-                        cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(0) }), __anon_36642);
-                        var v05: Null<Float>;
-                        v05 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                        if (v05 == null) {
-                            throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
-                        }
-                        var var1242: Float;
-                        var1242 = cast(v05, Float) * 0.01;
-                        var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        if (var45 > 0) {
-                            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var45 = hxd.Window.getInstance().get_width();
-                        }
-                        cgw.set_paddingLeft(Std.int(var1242 * var45 * 1.5));
-                        cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(0) }), __anon_36643);
-                        var v06: Null<Float>;
-                        v06 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                        if (v06 == null) {
-                            throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
-                        }
-                        var var1272: Float;
-                        var1272 = cast(v06, Float) * 0.01;
-                        var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        if (var45 > 0) {
-                            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var45 = hxd.Window.getInstance().get_width();
-                        }
-                        cgw.set_paddingLeft(Std.int(var1272 * var45 * 1.5));
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(0) }), __anon_36641);
+                            var v04: Null<Float>;
+                            var rpGuiKey3 = "op_paddingLeftMain";
+                            v04 = (cast Data.gui.byId.get(rpGuiKey3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            if (v04 == null) {
+                                throw "Castle - GUI : there is no float value for " + rpGuiKey3;
+                            }
+                            var var1212: Float;
+                            var1212 = cast(v04, Float) * 0.01;
+                            var padding = var1212 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(0) }), __anon_36642);
+                            var v05: Null<Float>;
+                            var rpGuiKey4 = "op_paddingLeftMain";
+                            v05 = (cast Data.gui.byId.get(rpGuiKey4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            if (v05 == null) {
+                                throw "Castle - GUI : there is no float value for " + rpGuiKey4;
+                            }
+                            var var1242: Float;
+                            var1242 = cast(v05, Float) * 0.01;
+                            var padding = var1242 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(0) }), __anon_36643);
+                            var v06: Null<Float>;
+                            var rpGuiKey5 = "op_paddingLeftMain";
+                            v06 = (cast Data.gui.byId.get(rpGuiKey5) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            if (v06 == null) {
+                                throw "Castle - GUI : there is no float value for " + rpGuiKey5;
+                            }
+                            var var1272: Float;
+                            var1272 = cast(v06, Float) * 0.01;
+                            var padding = var1272 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                     }
-                    var45 = this.user.br_numGot();
-                    if (var45 >= 2) {
+                    if (this.user.br_numGot() >= 2) {
                         var var1285: String;
                         var1285 = GetText.inlineL113(Lang.t, "Curses left you at 1hp instead of killing you", null);
                         var var1290: String;
@@ -1360,24 +1208,24 @@ class CustomGame extends Process {
                         cgDataCurseHitOnePercent = this.cgData.curseHitOnePercent;
                         var var1293: ((Bool) -> Bool);
                         var1293 = function(b: Bool): Bool {
-        this.cgData.curseHitOnePercent = b;
-        return b;
-    };
+                            this.cgData.curseHitOnePercent = b;
+                            return b;
+                        };
                         var var1294: ((Bool) -> Void);
                         var1294 = var1293;
                         this.createToggleWidget(var1285, var1290, cgDataCurseHitOnePercent, var1294).disableAchievement();
                         var get15: String;
                         get15 = Lang.t.get("Munitions illimitées", null);
                         var cgDataUnlimitedAmmo: Bool;
-                        cgDataUnlimitedAmmo = this.cgData.unlimitedAmmo;
+                        var desc:String = null;                     cgDataUnlimitedAmmo = this.cgData.unlimitedAmmo;
                         var var1304: ((Bool) -> Bool);
                         var1304 = function(b: Bool): Bool {
-        this.cgData.unlimitedAmmo = b;
-        return b;
-    };
+                            this.cgData.unlimitedAmmo = b;
+                            return b;
+                        };
                         var var1305: ((Bool) -> Void);
                         var1305 = var1304;
-                        this.createToggleWidget(get15, null, cgDataUnlimitedAmmo, var1305).disableAchievement();
+                        this.createToggleWidget(get15, desc, cgDataUnlimitedAmmo, var1305).disableAchievement();
                         var var1311: String;
                         var1311 = GetText.inlineL113(Lang.t, "Désactiver les Équipements Payants", null);
                         var var1316: String;
@@ -1386,9 +1234,9 @@ class CustomGame extends Process {
                         cgDataChargedObjectDisabled = this.cgData.chargedObjectDisabled;
                         var var1319: ((Bool) -> Bool);
                         var1319 = function(b: Bool): Bool {
-        this.cgData.chargedObjectDisabled = b;
-        return b;
-    };
+                            this.cgData.chargedObjectDisabled = b;
+                            return b;
+                        };
                         var var1320: ((Bool) -> Void);
                         var1320 = var1319;
                         this.createToggleWidget(var1311, var1316, cgDataChargedObjectDisabled, var1320);
@@ -1400,158 +1248,122 @@ class CustomGame extends Process {
                         cgDataFreeObjectDisabled = this.cgData.freeObjectDisabled;
                         var var1334: ((Bool) -> Bool);
                         var1334 = function(b: Bool): Bool {
-        this.cgData.freeObjectDisabled = b;
-        return b;
-    };
+                            this.cgData.freeObjectDisabled = b;
+                            return b;
+                        };
                         var var1335: ((Bool) -> Void);
                         var1335 = var1334;
                         this.createToggleWidget(var1326, var1331, cgDataFreeObjectDisabled, var1335);
                     } else {
-                        cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), __anon_36648);
-                        var v07: Null<Float>;
-                        v07 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                        if (v07 == null) {
-                            throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
-                        }
-                        var var1359: Float;
-                        var1359 = cast(v07, Float) * 0.01;
-                        var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        if (var45 > 0) {
-                            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var45 = hxd.Window.getInstance().get_width();
-                        }
-                        cgw.set_paddingLeft(Std.int(var1359 * var45 * 1.5));
-                        cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), __anon_36649);
-                        var v08: Null<Float>;
-                        v08 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                        if (v08 == null) {
-                            throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
-                        }
-                        var var1389: Float;
-                        var1389 = cast(v08, Float) * 0.01;
-                        var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        if (var45 > 0) {
-                            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var45 = hxd.Window.getInstance().get_width();
-                        }
-                        cgw.set_paddingLeft(Std.int(var1389 * var45 * 1.5));
-                        cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), __anon_36650);
-                        var v09: Null<Float>;
-                        v09 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                        if (v09 == null) {
-                            throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
-                        }
-                        var var1419: Float;
-                        var1419 = cast(v09, Float) * 0.01;
-                        var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        if (var45 > 0) {
-                            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var45 = hxd.Window.getInstance().get_width();
-                        }
-                        cgw.set_paddingLeft(Std.int(var1419 * var45 * 1.5));
-                        cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), __anon_36651);
-                        var v010: Null<Float>;
-                        v010 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                        if (v010 == null) {
-                            throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
-                        }
-                        var var1449: Float;
-                        var1449 = cast(v010, Float) * 0.01;
-                        var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        if (var45 > 0) {
-                            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var45 = hxd.Window.getInstance().get_width();
-                        }
-                        cgw.set_paddingLeft(Std.int(var1449 * var45 * 1.5));
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), __anon_36648);
+                            var v07: Null<Float>;
+                            var rpGuiKey6 = "op_paddingLeftMain";
+                            v07 = (cast Data.gui.byId.get(rpGuiKey6) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            if (v07 == null) {
+                                throw "Castle - GUI : there is no float value for " + rpGuiKey6;
+                            }
+                            var var1359: Float;
+                            var1359 = cast(v07, Float) * 0.01;
+                            var padding = var1359 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), __anon_36649);
+                            var v08: Null<Float>;
+                            var rpGuiKey7 = "op_paddingLeftMain";
+                            v08 = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            if (v08 == null) {
+                                throw "Castle - GUI : there is no float value for " + rpGuiKey7;
+                            }
+                            var var1389: Float;
+                            var1389 = cast(v08, Float) * 0.01;
+                            var padding = var1389 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), __anon_36650);
+                            var v09: Null<Float>;
+                            var rpGuiKey8 = "op_paddingLeftMain";
+                            v09 = (cast Data.gui.byId.get(rpGuiKey8) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            if (v09 == null) {
+                                throw "Castle - GUI : there is no float value for " + rpGuiKey8;
+                            }
+                            var var1419: Float;
+                            var1419 = cast(v09, Float) * 0.01;
+                            var padding = var1419 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), __anon_36651);
+                            var v010: Null<Float>;
+                            var rpGuiKey9 = "op_paddingLeftMain";
+                            v010 = (cast Data.gui.byId.get(rpGuiKey9) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            if (v010 == null) {
+                                throw "Castle - GUI : there is no float value for " + rpGuiKey9;
+                            }
+                            var var1449: Float;
+                            var1449 = cast(v010, Float) * 0.01;
+                            var padding = var1449 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                     }
-                    var45 = this.user.br_numGot();
-                    if (var45 >= 3) {
+                    if (this.user.br_numGot() >= 3) {
                         var var1462: String;
                         var1462 = GetText.inlineL113(Lang.t, "Désactiver les Modificateurs", null);
                         var cgDataAffixesDisabled: Bool;
-                        cgDataAffixesDisabled = this.cgData.affixesDisabled;
+                        var desc:String = null;                     cgDataAffixesDisabled = this.cgData.affixesDisabled;
                         var var1466: ((Bool) -> Bool);
                         var1466 = function(b: Bool): Bool {
-        this.cgData.affixesDisabled = b;
-        return b;
-    };
+                            this.cgData.affixesDisabled = b;
+                            return b;
+                        };
                         var var1467: ((Bool) -> Void);
                         var1467 = var1466;
-                        this.createToggleWidget(var1462, null, cgDataAffixesDisabled, var1467);
+                        this.createToggleWidget(var1462, desc, cgDataAffixesDisabled, var1467);
                         var var1473: String;
                         var1473 = GetText.inlineL113(Lang.t, "Désactiver Protection Anti-OneShot", null);
                         var cgDataOneShotProtectionDisabled: Bool;
-                        cgDataOneShotProtectionDisabled = this.cgData.oneShotProtectionDisabled;
+                        var desc:String = null;                     cgDataOneShotProtectionDisabled = this.cgData.oneShotProtectionDisabled;
                         var var1477: ((Bool) -> Bool);
                         var1477 = function(b: Bool): Bool {
-        this.cgData.oneShotProtectionDisabled = b;
-        return b;
-    };
+                            this.cgData.oneShotProtectionDisabled = b;
+                            return b;
+                        };
                         var var1478: ((Bool) -> Void);
                         var1478 = var1477;
-                        this.createToggleWidget(var1473, null, cgDataOneShotProtectionDisabled, var1478);
+                        this.createToggleWidget(var1473, desc, cgDataOneShotProtectionDisabled, var1478);
                         var var1484: String;
                         var1484 = GetText.inlineL113(Lang.t, "Désactiver Mutations", null);
                         var cgDataPerkDisabled: Bool;
-                        cgDataPerkDisabled = this.cgData.perkDisabled;
+                        var desc:String = null;                     cgDataPerkDisabled = this.cgData.perkDisabled;
                         var var1488: ((Bool) -> Bool);
                         var1488 = function(b: Bool): Bool {
-        this.cgData.perkDisabled = b;
-        return b;
-    };
+                            this.cgData.perkDisabled = b;
+                            return b;
+                        };
                         var var1489: ((Bool) -> Void);
                         var1489 = var1488;
-                        this.createToggleWidget(var1484, null, cgDataPerkDisabled, var1489);
+                        this.createToggleWidget(var1484, desc, cgDataPerkDisabled, var1489);
                     } else {
-                        cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(2) }), __anon_36655);
-                        var v011: Null<Float>;
-                        v011 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                        if (v011 == null) {
-                            throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
-                        }
-                        var var1513: Float;
-                        var1513 = cast(v011, Float) * 0.01;
-                        var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        if (var45 > 0) {
-                            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var45 = hxd.Window.getInstance().get_width();
-                        }
-                        cgw.set_paddingLeft(Std.int(var1513 * var45 * 1.5));
-                        cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(2) }), __anon_36656);
-                        var v012: Null<Float>;
-                        v012 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                        if (v012 == null) {
-                            throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
-                        }
-                        var var1543: Float;
-                        var1543 = cast(v012, Float) * 0.01;
-                        var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        if (var45 > 0) {
-                            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var45 = hxd.Window.getInstance().get_width();
-                        }
-                        cgw.set_paddingLeft(Std.int(var1543 * var45 * 1.5));
-                        cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(2) }), __anon_36657);
-                        var v013: Null<Float>;
-                        v013 = (cast Data.gui.byId.get("op_paddingLeftMain") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-                        if (v013 == null) {
-                            throw "Castle - GUI : there is no float value for " + "op_paddingLeftMain";
-                        }
-                        var var1573: Float;
-                        var1573 = cast(v013, Float) * 0.01;
-                        var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        if (var45 > 0) {
-                            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-                        } else {
-                            var45 = hxd.Window.getInstance().get_width();
-                        }
-                        cgw.set_paddingLeft(Std.int(var1573 * var45 * 1.5));
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(2) }), __anon_36655);
+                            var v011: Null<Float>;
+                            var rpGuiKey10 = "op_paddingLeftMain";
+                            v011 = (cast Data.gui.byId.get(rpGuiKey10) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            if (v011 == null) {
+                                throw "Castle - GUI : there is no float value for " + rpGuiKey10;
+                            }
+                            var var1513: Float;
+                            var1513 = cast(v011, Float) * 0.01;
+                            var padding = var1513 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(2) }), __anon_36656);
+                            var v012: Null<Float>;
+                            var rpGuiKey11 = "op_paddingLeftMain";
+                            v012 = (cast Data.gui.byId.get(rpGuiKey11) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            if (v012 == null) {
+                                throw "Castle - GUI : there is no float value for " + rpGuiKey11;
+                            }
+                            var var1543: Float;
+                            var1543 = cast(v012, Float) * 0.01;
+                            var padding = var1543 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(2) }), __anon_36657);
+                            var v013: Null<Float>;
+                            var rpGuiKey12 = "op_paddingLeftMain";
+                            v013 = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+                            if (v013 == null) {
+                                throw "Castle - GUI : there is no float value for " + rpGuiKey12;
+                            }
+                            var var1573: Float;
+                            var1573 = cast(v013, Float) * 0.01;
+                            var padding = var1573 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
                     }
                     this.createSimpleText(null, GetText.inlineL113(Lang.t, "Modificateurs de l'Infection", null));
                     var get16: String;
@@ -1562,9 +1374,9 @@ class CustomGame extends Process {
                     cgDataHasInfectionForEasyDifficulties = this.cgData.hasInfectionForEasyDifficulties;
                     var var1601: ((Bool) -> Bool);
                     var1601 = function(b: Bool): Bool {
-        this.cgData.hasInfectionForEasyDifficulties = b;
-        return b;
-    };
+                        this.cgData.hasInfectionForEasyDifficulties = b;
+                        return b;
+                    };
                     var var1602: ((Bool) -> Void);
                     var1602 = var1601;
                     this.createToggleWidget(get16, var1598, cgDataHasInfectionForEasyDifficulties, var1602);
@@ -1573,52 +1385,39 @@ class CustomGame extends Process {
                     var var1613: String;
                     var1613 = GetText.inlineL113(Lang.t, "This only impacts \"Hell\" difficulty.", null);
                     var cgDataHasInfection: Bool;
-                    cgDataHasInfection = this.cgData.hasInfection;
+                    cgDataHasInfection = !this.cgData.hasInfection;
                     var var1617: ((Bool) -> Bool);
                     var1617 = function(b: Bool): Bool {
-        this.cgData.hasInfection = !b;
-        return !b;
-    };
+                        var value = !b; this.cgData.hasInfection = value;
+                        return value;
+                    };
                     var var1618: ((Bool) -> Void);
                     var1618 = var1617;
-                    this.createToggleWidget(get17, var1613, !cgDataHasInfection, var1618).disableAchievement();
+                    this.createToggleWidget(get17, var1613, cgDataHasInfection, var1618).disableAchievement();
                     var get18: String;
                     get18 = Lang.t.get("La potion ne soigne plus l'infection", null);
                     var cgDataPotionHealInfectionDisabled: Bool;
-                    cgDataPotionHealInfectionDisabled = this.cgData.potionHealInfectionDisabled;
+                    var desc:String = null;                 cgDataPotionHealInfectionDisabled = this.cgData.potionHealInfectionDisabled;
                     var var1628: ((Bool) -> Bool);
                     var1628 = function(b: Bool): Bool {
-        this.cgData.potionHealInfectionDisabled = b;
-        return b;
-    };
+                        this.cgData.potionHealInfectionDisabled = b;
+                        return b;
+                    };
                     var var1629: ((Bool) -> Void);
                     var1629 = var1628;
-                    this.createToggleWidget(get18, null, cgDataPotionHealInfectionDisabled, var1629).disableAchievement();
+                    this.createToggleWidget(get18, desc, cgDataPotionHealInfectionDisabled, var1629).disableAchievement();
                     var get19: String;
                     get19 = Lang.t.get("Pourcentage de chances que la nourriture soit infecté", null);
                     var cgDataPrctOfInfectedFood: Float;
                     cgDataPrctOfInfectedFood = this.cgData.prctOfInfectedFood;
-                    var cgDataPrctOfInfectedFood2: Float;
-                    cgDataPrctOfInfectedFood2 = this.cgData.prctOfInfectedFood;
-                    var45 = Std.int(cgDataPrctOfInfectedFood) * 100;
-                    var var1645: ((Int) -> Float);
-                    var1645 = function(v: Int): Float {
-        var arg0CgData: CustomGameData = this.cgData;
-        var var3: Float = (v == -1 ? v : v / 100.0);
-        arg0CgData.prctOfInfectedFood = var3;
-        return var3;
-    };
-                    var var1646: ((Int) -> Void);
-                    var1646 = var1645;
-                    this.createSliderWidget(get19, null, cgDataPrctOfInfectedFood2 >= 0.0, var45, 0, 100, 5, var1646).disableAchievement();
+                    this.createSliderWidget(get19,null,this.cgData.prctOfInfectedFood>=0,Std.int(cgDataPrctOfInfectedFood)*100,0,100,5,function(v: Int): Float {
+                        return this.cgData.prctOfInfectedFood = (v == -1 ? v : v / 100.0);
+                    }).disableAchievement();
                     this.createSimpleText(null, GetText.inlineL113(Lang.t, "Modificateurs de Gameplay", null));
                     var allGP: Array<String>;
-                    allGP = cast Type.getEnumConstructs(GameplayMod);
+                    allGP = Type.getEnumConstructs(GameplayMod);
                     for (gp in allGP) {
-                        var createEnum2: Dynamic;
-                        createEnum2 = Type.createEnum(GameplayMod, gp, null);
-                        var e: GameplayMod;
-                        e = createEnum2;
+                        var e:GameplayMod=Type.createEnum(GameplayMod,gp,null);
                         var gpCanBeUsedInCustom2: Bool;
                         gpCanBeUsedInCustom2 = CustomGameData.gpCanBeUsedInCustom(e);
                         if (!gpCanBeUsedInCustom2) {
@@ -1626,9 +1425,7 @@ class CustomGame extends Process {
                         }
                         var gPModeDesc: String;
                         gPModeDesc = Lang.getGPModeDesc(e);
-                        var cgData5: CustomGameData;
-                        cgData5 = this.cgData;
-                        this.createToggleWidget(gPModeDesc, null, this.cgData.gpIsEnabled(e), (__lam0: Bool) -> __anon_36662(__ClosureCtx_23816.Ctx(this, e), __lam0)).disableAchievement();
+                        this.createToggleWidget(gPModeDesc,null,this.cgData.gpIsEnabled(e),function(b:Bool):Void { if(b) this.cgData.enableGP(e); else this.cgData.disableGP(e); }).disableAchievement();
                     }
                 } else {
                     if (this.curPage == CGPage.CGBindings) {
@@ -1637,112 +1434,74 @@ class CustomGame extends Process {
                         var get20: String;
                         get20 = Lang.t.get("Use alternate binding profile || Alt binding custom", null);
                         var cgDataUseCustomBindings: Bool;
-                        cgDataUseCustomBindings = this.cgData.useCustomBindings;
+                        var desc:String = null;                     cgDataUseCustomBindings = this.cgData.useCustomBindings;
                         var var1712: ((Bool) -> Bool);
                         var1712 = function(b: Bool): Bool {
-        this.cgData.useCustomBindings = b;
-        return b;
-    };
+                            this.cgData.useCustomBindings = b;
+                            return b;
+                        };
                         var var1713: ((Bool) -> Void);
                         var1713 = var1712;
-                        this.createToggleWidget(get20, null, cgDataUseCustomBindings, var1713).disableAchievement();
+                        this.createToggleWidget(get20, desc, cgDataUseCustomBindings, var1713).disableAchievement();
                         var get21: String;
                         get21 = Lang.t.get("Manette", null);
-                        var var1721: (Void -> Void) = ((() -> new Options(null, OptionsSection.S_Gamepad, true)) == null ? null : () -> new Options(null, OptionsSection.S_Gamepad, true));
-                        this.createButtonWidget(get21, null, var1721);
+                        var desc:String = null;                     var var1721: (Void -> Void) = ((() -> new Options(null, OptionsSection.S_Gamepad, true)) == null ? null : () -> new Options(null, OptionsSection.S_Gamepad, true));
+                        this.createButtonWidget(get21, desc, var1721);
                         var var1727: String;
                         var1727 = GetText.inlineL113(Lang.t, "Clavier - Souris", null);
-                        var var1730: (Void -> Void) = ((() -> new Options(null, OptionsSection.S_Keyboard, true)) == null ? null : () -> new Options(null, OptionsSection.S_Keyboard, true));
-                        this.createButtonWidget(var1727, null, var1730);
+                        var desc:String = null;                     var var1730: (Void -> Void) = ((() -> new Options(null, OptionsSection.S_Keyboard, true)) == null ? null : () -> new Options(null, OptionsSection.S_Keyboard, true));
+                        this.createButtonWidget(var1727, desc, var1730);
                     }
                 }
             }
         }
         this.setAchievWarning();
-        var var1734: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(9);
-        var var81: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = cast {};
-        var81.acts = [11, 13];
-        var var1753: String = (this.waitingForSeed ? Lang.t.get("Choisir", null) : Lang.t.get("Modifier", null));
-        var81.label = var1753;
-        var81.cond = function(): Bool {
-        if (!this.waitingForSeed) {
-            if (this.widgets[this.curWidgetId] != null) {
-                if (this.widgets[this.curWidgetId].isSlider) {
-                    return this.widgets[this.curWidgetId].isEnable;
+        super.createControlLabel([
+        cast { acts: [11, 13], label: (this.waitingForSeed ? Lang.t.get("Choisir", null) : Lang.t.get("Modifier", null)),
+            cond: function(): Bool {
+                if (!this.waitingForSeed) {
+                    if (this.widgets[this.curWidgetId] != null) {
+                        if (this.widgets[this.curWidgetId].isSlider) {
+                            return this.widgets[this.curWidgetId].isEnable;
+                        }
+                    }
                 }
+                return false;
             }
-        }
-        return false;
-    };
-        var1734[0] = cast var81;
-        var1734[1] = cast { acts: [10, 12], label: Lang.t.get("Modifier", null), cond: () -> this.waitingForSeed };
-        var var1781: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = cast {};
-        var1781.acts = [22];
-        var var1797: String;
-        if (this.curPage == CGPage.CGPresets) {
-            var1797 = Lang.t.get("Alternate binding profile || Alt binding label", null);
-        } else {
-            if (this.curPage == CGPage.CGItems) {
-                var1797 = Lang.t.get("Présélection", null);
-            } else {
-                if (this.curPage == CGPage.CGDetails) {
-                    var1797 = Lang.t.get("Équipement", null);
-                } else {
-                    var1797 = Lang.t.get("Options avancées", null);
+        },
+        cast { acts: [10, 12], label: Lang.t.get("Modifier", null), cond: () -> this.waitingForSeed },
+        cast { acts: [22], label: (this.curPage==CGPage.CGPresets ? Lang.t.get("Alternate binding profile || Alt binding label", null) : this.curPage==CGPage.CGItems ? Lang.t.get("Présélection", null) : this.curPage==CGPage.CGDetails ? Lang.t.get("Équipement", null) : Lang.t.get("Options avancées", null)),
+            cond: () -> !this.waitingForSeed && this.curPage != CGPage.CGMain
+        },
+        cast { acts: [23], label: (this.curPage==CGPage.CGPresets ? Lang.t.get("Équipement", null) : this.curPage==CGPage.CGItems ? Lang.t.get("Options avancées", null) : this.curPage==CGPage.CGDetails ? Lang.t.get("Alternate binding profile || Alt binding label 2", null) : Lang.t.get("Présélection", null)),
+            cond: () -> !this.waitingForSeed && this.curPage != CGPage.CGMain
+        },
+        cast { acts: [14], label: Lang.t.get("Activer", null), cond: () -> !this.waitingForSeed && this.curPage != CGPage.CGMain },
+        cast { acts: [14], label: Lang.t.get("Valider", null), cond: () -> this.curPage == CGPage.CGMain },
+        cast { acts: [20], label: (this.curPage == CGPage.CGPresets ? Lang.t.get("Enregistrer", null) : Lang.t.get("Modifier", null)),
+            cond: function(): Bool {
+                if (!this.waitingForSeed) {
+                    if (this.widgets[this.curWidgetId] != null) {
+                        if (this.widgets[this.curWidgetId].isEnable) {
+                            return this.widgets[this.curWidgetId].hasAlt;
+                        }
+                    }
                 }
+                return false;
             }
-        }
-        var1781.label = var1797;
-        var1781.cond = () -> !this.waitingForSeed && this.curPage != CGPage.CGMain;
-        var1734[2] = cast var1781;
-        var var1817: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = cast {};
-        var1817.acts = [23];
-        var var1833: String;
-        if (this.curPage == CGPage.CGPresets) {
-            var1833 = Lang.t.get("Équipement", null);
-        } else {
-            if (this.curPage == CGPage.CGItems) {
-                var1833 = Lang.t.get("Options avancées", null);
-            } else {
-                if (this.curPage == CGPage.CGDetails) {
-                    var1833 = Lang.t.get("Alternate binding profile || Alt binding label 2", null);
-                } else {
-                    var1833 = Lang.t.get("Présélection", null);
+        },
+        cast { acts: [21], label: Lang.t.get("Renommer", null), cond: function(): Bool {
+                if (this.curPage == CGPage.CGPresets && !this.waitingForSeed) {
+                    if (this.widgets[this.curWidgetId] != null) {
+                        if (this.widgets[this.curWidgetId].isEnable) {
+                            return this.widgets[this.curWidgetId].hasAlt;
+                        }
+                    }
                 }
-            }
-        }
-        var1817.label = var1833;
-        var1817.cond = () -> !this.waitingForSeed && this.curPage != CGPage.CGMain;
-        var1734[3] = cast var1817;
-        var1734[4] = cast { acts: [14], label: Lang.t.get("Activer", null), cond: () -> !this.waitingForSeed && this.curPage != CGPage.CGMain };
-        var1734[5] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: () -> this.curPage == CGPage.CGMain };
-        var var1889: { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; } = cast {};
-        var1889.acts = [20];
-        var var1905: String = (this.curPage == CGPage.CGPresets ? Lang.t.get("Enregistrer", null) : Lang.t.get("Modifier", null));
-        var1889.label = var1905;
-        var1889.cond = function(): Bool {
-        if (!this.waitingForSeed) {
-            if (this.widgets[this.curWidgetId] != null) {
-                if (this.widgets[this.curWidgetId].isEnable) {
-                    return this.widgets[this.curWidgetId].hasAlt;
-                }
-            }
-        }
-        return false;
-    };
-        var1734[6] = cast var1889;
-        var1734[7] = cast { acts: [21], label: Lang.t.get("Renommer", null), cond: function(): Bool {
-        if (this.curPage == CGPage.CGPresets && !this.waitingForSeed) {
-            if (this.widgets[this.curWidgetId] != null) {
-                if (this.widgets[this.curWidgetId].isEnable) {
-                    return this.widgets[this.curWidgetId].hasAlt;
-                }
-            }
-        }
-        return false;
-    } };
-        var1734[8] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var1734));
+                return false;
+            } },
+        cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) },
+        ]);
     }
 
     public function cacheCustomPresetName(slot: Int): Void {
@@ -1960,15 +1719,15 @@ class CustomGame extends Process {
     }
 
     public function createCustomSlider(str: String, tiles: Array<h2d.Tile>, isEnable: Bool, value: Int, userMetaValue: Int, onUpdateValue: ((Int) -> Void)): Pkg_ui_CustomGame_CGWidget {
-        var var9: Int = (value == -1 && userMetaValue != -1 ? userMetaValue : value);
-        value = var9;
+        value = (value == -1 && userMetaValue != -1 ? userMetaValue : value);
         tiles.unshift(Assets.gameElements.getTile("forbidden"));
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
         cgw.isSlider = true;
         cgw.set_verticalAlign(h2d.FlowAlign.Middle);
         cgw.set_minHeight(Std.int(this.get_pixelScale() * 24.0));
         this.widgets.push(cgw);
-        var hSprite: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"));
+        var zzSmooth4: Null<Bool> = null;
+        var hSprite: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"), 0);
         if (cgw != null) {
             cgw.addChild(hSprite);
         }
@@ -1977,7 +1736,6 @@ class CustomGame extends Process {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        var zzSmooth4: Null<Bool> = null;
         if (zzSmooth4 != null) {
             hSprite.smooth = zzSmooth4;
         }
@@ -1997,14 +1755,15 @@ class CustomGame extends Process {
         cgw.addSpacing(Std.int(this.get_pixelScale() * 20.0));
         var var47: Null<Float> = 0.5;
         var var48: Null<Float> = 0.5;
+        var zzSmooth5: Null<Bool> = null;
+        var zzParent1: h2d.Object<Dynamic> = null;
         if (var48 == null) {
             var48 = 0.0;
         }
         if (var47 == null) {
             var47 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight");
-        var zzParent1: h2d.Object<Dynamic> = null;
+        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite2);
         }
@@ -2013,7 +1772,6 @@ class CustomGame extends Process {
         pivot5.centerFactorY = cast(var48, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        var zzSmooth5: Null<Bool> = null;
         if (zzSmooth5 != null) {
             hSprite2.smooth = zzSmooth5;
         }
@@ -2028,14 +1786,15 @@ class CustomGame extends Process {
         leftArrow.set_visible(false);
         var var148: Null<Float> = 0.5;
         var var55: Null<Float> = 0.5;
+        var zzSmooth6: Null<Bool> = null;
+        var zzParent2: h2d.Object<Dynamic> = null;
         if (var55 == null) {
             var55 = 0.0;
         }
         if (var148 == null) {
             var148 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowLight");
-        var zzParent2: h2d.Object<Dynamic> = null;
+        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
         if (zzParent2 != null) {
             zzParent2.addChild(hSprite3);
         }
@@ -2044,7 +1803,6 @@ class CustomGame extends Process {
         pivot6.centerFactorY = cast(var55, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        var zzSmooth6: Null<Bool> = null;
         if (zzSmooth6 != null) {
             hSprite3.smooth = zzSmooth6;
         }
@@ -2059,46 +1817,58 @@ class CustomGame extends Process {
         iconFlow.addChild(rightArrow);
         iconFlow.getProperties(rightArrow).set_isAbsolute(true);
         rightArrow.set_visible(false);
-        var curNum: Array<Int> = [value];
+        var curNum: Int = value;
         var nums: Array<h2d.Bitmap> = ([] : Array<h2d.Bitmap>);
         iconFlow.set_visible(isEnable);
         text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
-        var tilesLength: Int = tiles.length;
-        for (i in 0...tilesLength) {
-            var bitmap: h2d.Bitmap;
-            bitmap = new h2d.Bitmap(tiles[i], iconFlow);
-            var pixelScale4: Float;
-            pixelScale4 = this.get_pixelScale();
+        for (i in 0...tiles.length) {
+            var bitmap: h2d.Bitmap = new h2d.Bitmap(tiles[i], iconFlow);
+            var pixelScale4: Float = this.get_pixelScale();
             bitmap.posChanged = true;
             bitmap.scaleX = pixelScale4;
             bitmap.posChanged = true;
             bitmap.scaleY = pixelScale4;
             nums.push(bitmap);
-            var tile2: h2d.Tile;
-            tile2 = bitmap.tile;
-            var tileWidth: Float;
-            tileWidth = bitmap.tile.width;
-            var tile3: h2d.Tile;
-            tile3 = bitmap.tile;
-            var inter: h2d.Interactive;
-            inter = new h2d.Interactive(tileWidth, bitmap.tile.height, bitmap, null);
-            inter.onClick = (__lam0: hxd.Event) -> __anon_36698(__ClosureCtx_23835.Ctx(userMetaValue, onUpdateValue, cgw, curNum, nums, bitmap, this), __lam0);
+            var inter: h2d.Interactive = new h2d.Interactive(bitmap.tile.width, bitmap.tile.height, bitmap, null);
+            inter.onClick = function(rtLiftedArg0: hxd.Event): Void {
+                var controller2: tool.Controller.ControllerAccess = this.controller;
+                if (controller2.parent.exclusiveId != controller2.id) {
+                    return;
+                }
+                var indexOf2: Int = nums.indexOf(bitmap, null);
+                if (userMetaValue >= indexOf2 && !this.waitingForSeed) {
+                    var indexOf3: Int = nums.indexOf(bitmap, null);
+                    curNum = indexOf3;
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    for (i in 0...nums.length) {
+                        if (i == 0) {
+                            nums[i].alpha = (curNum == 0 ? 1.0 : 0.25);
+                        } else {
+                            nums[i].alpha = (curNum >= i ? 1.0 : 0.25);
+                        }
+                    }
+                    onUpdateValue(curNum);
+                    var indexOf4: Int = this.widgets.indexOf(cgw, null);
+                    this.select(indexOf4);
+                    return;
+                }
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            };
             if (i == 0) {
                 iconFlow.addSpacing(Std.int(this.get_pixelScale() * 10.0));
             }
         }
         iconFlow.reflow();
-        var numsLength: Int = nums.length;
         var statusIconPivot: SpritePivot;
-        for (i in 0...numsLength) {
+        for (i in 0...nums.length) {
             if (i == 0) {
-                nums[i].alpha = (curNum[0] == 0 ? 1.0 : 0.15);
+                nums[i].alpha = (curNum == 0 ? 1.0 : 0.15);
             } else {
-                nums[i].alpha = (curNum[0] >= i ? 1.0 : 0.25);
+                nums[i].alpha = i <= curNum ? 1.0 : 0.25;
             }
             if (userMetaValue < i && i > 0) {
-                var statusIcon: HSprite;
-                statusIcon = new HSprite(Assets.ui, "locked");
+                var zzSmooth7: Null<Bool> = null;
+                var statusIcon: HSprite = new HSprite(Assets.ui, "locked", 0);
                 if (iconFlow != null) {
                     iconFlow.addChild(statusIcon);
                 }
@@ -2107,21 +1877,17 @@ class CustomGame extends Process {
                 statusIconPivot.centerFactorY = 0.0;
                 statusIconPivot.usingFactor = true;
                 statusIconPivot.isUndefined = false;
-                var zzSmooth7: Null<Bool> = null;
                 if (zzSmooth7 != null) {
                     statusIcon.smooth = zzSmooth7;
                 }
-                var pixelScale5: Float;
-                pixelScale5 = this.get_pixelScale();
+                var pixelScale5: Float = this.get_pixelScale();
                 statusIcon.posChanged = true;
                 statusIcon.scaleX = pixelScale5;
                 statusIcon.posChanged = true;
                 statusIcon.scaleY = pixelScale5;
                 iconFlow.getProperties(statusIcon).set_isAbsolute(true);
-                var x2: Float;
-                x2 = nums[i].x;
-                var y2: Float;
-                y2 = nums[i].y;
+                var x2: Float = nums[i].x;
+                var y2: Float = nums[i].y;
                 statusIcon.posChanged = true;
                 statusIcon.x = x2;
                 statusIcon.posChanged = true;
@@ -2141,146 +1907,110 @@ class CustomGame extends Process {
         var var88: FrameData;
         var lastPage2: Int;
         var frameData2: FrameData;
-        var var3: String = (cgw.isEnable ? "checkOn" : "checkOff");
-                bmp.set(null, var3);
+        {
+            var rpLib: libs.heaps.slib.AnimManager.SpriteLib = null;
+            var var3: String = (cgw.isEnable ? "checkOn" : "checkOff");
+            var rpFrame = 0;
+            if (rpLib != null) {
+                if (rpLib.pages == null || rpLib.pages.length == 0) {
+                    throw "sprite sheet has no backing texture, please generate one";
+                }
+                if (var3 == null) {
+                    bmp.groupName = null;
+                    bmp.group = null;
+                    bmp.frameData = null;
+                }
+                if (bmp.allocated && bmp.lib != null) {
+                    bmp.lib.removeChild(bmp);
+                }
+                bmp.lib = rpLib;
+                if (bmp.allocated) {
+                    bmp.lib.addChild(bmp);
+                }
+                if (bmp.pivot.isUndefined) {
+                    var rpDefY = bmp.lib.defaultCenterY;
+                    var pivot2: libs.heaps.slib.SpritePivot;
+                    pivot2 = bmp.pivot;
+                    pivot2.centerFactorX = bmp.lib.defaultCenterX;
+                    pivot2.centerFactorY = rpDefY;
+                    pivot2.usingFactor = true;
+                    pivot2.isUndefined = false;
+                }
+            }
+            if (var3 != null && var3 != bmp.groupName) {
+                bmp.groupName = var3;
+            }
+            if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null) {
+
+                var lib3: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
+                var groupName2: String = bmp.groupName;
+                var var54: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                bmp.group = var54;
+                var lib2: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
+                var groupName3: String = bmp.groupName;
+                var var56: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                bmp.frameData = (var56 == null ? null : var56.frames[rpFrame]);
+                if (bmp.frameData == null) {
+                    throw 'Unknown frame: ${bmp.groupName}($rpFrame)';
+                }
+                if (bmp.rawTile == null) {
+                    bmp.rawTile = bmp.lib.pages[bmp.frameData.page].clone();
+                } else {
+                    bmp.rawTile.setTexture(bmp.lib.pages[bmp.frameData.page].innerTex);
+                }
+                if (bmp.lastPage != bmp.frameData.page && bmp.onPageChange != null) {
+                    bmp.onPageChange();
+                }
+                bmp.lastPage = bmp.frameData.page;
+                bmp.setFrame(rpFrame);
+            } else {
+                bmp.setEmptyTexture();
+            }
+        }
         iconFlow.set_visible(cgw.isEnable);
         var visible: Bool = rightArrow.set_visible(cgw.isEnable);
         leftArrow.set_visible(visible);
         if (!cgw.isEnable) {
             onUpdateValue(-1);
         } else {
-            onUpdateValue(curNum[0]);
+            onUpdateValue(curNum);
         }
         text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
         this.updatePreset();
         return;
     };
         cgw.onUpdate = () -> {
-        var var77: Int;
-        var var85: Bool;
-        var var89: Int;
-        var var19: Bool;
-        var var101: Int;
-        var var21: Bool;
-        var var111: Bool;
-        var var131: Bool;
-        var var140: Int;
-        var var147: Array<Int>;
-        var var216: Int;
         var statusIconPivot: Bool;
-        var var230: Int;
-        var var239: Bool;
-        var var243: Int;
-        var var36: Bool;
-        var var253: Bool;
-        var var273: Bool;
-        var var283: Int;
-        var var291: Int;
-        var var309: Array<Int>;
         var controller2: tool.Controller.ControllerAccess = this.controller;
-        if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-            var parent2: tool.Controller = controller2.parent;
-            if (!parent2.padIsPressed(parent2.get_bindings().padA[11]) && !parent2.padIsPressed(parent2.get_bindings().padB[11]) && !parent2.padIsPressed(parent2.get_bindings().padC[11])) {
-                var77 = parent2.get_bindings().primary[11];
-                if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var77 >= 0) {
-                    var85 = hxd.Key.isPressed(var77);
-                } else {
-                    var85 = false;
-                }
-                if (!var85) {
-                    var89 = parent2.get_bindings().secondary[11];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var89 >= 0) {
-                        var19 = hxd.Key.isPressed(var89);
-                    } else {
-                        var19 = false;
-                    }
-                } else {
-                    var19 = true;
-                }
-                if (!var19) {
-                    var101 = parent2.get_bindings().third[11];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var101 >= 0) {
-                        var21 = hxd.Key.isPressed(var101);
-                    } else {
-                        var21 = false;
-                    }
-                    var111 = var21;
-                } else {
-                    var111 = true;
-                }
-            } else {
-                var111 = true;
-            }
-            var131 = var111 || parent2.padIsPressed(parent2.defaultInputsForDir(11)[0]) || parent2.padIsPressed(parent2.defaultInputsForDir(11)[1]);
-        } else {
-            var131 = false;
-        }
+        var var131: Bool = controller2.isPressedDir(11);
         if (var131) {
             if (!cgw.isEnable) {
                 cgw.set_isEnable(true);
             } else {
-                var140 = curNum[0];
+                var var140: Int = curNum;
                 if (var140 > 0) {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                    var147 = curNum;
-                    var147[0]--;
+                    curNum--;
                 } else {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 }
             }
-            onUpdateValue(curNum[0]);
+            onUpdateValue(curNum);
             var indexOf2: Int = this.widgets.indexOf(cgw, null);
             this.select(indexOf2);
         }
         var controller3: tool.Controller.ControllerAccess = this.controller;
-        if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-            var parent3: tool.Controller = controller3.parent;
-            if (!parent3.padIsPressed(parent3.get_bindings().padA[13]) && !parent3.padIsPressed(parent3.get_bindings().padB[13]) && !parent3.padIsPressed(parent3.get_bindings().padC[13])) {
-                var216 = parent3.get_bindings().primary[13];
-                if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var216 >= 0) {
-                    statusIconPivot = hxd.Key.isPressed(var216);
-                } else {
-                    statusIconPivot = false;
-                }
-                if (!statusIconPivot) {
-                    var230 = parent3.get_bindings().secondary[13];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var230 >= 0) {
-                        var239 = hxd.Key.isPressed(var230);
-                    } else {
-                        var239 = false;
-                    }
-                } else {
-                    var239 = true;
-                }
-                if (!var239) {
-                    var243 = parent3.get_bindings().third[13];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var243 >= 0) {
-                        var36 = hxd.Key.isPressed(var243);
-                    } else {
-                        var36 = false;
-                    }
-                    var253 = var36;
-                } else {
-                    var253 = true;
-                }
-            } else {
-                var253 = true;
-            }
-            var273 = var253 || parent3.padIsPressed(parent3.defaultInputsForDir(13)[0]) || parent3.padIsPressed(parent3.defaultInputsForDir(13)[1]);
-        } else {
-            var273 = false;
-        }
+        var var273: Bool = controller3.isPressedDir(13);
         if (var273) {
             if (!cgw.isEnable) {
                 cgw.set_isEnable(true);
             } else {
-                var283 = curNum[0];
+                var var283: Int = curNum;
                 if (var283 < userMetaValue) {
-                    var291 = curNum[0];
+                    var var291: Int = curNum;
                     if (nums.length - 1 >= var291) {
                         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                        var309 = curNum;
-                        var309[0]++;
+                        curNum++;
                     } else {
                         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     }
@@ -2288,16 +2018,15 @@ class CustomGame extends Process {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_error2.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 }
             }
-            onUpdateValue(curNum[0]);
+            onUpdateValue(curNum);
             var indexOf3: Int = this.widgets.indexOf(cgw, null);
             this.select(indexOf3);
         }
-        var length2: Int = nums.length;
-        for (i in 0...length2) {
+        for (i in 0...nums.length) {
             if (i == 0) {
-                nums[i].alpha = (curNum[0] == 0 ? 1.0 : 0.15);
+                nums[i].alpha = (curNum == 0 ? 1.0 : 0.15);
             } else {
-                nums[i].alpha = (curNum[0] >= i ? 1.0 : 0.25);
+                nums[i].alpha = (curNum >= i ? 1.0 : 0.25);
             }
         }
         var var371: Int = Std.int(this.get_pixelScale() * 18.0);
@@ -2327,7 +2056,9 @@ class CustomGame extends Process {
         this.select(indexOf2);
         return;
     };
-        cgw.getGlobalY = (__lam0: h2d.Object<Dynamic>) -> __anon_36702(__ClosureCtx_23843.Ctx(cgw, bmp), __lam0);
+        cgw.getGlobalY = function(rtLiftedArg0: h2d.Object<Dynamic>): Float {
+            return rtLiftedArg0.globalToLocal(cgw.localToGlobal(null)).y + bmp.y;
+        };
         return cgw;
     }
 
@@ -2477,8 +2208,9 @@ class CustomGame extends Process {
     }
 
     public function createSliderWidget(str: String, subStr: String, isEnable: Bool, value: Int, min: Int, max: Int, step: Int, onUpdateValue: ((Int) -> Void)): Pkg_ui_CustomGame_CGWidget {
-        var v: Array<Int> = [value];
+        var v: Int = value;
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, isEnable, this.mainFlow);
+        var zzSmooth10: Null<Bool> = null;
         var bmp: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"), 0, null);
         if (cgw != null) {
             cgw.addChild(bmp);
@@ -2488,7 +2220,6 @@ class CustomGame extends Process {
         bmpPivot.centerFactorY = 0.0;
         bmpPivot.usingFactor = true;
         bmpPivot.isUndefined = false;
-        var zzSmooth10: Null<Bool> = null;
         if (zzSmooth10 != null) {
             bmp.smooth = zzSmooth10;
         }
@@ -2507,17 +2238,18 @@ class CustomGame extends Process {
         subFlow.getProperties(text).minWidth = var92;
         if (subStr != null) {
             var st: Text = Assets.makeText(subStr, Text.COLORS.get("ST"), false, subFlow);
-            var var100: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
+            { var var100: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var103: Float = var100 * 0.4;
             var var104: Int = Std.int(var103);
-            subFlow.getProperties(st).minWidth = var104;
+            subFlow.getProperties(st).minWidth = var104; }
             var var42: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             if (var42 > 0) {
                 var42 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
             } else {
                 var42 = hxd.Window.getInstance().get_width();
             }
-            st.maxWidthWanted = Std.int(var42 * 0.75);
+            var rpMaxSt: Float = Std.int(var42 * 0.75);
+            st.maxWidthWanted = rpMaxSt;
             st.onResize();
         }
         cgw.addSpacing(Std.int(this.get_pixelScale() * 20.0));
@@ -2526,6 +2258,7 @@ class CustomGame extends Process {
         var var127: Null<Int> = 0;
         var var50: Null<Float> = 0.5;
         var var51: Null<Float> = 0.5;
+        var zzSmooth11: Null<Bool> = null;
         if (var51 == null) {
             var51 = 0.0;
         }
@@ -2535,7 +2268,7 @@ class CustomGame extends Process {
         if (var127 == null) {
             var127 = 0;
         }
-        var slider: HSprite = new HSprite(Assets.ui, "sliderButtonOff", var127, null);
+            var slider: HSprite = new HSprite(Assets.ui, "sliderButtonOff", var127, null);
         if (cgw != null) {
             cgw.addChild(slider);
         }
@@ -2544,7 +2277,6 @@ class CustomGame extends Process {
         sliderPivot.centerFactorY = cast(var51, Float);
         sliderPivot.usingFactor = true;
         sliderPivot.isUndefined = false;
-        var zzSmooth11: Null<Bool> = null;
         if (zzSmooth11 != null) {
             slider.smooth = zzSmooth11;
         }
@@ -2561,30 +2293,17 @@ class CustomGame extends Process {
         var valueText: Text = Assets.makeText(Lang.t.untranslated(value), null, true, cgw);
         text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
         box.set_visible(slider.set_visible(valueText.set_visible(cgw.isEnable)));
-        valueText.set_text(Std.string(v[0]));
+        valueText.set_text(Std.string(v));
         var updatePos: (Void -> Void) = () -> {
-        var var29: Int;
-        var var1: Array<Int> = v;
-        var bmpPivot: Int = v[0];
-        if (bmpPivot < min) {
-            var29 = min;
-        } else {
-            var var33: Int = v[0];
-            if (max < var33) {
-                var29 = max;
-            } else {
-                var29 = v[0];
-            }
-        }
-        var1[0] = var29;
+            v = v < min ? min : v > max ? max : v;
         if (cgw.isEnable) {
-            onUpdateValue(v[0]);
+            onUpdateValue(v);
         } else {
             onUpdateValue(-1);
         }
-        var string2: String = Std.string(v[0]);
+        var string2: String = Std.string(v);
         valueText.set_text(string2);
-        var var83: Float = box.x + (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2) * (v[0] / max);
+        var var83: Float = box.x + (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2) * (v / max);
         slider.posChanged = true;
         slider.x = var83;
         var var104: Float = box.y + (box.hei + Std.int(box.padV * box.get_pixelScale()) * 2 >> 1);
@@ -2597,7 +2316,6 @@ class CustomGame extends Process {
         var pivot3: SpritePivot;
         var lib3: SpriteLib;
         var groupName2: String;
-        var var86: LibGroup;
         var lib2: SpriteLib;
         var groupName3: String;
         var var24: LibGroup;
@@ -2606,8 +2324,66 @@ class CustomGame extends Process {
         var lastPage2: Int;
         var frameData2: FrameData;
         cgw.set_isEnable(!cgw.isEnable);
-        var var6: String = (cgw.isEnable ? "checkOn" : "checkOff");
-                bmp.set(null, var6);
+        {
+            var rpLib: libs.heaps.slib.AnimManager.SpriteLib = null;
+            var var6: String = (cgw.isEnable ? "checkOn" : "checkOff");
+            var rpFrame = 0;
+            if (rpLib != null) {
+                if (rpLib.pages == null || rpLib.pages.length == 0) {
+                    throw "sprite sheet has no backing texture, please generate one";
+                }
+                if (var6 == null) {
+                    bmp.groupName = null;
+                    bmp.group = null;
+                    bmp.frameData = null;
+                }
+                if (bmp.allocated && bmp.lib != null) {
+                    bmp.lib.removeChild(bmp);
+                }
+                bmp.lib = rpLib;
+                if (bmp.allocated) {
+                    bmp.lib.addChild(bmp);
+                }
+                if (bmp.pivot.isUndefined) {
+                    var rpDefY = bmp.lib.defaultCenterY;
+                    var pivot2: libs.heaps.slib.SpritePivot;
+                    pivot2 = bmp.pivot;
+                    pivot2.centerFactorX = bmp.lib.defaultCenterX;
+                    pivot2.centerFactorY = rpDefY;
+                    pivot2.usingFactor = true;
+                    pivot2.isUndefined = false;
+                }
+            }
+            if (var6 != null && var6 != bmp.groupName) {
+                bmp.groupName = var6;
+            }
+            if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null) {
+
+                var lib3: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
+                var groupName2: String = bmp.groupName;
+                var var54: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                bmp.group = var54;
+                var lib2: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
+                var groupName3: String = bmp.groupName;
+                var var56: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                bmp.frameData = (var56 == null ? null : var56.frames[rpFrame]);
+                if (bmp.frameData == null) {
+                    throw 'Unknown frame: ${bmp.groupName}($rpFrame)';
+                }
+                if (bmp.rawTile == null) {
+                    bmp.rawTile = bmp.lib.pages[bmp.frameData.page].clone();
+                } else {
+                    bmp.rawTile.setTexture(bmp.lib.pages[bmp.frameData.page].innerTex);
+                }
+                if (bmp.lastPage != bmp.frameData.page && bmp.onPageChange != null) {
+                    bmp.onPageChange();
+                }
+                bmp.lastPage = bmp.frameData.page;
+                bmp.setFrame(rpFrame);
+            } else {
+                bmp.setEmptyTexture();
+            }
+        }
         text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
         var visible2: Bool = valueText.set_visible(cgw.isEnable);
         var visible: Bool = slider.set_visible(visible2);
@@ -2615,7 +2391,7 @@ class CustomGame extends Process {
         cgw.reflow();
         updatePos();
         if (cgw.isEnable) {
-            onUpdateValue(v[0]);
+            onUpdateValue(v);
         } else {
             onUpdateValue(-1);
         }
@@ -2623,147 +2399,22 @@ class CustomGame extends Process {
         return;
     };
         cgw.onUpdate = () -> {
-        var parent2: tool.Controller;
-        var var78: Int;
+        var var86: LibGroup;
         var var86: Bool;
-        var var90: Int;
-        var var21: Bool;
-        var var102: Int;
-        var var23: Bool;
-        var var112: Bool;
-        var var132: Bool;
-        var var138: Bool;
-        var parent3: tool.Controller;
-        var var181: Int;
-        var var191: Bool;
-        var var195: Int;
-        var var205: Bool;
-        var var209: Int;
-        var var26: Bool;
-        var var219: Bool;
-        var parent4: tool.Controller;
-        var var399: Int;
-        var var409: Bool;
-        var var413: Int;
-        var var423: Bool;
-        var var427: Int;
-        var var437: Bool;
-        var var438: Bool;
-        var var458: Bool;
-        var var466: Bool;
-        var parent5: tool.Controller;
-        var var509: Int;
-        var var519: Bool;
-        var var523: Int;
-        var var533: Bool;
-        var var537: Int;
-        var var36: Bool;
-        var var547: Bool;
-        var var729: Int;
-        var var739: Bool;
-        var var743: Int;
-        var var753: Bool;
-        var var757: Int;
-        var var767: Bool;
-        var var768: Bool;
-        var var788: Bool;
-        var parent7: tool.Controller;
-        var var831: Int;
-        var var841: Bool;
-        var var845: Int;
-        var var854: Bool;
-        var var858: Int;
-        var var38: Bool;
-        var var868: Bool;
-        var var888: Bool;
-        var var891: Bool;
         if (!cgw.isEnable) {
             return;
         }
-        var var41: Int = v[0];
-        if (var41 < max) {
+        var var138: Bool;
+        if (v < max) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                parent2 = controller2.parent;
-                if (!parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13]) && !parent2.padIsDown(parent2.get_bindings().padC[13])) {
-                    var78 = parent2.get_bindings().primary[13];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var78 >= 0) {
-                        var86 = hxd.Key.isDown(var78);
-                    } else {
-                        var86 = false;
-                    }
-                    if (!var86) {
-                        var90 = parent2.get_bindings().secondary[13];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var90 >= 0) {
-                            var21 = hxd.Key.isDown(var90);
-                        } else {
-                            var21 = false;
-                        }
-                    } else {
-                        var21 = true;
-                    }
-                    if (!var21) {
-                        var102 = parent2.get_bindings().third[13];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var102 >= 0) {
-                            var23 = hxd.Key.isDown(var102);
-                        } else {
-                            var23 = false;
-                        }
-                        var112 = var23;
-                    } else {
-                        var112 = true;
-                    }
-                } else {
-                    var112 = true;
-                }
-                var132 = var112 || parent2.padIsDown(parent2.defaultInputsForDir(13)[0]) || parent2.padIsDown(parent2.defaultInputsForDir(13)[1]);
-            } else {
-                var132 = false;
-            }
+            var var132: Bool = controller2.isDownDir(13);
             var138 = var132 && !this.cd.fastCheck.exists(272629760);
         } else {
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-                parent3 = controller4.parent;
-                if (!parent3.padIsPressed(parent3.get_bindings().padA[13]) && !parent3.padIsPressed(parent3.get_bindings().padB[13]) && !parent3.padIsPressed(parent3.get_bindings().padC[13])) {
-                    var181 = parent3.get_bindings().primary[13];
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var181 >= 0) {
-                        var191 = hxd.Key.isPressed(var181);
-                    } else {
-                        var191 = false;
-                    }
-                    if (!var191) {
-                        var195 = parent3.get_bindings().secondary[13];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var195 >= 0) {
-                            var205 = hxd.Key.isPressed(var195);
-                        } else {
-                            var205 = false;
-                        }
-                    } else {
-                        var205 = true;
-                    }
-                    if (!var205) {
-                        var209 = parent3.get_bindings().third[13];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var209 >= 0) {
-                            var26 = hxd.Key.isPressed(var209);
-                        } else {
-                            var26 = false;
-                        }
-                        var219 = var26;
-                    } else {
-                        var219 = true;
-                    }
-                } else {
-                    var219 = true;
-                }
-                var138 = var219 || parent3.padIsPressed(parent3.defaultInputsForDir(13)[0]) || parent3.padIsPressed(parent3.defaultInputsForDir(13)[1]);
-            } else {
-                var138 = false;
-            }
+            var138 = controller4.isPressedDir(13);
         }
         if (var138) {
-            var var240: Array<Int> = v;
-            var240[0] = var240[0] + step;
+            v = v + step;
             var cd3: Cooldown = this.cd;
             var cd2: Cooldown = this.cd;
             cd3._setCd(272629760, (this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd2.baseFps, false, null);
@@ -2771,90 +2422,17 @@ class CustomGame extends Process {
             cd4._setCd(276824064, 0.3 * this.cd.baseFps, false, null);
             updatePos();
         }
-        var var352: Int = v[0];
-        if (min < var352) {
+        var var466: Bool;
+        if (v > min) {
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-                parent4 = controller5.parent;
-                if (!parent4.padIsDown(parent4.get_bindings().padA[11]) && !parent4.padIsDown(parent4.get_bindings().padB[11]) && !parent4.padIsDown(parent4.get_bindings().padC[11])) {
-                    var399 = parent4.get_bindings().primary[11];
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var399 >= 0) {
-                        var409 = hxd.Key.isDown(var399);
-                    } else {
-                        var409 = false;
-                    }
-                    if (!var409) {
-                        var413 = parent4.get_bindings().secondary[11];
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var413 >= 0) {
-                            var423 = hxd.Key.isDown(var413);
-                        } else {
-                            var423 = false;
-                        }
-                    } else {
-                        var423 = true;
-                    }
-                    if (!var423) {
-                        var427 = parent4.get_bindings().third[11];
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var427 >= 0) {
-                            var437 = hxd.Key.isDown(var427);
-                        } else {
-                            var437 = false;
-                        }
-                        var438 = var437;
-                    } else {
-                        var438 = true;
-                    }
-                } else {
-                    var438 = true;
-                }
-                var458 = var438 || parent4.padIsDown(parent4.defaultInputsForDir(11)[0]) || parent4.padIsDown(parent4.defaultInputsForDir(11)[1]);
-            } else {
-                var458 = false;
-            }
+            var var458: Bool = controller5.isDownDir(11);
             var466 = var458 && !this.cd.fastCheck.exists(272629760);
         } else {
             var controller6: tool.Controller.ControllerAccess = this.controller;
-            if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
-                parent5 = controller6.parent;
-                if (!parent5.padIsPressed(parent5.get_bindings().padA[11]) && !parent5.padIsPressed(parent5.get_bindings().padB[11]) && !parent5.padIsPressed(parent5.get_bindings().padC[11])) {
-                    var509 = parent5.get_bindings().primary[11];
-                    if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var509 >= 0) {
-                        var519 = hxd.Key.isPressed(var509);
-                    } else {
-                        var519 = false;
-                    }
-                    if (!var519) {
-                        var523 = parent5.get_bindings().secondary[11];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var523 >= 0) {
-                            var533 = hxd.Key.isPressed(var523);
-                        } else {
-                            var533 = false;
-                        }
-                    } else {
-                        var533 = true;
-                    }
-                    if (!var533) {
-                        var537 = parent5.get_bindings().third[11];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var537 >= 0) {
-                            var36 = hxd.Key.isPressed(var537);
-                        } else {
-                            var36 = false;
-                        }
-                        var547 = var36;
-                    } else {
-                        var547 = true;
-                    }
-                } else {
-                    var547 = true;
-                }
-                var466 = var547 || parent5.padIsPressed(parent5.defaultInputsForDir(11)[0]) || parent5.padIsPressed(parent5.defaultInputsForDir(11)[1]);
-            } else {
-                var466 = false;
-            }
+            var466 = controller6.isPressedDir(11);
         }
         if (var466) {
-            var var568: Array<Int> = v;
-            var568[0] = var568[0] - step;
+            v = v - step;
             var cd5: Cooldown = this.cd;
             var cd6: Cooldown = this.cd;
             cd5._setCd(272629760, (this.cd.fastCheck.exists(276824064) ? 0.06 : 0.2) * cd6.baseFps, false, null);
@@ -2863,82 +2441,11 @@ class CustomGame extends Process {
             updatePos();
         }
         var controller7: tool.Controller.ControllerAccess = this.controller;
-        if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
-            var parent6: tool.Controller = controller7.parent;
-            if (!parent6.padIsDown(parent6.get_bindings().padA[13]) && !parent6.padIsDown(parent6.get_bindings().padB[13]) && !parent6.padIsDown(parent6.get_bindings().padC[13])) {
-                var729 = parent6.get_bindings().primary[13];
-                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var729 >= 0) {
-                    var739 = hxd.Key.isDown(var729);
-                } else {
-                    var739 = false;
-                }
-                if (!var739) {
-                    var743 = parent6.get_bindings().secondary[13];
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var743 >= 0) {
-                        var753 = hxd.Key.isDown(var743);
-                    } else {
-                        var753 = false;
-                    }
-                } else {
-                    var753 = true;
-                }
-                if (!var753) {
-                    var757 = parent6.get_bindings().third[13];
-                    if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var757 >= 0) {
-                        var767 = hxd.Key.isDown(var757);
-                    } else {
-                        var767 = false;
-                    }
-                    var768 = var767;
-                } else {
-                    var768 = true;
-                }
-            } else {
-                var768 = true;
-            }
-            var788 = var768 || parent6.padIsDown(parent6.defaultInputsForDir(13)[0]) || parent6.padIsDown(parent6.defaultInputsForDir(13)[1]);
-        } else {
-            var788 = false;
-        }
+        var var788: Bool = controller7.isDownDir(13);
+        var var891: Bool;
         if (!var788) {
             var controller3: tool.Controller.ControllerAccess = this.controller;
-            if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                parent7 = controller3.parent;
-                if (!parent7.padIsDown(parent7.get_bindings().padA[11]) && !parent7.padIsDown(parent7.get_bindings().padB[11]) && !parent7.padIsDown(parent7.get_bindings().padC[11])) {
-                    var831 = parent7.get_bindings().primary[11];
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var831 >= 0) {
-                        var841 = hxd.Key.isDown(var831);
-                    } else {
-                        var841 = false;
-                    }
-                    if (!var841) {
-                        var845 = parent7.get_bindings().secondary[11];
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var845 >= 0) {
-                            var854 = hxd.Key.isDown(var845);
-                        } else {
-                            var854 = false;
-                        }
-                    } else {
-                        var854 = true;
-                    }
-                    if (!var854) {
-                        var858 = parent7.get_bindings().third[11];
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var858 >= 0) {
-                            var38 = hxd.Key.isDown(var858);
-                        } else {
-                            var38 = false;
-                        }
-                        var868 = var38;
-                    } else {
-                        var868 = true;
-                    }
-                } else {
-                    var868 = true;
-                }
-                var888 = var868 || parent7.padIsDown(parent7.defaultInputsForDir(11)[0]) || parent7.padIsDown(parent7.defaultInputsForDir(11)[1]);
-            } else {
-                var888 = false;
-            }
+            var var888: Bool = controller3.isDownDir(11);
             var891 = !var888;
         } else {
             var891 = false;
@@ -2957,10 +2464,22 @@ class CustomGame extends Process {
         }
         return;
     };
-        var mouseIsDown: Array<Dynamic> = [false];
-        inter.onMove = (__lam0: hxd.Event) -> __anon_36709(__ClosureCtx_23859.Ctx(min, max, step, v, updatePos, mouseIsDown), __lam0);
-        inter.onPush = (__lam0: hxd.Event) -> __anon_36710(__ClosureCtx_23859.Ctx(min, max, step, v, updatePos, mouseIsDown), __lam0);
-        inter.onRelease = inter.onOut = (e) -> mouseIsDown[0] = false;
+        var mouseIsDown: Bool = false;
+        inter.onMove = function(rtLiftedArg0: hxd.Event): Void {
+            var var6: Bool = mouseIsDown;
+            if (var6) {
+                var var27: Int = Std.int(rtLiftedArg0.relX / 50.0 * (max - min) / step) * step;
+                v = min + var27;
+                updatePos();
+            }
+        };
+        inter.onPush = function(rtLiftedArg0: hxd.Event): Void {
+            var var25: Int = Std.int(rtLiftedArg0.relX / 50.0 * (max - min) / step) * step;
+            v = min + var25;
+            updatePos();
+            mouseIsDown = true;
+        };
+        inter.onRelease = inter.onOut = function(e: hxd.Event): Void { mouseIsDown = false; };
         cgw.reflow();
         updatePos();
         this.widgets.push(cgw);
@@ -3188,7 +2707,8 @@ class CustomGame extends Process {
         cgw.set_verticalAlign(h2d.FlowAlign.Top);
         cgw.hasAlt = true;
         this.widgets.push(cgw);
-        var hSprite: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"));
+        var zzSmooth13: Null<Bool> = null;
+        var hSprite: HSprite = new HSprite(Assets.ui, (isEnable ? "checkOn" : "checkOff"), 0);
         if (cgw != null) {
             cgw.addChild(hSprite);
         }
@@ -3197,7 +2717,6 @@ class CustomGame extends Process {
         pivot4.centerFactorY = 0.0;
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        var zzSmooth13: Null<Bool> = null;
         if (zzSmooth13 != null) {
             hSprite.smooth = zzSmooth13;
         }
@@ -3225,7 +2744,7 @@ class CustomGame extends Process {
         numFlow.set_visible(isEnable);
         numFlow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
         var nums: Array<Text> = ([] : Array<Text>);
-        var curNum: Array<Int> = [0];
+        var curNum: Int = 0;
         var sel: h2d.TileGroup.ScaleGrid = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         numFlow.addChild(sel);
         numFlow.getProperties(sel).set_isAbsolute(true);
@@ -3234,14 +2753,15 @@ class CustomGame extends Process {
         sel.set_visible(false);
         var var57: Null<Float> = 0.5;
         var var58: Null<Float> = 0.5;
+        var zzSmooth14: Null<Bool> = null;
+        var zzParent3: h2d.Object<Dynamic> = null;
         if (var58 == null) {
             var58 = 0.0;
         }
         if (var57 == null) {
             var57 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight");
-        var zzParent3: h2d.Object<Dynamic> = null;
+        var hSprite2: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
         if (zzParent3 != null) {
             zzParent3.addChild(hSprite2);
         }
@@ -3250,7 +2770,6 @@ class CustomGame extends Process {
         pivot5.centerFactorY = cast(var58, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        var zzSmooth14: Null<Bool> = null;
         if (zzSmooth14 != null) {
             hSprite2.smooth = zzSmooth14;
         }
@@ -3267,14 +2786,15 @@ class CustomGame extends Process {
         upArrow.set_visible(false);
         var var196: Null<Float> = 0.5;
         var var66: Null<Float> = 0.5;
+        var zzSmooth15: Null<Bool> = null;
+        var zzParent4: h2d.Object<Dynamic> = null;
         if (var66 == null) {
             var66 = 0.0;
         }
         if (var196 == null) {
             var196 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowLight");
-        var zzParent4: h2d.Object<Dynamic> = null;
+        var hSprite3: HSprite = new HSprite(Assets.ui, "arrowLight", 0);
         if (zzParent4 != null) {
             zzParent4.addChild(hSprite3);
         }
@@ -3283,7 +2803,6 @@ class CustomGame extends Process {
         pivot6.centerFactorY = cast(var66, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        var zzSmooth15: Null<Bool> = null;
         if (zzSmooth15 != null) {
             hSprite3.smooth = zzSmooth15;
         }
@@ -3304,17 +2823,27 @@ class CustomGame extends Process {
         }
         var valueText: String = StringTools.lpad(Std.string(value), "0", numDigit);
         for (i in 0...numDigit) {
-            var nText: Text;
-            nText = new Text(numFlow, true, null);
-            var var76: Int;
-            var76 = Std.int(this.get_pixelScale() * 8.0);
+            var nText: Text = new Text(numFlow, true, null);
+            var var76: Int = Std.int(this.get_pixelScale() * 8.0);
             numFlow.getProperties(nText).minWidth = var76;
             nText.set_textAlign(h2d.Align.Center);
             nText.set_text(valueText.charAt(i));
             nums.push(nText);
-            var inter: h2d.Interactive;
-            inter = new h2d.Interactive(nText.maxWidthWanted, nText.get_textHeight(), nText, null);
-            inter.onClick = (__lam0: hxd.Event) -> __anon_36732(__ClosureCtx_23873.Ctx(cgw, nums, curNum, sel, upArrow, downArrow, nText, this), __lam0);
+            var inter: h2d.Interactive = new h2d.Interactive(nText.maxWidthWanted, nText.get_textHeight(), nText, null);
+            inter.onClick = function(rtLiftedArg0: hxd.Event): Void {
+                var controller2: tool.Controller.ControllerAccess = this.controller;
+                if (controller2.parent.exclusiveId != controller2.id) {
+                    return;
+                }
+                this.waitingForSeed = true;
+                var indexOf2: Int = nums.indexOf(nText, null);
+                curNum = indexOf2;
+                var visible2: Bool = sel.set_visible(true);
+                var visible: Bool = upArrow.set_visible(visible2);
+                downArrow.set_visible(visible);
+                var indexOf3: Int = this.widgets.indexOf(cgw, null);
+                this.select(indexOf3);
+            };
         }
         var getNum: (Void -> Int) = function(): Int {
         var out: String = "";
@@ -3338,9 +2867,66 @@ class CustomGame extends Process {
         var var91: FrameData;
         var lastPage2: Int;
         var frameData2: FrameData;
-        var var156: String;
-        var var3: String = (cgw.isEnable ? "checkOn" : "checkOff");
-                bmp.set(null, var3);
+        {
+            var rpLib: libs.heaps.slib.AnimManager.SpriteLib = null;
+            var var3: String = (cgw.isEnable ? "checkOn" : "checkOff");
+            var rpFrame = 0;
+            if (rpLib != null) {
+                if (rpLib.pages == null || rpLib.pages.length == 0) {
+                    throw "sprite sheet has no backing texture, please generate one";
+                }
+                if (var3 == null) {
+                    bmp.groupName = null;
+                    bmp.group = null;
+                    bmp.frameData = null;
+                }
+                if (bmp.allocated && bmp.lib != null) {
+                    bmp.lib.removeChild(bmp);
+                }
+                bmp.lib = rpLib;
+                if (bmp.allocated) {
+                    bmp.lib.addChild(bmp);
+                }
+                if (bmp.pivot.isUndefined) {
+                    var rpDefY = bmp.lib.defaultCenterY;
+                    var pivot2: libs.heaps.slib.SpritePivot;
+                    pivot2 = bmp.pivot;
+                    pivot2.centerFactorX = bmp.lib.defaultCenterX;
+                    pivot2.centerFactorY = rpDefY;
+                    pivot2.usingFactor = true;
+                    pivot2.isUndefined = false;
+                }
+            }
+            if (var3 != null && var3 != bmp.groupName) {
+                bmp.groupName = var3;
+            }
+            if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null) {
+
+                var lib3: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
+                var groupName2: String = bmp.groupName;
+                var var54: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                bmp.group = var54;
+                var lib2: libs.heaps.slib.AnimManager.SpriteLib = bmp.lib;
+                var groupName3: String = bmp.groupName;
+                var var56: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                bmp.frameData = (var56 == null ? null : var56.frames[rpFrame]);
+                if (bmp.frameData == null) {
+                    throw 'Unknown frame: ${bmp.groupName}($rpFrame)';
+                }
+                if (bmp.rawTile == null) {
+                    bmp.rawTile = bmp.lib.pages[bmp.frameData.page].clone();
+                } else {
+                    bmp.rawTile.setTexture(bmp.lib.pages[bmp.frameData.page].innerTex);
+                }
+                if (bmp.lastPage != bmp.frameData.page && bmp.onPageChange != null) {
+                    bmp.onPageChange();
+                }
+                bmp.lastPage = bmp.frameData.page;
+                bmp.setFrame(rpFrame);
+            } else {
+                bmp.setEmptyTexture();
+            }
+        }
         numFlow.set_visible(cgw.isEnable);
         if (!cgw.isEnable) {
             onUpdateValue(-1);
@@ -3348,6 +2934,7 @@ class CustomGame extends Process {
             var var148: Int = getNum();
             onUpdateValue(var148);
         }
+        var var156: String;
         if (cgw.isEnable) {
             var untranslated2: String = Lang.t.untranslated(" : ");
             var156 = (str : LocaleString).add(untranslated2);
@@ -3362,313 +2949,40 @@ class CustomGame extends Process {
         return;
     };
         cgw.onUpdate = () -> {
-        var parent2: tool.Controller;
-        var var94: Int;
-        var var102: Bool;
-        var var106: Int;
-        var var21: Bool;
-        var var118: Int;
         var pivot4: Bool;
-        var var128: Bool;
-        var controller3: tool.Controller.ControllerAccess;
-        var parent3: tool.Controller;
-        var var173: Int;
-        var var183: Bool;
         var var187: Int;
         var var196: Bool;
-        var var200: Int;
-        var var26: Bool;
-        var var210: Bool;
-        var var230: Bool;
-        var controller7: tool.Controller.ControllerAccess;
-        var parent4: tool.Controller;
-        var var275: Int;
-        var var285: Bool;
-        var var289: Int;
-        var var299: Bool;
-        var var303: Int;
         var hSprite2: Bool;
-        var var313: Bool;
-        var var333: Bool;
-        var controller8: tool.Controller.ControllerAccess;
-        var parent5: tool.Controller;
-        var var378: Int;
-        var var388: Bool;
-        var var392: Int;
-        var var402: Bool;
-        var var406: Int;
-        var var28: Bool;
-        var var416: Bool;
-        var var436: Bool;
-        var var438: Array<Int>;
-        var var442: Int;
-        var var447: CustomGame;
-        var waitingForSeed2: Bool;
         var visible: Bool;
         var visible2: Bool;
         var indexOf2: Int;
-        var controller9: tool.Controller.ControllerAccess;
-        var var464: Int;
-        var parent6: tool.Controller;
-        var var483: Bool;
-        var var485: tool.Controller.ControllerAccess;
-        var var487: Int;
-        var var506: Bool;
-        var var507: Bool;
-        var var513: Int;
-        var string2: String;
-        var var525: Int;
-        var var529: Array<Dynamic>;
-        var length2: Int;
-        var var532: Array<Int>;
-        var var540: CustomGame;
-        var waitingForSeed3: Bool;
-        var visible3: Bool;
-        var visible4: Bool;
-        var var551: Int;
-        var var552: Array<Int>;
         var indexOf3: Int;
-        var parent7: tool.Controller;
-        var var609: Int;
-        var var619: Bool;
-        var var623: Int;
-        var var633: Bool;
-        var var637: Int;
-        var var647: Bool;
-        var var648: Bool;
-        var var668: Bool;
-        var var680: Array<Int>;
-        var parent8: tool.Controller;
-        var var730: Int;
-        var var740: Bool;
-        var var744: Int;
-        var var754: Bool;
-        var var758: Int;
-        var var768: Bool;
-        var var769: Bool;
-        var var789: Bool;
-        var var801: Array<Int>;
-        var var818: Array<Int>;
-        var var833: Array<Int>;
-        var parent9: tool.Controller;
-        var var884: Int;
-        var var894: Bool;
-        var var898: Int;
-        var var908: Bool;
-        var var912: Int;
-        var var922: Bool;
-        var var923: Bool;
-        var var943: Bool;
         var n: Null<Int>;
-        var var968: Int;
-        var var34: Null<Int>;
-        var var970: Int;
-        var var3410: Null<Int>;
-        var var976: Int;
-        var string3: String;
-        var parent10: tool.Controller;
-        var var1028: Int;
-        var var1038: Bool;
-        var var1042: Int;
-        var var1052: Bool;
-        var var1056: Int;
-        var var1066: Bool;
-        var var1067: Bool;
-        var var1087: Bool;
-        var var1112: Int;
-        var var1114: Int;
-        var var3411: Null<Int>;
-        var var1121: Int;
-        var string4: String;
-        var parent11: tool.Controller;
-        var var1173: Int;
-        var var1183: Bool;
-        var var1187: Int;
-        var var1196: Bool;
-        var var1200: Int;
-        var var1210: Bool;
-        var var1211: Bool;
-        var var1225: CustomGame;
-        var waitingForSeed4: Bool;
-        var visible5: Bool;
-        var visible6: Bool;
-        var var1236: Int;
-        var var1238: Array<Int>;
-        var indexOf4: Int;
         if (!cgw.isEnable) {
             return;
         }
         if (!this.waitingForSeed) {
             var controller2: tool.Controller.ControllerAccess = this.controller;
-            if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                parent2 = controller2.parent;
-                if (!parent2.padIsPressed(parent2.get_bindings().padA[20]) && !parent2.padIsPressed(parent2.get_bindings().padB[20]) && !parent2.padIsPressed(parent2.get_bindings().padC[20])) {
-                    var94 = parent2.get_bindings().primary[20];
-                    if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var94 >= 0) {
-                        var102 = hxd.Key.isPressed(var94);
-                    } else {
-                        var102 = false;
-                    }
-                    if (!var102) {
-                        var106 = parent2.get_bindings().secondary[20];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var106 >= 0) {
-                            var21 = hxd.Key.isPressed(var106);
-                        } else {
-                            var21 = false;
-                        }
-                    } else {
-                        var21 = true;
-                    }
-                    if (!var21) {
-                        var118 = parent2.get_bindings().third[20];
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var118 >= 0) {
-                            pivot4 = hxd.Key.isPressed(var118);
-                        } else {
-                            pivot4 = false;
-                        }
-                        var128 = pivot4;
-                    } else {
-                        var128 = true;
-                    }
-                } else {
-                    var128 = true;
-                }
-            } else {
-                var128 = false;
-            }
+            var var128: Bool = controller2.isPressed(20);
+            var var230: Bool;
             if (!var128) {
-                controller3 = this.controller;
-                if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                    parent3 = controller3.parent;
-                    if (!parent3.padIsPressed(parent3.get_bindings().padA[11]) && !parent3.padIsPressed(parent3.get_bindings().padB[11]) && !parent3.padIsPressed(parent3.get_bindings().padC[11])) {
-                        var173 = parent3.get_bindings().primary[11];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var173 >= 0) {
-                            var183 = hxd.Key.isPressed(var173);
-                        } else {
-                            var183 = false;
-                        }
-                        if (!var183) {
-                            var187 = parent3.get_bindings().secondary[11];
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var187 >= 0) {
-                                var196 = hxd.Key.isPressed(var187);
-                            } else {
-                                var196 = false;
-                            }
-                        } else {
-                            var196 = true;
-                        }
-                        if (!var196) {
-                            var200 = parent3.get_bindings().third[11];
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var200 >= 0) {
-                                var26 = hxd.Key.isPressed(var200);
-                            } else {
-                                var26 = false;
-                            }
-                            var210 = var26;
-                        } else {
-                            var210 = true;
-                        }
-                    } else {
-                        var210 = true;
-                    }
-                    var230 = var210 || parent3.padIsPressed(parent3.defaultInputsForDir(11)[0]) || parent3.padIsPressed(parent3.defaultInputsForDir(11)[1]);
-                } else {
-                    var230 = false;
-                }
+                var controller3: tool.Controller.ControllerAccess = this.controller;
+                var230 = controller3.isPressedDir(11);
             } else {
                 var230 = true;
             }
+            var var333: Bool;
             if (!var230) {
-                controller7 = this.controller;
-                if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
-                    parent4 = controller7.parent;
-                    if (!parent4.padIsPressed(parent4.get_bindings().padA[13]) && !parent4.padIsPressed(parent4.get_bindings().padB[13]) && !parent4.padIsPressed(parent4.get_bindings().padC[13])) {
-                        var275 = parent4.get_bindings().primary[13];
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var275 >= 0) {
-                            var285 = hxd.Key.isPressed(var275);
-                        } else {
-                            var285 = false;
-                        }
-                        if (!var285) {
-                            var289 = parent4.get_bindings().secondary[13];
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var289 >= 0) {
-                                var299 = hxd.Key.isPressed(var289);
-                            } else {
-                                var299 = false;
-                            }
-                        } else {
-                            var299 = true;
-                        }
-                        if (!var299) {
-                            var303 = parent4.get_bindings().third[13];
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var303 >= 0) {
-                                hSprite2 = hxd.Key.isPressed(var303);
-                            } else {
-                                hSprite2 = false;
-                            }
-                            var313 = hSprite2;
-                        } else {
-                            var313 = true;
-                        }
-                    } else {
-                        var313 = true;
-                    }
-                    var333 = var313 || parent4.padIsPressed(parent4.defaultInputsForDir(13)[0]) || parent4.padIsPressed(parent4.defaultInputsForDir(13)[1]);
-                } else {
-                    var333 = false;
-                }
+                var controller7: tool.Controller.ControllerAccess = this.controller;
+                var333 = controller7.isPressedDir(13);
             } else {
                 var333 = true;
             }
             if (var333) {
-                controller8 = this.controller;
-                if (!controller8.manualLock && !controller8.parent.isLocked && (controller8.parent.exclusiveId == null || controller8.parent.exclusiveId == controller8.id) && !(Sys.time() < controller8.parent.suspendTimer)) {
-                    parent5 = controller8.parent;
-                    if (!parent5.padIsPressed(parent5.get_bindings().padA[11]) && !parent5.padIsPressed(parent5.get_bindings().padB[11]) && !parent5.padIsPressed(parent5.get_bindings().padC[11])) {
-                        var378 = parent5.get_bindings().primary[11];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var378 >= 0) {
-                            var388 = hxd.Key.isPressed(var378);
-                        } else {
-                            var388 = false;
-                        }
-                        if (!var388) {
-                            var392 = parent5.get_bindings().secondary[11];
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var392 >= 0) {
-                                var402 = hxd.Key.isPressed(var392);
-                            } else {
-                                var402 = false;
-                            }
-                        } else {
-                            var402 = true;
-                        }
-                        if (!var402) {
-                            var406 = parent5.get_bindings().third[11];
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var406 >= 0) {
-                                var28 = hxd.Key.isPressed(var406);
-                            } else {
-                                var28 = false;
-                            }
-                            var416 = var28;
-                        } else {
-                            var416 = true;
-                        }
-                    } else {
-                        var416 = true;
-                    }
-                    var436 = var416 || parent5.padIsPressed(parent5.defaultInputsForDir(11)[0]) || parent5.padIsPressed(parent5.defaultInputsForDir(11)[1]);
-                } else {
-                    var436 = false;
-                }
-                var438 = curNum;
-                if (var436) {
-                    var442 = nums.length - 1;
-                } else {
-                    var442 = 0;
-                }
-                var438[0] = var442;
-                var447 = this;
-                waitingForSeed2 = this.waitingForSeed;
-                var447.waitingForSeed = !waitingForSeed2;
+                var controller8: tool.Controller.ControllerAccess = this.controller;
+                var var436: Bool = controller8.isPressedDir(11);
+                curNum = var436 ? nums.length - 1 : 0;
+                this.waitingForSeed = !this.waitingForSeed;
                 visible = sel.set_visible(true);
                 visible2 = upArrow.set_visible(visible);
                 downArrow.set_visible(visible2);
@@ -3677,67 +2991,26 @@ class CustomGame extends Process {
             }
         } else {
             for (i in 0...10) {
-                controller9 = this.controller;
-                var464 = 48 + i;
-                if (!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer)) {
-                    parent6 = controller9.parent;
-                    if (controller9.parent.mode & tool.Controller.ENABLE_KEY != 0 && var464 >= 0) {
-                        var483 = hxd.Key.isPressed(var464);
-                    } else {
-                        var483 = false;
-                    }
-                    if (!var483) {
-                        var485 = this.controller;
-                        var487 = 96 + i;
-                        if (!var485.manualLock && !var485.parent.isLocked && (var485.parent.exclusiveId == null || var485.parent.exclusiveId == var485.id) && !(Sys.time() < var485.parent.suspendTimer)) {
-                            if (var485.parent.mode & tool.Controller.ENABLE_KEY != 0 && var487 >= 0) {
-                                var506 = hxd.Key.isPressed(var487);
-                            } else {
-                                var506 = false;
-                            }
-                            var507 = var506;
-                        } else {
-                            var507 = false;
-                        }
-                    } else {
-                        var507 = true;
-                    }
-                } else {
-                    var485 = this.controller;
-                    var487 = 96 + i;
-                    if (!var485.manualLock && !var485.parent.isLocked && (var485.parent.exclusiveId == null || var485.parent.exclusiveId == var485.id) && !(Sys.time() < var485.parent.suspendTimer)) {
-                        if (var485.parent.mode & tool.Controller.ENABLE_KEY != 0 && var487 >= 0) {
-                            var506 = hxd.Key.isPressed(var487);
-                        } else {
-                            var506 = false;
-                        }
-                        var507 = var506;
-                    } else {
-                        var507 = false;
-                    }
-                }
-                if (var507) {
+                var controller9: tool.Controller.ControllerAccess = this.controller;
+                var var464: Int = 48 + i;
+                var var507: Bool;
+                    if ((!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer) && (controller9.parent.mode & tool.Controller.ENABLE_KEY == 0 || var464 < 0 ? false : hxd.Key.isPressed(var464))) || { var var485 = this.controller; var var487 = 96 + i; (!var485.manualLock && !var485.parent.isLocked && (var485.parent.exclusiveId == null || var485.parent.exclusiveId == var485.id) && !(Sys.time() < var485.parent.suspendTimer) && (var485.parent.mode & tool.Controller.ENABLE_KEY == 0 || var487 < 0 ? false : hxd.Key.isPressed(var487))); }) { var507 = true; } else { var507 = false; }
+                    if (var507) {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                    var513 = curNum[0];
-                    string2 = Std.string(i);
+                    var var513: Int = curNum;
+                    var string2: String = Std.string(i);
                     nums[var513].set_text(string2);
-                    var525 = curNum[0];
-                    var529 = nums;
-                    length2 = var529.length;
-                    if (var525 < var529.length - 1) {
-                        var532 = curNum;
-                        var532[0]++;
+                    var var525: Int = curNum;
+                    if (var525 < nums.length - 1) {
+                        curNum++;
                     } else {
-                        var540 = this;
-                        waitingForSeed3 = this.waitingForSeed;
-                        var540.waitingForSeed = !waitingForSeed3;
-                        visible3 = sel.set_visible(false);
-                        visible4 = upArrow.set_visible(visible3);
+                        this.waitingForSeed = !this.waitingForSeed;
+                        var visible3: Bool = sel.set_visible(false);
+                        var visible4: Bool = upArrow.set_visible(visible3);
                         downArrow.set_visible(visible4);
-                        var551 = getNum();
+                        var var551: Int = getNum();
                         onUpdateValue(var551);
-                        var552 = curNum;
-                        var552[0] = 0;
+                        curNum = 0;
                         indexOf3 = this.widgets.indexOf(cgw, null);
                         this.select(indexOf3);
                         numFlow.set_visible(true);
@@ -3745,278 +3018,81 @@ class CustomGame extends Process {
                 }
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
-            if (!controller10.manualLock && !controller10.parent.isLocked && (controller10.parent.exclusiveId == null || controller10.parent.exclusiveId == controller10.id) && !(Sys.time() < controller10.parent.suspendTimer)) {
-                parent7 = controller10.parent;
-                if (!parent7.padIsPressed(parent7.get_bindings().padA[11]) && !parent7.padIsPressed(parent7.get_bindings().padB[11]) && !parent7.padIsPressed(parent7.get_bindings().padC[11])) {
-                    var609 = parent7.get_bindings().primary[11];
-                    if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var609 >= 0) {
-                        var619 = hxd.Key.isPressed(var609);
-                    } else {
-                        var619 = false;
-                    }
-                    if (!var619) {
-                        var623 = parent7.get_bindings().secondary[11];
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var623 >= 0) {
-                            var633 = hxd.Key.isPressed(var623);
-                        } else {
-                            var633 = false;
-                        }
-                    } else {
-                        var633 = true;
-                    }
-                    if (!var633) {
-                        var637 = parent7.get_bindings().third[11];
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var637 >= 0) {
-                            var647 = hxd.Key.isPressed(var637);
-                        } else {
-                            var647 = false;
-                        }
-                        var648 = var647;
-                    } else {
-                        var648 = true;
-                    }
-                } else {
-                    var648 = true;
-                }
-                var668 = var648 || parent7.padIsPressed(parent7.defaultInputsForDir(11)[0]) || parent7.padIsPressed(parent7.defaultInputsForDir(11)[1]);
-            } else {
-                var668 = false;
-            }
+            var var668: Bool = controller10.isPressedDir(11);
             if (var668) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                var680 = curNum;
-                var680[0]--;
+                curNum--;
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            if (!controller11.manualLock && !controller11.parent.isLocked && (controller11.parent.exclusiveId == null || controller11.parent.exclusiveId == controller11.id) && !(Sys.time() < controller11.parent.suspendTimer)) {
-                parent8 = controller11.parent;
-                if (!parent8.padIsPressed(parent8.get_bindings().padA[13]) && !parent8.padIsPressed(parent8.get_bindings().padB[13]) && !parent8.padIsPressed(parent8.get_bindings().padC[13])) {
-                    var730 = parent8.get_bindings().primary[13];
-                    if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var730 >= 0) {
-                        var740 = hxd.Key.isPressed(var730);
-                    } else {
-                        var740 = false;
-                    }
-                    if (!var740) {
-                        var744 = parent8.get_bindings().secondary[13];
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var744 >= 0) {
-                            var754 = hxd.Key.isPressed(var744);
-                        } else {
-                            var754 = false;
-                        }
-                    } else {
-                        var754 = true;
-                    }
-                    if (!var754) {
-                        var758 = parent8.get_bindings().third[13];
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var758 >= 0) {
-                            var768 = hxd.Key.isPressed(var758);
-                        } else {
-                            var768 = false;
-                        }
-                        var769 = var768;
-                    } else {
-                        var769 = true;
-                    }
-                } else {
-                    var769 = true;
-                }
-                var789 = var769 || parent8.padIsPressed(parent8.defaultInputsForDir(13)[0]) || parent8.padIsPressed(parent8.defaultInputsForDir(13)[1]);
-            } else {
-                var789 = false;
-            }
+            var var789: Bool = controller11.isPressedDir(13);
             if (var789) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                var801 = curNum;
-                var801[0]++;
+                curNum++;
             }
-            var var812: Int = curNum[0];
+            var var812: Int = curNum;
             if (var812 >= nums.length) {
-                var818 = curNum;
-                var818[0] = 0;
+                curNum = 0;
             }
-            var var828: Int = curNum[0];
+            var var828: Int = curNum;
             if (var828 < 0) {
-                var833 = curNum;
-                var833[0] = nums.length - 1;
+                curNum = nums.length - 1;
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;
-            if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-                parent9 = controller4.parent;
-                if (!parent9.padIsPressed(parent9.get_bindings().padA[10]) && !parent9.padIsPressed(parent9.get_bindings().padB[10]) && !parent9.padIsPressed(parent9.get_bindings().padC[10])) {
-                    var884 = parent9.get_bindings().primary[10];
-                    if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var884 >= 0) {
-                        var894 = hxd.Key.isPressed(var884);
-                    } else {
-                        var894 = false;
-                    }
-                    if (!var894) {
-                        var898 = parent9.get_bindings().secondary[10];
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var898 >= 0) {
-                            var908 = hxd.Key.isPressed(var898);
-                        } else {
-                            var908 = false;
-                        }
-                    } else {
-                        var908 = true;
-                    }
-                    if (!var908) {
-                        var912 = parent9.get_bindings().third[10];
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var912 >= 0) {
-                            var922 = hxd.Key.isPressed(var912);
-                        } else {
-                            var922 = false;
-                        }
-                        var923 = var922;
-                    } else {
-                        var923 = true;
-                    }
-                } else {
-                    var923 = true;
-                }
-                var943 = var923 || parent9.padIsPressed(parent9.defaultInputsForDir(10)[0]) || parent9.padIsPressed(parent9.defaultInputsForDir(10)[1]);
-            } else {
-                var943 = false;
-            }
+            var var943: Bool = controller4.isPressedDir(10);
+            var var34: Null<Int>;
             if (var943) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                n = Std.parseInt(nums[curNum[0]].text);
-                var968 = cast(n, Int);
-                var34 = var968 + 1;
-                var970 = cast(var34, Int);
-                if (var970 > 9) {
-                    var3410 = 0;
-                } else {
-                    var3410 = var34;
-                }
-                var976 = curNum[0];
-                string3 = Std.string(var3410);
+                n = Std.parseInt(nums[curNum].text);
+                n++;
+                    if (n > 9) n = 0;
+                    var var976: Int = curNum;
+                var string3: String = Std.string(n);
                 nums[var976].set_text(string3);
             }
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-                parent10 = controller5.parent;
-                if (!parent10.padIsPressed(parent10.get_bindings().padA[12]) && !parent10.padIsPressed(parent10.get_bindings().padB[12]) && !parent10.padIsPressed(parent10.get_bindings().padC[12])) {
-                    var1028 = parent10.get_bindings().primary[12];
-                    if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1028 >= 0) {
-                        var1038 = hxd.Key.isPressed(var1028);
-                    } else {
-                        var1038 = false;
-                    }
-                    if (!var1038) {
-                        var1042 = parent10.get_bindings().secondary[12];
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1042 >= 0) {
-                            var1052 = hxd.Key.isPressed(var1042);
-                        } else {
-                            var1052 = false;
-                        }
-                    } else {
-                        var1052 = true;
-                    }
-                    if (!var1052) {
-                        var1056 = parent10.get_bindings().third[12];
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1056 >= 0) {
-                            var1066 = hxd.Key.isPressed(var1056);
-                        } else {
-                            var1066 = false;
-                        }
-                        var1067 = var1066;
-                    } else {
-                        var1067 = true;
-                    }
-                } else {
-                    var1067 = true;
-                }
-                var1087 = var1067 || parent10.padIsPressed(parent10.defaultInputsForDir(12)[0]) || parent10.padIsPressed(parent10.defaultInputsForDir(12)[1]);
-            } else {
-                var1087 = false;
-            }
+            var var1087: Bool = controller5.isPressedDir(12);
             if (var1087) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                n = Std.parseInt(nums[curNum[0]].text);
-                var1112 = cast(n, Int);
-                var34 = var1112 - 1;
-                var1114 = cast(var34, Int);
-                if (var1114 < 0) {
-                    var3411 = 9;
-                } else {
-                    var3411 = var34;
-                }
-                var1121 = curNum[0];
-                string4 = Std.string(var3411);
+                n = Std.parseInt(nums[curNum].text);
+                n--;
+                    if (n < 0) n = 9;
+                    var var1121: Int = curNum;
+                var string4: String = Std.string(n);
                 nums[var1121].set_text(string4);
             }
             var controller6: tool.Controller.ControllerAccess = this.controller;
-            if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
-                parent11 = controller6.parent;
-                if (!parent11.padIsPressed(parent11.get_bindings().padA[16]) && !parent11.padIsPressed(parent11.get_bindings().padB[16]) && !parent11.padIsPressed(parent11.get_bindings().padC[16])) {
-                    var1173 = parent11.get_bindings().primary[16];
-                    if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1173 >= 0) {
-                        var1183 = hxd.Key.isPressed(var1173);
-                    } else {
-                        var1183 = false;
-                    }
-                    if (!var1183) {
-                        var1187 = parent11.get_bindings().secondary[16];
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1187 >= 0) {
-                            var1196 = hxd.Key.isPressed(var1187);
-                        } else {
-                            var1196 = false;
-                        }
-                    } else {
-                        var1196 = true;
-                    }
-                    if (!var1196) {
-                        var1200 = parent11.get_bindings().third[16];
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1200 >= 0) {
-                            var1210 = hxd.Key.isPressed(var1200);
-                        } else {
-                            var1210 = false;
-                        }
-                        var1211 = var1210;
-                    } else {
-                        var1211 = true;
-                    }
-                } else {
-                    var1211 = true;
-                }
-            } else {
-                var1211 = false;
-            }
+            var var1211: Bool = controller6.isPressed(16);
             if (var1211) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                var1225 = this;
-                waitingForSeed4 = this.waitingForSeed;
-                var1225.waitingForSeed = !waitingForSeed4;
-                visible5 = sel.set_visible(false);
-                visible6 = upArrow.set_visible(visible5);
+                this.waitingForSeed = !this.waitingForSeed;
+                var visible5: Bool = sel.set_visible(false);
+                var visible6: Bool = upArrow.set_visible(visible5);
                 downArrow.set_visible(visible6);
-                var1236 = getNum();
+                var var1236: Int = getNum();
                 onUpdateValue(var1236);
-                var1238 = curNum;
-                var1238[0] = 0;
-                indexOf4 = this.widgets.indexOf(cgw, null);
+                curNum = 0;
+                var indexOf4: Int = this.widgets.indexOf(cgw, null);
                 this.select(indexOf4);
                 numFlow.set_visible(true);
             }
         }
-        var var1272: Float = nums[curNum[0]].x - Std.int(this.get_pixelScale() * 6.0);
-        var var1290: Float = nums[curNum[0]].y - Std.int(this.get_pixelScale() * 2.0);
+        var var1272: Float = nums[curNum].x - Std.int(this.get_pixelScale() * 6.0);
+        var var1290: Float = nums[curNum].y - Std.int(this.get_pixelScale() * 2.0);
         sel.posChanged = true;
         sel.x = var1272;
         sel.posChanged = true;
         sel.y = var1290;
-        var x2: Float = nums[curNum[0]].x;
-        var y2: Float = nums[curNum[0]].y;
-        var var1332: Text = nums[curNum[0]];
+        var x2: Float = nums[curNum].x;
+        var y2: Float = nums[curNum].y;
+        var var1332: Text = nums[curNum];
         var var1358: Float = y2 + (Std.int(var1332.get_textHeight() * var1332.scaleY) >> 1) - Std.int(this.get_pixelScale() * 15.0) + Math.cos(this.ftime / 10.0) * 3.0;
         upArrow.posChanged = true;
         upArrow.x = x2;
         upArrow.posChanged = true;
         upArrow.y = var1358;
-        var x3: Float = nums[curNum[0]].x;
-        var y3: Float = nums[curNum[0]].y;
-        var var1400: Text = nums[curNum[0]];
+        var x3: Float = nums[curNum].x;
+        var y3: Float = nums[curNum].y;
+        var var1400: Text = nums[curNum];
         var var1427: Float = y3 + (Std.int(var1400.get_textHeight() * var1400.scaleY) >> 1) + Std.int(this.get_pixelScale() * 15.0) - Math.cos(this.ftime / 10.0) * 3.0;
         downArrow.posChanged = true;
         downArrow.x = x3;
@@ -4563,88 +3639,20 @@ class CustomGame extends Process {
             if (this.curWidgetId < this.widgets.length - 1) {
                 var controller6: tool.Controller.ControllerAccess;
                 controller6 = this.controller;
-                var var150: Bool;
-                if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
-                    var parent2: tool.Controller;
-                    parent2 = controller6.parent;
-                    var var130: Bool;
-                    if (!parent2.padIsDown(parent2.get_bindings().padA[12]) && !parent2.padIsDown(parent2.get_bindings().padB[12]) && !parent2.padIsDown(parent2.get_bindings().padC[12])) {
-                        var var96: Int;
-                        var96 = parent2.get_bindings().primary[12];
-                        var var104: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var96 >= 0 ? hxd.Key.isDown(var96) : false);
-                        var var19: Bool;
-                        if (!var104) {
-                            var var108: Int;
-                            var108 = parent2.get_bindings().secondary[12];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var108 >= 0) {
-                                var19 = hxd.Key.isDown(var108);
-                            } else {
-                                var19 = false;
-                            }
-                        } else {
-                            var19 = true;
-                        }
-                        if (!var19) {
-                            var var120: Int;
-                            var120 = parent2.get_bindings().third[12];
-                            var var21: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var120 >= 0 ? hxd.Key.isDown(var120) : false);
-                            var130 = var21;
-                        } else {
-                            var130 = true;
-                        }
-                    } else {
-                        var130 = true;
-                    }
-                    var150 = var130 || parent2.padIsDown(parent2.defaultInputsForDir(12)[0]) || parent2.padIsDown(parent2.defaultInputsForDir(12)[1]);
-                } else {
-                    var150 = false;
-                }
+                var var150: Bool = controller6.isDownDir(12);
                 var155 = var150 && !this.cd.fastCheck.exists(54525952);
             } else {
                 var controller7: tool.Controller.ControllerAccess;
                 controller7 = this.controller;
-                if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
-                    var parent3: tool.Controller;
-                    parent3 = controller7.parent;
-                    var var235: Bool;
-                    if (!parent3.padIsPressed(parent3.get_bindings().padA[12]) && !parent3.padIsPressed(parent3.get_bindings().padB[12]) && !parent3.padIsPressed(parent3.get_bindings().padC[12])) {
-                        var var197: Int;
-                        var197 = parent3.get_bindings().primary[12];
-                        var var207: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var197 >= 0 ? hxd.Key.isPressed(var197) : false);
-                        var var221: Bool;
-                        if (!var207) {
-                            var var211: Int;
-                            var211 = parent3.get_bindings().secondary[12];
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var211 >= 0) {
-                                var221 = hxd.Key.isPressed(var211);
-                            } else {
-                                var221 = false;
-                            }
-                        } else {
-                            var221 = true;
-                        }
-                        if (!var221) {
-                            var var225: Int;
-                            var225 = parent3.get_bindings().third[12];
-                            var var24: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var225 >= 0 ? hxd.Key.isPressed(var225) : false);
-                            var235 = var24;
-                        } else {
-                            var235 = true;
-                        }
-                    } else {
-                        var235 = true;
-                    }
-                    var155 = var235 || parent3.padIsPressed(parent3.defaultInputsForDir(12)[0]) || parent3.padIsPressed(parent3.defaultInputsForDir(12)[1]);
-                } else {
-                    var155 = false;
-                }
+                var155 = controller7.isPressedDir(12);
             }
             if (var155) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 this.select(this.curWidgetId + 1);
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
+                var rtTimer911 = this.cd;
+                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer911.baseFps, false, null);
                 var cd3: Cooldown;
                 cd3 = this.cd;
                 cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
@@ -4653,169 +3661,31 @@ class CustomGame extends Process {
             if (this.curWidgetId > 0) {
                 var controller8: tool.Controller.ControllerAccess;
                 controller8 = this.controller;
-                var var458: Bool;
-                if (!controller8.manualLock && !controller8.parent.isLocked && (controller8.parent.exclusiveId == null || controller8.parent.exclusiveId == controller8.id) && !(Sys.time() < controller8.parent.suspendTimer)) {
-                    var parent4: tool.Controller;
-                    parent4 = controller8.parent;
-                    var var438: Bool;
-                    if (!parent4.padIsDown(parent4.get_bindings().padA[10]) && !parent4.padIsDown(parent4.get_bindings().padB[10]) && !parent4.padIsDown(parent4.get_bindings().padC[10])) {
-                        var var399: Int;
-                        var399 = parent4.get_bindings().primary[10];
-                        var var409: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var399 >= 0 ? hxd.Key.isDown(var399) : false);
-                        var var423: Bool;
-                        if (!var409) {
-                            var var413: Int;
-                            var413 = parent4.get_bindings().secondary[10];
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var413 >= 0) {
-                                var423 = hxd.Key.isDown(var413);
-                            } else {
-                                var423 = false;
-                            }
-                        } else {
-                            var423 = true;
-                        }
-                        if (!var423) {
-                            var var427: Int;
-                            var427 = parent4.get_bindings().third[10];
-                            var var437: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var427 >= 0 ? hxd.Key.isDown(var427) : false);
-                            var438 = var437;
-                        } else {
-                            var438 = true;
-                        }
-                    } else {
-                        var438 = true;
-                    }
-                    var458 = var438 || parent4.padIsDown(parent4.defaultInputsForDir(10)[0]) || parent4.padIsDown(parent4.defaultInputsForDir(10)[1]);
-                } else {
-                    var458 = false;
-                }
+                var var458: Bool = controller8.isDownDir(10);
                 var465 = var458 && !this.cd.fastCheck.exists(54525952);
             } else {
                 var controller9: tool.Controller.ControllerAccess;
                 controller9 = this.controller;
-                if (!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer)) {
-                    var parent5: tool.Controller;
-                    parent5 = controller9.parent;
-                    var var545: Bool;
-                    if (!parent5.padIsPressed(parent5.get_bindings().padA[10]) && !parent5.padIsPressed(parent5.get_bindings().padB[10]) && !parent5.padIsPressed(parent5.get_bindings().padC[10])) {
-                        var var507: Int;
-                        var507 = parent5.get_bindings().primary[10];
-                        var var517: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var507 >= 0 ? hxd.Key.isPressed(var507) : false);
-                        var var531: Bool;
-                        if (!var517) {
-                            var var521: Int;
-                            var521 = parent5.get_bindings().secondary[10];
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var521 >= 0) {
-                                var531 = hxd.Key.isPressed(var521);
-                            } else {
-                                var531 = false;
-                            }
-                        } else {
-                            var531 = true;
-                        }
-                        if (!var531) {
-                            var var535: Int;
-                            var535 = parent5.get_bindings().third[10];
-                            var var43: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var535 >= 0 ? hxd.Key.isPressed(var535) : false);
-                            var545 = var43;
-                        } else {
-                            var545 = true;
-                        }
-                    } else {
-                        var545 = true;
-                    }
-                    var465 = var545 || parent5.padIsPressed(parent5.defaultInputsForDir(10)[0]) || parent5.padIsPressed(parent5.defaultInputsForDir(10)[1]);
-                } else {
-                    var465 = false;
-                }
+                var465 = controller9.isPressedDir(10);
             }
             if (var465) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
                 this.select(this.curWidgetId - 1);
                 var cd4: Cooldown;
                 cd4 = this.cd;
-                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
+                var rtTimer1935 = this.cd;
+                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer1935.baseFps, false, null);
                 var cd5: Cooldown;
                 cd5 = this.cd;
                 cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller10: tool.Controller.ControllerAccess = this.controller;
-            var var784: Bool;
-            if (!controller10.manualLock && !controller10.parent.isLocked && (controller10.parent.exclusiveId == null || controller10.parent.exclusiveId == controller10.id) && !(Sys.time() < controller10.parent.suspendTimer)) {
-                var parent6: tool.Controller;
-                parent6 = controller10.parent;
-                var var764: Bool;
-                if (!parent6.padIsDown(parent6.get_bindings().padA[12]) && !parent6.padIsDown(parent6.get_bindings().padB[12]) && !parent6.padIsDown(parent6.get_bindings().padC[12])) {
-                    var var725: Int;
-                    var725 = parent6.get_bindings().primary[12];
-                    var var735: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var725 >= 0 ? hxd.Key.isDown(var725) : false);
-                    var var749: Bool;
-                    if (!var735) {
-                        var var739: Int;
-                        var739 = parent6.get_bindings().secondary[12];
-                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var739 >= 0) {
-                            var749 = hxd.Key.isDown(var739);
-                        } else {
-                            var749 = false;
-                        }
-                    } else {
-                        var749 = true;
-                    }
-                    if (!var749) {
-                        var var753: Int;
-                        var753 = parent6.get_bindings().third[12];
-                        var var763: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var753 >= 0 ? hxd.Key.isDown(var753) : false);
-                        var764 = var763;
-                    } else {
-                        var764 = true;
-                    }
-                } else {
-                    var764 = true;
-                }
-                var784 = var764 || parent6.padIsDown(parent6.defaultInputsForDir(12)[0]) || parent6.padIsDown(parent6.defaultInputsForDir(12)[1]);
-            } else {
-                var784 = false;
-            }
+            var var784: Bool = controller10.isDownDir(12);
             var var886: Bool;
             if (!var784) {
                 var controller2: tool.Controller.ControllerAccess;
                 controller2 = this.controller;
-                var var883: Bool;
-                if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                    var parent7: tool.Controller;
-                    parent7 = controller2.parent;
-                    var var863: Bool;
-                    if (!parent7.padIsDown(parent7.get_bindings().padA[10]) && !parent7.padIsDown(parent7.get_bindings().padB[10]) && !parent7.padIsDown(parent7.get_bindings().padC[10])) {
-                        var var826: Int;
-                        var826 = parent7.get_bindings().primary[10];
-                        var var836: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var826 >= 0 ? hxd.Key.isDown(var826) : false);
-                        var var849: Bool;
-                        if (!var836) {
-                            var var840: Int;
-                            var840 = parent7.get_bindings().secondary[10];
-                            if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var840 >= 0) {
-                                var849 = hxd.Key.isDown(var840);
-                            } else {
-                                var849 = false;
-                            }
-                        } else {
-                            var849 = true;
-                        }
-                        if (!var849) {
-                            var var853: Int;
-                            var853 = parent7.get_bindings().third[10];
-                            var var46: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var853 >= 0 ? hxd.Key.isDown(var853) : false);
-                            var863 = var46;
-                        } else {
-                            var863 = true;
-                        }
-                    } else {
-                        var863 = true;
-                    }
-                    var883 = var863 || parent7.padIsDown(parent7.defaultInputsForDir(10)[0]) || parent7.padIsDown(parent7.defaultInputsForDir(10)[1]);
-                } else {
-                    var883 = false;
-                }
+                var var883: Bool = controller2.isDownDir(10);
                 var886 = !var883;
             } else {
                 var886 = false;
@@ -4827,95 +3697,27 @@ class CustomGame extends Process {
                     if (var893.k == 218103808) {
                         var cdList2: Array<CdInst>;
                         cdList2 = cast cd6.cdList;
-                        cd6.cdList.remove(var893);
+                        cdList2.remove(var893);
                         var893.frames = 0.0;
                         var893.cb = null;
-                        var k2: Int;
-                        k2 = var893.k;
                         cd6.fastCheck.remove(var893.k);
                         break;
                     }
                 }
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var var982: Bool;
-            if (!controller11.manualLock && !controller11.parent.isLocked && (controller11.parent.exclusiveId == null || controller11.parent.exclusiveId == controller11.id) && !(Sys.time() < controller11.parent.suspendTimer)) {
-                var parent8: tool.Controller;
-                parent8 = controller11.parent;
-                if (!parent8.padIsPressed(parent8.get_bindings().padA[14]) && !parent8.padIsPressed(parent8.get_bindings().padB[14]) && !parent8.padIsPressed(parent8.get_bindings().padC[14])) {
-                    var var944: Int;
-                    var944 = parent8.get_bindings().primary[14];
-                    var var954: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var944 >= 0 ? hxd.Key.isPressed(var944) : false);
-                    var var968: Bool;
-                    if (!var954) {
-                        var var958: Int;
-                        var958 = parent8.get_bindings().secondary[14];
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var958 >= 0) {
-                            var968 = hxd.Key.isPressed(var958);
-                        } else {
-                            var968 = false;
-                        }
-                    } else {
-                        var968 = true;
-                    }
-                    if (!var968) {
-                        var var972: Int;
-                        var972 = parent8.get_bindings().third[14];
-                        var var49: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var972 >= 0 ? hxd.Key.isPressed(var972) : false);
-                        var982 = var49;
-                    } else {
-                        var982 = true;
-                    }
-                } else {
-                    var982 = true;
-                }
-            } else {
-                var982 = false;
-            }
+            var var982: Bool = controller11.isPressed(14);
             if (var982) {
-                if (this.curPage != CGPage.CGMain && this.curPage != CGPage.CGPresets && this.curPage != CGPage.CGItems) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click4.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-                } else {
+                if (this.curPage == CGPage.CGMain || this.curPage == CGPage.CGPresets || this.curPage == CGPage.CGItems) {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                } else {
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click4.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 }
                 this.widgets[this.curWidgetId].onValidate();
             } else {
                 var controller3: tool.Controller.ControllerAccess;
                 controller3 = this.controller;
-                var var1091: Bool;
-                if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                    var parent9: tool.Controller;
-                    parent9 = controller3.parent;
-                    if (!parent9.padIsPressed(parent9.get_bindings().padA[23]) && !parent9.padIsPressed(parent9.get_bindings().padB[23]) && !parent9.padIsPressed(parent9.get_bindings().padC[23])) {
-                        var var1054: Int;
-                        var1054 = parent9.get_bindings().primary[23];
-                        var var1064: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1054 >= 0 ? hxd.Key.isPressed(var1054) : false);
-                        var var1077: Bool;
-                        if (!var1064) {
-                            var var1068: Int;
-                            var1068 = parent9.get_bindings().secondary[23];
-                            if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1068 >= 0) {
-                                var1077 = hxd.Key.isPressed(var1068);
-                            } else {
-                                var1077 = false;
-                            }
-                        } else {
-                            var1077 = true;
-                        }
-                        if (!var1077) {
-                            var var1081: Int;
-                            var1081 = parent9.get_bindings().third[23];
-                            var var55: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1081 >= 0 ? hxd.Key.isPressed(var1081) : false);
-                            var1091 = var55;
-                        } else {
-                            var1091 = true;
-                        }
-                    } else {
-                        var1091 = true;
-                    }
-                } else {
-                    var1091 = false;
-                }
+                var var1091: Bool = controller3.isPressed(23);
                 if (var1091 && this.curPage != CGPage.CGMain) {
                     var var1098: Int;
                     var1098 = Type.enumIndex(this.curPage);
@@ -4930,44 +3732,24 @@ class CustomGame extends Process {
                     switch (var1098) {
                         case 0:
                         case 1:
-                            var1099 = CGPage.CGItems;
+                            var var1099 = CGPage.CGItems;
                             this.curPage = var1099;
-                            if (var1099 == CGPage.CGMain) {
-                                var1100 = this.curWidgetIdMain;
-                            } else {
-                                var1100 = 0;
-                            }
-                            this.curWidgetId = var1100;
+                            this.curWidgetId = (var1099 == CGPage.CGMain ? this.curWidgetIdMain : 0);
                             this.onResize();
                         case 2:
-                            var1101 = CGPage.CGDetails;
+                            var var1101 = CGPage.CGDetails;
                             this.curPage = var1101;
-                            if (var1101 == CGPage.CGMain) {
-                                var1103 = this.curWidgetIdMain;
-                            } else {
-                                var1103 = 0;
-                            }
-                            this.curWidgetId = var1103;
+                            this.curWidgetId = (var1101 == CGPage.CGMain ? this.curWidgetIdMain : 0);
                             this.onResize();
                         case 3:
-                            var1104 = CGPage.CGBindings;
+                            var var1104 = CGPage.CGBindings;
                             this.curPage = var1104;
-                            if (var1104 == CGPage.CGMain) {
-                                var1106 = this.curWidgetIdMain;
-                            } else {
-                                var1106 = 0;
-                            }
-                            this.curWidgetId = var1106;
+                            this.curWidgetId = (var1104 == CGPage.CGMain ? this.curWidgetIdMain : 0);
                             this.onResize();
                         case 4:
-                            var1107 = CGPage.CGPresets;
+                            var var1107 = CGPage.CGPresets;
                             this.curPage = var1107;
-                            if (var1107 == CGPage.CGMain) {
-                                var1109 = this.curWidgetIdMain;
-                            } else {
-                                var1109 = 0;
-                            }
-                            this.curWidgetId = var1109;
+                            this.curWidgetId = (var1107 == CGPage.CGMain ? this.curWidgetIdMain : 0);
                             this.onResize();
                     }
                     this.curWidgetId = 0;
@@ -4975,40 +3757,7 @@ class CustomGame extends Process {
                 } else {
                     var controller4: tool.Controller.ControllerAccess;
                     controller4 = this.controller;
-                    var var1188: Bool;
-                    if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-                        var parent10: tool.Controller;
-                        parent10 = controller4.parent;
-                        if (!parent10.padIsPressed(parent10.get_bindings().padA[22]) && !parent10.padIsPressed(parent10.get_bindings().padB[22]) && !parent10.padIsPressed(parent10.get_bindings().padC[22])) {
-                            var var1151: Int;
-                            var1151 = parent10.get_bindings().primary[22];
-                            var var1161: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1151 >= 0 ? hxd.Key.isPressed(var1151) : false);
-                            var var1174: Bool;
-                            if (!var1161) {
-                                var var1165: Int;
-                                var1165 = parent10.get_bindings().secondary[22];
-                                if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1165 >= 0) {
-                                    var1174 = hxd.Key.isPressed(var1165);
-                                } else {
-                                    var1174 = false;
-                                }
-                            } else {
-                                var1174 = true;
-                            }
-                            if (!var1174) {
-                                var var1178: Int;
-                                var1178 = parent10.get_bindings().third[22];
-                                var var59: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1178 >= 0 ? hxd.Key.isPressed(var1178) : false);
-                                var1188 = var59;
-                            } else {
-                                var1188 = true;
-                            }
-                        } else {
-                            var1188 = true;
-                        }
-                    } else {
-                        var1188 = false;
-                    }
+                    var var1188: Bool = controller4.isPressed(22);
                     if (var1188 && this.curPage != CGPage.CGMain) {
                         var var1195: Int;
                         var1195 = Type.enumIndex(this.curPage);
@@ -5023,44 +3772,24 @@ class CustomGame extends Process {
                         switch (var1195) {
                             case 0:
                             case 1:
-                                var1196 = CGPage.CGBindings;
+                                var var1196 = CGPage.CGBindings;
                                 this.curPage = var1196;
-                                if (var1196 == CGPage.CGMain) {
-                                    var1198 = this.curWidgetIdMain;
-                                } else {
-                                    var1198 = 0;
-                                }
-                                this.curWidgetId = var1198;
+                                this.curWidgetId = (var1196 == CGPage.CGMain ? this.curWidgetIdMain : 0);
                                 this.onResize();
                             case 2:
-                                var1199 = CGPage.CGPresets;
+                                var var1199 = CGPage.CGPresets;
                                 this.curPage = var1199;
-                                if (var1199 == CGPage.CGMain) {
-                                    var1201 = this.curWidgetIdMain;
-                                } else {
-                                    var1201 = 0;
-                                }
-                                this.curWidgetId = var1201;
+                                this.curWidgetId = (var1199 == CGPage.CGMain ? this.curWidgetIdMain : 0);
                                 this.onResize();
                             case 3:
-                                var1202 = CGPage.CGItems;
+                                var var1202 = CGPage.CGItems;
                                 this.curPage = var1202;
-                                if (var1202 == CGPage.CGMain) {
-                                    var1204 = this.curWidgetIdMain;
-                                } else {
-                                    var1204 = 0;
-                                }
-                                this.curWidgetId = var1204;
+                                this.curWidgetId = (var1202 == CGPage.CGMain ? this.curWidgetIdMain : 0);
                                 this.onResize();
                             case 4:
-                                var1205 = CGPage.CGDetails;
+                                var var1205 = CGPage.CGDetails;
                                 this.curPage = var1205;
-                                if (var1205 == CGPage.CGMain) {
-                                    var1207 = this.curWidgetIdMain;
-                                } else {
-                                    var1207 = 0;
-                                }
-                                this.curWidgetId = var1207;
+                                this.curWidgetId = (var1205 == CGPage.CGMain ? this.curWidgetIdMain : 0);
                                 this.onResize();
                         }
                         this.curWidgetId = 0;
@@ -5068,40 +3797,7 @@ class CustomGame extends Process {
                     } else {
                         var controller5: tool.Controller.ControllerAccess;
                         controller5 = this.controller;
-                        var var1286: Bool;
-                        if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-                            var parent11: tool.Controller;
-                            parent11 = controller5.parent;
-                            if (!parent11.padIsPressed(parent11.get_bindings().padA[16]) && !parent11.padIsPressed(parent11.get_bindings().padB[16]) && !parent11.padIsPressed(parent11.get_bindings().padC[16])) {
-                                var var1249: Int;
-                                var1249 = parent11.get_bindings().primary[16];
-                                var var1259: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1249 >= 0 ? hxd.Key.isPressed(var1249) : false);
-                                var var1272: Bool;
-                                if (!var1259) {
-                                    var var1263: Int;
-                                    var1263 = parent11.get_bindings().secondary[16];
-                                    if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1263 >= 0) {
-                                        var1272 = hxd.Key.isPressed(var1263);
-                                    } else {
-                                        var1272 = false;
-                                    }
-                                } else {
-                                    var1272 = true;
-                                }
-                                if (!var1272) {
-                                    var var1276: Int;
-                                    var1276 = parent11.get_bindings().third[16];
-                                    var var61: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1276 >= 0 ? hxd.Key.isPressed(var1276) : false);
-                                    var1286 = var61;
-                                } else {
-                                    var1286 = true;
-                                }
-                            } else {
-                                var1286 = true;
-                            }
-                        } else {
-                            var1286 = false;
-                        }
+                        var var1286: Bool = controller5.isPressed(16);
                         if (var1286) {
                             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                             var var1300: Int;

@@ -261,467 +261,52 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.scytheCombo = super.createOldMobSkill(inf);
         this.scytheCombo.setTimers(inf.charge, this.adaptCDDuration(inf.coolDown), null);
         this.scytheCombo.addFrontRect(inf.radius, 10.0, null, null, null);
-        this.scytheCombo.dynOnChargeStart = function(): Void { __anon_30103(__ClosureCtx_15270.Ctx(inf, this)); };
+        this.scytheCombo.dynOnChargeStart = function(): Void {
+            this.scytheCombo.playChargeSfx(null, null);
+            var atkFx: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxSytheSummoning", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, this.scytheCombo.getCastSpeed());
+            var play2: AnimManager = this.spr.get_anim().play("invocation_start", null, null);
+            play2.play(inf.chargeAnim, 1, true);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+            }
+            atkFx.onUpdate = function(this_: HParticle) {
+                var scytheComboChargeF: Float = this.scytheCombo.chargeF;
+                if (!(0.0 < scytheComboChargeF)) {
+                    this_.kill();
+                }
+            };
+        };
         this.scytheCombo.dynOnCharging = (this_) -> {
-        var gameHero: en.Hero;
-        var gameHero2: en.Hero;
-        if (this.moveDest == null && this_ > 0.95) {
-            var dir2: Int = this.dir;
-            if (dir2 == -1) {
-                gameHero = this._level.game.hero;
-                this.moveDest = new tool.FPoint((this.arenaLeft.cx + 0.5) * 24.0, (gameHero.cy + gameHero.yr) * 24.0 - this.hei / 2.0 - 5.0);
-            } else {
-                gameHero2 = this._level.game.hero;
-                this.moveDest = new tool.FPoint((this.arenaRight.cx + 0.5) * 24.0, (gameHero2.cy + gameHero2.yr) * 24.0 - this.hei / 2.0 - 5.0);
+            var gameHero: en.Hero;
+            if (this.moveDest == null && this_ > 0.95) {
+                var dir2: Int = this.dir;
+                if (dir2 == -1) {
+                    gameHero = this._level.game.hero;
+                    this.moveDest = new tool.FPoint((this.arenaLeft.cx + 0.5) * 24.0, (gameHero.cy + gameHero.yr) * 24.0 - this.hei / 2.0 - 5.0);
+                } else {
+                    var gameHero2: en.Hero = this._level.game.hero;
+                    this.moveDest = new tool.FPoint((this.arenaRight.cx + 0.5) * 24.0, (gameHero2.cy + gameHero2.yr) * 24.0 - this.hei / 2.0 - 5.0);
+                }
+                this.moveMode = en.mob.boss.death.DeathMoveMode.Constant;
+                this.moveSpeed = cast(inf.props.move, Float);
             }
-            this.moveMode = en.mob.boss.death.DeathMoveMode.Constant;
-            this.moveSpeed = cast(inf.props.move, Float);
-        }
-        return;
-    };
+            return;
+        };
         this.scytheCombo.dynOnAttackAnim = () -> {
-        var cdInst: tool.Cooldown.CdInst;
-        var fx2: Fx = this._level.fx;
-        var sbFx2: HSpriteBatch = this.sbFx;
-        var fxId2: String = inf.fxId;
-        var var49: Float = this.cx + this.xr;
-        var var56: Float = this.cy + this.yr;
-        var dir2: Int = this.dir;
-        var var64: Float = cast(inf.execAnimSpd, Float) * this.scytheCombo.getCastSpeed();
-        this.scytheComboFx = fx2.playDynamicAtlasAnim(sbFx2, DynamicLoadAtlas.FxDeath, fxId2, var49 * 24.0, var56 * 24.0, dir2, true, 99999, 1.0, var64);
-        var loop2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
-        }
-        var cd2: tool.Cooldown = this.cd;
-        var var86: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(752877568);
-        if (get2 == null || !(var86 < get2.frames) || !false) {
-            if (var86 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var86;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(752877568, var86);
-                    cd2.fastCheck.set(752877568, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
+            var cdInst: tool.Cooldown.CdInst;
+            var fx2: Fx = this._level.fx;
+            var sbFx2: HSpriteBatch = this.sbFx;
+            var fxId2: String = inf.fxId;
+            this.scytheComboFx = fx2.playDynamicAtlasAnim(sbFx2, DynamicLoadAtlas.FxDeath, fxId2, (this.cx+this.xr)*24.0, (this.cy+this.yr)*24.0, this.dir, true, 99999, 1.0, cast(inf.execAnimSpd,Float)*this.scytheCombo.getCastSpeed());
+            var loop2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null).loop(null);
+            if (!loop2.destroyed && loop2.stack.length > 0) {
+                loop2.stack[loop2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
             }
-        }
-        this.lockAiS(99999.0);
-        this.resistAllAffects();
-        return;
-    };
-        this.scytheCombo.dynOnExecute = function(__lam0: Float): Void { __anon_30107(__ClosureCtx_15270.Ctx(inf, this), __lam0); };
-        this.scytheCombo.dynOnTouchEntity = (this_) -> {
-        var cdInst: tool.Cooldown.CdInst;
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-        tool.atk.AttackUtils.hit(a, this_);
-        var cd2: tool.Cooldown = this.cd;
-        var var26: Int = 754974720 | (this_.__uid & 2097151);
-        var var30: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var26);
-        if (get2 == null || !(var30 < get2.frames) || !false) {
-            if (var30 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var30;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(var26, var30);
-                    cd2.fastCheck.set(var26, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
-        if (Std.is(this_, en.Hero) && (a.hitResult == HitResult.Normal || a.hitResult == HitResult.Critical)) {
-            var stealSoulCount: Int = this.getStealSoulCount();
-            this.stealSoul(stealSoulCount);
-        }
-        return;
-    };
-        this.scytheCombo.dynOnInterrupt = function(ratio: Float) {
-        var cdInst: tool.Cooldown.CdInst;
-        this.currentAction = en.mob.boss.death.DeathAction.None;
-        this.unlockAi();
-        this.lockAiAdaptedS(0.5);
-        var arg0Cd: tool.Cooldown = this.cd;
-        var var28: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(748683264);
-        if (get2 == null || !(var28 < get2.frames) || !false) {
-            if (var28 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var28;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(748683264, var28);
-                    arg0Cd.fastCheck.set(748683264, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
-        var arg0ScytheCombo: tool.skill.OldMobSkill = this.scytheCombo;
-        var secToFrames2: Float = arg0ScytheCombo.secToFrames(this.adaptCDDuration(this.scytheCombo.infos.coolDown));
-        arg0ScytheCombo.coolDownF = secToFrames2;
-        arg0ScytheCombo.onSetCooldown(secToFrames2);
-        this.spr.get_anim().stopWithStateAnims();
-        if (this.scytheComboFx != null) {
-            this.scytheComboFx.kill();
-            this.scytheComboFx = null;
-        }
-        this.resetMove();
-        var arg0Cd2: tool.Cooldown = this.cd;
-        var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(752877568);
-        if (get3 != null) {
-            arg0Cd2.cdList.remove(get3);
-            get3.frames = 0.0;
-            arg0Cd2.fastCheck.remove(get3.k);
-        }
-        this.resetAffectResist();
-    };
-        var preshotFxOffsetX: Int = 80;
-        var preshotFxOffsetY: Int = -100;
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bigScytheAtkDown");
-        this.bigScytheAtkDown = super.createOldMobSkill(inf1);
-        this.bigScytheAtkDown.setTimers(inf1.charge, this.adaptCDDuration(inf1.coolDown), null);
-        this.bigScytheAtkDown.addFrontRect(inf1.radius, cast(inf1.props.height, Float), null, null, null);
-        this.bigScytheAtkDown.dynOnChargeStart = function(): Void { __anon_30110(__ClosureCtx_15276.Ctx(this, preshotFxOffsetX, preshotFxOffsetY, inf1)); };
-        this.bigScytheAtkDown.dynOnCharging = function(r: Float) {
-        var var26: Int;
-        var anim: AnimManager = this.spr.get_anim();
-        var var5: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
-        if (var5 == "invocation_start" && this.spr.get_anim().getPlayRatio() >= 0.95) {
-            var gameHero: en.Hero = this._level.game.hero;
-            if (gameHero == null) {
-                var26 = this.dir;
-            } else {
-                var26 = ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
-            var var39: Int = (var26 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var39) {
-                this.onDirChange(var39);
-            }
-            this.dir = var39;
-        }
-    };
-        this.bigScytheAtkDown.dynOnAttackAnim = function(): Void { __anon_30114(__ClosureCtx_15279.Ctx(this, inf1)); };
-        this.bigScytheAtkDown.dynOnExecute = function(__lam0: Float): Void { __anon_30116(__ClosureCtx_15276.Ctx(this, preshotFxOffsetX, preshotFxOffsetY, inf1), __lam0); };
-        this.bigScytheAtkDown.dynOnTouchEntity = (inf) -> {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
-        a.addTag(7);
-        tool.atk.AttackUtils.hit(a, inf);
-        if (Std.is(inf, en.Hero) && (a.hitResult == HitResult.Normal || a.hitResult == HitResult.Critical)) {
-            var stealSoulCount: Int = this.getStealSoulCount();
-            this.stealSoul(stealSoulCount);
-        }
-        return;
-    };
-        this.bigScytheAtkDown.dynOnInterrupt = function(ratio: Float) {
-        var cdInst: tool.Cooldown.CdInst;
-        this.currentAction = en.mob.boss.death.DeathAction.None;
-        this.lockAiAdaptedS(0.5 + Math.random() * 0.5);
-        var arg0Cd: tool.Cooldown = this.cd;
-        var var25: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(748683264);
-        if (get2 == null || !(var25 < get2.frames) || !false) {
-            if (var25 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var25;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(748683264, var25);
-                    arg0Cd.fastCheck.set(748683264, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
-    };
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bigScytheAtkUp");
-        this.bigScytheAtkUp = super.createOldMobSkill(inf2);
-        this.bigScytheAtkUp.setTimers(inf2.charge, this.adaptCDDuration(inf2.coolDown), null);
-        this.bigScytheAtkUp.addFrontRect(inf2.radius, cast(inf2.props.height, Float), null, null, null);
-        this.bigScytheAtkUp.dynOnChargeStart = () -> {
-        this.bigScytheAtkUp.playChargeSfx(null, null);
-        var play2: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-        }
-        play2.play("fauchageUp_charge", 99999, true);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-        }
-        this.scythePreshotFx_loop(inf2.charge, preshotFxOffsetX, preshotFxOffsetY, this.bigScytheAtkUp);
-        return;
-    };
-        this.bigScytheAtkUp.dynOnAttackAnim = () -> {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var play2: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-        }
-        var cd2: tool.Cooldown = this.cd;
-        var var57: Float = Math.ffloor((this.spr.get_anim().getDurationF() - 1.0) * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(761266176);
-        if (get2 == null || !(var57 < get2.frames) || !false) {
-            if (var57 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var57;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(761266176, var57);
-                    cd2.fastCheck.set(761266176, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
-        var xFx: Float = (this.cx + this.xr) * 24.0 + this.dir * cast(inf2.props.x, Float);
-        var yFx: Float = (this.cy + this.yr) * 24.0 + cast(inf2.props.y, Float);
-        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, inf2.fxId, xFx, yFx, this.dir, false, 0, 1.0, cast(inf2.execAnimSpd, Float) * this.bigScytheAtkUp.getCastSpeed());
-        var cd4: tool.Cooldown = this.cd;
-        var cd3: tool.Cooldown = this.cd;
-        var var123: Float = Math.ffloor((this.spr.get_anim().getDurationS(60.0) + 0.15) * cd3.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd4.fastCheck.get(748683264);
-        if (get3 == null || !(var123 < get3.frames) || !false) {
-            if (var123 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    cd4.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    cd4.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var123;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(748683264, var123);
-                    cd4.fastCheck.set(748683264, cdInst2);
-                    cd4.cdList.push(cdInst2);
-                }
-            }
-        }
-        return;
-    };
-        this.bigScytheAtkUp.dynOnExecute = function(__lam0: Float): Void { __anon_30121(__ClosureCtx_15276.Ctx(this, preshotFxOffsetX, preshotFxOffsetY, inf2), __lam0); };
-        this.bigScytheAtkUp.dynOnTouchEntity = (inf) -> {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
-        a.addTag(7);
-        tool.atk.AttackUtils.hit(a, inf);
-        if (Std.is(inf, en.Hero) && (a.hitResult == HitResult.Normal || a.hitResult == HitResult.Critical)) {
-            var stealSoulCount: Int = this.getStealSoulCount();
-            this.stealSoul(stealSoulCount);
-        }
-        return;
-    };
-        this.bigScytheAtkUp.dynOnInterrupt = function(ratio: Float) {
-        var cdInst: tool.Cooldown.CdInst;
-        this.currentAction = en.mob.boss.death.DeathAction.None;
-        this.lockAiAdaptedS(0.5 + Math.random() * 0.5);
-        var arg0Cd: tool.Cooldown = this.cd;
-        var var25: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(748683264);
-        if (get2 == null || !(var25 < get2.frames) || !false) {
-            if (var25 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var25;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(748683264, var25);
-                    arg0Cd.fastCheck.set(748683264, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
-    };
-        var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("scytheThrow");
-        this.scytheThrow = super.createOldMobSkill(inf3);
-        this.scytheThrow.setTimers(inf3.charge, this.adaptCDDuration(inf3.coolDown), null);
-        this.scytheThrow.dynOnChargeStart = function(): Void { __anon_30124(__ClosureCtx_15279.Ctx(this, inf3)); };
-        this.scytheThrow.dynOnAttackAnim = () -> {
-        var play2: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
-        }
-        play2.play("lanceFaux_endNoSythe", 1, true);
-        this.resistAllAffects();
-        return;
-    };
-        this.scytheThrow.dynOnExecute = function(__lam0: Float): Void { __anon_30127(__ClosureCtx_15279.Ctx(this, inf3), __lam0); };
-        this.scytheThrow.dynOnInterrupt = function(ratio: Float) {
-        var cdInst: tool.Cooldown.CdInst;
-        this.currentAction = en.mob.boss.death.DeathAction.None;
-        this.resetAffectResist();
-        this.lockAiAdaptedS(0.5);
-        var arg0Cd: tool.Cooldown = this.cd;
-        var var21: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(748683264);
-        if (get2 == null || !(var21 < get2.frames) || !false) {
-            if (var21 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var21;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(748683264, var21);
-                    arg0Cd.fastCheck.set(748683264, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
-    };
-        var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("soulShot");
-        this.soulShot = super.createOldMobSkill(inf4);
-        this.soulShot.setTimers(inf4.charge, this.adaptCDDuration(inf4.coolDown), null);
-        this.soulShot.dynOnChargeStart = () -> {
-        this.soulShot.playChargeSfx(null, null);
-        var play2: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
-        }
-        play2.play("teteChercheuse_charge", 99999, true);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
-        }
-        return;
-    };
-        this.soulShot.dynOnAttackAnim = () -> {
-        var play2: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
-        }
-        return;
-    };
-        this.soulShot.dynOnExecute = function(_arg: Float) {
-        var cdInst: tool.Cooldown.CdInst;
-        this.soulShot.playReleaseSfx(null, null);
-        var arg0Cd: tool.Cooldown = this.cd;
-        var var25: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(763363328);
-        if (get2 == null || !(var25 < get2.frames) || !false) {
-            if (var25 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    arg0Cd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    arg0Cd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var25;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(763363328, var25);
-                    arg0Cd.fastCheck.set(763363328, cdInst);
-                    arg0Cd.cdList.push(cdInst);
-                }
-            }
-        }
-        this.lockAiAdaptedS(0.75 + Math.random() * 0.75);
-    };
-        this.soulShot.dynOnInterrupt = function(ratio: Float) {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        if (this.currentAction == en.mob.boss.death.DeathAction.ScytheThrow) {
-            var arg0Cd: tool.Cooldown = this.cd;
-            var var21: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(184549376);
-            if (get2 == null || !(var21 < get2.frames) || !false) {
-                if (var21 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        arg0Cd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        arg0Cd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var21;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(184549376, var21);
-                        arg0Cd.fastCheck.set(184549376, cdInst);
-                        arg0Cd.cdList.push(cdInst);
-                    }
-                }
-            }
-            this.lockAiS(0.6);
-        } else {
-            this.lockAiAdaptedS(0.6);
-        }
-        this.currentAction = en.mob.boss.death.DeathAction.None;
-        this.resetAffectResist();
-        var arg0Cd2: tool.Cooldown = this.cd;
-        var var46: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(748683264);
-        if (get3 == null || !(var46 < get3.frames) || !false) {
-            if (var46 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    arg0Cd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    arg0Cd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var46;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(748683264, var46);
-                    arg0Cd2.fastCheck.set(748683264, cdInst2);
-                    arg0Cd2.cdList.push(cdInst2);
-                }
-            }
-        }
-    };
-        var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("soulBlast");
-        this.soulBlast = super.createOldMobSkill(inf5);
-        this.soulBlast.setTimers(inf5.charge, this.adaptCDDuration(inf5.coolDown), null);
-        this.soulBlast.addSurroundingCircle(inf5.radius);
-        this.soulBlast.dynOnChargeStart = function(): Void { __anon_30134(__ClosureCtx_15279.Ctx(this, inf5)); };
-        this.soulBlast.dynOnAttackAnim = () -> {
-        var play2: AnimManager = this.spr.get_anim().play(inf5.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf5.execAnimSpd, Float);
-        }
-        return;
-    };
-        this.soulBlast.dynOnExecute = (inf) -> {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        this.soulBlast.playReleaseSfx(null, null);
-        var currentAction2: en.mob.boss.death.DeathAction = this.currentAction;
-        if (currentAction2 == en.mob.boss.death.DeathAction.ScytheThrow) {
             var cd2: tool.Cooldown = this.cd;
-            var var51: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(184549376);
-            if (get2 == null || !(var51 < get2.frames) || !false) {
-                if (var51 <= 0.0 && get2 != null) {
+            var var86: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(752877568);
+            if (get2 != null && var86 < get2.frames && false) {} else {
+                if (var86 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         cd2.cdList.remove(get2);
                         get2.frames = 0.0;
@@ -729,54 +314,415 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 } else {
                     if (get2 != null) {
-                        get2.frames = var51;
+                        get2.frames = var86;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(184549376, var51);
-                        cd2.fastCheck.set(184549376, cdInst);
+                        cdInst = new tool.Cooldown.CdInst(752877568, var86);
+                        cd2.fastCheck.set(752877568, cdInst);
                         cd2.cdList.push(cdInst);
                     }
                 }
             }
-            this.lockAiS(0.6);
-        } else {
-            var var70: Float = 0.75 + Math.random() * 0.75;
-            this.lockAiAdaptedS(var70);
-        }
-        this.currentAction = en.mob.boss.death.DeathAction.None;
-        this.cd._setS(748683264, 0.6, false);
-        FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, inf5.radius * 24.0 * 1.3, 2.5, 1.5, null);
-        var fx2: Fx = this._level.fx;
-        var var143: Float = this.cx + this.xr;
-        var var158: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var162: Float = inf5.radius * 24.0;
-        if (this._infos == null) {
-            var get4: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(this.type);
-            this._infos = get4;
-        }
-        var glowInnerColor2: Null<Int> = this._infos.glowInnerColor;
-        if (this._infos == null) {
-            var get5: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(this.type);
-            this._infos = get5;
-        }
-        fx2.deflagration(var143 * 24.0, var158, var162, cast(glowInnerColor2, Int), cast(this._infos.glowOuterColor, Int));
-        this._level.fx.deathSoulsScatter(this.sbFxBack, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, inf5.radius * 24.0);
-        this._level.viewport.shakeS(0.5, 0.5, 1.0);
-        return;
-    };
-        this.soulBlast.dynOnTouchEntity = (inf) -> {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf5.power, null);
-        a.addTag(7);
-        tool.atk.AttackUtils.hit(a, inf);
-        return;
-    };
-        this.soulBlast.dynOnInterrupt = function(ratio: Float) {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        if (this.currentAction == en.mob.boss.death.DeathAction.ScytheThrow) {
+            this.lockAiS(99999.0);
+            this.resistAllAffects();
+            return;
+        };
+        this.scytheCombo.dynOnExecute = function(rtLiftedArg0: Float): Void {
+            this.moveSpeed = cast(inf.props.speed, Float);
+            this.scytheCombo.playReleaseSfx(null, null);
+        };
+        this.scytheCombo.dynOnTouchEntity = (this_) -> {
+            var cdInst: tool.Cooldown.CdInst;
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+            tool.atk.AttackUtils.hit(a, this_);
+            var cd2: tool.Cooldown = this.cd;
+            var var26: Int = 754974720 | (this_.__uid & 2097151);
+            var var30: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(var26);
+            if (get2 != null && var30 < get2.frames && false) {} else {
+                if (var30 <= 0.0 && get2 != null) {
+                    if (get2 != null) {
+                        cd2.cdList.remove(get2);
+                        get2.frames = 0.0;
+                        cd2.fastCheck.remove(get2.k);
+                    }
+                } else {
+                    if (get2 != null) {
+                        get2.frames = var30;
+                    } else {
+                        cdInst = new tool.Cooldown.CdInst(var26, var30);
+                        cd2.fastCheck.set(var26, cdInst);
+                        cd2.cdList.push(cdInst);
+                    }
+                }
+            }
+            if (Std.is(this_, en.Hero) && (a.hitResult == HitResult.Normal || a.hitResult == HitResult.Critical)) {
+                var stealSoulCount: Int = this.getStealSoulCount();
+                this.stealSoul(stealSoulCount);
+            }
+            return;
+        };
+        this.scytheCombo.dynOnInterrupt = function(ratio: Float) {
+            var cdInst: tool.Cooldown.CdInst;
+            this.currentAction = en.mob.boss.death.DeathAction.None;
+            this.unlockAi();
+            this.lockAiAdaptedS(0.5);
             var arg0Cd: tool.Cooldown = this.cd;
-            var var21: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(184549376);
-            if (get2 == null || !(var21 < get2.frames) || !false) {
+            var var28: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(748683264);
+            if (get2 != null && var28 < get2.frames && false) {} else {
+                if (var28 <= 0.0 && get2 != null) {
+                    if (get2 != null) {
+                        arg0Cd.cdList.remove(get2);
+                        get2.frames = 0.0;
+                        arg0Cd.fastCheck.remove(get2.k);
+                    }
+                } else {
+                    if (get2 != null) {
+                        get2.frames = var28;
+                    } else {
+                        cdInst = new tool.Cooldown.CdInst(748683264, var28);
+                        arg0Cd.fastCheck.set(748683264, cdInst);
+                        arg0Cd.cdList.push(cdInst);
+                    }
+                }
+            }
+            var arg0ScytheCombo: tool.skill.OldMobSkill = this.scytheCombo;
+            var secToFrames2: Float = arg0ScytheCombo.secToFrames(this.adaptCDDuration(this.scytheCombo.infos.coolDown));
+            arg0ScytheCombo.coolDownF = secToFrames2;
+            arg0ScytheCombo.onSetCooldown(secToFrames2);
+            this.spr.get_anim().stopWithStateAnims();
+            if (this.scytheComboFx != null) {
+                this.scytheComboFx.kill();
+                this.scytheComboFx = null;
+            }
+            this.resetMove();
+            var arg0Cd2: tool.Cooldown = this.cd;
+            var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(752877568);
+            if (get3 != null) {
+                arg0Cd2.cdList.remove(get3);
+                get3.frames = 0.0;
+                arg0Cd2.fastCheck.remove(get3.k);
+            }
+            this.resetAffectResist();
+        };
+        var preshotFxOffsetX: Int = 80;
+        var preshotFxOffsetY: Int = -100;
+        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bigScytheAtkDown");
+        this.bigScytheAtkDown = super.createOldMobSkill(inf1);
+        this.bigScytheAtkDown.setTimers(inf1.charge, this.adaptCDDuration(inf1.coolDown), null);
+        this.bigScytheAtkDown.addFrontRect(inf1.radius, cast(inf1.props.height, Float), null, null, null);
+        this.bigScytheAtkDown.dynOnChargeStart = function():Void {
+            this.bigScytheAtkDown.playChargeSfx(null, null);
+            var invocationAnim: AnimManager = this.spr.get_anim().play("invocation_start", null, null);
+            invocationAnim.onEnd(function() {
+                var var13: Float = inf1.charge - this.spr.get_anim().getDurationS(60.0);
+                this.scythePreshotFx_loop(var13, preshotFxOffsetX, preshotFxOffsetY, this.bigScytheAtkDown);
+            });
+            var atkFx: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxSytheSummoning", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, this.bigScytheAtkDown.getCastSpeed());
+            invocationAnim.play(inf1.chargeAnim, 1, true);
+            if (!invocationAnim.destroyed && invocationAnim.stack.length > 0) {
+                invocationAnim.stack[invocationAnim.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+            }
+            invocationAnim.play("fauchageDown_charge", 99999, true);
+            if (!invocationAnim.destroyed && invocationAnim.stack.length > 0) {
+                invocationAnim.stack[invocationAnim.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+            }
+            atkFx.onUpdate = function(preshotFxOffsetX: HParticle) {
+                var bigScytheAtkDownChargeF: Float = this.bigScytheAtkDown.chargeF;
+                if (!(0.0 < bigScytheAtkDownChargeF)) {
+                    preshotFxOffsetX.kill();
+                }
+            };
+        };
+        this.bigScytheAtkDown.dynOnCharging = function(r: Float) {
+            var var26: Int;
+            var anim: AnimManager = this.spr.get_anim();
+            var var5: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
+            if (var5 == "invocation_start" && this.spr.get_anim().getPlayRatio() >= 0.95) {
+                var gameHero: en.Hero = this._level.game.hero;
+                if (gameHero == null) {
+                    var26 = this.dir;
+                } else {
+                    var px=(this.cx+this.xr)*24.0; var26=((gameHero.cx+gameHero.xr)*24.0 < px ? -1 : 1);
+                }
+                var var39: Int = (var26 >= 0 ? 1 : -1);
+                if (this.onDirChange != null && this.dir != var39) {
+                    this.onDirChange(var39);
+                }
+                this.dir = var39;
+            }
+        };
+        this.bigScytheAtkDown.dynOnAttackAnim = function(): Void {
+            var play2: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+            }
+            if (!this.bigScytheAtkUp.isReady()) {
+                var cd2: tool.Cooldown = this.cd;
+                cd2._setF(759169024, (this.spr.get_anim().getDurationF() - 1.0), false);
+            }
+            var xFx: Float = (this.cx + this.xr) * 24.0 + this.dir * cast(inf1.props.x, Float);
+            var yFx: Float = (this.cy + this.yr) * 24.0 + cast(inf1.props.y, Float);
+            var atkFx: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, inf1.fxId, xFx, yFx, this.dir, false, 0, 1.0, cast(inf1.execAnimSpd, Float) * this.bigScytheAtkDown.getCastSpeed());
+            atkFx.onUpdate = function(inf: HParticle) {
+                var bigScytheAtkDownChargeF: Float = this.bigScytheAtkDown.chargeF;
+                if (!(0.0 < bigScytheAtkDownChargeF)) {
+                    inf.kill();
+                }
+            };
+            var cd4: tool.Cooldown = this.cd;
+            var cd3: tool.Cooldown = this.cd;
+            cd4._setF(748683264, (this.spr.get_anim().getDurationS(60.0) + 0.15) * cd3.baseFps, false);
+        };
+        this.bigScytheAtkDown.dynOnExecute = function(rtLiftedArg0: Float): Void {
+            this.bigScytheAtkDown.playReleaseSfx(null, null);
+            this.scythePreshotFx_exec(preshotFxOffsetX, preshotFxOffsetY, inf1);
+            if (this.bigScytheAtkUp.isReady()) {
+                this.lockAiS(0.3);
+            } else {
+                this.currentAction = en.mob.boss.death.DeathAction.None;
+                var var35: Float = 1.2 + Math.random() * 1.3;
+                this.lockAiAdaptedS(var35);
+                var cd2: tool.Cooldown = this.cd;
+                cd2._setF(748683264, this.cd.baseFps, false);
+            }
+            var w: Float = inf1.radius * 24.0;
+            var h: Float = cast(inf1.props.height, Float) * 24.0;
+            var a: tool.Area = new tool.Area(w, h);
+            a.setRelativePos(this, w * 0.5, 0.0);
+        };
+        this.bigScytheAtkDown.dynOnTouchEntity = (inf) -> {
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
+            a.addTag(7);
+            tool.atk.AttackUtils.hit(a, inf);
+            if (Std.is(inf, en.Hero) && (a.hitResult == HitResult.Normal || a.hitResult == HitResult.Critical)) {
+                var stealSoulCount: Int = this.getStealSoulCount();
+                this.stealSoul(stealSoulCount);
+            }
+            return;
+        };
+        this.bigScytheAtkDown.dynOnInterrupt = function(ratio: Float) {
+            var cdInst: tool.Cooldown.CdInst;
+            this.currentAction = en.mob.boss.death.DeathAction.None;
+            this.lockAiAdaptedS(0.5 + Math.random() * 0.5);
+            var arg0Cd: tool.Cooldown = this.cd;
+            var var25: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(748683264);
+            if (get2 != null && var25 < get2.frames && false) {} else {
+                if (var25 <= 0.0 && get2 != null) {
+                    if (get2 != null) {
+                        arg0Cd.cdList.remove(get2);
+                        get2.frames = 0.0;
+                        arg0Cd.fastCheck.remove(get2.k);
+                    }
+                } else {
+                    if (get2 != null) {
+                        get2.frames = var25;
+                    } else {
+                        cdInst = new tool.Cooldown.CdInst(748683264, var25);
+                        arg0Cd.fastCheck.set(748683264, cdInst);
+                        arg0Cd.cdList.push(cdInst);
+                    }
+                }
+            }
+        };
+        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bigScytheAtkUp");
+        this.bigScytheAtkUp = super.createOldMobSkill(inf2);
+        this.bigScytheAtkUp.setTimers(inf2.charge, this.adaptCDDuration(inf2.coolDown), null);
+        this.bigScytheAtkUp.addFrontRect(inf2.radius, cast(inf2.props.height, Float), null, null, null);
+        this.bigScytheAtkUp.dynOnChargeStart = () -> {
+            this.bigScytheAtkUp.playChargeSfx(null, null);
+            var play2: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
+            }
+            play2.play("fauchageUp_charge", 99999, true);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
+            }
+            this.scythePreshotFx_loop(inf2.charge, preshotFxOffsetX, preshotFxOffsetY, this.bigScytheAtkUp);
+            return;
+        };
+        this.bigScytheAtkUp.dynOnAttackAnim = () -> {
+            var cdInst: tool.Cooldown.CdInst;
+            var cdInst2: tool.Cooldown.CdInst;
+            var play2: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
+            }
+            var cd2: tool.Cooldown = this.cd;
+            var var57: Float = Math.ffloor((this.spr.get_anim().getDurationF() - 1.0) * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(761266176);
+            if (get2 != null && var57 < get2.frames && false) {} else {
+                if (var57 <= 0.0 && get2 != null) {
+                    if (get2 != null) {
+                        cd2.cdList.remove(get2);
+                        get2.frames = 0.0;
+                        cd2.fastCheck.remove(get2.k);
+                    }
+                } else {
+                    if (get2 != null) {
+                        get2.frames = var57;
+                    } else {
+                        cdInst = new tool.Cooldown.CdInst(761266176, var57);
+                        cd2.fastCheck.set(761266176, cdInst);
+                        cd2.cdList.push(cdInst);
+                    }
+                }
+            }
+            var xFx: Float = (this.cx + this.xr) * 24.0 + this.dir * cast(inf2.props.x, Float);
+            var yFx: Float = (this.cy + this.yr) * 24.0 + cast(inf2.props.y, Float);
+            this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, inf2.fxId, xFx, yFx, this.dir, false, 0, 1.0, cast(inf2.execAnimSpd, Float) * this.bigScytheAtkUp.getCastSpeed());
+            var cd4: tool.Cooldown = this.cd;
+            var cd3: tool.Cooldown = this.cd;
+            var var123: Float = Math.ffloor((this.spr.get_anim().getDurationS(60.0) + 0.15) * cd3.baseFps * 1000.0) / 1000.0;
+            var get3: tool.Cooldown.CdInst = cd4.fastCheck.get(748683264);
+            if (get3 != null && var123 < get3.frames && false) {} else {
+                if (var123 <= 0.0 && get3 != null) {
+                    if (get3 != null) {
+                        cd4.cdList.remove(get3);
+                        get3.frames = 0.0;
+                        cd4.fastCheck.remove(get3.k);
+                    }
+                } else {
+                    if (get3 != null) {
+                        get3.frames = var123;
+                    } else {
+                        cdInst2 = new tool.Cooldown.CdInst(748683264, var123);
+                        cd4.fastCheck.set(748683264, cdInst2);
+                        cd4.cdList.push(cdInst2);
+                    }
+                }
+            }
+            return;
+        };
+        this.bigScytheAtkUp.dynOnExecute = function(rtLiftedArg0: Float): Void {
+            this.bigScytheAtkUp.playReleaseSfx(null, null);
+            this.scythePreshotFx_exec(preshotFxOffsetX, preshotFxOffsetY, inf2);
+            this.currentAction = en.mob.boss.death.DeathAction.None;
+            var var32: Float = 1.2 + Math.random() * 1.3;
+            this.lockAiAdaptedS(var32);
+            var cd2: tool.Cooldown = this.cd;
+            cd2._setF(748683264, this.cd.baseFps, false);
+            var w: Float = inf2.radius * 24.0;
+            var h: Float = cast(inf2.props.height, Float) * 24.0;
+            var a: tool.Area = new tool.Area(w, h);
+            a.setRelativePos(this, w * 0.5, 0.0);
+        };
+        this.bigScytheAtkUp.dynOnTouchEntity = (inf) -> {
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
+            a.addTag(7);
+            tool.atk.AttackUtils.hit(a, inf);
+            if (Std.is(inf, en.Hero) && (a.hitResult == HitResult.Normal || a.hitResult == HitResult.Critical)) {
+                var stealSoulCount: Int = this.getStealSoulCount();
+                this.stealSoul(stealSoulCount);
+            }
+            return;
+        };
+        this.bigScytheAtkUp.dynOnInterrupt = function(ratio: Float) {
+            var cdInst: tool.Cooldown.CdInst;
+            this.currentAction = en.mob.boss.death.DeathAction.None;
+            this.lockAiAdaptedS(0.5 + Math.random() * 0.5);
+            var arg0Cd: tool.Cooldown = this.cd;
+            var var25: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(748683264);
+            if (get2 != null && var25 < get2.frames && false) {} else {
+                if (var25 <= 0.0 && get2 != null) {
+                    if (get2 != null) {
+                        arg0Cd.cdList.remove(get2);
+                        get2.frames = 0.0;
+                        arg0Cd.fastCheck.remove(get2.k);
+                    }
+                } else {
+                    if (get2 != null) {
+                        get2.frames = var25;
+                    } else {
+                        cdInst = new tool.Cooldown.CdInst(748683264, var25);
+                        arg0Cd.fastCheck.set(748683264, cdInst);
+                        arg0Cd.cdList.push(cdInst);
+                    }
+                }
+            }
+        };
+        var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("scytheThrow");
+        this.scytheThrow = super.createOldMobSkill(inf3);
+        this.scytheThrow.setTimers(inf3.charge, this.adaptCDDuration(inf3.coolDown), null);
+        this.scytheThrow.dynOnChargeStart = function(): Void {
+            this.scytheThrow.playChargeSfx(null, null);
+            var currentAction2: en.mob.boss.death.DeathAction = this.currentAction;
+            var var111: AnimManager;
+            if(currentAction2==en.mob.boss.death.DeathAction.ScytheThrow && !this.bossRushModifiers.enabled) {
+                var atkFx: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "fxSytheSummoning", (this.cx + this.xr)*24.0, (this.cy + this.yr)*24.0, this.dir, 90, cast 1, this.scytheThrow.getCastSpeed());
+                var play2: AnimManager = this.spr.get_anim().play("invocation_start", null, null);
+                play2.play(inf3.chargeAnim, 1, true);
+                if (!play2.destroyed && play2.stack.length > 0) {
+                    play2.stack[play2.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
+                }
+                play2.play("lanceFaux_charge", 99999, true);
+                if (!play2.destroyed && play2.stack.length > 0) {
+                    play2.stack[play2.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
+                }
+                atkFx.onUpdate = function(inf: HParticle) {
+                    var scytheThrowChargeF: Float = this.scytheThrow.chargeF;
+                    if (!(0.0 < scytheThrowChargeF)) {
+                        inf.kill();
+                    }
+                };
+            } else {
+                var111 = this.spr.get_anim().play(inf3.chargeAnim, null, null);
+                if (!var111.destroyed && var111.stack.length > 0) {
+                    var111.stack[var111.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
+                }
+                var111.play("lanceFaux_charge", 99999, true);
+                if (!var111.destroyed && var111.stack.length > 0) {
+                    var111.stack[var111.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
+                }
+                this.currentAction = en.mob.boss.death.DeathAction.ScytheThrow;
+            }
+        };
+        this.scytheThrow.dynOnAttackAnim = () -> {
+            var play2: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
+            }
+            play2.play("lanceFaux_endNoSythe", 1, true);
+            this.resistAllAffects();
+            return;
+        };
+        this.scytheThrow.dynOnExecute = function(inf: Float): Void {
+            this.scytheThrow.playReleaseSfx(null, null);
+            var gameHero: en.Hero = this._level.game.hero;
+            var fPoint = new tool.FPoint((this.dir==-1?this.arenaLeft.cx:this.arenaRight.cx)*24,(gameHero.cy+gameHero.yr)*24.0-gameHero.hei*0.5-24.0);
+            var deathScythe: en.mob.boss.death.DeathScythe = new en.mob.boss.death.DeathScythe(this._level, (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 24.0, this, fPoint, inf3.power, this.speedMul);
+            deathScythe.init();
+            this.scythe = deathScythe;
+            this.scythe.onHit = function(inf: Entity, e: tool.atk.AttackData) {
+                if (Std.is(inf, en.Hero) && (e.hitResult == HitResult.Normal || e.hitResult == HitResult.Critical)) {
+                    var stealSoulCount: Int = this.getStealSoulCount();
+                    this.stealSoul(stealSoulCount);
+                }
+            };
+            if (this.soulShot.isReady()) {
+                this.lockAiS(0.3);
+                var cd2: tool.Cooldown = this.cd;
+                cd2._setF(748683264, 0.3 * this.cd.baseFps, false);
+            } else {
+                this.lockAiS(1.1);
+                var cd3: tool.Cooldown = this.cd;
+                cd3._setF(184549376, this.cd.baseFps, false);
+                this.resetAffectResist();
+            }
+            this.scytheThrow.chargeMul = 1.0;
+        };
+        this.scytheThrow.dynOnInterrupt = function(ratio: Float) {
+            var cdInst: tool.Cooldown.CdInst;
+            this.currentAction = en.mob.boss.death.DeathAction.None;
+            this.resetAffectResist();
+            this.lockAiAdaptedS(0.5);
+            var arg0Cd: tool.Cooldown = this.cd;
+            var var21: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(748683264);
+            if (get2 != null && var21 < get2.frames && false) {} else {
                 if (var21 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -787,197 +733,443 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (get2 != null) {
                         get2.frames = var21;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(184549376, var21);
-                        arg0Cd.fastCheck.set(184549376, cdInst);
+                        cdInst = new tool.Cooldown.CdInst(748683264, var21);
+                        arg0Cd.fastCheck.set(748683264, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
                 }
             }
-            this.lockAiS(0.6);
-        } else {
-            this.lockAiAdaptedS(0.6);
-        }
-        this.currentAction = en.mob.boss.death.DeathAction.None;
-        var arg0Cd2: tool.Cooldown = this.cd;
-        var var46: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(748683264);
-        if (get3 == null || !(var46 < get3.frames) || !false) {
-            if (var46 <= 0.0 && get3 != null) {
-                if (get3 != null) {
-                    arg0Cd2.cdList.remove(get3);
-                    get3.frames = 0.0;
-                    arg0Cd2.fastCheck.remove(get3.k);
-                }
-            } else {
-                if (get3 != null) {
-                    get3.frames = var46;
+        };
+        var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("soulShot");
+        this.soulShot = super.createOldMobSkill(inf4);
+        this.soulShot.setTimers(inf4.charge, this.adaptCDDuration(inf4.coolDown), null);
+        this.soulShot.dynOnChargeStart = () -> {
+            this.soulShot.playChargeSfx(null, null);
+            var play2: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
+            }
+            play2.play("teteChercheuse_charge", 99999, true);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
+            }
+            return;
+        };
+        this.soulShot.dynOnAttackAnim = () -> {
+            var play2: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
+            }
+            return;
+        };
+        this.soulShot.dynOnExecute = function(_arg: Float) {
+            var cdInst: tool.Cooldown.CdInst;
+            this.soulShot.playReleaseSfx(null, null);
+            var arg0Cd: tool.Cooldown = this.cd;
+            var var25: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(763363328);
+            if (get2 != null && var25 < get2.frames && false) {} else {
+                if (var25 <= 0.0 && get2 != null) {
+                    if (get2 != null) {
+                        arg0Cd.cdList.remove(get2);
+                        get2.frames = 0.0;
+                        arg0Cd.fastCheck.remove(get2.k);
+                    }
                 } else {
-                    cdInst2 = new tool.Cooldown.CdInst(748683264, var46);
-                    arg0Cd2.fastCheck.set(748683264, cdInst2);
-                    arg0Cd2.cdList.push(cdInst2);
+                    if (get2 != null) {
+                        get2.frames = var25;
+                    } else {
+                        cdInst = new tool.Cooldown.CdInst(763363328, var25);
+                        arg0Cd.fastCheck.set(763363328, cdInst);
+                        arg0Cd.cdList.push(cdInst);
+                    }
                 }
             }
-        }
-    };
+            this.lockAiAdaptedS(0.75 + Math.random() * 0.75);
+        };
+        this.soulShot.dynOnInterrupt = function(ratio: Float) {
+            var cdInst: tool.Cooldown.CdInst;
+            var cdInst2: tool.Cooldown.CdInst;
+            if (this.currentAction == en.mob.boss.death.DeathAction.ScytheThrow) {
+                var arg0Cd: tool.Cooldown = this.cd;
+                var var21: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
+                var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(184549376);
+                if (get2 != null && var21 < get2.frames && false) {} else {
+                    if (var21 <= 0.0 && get2 != null) {
+                        if (get2 != null) {
+                            arg0Cd.cdList.remove(get2);
+                            get2.frames = 0.0;
+                            arg0Cd.fastCheck.remove(get2.k);
+                        }
+                    } else {
+                        if (get2 != null) {
+                            get2.frames = var21;
+                        } else {
+                            cdInst = new tool.Cooldown.CdInst(184549376, var21);
+                            arg0Cd.fastCheck.set(184549376, cdInst);
+                            arg0Cd.cdList.push(cdInst);
+                        }
+                    }
+                }
+                this.lockAiS(0.6);
+            } else {
+                this.lockAiAdaptedS(0.6);
+            }
+            this.currentAction = en.mob.boss.death.DeathAction.None;
+            this.resetAffectResist();
+            var arg0Cd2: tool.Cooldown = this.cd;
+            var var46: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+            var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(748683264);
+            if (get3 != null && var46 < get3.frames && false) {} else {
+                if (var46 <= 0.0 && get3 != null) {
+                    if (get3 != null) {
+                        arg0Cd2.cdList.remove(get3);
+                        get3.frames = 0.0;
+                        arg0Cd2.fastCheck.remove(get3.k);
+                    }
+                } else {
+                    if (get3 != null) {
+                        get3.frames = var46;
+                    } else {
+                        cdInst2 = new tool.Cooldown.CdInst(748683264, var46);
+                        arg0Cd2.fastCheck.set(748683264, cdInst2);
+                        arg0Cd2.cdList.push(cdInst2);
+                    }
+                }
+            }
+        };
+        var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("soulBlast");
+        this.soulBlast = super.createOldMobSkill(inf5);
+        this.soulBlast.setTimers(inf5.charge, this.adaptCDDuration(inf5.coolDown), null);
+        this.soulBlast.addSurroundingCircle(inf5.radius);
+        this.soulBlast.dynOnChargeStart = function(): Void {
+            this.soulBlast.playChargeSfx(null, null);
+            var fxCharge: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkExplosion", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, cast(inf5.chargeAnimSpd, Float) * this.soulBlast.getCastSpeed());
+            var play2: AnimManager = this.spr.get_anim().play(inf5.chargeAnim, null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf5.chargeAnimSpd, Float);
+            }
+            play2.play("explosion_charge", 99999, true);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf5.chargeAnimSpd, Float);
+            }
+            fxCharge.set_lifeS(inf5.charge - inf5.hitFrame / 60.0);
+            fxCharge.onUpdate = function(inf: HParticle) {
+                var soulBlastChargeF: Float = this.soulBlast.chargeF;
+                if (!(0.0 < soulBlastChargeF)) {
+                    inf.kill();
+                }
+            };
+        };
+        this.soulBlast.dynOnAttackAnim = () -> {
+            var play2: AnimManager = this.spr.get_anim().play(inf5.execAnim, null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf5.execAnimSpd, Float);
+            }
+            return;
+        };
+        this.soulBlast.dynOnExecute = (inf) -> {
+            var cdInst: tool.Cooldown.CdInst;
+            var cdInst2: tool.Cooldown.CdInst;
+            this.soulBlast.playReleaseSfx(null, null);
+            var currentAction2: en.mob.boss.death.DeathAction = this.currentAction;
+            if (currentAction2 == en.mob.boss.death.DeathAction.ScytheThrow) {
+                var cd2: tool.Cooldown = this.cd;
+                var var51: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
+                var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(184549376);
+                if (get2 != null && var51 < get2.frames && false) {} else {
+                    if (var51 <= 0.0 && get2 != null) {
+                        if (get2 != null) {
+                            cd2.cdList.remove(get2);
+                            get2.frames = 0.0;
+                            cd2.fastCheck.remove(get2.k);
+                        }
+                    } else {
+                        if (get2 != null) {
+                            get2.frames = var51;
+                        } else {
+                            cdInst = new tool.Cooldown.CdInst(184549376, var51);
+                            cd2.fastCheck.set(184549376, cdInst);
+                            cd2.cdList.push(cdInst);
+                        }
+                    }
+                }
+                this.lockAiS(0.6);
+            } else {
+                var var70: Float = 0.75 + Math.random() * 0.75;
+                this.lockAiAdaptedS(var70);
+            }
+            this.currentAction = en.mob.boss.death.DeathAction.None;
+            {
+                var cd2: tool.Cooldown = this.cd;
+                var var86: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
+                var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(748683264);
+                if (get2 != null && var86 < get2.frames && false) {} else {
+                    if (var86 <= 0.0 && get2 != null) {
+                        if (get2 != null) {
+                            cd2.cdList.remove(get2);
+                            get2.frames = 0.0;
+                            cd2.fastCheck.remove(get2.k);
+                        }
+                    } else {
+                        if (get2 != null) {
+                            get2.frames = var86;
+                        } else {
+                            cdInst = new tool.Cooldown.CdInst(748683264, var86);
+                            cd2.fastCheck.set(748683264, cdInst);
+                            cd2.cdList.push(cdInst);
+                        }
+                    }
+                }
+            }
+            FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 7625956, inf5.radius * 24.0 * 1.3, 2.5, 1.5, null);
+            var fx2: Fx = this._level.fx;
+            var var143: Float = (this.cx+this.xr)*24.0;
+            var var158: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            var var162: Float = inf5.radius * 24.0;
+            if (this._infos == null) {
+                var get4: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(this.type);
+                this._infos = get4;
+            }
+            var glowInnerColor2: Null<Int> = this._infos.glowInnerColor;
+            if (this._infos == null) {
+                var get5: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(this.type);
+                this._infos = get5;
+            }
+            fx2.deflagration(var143, var158, var162, cast(glowInnerColor2, Int), cast(this._infos.glowOuterColor, Int));
+            this._level.fx.deathSoulsScatter(this.sbFxBack, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, inf5.radius * 24.0);
+            this._level.viewport.shakeS(0.5, 0.5, 1.0);
+            return;
+        };
+        this.soulBlast.dynOnTouchEntity = (inf) -> {
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf5.power, null);
+            a.addTag(7);
+            tool.atk.AttackUtils.hit(a, inf);
+            return;
+        };
+        this.soulBlast.dynOnInterrupt = function(ratio: Float) {
+            var cdInst: tool.Cooldown.CdInst;
+            var cdInst2: tool.Cooldown.CdInst;
+            if (this.currentAction == en.mob.boss.death.DeathAction.ScytheThrow) {
+                var arg0Cd: tool.Cooldown = this.cd;
+                var var21: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
+                var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(184549376);
+                if (get2 != null && var21 < get2.frames && false) {} else {
+                    if (var21 <= 0.0 && get2 != null) {
+                        if (get2 != null) {
+                            arg0Cd.cdList.remove(get2);
+                            get2.frames = 0.0;
+                            arg0Cd.fastCheck.remove(get2.k);
+                        }
+                    } else {
+                        if (get2 != null) {
+                            get2.frames = var21;
+                        } else {
+                            cdInst = new tool.Cooldown.CdInst(184549376, var21);
+                            arg0Cd.fastCheck.set(184549376, cdInst);
+                            arg0Cd.cdList.push(cdInst);
+                        }
+                    }
+                }
+                this.lockAiS(0.6);
+            } else {
+                this.lockAiAdaptedS(0.6);
+            }
+            this.currentAction = en.mob.boss.death.DeathAction.None;
+            var arg0Cd2: tool.Cooldown = this.cd;
+            var var46: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+            var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(748683264);
+            if (get3 != null && var46 < get3.frames && false) {} else {
+                if (var46 <= 0.0 && get3 != null) {
+                    if (get3 != null) {
+                        arg0Cd2.cdList.remove(get3);
+                        get3.frames = 0.0;
+                        arg0Cd2.fastCheck.remove(get3.k);
+                    }
+                } else {
+                    if (get3 != null) {
+                        get3.frames = var46;
+                    } else {
+                        cdInst2 = new tool.Cooldown.CdInst(748683264, var46);
+                        arg0Cd2.fastCheck.set(748683264, cdInst2);
+                        arg0Cd2.cdList.push(cdInst2);
+                    }
+                }
+            }
+        };
         var inf6: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("soulUltimate");
         this.soulUltimate = super.createOldMobSkill(inf6);
         this.soulUltimate.setTimers(inf6.charge, this.adaptCDDuration(inf6.coolDown), null);
         this.soulUltimate.ignoreInterrupt = true;
         this.soulUltimate.dynOnChargeStart = () -> {
-        var var23: Float;
-        var var69: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var hitFrame2: Int;
-        var var16: Int;
-        var var46: (Void -> Float);
-        var var48: ((Float) -> Void);
-        this.soulUltimate.playChargeSfx(null, null);
-        var loop2: AnimManager = this.spr.get_anim().play(inf6.chargeAnim, null, null).loop(null);
-        if (!loop2.destroyed && loop2.stack.length > 0) {
-            loop2.stack[loop2.stack.length - 1].speed = cast(inf6.chargeAnimSpd, Float);
-        }
-        for (orb in this.soulOrbs) {
-            orb.speed = 0.2;
-            var23 = inf6.charge;
-            var69 = inf6;
-            hitFrame2 = var69.hitFrame;
-            var23 -= var69.hitFrame / 60.0;
-            var23 -= 0.7;
-            orb.startSpiral(var23);
-        }
-        var gameHero: en.Hero = this._level.game.hero;
-        if (gameHero == null) {
-            var16 = this.dir;
-        } else {
-            var23 = this.cx;
-            var23 += this.xr;
-            var23 *= 24.0;
-            var16 = ((gameHero.cx + gameHero.xr) * 24.0 < var23 ? -1 : 1);
-        }
-        var16 = (var16 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var16) {
-            this.onDirChange(var16);
-        }
-        this.dir = var16;
-        this.ultiDarkness = new h2d.Graphics(null);
-        this.ultiDarkness.blendMode = h2d.BlendMode.Alpha;
-        this.ultiDarkness.beginFill(0, 1.0);
-        var viewport2: Viewport = this._level.viewport;
-        var viewport3: Viewport = this._level.viewport;
-        this.ultiDarkness.drawRect(viewport2.realX - viewport2.wid * 0.5 - 50.0, viewport3.realY - viewport3.hei * 0.5 - 50.0, this._level.viewport.wid + 100, this._level.viewport.hei + 100);
-        this.ultiDarkness.endFill();
-        this._level.scroller.addChildAt(this.ultiDarkness, Const.DP_ROOM_MAIN);
-        this._level.scroller.under(this.ultiDarkness);
-        var viewport4: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport4.tw;
-        var var45: (Void -> Dynamic) = () -> viewport4.zoom;
-        if (var45 == null) {
-            var46 = null;
-        } else {
-            var46 = (__anon_6276).bind(var45);
-        }
-        var var47: ((Dynamic) -> Void) = (var1) -> viewport4.set_zoom(cast(var1, Float));
-        if (var47 == null) {
-            var48 = null;
-        } else {
-            var48 = (__anon_6278).bind(var47, _);
-        }
-        tw2.create_(var46, var48, null, 1.2, null, 3000.0).update(viewport4.updateSizes);
-        HUD.ME.hide(null);
-        return;
-    };
-        this.soulUltimate.dynOnCharging = function(r: Float) {
-        var var2: Float = r * 3.0;
-        this.ultiDarkness.alpha = (var2 < 0.05 ? 0.05 : (var2 > 1.0 ? 1.0 : var2));
-        var var15: Float = 1.0 - r * 3.0;
-        this._level.lDisp.tgSmoke.alpha = (var15 < 0.0 ? 0.0 : (var15 > 1.0 ? 1.0 : var15));
-    };
-        this.soulUltimate.dynOnAttackAnim = () -> {
-        var cdInst: tool.Cooldown.CdInst;
-        var fxUlti: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, inf6.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, cast(inf6.execAnimSpd, Float) * this.soulUltimate.getCastSpeed());
-        var play2: AnimManager = this.spr.get_anim().play(inf6.execAnim, null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            play2.stack[play2.stack.length - 1].speed = cast(inf6.execAnimSpd, Float);
-        }
-        fxUlti.set_lifeF(this.spr.get_anim().getDurationF());
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(748683264, this.spr.get_anim().getDurationF(), false);
-        this.resetSoulLevel();
-        return;
-    };
-        this.soulUltimate.dynOnExecute = function(_arg: Float) {
-        var cdInst: tool.Cooldown.CdInst;
-        var var45: (Void -> Float);
-        var var47: ((Float) -> Void);
-        var cdInst2: tool.Cooldown.CdInst;
-        this.soulUltimate.playReleaseSfx(null, null);
-        this.currentAction = en.mob.boss.death.DeathAction.None;
-        this.lockAiS(2.5);
-        this.cd._setS(748683264, 0.6, false);
-        var arg0Cd2: tool.Cooldown = this.cd;
-        arg0Cd2._unsetK(717225984);
-        this.endHeroChoke();
-        var arg0UltiDarkness: h2d.Graphics = this.ultiDarkness;
-        if (arg0UltiDarkness != null && arg0UltiDarkness.parent != null) {
-            arg0UltiDarkness.parent.removeChild(arg0UltiDarkness);
-        }
-        this.ultiDarkness = null;
-        this._level.lDisp.tgSmoke.alpha = 1.0;
-        var var106: pr.Level = this._level;
-        var var110: Float = this.cx + this.xr;
-        var var121: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        if (this._infos == null) {
-            this._infos = Data.mob.byId.get(this.type);
-        }
-        FlashLight.create(var106, var110 * 24.0, var121, cast(this._infos.glowOuterColor, Int), 240.0, 5.0, 0.5, null);
-        this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, 1.0, 0.5);
-        this._level.fx.customMask(16711680, 0.5, 0.0, 0.1, 0.15, null);
-        this._level.viewport.shakeS(2.0, 2.0, 0.3);
-        var viewport2: Viewport = this._level.viewport;
-        var tw2: Tweenie = viewport2.tw;
-        var var44: (Void -> Dynamic) = () -> viewport2.zoom;
-        if (var44 == null) {
-            var45 = null;
-        } else {
-            var45 = () -> cast(var44(), Float);
-        }
-        var var46: ((Dynamic) -> Void) = (var1) -> viewport2.set_zoom(cast(var1, Float));
-        var47 = var46;
-        tw2.create_(var45, var47, null, 1.0, null, 300.0).update(viewport2.updateSizes);
-        Boot.ME.slowMoTweenie(0.0, 0.1, 0.5, 0.1, TType.TEaseOut, TType.TEaseIn);
-        this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-        var tw3: Tweenie = this._level.tw;
-        var _tween: Tween = Tweenie.inlineL357(tw3, function(): Dynamic {
-            return this._level.scroller.lightningAmount;
-        }, function(_setV: Dynamic): Void {
-            this._level.scroller.lightningAmount = cast(_setV, Float);
-        }, cast 1, 0.0, 600.0);
-        HUD.ME.show(null);
-        for (pet in (cast pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<en.Pet>)) {
-            pet.depop();
-            this._level.game.hero.startCooldownForItem(pet.item, null);
-        }
-        for (pet1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
-            pet1.depop();
-            this._level.game.hero.startCooldownForItem(pet1.item, null);
-        }
-        for (active in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30318) : Array<en.Active>)) {
-            if (active != null && !active.destroyed) {
-                if (Std.is(active, en.active.EtheralDoorSocle)) {
-                    (cast active : en.active.EtheralDoorSocle).door.kill();
-                }
-                active.kill();
-                this._level.game.hero.startCooldownForItem(active.item, null);
+            var var69: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+            var var46: (Void -> Float);
+            var var48: ((Float) -> Void);
+            this.soulUltimate.playChargeSfx(null, null);
+            var loop2: AnimManager = this.spr.get_anim().play(inf6.chargeAnim, null, null).loop(null);
+            if (!loop2.destroyed && loop2.stack.length > 0) {
+                loop2.stack[loop2.stack.length - 1].speed = cast(inf6.chargeAnimSpd, Float);
             }
-        }
-        this._level.game.hero.cd._setS(765460480, 0.5, false);
-        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(null, this._level.game.hero.maxLife * 0.9, null);
-        if (this._level.game.hero.life < cast(atk.baseDmg, Float) * this._level.game.hero.getDamageReduction(atk) * this._level.game.hero.inventory.getDamageReduction()) {
-            this._level.game.hero.kill();
-        } else {
-            tool.atk.AttackUtils.hit(atk, this._level.game.hero);
-            this._level.game.hero.setLifeAndRally(this._level.game.hero.life, 0);
-        }
-    };
+            var var23: Float;
+            for (orb in this.soulOrbs) {
+                orb.speed = 0.2;
+                orb.startSpiral(inf6.charge-inf6.hitFrame/60.0-0.7);
+            }
+            var gameHero: en.Hero = this._level.game.hero;
+            var var16: Int;
+            if (gameHero == null) {
+                var16 = this.dir;
+            } else {
+                var var23 = (this.cx+this.xr)*24.0;
+                var16 = ((gameHero.cx + gameHero.xr) * 24.0 < var23 ? -1 : 1);
+            }
+            var16 = (var16 >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var16) {
+                this.onDirChange(var16);
+            }
+            this.dir = var16;
+            this.ultiDarkness = new h2d.Graphics(null);
+            this.ultiDarkness.blendMode = h2d.BlendMode.Alpha;
+            this.ultiDarkness.beginFill(0, 1.0);
+            var viewport2: Viewport = this._level.viewport;
+            var viewport3: Viewport = this._level.viewport;
+            this.ultiDarkness.drawRect(viewport2.realX - viewport2.wid * 0.5 - 50.0, viewport3.realY - viewport3.hei * 0.5 - 50.0, this._level.viewport.wid + 100, this._level.viewport.hei + 100);
+            this.ultiDarkness.endFill();
+            this._level.scroller.addChildAt(this.ultiDarkness, Const.DP_ROOM_MAIN);
+            this._level.scroller.under(this.ultiDarkness);
+            var viewport4: Viewport = this._level.viewport;
+            var tw2: Tweenie = viewport4.tw;
+            tw2.create_(function(): Dynamic { return viewport4.zoom; }, function(v1: Dynamic): Void { viewport4.set_zoom(cast(v1, Float)); }, null, 1.2, null, 3000.0).update(viewport4.updateSizes);
+            HUD.ME.hide(null);
+            return;
+        };
+        this.soulUltimate.dynOnCharging = function(r: Float) {
+            var var2: Float = r * 3.0;
+            this.ultiDarkness.alpha = (var2 < 0.05 ? 0.05 : (var2 > 1.0 ? 1.0 : var2));
+            var var15: Float = 1.0 - r * 3.0;
+            this._level.lDisp.tgSmoke.alpha = (var15 < 0.0 ? 0.0 : (var15 > 1.0 ? 1.0 : var15));
+        };
+        this.soulUltimate.dynOnAttackAnim = () -> {
+            var cdInst: tool.Cooldown.CdInst;
+            var fxUlti: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, inf6.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, cast(inf6.execAnimSpd, Float) * this.soulUltimate.getCastSpeed());
+            var play2: AnimManager = this.spr.get_anim().play(inf6.execAnim, null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf6.execAnimSpd, Float);
+            }
+            fxUlti.set_lifeF(this.spr.get_anim().getDurationF());
+            var cd2: tool.Cooldown = this.cd;
+            cd2._setF(748683264, this.spr.get_anim().getDurationF(), false);
+            this.resetSoulLevel();
+            return;
+        };
+        this.soulUltimate.dynOnExecute = function(_arg: Float) {
+            var cdInst: tool.Cooldown.CdInst;
+            var var45: (Void -> Float);
+            var var47: ((Float) -> Void);
+            var cdInst2: tool.Cooldown.CdInst;
+            this.soulUltimate.playReleaseSfx(null, null);
+            this.currentAction = en.mob.boss.death.DeathAction.None;
+            this.lockAiS(2.5);
+            {
+                var cd2: tool.Cooldown = this.cd;
+                var var86: Float = Math.ffloor(0.6 * this.cd.baseFps * 1000.0) / 1000.0;
+                var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(748683264);
+                if (get2 != null && var86 < get2.frames && false) {} else {
+                    if (var86 <= 0.0 && get2 != null) {
+                        if (get2 != null) {
+                            cd2.cdList.remove(get2);
+                            get2.frames = 0.0;
+                            cd2.fastCheck.remove(get2.k);
+                        }
+                    } else {
+                        if (get2 != null) {
+                            get2.frames = var86;
+                        } else {
+                            cdInst = new tool.Cooldown.CdInst(748683264, var86);
+                            cd2.fastCheck.set(748683264, cdInst);
+                            cd2.cdList.push(cdInst);
+                        }
+                    }
+                }
+            }
+            var arg0Cd2: tool.Cooldown = this.cd;
+            arg0Cd2._unsetK(717225984);
+            this.endHeroChoke();
+            var arg0UltiDarkness: h2d.Graphics = this.ultiDarkness;
+            if (arg0UltiDarkness != null && arg0UltiDarkness.parent != null) {
+                arg0UltiDarkness.parent.removeChild(arg0UltiDarkness);
+            }
+            this.ultiDarkness = null;
+            this._level.lDisp.tgSmoke.alpha = 1.0;
+            var var106: pr.Level = this._level;
+            var var110: Float = (this.cx+this.xr)*24.0;
+            var var121: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+            if (this._infos == null) {
+                this._infos = Data.mob.byId.get(this.type);
+            }
+            FlashLight.create(var106, var110, var121, cast(this._infos.glowOuterColor, Int), 240.0, 5.0, 0.5, null);
+            this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0, 1.0, 0.5);
+            this._level.fx.customMask(16711680, 0.5, 0.0, 0.1, 0.15, null);
+            this._level.viewport.shakeS(2.0, 2.0, 0.3);
+            var viewport2: Viewport = this._level.viewport;
+            var tw2: Tweenie = viewport2.tw;
+            tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(var1: Dynamic): Void { viewport2.set_zoom(cast(var1, Float)); }, null, 1.0, null, 300.0).update(viewport2.updateSizes);
+            Boot.ME.slowMoTweenie(0.0, 0.1, 0.5, 0.1, TType.TEaseOut, TType.TEaseIn);
+            this._level.scroller.lightningPos = this._level.viewport.getNormalizeScreenPos((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
+            var tw3: Tweenie = this._level.tw;
+            var _tween: Tween = Tweenie.inlineL357(tw3, function(): Dynamic {
+                return this._level.scroller.lightningAmount;
+            }, function(_setV: Dynamic): Void {
+                this._level.scroller.lightningAmount = cast(_setV, Float);
+            }, cast 1, 0.0, 600.0);
+            HUD.ME.show(null);
+            for (pet in (cast pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<en.Pet>)) {
+                pet.depop();
+                this._level.game.hero.startCooldownForItem(pet.item, null);
+            }
+            for (pet1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
+                pet1.depop();
+                this._level.game.hero.startCooldownForItem(pet1.item, null);
+            }
+            for (active in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30318) : Array<en.Active>)) {
+                if (active != null && !active.destroyed) {
+                    if (Std.is(active, en.active.EtheralDoorSocle)) {
+                        (cast active : en.active.EtheralDoorSocle).door.kill();
+                    }
+                    active.kill();
+                    this._level.game.hero.startCooldownForItem(active.item, null);
+                }
+            }
+            {
+                var cd2: tool.Cooldown = this._level.game.hero.cd;
+                var var86: Float = Math.ffloor(0.5 * this._level.game.hero.cd.baseFps * 1000.0) / 1000.0;
+                var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(765460480);
+                if (get2 != null && var86 < get2.frames && false) {} else {
+                    if (var86 <= 0.0 && get2 != null) {
+                        if (get2 != null) {
+                            cd2.cdList.remove(get2);
+                            get2.frames = 0.0;
+                            cd2.fastCheck.remove(get2.k);
+                        }
+                    } else {
+                        if (get2 != null) {
+                            get2.frames = var86;
+                        } else {
+                            cdInst = new tool.Cooldown.CdInst(765460480, var86);
+                            cd2.fastCheck.set(765460480, cdInst);
+                            cd2.cdList.push(cdInst);
+                        }
+                    }
+                }
+            }
+            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(null, this._level.game.hero.maxLife * 0.9, null);
+            if (this._level.game.hero.life < cast(atk.baseDmg, Float) * this._level.game.hero.getDamageReduction(atk) * this._level.game.hero.inventory.getDamageReduction()) {
+                this._level.game.hero.kill();
+            } else {
+                tool.atk.AttackUtils.hit(atk, this._level.game.hero);
+                this._level.game.hero.setLifeAndRally(this._level.game.hero.life, 0);
+            }
+        };
     }
 
     public function applyBossRushModifier(bossRushProps: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void {

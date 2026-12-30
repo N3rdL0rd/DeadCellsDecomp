@@ -1490,7 +1490,7 @@ class BiomeDisp extends LevelDisp {
             return;
         }
         var hasOnewaySpecificFoliage: Bool = this.level.slib.groups.get("onewayFoliage") != null;
-        var addElem: ((String, Int, Int, Float, Float, Null<Float>, Null<Float>) -> Void) = (k, k1, cx, cy, sx, sy, xr) -> {
+        var addElem: ((String, Int, Int, Float, Float, Null<Float>, Null<Float>) -> Void) = function(k, k1, cx, cy, sx, sy: Null<Float> = 0.5, xr: Null<Float> = 0.5) {
         var var23: Bool;
         var lmap3: LevelMap;
         var var135: Bool;
@@ -1500,8 +1500,9 @@ class BiomeDisp extends LevelDisp {
             if (k1 >= 0 && k1 < lmap2.wid && cx >= 0 && cx < lmap2.hei) {
                 if (k1 >= 0 && k1 < lmap2.wid && cx >= 0 && cx < lmap2.hei) {
                     if (lmap2.collisions[k1 + cx * lmap2.wid] & 8 != 0) {
-                        if (k1 < 0 || k1 >= lmap2.wid || cx + 1 < 0 || cx + 1 >= lmap2.hei || lmap2.collisions[k1 + (cx + 1) * lmap2.wid] & 1 != 0) {
-                            var23 = k1 >= 0 && k1 < lmap2.wid && cx - 1 >= 0 && cx - 1 < lmap2.hei && lmap2.collisions[k1 + (cx - 1) * lmap2.wid] & 512 != 0;
+                        if (lmap2.hasColl(k1, cx + 1)) {
+                            var rpAbove = cx - 1;
+                            var23 = k1 >= 0 && k1 < lmap2.wid && rpAbove >= 0 && rpAbove < lmap2.hei && lmap2.collisions[k1 + rpAbove * lmap2.wid] & 512 != 0;
                         } else {
                             var23 = true;
                         }
@@ -1519,9 +1520,9 @@ class BiomeDisp extends LevelDisp {
         }
         if (var23) {
             var lmap4: LevelMap = this.lmap;
-            if (k1 - 1 < 0 || k1 - 1 >= lmap4.wid || cx < 0 || cx >= lmap4.hei || lmap4.collisions[k1 - 1 + cx * lmap4.wid] & 225 == 1) {
+            if (lmap4.hasCollEq(k1 - 1, cx, 225, 1)) {
                 lmap3 = this.lmap;
-                var135 = !(k1 + 1 < 0 || k1 + 1 >= lmap3.wid || cx < 0 || cx >= lmap3.hei || lmap3.collisions[k1 + 1 + cx * lmap3.wid] & 225 == 1);
+                var135 = !(lmap3.hasCollEq(k1 + 1, cx, 225, 1));
             } else {
                 var135 = true;
             }
@@ -1562,7 +1563,7 @@ class BiomeDisp extends LevelDisp {
                     if (((Std.int(var93) & 1073741823) : Int) % 10007 / 10007.0 < 0.85) {
                         var lmap5: LevelMap;
                         lmap5 = this.lmap;
-                        var117 = !(cx < 0 || cx >= lmap5.wid || cy - 1 < 0 || cy - 1 >= lmap5.hei || lmap5.collisions[cx + (cy - 1) * lmap5.wid] & 1 != 0);
+                        var117 = !(lmap5.hasColl(cx, cy - 1));
                     } else {
                         var117 = false;
                     }
@@ -1633,7 +1634,7 @@ class BiomeDisp extends LevelDisp {
                     if (((Std.int(var224) & 1073741823) : Int) % 10007 / 10007.0 < 0.65) {
                         var lmap7: LevelMap;
                         lmap7 = this.lmap;
-                        var254 = !(cx < 0 || cx >= lmap7.wid || cy + 1 < 0 || cy + 1 >= lmap7.hei || lmap7.collisions[cx + (cy + 1) * lmap7.wid] & 1 != 0);
+                        var254 = !(lmap7.hasColl(cx, cy + 1));
                     } else {
                         var254 = false;
                     }
@@ -1641,7 +1642,7 @@ class BiomeDisp extends LevelDisp {
                     if (var254) {
                         var lmap8: LevelMap;
                         lmap8 = this.lmap;
-                        var60 = cx < 0 || cx >= lmap8.wid || cy - 1 < 0 || cy - 1 >= lmap8.hei || lmap8.collisions[cx + (cy - 1) * lmap8.wid] & 225 == 1;
+                        var60 = lmap8.hasCollEq(cx, cy - 1, 225, 1);
                     } else {
                         var60 = false;
                     }
@@ -1649,7 +1650,7 @@ class BiomeDisp extends LevelDisp {
                     if (var60) {
                         var lmap9: LevelMap;
                         lmap9 = this.lmap;
-                        var61 = cx - 1 < 0 || cx - 1 >= lmap9.wid || cy < 0 || cy >= lmap9.hei || lmap9.collisions[cx - 1 + cy * lmap9.wid] & 225 == 1;
+                        var61 = lmap9.hasCollEq(cx - 1, cy, 225, 1);
                     } else {
                         var61 = false;
                     }
@@ -1657,7 +1658,7 @@ class BiomeDisp extends LevelDisp {
                     if (var61) {
                         var lmap10: LevelMap;
                         lmap10 = this.lmap;
-                        var62 = cx + 1 < 0 || cx + 1 >= lmap10.wid || cy < 0 || cy >= lmap10.hei || lmap10.collisions[cx + 1 + cy * lmap10.wid] & 225 == 1;
+                        var62 = lmap10.hasCollEq(cx + 1, cy, 225, 1);
                     } else {
                         var62 = false;
                     }
@@ -1716,7 +1717,7 @@ class BiomeDisp extends LevelDisp {
                     if (((Std.int(var410) & 1073741823) : Int) % 10007 / 10007.0 < 0.85) {
                         var lmap11: LevelMap;
                         lmap11 = this.lmap;
-                        var439 = !(cx - 1 < 0 || cx - 1 >= lmap11.wid || cy < 0 || cy >= lmap11.hei || lmap11.collisions[cx - 1 + cy * lmap11.wid] & 1 != 0);
+                        var439 = !(lmap11.hasColl(cx - 1, cy));
                     } else {
                         var439 = false;
                     }
@@ -1729,8 +1730,9 @@ class BiomeDisp extends LevelDisp {
                             if (cx >= 0 && cx < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
                                 if (cx >= 0 && cx < lmap12.wid && cy >= 0 && cy < lmap12.hei) {
                                     if (lmap12.collisions[cx + cy * lmap12.wid] & 8 != 0) {
-                                        if (cx < 0 || cx >= lmap12.wid || cy + 1 < 0 || cy + 1 >= lmap12.hei || lmap12.collisions[cx + (cy + 1) * lmap12.wid] & 1 != 0) {
-                                            var66 = cx >= 0 && cx < lmap12.wid && cy - 1 >= 0 && cy - 1 < lmap12.hei && lmap12.collisions[cx + (cy - 1) * lmap12.wid] & 512 != 0;
+                                        if (lmap12.hasColl(cx, cy + 1)) {
+                                            var rpAbove2 = cy - 1;
+                                            var66 = cx >= 0 && cx < lmap12.wid && rpAbove2 >= 0 && rpAbove2 < lmap12.hei && lmap12.collisions[cx + rpAbove2 * lmap12.wid] & 512 != 0;
                                         } else {
                                             var66 = true;
                                         }
@@ -1836,7 +1838,7 @@ class BiomeDisp extends LevelDisp {
                     if (((Std.int(var629) & 1073741823) : Int) % 10007 / 10007.0 < 0.85) {
                         var lmap13: LevelMap;
                         lmap13 = this.lmap;
-                        var659 = !(cx + 1 < 0 || cx + 1 >= lmap13.wid || cy < 0 || cy >= lmap13.hei || lmap13.collisions[cx + 1 + cy * lmap13.wid] & 1 != 0);
+                        var659 = !(lmap13.hasColl(cx + 1, cy));
                     } else {
                         var659 = false;
                     }
@@ -1849,8 +1851,9 @@ class BiomeDisp extends LevelDisp {
                             if (cx >= 0 && cx < lmap14.wid && cy >= 0 && cy < lmap14.hei) {
                                 if (cx >= 0 && cx < lmap14.wid && cy >= 0 && cy < lmap14.hei) {
                                     if (lmap14.collisions[cx + cy * lmap14.wid] & 8 != 0) {
-                                        if (cx < 0 || cx >= lmap14.wid || cy + 1 < 0 || cy + 1 >= lmap14.hei || lmap14.collisions[cx + (cy + 1) * lmap14.wid] & 1 != 0) {
-                                            var73 = cx >= 0 && cx < lmap14.wid && cy - 1 >= 0 && cy - 1 < lmap14.hei && lmap14.collisions[cx + (cy - 1) * lmap14.wid] & 512 != 0;
+                                        if (lmap14.hasColl(cx, cy + 1)) {
+                                            var rpAbove3 = cy - 1;
+                                            var73 = cx >= 0 && cx < lmap14.wid && rpAbove3 >= 0 && rpAbove3 < lmap14.hei && lmap14.collisions[cx + rpAbove3 * lmap14.wid] & 512 != 0;
                                         } else {
                                             var73 = true;
                                         }
@@ -2019,31 +2022,26 @@ class BiomeDisp extends LevelDisp {
 
     public override function renderWaterPools(): Void {
         var b: h2d.Bitmap;
-        for (p in this.waterPools) {
-            for (e1001 in (cast p : Array<{ var b: h2d.Bitmap; var dx: Float; }>)) {
-                var e1001B: h2d.Bitmap;
-                e1001B = e1001.b;
+        for (p in (cast this.waterPools : Array<Array<{ var b: h2d.Bitmap; var dx: Float; }>>)) {
+            for (e1001 in p) {
+                var e1001B: h2d.Bitmap = e1001.b;
                 if (e1001B != null && e1001B.parent != null) {
                     e1001B.parent.removeChild(e1001B);
                 }
             }
         }
-        this.waterPools = [];
+        this.waterPools = cast ([] : Array<Array<{ var b: h2d.Bitmap; var dx: Float; }>>);
         var padding: Int = 5;
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var waterTile: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/waterSurface.png", hxd.res.Image); }) : hxd.res.Image).toTile();
         for (room in this.lmap.rooms) {
             for (m in room.getMarkersOfType("Water")) {
-                var dh: Float;
-                dh = m.yr * 24.0;
-                var x: Int;
-                x = (room.x + m.cx) * 24;
-                var y: Float;
-                y = (room.y + m.cy) * 24 + dh;
+                var dh: Float = m.yr * 24.0;
+                var x: Int = (room.x + m.cx) * 24;
+                var y: Float = (room.y + m.cy) * 24 + dh;
                 var bArray: Array<{ var b: h2d.Bitmap; var dx: Float; }>;
                 bArray = ([] : Array<{ var b: h2d.Bitmap; var dx: Float; }>);
-                var n: Int;
-                n = 4;
+                var n: Int = 4;
                 var bTile2: h2d.Tile;
                 for (i in 0...n) {
                     b = new h2d.Bitmap(waterTile.clone(), null);
@@ -2053,33 +2051,27 @@ class BiomeDisp extends LevelDisp {
                     b.posChanged = true;
                     b.y = y;
                     bTile2 = b.tile;
-                    var var121: Float;
-                    var121 = m.width * 24 + padding * 2;
+                    var var121: Float = m.width * 24 + padding * 2;
                     var var126: Int;
                     if (var121 > 0.0) {
-                        var var123: Int;
-                        var123 = Std.int(var121 + 0.5);
+                        var var123: Int = Std.int(var121 + 0.5);
                         var126 = (var123 < var121 ? var123 + 1 : var123);
                     } else {
                         if (var121 < 0.0) {
-                            var var130: Int;
-                            var130 = Std.int(var121 - 0.5);
+                            var var130: Int = Std.int(var121 - 0.5);
                             var126 = (var130 < var121 ? var130 + 1 : var130);
                         } else {
                             var126 = 0;
                         }
                     }
-                    var var139: Float;
-                    var139 = m.height * 24 + padding;
+                    var var139: Float = m.height * 24 + padding;
                     var var145: Int;
                     if (var139 > 0.0) {
-                        var var142: Int;
-                        var142 = Std.int(var139 + 0.5);
+                        var var142: Int = Std.int(var139 + 0.5);
                         var145 = (var142 < var139 ? var142 + 1 : var142);
                     } else {
                         if (var139 < 0.0) {
-                            var var149: Int;
-                            var149 = Std.int(var139 - 0.5);
+                            var var149: Int = Std.int(var139 - 0.5);
                             var145 = (var149 < var139 ? var149 + 1 : var149);
                         } else {
                             var145 = 0;
@@ -2087,14 +2079,12 @@ class BiomeDisp extends LevelDisp {
                     }
                     bTile2.setSize(var126, var145);
                     b.set_tileWrap(true);
-                    var bColor: h3d.Vector;
-                    bColor = b.color;
+                    var bColor: h3d.Vector = b.color;
                     var lmapBiome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; };
                     lmapBiome = (cast this.lmap.biome);
-                    var water2: Int;
-                    water2 = lmapBiome.water;
-                    var var162: Int;
-                    var162 = Std.int(255.0) << 24 | lmapBiome.water;
+                    var water2: Int = lmapBiome.water;
+                    var rpAlpha = 255.0;
+                    var var162: Int = Std.int(rpAlpha) << 24 | water2;
                     bColor.x = (var162 >> 16 & 255) / 255.0;
                     bColor.y = (var162 >> 8 & 255) / 255.0;
                     bColor.z = (var162 & 255) / 255.0;
@@ -2103,9 +2093,7 @@ class BiomeDisp extends LevelDisp {
                     bArray.push({ b: b, dx: i * 24 });
                 }
                 this.waterPools.push(bArray);
-                var var201: Null<Int> = (this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight);
-                var bitmap: h2d.Bitmap;
-                bitmap = new h2d.Bitmap(h2d.Tile.fromColor(cast(var201, Int), null, null, null, null), null);
+                var bitmap: h2d.Bitmap = new h2d.Bitmap(h2d.Tile.fromColor(cast(((this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight) : Null<Int>), Int), null, null, null, null), null);
                 this.level.scroller.addChildAt(bitmap, this.waterLayer);
                 bitmap.posChanged = true;
                 bitmap.x = x;
@@ -2114,85 +2102,55 @@ class BiomeDisp extends LevelDisp {
                 bitmap.alpha = 0.1;
                 bitmap.posChanged = true;
                 bitmap.scaleX = m.width * 24;
-                var mWidth: Int;
-                mWidth = m.width;
-                for (i in 0...mWidth) {
-                    var rng2: Rand;
-                    rng2 = this.rng;
-                    var var55: Null<Bool>;
-                    var55 = true;
+                for (i in 0...m.width) {
+                    var rng2: Rand = this.rng;
+                    var var55: Null<Bool> = true;
                     if (var55 == null) {
                         var55 = false;
                     }
-                    var seed2: Float;
-                    seed2 = rng2.seed;
-                    var var228: Float;
-                    var228 = (rng2.seed * 16807.0) % 2147483647.0;
+                    var seed2: Float = rng2.seed;
+                    var var228: Float = (seed2 * 16807.0) % 2147483647.0;
                     rng2.seed = var228;
-                    var var236: Float;
-                    var236 = ((Std.int(var228) & 1073741823) : Int) % 10007 / 10007.0;
-                    var var254: Int;
+                    var var236: Float = ((Std.int(var228) & 1073741823) : Int) % 10007 / 10007.0;
+                    var rpAmp = var236 * 10.0;
+                var var254: Int;
                     if (cast(var55, Bool)) {
-                        var var244: Float;
-                        var244 = (rng2.seed * 16807.0) % 2147483647.0;
+                        var var244: Float = (rng2.seed * 16807.0) % 2147483647.0;
                         rng2.seed = var244;
                         var254 = ((Std.int(var244) & 1073741823) : Int) % 2 * 2 - 1;
                     } else {
                         var254 = 1;
                     }
-                    var rng3: Rand;
-                    rng3 = this.rng;
-                    var seed3: Float;
-                    seed3 = rng3.seed;
-                    var var260: Float;
-                    var260 = (rng3.seed * 16807.0) % 2147483647.0;
+                    var rng3: Rand = this.rng;
+                    var seed3: Float = rng3.seed;
+                    var var260: Float = (seed3 * 16807.0) % 2147483647.0;
                     rng3.seed = var260;
-                    super.addDecoLight(x + var236 * 10.0 * var254 + (i + 0.5) * 24.0, y - ((Std.int(var260) & 1073741823) : Int) % 10007 / 10007.0 * 2.0 * 24.0, this.getOverWaterLight());
+                    super.addDecoLight(x + rpAmp * var254 + (i + 0.5) * 24.0, y - ((Std.int(var260) & 1073741823) : Int) % 10007 / 10007.0 * 2.0 * 24.0, this.getOverWaterLight());
                 }
-                var levelFx2: Fx;
-                levelFx2 = this.level.fx;
-                var e: Emitter;
-                e = new Emitter("waterTexture", 60);
-                if (null != null) {
-                    e.x = cast(null, Float);
-                }
-                if (null != null) {
-                    e.y = cast(null, Float);
-                }
-                if (null != null) {
-                    e.tickS = cast(null, Float);
-                }
+                var levelFx2: Fx = this.level.fx;
+                var rtxe: Null<Float> = null;
+                var rtye: Null<Float> = null;
+                var rttickSe: Null<Float> = null;
+                var e: Emitter = new Emitter("waterTexture", 60);
+                if (rtxe != null) e.x = rtxe;
+                if (rtye != null) e.y = rtye;
+                if (rttickSe != null) e.tickS = rttickSe;
                 e.padding = 100;
-                var emitters2: Array<Emitter>;
-                emitters2 = cast levelFx2.emitters;
-                levelFx2.emitters.push(e);
+                var emitters2: Array<Emitter> = cast levelFx2.emitters;
+                emitters2.push(e);
                 e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = levelFx2.viewport;
-        var x2: Float = e.x;
-        var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    };
-                var var67: Null<Float>;
-                var67 = (m.width * 24 : Float);
-                var var71: Null<Float>;
-                var71 = m.height * 24 - dh;
+                    var viewport2 = levelFx2.viewport;
+                    var x2 = e.x;
+                    var y2 = e.y;
+                    var padding2 = e.padding;
+                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2) return false;
+                    if (viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) return false;
+                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2) return false;
+                    if (viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) return false;
+                    return true;
+                };
+                var var67: Null<Float> = (m.width * 24 : Float);
+                var var71: Null<Float> = m.height * 24 - dh;
                 e.x = x;
                 e.y = y;
                 if (var67 != null) {
@@ -2233,8 +2191,7 @@ class BiomeDisp extends LevelDisp {
         }
         return;
     };
-                var t: Array<Int>;
-                t = [0];
+                var t: Int = 0;
                 e.onUpdate = () -> {
         var i: Int = 0;
         var var3: Int = 0;
@@ -2247,61 +2204,40 @@ class BiomeDisp extends LevelDisp {
             var3++;
             var bTile: h2d.Tile = e.b.tile;
             var var23: Float = e.dx + i * 30;
-            var var33: Float = Math.cos(t[0] * 0.02 + i);
+            var var33: Float = Math.cos(t * 0.02 + i);
             var var37: Int = Std.int(var23 + var33 * 4.0);
-            var var50: Float = Math.cos(i * 1.5 + t[0] * 0.06);
+            var var50: Float = Math.cos(i * 1.5 + t * 0.06);
             bTile.setPosition(var37, Std.int(4.0 + var50 * 4.0));
             e.dx -= 0.15;
             i++;
         }
-        var var58: Array<Int> = t;
-        var58[0]++;
+        t++;
         return;
     };
-                var levelFx3: Fx;
-                levelFx3 = this.level.fx;
-                var e1: Emitter;
-                e1 = new Emitter("waterPool", 60);
-                if (null != null) {
-                    e1.x = cast(null, Float);
-                }
-                if (null != null) {
-                    e1.y = cast(null, Float);
-                }
-                if (null != null) {
-                    e1.tickS = cast(null, Float);
-                }
+                var levelFx3: Fx = this.level.fx;
+                var rtxe1: Null<Float> = null;
+                var rtye1: Null<Float> = null;
+                var rttickSe1: Null<Float> = null;
+                var e1: Emitter = new Emitter("waterPool", 60);
+                if (rtxe1 != null) e1.x = rtxe1;
+                if (rtye1 != null) e1.y = rtye1;
+                if (rttickSe1 != null) e1.tickS = rttickSe1;
                 e1.padding = 100;
-                var emitters3: Array<Emitter>;
-                emitters3 = cast levelFx3.emitters;
-                levelFx3.emitters.push(e1);
+                var emitters3: Array<Emitter> = cast levelFx3.emitters;
+                emitters3.push(e1);
                 e1.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = levelFx3.viewport;
-        var x2: Float = e1.x;
-        var y2: Float = e1.y;
-        var padding2: Int = e1.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e1.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e1.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    };
-                var var79: Null<Float>;
-                var79 = (m.width * 24 : Float);
-                var var80: Null<Float>;
-                var80 = m.height * 24 - dh;
+                    var viewport2 = levelFx3.viewport;
+                    var x2 = e1.x;
+                    var y2 = e1.y;
+                    var padding2 = e1.padding;
+                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2) return false;
+                    if (viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e1.wid) return false;
+                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2) return false;
+                    if (viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e1.hei) return false;
+                    return true;
+                };
+                var var79: Null<Float> = (m.width * 24 : Float);
+                var var80: Null<Float> = m.height * 24 - dh;
                 e1.x = x;
                 e1.y = y;
                 if (var79 != null) {
@@ -2315,19 +2251,18 @@ class BiomeDisp extends LevelDisp {
                 }
                 e1.tickS = 0.5;
                 e1.onUpdate = () -> {
-        var var15: Int;
-        var var98: Int;
         this.level.fx.waterPoolDisp(e1.x + rnd(6.0, e1.wid - 6.0), e1.y + rnd(3.0, e1.hei - 6.0));
         this.level.fx.waterPoolDisp(e1.x + rnd(6.0, e1.wid - 6.0), e1.y + rnd(3.0, e1.hei - 6.0));
         this.level.fx.waterDirt(e1.x + rnd(2.0, e1.wid - 2.0), e1.y + rnd(3.0, e1.hei), e1.y + 3.0);
         var i: Int = 0;
         var var90: Float = 0.3 * e1.wid / 24.0;
+        var var15: Int;
         if (var90 > 0.0) {
             var var14: Int = Std.int(var90 + 0.5);
             var15 = (var14 < var90 ? var14 + 1 : var14);
         } else {
             if (var90 < 0.0) {
-                var98 = Std.int(var90 - 0.5);
+                var var98: Int = Std.int(var90 - 0.5);
                 var15 = (var98 < var90 ? var98 + 1 : var98);
             } else {
                 var15 = 0;
@@ -2335,20 +2270,7 @@ class BiomeDisp extends LevelDisp {
         }
         while (i < var15) {
             i++;
-            var var103: BiomeDisp = this;
-            var level2: pr.Level = var103.level;
-            var levelFx: Fx = var103.level.fx;
-            var x2: Float = e1.x;
-            var var108: ((Float, Float, ?Null<Bool>) -> Float) = rnd;
-            var var110: Emitter = e1;
-            var wid2: Float = var110.wid;
-            var var115: Float = var108(14.0, var110.wid - 14.0);
-            var bTile2: Float = x2 + var115;
-            var y2: Float = e1.y;
-            var var119: ((Float, Float, ?Null<Bool>) -> Float) = rnd;
-            var var18: Bool = true;
-            var var122: hl.Ref<Bool> = new hl.Ref(var18);
-            levelFx.waterPoolSurface(bTile2, y2 + var119(0.0, 1.0, var18));
+            this.level.fx.waterPoolSurface(e1.x + rnd(14.0, e1.wid - 14.0), e1.y + rnd(0.0, 1.0, true));
         }
         return;
     };
@@ -3943,36 +3865,34 @@ class BiomeDisp extends LevelDisp {
     public function addCollectorDeco(r: Room): Void {
         var ms: Array<Marker> = r.getMarkersOfType("SpecialEquipment");
         for (m in ms) {
-            var px: Int;
             var x: Float;
-            px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
-            var py: Int;
+            var px: Int = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
             var y: Float;
-            py = Std.int((r.y + m.cy + m.height) * 24);
+            var py: Int = Std.int((r.y + m.cy + m.height) * 24);
             x = 0.0;
             y = 0.0;
             var var31: Bool;
-            if (this.lmap.infos.dlc != "Purple" && pr.Game.ME.user.br_numActivated() == 5) {
-                var31 = true;
-            } else {
-                var var26: Null<Int>;
-                var26 = 6;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                infosFlagsProps = this.lmap.infos.flagsProps;
-                if (null != null) {
-                    var31 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+            if (!(this.lmap.infos.dlc != "Purple" && pr.Game.ME.user.br_numActivated() == 5)) {
+                var rpGen2: Null<Int> = null;
+                var var26: Null<Int> = 6;
+                var rpGameplay2: Null<Int> = null;
+                var rpMeta2: Null<Int> = null;
+                var rpVisual2: Null<Int> = null;
+                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lmap.infos.flagsProps;
+                if (rpGen2 != null) {
+                    var31 = infosFlagsProps.genFlags & 1 << cast(rpGen2, Int) != 0;
                 } else {
                     if (var26 != null) {
                         var31 = infosFlagsProps.lootFlags & 1 << cast(var26, Int) != 0;
                     } else {
-                        if (null != null) {
-                            var31 = infosFlagsProps.gameplayFlags & 1 << cast(null, Int) != 0;
+                        if (rpGameplay2 != null) {
+                            var31 = infosFlagsProps.gameplayFlags & 1 << cast(rpGameplay2, Int) != 0;
                         } else {
-                            if (null != null) {
-                                var31 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            if (rpMeta2 != null) {
+                                var31 = infosFlagsProps.metaFlags & 1 << cast(rpMeta2, Int) != 0;
                             } else {
-                                if (null != null) {
-                                    var31 = infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                if (rpVisual2 != null) {
+                                    var31 = infosFlagsProps.visualFlags & 1 << cast(rpVisual2, Int) != 0;
                                 } else {
                                     var31 = true;
                                 }
@@ -3980,46 +3900,37 @@ class BiomeDisp extends LevelDisp {
                         }
                     }
                 }
-            }
-            var tileName: String;
-            tileName = (var31 ? "collectorBackEmpty" : "collectorBack");
-            var assetsCommon: SpriteLib;
-            assetsCommon = Assets.common;
-            if (tileName == null || 0 < 0 || !assetsCommon.groups.exists(tileName) || (assetsCommon.groups.get(tileName) : LibGroup).frames.length <= 0) {
+            } else { var31 = true; }
+            var tileName: String = (var31 ? "collectorBackEmpty" : "collectorBack");
+            var assetsCommon: SpriteLib = Assets.common;
+            var rpFrame = 0;
+            if (tileName == null || rpFrame < 0 || !assetsCommon.groups.exists(tileName) || (assetsCommon.groups.get(tileName) : LibGroup).frames .length <= rpFrame) {
                 throw "Unknown group " + tileName;
             }
             var var159: LibGroup = (tileName == null ? assetsCommon.currentGroup : assetsCommon.groups.get(tileName));
             if (var159.frames.length > 1) {
-                var hSprite: HSprite;
-                hSprite = new HSprite(Assets.common, tileName, 0, null);
-                if (null != null) {
-                    null.addChild(hSprite);
+                var rpSmooth: Null<Bool> = null;
+                var rpParent: h2d.Object<Dynamic> = null;
+                var hSprite: HSprite = new HSprite(Assets.common, tileName, 0, null);
+                if (rpParent != null) {
+                    rpParent.addChild(hSprite);
                 }
-                var pivot2: SpritePivot;
-                pivot2 = hSprite.pivot;
+                var pivot2: SpritePivot = hSprite.pivot;
                 pivot2.centerFactorX = 0.0;
                 pivot2.centerFactorY = 0.0;
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
-                if (null != null) {
-                    hSprite.smooth = null;
+                if (rpSmooth != null) {
+                    hSprite.smooth = rpSmooth;
                 }
-                var hspr: HSprite;
-                hspr = hSprite;
-                var anim: AnimManager;
-                anim = hspr.get_anim();
-                var play2: AnimManager;
-                play2 = anim.play(tileName, null, null);
-                var loop2: AnimManager;
-                loop2 = play2.loop(null);
+                var hspr: HSprite = hSprite;
+                var anim: AnimManager = hspr.get_anim();
+                var play2: AnimManager = anim.play(tileName, null, null);
+                var loop2: AnimManager = play2.loop(null);
                 if (!loop2.destroyed && loop2.stack.length > 0) {
-                    var var32: Int;
-                    var32 = loop2.stack.length;
-                    var32 = loop2.stack.length - 1;
-                    loop2.stack[var32].speed = 0.05;
+                    loop2.stack[loop2.stack.length - 1].speed = 0.05;
                 }
-                var hsprPivot: SpritePivot;
-                hsprPivot = hspr.pivot;
+                var hsprPivot: SpritePivot = hspr.pivot;
                 hsprPivot.centerFactorX = 0.5;
                 hsprPivot.centerFactorY = 1.0;
                 hsprPivot.usingFactor = true;
@@ -4029,122 +3940,100 @@ class BiomeDisp extends LevelDisp {
                 hspr.posChanged = true;
                 hspr.y = py;
                 this.level.scroller.addChildAt(hspr, Const.DP_ROOM_BACK_DECO);
-                var setFlags: Int;
-                setFlags = 786432;
-                var xmin: Int;
-                xmin = r.x + m.cx;
-                var xmax: Int;
-                xmax = r.x + m.cx + m.width;
-                var ymin: Int;
-                ymin = r.y + m.cy;
-                var ymax: Int;
-                ymax = r.y + m.cy + m.height;
+                var setFlags: Int = 786432;
+                var xmin: Int = r.x + m.cx;
+                var xmax: Int = r.x + m.cx + m.width;
+                var ymin: Int = r.y + m.cy;
+                var ymax: Int = r.y + m.cy + m.height;
                 for (cy in ymin...ymax) {
                     for (cx in xmin...xmax) {
-                        var lmap2: LevelMap;
-                        lmap2 = this.lmap;
-                        var decoGrid2: Array<Int>;
-                        decoGrid2 = lmap2.decoGrid;
-                        var wid3: Int;
-                        wid3 = lmap2.wid;
-                        var var65: Int;
-                        var65 = cx + cy * lmap2.wid;
-                        var wid4: Int;
-                        wid4 = lmap2.wid;
-                        decoGrid2[var65] = lmap2.decoGrid[cx + cy * lmap2.wid] | setFlags;
+                        var lmap2: LevelMap = this.lmap;
+                        var rpGrid = lmap2.decoGrid;
+                        rpGrid[cx + cy * lmap2.wid] = lmap2.decoGrid[cx + cy * lmap2.wid] | setFlags;
                     }
                 }
-                var var47: Float;
-                var var74: Float;
                 var var77: h2d.col.IPoint;
                 if (!hspr.destroyed && hspr.lib != null && hspr.groupName != null && hspr.frameData != null) {
-                    var hsprFrameData: FrameData;
-                    hsprFrameData = hspr.frameData;
+                    var hsprFrameData: FrameData = hspr.frameData;
                     hspr.rawTile.setPosition(hsprFrameData.x, hsprFrameData.y);
                     hspr.rawTile.setSize(hsprFrameData.wid, hsprFrameData.hei);
-                    var47 = hsprFrameData.realX;
-                    var74 = hsprFrameData.realY;
-                    var realWid2: Float;
-                    realWid2 = hsprFrameData.realWid;
-                    var realHei2: Float;
-                    realHei2 = hsprFrameData.realHei;
+                    var var47: Float = hsprFrameData.realX;
+                    var var74: Float = hsprFrameData.realY;
+                    var realWid2: Float = hsprFrameData.realWid;
+                    var realHei2: Float = hsprFrameData.realHei;
                     var77 = new h2d.col.IPoint();
-                    if (!hspr.pivot.isUndefined && !hspr.pivot.usingFactor) {
+                    var rpPivot = hspr.pivot;
+                    if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
                         var77.x = -Std.int(hspr.pivot.coordX + var47);
                         var77.y = -Std.int(hspr.pivot.coordY + var74);
                     } else {
-                        if (!hspr.pivot.isUndefined && hspr.pivot.usingFactor) {
+                        var rpPivot2 = hspr.pivot;
+                        if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
                             var77.x = -Std.int(realWid2 * hspr.pivot.centerFactorX + var47);
                             var77.y = -Std.int(realHei2 * hspr.pivot.centerFactorY + var74);
                         }
                     }
                 } else {
-                    var47 = hspr.rawTile.width;
-                    var74 = hspr.rawTile.height;
+                    var var47: Float = hspr.rawTile.width;
+                    var var74: Float = hspr.rawTile.height;
                     var77 = new h2d.col.IPoint();
-                    if (!hspr.pivot.isUndefined && !hspr.pivot.usingFactor) {
+                    var rpPivot3 = hspr.pivot;
+                    if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
                         var77.x = -Std.int(hspr.pivot.coordX);
                         var77.y = -Std.int(hspr.pivot.coordY);
                     } else {
-                        if (!hspr.pivot.isUndefined && hspr.pivot.usingFactor) {
+                        var rpPivot4 = hspr.pivot;
+                        if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
                             var77.x = -Std.int(var47 * hspr.pivot.centerFactorX);
                             var77.y = -Std.int(var74 * hspr.pivot.centerFactorY);
                         }
                     }
                 }
-                var hsprRawTile: h2d.Tile;
-                hsprRawTile = hspr.rawTile;
-                hspr.rawTile.dx = var77.x;
-                var hsprRawTile2: h2d.Tile;
-                hsprRawTile2 = hspr.rawTile;
-                hspr.rawTile.dy = var77.y;
-                var47 = px;
-                var hsprRawTile3: h2d.Tile;
-                hsprRawTile3 = hspr.rawTile;
-                var74 = hspr.rawTile.width;
-                var74 *= 0.5;
-                var47 -= var74;
-                x = var47;
-                var47 = py;
-                y = var47;
+                var hsprRawTile: h2d.Tile = hspr.rawTile;
+                hsprRawTile.dx = var77.x;
+                var hsprRawTile2: h2d.Tile = hspr.rawTile;
+                hsprRawTile2.dy = var77.y;
+                x = px - hspr.rawTile.width * 0.5;
+                y = py;
             } else {
-                var tile: h2d.Tile;
-                tile = Assets.common.getTile(tileName, 0, 0.5, 1.0, null);
+                var tile: h2d.Tile = Assets.common.getTile(tileName, 0, 0.5, 1.0, null);
                 super.addPixelTile(this.groupBackWallProps, tile, px, py, 786432, null, null, null, null, null);
                 x = px - tile.width * 0.5;
                 y = py;
             }
             var var89: Bool;
-            if (this.lmap.infos.dlc != "Purple" && pr.Game.ME.user.br_numActivated() == 5) {
-                var89 = true;
-            } else {
-                var var305: Null<Int>;
-                var305 = 6;
-                var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                infosFlagsProps2 = this.lmap.infos.flagsProps;
-                if (null != null) {
-                    var89 = infosFlagsProps2.genFlags & 1 << cast(null, Int) != 0;
+            if (!(this.lmap.infos.dlc != "Purple" && pr.Game.ME.user.br_numActivated() == 5)) {
+                var rpGen: Null<Int> = null;
+                var var305: Null<Int> = 6;
+                var rpGameplay: Null<Int> = null;
+                var rpMeta: Null<Int> = null;
+                var rpVisual: Null<Int> = null;
+                var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.lmap.infos.flagsProps;
+                if (rpGen != null) {
+                    var89 = infosFlagsProps2.genFlags & 1 << cast(rpGen, Int) != 0;
                 } else {
                     if (var305 != null) {
                         var89 = infosFlagsProps2.lootFlags & 1 << cast(var305, Int) != 0;
                     } else {
-                        if (null != null) {
-                            var89 = infosFlagsProps2.gameplayFlags & 1 << cast(null, Int) != 0;
+                        if (rpGameplay != null) {
+                            var89 = infosFlagsProps2.gameplayFlags & 1 << cast(rpGameplay, Int) != 0;
                         } else {
-                            if (null != null) {
-                                var89 = infosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
+                            if (rpMeta != null) {
+                                var89 = infosFlagsProps2.metaFlags & 1 << cast(rpMeta, Int) != 0;
                             } else {
-                                var89 = null == null || infosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
+                                if (rpVisual != null) {
+                                    var89 = infosFlagsProps2.visualFlags & 1 << cast(rpVisual, Int) != 0;
+                                } else {
+                                    var89 = true;
+                                }
                             }
                         }
                     }
                 }
-            }
+            } else { var89 = true; }
             if (!var89) {
-                var fx: HSpriteBE;
-                fx = this.addLightFX("fxCandleCollectorLeft");
-                var fxPivot: SpritePivot;
-                fxPivot = fx.pivot;
+                var fx: HSpriteBE = this.addLightFX("fxCandleCollectorLeft");
+                var fxPivot: SpritePivot = fx.pivot;
                 fxPivot.centerFactorX = 0.0;
                 fxPivot.centerFactorY = 1.0;
                 fxPivot.usingFactor = true;
@@ -4161,8 +4050,7 @@ class BiomeDisp extends LevelDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                var var357: AnimManager;
-                var357 = fx._animManager;
+                var var357: AnimManager = fx._animManager;
                 if (!var357.destroyed && var357.stack.length > 0) {
                     var357.stack[var357.stack.length - 1].speed = 0.5;
                 }
@@ -4176,12 +4064,10 @@ class BiomeDisp extends LevelDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                var var382: AnimManager;
-                var382 = fx._animManager;
-                fx._animManager.unsync();
+                var var382: AnimManager = fx._animManager;
+                var382.unsync();
                 fx = this.addLightFX("fxCandleCollectorRight");
-                var fxPivot2: SpritePivot;
-                fxPivot2 = fx.pivot;
+                var fxPivot2: SpritePivot = fx.pivot;
                 fxPivot2.centerFactorX = 0.0;
                 fxPivot2.centerFactorY = 1.0;
                 fxPivot2.usingFactor = true;
@@ -4198,8 +4084,7 @@ class BiomeDisp extends LevelDisp {
                         fx.onAnimManAlloc(fx._animManager);
                     }
                 }
-                var var402: AnimManager;
-                var402 = fx._animManager;
+                var var402: AnimManager = fx._animManager;
                 if (!var402.destroyed && var402.stack.length > 0) {
                     var402.stack[var402.stack.length - 1].speed = 0.5;
                 }
@@ -4216,220 +4101,124 @@ class BiomeDisp extends LevelDisp {
                 fx._animManager.unsync();
                 super.addDecoLight(px - 120.0, py - 24, "CandleCollector");
                 super.addDecoLight(px + 102.0, py - 24, "CandleCollector");
-                var levelFx: Fx;
-                levelFx = this.level.fx;
-                var e: Emitter;
-                e = new Emitter("collectorBg", 60);
-                if (null != null) {
-                    e.x = cast(null, Float);
-                }
-                if (null != null) {
-                    e.y = cast(null, Float);
-                }
-                if (null != null) {
-                    e.tickS = cast(null, Float);
-                }
+                var levelFx: Fx = this.level.fx;
+                var rtxe: Null<Float> = null;
+                var rtye: Null<Float> = null;
+                var rttickSe: Null<Float> = null;
+                var e: Emitter = new Emitter("collectorBg", 60);
+                if (rtxe != null) e.x = rtxe;
+                if (rtye != null) e.y = rtye;
+                if (rttickSe != null) e.tickS = rttickSe;
                 e.padding = 100;
                 levelFx.emitters.push(e);
                 e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = levelFx.viewport;
-        var x2: Float = e.x;
-        var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    };
+                    var viewport2 = levelFx.viewport;
+                    var x2 = e.x;
+                    var y2 = e.y;
+                    var padding2 = e.padding;
+                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) return false;
+                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) return false;
+                    return true;
+                };
+                var rpW:Null<Float> = null; var rpH:Null<Float> = null;
                 e.x = x + 76.80000000000001;
                 e.y = y - 96.0;
-                if (null != null) {
-                    e.wid = cast(null, Float);
-                }
-                if (null != null) {
-                    e.hei = cast(null, Float);
-                }
-                if (null == null && null != null) {
-                    e.hei = cast(null, Float);
-                }
+                if (rpW != null) e.wid = cast(rpW, Float);
+                if (rpH != null) e.hei = cast(rpH, Float);
+                if (rpH == null && rpW != null) e.hei = cast(rpW, Float);
                 e.tickS = 0.03;
                 e.onUpdate = () -> {
         this.level.fx.collectorBubbles(e.x, e.y, 32.0, 15226780, null, null);
         this.level.fx.collectorSmoke(e.x, e.y, 32.0, 15226780, null);
         return;
     };
-                var levelFx2: Fx;
-                levelFx2 = this.level.fx;
-                var e1: Emitter;
-                e1 = new Emitter("collectorBg", 60);
-                if (null != null) {
-                    e1.x = cast(null, Float);
-                }
-                if (null != null) {
-                    e1.y = cast(null, Float);
-                }
-                if (null != null) {
-                    e1.tickS = cast(null, Float);
-                }
+                var levelFx2: Fx = this.level.fx;
+                var rtxe1: Null<Float> = null;
+                var rtye1: Null<Float> = null;
+                var rttickSe1: Null<Float> = null;
+                var e1: Emitter = new Emitter("collectorBg", 60);
+                if (rtxe1 != null) e1.x = rtxe1;
+                if (rtye1 != null) e1.y = rtye1;
+                if (rttickSe1 != null) e1.tickS = rttickSe1;
                 e1.padding = 100;
                 levelFx2.emitters.push(e1);
                 e1.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = levelFx2.viewport;
-        var x2: Float = e1.x;
-        var y2: Float = e1.y;
-        var padding2: Int = e1.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e1.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e1.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    };
+                    var viewport2 = levelFx2.viewport;
+                    var x2 = e1.x;
+                    var y2 = e1.y;
+                    var padding2 = e1.padding;
+                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e1.wid) return false;
+                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e1.hei) return false;
+                    return true;
+                };
+                var rpW:Null<Float> = null; var rpH:Null<Float> = null;
                 e1.x = x + 230.0;
                 e1.y = y - 144.0;
-                if (null != null) {
-                    e1.wid = cast(null, Float);
-                }
-                if (null != null) {
-                    e1.hei = cast(null, Float);
-                }
-                if (null == null && null != null) {
-                    e1.hei = cast(null, Float);
-                }
+                if (rpW != null) e1.wid = cast(rpW, Float);
+                if (rpH != null) e1.hei = cast(rpH, Float);
+                if (rpH == null && rpW != null) e1.hei = cast(rpW, Float);
                 e1.tickS = 0.03;
                 e1.onUpdate = () -> {
         this.level.fx.collectorBubbles(e1.x, e1.y, 64.0, 8428515, 2.34, cast 20);
         this.level.fx.collectorSmoke(e1.x, e1.y, 64.0, 8428515, 2);
         return;
     };
-                var levelFx3: Fx;
-                levelFx3 = this.level.fx;
-                var e2: Emitter;
-                e2 = new Emitter("collectorBg", 60);
-                if (null != null) {
-                    e2.x = cast(null, Float);
-                }
-                if (null != null) {
-                    e2.y = cast(null, Float);
-                }
-                if (null != null) {
-                    e2.tickS = cast(null, Float);
-                }
+                var levelFx3: Fx = this.level.fx;
+                var rtxe2: Null<Float> = null;
+                var rtye2: Null<Float> = null;
+                var rttickSe2: Null<Float> = null;
+                var e2: Emitter = new Emitter("collectorBg", 60);
+                if (rtxe2 != null) e2.x = rtxe2;
+                if (rtye2 != null) e2.y = rtye2;
+                if (rttickSe2 != null) e2.tickS = rttickSe2;
                 e2.padding = 100;
                 levelFx3.emitters.push(e2);
                 e2.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = levelFx3.viewport;
-        var x2: Float = e2.x;
-        var y2: Float = e2.y;
-        var padding2: Int = e2.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e2.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e2.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    };
+                    var viewport2 = levelFx3.viewport;
+                    var x2 = e2.x;
+                    var y2 = e2.y;
+                    var padding2 = e2.padding;
+                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e2.wid) return false;
+                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e2.hei) return false;
+                    return true;
+                };
+                var rpW:Null<Float> = null; var rpH:Null<Float> = null;
                 e2.x = x + 330.0;
                 e2.y = y - 48.0;
-                if (null != null) {
-                    e2.wid = cast(null, Float);
-                }
-                if (null != null) {
-                    e2.hei = cast(null, Float);
-                }
-                if (null == null && null != null) {
-                    e2.hei = cast(null, Float);
-                }
+                if (rpW != null) e2.wid = cast(rpW, Float);
+                if (rpH != null) e2.hei = cast(rpH, Float);
+                if (rpH == null && rpW != null) e2.hei = cast(rpW, Float);
                 e2.tickS = 0.03;
                 e2.onUpdate = () -> {
         this.level.fx.collectorBubbles(e2.x, e2.y, 32.0, 14595681, 1.5, cast 7);
         this.level.fx.collectorSmoke(e2.x, e2.y, 32.0, 14595681, null);
         return;
     };
-                var levelFx4: Fx;
-                levelFx4 = this.level.fx;
-                var e3: Emitter;
-                e3 = new Emitter("collectorBg", 60);
-                if (null != null) {
-                    e3.x = cast(null, Float);
-                }
-                if (null != null) {
-                    e3.y = cast(null, Float);
-                }
-                if (null != null) {
-                    e3.tickS = cast(null, Float);
-                }
+                var levelFx4: Fx = this.level.fx;
+                var rtxe3: Null<Float> = null;
+                var rtye3: Null<Float> = null;
+                var rttickSe3: Null<Float> = null;
+                var e3: Emitter = new Emitter("collectorBg", 60);
+                if (rtxe3 != null) e3.x = rtxe3;
+                if (rtye3 != null) e3.y = rtye3;
+                if (rttickSe3 != null) e3.tickS = rttickSe3;
                 e3.padding = 100;
                 levelFx4.emitters.push(e3);
                 e3.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = levelFx4.viewport;
-        var x2: Float = e3.x;
-        var y2: Float = e3.y;
-        var padding2: Int = e3.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e3.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e3.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    };
+                    var viewport2 = levelFx4.viewport;
+                    var x2 = e3.x;
+                    var y2 = e3.y;
+                    var padding2 = e3.padding;
+                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e3.wid) return false;
+                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e3.hei) return false;
+                    return true;
+                };
+                var rpW:Null<Float> = null; var rpH:Null<Float> = null;
                 e3.x = x + 435.0;
                 e3.y = y - 84.0;
-                if (null != null) {
-                    e3.wid = cast(null, Float);
-                }
-                if (null != null) {
-                    e3.hei = cast(null, Float);
-                }
-                if (null == null && null != null) {
-                    e3.hei = cast(null, Float);
-                }
+                if (rpW != null) e3.wid = cast(rpW, Float);
+                if (rpH != null) e3.hei = cast(rpH, Float);
+                if (rpH == null && rpW != null) e3.hei = cast(rpW, Float);
                 e3.tickS = 0.03;
                 e3.onUpdate = () -> {
         this.level.fx.collectorBubbles(e3.x, e3.y, 32.0, 4502908, cast 3, cast 8);
@@ -4441,20 +4230,21 @@ class BiomeDisp extends LevelDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         super.decorateRoom(r);
-        var m: Marker;
-        var px: Int;
-        var py: Int;
-        var tile: h2d.Tile;
-        var ceil: Int;
-        var hei: Int;
-        if (r.rType != "Treasure" && r.rType != "CursedTreasure" && r.rType != "SubLevelTreasure" && r.rType != "MultiTreasure" && r.rType != "BankEntrance") {
+        if (r.rType == "Treasure" || r.rType == "CursedTreasure" || r.rType == "SubLevelTreasure" || r.rType == "MultiTreasure" || r.rType == "BankEntrance") {
+            var m = r.getMarker("SpecialEquipment", null);
+            var px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
+            var py = Std.int((r.y + m.cy + m.height) * 24);
+            this.addTorch(px - 168, py - 96, null);
+            this.addTorch(px + 168, py - 96, null);
+            super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("treasureAltar", 0, 0.5, 1.0, null), px, py, 262144, null, null, null, null, null);
+            super.addDecoLight(px, py - 144, "AmbientLight");
+            super.disableDecoratorAt(r.x, r.y, r.wid, r.hei);
+        } else {
             if (r.rType == "EliteJail") {
-                m = r.getMarker("EliteShrine", null);
-                px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
-                py = Std.int((r.y + m.cy + m.height) * 24);
+                var m = r.getMarker("EliteShrine", null);
+                var px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
+                var py = Std.int((r.y + m.cy + m.height) * 24);
                 this.addTorch(px - 168, py - 96, null);
                 this.addTorch(px + 168, py - 96, null);
                 super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("eliteRoomBack", 0, 0.5, 1.0, null), px, py, 262144, null, null, null, null, null);
@@ -4464,24 +4254,30 @@ class BiomeDisp extends LevelDisp {
                 if (r.rType == "Collector") {
                     this.addCollectorDeco(r);
                 } else {
-                    if (r.rType != "MetaLadderKey" && r.rType != "MetaTeleportKey") {
+                    if (r.rType == "MetaLadderKey" || r.rType == "MetaTeleportKey") {
+                        var m = r.getMarker("EliteShrine", null);
+                        var px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
+                        var py = Std.int((r.y + m.cy + m.height) * 24);
+                        this.addTorch(px - 144, py - 72, null);
+                        this.addTorch(px + 144, py - 72, null);
+                        super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("eliteLogoBack", 0, 0.5, 0.5, null), px, py - 120, 262144, null, null, null, null, null);
+                        this.addEliteFront(px, py);
+                        super.addDecoLight(px, py - 144, "AmbientLight");
+                    } else {
                         if (r.rType == "Healing") {
-                            m = r.getMarker("SpecialEquipment", null);
-                            px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
-                            py = Std.int((r.y + m.cy + m.height) * 24);
+                            var m = r.getMarker("SpecialEquipment", null);
+                            var px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
+                            var py = Std.int((r.y + m.cy + m.height) * 24);
                             super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("HealFlaskBack", 0, 0.5, 1.0, null), px, py, 262144, null, null, null, null, null);
                         } else {
                             if (r.rType == "Blacksmith") {
-                                var lightColor: Int;
-                                lightColor = 16746560;
-                                var lightPart: Int;
-                                lightPart = 15349282;
-                                var depth: Float;
-                                depth = 0.35;
-                                m = r.getMarker("SpecialEquipment", null);
-                                px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
-                                py = Std.int((r.y + m.cy + m.height) * 24);
-                                tile = Assets.common.getTile("foundryBack", 0, 0.5, 1.0, null);
+                                var lightColor: Int = 16746560;
+                                var lightPart: Int = 15349282;
+                                var depth: Float = 0.35;
+                                var m = r.getMarker("SpecialEquipment", null);
+                                var px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
+                                var py = Std.int((r.y + m.cy + m.height) * 24);
+                                var tile = Assets.common.getTile("foundryBack", 0, 0.5, 1.0, null);
                                 super.addPixelTile(this.groupBackProps, tile, px, py, 786432, null, null, null, null, null);
                                 var cells: Array<{ var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; }>;
                                 cells = ([] : Array<{ var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; }>);
@@ -4492,520 +4288,617 @@ class BiomeDisp extends LevelDisp {
                                 minX = Std.int((r.x + m.cx + 3) * 24);
                                 maxX = Std.int((r.x + m.cx + 5) * 24);
                                 var i: Int;
-                                var var63: Int;
-                                var var82: Int;
-                                var var57: Float;
                                 for (i in 0...3) {
-                                    var assetsCommon: SpriteLib;
-                                    assetsCommon = Assets.common;
-                                    if (0 < 0 || !assetsCommon.groups.exists("foundryJunk") || (assetsCommon.groups.get("foundryJunk") : LibGroup).frames.length <= 0) {
+                                    var assetsCommon: SpriteLib = Assets.common;
+                                    var randomFn: Int->Int = null;
+                                    var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                    var frameIndex = 0;
+                                    if (frameIndex < 0 || !assetsCommon.groups.exists("foundryJunk") || (assetsCommon.groups.get("foundryJunk") : LibGroup).frames.length <= frameIndex) {
                                         throw "Unknown group " + "foundryJunk";
                                     }
-                                    var var70: ((Int) -> Int);
-                                    var70 = (null == null ? Std.random : null);
-                                    var groups2: haxe.ds.StringMap<LibGroup>;
-                                    groups2 = assetsCommon.groups;
-                                    var get2: Dynamic;
-                                    get2 = assetsCommon.groups.get("foundryJunk");
-                                    var var320: LibGroup;
-                                    var320 = get2;
-                                    var frames2: Array<FrameData>;
-                                    frames2 = cast var320.frames;
-                                    var var62: Int;
-                                    var62 = var320.frames.length;
-                                    var62 = var70(var320.frames.length);
-                                    var var322: Null<Int>;
-                                    var322 = var62;
+                                    var var70 = randomFn == null ? Std.random : randomFn;
+                                    var var322:Null<Int> = var70(assetsCommon.groups.get("foundryJunk").frames.length);
+                                    var defaultSmoothing:Null<Bool> = null;
                                     if (var322 == null) {
                                         var322 = 0;
                                     }
-                                    var junk: HSprite;
-                                    junk = new HSprite(assetsCommon, "foundryJunk", var322);
-                                    if (__dcNp != null) {
-                                        __dcNp.addChild(junk);
+                                    var junk: HSprite = new HSprite(assetsCommon, "foundryJunk", var322);
+                                    if (spriteParent != null) {
+                                        spriteParent.addChild(junk);
                                     }
-                                    var junkPivot: SpritePivot;
-                                    junkPivot = junk.pivot;
+                                    var junkPivot: SpritePivot = junk.pivot;
                                     junkPivot.centerFactorX = 0.0;
                                     junkPivot.centerFactorY = 0.0;
                                     junkPivot.usingFactor = true;
                                     junkPivot.isUndefined = false;
-                                    if (__dcNs != null) {
-                                        junk.smooth = __dcNs;
+                                    if (defaultSmoothing != null) {
+                                        junk.smooth = defaultSmoothing;
                                     }
-                                    var junkPivot2: SpritePivot;
-                                    junkPivot2 = junk.pivot;
+                                    var junkPivot2: SpritePivot = junk.pivot;
                                     junkPivot2.centerFactorX = 0.5;
                                     junkPivot2.centerFactorY = 1.0;
                                     junkPivot2.usingFactor = true;
                                     junkPivot2.isUndefined = false;
-                                    var var78: h2d.BlendMode;
-                                    var78 = h2d.BlendMode.None;
+                                    var var78: h2d.BlendMode = h2d.BlendMode.None;
                                     junk.blendMode = var78;
-                                    var junkLib: SpriteLib;
-                                    junkLib = junk.lib;
-                                    var normalMapFromSprite: h3d.mat.Texture;
-                                    normalMapFromSprite = junk.lib.getNormalMapFromSprite(junk);
-                                    var normalMap: NormalMap;
-                                    normalMap = new NormalMap(normalMapFromSprite);
-                                    var addShader2: hxsl.Shader;
-                                    addShader2 = junk.addShader(normalMap);
-                                    (cast addShader2 : NormalMap);
+                                    (cast junk.addShader(new NormalMap(junk.lib.getNormalMapFromSprite(junk))) : NormalMap);
                                     this.applyLayerConf(junk, "MainBackProps");
-                                    var63 = r.x;
-                                    var82 = m.cx;
-                                    var63 += var82;
-                                    var63 += 3;
-                                    var63 += i;
-                                    var63 *= 24;
-                                    var57 = var63;
-                                    var63 = Std.int(var57);
-                                    var var83: Float;
-                                    var83 = var63;
-                                    var random2: Float;
-                                    random2 = Math.random();
-                                    var63 = Std.random(2);
-                                    var63 *= 2;
-                                    var63 -= 1;
-                                    var var339: Float;
-                                    var339 = var83 + random2 * 10.0 * var63;
-                                    var63 = r.y;
-                                    var82 = m.cy;
-                                    var63 += var82;
-                                    var82 = m.height;
-                                    var63 += var82;
-                                    var63 *= 24;
-                                    var var340: Float;
-                                    var340 = var63;
-                                    var63 = Std.int(var340);
-                                    var63 -= 40;
-                                    junk.posChanged = true;
-                                    junk.x = var339;
-                                    junk.posChanged = true;
-                                    junk.y = var63;
-                                    var level2: pr.Level;
-                                    level2 = this.level;
-                                    var levelScroller: LightedLayers;
-                                    levelScroller = this.level.scroller;
-                                    var63 = Const.DP_ROOM_BACK_DECO;
-                                    var63 = Const.DP_ROOM_BACK_DECO + 1;
-                                    levelScroller.addChildAt(junk, var63);
-                                    var57 = junk.y;
-                                    var63 = Std.random(2);
-                                    var63 *= 2;
-                                    var63 -= 1;
-                                    var var90: { var baseY: Float; var dir: Int; var dx: Float; var dy: Float; var hs: HSprite; var maxX: Float; var minX: Float; var speedY: Float; };
-                                    var90 = cast {};
-                                    var90.hs = junk;
-                                    var90.speedY = cast 0;
-                                    var90.baseY = var57;
-                                    var90.dy = cast 0;
-                                    var90.dx = cast 0;
-                                    var90.dir = var63;
-                                    var90.minX = minX;
-                                    var90.maxX = maxX;
-                                    junks.push(var90);
+                                    {
+                                        var junkX: Float = Std.int((r.x + m.cx + 3 + i) * 24) + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
+                                        var junkY: Float = Std.int((r.y + m.cy + m.height) * 24) - 40;
+                                        junk.posChanged = true;
+                                        junk.x = junkX;
+                                        junk.posChanged = true;
+                                        junk.y = junkY;
+                                    }
+                                    this.level.scroller.addChildAt(junk, Const.DP_ROOM_BACK_DECO + 1);
+                                    var baseY = junk.y;
+                                    var dir = Std.random(2) * 2 - 1;
+                                    junks.push({hs: junk, speedY: (0:Float), baseY:baseY, dy:(0:Float), dx:(0:Float), dir:dir, minX:minX, maxX:maxX});
                                 }
                                 minX = this.level.map.getLeftWall(r.x + m.cx, r.y + m.cy, null) * 24;
                                 maxX = this.level.map.getRightWall(r.x + m.cx, r.y + m.cy, null) * 24;
-                                var var58: Int;
-                                var58 = m.width * 2;
-                                var var94: Int;
-                                for (i in 0...var58) {
-                                    var63 = Std.random(100);
-                                    if (var63 < 60) {
-                                        var assetsCommon2: SpriteLib;
-                                        assetsCommon2 = Assets.common;
-                                        var63 = Std.random(100);
-                                        var var356: String;
-                                        var356 = (var63 < 20 ? "foundryJunk" : "foundryRock");
-                                        if (var356 == null || 0 < 0 || !assetsCommon2.groups.exists(var356) || (assetsCommon2.groups.get(var356) : LibGroup).frames.length <= 0) {
+                                for (i in 0...(m.width * 2)) {
+                                    if (Std.random(100) < 60) {
+                                        var assetsCommon2: SpriteLib = Assets.common;
+                                        var var356: String = (Std.random(100) < 20 ? "foundryJunk" : "foundryRock");
+                                        var randomFn: Int->Int = null;
+                                        var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                        var frameIndex = 0;
+                                        if (var356 == null || frameIndex < 0 || !assetsCommon2.groups.exists(var356) || (assetsCommon2.groups.get(var356) : LibGroup).frames.length <= frameIndex) {
                                             throw "Unknown group " + var356;
                                         }
                                         var var367: LibGroup;
                                         if (var356 == null) {
                                             var367 = assetsCommon2.currentGroup;
                                         } else {
-                                            var groups3: haxe.ds.StringMap<LibGroup>;
-                                            groups3 = assetsCommon2.groups;
-                                            var367 = assetsCommon2.groups.get(var356);
+                                            var groups3: haxe.ds.StringMap<LibGroup> = assetsCommon2.groups;
+                                            var367 = groups3.get(var356);
                                         }
-                                        var var370: ((Int) -> Int);
-                                        var370 = (null == null ? Std.random : null);
-                                        var frames3: Array<FrameData>;
-                                        frames3 = cast var367.frames;
-                                        var82 = var367.frames.length;
-                                        var82 = var370(var367.frames.length);
-                                        var var372: Null<Int>;
-                                        var372 = var82;
+                                        var var370 = randomFn == null ? Std.random : randomFn;
+                                        var var372:Null<Int> = var370(var367.frames.length);
+                                        var defaultSmoothing:Null<Bool> = null;
                                         if (var372 == null) {
                                             var372 = 0;
                                         }
-                                        var junk1: HSprite;
-                                        junk1 = new HSprite(assetsCommon2, var356, var372);
-                                        if (__dcNp != null) {
-                                            __dcNp.addChild(junk1);
+                                        var junk1: HSprite = new HSprite(assetsCommon2, var356, var372);
+                                        if (spriteParent != null) {
+                                            spriteParent.addChild(junk1);
                                         }
-                                        var junk1Pivot: SpritePivot;
-                                        junk1Pivot = junk1.pivot;
+                                        var junk1Pivot: SpritePivot = junk1.pivot;
                                         junk1Pivot.centerFactorX = 0.0;
                                         junk1Pivot.centerFactorY = 0.0;
                                         junk1Pivot.usingFactor = true;
                                         junk1Pivot.isUndefined = false;
-                                        if (__dcNs != null) {
-                                            junk1.smooth = __dcNs;
+                                        if (defaultSmoothing != null) {
+                                            junk1.smooth = defaultSmoothing;
                                         }
-                                        var junk1Pivot2: SpritePivot;
-                                        junk1Pivot2 = junk1.pivot;
+                                        var junk1Pivot2: SpritePivot = junk1.pivot;
                                         junk1Pivot2.centerFactorX = 0.5;
                                         junk1Pivot2.centerFactorY = 1.0;
                                         junk1Pivot2.usingFactor = true;
                                         junk1Pivot2.isUndefined = false;
-                                        var var383: h2d.BlendMode;
-                                        var383 = h2d.BlendMode.None;
+                                        var var383: h2d.BlendMode = h2d.BlendMode.None;
                                         junk1.blendMode = var383;
-                                        var junk1Lib: SpriteLib;
-                                        junk1Lib = junk1.lib;
-                                        var normalMapFromSprite2: h3d.mat.Texture;
-                                        normalMapFromSprite2 = junk1.lib.getNormalMapFromSprite(junk1);
-                                        var normalMap2: NormalMap;
-                                        normalMap2 = new NormalMap(normalMapFromSprite2);
-                                        var addShader3: hxsl.Shader;
-                                        addShader3 = junk1.addShader(normalMap2);
-                                        (cast addShader3 : NormalMap);
+                                        (cast junk1.addShader(new NormalMap(junk1.lib.getNormalMapFromSprite(junk1))) : NormalMap);
                                         this.applyLayerConf(junk1, "MainBackProps");
-                                        var var92: Int;
-                                        var92 = r.x;
-                                        var94 = m.cx;
-                                        var92 += var94;
-                                        var57 = var92;
-                                        var57 += i * 0.5;
-                                        var57 *= 24.0;
-                                        var92 = Std.int(var57);
-                                        var var396: Float;
-                                        var396 = var92;
-                                        var random3: Float;
-                                        random3 = Math.random();
-                                        var92 = Std.random(2);
-                                        var92 *= 2;
-                                        var92 -= 1;
-                                        var var402: Float;
-                                        var402 = var396 + random3 * 12.0 * var92;
-                                        var92 = r.y;
-                                        var94 = m.cy;
-                                        var92 += var94;
-                                        var94 = m.height;
-                                        var92 += var94;
-                                        var92 *= 24;
-                                        var var403: Float;
-                                        var403 = var92;
-                                        var92 = Std.int(var403);
-                                        junk1.posChanged = true;
-                                        junk1.x = var402;
-                                        junk1.posChanged = true;
-                                        junk1.y = var92;
-                                        var level3: pr.Level;
-                                        level3 = this.level;
-                                        var levelScroller2: LightedLayers;
-                                        levelScroller2 = this.level.scroller;
-                                        var92 = Const.DP_ROOM_BACK_DECO;
-                                        var92 = Const.DP_ROOM_BACK_DECO + 1;
-                                        levelScroller2.addChildAt(junk1, var92);
-                                        var57 = junk1.y;
-                                        var92 = Std.random(2);
-                                        var92 *= 2;
-                                        var92 -= 1;
-                                        var var410: { var baseY: Float; var dir: Int; var dx: Float; var dy: Float; var hs: HSprite; var maxX: Float; var minX: Float; var speedY: Float; };
-                                        var410 = cast {};
-                                        var410.hs = junk1;
-                                        var410.speedY = cast 0;
-                                        var410.baseY = var57;
-                                        var410.dy = cast 0;
-                                        var410.dx = cast 0;
-                                        var410.dir = var92;
-                                        var410.minX = minX;
-                                        var410.maxX = maxX;
-                                        junks.push(var410);
-                                    }
-                                }
-                                var var416: Null<Int>;
-                                var416 = 0;
-                                var var95: Null<Float>;
-                                var95 = 0.5;
-                                var var96: Null<Float>;
-                                var96 = cast 0;
-                                if (var96 == null) {
-                                    var96 = 0.0;
-                                }
-                                if (var95 == null) {
-                                    var95 = 0.0;
-                                }
-                                if (var416 == null) {
-                                    var416 = 0;
-                                }
-                                var hammerBot: HSprite;
-                                hammerBot = new HSprite(Assets.common, "foundryHammerBot", var416);
-                                if (__dcNp != null) {
-                                    __dcNp.addChild(hammerBot);
-                                }
-                                var hammerBotPivot: SpritePivot;
-                                hammerBotPivot = hammerBot.pivot;
-                                hammerBotPivot.centerFactorX = cast(var95, Float);
-                                hammerBotPivot.centerFactorY = cast(var96, Float);
-                                hammerBotPivot.usingFactor = true;
-                                hammerBotPivot.isUndefined = false;
-                                if (__dcNs != null) {
-                                    hammerBot.smooth = __dcNs;
-                                }
-                                hammerBot.blendMode = h2d.BlendMode.None;
-                                (cast hammerBot.addShader(new NormalMap(hammerBot.lib.getNormalMapFromSprite(hammerBot))) : NormalMap);
-                                this.applyLayerConf(hammerBot, "MainBackProps");
-                                var var438: Float;
-                                var438 = Std.int((r.x + m.cx + 5) * 24);
-                                var58 = Std.int((r.y + m.cy) * 24);
-                                hammerBot.posChanged = true;
-                                hammerBot.x = var438;
-                                hammerBot.posChanged = true;
-                                hammerBot.y = var58;
-                                this.level.scroller.addChildAt(hammerBot, Const.DP_ROOM_BACK_DECO);
-                                var var446: Null<Int>;
-                                var446 = 0;
-                                var var447: Null<Float>;
-                                var447 = 0.5;
-                                var var99: Null<Float>;
-                                var99 = cast 0;
-                                if (var99 == null) {
-                                    var99 = 0.0;
-                                }
-                                if (var447 == null) {
-                                    var447 = 0.0;
-                                }
-                                if (var446 == null) {
-                                    var446 = 0;
-                                }
-                                var hammerTop: HSprite;
-                                hammerTop = new HSprite(Assets.common, "foundryHammerTop", var446);
-                                if (__dcNp != null) {
-                                    __dcNp.addChild(hammerTop);
-                                }
-                                var hammerTopPivot: SpritePivot;
-                                hammerTopPivot = hammerTop.pivot;
-                                hammerTopPivot.centerFactorX = cast(var447, Float);
-                                hammerTopPivot.centerFactorY = cast(var99, Float);
-                                hammerTopPivot.usingFactor = true;
-                                hammerTopPivot.isUndefined = false;
-                                if (__dcNs != null) {
-                                    hammerTop.smooth = __dcNs;
-                                }
-                                hammerTop.blendMode = h2d.BlendMode.None;
-                                (cast hammerTop.addShader(new NormalMap(hammerTop.lib.getNormalMapFromSprite(hammerTop))) : NormalMap);
-                                this.applyLayerConf(hammerTop, "MainBackProps");
-                                var var466: Float;
-                                var466 = Std.int((r.x + m.cx + 5) * 24);
-                                var var59: Int;
-                                var59 = Std.int((r.y + m.cy) * 24);
-                                hammerTop.posChanged = true;
-                                hammerTop.x = var466;
-                                hammerTop.posChanged = true;
-                                hammerTop.y = var59;
-                                this.level.scroller.addChildAt(hammerTop, Const.DP_ROOM_BACK_DECO);
-                                var var474: Null<Float>;
-                                var474 = 0.5;
-                                var var104: Null<Float>;
-                                var104 = cast 1;
-                                if (var104 == null) {
-                                    var104 = 0.0;
-                                }
-                                if (var474 == null) {
-                                    var474 = 0.0;
-                                }
-                                var light2: HSprite;
-                                light2 = new HSprite(Assets.common, "foundryLight2");
-                                if (__dcNp != null) {
-                                    __dcNp.addChild(light2);
-                                }
-                                var light2Pivot: SpritePivot;
-                                light2Pivot = light2.pivot;
-                                light2Pivot.centerFactorX = cast(var474, Float);
-                                light2Pivot.centerFactorY = cast(var104, Float);
-                                light2Pivot.usingFactor = true;
-                                light2Pivot.isUndefined = false;
-                                if (__dcNs != null) {
-                                    light2.smooth = __dcNs;
-                                }
-                                light2.posChanged = true;
-                                light2.x = px;
-                                light2.posChanged = true;
-                                light2.y = py;
-                                light2.alpha = 0.0;
-                                light2.blendMode = h2d.BlendMode.Add;
-                                this.level.scroller.addChildAt(light2, Const.DP_ROOM_BACK_FX);
-                                var57 = hammerTop.y;
-                                var var111: h2d.col.IPoint;
-                                if (!hammerTop.destroyed && hammerTop.lib != null && hammerTop.groupName != null && hammerTop.frameData != null) {
-                                    var hammerTopFrameData: FrameData;
-                                    hammerTopFrameData = hammerTop.frameData;
-                                    hammerTop.rawTile.setPosition(hammerTopFrameData.x, hammerTopFrameData.y);
-                                    hammerTop.rawTile.setSize(hammerTopFrameData.wid, hammerTopFrameData.hei);
-                                    var realX2: Float;
-                                    realX2 = hammerTopFrameData.realX;
-                                    var realY2: Float;
-                                    realY2 = hammerTopFrameData.realY;
-                                    var realWid2: Float;
-                                    realWid2 = hammerTopFrameData.realWid;
-                                    var realHei2: Float;
-                                    realHei2 = hammerTopFrameData.realHei;
-                                    var111 = new h2d.col.IPoint();
-                                    if (!hammerTop.pivot.isUndefined && !hammerTop.pivot.usingFactor) {
-                                        var111.x = -Std.int(hammerTop.pivot.coordX + realX2);
-                                        var111.y = -Std.int(hammerTop.pivot.coordY + realY2);
-                                    } else {
-                                        if (!hammerTop.pivot.isUndefined && hammerTop.pivot.usingFactor) {
-                                            var111.x = -Std.int(realWid2 * hammerTop.pivot.centerFactorX + realX2);
-                                            var111.y = -Std.int(realHei2 * hammerTop.pivot.centerFactorY + realY2);
+                                        {
+                                            var junkX: Float = Std.int((r.x + m.cx + i * 0.5) * 24.0) + Math.random() * 12.0 * (Std.random(2) * 2 - 1);
+                                            var junkY: Float = Std.int((r.y + m.cy + m.height) * 24);
+                                            junk1.posChanged = true;
+                                            junk1.x = junkX;
+                                            junk1.posChanged = true;
+                                            junk1.y = junkY;
                                         }
-                                    }
-                                } else {
-                                    var rawTileWidth: Float;
-                                    rawTileWidth = hammerTop.rawTile.width;
-                                    var rawTileHeight: Float;
-                                    rawTileHeight = hammerTop.rawTile.height;
-                                    var111 = new h2d.col.IPoint();
-                                    if (!hammerTop.pivot.isUndefined && !hammerTop.pivot.usingFactor) {
-                                        var111.x = -Std.int(hammerTop.pivot.coordX);
-                                        var111.y = -Std.int(hammerTop.pivot.coordY);
-                                    } else {
-                                        if (!hammerTop.pivot.isUndefined && hammerTop.pivot.usingFactor) {
-                                            var111.x = -Std.int(rawTileWidth * hammerTop.pivot.centerFactorX);
-                                            var111.y = -Std.int(rawTileHeight * hammerTop.pivot.centerFactorY);
-                                        }
+                                        this.level.scroller.addChildAt(junk1, Const.DP_ROOM_BACK_DECO + 1);
+                                        var baseY = junk1.y;
+                                        var dir = Std.random(2) * 2 - 1;
+                                        junks.push({hs: junk1, speedY: (0:Float), baseY:baseY, dy:(0:Float), dx:(0:Float), dir:dir, minX:minX, maxX:maxX});
                                     }
                                 }
-                                hammerTop.rawTile.dx = var111.x;
-                                hammerTop.rawTile.dy = var111.y;
-                                var var542: Float;
-                                var542 = var57 - (hammerTop.rawTile.height >> 1);
-                                hammerTop.posChanged = true;
-                                hammerTop.y = var542;
-                                var57 = hammerTop.y;
-                                var var555: h2d.col.IPoint;
-                                if (!hammerTop.destroyed && hammerTop.lib != null && hammerTop.groupName != null && hammerTop.frameData != null) {
-                                    var hammerTopFrameData2: FrameData;
-                                    hammerTopFrameData2 = hammerTop.frameData;
-                                    hammerTop.rawTile.setPosition(hammerTopFrameData2.x, hammerTopFrameData2.y);
-                                    hammerTop.rawTile.setSize(hammerTopFrameData2.wid, hammerTopFrameData2.hei);
-                                    var realX3: Float;
-                                    realX3 = hammerTopFrameData2.realX;
-                                    var realY3: Float;
-                                    realY3 = hammerTopFrameData2.realY;
-                                    var realWid3: Float;
-                                    realWid3 = hammerTopFrameData2.realWid;
-                                    var realHei3: Float;
-                                    realHei3 = hammerTopFrameData2.realHei;
-                                    var555 = new h2d.col.IPoint();
-                                    if (!hammerTop.pivot.isUndefined && !hammerTop.pivot.usingFactor) {
-                                        var555.x = -Std.int(hammerTop.pivot.coordX + realX3);
-                                        var555.y = -Std.int(hammerTop.pivot.coordY + realY3);
-                                    } else {
-                                        if (!hammerTop.pivot.isUndefined && hammerTop.pivot.usingFactor) {
-                                            var555.x = -Std.int(realWid3 * hammerTop.pivot.centerFactorX + realX3);
-                                            var555.y = -Std.int(realHei3 * hammerTop.pivot.centerFactorY + realY3);
-                                        }
+                                {
+                                    var var416: Null<Int> = 0;
+                                    var var95: Null<Float> = 0.5;
+                                    var var96: Null<Float> = cast 0;
+                                    var defaultSmoothing:Null<Bool> = null;
+                                    var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                    if (var96 == null) {
+                                        var96 = 0.0;
                                     }
-                                } else {
-                                    var rawTileWidth2: Float;
-                                    rawTileWidth2 = hammerTop.rawTile.width;
-                                    var rawTileHeight2: Float;
-                                    rawTileHeight2 = hammerTop.rawTile.height;
-                                    var555 = new h2d.col.IPoint();
-                                    if (!hammerTop.pivot.isUndefined && !hammerTop.pivot.usingFactor) {
-                                        var555.x = -Std.int(hammerTop.pivot.coordX);
-                                        var555.y = -Std.int(hammerTop.pivot.coordY);
-                                    } else {
-                                        if (!hammerTop.pivot.isUndefined && hammerTop.pivot.usingFactor) {
-                                            var555.x = -Std.int(rawTileWidth2 * hammerTop.pivot.centerFactorX);
-                                            var555.y = -Std.int(rawTileHeight2 * hammerTop.pivot.centerFactorY);
+                                    if (var95 == null) {
+                                        var95 = 0.0;
+                                    }
+                                    if (var416 == null) {
+                                        var416 = 0;
+                                    }
+                                    var hammerBot: HSprite = new HSprite(Assets.common, "foundryHammerBot", var416);
+                                    if (spriteParent != null) {
+                                        spriteParent.addChild(hammerBot);
+                                    }
+                                    var hammerBotPivot: SpritePivot = hammerBot.pivot;
+                                    hammerBotPivot.centerFactorX = cast(var95, Float);
+                                    hammerBotPivot.centerFactorY = cast(var96, Float);
+                                    hammerBotPivot.usingFactor = true;
+                                    hammerBotPivot.isUndefined = false;
+                                    if (defaultSmoothing != null) {
+                                        hammerBot.smooth = defaultSmoothing;
+                                    }
+                                    hammerBot.blendMode = h2d.BlendMode.None;
+                                    (cast hammerBot.addShader(new NormalMap(hammerBot.lib.getNormalMapFromSprite(hammerBot))) : NormalMap);
+                                    this.applyLayerConf(hammerBot, "MainBackProps");
+                                    {
+                                        var var438: Float = Std.int((r.x + m.cx + 5) * 24);
+                                        var var58:Float = Std.int((r.y + m.cy) * 24);
+                                        hammerBot.posChanged = true;
+                                        hammerBot.x = var438;
+                                        hammerBot.posChanged = true;
+                                        hammerBot.y = var58;
+                                    }
+                                    this.level.scroller.addChildAt(hammerBot, Const.DP_ROOM_BACK_DECO);
+                                    var var446: Null<Int> = 0;
+                                    var var447: Null<Float> = 0.5;
+                                    var var99: Null<Float> = cast 0;
+                                    var defaultSmoothing:Null<Bool> = null;
+                                    var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                    if (var99 == null) {
+                                        var99 = 0.0;
+                                    }
+                                    if (var447 == null) {
+                                        var447 = 0.0;
+                                    }
+                                    if (var446 == null) {
+                                        var446 = 0;
+                                    }
+                                    var hammerTop: HSprite = new HSprite(Assets.common, "foundryHammerTop", var446);
+                                    if (spriteParent != null) {
+                                        spriteParent.addChild(hammerTop);
+                                    }
+                                    var hammerTopPivot: SpritePivot = hammerTop.pivot;
+                                    hammerTopPivot.centerFactorX = cast(var447, Float);
+                                    hammerTopPivot.centerFactorY = cast(var99, Float);
+                                    hammerTopPivot.usingFactor = true;
+                                    hammerTopPivot.isUndefined = false;
+                                    if (defaultSmoothing != null) {
+                                        hammerTop.smooth = defaultSmoothing;
+                                    }
+                                    hammerTop.blendMode = h2d.BlendMode.None;
+                                    (cast hammerTop.addShader(new NormalMap(hammerTop.lib.getNormalMapFromSprite(hammerTop))) : NormalMap);
+                                    this.applyLayerConf(hammerTop, "MainBackProps");
+                                    {
+                                        var var466: Float = Std.int((r.x + m.cx + 5) * 24);
+                                        var var59:Float = Std.int((r.y + m.cy) * 24);
+                                        hammerTop.posChanged = true;
+                                        hammerTop.x = var466;
+                                        hammerTop.posChanged = true;
+                                        hammerTop.y = var59;
+                                    }
+                                    this.level.scroller.addChildAt(hammerTop, Const.DP_ROOM_BACK_DECO);
+                                    var var474: Null<Float> = 0.5;
+                                    var var104: Null<Float> = cast 1;
+                                    var defaultSmoothing:Null<Bool> = null;
+                                    var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                    if (var104 == null) {
+                                        var104 = 0.0;
+                                    }
+                                    if (var474 == null) {
+                                        var474 = 0.0;
+                                    }
+                                    var light2: HSprite = new HSprite(Assets.common, "foundryLight2", 0);
+                                    if (spriteParent != null) {
+                                        spriteParent.addChild(light2);
+                                    }
+                                    var light2Pivot: SpritePivot = light2.pivot;
+                                    light2Pivot.centerFactorX = cast(var474, Float);
+                                    light2Pivot.centerFactorY = cast(var104, Float);
+                                    light2Pivot.usingFactor = true;
+                                    light2Pivot.isUndefined = false;
+                                    if (defaultSmoothing != null) {
+                                        light2.smooth = defaultSmoothing;
+                                    }
+                                    light2.posChanged = true;
+                                    light2.x = px;
+                                    light2.posChanged = true;
+                                    light2.y = py;
+                                    light2.alpha = 0.0;
+                                    light2.blendMode = h2d.BlendMode.Add;
+                                    this.level.scroller.addChildAt(light2, Const.DP_ROOM_BACK_FX);
+                                    {
+                                        var var57 = hammerTop.y;
+                                        var var111: h2d.col.IPoint;
+                                        if (!hammerTop.destroyed && hammerTop.lib != null && hammerTop.groupName != null && hammerTop.frameData != null) {
+                                            var hammerTopFrameData: FrameData = hammerTop.frameData;
+                                            hammerTop.rawTile.setPosition(hammerTopFrameData.x, hammerTopFrameData.y);
+                                            hammerTop.rawTile.setSize(hammerTopFrameData.wid, hammerTopFrameData.hei);
+                                            var realX2: Float = hammerTopFrameData.realX;
+                                            var realY2: Float = hammerTopFrameData.realY;
+                                            var realWid2: Float = hammerTopFrameData.realWid;
+                                            var realHei2: Float = hammerTopFrameData.realHei;
+                                            var111 = new h2d.col.IPoint();
+                                            var rpPivot = hammerTop.pivot;
+                                            if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                                                var111.x = -Std.int(hammerTop.pivot.coordX + realX2);
+                                                var111.y = -Std.int(hammerTop.pivot.coordY + realY2);
+                                            } else {
+                                                var rpPivot2 = hammerTop.pivot;
+                                                if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                                                    var111.x = -Std.int(realWid2 * hammerTop.pivot.centerFactorX + realX2);
+                                                    var111.y = -Std.int(realHei2 * hammerTop.pivot.centerFactorY + realY2);
+                                                }
+                                            }
+                                        } else {
+                                            var rawTileWidth: Float = hammerTop.rawTile.width;
+                                            var rawTileHeight: Float = hammerTop.rawTile.height;
+                                            var111 = new h2d.col.IPoint();
+                                            var rpPivot3 = hammerTop.pivot;
+                                            if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                                                var111.x = -Std.int(hammerTop.pivot.coordX);
+                                                var111.y = -Std.int(hammerTop.pivot.coordY);
+                                            } else {
+                                                var rpPivot4 = hammerTop.pivot;
+                                                if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                                                    var111.x = -Std.int(rawTileWidth * hammerTop.pivot.centerFactorX);
+                                                    var111.y = -Std.int(rawTileHeight * hammerTop.pivot.centerFactorY);
+                                                }
+                                            }
                                         }
+                                        hammerTop.rawTile.dx = var111.x;
+                                        hammerTop.rawTile.dy = var111.y;
+                                        var var542: Float = var57 - (hammerTop.rawTile.height >> 1);
+                                        hammerTop.posChanged = true;
+                                        hammerTop.y = var542;
+                                    }
+                                    {
+                                        var var57 = hammerTop.y;
+                                        var var555: h2d.col.IPoint;
+                                        if (!hammerTop.destroyed && hammerTop.lib != null && hammerTop.groupName != null && hammerTop.frameData != null) {
+                                            var hammerTopFrameData2: FrameData = hammerTop.frameData;
+                                            hammerTop.rawTile.setPosition(hammerTopFrameData2.x, hammerTopFrameData2.y);
+                                            hammerTop.rawTile.setSize(hammerTopFrameData2.wid, hammerTopFrameData2.hei);
+                                            var realX3: Float = hammerTopFrameData2.realX;
+                                            var realY3: Float = hammerTopFrameData2.realY;
+                                            var realWid3: Float = hammerTopFrameData2.realWid;
+                                            var realHei3: Float = hammerTopFrameData2.realHei;
+                                            var555 = new h2d.col.IPoint();
+                                            var rpPivot5 = hammerTop.pivot;
+                                            if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
+                                                var555.x = -Std.int(hammerTop.pivot.coordX + realX3);
+                                                var555.y = -Std.int(hammerTop.pivot.coordY + realY3);
+                                            } else {
+                                                var rpPivot6 = hammerTop.pivot;
+                                                if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
+                                                    var555.x = -Std.int(realWid3 * hammerTop.pivot.centerFactorX + realX3);
+                                                    var555.y = -Std.int(realHei3 * hammerTop.pivot.centerFactorY + realY3);
+                                                }
+                                            }
+                                        } else {
+                                            var rawTileWidth2: Float = hammerTop.rawTile.width;
+                                            var rawTileHeight2: Float = hammerTop.rawTile.height;
+                                            var555 = new h2d.col.IPoint();
+                                            var rpPivot7 = hammerTop.pivot;
+                                            if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
+                                                var555.x = -Std.int(hammerTop.pivot.coordX);
+                                                var555.y = -Std.int(hammerTop.pivot.coordY);
+                                            } else {
+                                                var rpPivot8 = hammerTop.pivot;
+                                                if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
+                                                    var555.x = -Std.int(rawTileWidth2 * hammerTop.pivot.centerFactorX);
+                                                    var555.y = -Std.int(rawTileHeight2 * hammerTop.pivot.centerFactorY);
+                                                }
+                                            }
+                                        }
+                                        hammerTop.rawTile.dx = var555.x;
+                                        hammerTop.rawTile.dy = var555.y;
+                                        var var604: Float = var57 + hammerTop.rawTile.height;
+                                        hammerBot.posChanged = true;
+                                        hammerBot.y = var604;
+                                    }
+                                    var isAscending = false;
+                                    var stopBot = false;
+                                    var ceil = Std.int((r.y + m.cy) * 24);
+                                    var hei = 137;
+                                    var offsetY: Int = 15;
+                                    var lightHammer: PointLight = super.addLight(hammerTop.x, ceil + hei, lightColor, 6.0, 0.0, null, null);
+                                    var speedDt: Float = 0.5;
+                                    var speedUpDt: Float = 0.05;
+                                    var speedUp = 3.0;
+                                    var speedDown = 7.0;
+                                    var sfxAscendingDone = false;
+                                    if (this.level.game.user.br_getDifficulty() > 0) {
+                                        super.createChildProcess((function(__a0: Process): Void {
+                                            inline function refreshHammerTop():Void {
+                                                var origin:h2d.col.IPoint;
+                                                if (!hammerTop.destroyed && hammerTop.lib != null && hammerTop.groupName != null && hammerTop.frameData != null) {
+                                                    var hammerTopFrameData: FrameData = hammerTop.frameData;
+                                                    hammerTop.rawTile.setPosition(hammerTopFrameData.x, hammerTopFrameData.y);
+                                                    hammerTop.rawTile.setSize(hammerTopFrameData.wid, hammerTopFrameData.hei);
+                                                    var realX2: Float = hammerTopFrameData.realX;
+                                                    var realY2: Float = hammerTopFrameData.realY;
+                                                    var realWid2: Float = hammerTopFrameData.realWid;
+                                                    var realHei2: Float = hammerTopFrameData.realHei;
+                                                    origin = new h2d.col.IPoint();
+                                                    var rpPivot = hammerTop.pivot;
+                                                    if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                                                        origin.x = -Std.int(hammerTop.pivot.coordX + realX2);
+                                                        origin.y = -Std.int(hammerTop.pivot.coordY + realY2);
+                                                    } else {
+                                                        var rpPivot2 = hammerTop.pivot;
+                                                        if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                                                            origin.x = -Std.int(realWid2 * hammerTop.pivot.centerFactorX + realX2);
+                                                            origin.y = -Std.int(realHei2 * hammerTop.pivot.centerFactorY + realY2);
+                                                        }
+                                                    }
+                                                } else {
+                                                    var rawTileWidth: Float = hammerTop.rawTile.width;
+                                                    var rawTileHeight: Float = hammerTop.rawTile.height;
+                                                    origin = new h2d.col.IPoint();
+                                                    var rpPivot3 = hammerTop.pivot;
+                                                    if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                                                        origin.x = -Std.int(hammerTop.pivot.coordX);
+                                                        origin.y = -Std.int(hammerTop.pivot.coordY);
+                                                    } else {
+                                                        var rpPivot4 = hammerTop.pivot;
+                                                        if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                                                            origin.x = -Std.int(rawTileWidth * hammerTop.pivot.centerFactorX);
+                                                            origin.y = -Std.int(rawTileHeight * hammerTop.pivot.centerFactorY);
+                                                        }
+                                                    }
+                                                }
+                                                hammerTop.rawTile.dx = origin.x;
+                                                hammerTop.rawTile.dy = origin.y;
+                                            }
+                                            inline function refreshHammerBot():Void {
+                                                var origin:h2d.col.IPoint;
+                                                if (!hammerBot.destroyed && hammerBot.lib != null && hammerBot.groupName != null && hammerBot.frameData != null) {
+                                                    var hammerBotFrameData: FrameData = hammerBot.frameData;
+                                                    hammerBot.rawTile.setPosition(hammerBotFrameData.x, hammerBotFrameData.y);
+                                                    hammerBot.rawTile.setSize(hammerBotFrameData.wid, hammerBotFrameData.hei);
+                                                    var realX2: Float = hammerBotFrameData.realX;
+                                                    var realY2: Float = hammerBotFrameData.realY;
+                                                    var realWid2: Float = hammerBotFrameData.realWid;
+                                                    var realHei2: Float = hammerBotFrameData.realHei;
+                                                    origin = new h2d.col.IPoint();
+                                                    var rpPivot = hammerBot.pivot;
+                                                    if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                                                        origin.x = -Std.int(hammerBot.pivot.coordX + realX2);
+                                                        origin.y = -Std.int(hammerBot.pivot.coordY + realY2);
+                                                    } else {
+                                                        var rpPivot2 = hammerBot.pivot;
+                                                        if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                                                            origin.x = -Std.int(realWid2 * hammerBot.pivot.centerFactorX + realX2);
+                                                            origin.y = -Std.int(realHei2 * hammerBot.pivot.centerFactorY + realY2);
+                                                        }
+                                                    }
+                                                } else {
+                                                    var rawTileWidth: Float = hammerBot.rawTile.width;
+                                                    var rawTileHeight: Float = hammerBot.rawTile.height;
+                                                    origin = new h2d.col.IPoint();
+                                                    var rpPivot3 = hammerBot.pivot;
+                                                    if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                                                        origin.x = -Std.int(hammerBot.pivot.coordX);
+                                                        origin.y = -Std.int(hammerBot.pivot.coordY);
+                                                    } else {
+                                                        var rpPivot4 = hammerBot.pivot;
+                                                        if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                                                            origin.x = -Std.int(rawTileWidth * hammerBot.pivot.centerFactorX);
+                                                            origin.y = -Std.int(rawTileHeight * hammerBot.pivot.centerFactorY);
+                                                        }
+                                                    }
+                                                }
+                                                hammerBot.rawTile.dx = origin.x;
+                                                hammerBot.rawTile.dy = origin.y;
+                                            }
+                                            var junk: { var baseY: Float; var dir: Int; var dx: Float; var dy: Float; var hs: HSprite; var maxX: Float; var minX: Float; var speedY: Float; };
+                                            if (!this.cd.fastCheck.exists(96468992)) {
+                                                if (isAscending) {
+                                                    var var77: Bool = sfxAscendingDone;
+                                                    if (!var77) {
+                                                        sfxAscendingDone = true;
+                                                        this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_piston_up.wav", hxd.res.Sound); }) : hxd.res.Sound), hammerBot.x, hammerBot.y, 0.5, null, null);
+                                                    }
+                                                    var var88: HSprite = hammerTop;
+                                                    var var95: Float = var88.y - speedUp * this.tmod;
+                                                    var88.posChanged = true;
+                                                    var88.y = var95;
+                                                    var y2: Float = hammerTop.y;
+                                                    var var153: Float;
+                                                    refreshHammerTop();
+                                                    if (y2 + hammerTop.rawTile.height < hammerBot.y) {
+                                                        stopBot = false;
+                                                    }
+                                                    if (!(stopBot)) {
+                                                        var y3: Float = hammerTop.y;
+                                                        refreshHammerTop();
+                                                        var var321: Float = y3 + hammerTop.rawTile.height;
+                                                        hammerBot.posChanged = true;
+                                                        hammerBot.y = var321;
+                                                    }
+                                                    var var327: Float = speedUp;
+                                                    if (var327 < 0.0) {
+                                                        speedDown = 0.0;
+                                                        sfxAscendingDone = false;
+                                                        isAscending = false;
+                                                    }
+                                                    speedUp -= speedUpDt * this.tmod;
+                                                } else {
+                                                    var var353: HSprite = hammerTop;
+                                                    var y4: Float = var353.y;
+                                                    var var360: Float = (stopBot ? 2.0 : speedDown);
+                                                    var var367: Float = y4 + var360 * this.tmod;
+                                                    var353.posChanged = true;
+                                                    var353.y = var367;
+                                                    var y5: Float = hammerTop.y;
+                                                    refreshHammerTop();
+                                                    var var482: Float = y5 + hammerTop.rawTile.height;
+                                                    var var484 = ceil + hei;
+                                                    var var542: SpritePivot;
+                                                    refreshHammerBot();
+                                                    var var571:Float = var484 - hammerBot.rawTile.height + offsetY;
+                                                    if (var482 >= var571) {
+                                                        speedUp = 3.0;
+                                                        isAscending = true;
+                                                        {
+                                                            var var9 = ceil + hei;
+                                                            refreshHammerTop();
+                                                            var var695: Int = var9 - hammerTop.rawTile.height;
+                                                            refreshHammerBot();
+                                                            var var807: Int = var695 - hammerBot.rawTile.height;
+                                                            var var808: Int = offsetY;
+                                                            var topY:Float = var807 + var808;
+                                                            hammerTop.posChanged = true;
+                                                            hammerTop.y = topY;
+                                                        }
+                                                        var cd3: Cooldown = this.cd;
+                                                        var cd2: Cooldown = this.cd;
+                                                        cd3._setCd(96468992, (0.75 + Math.random() * 0.75) * cd2.baseFps, false, null);
+                                                    }
+                                                    var var858: Bool = stopBot;
+                                                    if (!var858) {
+                                                        var y6: Float = hammerTop.y;
+                                                        refreshHammerTop();
+                                                        var var948: Float = y6 + hammerTop.rawTile.height;
+                                                        hammerBot.posChanged = true;
+                                                        hammerBot.y = var948;
+                                                        var y7: Float = hammerBot.y;
+                                                        refreshHammerBot();
+                                                        var var1040: Float = y7 + hammerBot.rawTile.height;
+                                                        var var1042:Float = ceil + hei;
+                                                        if (var1040 >= var1042) {
+                                                            stopBot = true;
+                                                            {
+                                                                var var9 = ceil + hei;
+                                                                refreshHammerBot();
+                                                                var rawTileHeight: Int = hammerBot.rawTile.height;
+                                                                var botY:Float = var9 - rawTileHeight;
+                                                                hammerBot.posChanged = true;
+                                                                hammerBot.y = botY;
+                                                            }
+                                                            var dur: Float = 1.0 + Math.random();
+                                                            var pxTw: Tweenie = __a0.tw;
+                                                            var _tween: Tween = Tweenie.inlineL357(pxTw, function(): Dynamic { return light2.alpha; }, function(__a0: Dynamic): Void { light2.alpha = cast(__a0, Float); }, cast 1, 0.0, dur * 1000.0);
+                                                            var pxTw2: Tweenie = __a0.tw;
+                                                            _tween = Tweenie.inlineL357(pxTw2, function(): Dynamic { return lightHammer.shader.intensity__; }, function(__a0: Dynamic): Void { lightHammer.shader.intensity__ = cast(__a0, Float); }, 1.5, 0.0, dur * 1000.0);
+                                                            var levelViewport: Viewport = this.level.viewport;
+                                                            var var1191: Float = px - levelViewport.x;
+                                                            var var64: Bool;
+                                                            var absDelta = var1191 < 0.0 ? -var1191 : var1191;
+                                                            if (((levelViewport.wid >> 1) + 300 : Float) >= absDelta) {
+                                                                var var1199: Float = py - levelViewport.y;
+                                                                var64 = (var1199 < 0.0 ? -var1199 : var1199) <= ((levelViewport.hei >> 1) + 300 : Float);
+                                                            } else {
+                                                                var64 = false;
+                                                            }
+                                                            if (var64) {
+                                                                {
+                                                                    var var9 = 0;
+                                                                    while (var9 < junks.length) {
+                                                                        junk = junks[var9];
+                                                                        var9++;
+                                                                        if (junk.dir == -1 && junk.hs.x - junk.minX < 10.0) {
+                                                                            junk.dir = 1;
+                                                                        } else {
+                                                                            if (junk.dir == 1 && junk.maxX - junk.hs.x < 10.0) {
+                                                                                junk.dir = -1;
+                                                                            }
+                                                                        }
+                                                                        var junkDir2: Float = junk.dir;
+                                                                        var random2: Float = Math.random();
+                                                                        junk.dx = junkDir2 * random2;
+                                                                        var random3: Int = Std.random(2);
+                                                                        junk.dir = random3 * 2 - 1;
+                                                                        junk.dy = -(1.5 + Math.random() * 1.5);
+                                                                        junk.speedY = 0.2 + Math.random() * 0.09999999999999998;
+                                                                    }
+                                                                }
+                                                                {
+                                                                    var var9 = 0;
+                                                                    while (var9 < cells.length) {
+                                                                        var cell = cells[var9];
+                                                                        var9++;
+                                                                        cell.dy = -(1.5 + Math.random()) * cell.mult;
+                                                                    }
+                                                                }
+                                                                this.level.viewport.shakeS(0.0, 0.2, 1.0);
+                                                                this.level.viewport.bumpAng(1.57, 0.66);
+                                                                this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_piston_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), hammerBot.x, hammerBot.y, 0.5, null, null);
+                                                                this.level.fx.blacksmithDrop();
+                                                                var levelFx: Fx = this.level.fx;
+                                                                var x2: Float = hammerBot.x;
+                                                                refreshHammerBot();
+                                                                var var1379: Float = x2 - (hammerBot.rawTile.width >> 1);
+                                                                var x3: Float = hammerBot.x;
+                                                                refreshHammerBot();
+                                                                levelFx.forgeHammerHit(var1379, x3 + (hammerBot.rawTile.width >> 1), ceil + hei, lightPart);
+                                                            }
+                                                        }
+                                                    }
+                                                    speedDown += speedDt * this.tmod;
+                                                }
+                                            }
+                                            var var1481: Int = 0;
+                                            while (var1481 < junks.length) {
+                                                junk = junks[var1481];
+                                                var1481++;
+                                                var junkHs: HSprite = junk.hs;
+                                                junkHs.posChanged = true;
+                                                var var1494: Float = junkHs.x + junk.dx * __a0.tmod;
+                                                junkHs.x = var1494;
+                                                var junkDx: Float = junk.dx;
+                                                var var1498: Float = Math.pow(0.9, __a0.tmod);
+                                                junk.dx = junkDx * var1498;
+                                                var junkHs2: HSprite = junk.hs;
+                                                junkHs2.posChanged = true;
+                                                var var1506: Float = junkHs2.y + junk.dy * __a0.tmod;
+                                                junkHs2.y = var1506;
+                                                var var1511: Float = junk.dy + junk.speedY * __a0.tmod;
+                                                junk.dy = var1511;
+                                                var hsY: Float = junk.hs.y;
+                                                if (junk.baseY < hsY) {
+                                                    junk.dx = 0.0;
+                                                    junk.dy = 0.0;
+                                                    var junkHs4: HSprite = junk.hs;
+                                                    junkHs4.posChanged = true;
+                                                    junkHs4.y = junk.baseY;
+                                                }
+                                            }
+                                        }), null, null);
                                     }
                                 }
-                                hammerTop.rawTile.dx = var555.x;
-                                hammerTop.rawTile.dy = var555.y;
-                                var var604: Float;
-                                var604 = var57 + hammerTop.rawTile.height;
-                                hammerBot.posChanged = true;
-                                hammerBot.y = var604;
-                                var isAscending: Array<Dynamic>;
-                                isAscending = [false];
-                                var stopBot: Array<Dynamic>;
-                                stopBot = [false];
-                                ceil = Std.int((r.y + m.cy) * 24);
-                                hei = 137;
-                                var offsetY: Int;
-                                offsetY = 15;
-                                var lightHammer: PointLight;
-                                lightHammer = super.addLight(hammerTop.x, ceil + hei, lightColor, 6.0, 0.0, null, null);
-                                var speedDt: Float;
-                                speedDt = 0.5;
-                                var speedUpDt: Float;
-                                speedUpDt = 0.05;
-                                var var120: hl.Bytes;
-                                var120 = new hl.Bytes(8);
-                                var120.setF64(0 << 3, 3.0);
-                                var speedUp: Array<Float>;
-                                speedUp = cast hl.types.ArrayBase.allocF64(var120, 1);
-                                var var620: hl.Bytes;
-                                var620 = new hl.Bytes(8);
-                                var620.setF64(0 << 3, 7.0);
-                                var speedDown: Array<Float>;
-                                speedDown = cast hl.types.ArrayBase.allocF64(var620, 1);
-                                var sfxAscendingDone: Array<Dynamic>;
-                                sfxAscendingDone = [false];
-                                var cp: Process;
-                                if (this.level.game.user.br_getDifficulty() > 0) {
-                                    cp = super.createChildProcess((function(__a0: Process): Void { __anon_31609(lightPart, px, py, cells, junks, hammerBot, hammerTop, light2, isAscending, stopBot, ceil, hei, offsetY, lightHammer, speedDt, speedUpDt, speedUp, speedDown, sfxAscendingDone, this, __a0); }), null, null);
-                                }
-                                var var628: Null<Float>;
-                                var628 = 0.5;
-                                var var629: Null<Float>;
-                                var629 = cast 1;
+                                var var628: Null<Float> = 0.5;
+                                var var629: Null<Float> = cast 1;
+                                var defaultSmoothing:Null<Bool> = null;
+                                var spriteParent:Null<h2d.Object<Dynamic>> = null;
                                 if (var629 == null) {
                                     var629 = 0.0;
                                 }
                                 if (var628 == null) {
                                     var628 = 0.0;
                                 }
-                                var hSprite: HSprite;
-                                hSprite = new HSprite(Assets.common, "foundryLight1");
-                                if (__dcNp != null) {
-                                    __dcNp.addChild(hSprite);
+                                var hSprite: HSprite = new HSprite(Assets.common, "foundryLight1", 0);
+                                if (spriteParent != null) {
+                                    spriteParent.addChild(hSprite);
                                 }
-                                var pivot2: SpritePivot;
-                                pivot2 = hSprite.pivot;
+                                var pivot2: SpritePivot = hSprite.pivot;
                                 pivot2.centerFactorX = cast(var628, Float);
                                 pivot2.centerFactorY = cast(var629, Float);
                                 pivot2.usingFactor = true;
                                 pivot2.isUndefined = false;
-                                if (__dcNs != null) {
-                                    hSprite.smooth = __dcNs;
+                                if (defaultSmoothing != null) {
+                                    hSprite.smooth = defaultSmoothing;
                                 }
-                                var sprLight: HSprite;
-                                sprLight = hSprite;
+                                var sprLight: HSprite = hSprite;
                                 sprLight.alpha = 0.5;
                                 sprLight.posChanged = true;
                                 sprLight.x = px;
                                 sprLight.posChanged = true;
                                 sprLight.y = py;
                                 sprLight.blendMode = h2d.BlendMode.Add;
-                                var lightHoven1: PointLight;
-                                lightHoven1 = super.addLight(px - 24, py - 96, lightColor, 6.0, 0.0, null, null);
-                                var lightHoven2: PointLight;
-                                lightHoven2 = super.addLight(px + 12.0, py - 36.0, lightColor, 6.0, 0.0, null, null);
-                                var var658: Null<Int>;
-                                var658 = 0;
-                                var var659: Null<Float>;
-                                var659 = 0.5;
-                                var var660: Null<Float>;
-                                var660 = cast 1;
+                                var lightHoven1: PointLight = super.addLight(px - 24, py - 96, lightColor, 6.0, 0.0, null, null);
+                                var lightHoven2: PointLight = super.addLight(px + 12.0, py - 36.0, lightColor, 6.0, 0.0, null, null);
+                                var var658: Null<Int> = 0;
+                                var var659: Null<Float> = 0.5;
+                                var var660: Null<Float> = cast 1;
+                                var defaultSmoothing:Null<Bool> = null;
+                                var spriteParent:Null<h2d.Object<Dynamic>> = null;
                                 if (var660 == null) {
                                     var660 = 0.0;
                                 }
@@ -5015,79 +4908,74 @@ class BiomeDisp extends LevelDisp {
                                 if (var658 == null) {
                                     var658 = 0;
                                 }
-                                var bellow: HSprite;
-                                bellow = new HSprite(Assets.common, "foundryBellows", var658);
-                                if (__dcNp != null) {
-                                    __dcNp.addChild(bellow);
+                                var bellow: HSprite = new HSprite(Assets.common, "foundryBellows", var658);
+                                if (spriteParent != null) {
+                                    spriteParent.addChild(bellow);
                                 }
-                                var bellowPivot: SpritePivot;
-                                bellowPivot = bellow.pivot;
+                                var bellowPivot: SpritePivot = bellow.pivot;
                                 bellowPivot.centerFactorX = cast(var659, Float);
                                 bellowPivot.centerFactorY = cast(var660, Float);
                                 bellowPivot.usingFactor = true;
                                 bellowPivot.isUndefined = false;
-                                if (__dcNs != null) {
-                                    bellow.smooth = __dcNs;
+                                if (defaultSmoothing != null) {
+                                    bellow.smooth = defaultSmoothing;
                                 }
                                 bellow.blendMode = h2d.BlendMode.None;
                                 (cast bellow.addShader(new NormalMap(bellow.lib.getNormalMapFromSprite(bellow))) : NormalMap);
                                 this.applyLayerConf(bellow, "MainBackProps");
-                                var94 = Std.int((r.x + m.cx) * 24) + 5;
-                                var var694: h2d.col.IPoint;
-                                if (!bellow.destroyed && bellow.lib != null && bellow.groupName != null && bellow.frameData != null) {
-                                    var bellowFrameData: FrameData;
-                                    bellowFrameData = bellow.frameData;
-                                    bellow.rawTile.setPosition(bellowFrameData.x, bellowFrameData.y);
-                                    bellow.rawTile.setSize(bellowFrameData.wid, bellowFrameData.hei);
-                                    var realX4: Float;
-                                    realX4 = bellowFrameData.realX;
-                                    var realY4: Float;
-                                    realY4 = bellowFrameData.realY;
-                                    var realWid4: Float;
-                                    realWid4 = bellowFrameData.realWid;
-                                    var realHei4: Float;
-                                    realHei4 = bellowFrameData.realHei;
-                                    var694 = new h2d.col.IPoint();
-                                    if (!bellow.pivot.isUndefined && !bellow.pivot.usingFactor) {
-                                        var694.x = -Std.int(bellow.pivot.coordX + realX4);
-                                        var694.y = -Std.int(bellow.pivot.coordY + realY4);
+                                {
+                                    var var94 = Std.int((r.x + m.cx) * 24) + 5;
+                                    var var694: h2d.col.IPoint;
+                                    if (!bellow.destroyed && bellow.lib != null && bellow.groupName != null && bellow.frameData != null) {
+                                        var bellowFrameData: FrameData = bellow.frameData;
+                                        bellow.rawTile.setPosition(bellowFrameData.x, bellowFrameData.y);
+                                        bellow.rawTile.setSize(bellowFrameData.wid, bellowFrameData.hei);
+                                        var realX4: Float = bellowFrameData.realX;
+                                        var realY4: Float = bellowFrameData.realY;
+                                        var realWid4: Float = bellowFrameData.realWid;
+                                        var realHei4: Float = bellowFrameData.realHei;
+                                        var694 = new h2d.col.IPoint();
+                                        var rpPivot9 = bellow.pivot;
+                                        if (!rpPivot9.isUndefined && !rpPivot9.usingFactor) {
+                                            var694.x = -Std.int(bellow.pivot.coordX + realX4);
+                                            var694.y = -Std.int(bellow.pivot.coordY + realY4);
+                                        } else {
+                                            var rpPivot10 = bellow.pivot;
+                                            if (!rpPivot10.isUndefined && rpPivot10.usingFactor) {
+                                                var694.x = -Std.int(realWid4 * bellow.pivot.centerFactorX + realX4);
+                                                var694.y = -Std.int(realHei4 * bellow.pivot.centerFactorY + realY4);
+                                            }
+                                        }
                                     } else {
-                                        if (!bellow.pivot.isUndefined && bellow.pivot.usingFactor) {
-                                            var694.x = -Std.int(realWid4 * bellow.pivot.centerFactorX + realX4);
-                                            var694.y = -Std.int(realHei4 * bellow.pivot.centerFactorY + realY4);
+                                        var rawTileWidth3: Float = bellow.rawTile.width;
+                                        var rawTileHeight3: Float = bellow.rawTile.height;
+                                        var694 = new h2d.col.IPoint();
+                                        var rpPivot11 = bellow.pivot;
+                                        if (!rpPivot11.isUndefined && !rpPivot11.usingFactor) {
+                                            var694.x = -Std.int(bellow.pivot.coordX);
+                                            var694.y = -Std.int(bellow.pivot.coordY);
+                                        } else {
+                                            var rpPivot12 = bellow.pivot;
+                                            if (!rpPivot12.isUndefined && rpPivot12.usingFactor) {
+                                                var694.x = -Std.int(rawTileWidth3 * bellow.pivot.centerFactorX);
+                                                var694.y = -Std.int(rawTileHeight3 * bellow.pivot.centerFactorY);
+                                            }
                                         }
                                     }
-                                } else {
-                                    var rawTileWidth3: Float;
-                                    rawTileWidth3 = bellow.rawTile.width;
-                                    var rawTileHeight3: Float;
-                                    rawTileHeight3 = bellow.rawTile.height;
-                                    var694 = new h2d.col.IPoint();
-                                    if (!bellow.pivot.isUndefined && !bellow.pivot.usingFactor) {
-                                        var694.x = -Std.int(bellow.pivot.coordX);
-                                        var694.y = -Std.int(bellow.pivot.coordY);
-                                    } else {
-                                        if (!bellow.pivot.isUndefined && bellow.pivot.usingFactor) {
-                                            var694.x = -Std.int(rawTileWidth3 * bellow.pivot.centerFactorX);
-                                            var694.y = -Std.int(rawTileHeight3 * bellow.pivot.centerFactorY);
-                                        }
-                                    }
+                                    bellow.rawTile.dx = var694.x;
+                                    bellow.rawTile.dy = var694.y;
+                                    var bellowX:Float = var94 + (bellow.rawTile.width >> 1);
+                                    bellow.posChanged = true;
+                                    bellow.x = bellowX;
+                                    bellow.posChanged = true;
+                                    bellow.y = py - 96 + 3;
                                 }
-                                bellow.rawTile.dx = var694.x;
-                                bellow.rawTile.dy = var694.y;
-                                var var118: Int;
-                                var118 = bellow.rawTile.width >> 1;
-                                bellow.posChanged = true;
-                                bellow.x = var94 + var118;
-                                bellow.posChanged = true;
-                                bellow.y = py - 96 + 3;
                                 this.level.scroller.addChildAt(bellow, Const.DP_ROOM_BACK_DECO);
-                                var var749: Null<Int>;
-                                var749 = 0;
-                                var var750: Null<Float>;
-                                var750 = 0.5;
-                                var var751: Null<Float>;
-                                var751 = cast 1;
+                                var var749: Null<Int> = 0;
+                                var var750: Null<Float> = 0.5;
+                                var var751: Null<Float> = cast 1;
+                                var defaultSmoothing:Null<Bool> = null;
+                                var spriteParent:Null<h2d.Object<Dynamic>> = null;
                                 if (var751 == null) {
                                     var751 = 0.0;
                                 }
@@ -5097,67 +4985,167 @@ class BiomeDisp extends LevelDisp {
                                 if (var749 == null) {
                                     var749 = 0;
                                 }
-                                var topBellow: HSprite;
-                                topBellow = new HSprite(Assets.common, "foundryBellowsTop", var749);
-                                if (__dcNp != null) {
-                                    __dcNp.addChild(topBellow);
+                                var topBellow: HSprite = new HSprite(Assets.common, "foundryBellowsTop", var749);
+                                if (spriteParent != null) {
+                                    spriteParent.addChild(topBellow);
                                 }
-                                var topBellowPivot: SpritePivot;
-                                topBellowPivot = topBellow.pivot;
+                                var topBellowPivot: SpritePivot = topBellow.pivot;
                                 topBellowPivot.centerFactorX = cast(var750, Float);
                                 topBellowPivot.centerFactorY = cast(var751, Float);
                                 topBellowPivot.usingFactor = true;
                                 topBellowPivot.isUndefined = false;
-                                if (__dcNs != null) {
-                                    topBellow.smooth = __dcNs;
+                                if (defaultSmoothing != null) {
+                                    topBellow.smooth = defaultSmoothing;
                                 }
                                 topBellow.blendMode = h2d.BlendMode.None;
                                 (cast topBellow.addShader(new NormalMap(topBellow.lib.getNormalMapFromSprite(topBellow))) : NormalMap);
                                 this.applyLayerConf(topBellow, "MainBackProps");
                                 this.level.scroller.addChildAt(topBellow, Const.DP_ROOM_BACK_DECO);
                                 if (this.level.game.user.br_getDifficulty() > 0) {
-                                    var isAscending1: Array<Dynamic>;
-                                    isAscending1 = [false];
-                                    var speedUp1: Array<Float>;
-                                    speedUp1 = [0.03];
-                                    speedUpDt = 0.0005;
-                                    var speedDown1: Array<Float>;
-                                    speedDown1 = [0.008];
-                                    speedDt = 0.001;
-                                    var sfxInDone: Array<Dynamic>;
-                                    sfxInDone = [false];
-                                    var sfxOutDone: Array<Dynamic>;
-                                    sfxOutDone = [false];
-                                    cp = super.createChildProcess((function(__a0: Process): Void { __anon_31614(lightPart, px, py, this, hSprite, lightHoven1, lightHoven2, bellow, topBellow, isAscending1, speedUp1, speedDown1, speedDt, sfxInDone, sfxOutDone, __a0); }), null, null);
+                                    var isAscending1 = false;
+                                    var speedUp1 = 0.03;
+                                    var speedUpDt = 0.0005;
+                                    var speedDown1 = 0.008;
+                                    var speedDt = 0.001;
+                                    var sfxInDone = false;
+                                    var sfxOutDone = false;
+                                    super.createChildProcess((function(__a0: Process): Void {
+                                        inline function refreshBellow():Void {
+                                            var origin:h2d.col.IPoint;
+                                            if (!bellow.destroyed && bellow.lib != null && bellow.groupName != null && bellow.frameData != null) {
+                                                var bellowFrameData: FrameData = bellow.frameData;
+                                                bellow.rawTile.setPosition(bellowFrameData.x, bellowFrameData.y);
+                                                bellow.rawTile.setSize(bellowFrameData.wid, bellowFrameData.hei);
+                                                var realX2: Float = bellowFrameData.realX;
+                                                var realY2: Float = bellowFrameData.realY;
+                                                var realWid2: Float = bellowFrameData.realWid;
+                                                var realHei2: Float = bellowFrameData.realHei;
+                                                origin = new h2d.col.IPoint();
+                                                var rpPivot = bellow.pivot;
+                                                if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                                                    origin.x = -Std.int(bellow.pivot.coordX + realX2);
+                                                    origin.y = -Std.int(bellow.pivot.coordY + realY2);
+                                                } else {
+                                                    var rpPivot2 = bellow.pivot;
+                                                    if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                                                        origin.x = -Std.int(realWid2 * bellow.pivot.centerFactorX + realX2);
+                                                        origin.y = -Std.int(realHei2 * bellow.pivot.centerFactorY + realY2);
+                                                    }
+                                                }
+                                            } else {
+                                                var rawTileWidth: Float = bellow.rawTile.width;
+                                                var rawTileHeight: Float = bellow.rawTile.height;
+                                                origin = new h2d.col.IPoint();
+                                                var rpPivot3 = bellow.pivot;
+                                                if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                                                    origin.x = -Std.int(bellow.pivot.coordX);
+                                                    origin.y = -Std.int(bellow.pivot.coordY);
+                                                } else {
+                                                    var rpPivot4 = bellow.pivot;
+                                                    if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                                                        origin.x = -Std.int(rawTileWidth * bellow.pivot.centerFactorX);
+                                                        origin.y = -Std.int(rawTileHeight * bellow.pivot.centerFactorY);
+                                                    }
+                                                }
+                                            }
+                                            bellow.rawTile.dx = origin.x;
+                                            bellow.rawTile.dy = origin.y;
+                                        }
+                                        var cdFastCheck: haxe.ds.IntMap<Dynamic> = this.cd.fastCheck;
+                                        if (!cdFastCheck.exists(100663296)) {
+                                            var var56: Bool = isAscending1;
+                                            if (var56) {
+                                                var var59: Bool = sfxInDone;
+                                                if (!var59) {
+                                                    sfxInDone = true;
+                                                    this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_bellows_in.wav", hxd.res.Sound); }) : hxd.res.Sound), bellow.x, bellow.y, 0.25, null, null);
+                                                }
+                                                var var70: HSprite = bellow;
+                                                var var79: Float = var70.scaleY + speedUp1 * this.tmod;
+                                                var70.posChanged = true;
+                                                var70.scaleY = var79;
+                                                var var83: Float = speedUp1;
+                                                if (var83 < 0.0) {
+                                                    sfxInDone = false;
+                                                    isAscending1 = false;
+                                                    speedDown1 = 0.0;
+                                                }
+                                                speedUp1 -= 0.0005 * this.tmod;
+                                            } else {
+                                                var var117: Bool = sfxOutDone;
+                                                if (!var117) {
+                                                    sfxOutDone = true;
+                                                    this.level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/forge_bellows_out.wav", hxd.res.Sound); }) : hxd.res.Sound), bellow.x, bellow.y, 0.25, null, null);
+                                                }
+                                                var var142: HSprite = bellow;
+                                                var var153: Float = var142.scaleY - speedDown1 * this.tmod;
+                                                var142.posChanged = true;
+                                                var142.scaleY = var153;
+                                                var scaleY2: Float = bellow.scaleY;
+                                                if (scaleY2 <= 0.2) {
+                                                    sfxOutDone = false;
+                                                    isAscending1 = true;
+                                                    bellow.posChanged = true;
+                                                    bellow.scaleY = 0.2;
+                                                    speedUp1 = 0.03;
+                                                    var cd3: Cooldown = this.cd;
+                                                    var cd2: Cooldown = this.cd;
+                                                    cd3._setCd(100663296, (0.4 + Math.random() * 0.19999999999999996) * cd2.baseFps, false, null);
+                                                }
+                                                var levelViewport: Viewport = this.level.viewport;
+                                                var var223: Float = px - levelViewport.x;
+                                                var var37: Bool;
+                                                var absDelta = var223 < 0.0 ? -var223 : var223;
+                                                if (((levelViewport.wid >> 1) + 300 : Float) >= absDelta) {
+                                                    var var231: Float = py - levelViewport.y;
+                                                    var37 = (var231 < 0.0 ? -var231 : var231) <= ((levelViewport.hei >> 1) + 300 : Float);
+                                                } else {
+                                                    var37 = false;
+                                                }
+                                                if (var37) {
+                                                    this.level.fx.forgeHoverPuff(lightHoven1.x, lightHoven1.y, 12.0, lightPart, 1);
+                                                    this.level.fx.forgeHoverPuff(lightHoven2.x, lightHoven2.y, 7.199999999999999, lightPart, 2);
+                                                }
+                                                speedDown1 += speedDt * this.tmod;
+                                            }
+                                            hSprite.alpha = 1.2 - bellow.scaleY * 0.75;
+                                            lightHoven1.shader.intensity__ = hSprite.alpha;
+                                            lightHoven2.shader.intensity__ = hSprite.alpha;
+                                            var x2: Float = bellow.x;
+                                            var y2: Float = bellow.y;
+                                            var scaleY3: Float = bellow.scaleY;
+                                            var var322: Float;
+                                            refreshBellow();
+                                            var var355: Float = y2 - scaleY3 * bellow.rawTile.height;
+                                            topBellow.posChanged = true;
+                                            topBellow.x = x2;
+                                            topBellow.posChanged = true;
+                                            topBellow.y = var355;
+                                        }
+                                    }), null, null);
                                 }
-                                var var799: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                                var799 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                                var799[0] = cast { inner: 16721408 };
-                                var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                                colorsData = cast hl.types.ArrayObj.alloc(var799);
-                                var var800: Null<Float>;
-                                var800 = 0.5;
-                                var var801: Null<Float>;
-                                var801 = cast 1;
+                                var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{inner:16721408}];
+                                var var800: Null<Float> = 0.5;
+                                var var801: Null<Float> = cast 1;
+                                var defaultSmoothing:Null<Bool> = null;
+                                var spriteParent:Null<h2d.Object<Dynamic>> = null;
                                 if (var801 == null) {
                                     var801 = 0.0;
                                 }
                                 if (var800 == null) {
                                     var800 = 0.0;
                                 }
-                                var foundry: HSprite;
-                                foundry = new HSprite(Assets.common, "foundry");
-                                if (__dcNp != null) {
-                                    __dcNp.addChild(foundry);
+                                var foundry: HSprite = new HSprite(Assets.common, "foundry", 0);
+                                if (spriteParent != null) {
+                                    spriteParent.addChild(foundry);
                                 }
-                                var foundryPivot: SpritePivot;
-                                foundryPivot = foundry.pivot;
+                                var foundryPivot: SpritePivot = foundry.pivot;
                                 foundryPivot.centerFactorX = cast(var800, Float);
                                 foundryPivot.centerFactorY = cast(var801, Float);
                                 foundryPivot.usingFactor = true;
                                 foundryPivot.isUndefined = false;
-                                if (__dcNs != null) {
-                                    foundry.smooth = __dcNs;
+                                if (defaultSmoothing != null) {
+                                    foundry.smooth = defaultSmoothing;
                                 }
                                 foundry.blendMode = h2d.BlendMode.None;
                                 foundry.posChanged = true;
@@ -5168,22 +5156,21 @@ class BiomeDisp extends LevelDisp {
                                 (cast foundry.addShader(new GlowKey(colorsData)) : GlowKey);
                                 this.applyLayerConf(foundry, "MainBackProps");
                                 this.level.scroller.addChildAt(foundry, Const.DP_ROOM_BACK_DECO);
-                                var hSprite2: HSprite;
-                                hSprite2 = new HSprite(Assets.common, "foundryCellsContainer");
-                                if (__dcNp != null) {
-                                    __dcNp.addChild(hSprite2);
+                                var defaultSmoothing:Null<Bool> = null;
+                                var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                var hSprite2: HSprite = new HSprite(Assets.common, "foundryCellsContainer", 0);
+                                if (spriteParent != null) {
+                                    spriteParent.addChild(hSprite2);
                                 }
-                                var pivot3: SpritePivot;
-                                pivot3 = hSprite2.pivot;
+                                var pivot3: SpritePivot = hSprite2.pivot;
                                 pivot3.centerFactorX = 0.0;
                                 pivot3.centerFactorY = 0.0;
                                 pivot3.usingFactor = true;
                                 pivot3.isUndefined = false;
-                                if (__dcNs != null) {
-                                    hSprite2.smooth = __dcNs;
+                                if (defaultSmoothing != null) {
+                                    hSprite2.smooth = defaultSmoothing;
                                 }
-                                var cellsContainer: HSprite;
-                                cellsContainer = hSprite2;
+                                var cellsContainer: HSprite = hSprite2;
                                 cellsContainer.blendMode = h2d.BlendMode.None;
                                 cellsContainer.posChanged = true;
                                 cellsContainer.x = px - 108.0 - 4.0;
@@ -5191,15 +5178,12 @@ class BiomeDisp extends LevelDisp {
                                 cellsContainer.y = py - 204.0;
                                 (cast cellsContainer.addShader(new NormalMap(cellsContainer.lib.getNormalMapFromSprite(cellsContainer))) : NormalMap);
                                 this.applyLayerConf(cellsContainer, "MainBackProps");
-                                i = 0;
-                                while (i < 4) {
-                                    i++;
-                                    var var854: Null<Int>;
-                                    var854 = 0;
-                                    var var855: Null<Float>;
-                                    var855 = 0.5;
-                                    var var856: Null<Float>;
-                                    var856 = 0.5;
+                                for (i in 0...4) {
+                                    var var854: Null<Int> = 0;
+                                    var var855: Null<Float> = 0.5;
+                                    var var856:Null<Float> = 0.5;
+                                    var defaultSmoothing:Null<Bool> = null;
+                                    var spriteParent:Null<h2d.Object<Dynamic>> = null;
                                     if (var856 == null) {
                                         var856 = 0.0;
                                     }
@@ -5209,352 +5193,216 @@ class BiomeDisp extends LevelDisp {
                                     if (var854 == null) {
                                         var854 = 0;
                                     }
-                                    var assetsGameElements: SpriteLib;
-                                    assetsGameElements = Assets.gameElements;
-                                    var cell1: HSprite;
-                                    cell1 = new HSprite(assetsGameElements, "cell", var854);
-                                    if (__dcNp != null) {
-                                        __dcNp.addChild(cell1);
+                                    var cell1: HSprite = new HSprite(Assets.gameElements, "cell", var854);
+                                    if (spriteParent != null) {
+                                        spriteParent.addChild(cell1);
                                     }
-                                    var cell1Pivot: SpritePivot;
-                                    cell1Pivot = cell1.pivot;
-                                    var57 = cast(var855, Float);
-                                    cell1Pivot.centerFactorX = var57;
-                                    var57 = cast(var856, Float);
-                                    cell1Pivot.centerFactorY = var57;
+                                    var cell1Pivot: SpritePivot = cell1.pivot;
+                                    cell1Pivot.centerFactorX = cast(var855, Float);
+                                    cell1Pivot.centerFactorY = cast(var856, Float);
                                     cell1Pivot.usingFactor = true;
                                     cell1Pivot.isUndefined = false;
-                                    if (__dcNs != null) {
-                                        cell1.smooth = __dcNs;
+                                    if (defaultSmoothing != null) {
+                                        cell1.smooth = defaultSmoothing;
                                     }
-                                    var random4: Float;
-                                    random4 = Math.random();
-                                    var57 = 0.5 + random4 * 0.25;
-                                    cell1.posChanged = true;
-                                    cell1.scaleX = var57;
-                                    cell1.posChanged = true;
-                                    cell1.scaleY = var57;
-                                    var57 = cellsContainer.y;
-                                    var random5: Float;
-                                    random5 = Math.random();
-                                    var random6: Int;
-                                    random6 = Std.random(2);
-                                    var57 += (random5 * (random6 * 2 - 1) + 2.0) * 24.0;
-                                    var var904: h2d.col.IPoint;
-                                    if (!cell1.destroyed && cell1.lib != null && cell1.groupName != null && cell1.frameData != null) {
-                                        var cell1FrameData: FrameData;
-                                        cell1FrameData = cell1.frameData;
-                                        var y2: Int;
-                                        y2 = cell1FrameData.y;
-                                        cell1.rawTile.setPosition(cell1FrameData.x, cell1FrameData.y);
-                                        var hei2: Int;
-                                        hei2 = cell1FrameData.hei;
-                                        cell1.rawTile.setSize(cell1FrameData.wid, cell1FrameData.hei);
-                                        var realX5: Int;
-                                        realX5 = cell1FrameData.realX;
-                                        var realX6: Float;
-                                        realX6 = cell1FrameData.realX;
-                                        var realY5: Int;
-                                        realY5 = cell1FrameData.realY;
-                                        var realY6: Float;
-                                        realY6 = cell1FrameData.realY;
-                                        var realWid5: Int;
-                                        realWid5 = cell1FrameData.realWid;
-                                        var realWid6: Float;
-                                        realWid6 = cell1FrameData.realWid;
-                                        var realHei5: Int;
-                                        realHei5 = cell1FrameData.realHei;
-                                        var realHei6: Float;
-                                        realHei6 = cell1FrameData.realHei;
-                                        var904 = new h2d.col.IPoint();
-                                        if (!cell1.pivot.isUndefined && !cell1.pivot.usingFactor) {
-                                            var cell1Pivot2: SpritePivot;
-                                            cell1Pivot2 = cell1.pivot;
-                                            var904.x = -Std.int(cell1.pivot.coordX + realX6);
-                                            var cell1Pivot3: SpritePivot;
-                                            cell1Pivot3 = cell1.pivot;
-                                            var904.y = -Std.int(cell1.pivot.coordY + realY6);
+                                    {
+                                        var var57 = 0.5 + Math.random() * 0.25;
+                                        cell1.posChanged = true;
+                                        cell1.scaleX = var57;
+                                        cell1.posChanged = true;
+                                        cell1.scaleY = var57;
+                                    }
+                                    {
+                                        var cellY = cellsContainer.y + (Math.random() * (Std.random(2) * 2 - 1) + 2.0)*24.0;
+                                        var var904: h2d.col.IPoint;
+                                        if (!cell1.destroyed && cell1.lib != null && cell1.groupName != null && cell1.frameData != null) {
+                                            var cell1FrameData: FrameData = cell1.frameData;
+                                            cell1.rawTile.setPosition(cell1FrameData.x, cell1FrameData.y);
+                                            cell1.rawTile.setSize(cell1FrameData.wid, cell1FrameData.hei);
+                                            var realX2: Float = cell1FrameData.realX;
+                                            var realY2: Float = cell1FrameData.realY;
+                                            var realWid2: Float = cell1FrameData.realWid;
+                                            var realHei2: Float = cell1FrameData.realHei;
+                                            var904 = new h2d.col.IPoint();
+                                            var rpPivot = cell1.pivot;
+                                            if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                                                var904.x = -Std.int(cell1.pivot.coordX + realX2);
+                                                var904.y = -Std.int(cell1.pivot.coordY + realY2);
+                                            } else {
+                                                var rpPivot2 = cell1.pivot;
+                                                if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                                                    var904.x = -Std.int(realWid2 * cell1.pivot.centerFactorX + realX2);
+                                                    var904.y = -Std.int(realHei2 * cell1.pivot.centerFactorY + realY2);
+                                                }
+                                            }
                                         } else {
-                                            if (!cell1.pivot.isUndefined && cell1.pivot.usingFactor) {
-                                                var cell1Pivot4: SpritePivot;
-                                                cell1Pivot4 = cell1.pivot;
-                                                var904.x = -Std.int(realWid6 * cell1.pivot.centerFactorX + realX6);
-                                                var cell1Pivot5: SpritePivot;
-                                                cell1Pivot5 = cell1.pivot;
-                                                var904.y = -Std.int(realHei6 * cell1.pivot.centerFactorY + realY6);
+                                            var rawTileWidth: Float = cell1.rawTile.width;
+                                            var rawTileHeight: Float = cell1.rawTile.height;
+                                            var904 = new h2d.col.IPoint();
+                                            var rpPivot3 = cell1.pivot;
+                                            if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                                                var904.x = -Std.int(cell1.pivot.coordX);
+                                                var904.y = -Std.int(cell1.pivot.coordY);
+                                            } else {
+                                                var rpPivot4 = cell1.pivot;
+                                                if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                                                    var904.x = -Std.int(rawTileWidth * cell1.pivot.centerFactorX);
+                                                    var904.y = -Std.int(rawTileHeight * cell1.pivot.centerFactorY);
+                                                }
                                             }
                                         }
-                                    } else {
-                                        var cell1RawTile: h2d.Tile;
-                                        cell1RawTile = cell1.rawTile;
-                                        var rawTileWidth4: Float;
-                                        rawTileWidth4 = cell1.rawTile.width;
-                                        var cell1RawTile2: h2d.Tile;
-                                        cell1RawTile2 = cell1.rawTile;
-                                        var rawTileHeight4: Float;
-                                        rawTileHeight4 = cell1.rawTile.height;
-                                        var904 = new h2d.col.IPoint();
-                                        if (!cell1.pivot.isUndefined && !cell1.pivot.usingFactor) {
-                                            var cell1Pivot6: SpritePivot;
-                                            cell1Pivot6 = cell1.pivot;
-                                            var904.x = -Std.int(cell1.pivot.coordX);
-                                            var cell1Pivot7: SpritePivot;
-                                            cell1Pivot7 = cell1.pivot;
-                                            var904.y = -Std.int(cell1.pivot.coordY);
-                                        } else {
-                                            if (!cell1.pivot.isUndefined && cell1.pivot.usingFactor) {
-                                                var cell1Pivot8: SpritePivot;
-                                                cell1Pivot8 = cell1.pivot;
-                                                var904.x = -Std.int(rawTileWidth4 * cell1.pivot.centerFactorX);
-                                                var cell1Pivot9: SpritePivot;
-                                                cell1Pivot9 = cell1.pivot;
-                                                var904.y = -Std.int(rawTileHeight4 * cell1.pivot.centerFactorY);
-                                            }
-                                        }
+                                        cell1.rawTile.dx = var904.x;
+                                        cell1.rawTile.dy = var904.y;
+                                        cell1.posChanged = true;
+                                        var cell1RawTile5: h2d.Tile = cell1.rawTile;
+                                        var rawTileWidth5: Float = cell1RawTile5.width;
+                                        var cell1ScaleX: Float = cell1.scaleX;
+                                        cell1.y = cellY - rawTileWidth5 * cell1ScaleX * 0.5;
                                     }
-                                    var cell1RawTile3: h2d.Tile;
-                                    cell1RawTile3 = cell1.rawTile;
-                                    var x2: Int;
-                                    x2 = var904.x;
-                                    cell1RawTile3.dx = var904.x;
-                                    var cell1RawTile4: h2d.Tile;
-                                    cell1RawTile4 = cell1.rawTile;
-                                    var y3: Int;
-                                    y3 = var904.y;
-                                    cell1RawTile4.dy = var904.y;
-                                    cell1.posChanged = true;
-                                    var cell1RawTile5: h2d.Tile;
-                                    cell1RawTile5 = cell1.rawTile;
-                                    var rawTileWidth5: Float;
-                                    rawTileWidth5 = cell1.rawTile.width;
-                                    var cell1ScaleX: Float;
-                                    cell1ScaleX = cell1.scaleX;
-                                    cell1.y = var57 - rawTileWidth5 * cell1.scaleX * 0.5;
-                                    var level4: pr.Level;
-                                    level4 = this.level;
-                                    this.level.scroller.addChildAt(cell1, Const.DP_ROOM_BACK_DECO);
-                                    var57 = cell1.scaleX;
-                                    var cell1Y: Float;
-                                    cell1Y = cell1.y;
-                                    var random7: Float;
-                                    random7 = Math.random();
-                                    var var989: Float;
-                                    var989 = 10.0 + random7 * 10.0;
-                                    var random8: Float;
-                                    random8 = Math.random();
-                                    var var994: Float;
-                                    var994 = 0.25 + random8 * 0.25;
-                                    cells.push({ hs: cell1, scale: var57, baseY: cell1Y, dy: cast 0, mult: cast 1, speedX: var989, rangeX: var994 });
+                                    var level4: pr.Level = this.level;
+                                    level4.scroller.addChildAt(cell1, Const.DP_ROOM_BACK_DECO);
+                                    var scale = cell1.scaleX;
+                                    var startY = cell1.y;
+                                    var speed = 10.0 + Math.random()*10.0;
+                                    var amplitude = 0.25 + Math.random()*0.25;
+                                    cells.push({ hs:cell1, scale:scale, baseY:startY, dy:(0:Float), mult:(1:Float), speedX:speed, rangeX:amplitude });
                                 }
-                                var cellOffY: Float;
-                                cellOffY = 18.0;
-                                var cellsLength: Int;
-                                cellsLength = cells.length;
-                                for (i in 0...cellsLength) {
-                                    var hs2: HSprite;
-                                    hs2 = cells[i].hs;
-                                    var cellsContainerX: Float;
-                                    cellsContainerX = cellsContainer.x;
-                                    var var1006: Float;
-                                    var1006 = cellsContainer.x + 40.8;
-                                    hs2.posChanged = true;
-                                    hs2.x = var1006;
-                                    var hs3: HSprite;
-                                    hs3 = cells[i].hs;
-                                    var cellsContainerY: Float;
-                                    cellsContainerY = cellsContainer.y;
-                                    var var1016: Float;
-                                    var1016 = cellsContainer.y + 44.400000000000006 - cellOffY;
-                                    var cellsLength2: Int;
-                                    cellsLength2 = cells.length;
-                                    var var1024: Float;
-                                    var1024 = var1016 + cellOffY * 2.0 * (i / cells.length);
-                                    var random9: Float;
-                                    random9 = Math.random();
-                                    var random10: Int;
-                                    random10 = Std.random(2);
-                                    hs3.posChanged = true;
-                                    hs3.y = var1024 + random9 * 3.0 * (random10 * 2 - 1);
-                                    var var1039: { var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; };
-                                    var1039 = cells[i];
-                                    var var142: { var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; };
-                                    var142 = cells[i];
-                                    var hs4: HSprite;
-                                    hs4 = var142.hs;
-                                    var1039.baseY = var142.hs.y;
+                                {
+                                    var cellOffY: Float = 18.0;
+                                    for (i in 0...cells.length) {
+                                        var hs2: HSprite = cells[i].hs;
+                                        var cellsContainerX: Float = cellsContainer.x;
+                                        var var1006: Float = cellsContainerX + 40.8;
+                                        hs2.posChanged = true;
+                                        hs2.x = var1006;
+                                        var hs3: HSprite = cells[i].hs;
+                                        var cellsContainerY: Float = cellsContainer.y;
+                                        var var1016: Float = cellsContainerY + 44.400000000000006 - cellOffY;
+                                        var nextY = var1016 + cellOffY*2.0*(i / cells.length) + Math.random()*3.0*(Std.random(2)*2-1);
+                                        hs3.posChanged = true;
+                                        hs3.y = nextY;
+                                        cells[i].baseY = cells[i].hs.y;
+                                    }
+                                    var l: PointLight = super.addLight(cells[0].hs.x, cells[1].hs.y, 1043692, 0.0, 2.0, null, null);
+                                    this.applyLightConf(l, "FoundryCell");
                                 }
-                                var l: PointLight;
-                                l = super.addLight(cells[0].hs.x, cells[1].hs.y, 1043692, 0.0, 2.0, null, null);
-                                this.applyLightConf(l, "FoundryCell");
-                                cp = super.createChildProcess((function(__a0: Process): Void { __anon_31615(cells, cellsContainer, __a0); }), null, null);
+                                super.createChildProcess((function(__a0: Process): Void {
+                                    var var2: Int = 0;
+                                    while (var2 < cells.length) {
+                                        var c: { var baseY: Float; var dy: Float; var hs: HSprite; var mult: Float; var rangeX: Float; var scale: Float; var speedX: Float; } = cells[var2];
+                                        var2++;
+                                        var cHs: HSprite = c.hs;
+                                        var effectTime = __a0.ftime;
+                                        var cScale: Float = c.scale;
+                                        var var20: Float = Math.sin(Std.int(effectTime) / c.speedX);
+                                        var var23: Float = cScale + var20 * 0.1;
+                                        cHs.posChanged = true;
+                                        cHs.scaleX = var23;
+                                        cHs.posChanged = true;
+                                        cHs.scaleY = var23;
+                                        var cHs2: HSprite = c.hs;
+                                        cHs2.posChanged = true;
+                                        var var31: Float = cHs2.y + c.dy * __a0.tmod;
+                                        cHs2.y = var31;
+                                        c.dy += 0.3 * __a0.tmod;
+                                        var hsY: Float = c.hs.y;
+                                        if (c.baseY < hsY) {
+                                            c.dy = 0.0;
+                                            var cHs3: HSprite = c.hs;
+                                            cHs3.posChanged = true;
+                                            cHs3.y = c.baseY;
+                                        }
+                                        var cHs4: HSprite = c.hs;
+                                        var cellsContainerFtime: Float = __a0.ftime;
+                                        var x2: Float = cellsContainer.x;
+                                        var var51: Float = Math.cos(Std.int(cellsContainerFtime) / c.speedX);
+                                        var var53: Float = x2 + (var51 * c.rangeX + 1.7) * 24.0;
+                                        cHs4.posChanged = true;
+                                        cHs4.x = var53;
+                                    }
+                                }), null, null);
                                 this.level.scroller.addChildAt(cellsContainer, Const.DP_ROOM_BACK_DECO);
                                 this.level.scroller.addChildAt(sprLight, Const.DP_ROOM_BACK_DECO);
                                 this.level.scroller.addChildAt(super.addDecoLight((r.x + m.cx + 5) * 24, (r.y + m.cy + 8) * 24, "Foundry"), Const.DP_ROOM_MAIN_BACK);
                                 this.level.scroller.addChildAt(super.addDecoLight((r.x + m.cx + 1) * 24, (r.y + m.cy + 12) * 24, "FoundryBack"), Const.DP_ROOM_MAIN_BACK);
                             }
                         }
-                    } else {
-                        m = r.getMarker("EliteShrine", null);
-                        px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
-                        py = Std.int((r.y + m.cy + m.height) * 24);
-                        this.addTorch(px - 144, py - 72, null);
-                        this.addTorch(px + 144, py - 72, null);
-                        super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("eliteLogoBack", 0, 0.5, 0.5, null), px, py - 120, 262144, null, null, null, null, null);
-                        this.addEliteFront(px, py);
-                        super.addDecoLight(px, py - 144, "AmbientLight");
                     }
                 }
             }
-        } else {
-            m = r.getMarker("SpecialEquipment", null);
-            px = Std.int((r.x + m.cx + m.width * 0.5) * 24.0);
-            py = Std.int((r.y + m.cy + m.height) * 24);
-            this.addTorch(px - 168, py - 96, null);
-            this.addTorch(px + 168, py - 96, null);
-            super.addPixelTile(this.groupBackWallProps, Assets.common.getTile("treasureAltar", 0, 0.5, 1.0, null), px, py, 262144, null, null, null, null, null);
-            super.addDecoLight(px, py - 144, "AmbientLight");
-            super.disableDecoratorAt(r.x, r.y, r.wid, r.hei);
         }
-        var var1122: Int = 0;
-        var markersOfType: Array<Marker> = r.getMarkersOfType("BreakableGround");
-        while (var1122 < markersOfType.length) {
-            m = markersOfType[var1122];
-            var1122++;
-            var level5: pr.Level = this.level;
-            var levelSlib: SpriteLib = this.level.slib;
-            var var1130: String = "override_" + "groundHole";
-            var var1131: LibGroup;
-            if (var1130 == null) {
-                var1131 = levelSlib.currentGroup;
-            } else {
-                var groups4: haxe.ds.StringMap<LibGroup> = levelSlib.groups;
-                var1131 = levelSlib.groups.get(var1130);
+        {
+            var var1122: Int = 0;
+            var markersOfType: Array<Marker> = r.getMarkersOfType("BreakableGround");
+            while (var1122 < markersOfType.length) {
+                var m = markersOfType[var1122];
+                var1122++;
+                var level5: pr.Level = this.level;
+                var levelSlib: SpriteLib = level5.slib;
+                var var1130: String = "override_" + "groundHole";
+                var var1131: LibGroup;
+                if (var1130 == null) {
+                    var1131 = levelSlib.currentGroup;
+                } else {
+                    var groups4: haxe.ds.StringMap<LibGroup> = levelSlib.groups;
+                    var1131 = groups4.get(var1130);
+                }
+                var sprName: String = (var1131 != null ? "override_" + "groundHole" : "groundHole");
+                var startsWith2: Bool = StringTools.startsWith(sprName, "override_");
+                var chosenTile = if (startsWith2) {
+                    var level6: pr.Level = this.level;
+                    level6.slib.getTile(sprName, 0, 0.0, 0.0,null);
+                } else {
+                    Assets.common.getTile(sprName, 0, 0.0, 0.0,null);
+                };
+                var t = chosenTile;
+                t.scaleToSize(m.width * 24, m.height * 24);
+                for (cx in r.x + m.cx...r.x + m.cx + m.width) {
+                    var lmap2: LevelMap = this.lmap;
+                    var var1163 = r.y + m.cy - 1;
+                    var row = var1163;
+                    lmap2.decoGrid[cx+var1163*lmap2.wid] = lmap2.decoGrid[cx+row*lmap2.wid] | 524288;
+                }
+                super.addPixelTile(this.groupMainProps, t, (r.x+m.cx)*24, (r.y+m.cy)*24, 262144, null, null, null, null, null);
             }
-            var sprName: String = (var1131 != null ? "override_" + "groundHole" : "groundHole");
-            var startsWith2: Bool = StringTools.startsWith(sprName, "override_");
-            var t: h2d.Tile;
-            if (startsWith2) {
-                var level6: pr.Level = this.level;
-                t = this.level.slib.getTile(sprName);
-            } else {
-                t = Assets.common.getTile(sprName);
-            }
-            var var44: Int = m.width;
-            var44 = m.width * 24;
-            var mHeight: Int = m.height;
-            t.scaleToSize(var44, m.height * 24);
-            var44 = r.x;
-            var mCx: Int = m.cx;
-            var44 += m.cx;
-            var mCx2: Int = m.cx;
-            var var1155: Int = r.x + m.cx;
-            var mWidth: Int = m.width;
-            var var1157: Int = var1155 + m.width;
-            for (cx in var44...var1157) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var mCy: Int;
-                mCy = m.cy;
-                var var1163: Int;
-                var1163 = r.y + m.cy - 1;
-                var decoGrid2: Array<Int>;
-                decoGrid2 = lmap2.decoGrid;
-                var wid3: Int;
-                wid3 = lmap2.wid;
-                var var1166: Int;
-                var1166 = cx + var1163 * lmap2.wid;
-                var wid4: Int;
-                wid4 = lmap2.wid;
-                decoGrid2[var1166] = lmap2.decoGrid[cx + var1163 * lmap2.wid] | 524288;
-            }
-            var44 = r.x;
-            var mCx3: Int = m.cx;
-            var44 += m.cx;
-            var44 *= 24;
-            var var50: Float = var44;
-            var44 = r.y;
-            var mCy2: Int = m.cy;
-            var44 += m.cy;
-            var44 *= 24;
-            super.addPixelTile(this.groupMainProps, t, var50, var44, 262144, null, null, null, null, null);
         }
         for (m in r.getMarkersOfType("BreakableWall")) {
-            tile = Assets.common.getTile("groundHole", 0, 0.0, 1.0, null);
-            var mHeight2: Int;
-            mHeight2 = m.height;
-            var var1209: Int;
-            var1209 = m.height * 24;
-            var mWidth2: Int;
-            mWidth2 = m.width;
-            tile.scaleToSize(var1209, m.width * 24);
-            var mCx4: Int;
-            mCx4 = m.cx;
-            var var1217: Int;
-            var1217 = (r.x + m.cx) * 24;
-            var mCy3: Int;
-            mCy3 = m.cy;
-            var var1222: Int;
-            var1222 = (r.y + m.cy) * 24;
-            var tileDx: Int;
-            tileDx = tile.dx;
-            var xmin: Int;
-            xmin = Math.floor((var1217 + tile.dx) / 24.0);
-            var tileDy: Int;
-            tileDy = tile.dy;
-            var ymin: Int;
-            ymin = Math.floor((var1222 + tile.dy) / 24.0);
-            var tileDx2: Int;
-            tileDx2 = tile.dx;
-            var var1234: Int;
-            var1234 = var1217 + tile.dx;
-            var tileWidth: Int;
-            tileWidth = tile.width;
-            var var1239: Float;
-            var1239 = (var1234 + tile.width) / 24.0;
-            var xmax: Int;
-            xmax = Math.ceil(var1239);
-            var tileDy2: Int;
-            tileDy2 = tile.dy;
-            var var1241: Int;
-            var1241 = var1222 + tile.dy;
-            var tileHeight: Int;
-            tileHeight = tile.height;
-            var var1246: Float;
-            var1246 = (var1241 + tile.height) / 24.0;
-            var ymax: Int;
-            ymax = Math.ceil(var1246);
+            var tile = Assets.common.getTile("groundHole", 0, 0.0, 1.0, null);
+            tile.scaleToSize(m.height*24,m.width*24);
+            var var1217 = (r.x+m.cx)*24;
+            var var1222 = (r.y+m.cy)*24;
+            var tileDx: Int = tile.dx;
+            var xmin: Int = Math.floor((var1217 + tileDx) / 24.0);
+            var tileDy: Int = tile.dy;
+            var ymin: Int = Math.floor((var1222 + tileDy) / 24.0);
+            var tileDx2: Int = tile.dx;
+            var var1234: Int = var1217 + tileDx2;
+            var tileWidth: Int = tile.width;
+            var xmax: Int = Math.ceil((((var1234 + tileWidth) / 24.0) : Float));
+            var tileDy2: Int = tile.dy;
+            var var1241: Int = var1222 + tileDy2;
+            var tileHeight: Int = tile.height;
+            var ymax: Int = Math.ceil((((var1241 + tileHeight) / 24.0) : Float));
             for (cy in ymin...ymax) {
-                var var1248: Int;
-                var1248 = xmax + 1;
-                for (cx in xmin - 1...var1248) {
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
-                    var wid2: Int;
-                    wid2 = lmap3.wid;
-                    var var153: Int;
-                    var153 = cx + cy * lmap3.wid;
-                    var decoGrid3: Array<Int>;
-                    decoGrid3 = lmap3.decoGrid;
-                    var varrmw0: Int;
-                    varrmw0 = decoGrid3[var153];
+                for (cx in xmin - 1...(xmax + 1)) {
+                    var lmap3: LevelMap = this.lmap;
+                    var wid2: Int = lmap3.wid;
+                    var var153: Int = cx + cy * wid2;
+                    var decoGrid3: Array<Int> = lmap3.decoGrid;
+                    var varrmw0: Int = decoGrid3[var153];
                     decoGrid3[var153] = varrmw0 | 262144;
                 }
             }
-            var groupMainProps2: StaticGeometryGroup;
-            groupMainProps2 = this.groupMainProps;
-            var var1262: Int;
-            var1262 = var1217;
-            var var1263: Int;
-            var1263 = var1222;
-            var var1264: Float;
-            var1264 = Math.PI;
+            var groupMainProps2: StaticGeometryGroup = this.groupMainProps;
+            var var1262 = Std.int(var1217);
+            var var1263 = Std.int(var1222);
+            var var1264 = Math.PI*0.5;
             if (tile == null) {
                 tool.log.LogUtils.logError("Try to add empty tile on tile group.", cast { fileName: "libs/heaps/StaticGeometryGroup.hx", lineNumber: 33, className: "libs.heaps.StaticGeometryGroup", methodName: "addTransform" });
             } else {
-                var objectFromTile: h2d.TileGroup;
-                objectFromTile = groupMainProps2.getObjectFromTile(tile);
+                var objectFromTile: h2d.TileGroup = groupMainProps2.getObjectFromTile(tile);
                 if (objectFromTile != null) {
-                    objectFromTile.content.addTransform(var1262, var1263, 1.0, 1.0, var1264 * 0.5, objectFromTile.curColor, tile);
+                    objectFromTile.content.addTransform(var1262, var1263, 1.0, 1.0, var1264, objectFromTile.curColor, tile);
                 }
             }
         }

@@ -321,17 +321,13 @@ class QueenArena extends BiomeDisp {
     }
 
     public override function updateBiomeFx(): Void {
-        var var9: Bool;
-        var fastCheck2: haxe.ds.IntMap<Dynamic>;
-        var var17: Dynamic;
-        var var131: CdInst;
         var wrap: ((Float, Float, Float) -> Float);
         var sqrt: ((Float) -> Float);
         var sin: ((Float) -> Float);
         var signMod: ((Float, Float) -> Float);
         var sign: ((Float) -> Int);
         var round: ((Float) -> Int);
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float);
+        var rnd: ((Float, Float, ?Bool) -> Float);
         var randRange: ((Float, Float, (Void -> Float)) -> Float);
         var rand: ((Null<Int>, (Void -> Float)) -> Int);
         var rad: ((Float) -> Float);
@@ -342,7 +338,7 @@ class QueenArena extends BiomeDisp {
         var lerp: ((Float, Float, Float) -> Float);
         var isNaN: ((Float) -> Bool);
         var isEven: ((Int) -> Bool);
-        var irnd: ((Int, Int, ?Null<Bool>) -> Int);
+        var irnd: ((Int, Int, ?Bool) -> Int);
         var int: ((Int) -> Int);
         var imin: ((Int, Int) -> Int);
         var floor: ((Float) -> Int);
@@ -356,95 +352,29 @@ class QueenArena extends BiomeDisp {
         var brightnessInt: ((Int, Float) -> Int);
         var atan2: ((Float, Float) -> Float);
         var abs: ((Float) -> Float);
+
+        var t: tool.FxTileCache.FxTile;
+        super.updateBiomeFx();
+        var cd2: Cooldown = this.cd;
+        var var113: Float = 0.2 * this.cd.baseFps;
+        var var9: Bool;
+        if (cd2.fastCheck.exists(415236096)) {
+            var9 = true;
+        } else {
+            cd2._setCd(415236096, var113, false, null);
+            var9 = false;
+        }
         var PIHALF: Float;
         var PI2: Float;
         var PI: Float;
         var GRID: Int;
         var fx: Fx;
-        var width: Int = 0;
-        var x1: Int;
-        var y1: Int;
-        var rx: Float;
-        var ry: Float;
-        var var80: Float;
-        var var79: Float;
-        var var81: Float;
-        var var84: Bool;
-        var n: Int;
-        var tile2: tool.FxTileCache.FxTile;
-        var var94: hl.Ref<Bool>;
+
+
         var p: HParticle;
-        var frontInfColor: Int;
-        var var170: Float;
-        var var173: Float;
-        var var187: Float;
-        var var102: Float;
-        var var194: Float;
-        var var206: Float;
-        var var104: Float;
-        var var211: Float;
-        var var106: Bool;
-        var var222: hl.Ref<Bool>;
-        var pFps: Int;
-        var pFps2: Float;
-        var var231: Float;
-        var var107: Bool;
         var i1: Int;
-        var t: tool.FxTileCache.FxTile;
-        var fxBgDisplaceSb: HSpriteBatch;
-        var var236: hl.Ref<Bool>;
-        var var108: Bool;
-        var var247: hl.Ref<Bool>;
-        var var267: hl.Ref<Bool>;
         var x: Float;
         var y: Float;
-        var id: String;
-        var var288: Float;
-        var pFps3: Int;
-        var pFps4: Float;
-        var var291: Float;
-        var var293: Float;
-        super.updateBiomeFx();
-        var cd2: Cooldown = this.cd;
-        var var113: Float = 0.2 * this.cd.baseFps;
-        if (cd2.fastCheck.exists(415236096)) {
-            var9 = true;
-        } else {
-            var var116: Float = Math.ffloor(var113 * 1000.0) / 1000.0;
-            var var13: CdInst = cd2._getCdObject(415236096);
-            if (var13 == null || !(var116 < var13.frames) || !false) {
-                if (var116 <= 0.0) {
-                    if (var13 != null) {
-                        var9 = cd2.cdList.remove(var13);
-                        var13.frames = 0.0;
-                        var13.cb = null;
-                        var9 = cd2.fastCheck.remove(var13.k);
-                    }
-                } else {
-                    fastCheck2 = cd2.fastCheck;
-                    var9 = true;
-                    var17 = var9;
-                    fastCheck2.set(415236096, var17);
-                    if (var13 != null) {
-                        var13.frames = var116;
-                    } else {
-                        cd2.cdList.push(new CdInst(415236096, var116));
-                    }
-                }
-                if (null != null) {
-                    if (var116 <= 0.0) {
-                        (null : () -> Dynamic)();
-                    } else {
-                        var131 = cd2._getCdObject(415236096);
-                        if (var131 == null) {
-                            throw 'cannot bind onComplete(${415236096}): cooldown ${415236096} isn\'t running';
-                        }
-                        var131.cb = null;
-                    }
-                }
-            }
-            var9 = false;
-        }
         if (!var9 && this.sbFireFront != null) {
             wrap = MLib.fwrap;
             sqrt = Math.sqrt;
@@ -452,10 +382,11 @@ class QueenArena extends BiomeDisp {
             signMod = MLib.hMod;
             sign = MLib.sign;
             round = MLib.round;
-            rnd = Lib.rnd;
+            var rnd = Lib.rnd;
             randRange = MLib.frandRange;
             rand = MLib.rand;
             rad = MLib.toRad;
+            var rpPower = Math.pow;
             mod = MLib.sMod;
             min = MLib.fmin;
             max = MLib.fmax;
@@ -478,6 +409,9 @@ class QueenArena extends BiomeDisp {
                 throw "Cannot access tile when there is multiple pages";
             }
             var fxDisplaceTile: h2d.Tile = assetsFxDisplace.pages[0];
+            var rpsbFireFront: HSpriteBatch = this.sbComets;
+            var rpfrontInf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; } = this.frontInf;
+            var rpparallaxFireFront: Parallax = this.parallaxFireFront;
             var levelViewport: Viewport = this.level.viewport;
             clamp = MLib.fclamp;
             ceil = MLib.ceil;
@@ -489,170 +423,150 @@ class QueenArena extends BiomeDisp {
             PI = 3.141592653589793;
             GRID = 24;
             fx = levelFx;
-            var sbFireFront: HSpriteBatch = this.sbComets;
-            var frontInf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; } = this.frontInf;
-            var parallaxFireFront: Parallax = this.parallaxFireFront;
+            var sbFireFront = rpsbFireFront;
+            var frontInf = rpfrontInf;
+            var parallaxFireFront = rpparallaxFireFront;
             var viewport: Viewport = levelViewport;
-            for (cx in -23...width) {
-                x1 = cx * 24;
-                y1 = 0;
-                rx = parallaxFireFront.x + x1;
-                ry = parallaxFireFront.y + y1;
-                var80 = viewport.x;
-                var79 = rx - var80;
-                var80 = (rx - var80 < 0.0 ? -var79 : var79);
-                var81 = (viewport.wid >> 1) + 100;
-                if (var81 >= var80) {
-                    var81 = viewport.y;
-                    var80 = ry - var81;
-                    var81 = (ry - var81 < 0.0 ? -var80 : var80);
-                    var84 = var81 <= (viewport.hei >> 1) + 100;
+            var rpWidth = 23;
+            for (cx in -rpWidth...rpWidth) {
+                var x1: Int = cx * 24;
+                var y1: Int = 0;
+                var rx: Float = parallaxFireFront.x + x1;
+                var ry: Float = parallaxFireFront.y + y1;
+                var rpMargin = 100;
+                var rpX = rx - viewport.x;
+                var var84: Bool;
+                if ((rpX < 0.0 ? -rpX : rpX) <= (viewport.wid >> 1) + rpMargin) {
+                    var rpY = ry - viewport.y;
+                    var84 = (rpY < 0.0 ? -rpY : rpY) <= (viewport.hei >> 1) + rpMargin;
                 } else {
                     var84 = false;
                 }
                 if (!var84) {
                     continue;
                 }
-                n = 3;
+                var n = 3;
+                var var107: Bool;
                 for (i in 0...n) {
-                    tile2 = fx.getTile("fxDotLarge");
-                    var80 = x1;
-                    var84 = true;
-                    var94 = new hl.Ref(var84);
-                    var80 += rnd(0.0, 15.0, var84);
-                    var81 = y1;
-                    var81 -= rnd(30.0, 35.0);
-                    p = fx.allocExternal(sbFireFront, tile2, var80, var81, (null : { var __alloc: Int; }));
-                    frontInfColor = cast(frontInf.color, Int);
-                    var81 = 16777215 >>> 16;
-                    var170 = (frontInfColor >>> 16);
-                    var173 = var81 + (var170 - var81) * 1.0;
-                    p.r = Std.int((var81 + (var170 - var81) * 1.0 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0))) / 255.0;
-                    var187 = 16777215 >>> 8 & 255;
-                    var102 = (frontInfColor >>> 8 & 255);
-                    var194 = var187 + (var102 - var187) * 1.0;
-                    p.g = Std.int((var187 + (var102 - var187) * 1.0 > 0.0 ? var194 + 0.5 : (var194 < 0.0 ? var194 - 0.5 : 0.0))) / 255.0;
-                    var206 = 16777215 & 255;
-                    var104 = (frontInfColor & 255 : UInt);
-                    var211 = var206 + (var104 - var206) * 1.0;
-                    p.b = Std.int((var206 + (var104 - var206) * 1.0 > 0.0 ? var211 + 0.5 : (var211 < 0.0 ? var211 - 0.5 : 0.0))) / 255.0;
+                    var p = fx.allocExternal(sbFireFront, fx.getTile("fxDotLarge"), x1 + rnd(0.0, 15.0, true), y1 - rnd(30.0, 35.0), (null : { var __alloc: Int; }));
+                    var frontInfColor: Int = cast(frontInf.color, Int);
+                    {
+                        var rtChannelWeight204: Float = 1.0;
+                        var var81: Float = (((16777215 : UInt) >>> 16) : UInt);
+                        var var170: Float = ((frontInfColor >>> 16) : UInt);
+                        var var173: Float = var81 + (var170 - var81) * rtChannelWeight204;
+                        p.r = Std.int((var173 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0))) / 255.0;
+                        var var187: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                        var var102: Float = ((frontInfColor >>> 8 & 255) : UInt);
+                        var var194: Float = var187 + (var102 - var187) * rtChannelWeight204;
+                        p.g = Std.int((var194 > 0.0 ? var194 + 0.5 : (var194 < 0.0 ? var194 - 0.5 : 0.0))) / 255.0;
+                        var var206: Float = (((16777215 : UInt) & 255) : UInt);
+                        var var104: Float = ((frontInfColor & 255) : UInt);
+                        var var211: Float = var206 + (var104 - var206) * rtChannelWeight204;
+                        p.b = Std.int((var211 > 0.0 ? var211 + 0.5 : (var211 < 0.0 ? var211 - 0.5 : 0.0))) / 255.0;
+                    }
                     p.setFadeS(rnd(0.7, 1.0), 0.0, 1.0);
-                    var106 = true;
-                    var222 = new hl.Ref(var106);
-                    p.dx = rnd(0.0, 0.5, var106);
-                    var80 = rnd(0.5, 2.0);
-                    var80 = -var80;
-                    p.dy = var80;
+                    p.dx = rnd(0.0, 0.5, true);
+                    p.dy = -rnd(0.5, 2.0);
                     p.gx = rnd(0.0, 0.02);
                     p.alphaFlicker = 0.6;
                     p.frictX = 0.97;
                     p.frictY = 0.999;
-                    var80 = rnd(0.0, 0.05);
-                    var80 += 0.2 * i / n;
-                    pFps = p.fps;
-                    pFps2 = p.fps;
-                    var81 = var80 * pFps2;
-                    var231 = (var80 * pFps2 < 0.0 ? 0.0 : var81);
-                    var107 = p.killed;
-                    var107 = !var107 && var231 <= 0.0;
-                    p.visible = var107;
-                    p.delayF = var231;
-                    var80 = rnd(0.2, 0.6);
-                    p.set_lifeS(var80);
+                    var rpDelay = rnd(0.0, 0.05) + 0.2 * i / n;
+                    var rpF = rpDelay * p.fps;
+                    var rpTime = (rpF < 0.0 ? 0.0 : rpF);
+                    p.visible = !p.killed && rpTime <= 0.0;
+                    p.delayF = rpTime;
+                    p.set_lifeS(rnd(0.2, 0.6));
                 }
-                n = 2;
+                var n = 2;
                 i1 = 0;
                 while (i1 < n) {
                     i1++;
                     t = fx.getDisplaceTile("dispFire");
-                    fxBgDisplaceSb = fx.bgDisplaceSb;
-                    var107 = true;
-                    var236 = new hl.Ref(var107);
-                    var81 = rnd(0.0, 4.0, var107);
-                    p = fx.allocExternal(fxBgDisplaceSb, t, rx + var81, ry - rnd(50.0, 75.0), (null : { var __alloc: Int; }));
+                    var fxBgDisplaceSb: HSpriteBatch = fx.bgDisplaceSb;
+
+                    var p = fx.allocExternal(fxBgDisplaceSb, t, rx + rnd(0.0, 4.0, true), ry - rnd(50.0, 75.0), (null : { var __alloc: Int; }));
                     p.setFadeS(rnd(0.07, 0.09), 0.5, 0.5);
                     p.rotation = rnd(0.0, 6.28);
-                    var108 = true;
-                    var247 = new hl.Ref(var108);
-                    var80 = rnd(0.02, 0.03, var108);
+                    var var80 = rnd(0.02, 0.03, true);
                     p.dr = var80;
-                    var80 = rnd(0.3, 0.45);
-                    p.setScale(var80);
+                    p.setScale(rnd(0.3, 0.45));
                     p.scaleMul = 0.985;
                     p.dx = rnd(0.1, 0.3);
-                    var80 = rnd(0.4, 1.1);
-                    var80 = -var80;
-                    p.dy = var80;
-                    var80 = rnd(1.0, 1.1);
-                    p.set_lifeS(var80);
+                    p.dy = -rnd(0.4, 1.1);
+                    p.set_lifeS(rnd(1.0, 1.1));
                 }
             }
         }
         var9 = this.cd.fastCheck.exists(419430400);
         if (!var9) {
-            wrap = MLib.fwrap;
-            sqrt = Math.sqrt;
-            sin = Math.sin;
-            signMod = MLib.hMod;
-            sign = MLib.sign;
-            round = MLib.round;
-            rnd = Lib.rnd;
-            randRange = MLib.frandRange;
-            rand = MLib.rand;
-            rad = MLib.toRad;
-            mod = MLib.sMod;
-            min = MLib.fmin;
-            max = MLib.fmax;
-            lerpColor = Color.interpolateInt;
-            lerp = MLib.lerp;
-            isNaN = Math.isNaN;
-            isEven = MLib.isEven;
-            irnd = Lib.irnd;
-            int = (v) -> v;
-            imin = MLib.min;
-            floor = MLib.floor;
-            distGx = MathEx.dist;
-            distBetween = Lib.distance;
-            dist = MLib.dist2Sq;
-            deg = MLib.toDeg;
-            cos = Math.cos;
-            var levelFx2: Fx = this.level.fx;
-            var assetsFx: SpriteLib = Assets.fx;
-            var parallax_: Parallax = this.parallaxComets;
-            clamp = MLib.fclamp;
-            ceil = MLib.ceil;
-            brightnessInt = Color.brightnessInt;
-            atan2 = Math.atan2;
-            abs = MLib.fabs;
-            PIHALF = 1.5707963267948966;
-            PI2 = 6.283185307179586;
-            PI = 3.141592653589793;
-            GRID = 24;
-            fx = levelFx2;
-            var fxCommon: SpriteLib = assetsFx;
-            var sb: HSpriteBatch = this.sbComets;
-            var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; } = this.cometsInf;
-            width = 300;
-            var height: Int = 150;
-            n = irnd(1, 3);
-            for (i1 in 0...n) {
-                var9 = true;
-                var267 = new hl.Ref(var9);
-                x = rnd(0.0, width * 0.5, var9);
-                y = rnd(0.0, height);
-                id = inf.tileName;
-                p = fx.allocExternal(sb, fx.getTile(id, inf.pivotX, inf.pivotY), x, y, (null : { var __alloc: Int; }));
-                var81 = rnd(0.5, 1.0);
-                p.setScale(var81);
-                p.a = rnd(0.4, 0.7);
-                p.playAnimAndKill(fxCommon, id, rnd(0.5, 1.5));
-                var288 = i1 * rnd(0.5, 0.5);
-                pFps3 = p.fps;
-                pFps4 = p.fps;
-                var291 = var288 * pFps4;
-                var293 = (var288 * pFps4 < 0.0 ? 0.0 : var291);
-                p.visible = !p.killed && var293 <= 0.0;
-                p.delayF = var293;
+            {
+                wrap = MLib.fwrap;
+                sqrt = Math.sqrt;
+                sin = Math.sin;
+                signMod = MLib.hMod;
+                sign = MLib.sign;
+                round = MLib.round;
+                var rnd = Lib.rnd;
+                randRange = MLib.frandRange;
+                rand = MLib.rand;
+                rad = MLib.toRad;
+                var rpPower2 = Math.pow;
+                mod = MLib.sMod;
+                min = MLib.fmin;
+                max = MLib.fmax;
+                lerpColor = Color.interpolateInt;
+                lerp = MLib.lerp;
+                isNaN = Math.isNaN;
+                isEven = MLib.isEven;
+                irnd = Lib.irnd;
+                int = (v) -> v;
+                imin = MLib.min;
+                floor = MLib.floor;
+                distGx = MathEx.dist;
+                distBetween = Lib.distance;
+                dist = MLib.dist2Sq;
+                deg = MLib.toDeg;
+                cos = Math.cos;
+                var levelFx2: Fx = this.level.fx;
+                var assetsFx: SpriteLib = Assets.fx;
+                var rpsb: HSpriteBatch = this.sbComets;
+                var rpinf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; } = this.cometsInf;
+                var parallax_: Parallax = this.parallaxComets;
+                clamp = MLib.fclamp;
+                ceil = MLib.ceil;
+                brightnessInt = Color.brightnessInt;
+                atan2 = Math.atan2;
+                abs = MLib.fabs;
+                PIHALF = 1.5707963267948966;
+                PI2 = 6.283185307179586;
+                PI = 3.141592653589793;
+                GRID = 24;
+                fx = levelFx2;
+                var fxCommon: SpriteLib = assetsFx;
+                var sb = rpsb;
+                var inf = rpinf;
+                var width = 300;
+                var height: Int = 150;
+                var n = irnd(1, 3);
+                for (i1 in 0...n) {
+                    var x = rnd(0.0, width * 0.5, true);
+                    var y = rnd(0.0, height);
+                    var id: String = inf.tileName;
+                    var p = fx.allocExternal(sb, fx.getTile(id, inf.pivotX, inf.pivotY), x, y, (null : { var __alloc: Int; }));
+
+                    p.scaleX = p.scaleY = rnd(0.5, 1.0);
+                    p.a = rnd(0.4, 0.7);
+                    p.playAnimAndKill(fxCommon, id, rnd(0.5, 1.5));
+                    var var288: Float = i1 * rnd(0.5, 0.5);
+
+
+                    var var291: Float = var288 * p.fps;
+                    var var293: Float = (var291 < 0.0 ? 0.0 : var291);
+                    p.visible = !p.killed && var293 <= 0.0;
+                    p.delayF = var293;
+                }
             }
             var cd4: Cooldown = this.cd;
             var cd3: Cooldown = this.cd;

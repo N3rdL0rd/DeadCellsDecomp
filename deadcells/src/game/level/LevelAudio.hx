@@ -134,267 +134,133 @@ class LevelAudio extends Process {
             s.update(listenerPos);
         }
         if (this.newEvents != null) {
-            var lastGroup: Array<String> = [null];
-            var closestEvent: Array<Event> = [null];
-            var biggestVolume: Array<Float> = [0.0];
-            var closestDist: Array<Float> = [Math.POSITIVE_INFINITY];
+            var lastGroup: String = null;
+            var closestEvent: Event = null;
+            var biggestVolume: Float = 0.0;
+            var closestDist: Float = Math.POSITIVE_INFINITY;
             var listenerPosX: Float = listenerPos.x;
             var listenerPosY: Float = listenerPos.y;
-            var var24: Array<Float> = ([] : Array<Float>);
-            var var25: Array<Float> = ([] : Array<Float>);
-            var25[0] = 0.0;
-            var24[0] = 0.0;
-            var groupCount: Array<Int> = [0];
+            var center={x:0.0,y:0.0};
+            var groupCount: Int = 0;
             var next3: Event;
             var playLastGroup: (Void -> Void) = () -> {
-        var chanGroup: hxd.snd.ChannelGroup;
-        var snd2: hxd.res.Sound;
-        var listenerPosY: Float;
-        var var21: hxd.snd.SoundGroup;
-        var c: hxd.snd.Channel;
-        var pitch2: Float;
-        var var93: Event;
-        var lowPassEffect: hxd.snd.effect.LowPass;
-        var fadeInTime2: Float;
-        var var144: Float;
-        var var159: Float;
-        var var160: Array<Float>;
-        var var168: Array<Float>;
-        var s: hxd.snd.effect.Spatialization;
-        var var5: Event = closestEvent[0];
-        if (var5 != null) {
-            var next3: Event = closestEvent[0];
-            if (next3.snd != null && Audio.ME != null) {
-                chanGroup = this.getSfxChannelGroup(closestEvent[0]);
+                var chanGroup: hxd.snd.ChannelGroup;
+                var listenerPosY: Float;
+                var c: hxd.snd.Channel;
+                var lowPassEffect: hxd.snd.effect.LowPass;
+                var s: hxd.snd.effect.Spatialization;
+                if (closestEvent == null || closestEvent.snd == null || Audio.ME == null) {     tool.log.LogUtils.logWarning("Sound null access would have happened for " + lastGroup, cast { fileName: "src/level/LevelAudio.hx", lineNumber: 302, className: "level.LevelAudio", methodName: "postUpdate" }); return; }
+                chanGroup = this.getSfxChannelGroup(closestEvent);
                 if (!this.canPlaySfxOn(chanGroup)) {
                     return;
                 }
-                snd2 = closestEvent[0].snd;
-                listenerPosY = closestDist[0];
-                if (listenerPosY >= 0.0) {
-                    var21 = Audio.ME.localEventSoundGroup;
-                } else {
-                    var21 = null;
+                c = closestEvent.snd.play(null,null,chanGroup,closestDist>=0.0 ? Audio.ME.localEventSoundGroup : null);
+                if(closestEvent.pitch != 1.0){
+                    var effect43 = TypedEffect.attach(c.addEffect(new hxd.snd.effect.Pitch(closestEvent.pitch)));
                 }
-                c = snd2.play(null, null, chanGroup, var21);
-                pitch2 = closestEvent[0].pitch;
-                if (pitch2 != 1.0) {
-                    (cast c.addEffect(new hxd.snd.effect.Pitch(closestEvent[0].pitch)) : hxd.snd.effect.Pitch);
-                }
-                var93 = closestEvent[0];
+                var var93: Event = closestEvent;
                 if (var93.lowPass != null) {
                     lowPassEffect = new hxd.snd.effect.LowPass();
-                    lowPassEffect.gainHF = cast(closestEvent[0].lowPass, Float);
-                    (cast c.addEffect(lowPassEffect) : hxd.snd.effect.LowPass);
+                    lowPassEffect.gainHF = cast(closestEvent.lowPass, Float);
+                    var effect49 = TypedEffect.attach(c.addEffect(lowPassEffect));
                 }
                 c.priority = Std.int(this.ftime);
-                fadeInTime2 = closestEvent[0].fadeInTime;
+                var fadeInTime2: Float = closestEvent.fadeInTime;
                 if (fadeInTime2 > 0.0) {
                     c.set_volume(0.0);
-                    c.fadeTo(biggestVolume[0], closestEvent[0].fadeInTime, null);
+                    c.fadeTo(biggestVolume, closestEvent.fadeInTime, null);
                 } else {
-                    c.set_volume(biggestVolume[0]);
+                    c.set_volume(biggestVolume);
                 }
-                var144 = closestDist[0];
+                var var144: Float = closestDist;
                 if (var144 >= 0.0) {
-                    var159 = 1.0 / (groupCount[0] * 24);
-                    var160 = var25;
-                    var160[0] = var160[0] * var159;
-                    var168 = var24;
-                    var168[0] = var168[0] * var159;
+                    var var159: Float = 1.0 / (groupCount * 24);
+                    center.x *= var159;
+                    center.y *= var159;
                     s = this.createEventSpace();
-                    s.position.x = var25[0];
-                    s.position.y = var24[0];
-                    (cast c.addEffect(s) : hxd.snd.effect.Spatialization);
+                    s.position.x = center.x;
+                    s.position.y = center.y;
+                    var effect69 = TypedEffect.attach(c.addEffect(s));
                 }
-                return;
-            }
-        }
-        tool.log.LogUtils.logWarning("Sound null access would have happened for " + lastGroup[0], cast { fileName: "src/level/LevelAudio.hx", lineNumber: 302, className: "level.LevelAudio", methodName: "postUpdate" });
-        return;
-    };
+            };
             var e: Event;
             var playAndHold: ((Event) -> Void) = function(e: Event) {
-        var var13: hxd.snd.SoundGroup;
-        var eTarget2: Entity;
-        var eTarget: Entity;
-        var chanGroup: hxd.snd.ChannelGroup = this.getSfxChannelGroup(e);
-        if (!this.canPlaySfxOn(chanGroup)) {
-            return;
-        }
-        var spatialized: Bool = e.pos != null || e.target != null;
-        var eSnd: hxd.res.Sound = e.snd;
-        var eLoop: Null<Bool> = e.loop;
-        var eVolume: Null<Float> = e.volume;
-        if (spatialized) {
-            var13 = Audio.ME.localEventSoundGroup;
-        } else {
-            var13 = null;
-        }
-        var c: hxd.snd.Channel = eSnd.play(eLoop, eVolume, chanGroup, var13);
-        if (e.pitch != 1.0) {
-            (cast c.addEffect(new hxd.snd.effect.Pitch(e.pitch)) : hxd.snd.effect.Pitch);
-        }
-        if (e.lowPass != null) {
-            var lowPassEffect: hxd.snd.effect.LowPass = new hxd.snd.effect.LowPass();
-            lowPassEffect.gainHF = cast(e.lowPass, Float);
-            (cast c.addEffect(lowPassEffect) : hxd.snd.effect.LowPass);
-        }
-        if (spatialized) {
-            var s: hxd.snd.effect.Spatialization = this.createEventSpace();
-            if (e.target != null) {
-                eTarget2 = e.target;
-                s.position.x = (eTarget2.cx + eTarget2.xr) * 24.0 / 24.0;
-                eTarget = e.target;
-                s.position.y = ((eTarget.cy + eTarget.yr) * 24.0 - eTarget.hei * 0.5) / 24.0;
-            } else {
-                s.position.x = e.pos.x / 24.0;
-                s.position.y = e.pos.y / 24.0;
-            }
-            (cast c.addEffect(s) : hxd.snd.effect.Spatialization);
-        }
-        if (e.fadeInTime > 0.0) {
-            c.set_volume(0.0);
-            c.fadeTo(e.volume, e.fadeInTime, null);
-        } else {
-            c.set_volume(e.volume);
-        }
-        e.channel = c;
-        e.nextOnHold = this.onHoldEvents;
-        this.onHoldEvents = e;
-    };
-            var var112: Event = this.newEvents;
-            var compareEvent2: ((Event, Event) -> Int) = this.compareEvent;
-            if (var112 == null) {
-                e = null;
-            } else {
-                var var113: Int;
-                var113 = 1;
-                while (true) {
-                    var var116: Event;
-                    var116 = var112;
-                    var112 = null;
-                    var var117: Event;
-                    var117 = null;
-                    var var37: Int;
-                    var37 = 0;
-                    while (var116 != null) {
-                        var37++;
-                        var var118: Event;
-                        var118 = var116;
-                        var var120: Int;
-                        var120 = 0;
-                        var var121: Int;
-                        var121 = 0;
-                        while (var121 < var113) {
-                            var121++;
-                            var120++;
-                            var next2: Event;
-                            next2 = var118.next;
-                            var118 = next2;
-                            if (next2 == null) {
-                                break;
-                            }
-                        }
-                        var var122: Int;
-                        var122 = var113;
-                        while (var120 > 0 || var122 > 0 && var118 != null) {
-                            var var126: Event;
-                            if (var120 == 0) {
-                                var126 = var118;
-                                next3 = var118.next;
-                                var118 = var118.next;
-                                var122--;
-                            } else {
-                                if (var122 != 0 && var118 != null && compareEvent2(var116, var118) > 0) {
-                                    var126 = var118;
-                                    var next5: Event;
-                                    next5 = var118.next;
-                                    var118 = var118.next;
-                                    var122--;
-                                } else {
-                                    var126 = var116;
-                                    var next4: Event;
-                                    next4 = var116.next;
-                                    var116 = var116.next;
-                                    var120--;
-                                }
-                            }
-                            if (var117 != null) {
-                                var117.next = var126;
-                            } else {
-                                var112 = var126;
-                            }
-                            var117 = var126;
-                        }
-                        var116 = var118;
-                    }
-                    var117.next = null;
-                    if (var37 <= 1) {
-                        break;
-                    }
-                    var113 *= 2;
+                var chanGroup: hxd.snd.ChannelGroup = this.getSfxChannelGroup(e);
+                if (!this.canPlaySfxOn(chanGroup)) {
+                    return;
                 }
-                e = var112;
-            }
-            while (e != null) {
-                if (e.holdCond == null && e.target == null) {
-                    if (e.group != lastGroup[0]) {
-                        if (lastGroup[0] != null) {
-                            playLastGroup();
-                        }
-                        closestEvent[0] = null;
-                        closestDist[0] = Math.POSITIVE_INFINITY;
-                        lastGroup[0] = e.group;
-                        groupCount[0] = 0;
-                        biggestVolume[0] = 0.0;
-                        var25[0] = 0.0;
-                        var24[0] = 0.0;
-                    }
-                    if (e.pos != null) {
-                        if (closestDist[0] < 0.0) {
-                            closestDist[0] = -1.0;
-                            closestEvent[0] = e;
-                        } else {
-                            var ePos: h2d.col.Point;
-                            ePos = e.pos;
-                            var var211: Float;
-                            var211 = listenerPosX - ePos.x;
-                            var var212: Float;
-                            var212 = listenerPosY - ePos.y;
-                            var dist: Float;
-                            dist = var211 * var211 + var212 * var212;
-                            if (dist < closestDist[0]) {
-                                closestDist[0] = dist;
-                                closestEvent[0] = e;
-                            }
-                            var var234: Float;
-                            var234 = var24[0] + e.pos.y;
-                            var varrmw0: Float;
-                            varrmw0 = var25[0];
-                            var25[0] = varrmw0 + e.pos.x;
-                            var24[0] = var234;
-                            groupCount[0]++;
-                        }
+                var spatialized: Bool = e.pos != null || e.target != null;
+                var c = e.snd.play(e.loop,e.volume,chanGroup,spatialized?Audio.ME.localEventSoundGroup:null);
+                if (e.pitch != 1.0) {
+                    var effect95 = TypedEffect.attach(c.addEffect(new hxd.snd.effect.Pitch(e.pitch)));
+                }
+                if (e.lowPass != null) {
+                    var lowPassEffect: hxd.snd.effect.LowPass = new hxd.snd.effect.LowPass();
+                    lowPassEffect.gainHF = cast(e.lowPass, Float);
+                    var effect100 = TypedEffect.attach(c.addEffect(lowPassEffect));
+                }
+                if (spatialized) {
+                    var s: hxd.snd.effect.Spatialization = this.createEventSpace();
+                    if (e.target != null) {
+                        var eTarget2: Entity = e.target;
+                        s.position.x = (eTarget2.cx + eTarget2.xr) * 24.0 / 24.0;
+                        var eTarget: Entity = e.target;
+                        s.position.y = ((eTarget.cy + eTarget.yr) * 24.0 - eTarget.hei * 0.5) / 24.0;
                     } else {
-                        closestDist[0] = -1.0;
-                        closestEvent[0] = e;
+                        s.position.x = e.pos.x / 24.0;
+                        s.position.y = e.pos.y / 24.0;
                     }
-                    if (biggestVolume[0] < e.volume) {
-                        biggestVolume[0] = e.volume;
-                    }
-                    if (e.next == null) {
-                        playLastGroup();
-                    }
-                    e = e.next;
-                } else {
-                    if (lastGroup[0] != null) {
-                        playLastGroup();
-                    }
-                    playAndHold(e);
-                    lastGroup[0] = null;
-                    e = e.next;
+                    var effect113 = TypedEffect.attach(c.addEffect(s));
                 }
+                if (e.fadeInTime > 0.0) {
+                    c.set_volume(0.0);
+                    c.fadeTo(e.volume, e.fadeInTime, null);
+                } else {
+                    c.set_volume(e.volume);
+                }
+                e.channel = c;
+                e.nextOnHold = this.onHoldEvents;
+                this.onHoldEvents = e;
+            };
+            e = haxe.ds.ListSort.sortSingleLinked(this.newEvents,this.compareEvent);
+            while (e != null) {
+                if(e.holdCond != null || e.target != null){                if (lastGroup != null) {                    playLastGroup();                }                playAndHold(e);                lastGroup = null;                e = e.next; continue; }
+                if (e.group != lastGroup) {
+                    if (lastGroup != null) {
+                        playLastGroup();
+                    }
+                    closestEvent = null;
+                    closestDist = Math.POSITIVE_INFINITY;
+                    lastGroup = e.group;
+                    groupCount = 0;
+                    biggestVolume = 0.0;
+                    center.x = 0.0;
+                    center.y = 0.0;
+                }
+                if (e.pos == null || closestDist < 0.0) {
+                    closestDist = -1.0;
+                    closestEvent = e;
+                } else {
+                    var ePos: h2d.col.Point = e.pos;
+                    var var211: Float = listenerPosX - ePos.x;
+                    var var212: Float = listenerPosY - ePos.y;
+                    var dist: Float = var211 * var211 + var212 * var212;
+                    if (dist < closestDist) {
+                        closestDist = dist;
+                        closestEvent = e;
+                    }
+                    var var234: Float = center.y + e.pos.y;
+                    center.x += e.pos.x;
+                    center.y = var234;
+                    groupCount++;
+                }
+                if(e.volume > biggestVolume){
+                    biggestVolume = e.volume;
+                }
+                if (e.next == null) {
+                    playLastGroup();
+                }
+                e = e.next;
             }
             this.newEvents = null;
         }
@@ -407,35 +273,12 @@ class LevelAudio extends Process {
             } else {
                 var var277: Bool;
                 if (e1.target != null) {
-                    var e1Target2: Entity;
-                    e1Target2 = e1.target;
+                    var e1Target2: Entity = e1.target;
                     var277 = !(e1Target2.life > 0 && !e1Target2.destroyed);
                 } else {
                     var277 = false;
                 }
-                if (!var277 && (e1.holdCond == null || e1.holdCond())) {
-                    e1.channel.priority = Std.int(this.ftime);
-                    e1.nextOnHold = this.onHoldEvents;
-                    this.onHoldEvents = e1;
-                    if (e1.target != null) {
-                        var s1: hxd.snd.effect.Spatialization;
-                        s1 = (cast e1.channel.getEffect(hxd.snd.effect.Spatialization) : hxd.snd.effect.Spatialization);
-                        var e1Target3: Entity;
-                        e1Target3 = e1.target;
-                        s1.position.x = (e1Target3.cx + e1Target3.xr) * 24.0 / 24.0;
-                        var e1Target: Entity;
-                        e1Target = e1.target;
-                        s1.position.y = ((e1Target.cy + e1Target.yr) * 24.0 - e1Target.hei * 0.5) / 24.0;
-                    }
-                    if (e1.update != null) {
-                        e1.update(e1.channel);
-                    }
-                } else {
-                    if (e1.fadeOutTime <= 0.0) {
-                        e1.channel.stop();
-                    } else {
-                        e1.channel.fadeTo(0.0, e1.fadeOutTime, e1.channel.stop);
-                    }
+                if(var277 || (e1.holdCond != null && !e1.holdCond())) {                if (e1.fadeOutTime <= 0.0) {                    e1.channel.stop();                } else {                    e1.channel.fadeTo(0.0, e1.fadeOutTime, e1.channel.stop);                }} else {                e1.channel.priority = Std.int(this.ftime);                e1.nextOnHold = this.onHoldEvents;                this.onHoldEvents = e1;                if (e1.target != null) {                    var s1: hxd.snd.effect.Spatialization = (cast e1.channel.getEffect(hxd.snd.effect.Spatialization) : hxd.snd.effect.Spatialization);                    var e1Target3: Entity = e1.target;                    s1.position.x = (e1Target3.cx + e1Target3.xr) * 24.0 / 24.0;                    var e1Target: Entity = e1.target;                    s1.position.y = ((e1Target.cy + e1Target.yr) * 24.0 - e1Target.hei * 0.5) / 24.0;                }                if (e1.update != null) {                    e1.update(e1.channel);                }
                 }
                 e1 = next;
             }

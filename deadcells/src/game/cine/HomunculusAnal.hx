@@ -34,7 +34,7 @@ class HomunculusAnal extends GameCinematic {
         this.body = b;
         this.pipePos = new tool.FPoint((hom.cx + hom.xr) * 24.0, (hom.cy + hom.yr) * 24.0 - hom.hei * 0.5);
         var deathItemKind: String = pr.Game.ME.user.pickDeathItem();
-        var bossCellEntity: Array<en.loot.BossCell> = [null];
+        var bossCellEntity: en.loot.BossCell = null;
         if (deathItemKind != null) {
             var deathInventItem: tool.InventItem = tool.InventItem.fromItem(deathItemKind, null);
             this.itemDrop = false;
@@ -59,7 +59,6 @@ class HomunculusAnal extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(hom, !fromExistingBody);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var var0: pr.Game = pr.Game.ME;
         var var4: Null<Int> = 0;
         if (var4 == null) {
@@ -88,11 +87,8 @@ class HomunculusAnal extends GameCinematic {
             outlineColor3.z = (var62 & 255) / 255.0;
             outlineColor3.w = (var62 >>> 24) / 255.0;
         }
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         if (!fromExistingBody) {
             this.cm.__add(function(): Void {
@@ -107,27 +103,19 @@ class HomunculusAnal extends GameCinematic {
         audioTmp1.playEvent((cast loaderTmp1.loadCache("sfx/cine/intro_slime_move3.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }, 0, null);
             this.cm.__add(function(): Void {
-
         var var41: CdInst;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var cd2: Cooldown = curLevelViewport.cd;
         cd2._setCd(226492416, curLevelViewport.cd.baseFps, false, null);
-    
         }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 2000, null);
         }
         this.cm.__add(function(): Void {
-
         var body2: en.UsableBody = this.body;
         this.walkUntil(hom, (body2.cx + body2.xr) * 24.0 + this.body.dir * 25, -this.body.dir, 0.21, false, () -> this.cm.signal("move"));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "move");
         this.cm.__add(function(): Void {
         hom.cancelVelocities();
@@ -136,26 +124,14 @@ class HomunculusAnal extends GameCinematic {
         hom.disableAllPhysics();
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> hom.xr;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> hom.xr = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, (this.body.dir == 1 ? 0.1 : 0.9), TType.TEaseIn, 1500.0);
-    
+        var _tween: Tween = tw2.create_(function(): Dynamic { return hom.xr; }, function(this_: Dynamic): Void { hom.xr = cast(this_, Float); }, null, (this.body.dir == 1 ? 0.1 : 0.9), TType.TEaseIn, 1500.0);
         }, 0, null);
         this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> hom.rotation;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> hom.rotation = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, hom.rotation + hom.dir * 0.5, TType.TEaseIn, 1500.0);
-    
+        var _tween: Tween = tw2.create_(function(): Dynamic { return hom.rotation; }, function(this_: Dynamic): Void { hom.rotation = cast(this_, Float); }, null, hom.rotation + hom.dir * 0.5, TType.TEaseIn, 1500.0);
         }, 0, null);
         this.cm.__add(function(): Void {
         var audioTmp2 = pr.Game.ME.curLevel.lAudio;
@@ -164,7 +140,6 @@ class HomunculusAnal extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
-
         var var0: pr.Game = pr.Game.ME;
         var var4: Null<Int> = 0;
         if (var4 == null) {
@@ -193,60 +168,18 @@ class HomunculusAnal extends GameCinematic {
             outlineColor3.z = (var63 & 255) / 255.0;
             outlineColor3.w = (var63 >>> 24) / 255.0;
         }
-    
         }, 1000, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.body.setDepth(Const.DP_ROOM_MAIN);
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var var7: ((Float) -> Void);
         var tw2: Tweenie = this.tw;
-        var var4: (Void -> Dynamic) = () -> hom.bodyScale;
-        var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
-        var var6: ((Dynamic) -> Void) = (this_) -> hom.bodyScale = cast(this_, Float);
-        var7 = var6;
-        var _tween: Tween = tw2.create_(var5, var7, null, 0.0, TType.TEaseIn, 1500.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return hom.bodyScale; }, function(this_: Dynamic): Void { hom.bodyScale = cast(this_, Float); }, null, 0.0, TType.TEaseIn, 1500.0);
         _tween.updateT(function(this_: Float) {
-        var var24: Bool;
         var var170: CdInst;
-        var var206: Float;
-        var var45: Float;
-        var var212: Float;
-        var var218: Float;
-        var var224: Float;
-        var var57: Int;
-        var var245: Int;
-        var var246: Int;
-        var var247: Int;
-        var var249: Float;
-        var var250: Int;
-        var var252: Float;
-        var var254: Float;
-        var var260: Float;
-        var var262: Float;
-        var var263: Float;
-        var var264: Float;
-        var var69: Bool;
         var var320: CdInst;
-        var var367: Float;
-        var var368: Float;
-        var var381: Float;
-        var var388: Float;
-        var var395: Float;
-        var var418: Int;
-        var var419: Int;
-        var var420: Int;
-        var var421: Int;
-        var var423: Float;
-        var var424: Int;
-        var var427: Float;
-        var var433: Float;
-        var var440: Float;
-        var var443: Float;
-        var var444: Float;
-        var var445: Float;
         var var74: Float = 0.03 * Math.sin(this.ftime * (0.5 - this_ * 0.3));
         this.body.sprScaleX = 1.0 + var74;
         var var86: Float = 0.06 * Math.cos(this.ftime * (0.5 - this_ * 0.3));
@@ -254,6 +187,7 @@ class HomunculusAnal extends GameCinematic {
         FlashLight.create(hom._level, (hom.cx + hom.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (hom.cy + hom.yr) * 24.0 - hom.hei * 0.5 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), hom.color, 72.0 * (1.0 - this_), 0.05, null, null);
         var cd2: Cooldown = this.cd;
         var var145: Float = 0.05 * this.cd.baseFps;
+        var var24: Bool;
         if (cd2.fastCheck.exists(230686720)) {
             var24 = true;
         } else {
@@ -264,11 +198,15 @@ class HomunculusAnal extends GameCinematic {
             var curLevelFx: Fx = pr.Game.ME.curLevel.fx;
             var sprX: Float = hom.spr.x;
             var sprY: Float = hom.spr.y;
-            var bodyDir: Int = this.body.dir;
+            var bodyDir: Int = -this.body.dir;
             var color2: Int = hom.color;
-            var var201: Float = (color2 >> 16 & 255) / 255.0;
-            var var203: Float = (color2 >> 8 & 255) / 255.0;
-            var var205: Float = (color2 & 255) / 255.0;
+            var rpR = color2 >> 16 & 255;
+            var rpG = color2 >> 8 & 255;
+            var rpB = color2 & 255;
+            var var201: Float = rpR / 255.0;
+            var var203: Float = rpG / 255.0;
+            var var205: Float = rpB / 255.0;
+            var var206: Float;
             if (var203 >= var201 && var205 >= var201) {
                 var206 = var201;
             } else {
@@ -278,6 +216,7 @@ class HomunculusAnal extends GameCinematic {
                     var206 = var205;
                 }
             }
+            var var45: Float;
             if (var201 >= var203 && var201 >= var205) {
                 var45 = var201;
             } else {
@@ -292,9 +231,9 @@ class HomunculusAnal extends GameCinematic {
             var var48: Float = 0.0;
             if (var46 != 0.0) {
                 var48 = var46 / var45;
-                var212 = ((var45 - var201) / 6.0 + var46 / 2.0) / var46;
-                var218 = ((var45 - var203) / 6.0 + var46 / 2.0) / var46;
-                var224 = ((var45 - var205) / 6.0 + var46 / 2.0) / var46;
+                var var212: Float = ((var45 - var201) / 6.0 + var46 / 2.0) / var46;
+                var var218: Float = ((var45 - var203) / 6.0 + var46 / 2.0) / var46;
+                var var224: Float = ((var45 - var205) / 6.0 + var46 / 2.0) / var46;
                 if (var201 == var45) {
                     var47 = var224 - var218;
                 } else {
@@ -313,53 +252,58 @@ class HomunculusAnal extends GameCinematic {
                     var47 -= 1.0;
                 }
             }
+            var rpValue = 0.4;
+            var var247 = 0;
+            var var246 = 0;
+            var var245 = 0;
+            var var262 = 0.0;
+            var var263 = 0.0;
+            var var264 = 0.0;
             if (var48 == 0.0) {
-                var57 = Math.round(0.4 * 255.0);
+                var var57 = Math.round(rpValue * 255.0);
                 var245 = var57;
                 var246 = var57;
                 var247 = var57;
             } else {
-                var249 = var47 * 6.0;
-                var250 = Math.floor(var47 * 6.0);
-                var252 = 0.4 * (1.0 - var48);
-                var254 = 0.4 * (1.0 - var48 * (var249 - var250));
-                var260 = 0.4 * (1.0 - var48 * (1.0 - (var249 - var250)));
-                if (var250 != 0 && var250 != 6) {
-                    switch (var250) {
-                        case 1:
-                            var262 = var254;
-                            var263 = 0.4;
-                            var264 = var252;
-                        case 2:
-                            var262 = var252;
-                            var263 = 0.4;
-                            var264 = var260;
-                        case 3:
-                            var262 = var252;
-                            var263 = var254;
-                            var264 = 0.4;
-                        case 4:
-                            var262 = var260;
-                            var263 = var252;
-                            var264 = 0.4;
-                        default:
-                            var262 = 0.4;
-                            var263 = var252;
-                            var264 = var254;
-                    }
-                } else {
-                    var262 = 0.4;
+                var var249 = var47 * 6.0;
+                var var250 = Math.floor(var249);
+                var var252: Float = rpValue * (1.0 - var48);
+                var var254: Float = rpValue * (1.0 - var48 * (var249 - var250));
+                var var260: Float = rpValue * (1.0 - var48 * (1.0 - (var249 - var250)));
+                if (var250 == 0 || var250 == 6) {
+                    var262 = rpValue;
                     var263 = var260;
                     var264 = var252;
+                } else if (var250 == 1) {
+                    var262 = var254;
+                    var263 = rpValue;
+                    var264 = var252;
+                } else if (var250 == 2) {
+                    var262 = var252;
+                    var263 = rpValue;
+                    var264 = var260;
+                } else if (var250 == 3) {
+                    var262 = var252;
+                    var263 = var254;
+                    var264 = rpValue;
+                } else if (var250 == 4) {
+                    var262 = var260;
+                    var263 = var252;
+                    var264 = rpValue;
+                } else {
+                    var262 = rpValue;
+                    var263 = var252;
+                    var264 = var254;
                 }
                 var247 = Math.round(var262 * 255.0);
                 var246 = Math.round(var263 * 255.0);
                 var245 = Math.round(var264 * 255.0);
             }
-            curLevelFx.homunculusIntrospect(sprX, sprY, -bodyDir, var247 << 16 | var246 << 8 | var245);
+            curLevelFx.homunculusIntrospect(sprX, sprY, bodyDir, var247 << 16 | var246 << 8 | var245);
         }
         var cd3: Cooldown = this.cd;
         var var287: Float = 0.05 * this.cd.baseFps;
+        var var69: Bool;
         if (cd3.fastCheck.exists(234881024)) {
             var69 = true;
         } else {
@@ -371,9 +315,13 @@ class HomunculusAnal extends GameCinematic {
             var sprX2: Float = hom.spr.x;
             var sprY2: Float = hom.spr.y;
             var color3: Int = hom.color;
-            var var360: Float = (color3 >> 16 & 255) / 255.0;
-            var var363: Float = (color3 >> 8 & 255) / 255.0;
-            var var366: Float = (color3 & 255) / 255.0;
+            var rpR = color3 >> 16 & 255;
+            var rpG = color3 >> 8 & 255;
+            var rpB = color3 & 255;
+            var var360: Float = rpR / 255.0;
+            var var363: Float = rpG / 255.0;
+            var var366: Float = rpB / 255.0;
+            var var367: Float;
             if (var363 >= var360 && var366 >= var360) {
                 var367 = var360;
             } else {
@@ -383,6 +331,7 @@ class HomunculusAnal extends GameCinematic {
                     var367 = var366;
                 }
             }
+            var var368: Float;
             if (var360 >= var363 && var360 >= var366) {
                 var368 = var360;
             } else {
@@ -397,9 +346,9 @@ class HomunculusAnal extends GameCinematic {
             var var371: Float = 0.0;
             if (var369 != 0.0) {
                 var371 = var369 / var368;
-                var381 = ((var368 - var360) / 6.0 + var369 / 2.0) / var369;
-                var388 = ((var368 - var363) / 6.0 + var369 / 2.0) / var369;
-                var395 = ((var368 - var366) / 6.0 + var369 / 2.0) / var369;
+                var var381: Float = ((var368 - var360) / 6.0 + var369 / 2.0) / var369;
+                var var388: Float = ((var368 - var363) / 6.0 + var369 / 2.0) / var369;
+                var var395: Float = ((var368 - var366) / 6.0 + var369 / 2.0) / var369;
                 if (var360 == var368) {
                     var370 = var395 - var388;
                 } else {
@@ -418,44 +367,48 @@ class HomunculusAnal extends GameCinematic {
                     var370 -= 1.0;
                 }
             }
+            var rpValue = 0.4;
+            var var421 = 0;
+            var var420 = 0;
+            var var419 = 0;
+            var var443 = 0.0;
+            var var444 = 0.0;
+            var var445 = 0.0;
             if (var371 == 0.0) {
-                var418 = Math.round(0.4 * 255.0);
+                var var418 = Math.round(rpValue * 255.0);
                 var419 = var418;
                 var420 = var418;
                 var421 = var418;
             } else {
-                var423 = var370 * 6.0;
-                var424 = Math.floor(var370 * 6.0);
-                var427 = 0.4 * (1.0 - var371);
-                var433 = 0.4 * (1.0 - var371 * (var423 - var424));
-                var440 = 0.4 * (1.0 - var371 * (1.0 - (var423 - var424)));
-                if (var424 != 0 && var424 != 6) {
-                    switch (var424) {
-                        case 1:
-                            var443 = var433;
-                            var444 = 0.4;
-                            var445 = var427;
-                        case 2:
-                            var443 = var427;
-                            var444 = 0.4;
-                            var445 = var440;
-                        case 3:
-                            var443 = var427;
-                            var444 = var433;
-                            var445 = 0.4;
-                        case 4:
-                            var443 = var440;
-                            var444 = var427;
-                            var445 = 0.4;
-                        default:
-                            var443 = 0.4;
-                            var444 = var427;
-                            var445 = var433;
-                    }
-                } else {
-                    var443 = 0.4;
+                var var423 = var370 * 6.0;
+                var var424 = Math.floor(var423);
+                var var427: Float = rpValue * (1.0 - var371);
+                var var433: Float = rpValue * (1.0 - var371 * (var423 - var424));
+                var var440: Float = rpValue * (1.0 - var371 * (1.0 - (var423 - var424)));
+                if (var424 == 0 || var424 == 6) {
+                    var443 = rpValue;
                     var444 = var440;
                     var445 = var427;
+                } else if (var424 == 1) {
+                    var443 = var433;
+                    var444 = rpValue;
+                    var445 = var427;
+                } else if (var424 == 2) {
+                    var443 = var427;
+                    var444 = rpValue;
+                    var445 = var440;
+                } else if (var424 == 3) {
+                    var443 = var427;
+                    var444 = var433;
+                    var445 = rpValue;
+                } else if (var424 == 4) {
+                    var443 = var440;
+                    var444 = var427;
+                    var445 = rpValue;
+                } else {
+                    var443 = rpValue;
+                    var444 = var427;
+                    var445 = var433;
                 }
                 var421 = Math.round(var443 * 255.0);
                 var420 = Math.round(var444 * 255.0);
@@ -464,11 +417,8 @@ class HomunculusAnal extends GameCinematic {
             curLevelFx2.homunculusEntrance(sprX2, sprY2, var421 << 16 | var420 << 8 | var419);
         }
     }).end(this.spawnHero);
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "spawn");
         this.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
@@ -480,33 +430,24 @@ class HomunculusAnal extends GameCinematic {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 1.25;
         }
-        play2.onEnd(function(): Void {
-
-        (this.cm.signal)("anim");
-    
-        });
+        play2.onEnd(this.cm.signal.bind("anim"));
     }, 0, null);
         this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/intro_alive.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, 1.0, null), 400, null);
+        this.cm.__addParallel(function(): Void { pr.Game.ME.curLevel.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/intro_alive.wav", hxd.res.Sound); }) : hxd.res.Sound), 1.0, 1.0, null); }, 400, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "anim");
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
-        if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
-            arg0Hero.onDirChange(1);
+        var rpFace = 1;
+        if (arg0Hero.onDirChange != null && arg0Hero.dir != rpFace) {
+            arg0Hero.onDirChange(rpFace);
         }
-        arg0Hero.dir = 1;
+        arg0Hero.dir = rpFace;
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
         this.cm.__add(() -> {
         var play2: AnimManager = this.hero.spr.get_anim().play("headPopStart", null, null);
@@ -525,18 +466,14 @@ class HomunculusAnal extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
         var delayer2: Delayer = this.delayer;
         var var5: (Void -> Void) = () -> this.cm.signal("pop");
         var var11: HomunculusAnal = this;
         var var8: Int = startDurationF;
         var var14: Float = 1.0 / animSpd;
         delayer2.addS(null, var5, var11.framesToSec(2 * var8 * var14));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "pop");
         this.cm.__add(function(): Void {
         this.hero.pushScarf(2.0);
@@ -559,8 +496,6 @@ class HomunculusAnal extends GameCinematic {
         this.hero.setHeadMode(tool.HeadMode.Electric(16742656, 15213312), 1.5, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 800, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("headPopEnd", null, null);
@@ -574,8 +509,6 @@ class HomunculusAnal extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 400, null);
         var var39: Bool;
         if (deathItemKind != null) {
@@ -591,32 +524,27 @@ class HomunculusAnal extends GameCinematic {
             this.cm.__add(() -> {
         var bossCell: en.loot.BossCell = new en.loot.BossCell(pr.Game.ME.curLevel, Std.int(this.pipePos.x / 24.0) + 1, Std.int(this.pipePos.y / 24.0) + 8, deathItemKind);
         bossCell.init();
-        var var16: Array<en.loot.BossCell> = bossCellEntity;
-        var16[0] = bossCell;
+        bossCellEntity = bossCell;
         return;
     }, 0, null);
             this.cm.__add(function(): Void {
-        bossCellEntity[0].hasGravity = false;
+        bossCellEntity.hasGravity = false;
     }, 0, null);
             this.cm.__add(function(): Void {
-        bossCellEntity[0].hasGravity = true;
+        bossCellEntity.hasGravity = true;
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 950, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.3, 0.5, 0.4);
     }, 0, null);
             this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.homunculusLand((bossCellEntity[0].cx + bossCellEntity[0].xr) * 24.0, (bossCellEntity[0].cy + bossCellEntity[0].yr) * 24.0, 4473924);
+        pr.Game.ME.curLevel.fx.homunculusLand((bossCellEntity.cx + bossCellEntity.xr) * 24.0, (bossCellEntity.cy + bossCellEntity.yr) * 24.0, 4473924);
     }, 0, null);
             this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.fx.landDirt((bossCellEntity[0].cx + bossCellEntity[0].xr) * 24.0, (bossCellEntity[0].cy + bossCellEntity[0].yr) * 24.0);
+        pr.Game.ME.curLevel.fx.landDirt((bossCellEntity.cx + bossCellEntity.xr) * 24.0, (bossCellEntity.cy + bossCellEntity.yr) * 24.0);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 50, null);
             this.cm.__add(function() {
         var arg0Hero: en.Hero = this.hero;
@@ -627,17 +555,11 @@ class HomunculusAnal extends GameCinematic {
         arg0Hero.dir = var8;
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 200, null);
             this.cm.__add(function(): Void {
-
-        this.heroWalkUntilEntity(this.hero, bossCellEntity[0], cast 40, () -> this.cm.signal("pick"));
-    
+        this.heroWalkUntilEntity(this.hero, bossCellEntity, cast 40, () -> this.cm.signal("pick"));
         }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 0, "pick");
             this.cm.__add(function(): Void {
         this.activateSwitchBossRune();
@@ -648,19 +570,20 @@ class HomunculusAnal extends GameCinematic {
     }, 0, null);
         this.onSkip = () -> {
         var cdInst: tool.Cooldown.CdInst;
-        var var30: Bool;
         if (!this.hasSpawn) {
             this.spawnHero();
         }
         this.hero.spr.get_anim().stopWithStateAnims();
         var hero2: en.Hero = this.hero;
-        if (hero2.onDirChange != null && hero2.dir != 1) {
-            hero2.onDirChange(1);
+        var rpFace = 1;
+        if (hero2.onDirChange != null && hero2.dir != rpFace) {
+            hero2.onDirChange(rpFace);
         }
-        hero2.dir = 1;
+        hero2.dir = rpFace;
         pr.Game.ME.curLevel.viewport.track(this.hero, null);
         var heroCd: tool.Cooldown = this.hero.cd;
         heroCd._setF(809500672, 0.5 * this.hero.cd.baseFps, false);
+        var var30: Bool;
         if (deathItemKind != null) {
             var get3: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get(deathItemKind);
             var30 = get3.group == 9 && (get3.id == "BossRune1" || get3.id == "BossRune2" || get3.id == "BossRune3" || get3.id == "BossRune4" || get3.id == "BossRune5");
@@ -671,8 +594,7 @@ class HomunculusAnal extends GameCinematic {
             this.itemDrop = true;
             var bossCell: en.loot.BossCell = new en.loot.BossCell(pr.Game.ME.curLevel, this.hero.cx, this.hero.cy, deathItemKind);
             bossCell.init();
-            var var91: Array<en.loot.BossCell> = bossCellEntity;
-            var91[0] = bossCell;
+            bossCellEntity = bossCell;
             this.activateSwitchBossRune();
         }
         this.destroyed = true;

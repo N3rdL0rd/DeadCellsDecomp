@@ -337,21 +337,14 @@ class LevelMap implements hxbit.Serializable {
         k = 32;
         this.spots.set(k, ([] : Array<tool.CPoint>));
         if (this.fastSpots != null && forced == false) {
-            var wid9: Int = this.wid;
-            for (cx in 0...wid9) {
-                var hei2: Int;
-                hei2 = this.hei;
-                for (cy in 0...hei2) {
-                    var wid2: Int;
-                    wid2 = this.wid;
-                    var v: SpotFlags;
-                    v = this.fastSpots[cx + cy * this.wid];
-                    var k_src = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32];
-                    for (k in k_src) {
+            for (cx in 0...this.wid) {
+                for (cy in 0...this.hei) {
+                    var v: SpotFlags = this.fastSpots[cx + cy * this.wid];
+                    for (k in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]) {
                         if (v != null) {
                             var var391: Int = (k > 31 ? v.high : v.low);
                             if (var391 & 1 << k != 0) {
-                                (this.spots.get(k) : Array<Dynamic>).push(new tool.CPoint(cx, cy));
+                                (this.spots.get(k) : Array<tool.CPoint>).push(new tool.CPoint(cx, cy));
                             }
                         }
                     }
@@ -364,334 +357,136 @@ class LevelMap implements hxbit.Serializable {
                 var407[var403 - 1] = cast null;
             }
             this.fastSpots = var407;
-            var wid10: Int = this.wid;
-            for (cx in 0...wid10) {
-                var hei3: Int;
-                hei3 = this.hei;
-                for (cy in 0...hei3) {
-                    var wid11: Int;
-                    wid11 = this.wid;
+            for (cx in 0...this.wid) {
+                for (cy in 0...this.hei) {
                     if (this.collisions[cx + cy * this.wid] & 16 != 0) {
-                        var var30: Float;
-                        var30 = cx;
-                        var var31: Float;
-                        var31 = cy;
-                        this.addSpot(0, var30, var31);
-                        var wid12: Int;
-                        wid12 = this.wid;
+                        this.addSpot(0, cx, cy);
                         if (this.collisions[cx + (cy - 1) * this.wid] & 16 == 0) {
-                            var var444: Float;
-                            var444 = cx;
-                            var var447: Float;
-                            var447 = cy - 1;
-                            this.addSpot(0, var444, var447);
-                            var var449: Float;
-                            var449 = cx;
-                            var var452: Float;
-                            var452 = cy - 2;
-                            this.addSpot(1, var449, var452);
-                            var wid13: Int;
-                            wid13 = this.wid;
-                            var c: Int;
-                            c = this.collisions[cx + (cy - 1) * this.wid];
+                            this.addSpot(0, cx, cy - 1);
+                            this.addSpot(1, cx, cy - 2);
+                            var c: Int = this.collisions[cx + (cy - 1) * this.wid];
                             c = c | 8;
-                            var collisions2: Array<Int>;
-                            collisions2 = this.collisions;
-                            var wid14: Int;
-                            wid14 = this.wid;
+                            var collisions2: Array<Int> = this.collisions;
                             collisions2[cx + (cy - 1) * this.wid] = c;
                         }
-                        var wid15: Int;
-                        wid15 = this.wid;
                         if (this.collisions[cx + (cy + 1) * this.wid] & 16 == 0) {
                             this.addSpot(2, cx, cy);
                         }
                     }
-                    var wid16: Int;
-                    wid16 = this.wid;
                     if (this.collisions[cx + cy * this.wid] & 512 != 0 && cy < this.hei - 1) {
                         this.addSpot(21, cx, cy + 1);
                     }
                     var var13: Bool;
                     if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                        var wid17: Int;
-                        wid17 = this.wid;
                         var13 = this.collisions[cx + cy * this.wid] & 1 != 0;
                     } else {
                         var13 = true;
                     }
                     var var546: Bool;
                     if (!var13) {
-                        var var528: Int;
-                        var528 = cy + 1;
-                        var var545: Bool;
-                        if (cx >= 0 && cx < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                            var wid18: Int;
-                            wid18 = this.wid;
-                            var545 = this.collisions[cx + var528 * this.wid] & 1 != 0;
-                        } else {
-                            var545 = true;
-                        }
-                        var546 = !var545;
+                        var var528: Int = cy + 1;
+                        var546 = !(cx >= 0 && cx < this.wid && var528 >= 0 && var528 < this.hei ? this.collisions[cx + var528 * this.wid] & 1 != 0 : true);
                     } else {
                         var546 = false;
                     }
                     if (var546) {
-                        var var548: Int;
-                        var548 = cx - 1;
+                        var var548: Int = cx - 1;
                         var var565: Bool;
-                        if (cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei) {
-                            var wid19: Int;
-                            wid19 = this.wid;
+                        if (var548 >= 0 && var548 < this.wid && cy >= 0 && cy < this.hei) {
                             var565 = this.collisions[var548 + cy * this.wid] & 1 != 0;
                         } else {
                             var565 = true;
                         }
                         var var583: Bool;
                         if (var565) {
-                            var var567: Int;
-                            var567 = cx - 1;
-                            var var32: Bool;
-                            if (cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei) {
-                                var wid3: Int;
-                                wid3 = this.wid;
-                                var32 = this.collisions[var567 + cy * this.wid] & 32 != 0;
-                            } else {
-                                var32 = false;
-                            }
-                            var583 = !var32;
+                            var var567: Int = cx - 1;
+                            var583 = !(var567 >= 0 && var567 < this.wid && cy >= 0 && cy < this.hei && this.collisions[var567 + cy * this.wid] & 32 != 0);
                         } else {
                             var583 = false;
                         }
-                        var var643: Bool;
-                        if (var583 && this.topWallTopDist(cx, cy, -1) >= 2) {
-                            var var588: Int;
-                            var588 = cx + 1;
-                            var var605: Bool;
-                            if (cx + 1 >= 0 && cx + 1 < this.wid && cy >= 0 && cy < this.hei) {
-                                var wid20: Int;
-                                wid20 = this.wid;
-                                var605 = this.collisions[var588 + cy * this.wid] & 1 != 0;
-                            } else {
-                                var605 = true;
-                            }
-                            if (var605) {
-                                var var607: Int;
-                                var607 = cx + 1;
-                                var var609: Int;
-                                var609 = cy + 1;
-                                var var624: Bool;
-                                if (var607 >= 0 && var607 < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                                    var wid4: Int;
-                                    wid4 = this.wid;
-                                    var624 = this.collisions[var607 + var609 * this.wid] & 1 != 0;
+                        var var643 = if (var583 && this.topWallTopDist(cx, cy, -1) >= 2) {
+                            var var588: Int = cx + 1;
+                            if ((var588 >= 0 && var588 < this.wid && cy >= 0 && cy < this.hei ? this.collisions[var588 + cy * this.wid] & 1 != 0 : true)) {
+                                var var607: Int = cx + 1;
+                                var var609: Int = cy + 1;
+                                if (!(var607 >= 0 && var607 < this.wid && var609 >= 0 && var609 < this.hei ? this.collisions[var607 + var609 * this.wid] & 1 != 0 : true)) {
+                                    var var626: Int = cx + 1;
+                                    var var628: Int = cy - 1;
+                                    !(var626 >= 0 && var626 < this.wid && var628 >= 0 && var628 < this.hei ? this.collisions[var626 + var628 * this.wid] & 1 != 0 : true);
                                 } else {
-                                    var624 = true;
-                                }
-                                if (!var624) {
-                                    var var626: Int;
-                                    var626 = cx + 1;
-                                    var var628: Int;
-                                    var628 = cy - 1;
-                                    var var36: Bool;
-                                    if (var626 >= 0 && var626 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
-                                        var wid5: Int;
-                                        wid5 = this.wid;
-                                        var36 = this.collisions[var626 + var628 * this.wid] & 1 != 0;
-                                    } else {
-                                        var36 = true;
-                                    }
-                                    var643 = !var36;
-                                } else {
-                                    var643 = false;
+                                    false;
                                 }
                             } else {
-                                var643 = true;
+                                true;
                             }
                         } else {
-                            var643 = false;
-                        }
+                            false;
+                        };
                         if (var643) {
                             this.addSpot(19, cx, cy);
                         }
-                        var var648: Int;
-                        var648 = cx + 1;
+                        var var648: Int = cx + 1;
                         var var665: Bool;
-                        if (cx + 1 >= 0 && cx + 1 < this.wid && cy >= 0 && cy < this.hei) {
-                            var wid21: Int;
-                            wid21 = this.wid;
+                        if (var648 >= 0 && var648 < this.wid && cy >= 0 && cy < this.hei) {
                             var665 = this.collisions[var648 + cy * this.wid] & 1 != 0;
                         } else {
                             var665 = true;
                         }
                         var var684: Bool;
                         if (var665) {
-                            var var667: Int;
-                            var667 = cx + 1;
-                            var var39: Bool;
-                            if (cx + 1 >= 0 && cx + 1 < this.wid && cy >= 0 && cy < this.hei) {
-                                var wid22: Int;
-                                wid22 = this.wid;
-                                var39 = this.collisions[var667 + cy * this.wid] & 32 != 0;
-                            } else {
-                                var39 = false;
-                            }
-                            var684 = !var39;
+                            var var667: Int = cx + 1;
+                            var684 = !(var667 >= 0 && var667 < this.wid && cy >= 0 && cy < this.hei && this.collisions[var667 + cy * this.wid] & 32 != 0);
                         } else {
                             var684 = false;
                         }
-                        var var747: Bool;
-                        if (var684 && this.topWallTopDist(cx, cy, 1) >= 2) {
-                            var var689: Int;
-                            var689 = cx - 1;
-                            var var706: Bool;
-                            if (cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei) {
-                                var wid23: Int;
-                                wid23 = this.wid;
-                                var706 = this.collisions[var689 + cy * this.wid] & 1 != 0;
-                            } else {
-                                var706 = true;
-                            }
-                            if (var706) {
-                                var var708: Int;
-                                var708 = cx - 1;
-                                var var710: Int;
-                                var710 = cy + 1;
-                                var var727: Bool;
-                                if (var708 >= 0 && var708 < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                                    var wid24: Int;
-                                    wid24 = this.wid;
-                                    var727 = this.collisions[var708 + var710 * this.wid] & 1 != 0;
+                        var var747 = if (var684 && this.topWallTopDist(cx, cy, 1) >= 2) {
+                            var var689: Int = cx - 1;
+                            if ((var689 >= 0 && var689 < this.wid && cy >= 0 && cy < this.hei ? this.collisions[var689 + cy * this.wid] & 1 != 0 : true)) {
+                                var var708: Int = cx - 1;
+                                var var710: Int = cy + 1;
+                                if (!(var708 >= 0 && var708 < this.wid && var710 >= 0 && var710 < this.hei ? this.collisions[var708 + var710 * this.wid] & 1 != 0 : true)) {
+                                    var var729: Int = cx - 1;
+                                    var var731: Int = cy - 1;
+                                    !(var729 >= 0 && var729 < this.wid && var731 >= 0 && var731 < this.hei ? this.collisions[var729 + var731 * this.wid] & 1 != 0 : true);
                                 } else {
-                                    var727 = true;
-                                }
-                                if (!var727) {
-                                    var var729: Int;
-                                    var729 = cx - 1;
-                                    var var731: Int;
-                                    var731 = cy - 1;
-                                    var var40: Bool;
-                                    if (var729 >= 0 && var729 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
-                                        var wid6: Int;
-                                        wid6 = this.wid;
-                                        var40 = this.collisions[var729 + var731 * this.wid] & 1 != 0;
-                                    } else {
-                                        var40 = true;
-                                    }
-                                    var747 = !var40;
-                                } else {
-                                    var747 = false;
+                                    false;
                                 }
                             } else {
-                                var747 = true;
+                                true;
                             }
                         } else {
-                            var747 = false;
-                        }
+                            false;
+                        };
                         if (var747) {
                             this.addSpot(20, cx, cy);
                         }
                     }
                 }
             }
-            var r: Room = null;
-            for (r_it in this.rooms) {
-                r = r_it;
+            for(r in this.rooms){
                 if (r == null) {
                     continue;
                 }
                 for (m in (cast r.markers : Array<Marker>)) {
-                    if (m.cx >= 0 && m.cx < r.wid && m.cy >= 0 && m.cy < r.hei) {
-                        var mKind: String;
-                        mKind = m.kind;
-                        var mCx: Int;
-                        var var934: Float;
-                        var mCy: Int;
-                        var mCx2: Int;
-                        var var943: Float;
-                        var mCy2: Int;
-                        var mCx3: Int;
-                        var var952: Float;
-                        var mCy3: Int;
-                        var mCx4: Int;
-                        var var963: Float;
-                        var mCy4: Int;
-                        var mWidth: Int;
-                        var mWidth2: Int;
-                        var mWidth3: Int;
-                        var var1111: Int;
-                        var mWidth4: Int;
-                        var var1141: Int;
-                        var mWidth5: Int;
-                        var mWidth6: Int;
-                        var mWidth7: Int;
-                        var mWidth8: Int;
-                        var mWidth9: Int;
-                        var mWidth10: Int;
-                        var mWidth11: Int;
-                        var mWidth12: Int;
-                        var mCx23: Int;
-                        var var1294: Int;
-                        var mWidth13: Int;
-                        var var1299: Float;
-                        var mCy23: Int;
-                        var var1302: Int;
-                        var mHeight13: Int;
-                        var mWidth14: Int;
-                        var mWidth15: Int;
+                    if (!(m.cx >= 0 && m.cx < r.wid && m.cy >= 0 && m.cy < r.hei)) continue; {
+                        var mKind: String = m.kind;
                         switch (mKind) {
-                            case "ATDoorOrange", "ATMDoor", "BossDoor", "CardLockedDoor", "Door", "KeyLockedDoor", "MoneyDoor", "TimedDoor", "TriggeredDoor", "TwitchDoor":
-                                mCx = m.cx;
-                                var934 = r.x + m.cx;
-                                mCy = m.cy;
-                                this.addSpot(3, var934, r.y + m.cy);
-                                mCx2 = m.cx;
-                                var943 = r.x + m.cx;
-                                mCy2 = m.cy;
-                                this.addSpot(4, var943, r.y + m.cy);
-                                mCx3 = m.cx;
-                                var952 = r.x + m.cx;
-                                mCy3 = m.cy;
-                                this.addSpot(4, var952, r.y + m.cy - 1);
-                                mCx4 = m.cx;
-                                var963 = r.x + m.cx;
-                                mCy4 = m.cy;
-                                this.addSpot(4, var963, r.y + m.cy - 2);
                             case "AutoRetractableSpikes", "Spikes":
-                                mWidth = m.width;
-                                for (x in 0...mWidth) {
-                                    var mHeight: Int;
-                                    mHeight = m.height;
-                                    for (y in 0...mHeight) {
-                                        var mCx5: Int;
-                                        mCx5 = m.cx;
-                                        var var977: Int;
-                                        var977 = r.x + m.cx + x;
-                                        var mCy5: Int;
-                                        mCy5 = m.cy;
-                                        var var983: Int;
-                                        var983 = r.y + m.cy + y + 1;
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        var var977: Int = r.x + m.cx + x;
+                                        var var983: Int = r.y + m.cy + y + 1;
                                         var var1000: Bool;
                                         if (var977 >= 0 && var977 < this.wid && var983 >= 0 && var983 < this.hei) {
-                                            var wid25: Int;
-                                            wid25 = this.wid;
                                             var1000 = this.collisions[var977 + var983 * this.wid] & 1 != 0;
                                         } else {
                                             var1000 = true;
                                         }
                                         var var1027: Bool;
                                         if (!var1000) {
-                                            var mCx6: Int;
-                                            mCx6 = m.cx;
-                                            var var1004: Int;
-                                            var1004 = r.x + m.cx + x;
-                                            var mCy6: Int;
-                                            mCy6 = m.cy;
-                                            var var1010: Int;
-                                            var1010 = r.y + m.cy + y - 1;
+                                            var var1004: Int = r.x + m.cx + x;
+                                            var var1010: Int = r.y + m.cy + y - 1;
                                             if (var1004 >= 0 && var1004 < this.wid && var1010 >= 0 && var1010 < this.hei) {
-                                                var wid26: Int;
-                                                wid26 = this.wid;
                                                 var1027 = this.collisions[var1004 + var1010 * this.wid] & 1 != 0;
                                             } else {
                                                 var1027 = true;
@@ -701,17 +496,9 @@ class LevelMap implements hxbit.Serializable {
                                         }
                                         var var1054: Bool;
                                         if (!var1027) {
-                                            var mCx7: Int;
-                                            mCx7 = m.cx;
-                                            var var1033: Int;
-                                            var1033 = r.x + m.cx + x - 1;
-                                            var mCy7: Int;
-                                            mCy7 = m.cy;
-                                            var var1037: Int;
-                                            var1037 = r.y + m.cy + y;
+                                            var var1033: Int = r.x + m.cx + x - 1;
+                                            var var1037: Int = r.y + m.cy + y;
                                             if (var1033 >= 0 && var1033 < this.wid && var1037 >= 0 && var1037 < this.hei) {
-                                                var wid27: Int;
-                                                wid27 = this.wid;
                                                 var1054 = this.collisions[var1033 + var1037 * this.wid] & 1 != 0;
                                             } else {
                                                 var1054 = true;
@@ -721,17 +508,9 @@ class LevelMap implements hxbit.Serializable {
                                         }
                                         var var1081: Bool;
                                         if (!var1054) {
-                                            var mCx8: Int;
-                                            mCx8 = m.cx;
-                                            var var1060: Int;
-                                            var1060 = r.x + m.cx + x + 1;
-                                            var mCy8: Int;
-                                            mCy8 = m.cy;
-                                            var var1064: Int;
-                                            var1064 = r.y + m.cy + y;
+                                            var var1060: Int = r.x + m.cx + x + 1;
+                                            var var1064: Int = r.y + m.cy + y;
                                             if (var1060 >= 0 && var1060 < this.wid && var1064 >= 0 && var1064 < this.hei) {
-                                                var wid28: Int;
-                                                wid28 = this.wid;
                                                 var1081 = this.collisions[var1060 + var1064 * this.wid] & 1 != 0;
                                             } else {
                                                 var1081 = true;
@@ -740,260 +519,104 @@ class LevelMap implements hxbit.Serializable {
                                             var1081 = true;
                                         }
                                         if (var1081) {
-                                            var mCx9: Int;
-                                            mCx9 = m.cx;
-                                            var var1087: Float;
-                                            var1087 = r.x + m.cx + x;
-                                            var mCy9: Int;
-                                            mCy9 = m.cy;
-                                            this.addSpot(17, var1087, r.y + m.cy + y);
+                                            this.addSpot(17, r.x + m.cx + x, r.y + m.cy + y);
                                         }
                                     }
                                 }
+                            case "BossDoor", "CardLockedDoor", "Door", "KeyLockedDoor", "MoneyDoor", "TimedDoor", "TriggeredDoor", "TwitchDoor", "ATDoorOrange", "ATMDoor":
+                                this.addSpot(3, r.x + m.cx, r.y + m.cy);
+                                this.addSpot(4, r.x + m.cx, r.y + m.cy);
+                                this.addSpot(4, r.x + m.cx, r.y + m.cy - 1);
+                                this.addSpot(4, r.x + m.cx, r.y + m.cy - 2);
                             case "BreakableGround":
-                                mWidth2 = m.width;
-                                for (x in 0...mWidth2) {
-                                    var mHeight2: Int;
-                                    mHeight2 = m.height;
-                                    for (y in 0...mHeight2) {
-                                        var mCx10: Int;
-                                        mCx10 = m.cx;
-                                        var var1102: Float;
-                                        var1102 = r.x + m.cx + x;
-                                        var mCy10: Int;
-                                        mCy10 = m.cy;
-                                        this.addSpot(22, var1102, r.y + m.cy + y);
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        this.addSpot(22, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "BreakableTile":
-                                mWidth3 = m.width;
-                                var1111 = m.width + 1;
-                                for (x in -1...var1111) {
-                                    var mHeight3: Int;
-                                    mHeight3 = m.height;
-                                    var var1115: Int;
-                                    var1115 = m.height + 1;
-                                    for (y in -1...var1115) {
-                                        var mCx11: Int;
-                                        mCx11 = m.cx;
-                                        var var1121: Float;
-                                        var1121 = r.x + m.cx + x;
-                                        var mCy11: Int;
-                                        mCy11 = m.cy;
-                                        this.addSpot(25, var1121, r.y + m.cy + y);
-                                        var mCx12: Int;
-                                        mCx12 = m.cx;
-                                        var var1132: Float;
-                                        var1132 = r.x + m.cx + x;
-                                        var mCy12: Int;
-                                        mCy12 = m.cy;
-                                        this.addSpot(30, var1132, r.y + m.cy + y);
+                                for (x in -1...(m.width + 1)) {
+                                    for (y in -1...(m.height + 1)) {
+                                        this.addSpot(25, r.x + m.cx + x, r.y + m.cy + y);
+                                        this.addSpot(30, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "BreakableWall":
-                                mWidth4 = m.width;
-                                var1141 = m.width + 1;
-                                for (x in -1...var1141) {
-                                    var mHeight4: Int;
-                                    mHeight4 = m.height;
-                                    var var1145: Int;
-                                    var1145 = m.height + 1;
-                                    for (y in -1...var1145) {
-                                        var mCx13: Int;
-                                        mCx13 = m.cx;
-                                        var var1151: Float;
-                                        var1151 = r.x + m.cx + x;
-                                        var mCy13: Int;
-                                        mCy13 = m.cy;
-                                        this.addSpot(25, var1151, r.y + m.cy + y);
+                                for (x in -1...(m.width + 1)) {
+                                    for (y in -1...(m.height + 1)) {
+                                        this.addSpot(25, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "DisableMobGen":
-                                mWidth5 = m.width;
-                                for (x in 0...mWidth5) {
-                                    var mHeight5: Int;
-                                    mHeight5 = m.height;
-                                    for (y in 0...mHeight5) {
-                                        var mCx14: Int;
-                                        mCx14 = m.cx;
-                                        var var1166: Float;
-                                        var1166 = r.x + m.cx + x;
-                                        var mCy14: Int;
-                                        mCy14 = m.cy;
-                                        this.addSpot(26, var1166, r.y + m.cy + y);
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        this.addSpot(26, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "DisableWallGrab":
-                                mWidth6 = m.width;
-                                for (x in 0...mWidth6) {
-                                    var mHeight6: Int;
-                                    mHeight6 = m.height;
-                                    for (y in 0...mHeight6) {
-                                        var mCx15: Int;
-                                        mCx15 = m.cx;
-                                        var var1181: Float;
-                                        var1181 = r.x + m.cx + x;
-                                        var mCy15: Int;
-                                        mCy15 = m.cy;
-                                        this.addSpot(21, var1181, r.y + m.cy + y);
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        this.addSpot(21, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "Elevator":
-                                mWidth7 = m.width;
-                                for (x in 0...mWidth7) {
-                                    var mHeight7: Int;
-                                    mHeight7 = m.height;
-                                    var var1192: Int;
-                                    var1192 = (m.height : Int) - 1;
-                                    for (y in 1...var1192) {
-                                        var mCx16: Int;
-                                        mCx16 = m.cx;
-                                        var var1198: Float;
-                                        var1198 = r.x + m.cx + x;
-                                        var mCy16: Int;
-                                        mCy16 = m.cy;
-                                        this.addSpot(23, var1198, r.y + m.cy + y);
+                                for (x in 0...m.width) {
+                                    for (y in 1...((m.height : Int) - 1)) {
+                                        this.addSpot(23, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "FakeSpawnCeiling":
-                                mWidth8 = m.width;
-                                for (x in 0...mWidth8) {
-                                    var mHeight8: Int;
-                                    mHeight8 = m.height;
-                                    for (y in 0...mHeight8) {
-                                        var mCx17: Int;
-                                        mCx17 = m.cx;
-                                        var var1213: Float;
-                                        var1213 = r.x + m.cx + x;
-                                        var mCy17: Int;
-                                        mCy17 = m.cy;
-                                        this.addSpot(32, var1213, r.y + m.cy + y);
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        this.addSpot(32, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "Lava":
-                                mWidth9 = m.width;
-                                for (x in 0...mWidth9) {
-                                    var mHeight9: Int;
-                                    mHeight9 = m.height;
-                                    for (y in 0...mHeight9) {
-                                        var mCx18: Int;
-                                        mCx18 = m.cx;
-                                        var var1228: Float;
-                                        var1228 = r.x + m.cx + x;
-                                        var mCy18: Int;
-                                        mCy18 = m.cy;
-                                        this.addSpot(27, var1228, r.y + m.cy + y);
-                                        var mCx19: Int;
-                                        mCx19 = m.cx;
-                                        var var1239: Float;
-                                        var1239 = r.x + m.cx + x;
-                                        var mCy19: Int;
-                                        mCy19 = m.cy;
-                                        this.addSpot(26, var1239, r.y + m.cy + y);
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        this.addSpot(27, r.x + m.cx + x, r.y + m.cy + y);
+                                        this.addSpot(26, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "NoLoot":
-                                mWidth10 = m.width;
-                                for (x in 0...mWidth10) {
-                                    var mHeight10: Int;
-                                    mHeight10 = m.height;
-                                    for (y in 0...mHeight10) {
-                                        var mCx20: Int;
-                                        mCx20 = m.cx;
-                                        var var1254: Float;
-                                        var1254 = r.x + m.cx + x;
-                                        var mCy20: Int;
-                                        mCy20 = m.cy;
-                                        this.addSpot(25, var1254, r.y + m.cy + y);
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        this.addSpot(25, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "NoMinimap":
-                                mWidth11 = m.width;
-                                for (x in 0...mWidth11) {
-                                    var mHeight11: Int;
-                                    mHeight11 = m.height;
-                                    for (y in 0...mHeight11) {
-                                        var mCx21: Int;
-                                        mCx21 = m.cx;
-                                        var var1269: Float;
-                                        var1269 = r.x + m.cx + x;
-                                        var mCy21: Int;
-                                        mCy21 = m.cy;
-                                        this.addSpot(24, var1269, r.y + m.cy + y);
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        this.addSpot(24, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "FakeBlackWall", "SecretBlackWall":
-                                mWidth12 = m.width;
-                                for (x in 0...mWidth12) {
-                                    var mHeight12: Int;
-                                    mHeight12 = m.height;
-                                    for (y in 0...mHeight12) {
-                                        var mCx22: Int;
-                                        mCx22 = m.cx;
-                                        var var1284: Float;
-                                        var1284 = r.x + m.cx + x;
-                                        var mCy22: Int;
-                                        mCy22 = m.cy;
-                                        this.addSpot(26, var1284, r.y + m.cy + y);
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        this.addSpot(26, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "SpecialEquipment":
-                                if (r.rType != "TeleportGate") {
-                                    continue;
-                                }
-                                mCx23 = m.cx;
-                                var1294 = r.x + m.cx;
-                                mWidth13 = m.width;
-                                var1299 = var1294 + (m.width >> 1);
-                                mCy23 = m.cy;
-                                var1302 = r.y + m.cy;
-                                mHeight13 = m.height;
-                                this.addSpot(3, var1299, var1302 + m.height - 1);
+                                if(r.rType=="TeleportGate") this.addSpot(3,r.x + m.cx + (m.width >> 1),r.y + m.cy + m.height - 1);
                             case "UnstablePF":
-                                mWidth14 = m.width;
-                                for (x in 0...mWidth14) {
-                                    var mHeight14: Int;
-                                    mHeight14 = m.height;
-                                    for (y in 0...mHeight14) {
-                                        var mCx24: Int;
-                                        mCx24 = m.cx;
-                                        var var1317: Float;
-                                        var1317 = r.x + m.cx + x;
-                                        var mCy24: Int;
-                                        mCy24 = m.cy;
-                                        this.addSpot(23, var1317, r.y + m.cy + y);
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        this.addSpot(23, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "Water":
-                                mWidth15 = m.width;
-                                for (x in 0...mWidth15) {
-                                    var mHeight15: Int;
-                                    mHeight15 = m.height;
-                                    for (y in 0...mHeight15) {
-                                        var mCx25: Int;
-                                        mCx25 = m.cx;
-                                        var var1330: Int;
-                                        var1330 = r.x + m.cx + x;
-                                        var mCy25: Int;
-                                        mCy25 = m.cy;
-                                        var var1334: Int;
-                                        var1334 = r.y + m.cy + y;
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        var var1330: Int = r.x + m.cx + x;
+                                        var var1334: Int = r.y + m.cy + y;
                                         var var1351: Bool;
                                         if (var1330 >= 0 && var1330 < this.wid && var1334 >= 0 && var1334 < this.hei) {
-                                            var wid29: Int;
-                                            wid29 = this.wid;
                                             var1351 = this.collisions[var1330 + var1334 * this.wid] & 1 != 0;
                                         } else {
                                             var1351 = true;
                                         }
                                         if (!var1351) {
-                                            var mCx26: Int;
-                                            mCx26 = m.cx;
-                                            var var1357: Float;
-                                            var1357 = r.x + m.cx + x;
-                                            var mCy26: Int;
-                                            mCy26 = m.cy;
-                                            this.addSpot(5, var1357, r.y + m.cy + y);
+                                            this.addSpot(5, r.x + m.cx + x, r.y + m.cy + y);
                                         }
                                     }
                                 }
@@ -1008,101 +631,44 @@ class LevelMap implements hxbit.Serializable {
                     continue;
                 }
                 for (m in (cast r.markers : Array<Marker>)) {
-                    if (m.cx >= 0 && m.cx < r.wid && m.cy >= 0 && m.cy < r.hei) {
-                        var mKind2: String;
-                        mKind2 = m.kind;
-                        var mWidth16: Int;
-                        var mWidth17: Int;
-                        var mWidth18: Int;
-                        var mWidth19: Int;
-                        var var1531: Int;
+                    if (!(m.cx >= 0 && m.cx < r.wid && m.cy >= 0 && m.cy < r.hei)) continue; {
+                        var mKind2: String = m.kind;
                         switch (mKind2) {
                             case "AutoRetractableSpikes", "Spikes":
-                                mWidth16 = m.width;
-                                for (x in 0...mWidth16) {
-                                    var mHeight16: Int;
-                                    mHeight16 = m.height;
-                                    for (y in 0...mHeight16) {
-                                        var mCx27: Int;
-                                        mCx27 = m.cx;
-                                        var var1464: Int;
-                                        var1464 = r.x + m.cx + x;
-                                        var mCy27: Int;
-                                        mCy27 = m.cy;
-                                        var var1468: Int;
-                                        var1468 = r.y + m.cy + y;
-                                        var wid30: Int;
-                                        wid30 = this.wid;
-                                        var var1471: Int;
-                                        var1471 = var1464 + var1468 * this.wid;
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        var spotK: Int = 17;
+                                        var var1464: Int = r.x + m.cx + x;
+                                        var var1468: Int = r.y + m.cy + y;
+                                        var var1471: Int = var1464 + var1468 * this.wid;
                                         var var1473: Bool;
                                         if (var1471 >= this.fastSpots.length) {
                                             var1473 = false;
                                         } else {
-                                            var fastSpots2: Array<SpotFlags>;
-                                            fastSpots2 = cast this.fastSpots;
-                                            var var1476: SpotFlags;
-                                            var1476 = this.fastSpots[var1471];
-                                            var spotK: Int = 17;
+                                            var var1476: SpotFlags = this.fastSpots[var1471];
                                             if (var1476 != null && (spotK > 31 ? var1476.high : var1476.low) & 1 << spotK != 0) { var1473 = true; } else { var1473 = false; }
                                         }
                                         if (var1473) {
-                                            var mCx28: Int;
-                                            mCx28 = m.cx;
-                                            var var1490: Float;
-                                            var1490 = r.x + m.cx + x;
-                                            var mCy28: Int;
-                                            mCy28 = m.cy;
-                                            this.addSpot(25, var1490, r.y + m.cy + y);
+                                            this.addSpot(25, r.x + m.cx + x, r.y + m.cy + y);
                                         }
                                     }
                                 }
                             case "BreakableGround", "BreakableOneWay", "BreakableTile", "UnstablePF":
-                                mWidth17 = m.width;
-                                for (x in 0...mWidth17) {
-                                    var mHeight17: Int;
-                                    mHeight17 = m.height;
-                                    for (y in 0...mHeight17) {
-                                        var mCx29: Int;
-                                        mCx29 = m.cx;
-                                        var var1505: Float;
-                                        var1505 = r.x + m.cx + x;
-                                        var mCy29: Int;
-                                        mCy29 = m.cy;
-                                        this.addSpot(25, var1505, r.y + m.cy + y - 1);
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        this.addSpot(25, r.x + m.cx + x, r.y + m.cy + y - 1);
                                     }
                                 }
                             case "Elevator", "FakeBlackWall", "NoMinimap", "Water":
-                                mWidth18 = m.width;
-                                for (x in 0...mWidth18) {
-                                    var mHeight18: Int;
-                                    mHeight18 = m.height;
-                                    for (y in 0...mHeight18) {
-                                        var mCx30: Int;
-                                        mCx30 = m.cx;
-                                        var var1522: Float;
-                                        var1522 = r.x + m.cx + x;
-                                        var mCy30: Int;
-                                        mCy30 = m.cy;
-                                        this.addSpot(25, var1522, r.y + m.cy + y);
+                                for (x in 0...m.width) {
+                                    for (y in 0...m.height) {
+                                        this.addSpot(25, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             case "MultiPressurePlate", "SinglePressurePlate":
-                                mWidth19 = m.width;
-                                var1531 = m.width + 1;
-                                for (x in -1...var1531) {
-                                    var mHeight19: Int;
-                                    mHeight19 = m.height;
-                                    var var1535: Int;
-                                    var1535 = m.height + 1;
-                                    for (y in -1...var1535) {
-                                        var mCx31: Int;
-                                        mCx31 = m.cx;
-                                        var var1541: Float;
-                                        var1541 = r.x + m.cx + x;
-                                        var mCy31: Int;
-                                        mCy31 = m.cy;
-                                        this.addSpot(25, var1541, r.y + m.cy + y);
+                                for (x in -1...(m.width + 1)) {
+                                    for (y in -1...(m.height + 1)) {
+                                        this.addSpot(25, r.x + m.cx + x, r.y + m.cy + y);
                                     }
                                 }
                             default:
@@ -1111,45 +677,30 @@ class LevelMap implements hxbit.Serializable {
                     }
                 }
             }
-            var wid31: Int = this.wid;
-            for (cx in 0...wid31) {
-                var hei4: Int;
-                hei4 = this.hei;
-                for (cy in 0...hei4) {
+            for (cx in 0...this.wid) {
+                for (cy in 0...this.hei) {
                     var var1567: Bool;
                     if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                        var wid32: Int;
-                        wid32 = this.wid;
                         var1567 = this.collisions[cx + cy * this.wid] & 1 != 0;
                     } else {
                         var1567 = true;
                     }
                     if (var1567) {
-                        var var1569: Int;
-                        var1569 = cy + 1;
+                        var var1569: Int = cy + 1;
                         var var1586: Bool;
-                        if (cx >= 0 && cx < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                            var wid33: Int;
-                            wid33 = this.wid;
+                        if (cx >= 0 && cx < this.wid && var1569 >= 0 && var1569 < this.hei) {
                             var1586 = this.collisions[cx + var1569 * this.wid] & 1 != 0;
                         } else {
                             var1586 = true;
                         }
                         var var1608: Bool;
                         if (!var1586) {
-                            var wid34: Int;
-                            wid34 = this.wid;
-                            var var1592: Int;
-                            var1592 = cx + (cy + 1) * this.wid;
+                            var spotK2: Int = 0;                        var var1592: Int = cx + (cy + 1) * this.wid;
                             var var1595: Bool;
                             if (var1592 >= this.fastSpots.length) {
                                 var1595 = false;
                             } else {
-                                var fastSpots3: Array<SpotFlags>;
-                                fastSpots3 = cast this.fastSpots;
-                                var var1598: SpotFlags;
-                                var1598 = this.fastSpots[var1592];
-                                var spotK2: Int = 0;
+                                var var1598: SpotFlags = this.fastSpots[var1592];
                                 if (var1598 != null && (spotK2 > 31 ? var1598.high : var1598.low) & 1 << spotK2 != 0) { var1595 = true; } else { var1595 = false; }
                             }
                             var1608 = !var1595;
@@ -1158,19 +709,12 @@ class LevelMap implements hxbit.Serializable {
                         }
                         var var1631: Bool;
                         if (var1608) {
-                            var wid35: Int;
-                            wid35 = this.wid;
-                            var var1615: Int;
-                            var1615 = cx + (cy + 3) * this.wid;
+                            var spotK3: Int = 3;                        var var1615: Int = cx + (cy + 3) * this.wid;
                             var var1618: Bool;
                             if (var1615 >= this.fastSpots.length) {
                                 var1618 = false;
                             } else {
-                                var fastSpots4: Array<SpotFlags>;
-                                fastSpots4 = cast this.fastSpots;
-                                var var1621: SpotFlags;
-                                var1621 = this.fastSpots[var1615];
-                                var spotK3: Int = 3;
+                                var var1621: SpotFlags = this.fastSpots[var1615];
                                 if (var1621 != null && (spotK3 > 31 ? var1621.high : var1621.low) & 1 << spotK3 != 0) { var1618 = true; } else { var1618 = false; }
                             }
                             var1631 = !var1618;
@@ -1181,35 +725,26 @@ class LevelMap implements hxbit.Serializable {
                             this.addSpot(6, cx, cy + 1);
                         }
                     } else {
-                        var var1639: Int;
-                        var1639 = cy + 1;
+                        var var1639: Int = cy + 1;
                         var var1656: Bool;
-                        if (cx >= 0 && cx < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                            var wid36: Int;
-                            wid36 = this.wid;
+                        if (cx >= 0 && cx < this.wid && var1639 >= 0 && var1639 < this.hei) {
                             var1656 = this.collisions[cx + var1639 * this.wid] & 1 != 0;
                         } else {
                             var1656 = true;
                         }
                         if (!var1656) {
-                            var var1658: Int;
-                            var1658 = cx + 1;
+                            var var1658: Int = cx + 1;
                             var var1675: Bool;
-                            if (cx + 1 >= 0 && cx + 1 < this.wid && cy >= 0 && cy < this.hei) {
-                                var wid37: Int;
-                                wid37 = this.wid;
+                            if (var1658 >= 0 && var1658 < this.wid && cy >= 0 && cy < this.hei) {
                                 var1675 = this.collisions[var1658 + cy * this.wid] & 1 != 0;
                             } else {
                                 var1675 = true;
                             }
                             var var1696: Bool;
                             if (!var1675) {
-                                var var1677: Int;
-                                var1677 = cx + 1;
-                                if (var1677 >= 0 && var1677 < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                                    var wid38: Int;
-                                    wid38 = this.wid;
-                                    var1696 = this.collisions[var1677 + (cy + 1) * this.wid] & 1 != 0;
+                                var var1677: Int = cx + 1;
+                                var y=cy + 1;                            if (var1677 >= 0 && var1677 < this.wid && y >= 0 && y < this.hei) {
+                                    var1696 = this.collisions[var1677 + y * this.wid] & 1 != 0;
                                 } else {
                                     var1696 = true;
                                 }
@@ -1217,33 +752,21 @@ class LevelMap implements hxbit.Serializable {
                                 var1696 = false;
                             }
                             if (var1696 && this.getGroundY(cx, cy + 1) - cy >= 2) {
-                                var var1705: Float;
-                                var1705 = cx + 1;
-                                var var1706: Float;
-                                var1706 = cy;
-                                this.addSpot(7, var1705, var1706);
+                                this.addSpot(7, cx + 1, cy);
                                 for (d in 0...3) {
-                                    var var1710: Int;
-                                    var1710 = cx + 1;
-                                    var var1713: Int;
-                                    var1713 = cy + 1 + d;
+                                    var var1710: Int = cx + 1;
+                                    var var1713: Int = cy + 1 + d;
                                     var var1730: Bool;
-                                    if (var1710 >= 0 && var1710 < this.wid && cy + 1 + d >= 0 && cy + 1 + d < this.hei) {
-                                        var wid39: Int;
-                                        wid39 = this.wid;
+                                    if (var1710 >= 0 && var1710 < this.wid && var1713 >= 0 && var1713 < this.hei) {
                                         var1730 = this.collisions[var1710 + var1713 * this.wid] & 1 != 0;
                                     } else {
                                         var1730 = true;
                                     }
                                     var var1751: Bool;
                                     if (!var1730) {
-                                        var var1732: Int;
-                                        var1732 = cx + 1;
-                                        var var1735: Int;
-                                        var1735 = cy + 2 + d;
-                                        if (var1732 >= 0 && var1732 < this.wid && cy + 2 + d >= 0 && cy + 2 + d < this.hei) {
-                                            var wid7: Int;
-                                            wid7 = this.wid;
+                                        var var1732: Int = cx + 1;
+                                        var var1735: Int = cy + 2 + d;
+                                        if (var1732 >= 0 && var1732 < this.wid && var1735 >= 0 && var1735 < this.hei) {
                                             var1751 = this.collisions[var1732 + var1735 * this.wid] & 1 != 0;
                                         } else {
                                             var1751 = true;
@@ -1257,24 +780,18 @@ class LevelMap implements hxbit.Serializable {
                                     this.addSpot(15, cx, cy + 1 + d);
                                 }
                             }
-                            var var1759: Int;
-                            var1759 = cx - 1;
+                            var var1759: Int = cx - 1;
                             var var1776: Bool;
-                            if (cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei) {
-                                var wid40: Int;
-                                wid40 = this.wid;
+                            if (var1759 >= 0 && var1759 < this.wid && cy >= 0 && cy < this.hei) {
                                 var1776 = this.collisions[var1759 + cy * this.wid] & 1 != 0;
                             } else {
                                 var1776 = true;
                             }
                             var var1797: Bool;
                             if (!var1776) {
-                                var var1778: Int;
-                                var1778 = cx - 1;
-                                if (var1778 >= 0 && var1778 < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                                    var wid41: Int;
-                                    wid41 = this.wid;
-                                    var1797 = this.collisions[var1778 + (cy + 1) * this.wid] & 1 != 0;
+                                var var1778: Int = cx - 1;
+                                var y=cy + 1;                            if (var1778 >= 0 && var1778 < this.wid && y >= 0 && y < this.hei) {
+                                    var1797 = this.collisions[var1778 + y * this.wid] & 1 != 0;
                                 } else {
                                     var1797 = true;
                                 }
@@ -1282,33 +799,21 @@ class LevelMap implements hxbit.Serializable {
                                 var1797 = false;
                             }
                             if (var1797 && this.getGroundY(cx, cy + 1) - cy >= 2) {
-                                var var1806: Float;
-                                var1806 = cx - 1;
-                                var var1807: Float;
-                                var1807 = cy;
-                                this.addSpot(8, var1806, var1807);
+                                this.addSpot(8, cx - 1, cy);
                                 for (d in 0...3) {
-                                    var var1811: Int;
-                                    var1811 = cx - 1;
-                                    var var1814: Int;
-                                    var1814 = cy + 1 + d;
+                                    var var1811: Int = cx - 1;
+                                    var var1814: Int = cy + 1 + d;
                                     var var1831: Bool;
-                                    if (var1811 >= 0 && var1811 < this.wid && cy + 1 + d >= 0 && cy + 1 + d < this.hei) {
-                                        var wid42: Int;
-                                        wid42 = this.wid;
+                                    if (var1811 >= 0 && var1811 < this.wid && var1814 >= 0 && var1814 < this.hei) {
                                         var1831 = this.collisions[var1811 + var1814 * this.wid] & 1 != 0;
                                     } else {
                                         var1831 = true;
                                     }
                                     var var1852: Bool;
                                     if (!var1831) {
-                                        var var1833: Int;
-                                        var1833 = cx - 1;
-                                        var var1836: Int;
-                                        var1836 = cy + 2 + d;
-                                        if (var1833 >= 0 && var1833 < this.wid && cy + 2 + d >= 0 && cy + 2 + d < this.hei) {
-                                            var wid8: Int;
-                                            wid8 = this.wid;
+                                        var var1833: Int = cx - 1;
+                                        var var1836: Int = cy + 2 + d;
+                                        if (var1833 >= 0 && var1833 < this.wid && var1836 >= 0 && var1836 < this.hei) {
                                             var1852 = this.collisions[var1833 + var1836 * this.wid] & 1 != 0;
                                         } else {
                                             var1852 = true;
@@ -1323,111 +828,58 @@ class LevelMap implements hxbit.Serializable {
                                 }
                             }
                         }
-                        var var1860: Int;
-                        var1860 = cy + 1;
+                        var var1860: Int = cy + 1;
                         var var1877: Bool;
-                        if (cx >= 0 && cx < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                            var wid43: Int;
-                            wid43 = this.wid;
+                        if (cx >= 0 && cx < this.wid && var1860 >= 0 && var1860 < this.hei) {
                             var1877 = this.collisions[cx + var1860 * this.wid] & 1 != 0;
                         } else {
                             var1877 = true;
                         }
                         if (var1877) {
-                            var var1879: Int;
-                            var1879 = cx - 1;
+                            var var1879: Int = cx - 1;
                             var var1896: Bool;
-                            if (cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei) {
-                                var wid44: Int;
-                                wid44 = this.wid;
+                            if (var1879 >= 0 && var1879 < this.wid && cy >= 0 && cy < this.hei) {
                                 var1896 = this.collisions[var1879 + cy * this.wid] & 1 != 0;
                             } else {
                                 var1896 = true;
                             }
                             var var1918: Bool;
                             if (var1896) {
-                                var var1898: Int;
-                                var1898 = cx - 1;
-                                var var1900: Int;
-                                var1900 = cy - 1;
-                                var var1917: Bool;
-                                if (var1898 >= 0 && var1898 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
-                                    var wid45: Int;
-                                    wid45 = this.wid;
-                                    var1917 = this.collisions[var1898 + var1900 * this.wid] & 1 != 0;
-                                } else {
-                                    var1917 = true;
-                                }
-                                var1918 = !var1917;
+                                var var1898: Int = cx - 1;
+                                var var1900: Int = cy - 1;
+                                var1918 = !(var1898 >= 0 && var1898 < this.wid && var1900 >= 0 && var1900 < this.hei ? this.collisions[var1898 + var1900 * this.wid] & 1 != 0 : true);
                             } else {
                                 var1918 = false;
                             }
                             var var1956: Bool;
-                            if (var1918) {
-                                var var1936: Int;
-                                if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                                    var wid46: Int;
-                                    wid46 = this.wid;
-                                    if (this.collisions[cx + cy * this.wid] & 512 == 0) {
-                                        var1936 = cx - 1;
-                                        var1956 = !(var1936 >= 0 && var1936 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[var1936 + (cy - 1) * this.wid] & 512 != 0);
-                                    } else {
-                                        var1956 = false;
-                                    }
-                                } else {
-                                    var1936 = cx - 1;
-                                    var1956 = !(var1936 >= 0 && var1936 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[var1936 + (cy - 1) * this.wid] & 512 != 0);
-                                }
+                            if (var1918 && !(cx>=0 && cx<this.wid && cy>=0 && cy<this.hei && this.collisions[cx+cy*this.wid]&512!=0)) {
+                                var var1936 = cx - 1; var y=cy-1;
+                                var1956 = !(var1936 >= 0 && var1936 < this.wid && y >= 0 && y < this.hei && this.collisions[var1936 + y * this.wid] & 512 != 0);
                             } else {
                                 var1956 = false;
                             }
                             if (var1956) {
                                 this.addSpot(9, cx, cy);
                             }
-                            var var1961: Int;
-                            var1961 = cx + 1;
+                            var var1961: Int = cx + 1;
                             var var1978: Bool;
-                            if (cx + 1 >= 0 && cx + 1 < this.wid && cy >= 0 && cy < this.hei) {
-                                var wid47: Int;
-                                wid47 = this.wid;
+                            if (var1961 >= 0 && var1961 < this.wid && cy >= 0 && cy < this.hei) {
                                 var1978 = this.collisions[var1961 + cy * this.wid] & 1 != 0;
                             } else {
                                 var1978 = true;
                             }
                             var var2000: Bool;
                             if (var1978) {
-                                var var1980: Int;
-                                var1980 = cx + 1;
-                                var var1982: Int;
-                                var1982 = cy - 1;
-                                var var1999: Bool;
-                                if (var1980 >= 0 && var1980 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
-                                    var wid48: Int;
-                                    wid48 = this.wid;
-                                    var1999 = this.collisions[var1980 + var1982 * this.wid] & 1 != 0;
-                                } else {
-                                    var1999 = true;
-                                }
-                                var2000 = !var1999;
+                                var var1980: Int = cx + 1;
+                                var var1982: Int = cy - 1;
+                                var2000 = !(var1980 >= 0 && var1980 < this.wid && var1982 >= 0 && var1982 < this.hei ? this.collisions[var1980 + var1982 * this.wid] & 1 != 0 : true);
                             } else {
                                 var2000 = false;
                             }
                             var var2038: Bool;
-                            if (var2000) {
-                                var var2018: Int;
-                                if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                                    var wid49: Int;
-                                    wid49 = this.wid;
-                                    if (this.collisions[cx + cy * this.wid] & 512 == 0) {
-                                        var2018 = cx + 1;
-                                        var2038 = !(var2018 >= 0 && var2018 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[var2018 + (cy - 1) * this.wid] & 512 != 0);
-                                    } else {
-                                        var2038 = false;
-                                    }
-                                } else {
-                                    var2018 = cx + 1;
-                                    var2038 = !(var2018 >= 0 && var2018 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[var2018 + (cy - 1) * this.wid] & 512 != 0);
-                                }
+                            if (var2000 && !(cx>=0 && cx<this.wid && cy>=0 && cy<this.hei && this.collisions[cx+cy*this.wid]&512!=0)) {
+                                var var2018 = cx + 1; var y=cy-1;
+                                var2038 = !(var2018 >= 0 && var2018 < this.wid && y >= 0 && y < this.hei && this.collisions[var2018 + y * this.wid] & 512 != 0);
                             } else {
                                 var2038 = false;
                             }
@@ -1435,38 +887,26 @@ class LevelMap implements hxbit.Serializable {
                                 this.addSpot(10, cx, cy);
                             }
                         }
-                        var var2043: Int;
-                        var2043 = cy + 1;
+                        var var2043: Int = cy + 1;
                         var var2060: Bool;
-                        if (cx >= 0 && cx < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                            var wid50: Int;
-                            wid50 = this.wid;
+                        if (cx >= 0 && cx < this.wid && var2043 >= 0 && var2043 < this.hei) {
                             var2060 = this.collisions[cx + var2043 * this.wid] & 1 != 0;
                         } else {
                             var2060 = true;
                         }
                         if (var2060) {
-                            var var2062: Float;
-                            var2062 = cx;
-                            var var2063: Float;
-                            var2063 = cy;
-                            this.addSpot(11, var2062, var2063);
-                            var var2065: Int;
-                            var2065 = cy - 1;
+                            this.addSpot(11, cx, cy);
+                            var var2065: Int = cy - 1;
                             var var2082: Bool;
-                            if (cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
-                                var wid51: Int;
-                                wid51 = this.wid;
+                            if (cx >= 0 && cx < this.wid && var2065 >= 0 && var2065 < this.hei) {
                                 var2082 = this.collisions[cx + var2065 * this.wid] & 1 != 0;
                             } else {
                                 var2082 = true;
                             }
                             var var2101: Bool;
                             if (!var2082) {
-                                if (cx >= 0 && cx < this.wid && cy - 2 >= 0 && cy - 2 < this.hei) {
-                                    var wid52: Int;
-                                    wid52 = this.wid;
-                                    var2101 = this.collisions[cx + (cy - 2) * this.wid] & 1 != 0;
+                                var y=cy - 2;                            if (cx >= 0 && cx < this.wid && y >= 0 && y < this.hei) {
+                                    var2101 = this.collisions[cx + y * this.wid] & 1 != 0;
                                 } else {
                                     var2101 = true;
                                 }
@@ -1474,11 +914,7 @@ class LevelMap implements hxbit.Serializable {
                                 var2101 = false;
                             }
                             if (var2101) {
-                                var var2103: Float;
-                                var2103 = cx;
-                                var var2104: Float;
-                                var2104 = cy;
-                                this.addSpot(16, var2103, var2104);
+                                this.addSpot(16, cx, cy);
                                 this.addSpot(16, cx, cy - 1);
                             }
                         }
@@ -1489,48 +925,36 @@ class LevelMap implements hxbit.Serializable {
                 }
             }
             var addFatalFall: ((Int, Int) -> Void) = function(lx: Int, rx: Int) {
-        var cy: Int;
-        var var54: Bool;
-        var cy1: Int;
-        var maxY: Int = 0;
-        var var22: Int = (lx - 1 < 0 ? 0 : lx - 1);
-        var var23: Int = rx + 2;
-        var arg0Wid: Int = this.wid;
-        var var9: Int = (arg0Wid < var23 ? arg0Wid : var23);
-        for (cx in var22...var9) {
-            cy = this.hei - 1;
-            while (maxY < cy) {
-                if (this.hasColl(cx, cy)) {
-                    var54 = !(this.hasColl(cx, cy - 1));
-                } else {
-                    var54 = false;
+                var maxY: Int = 0;
+                for (cx in ({var start=lx-1;start<0?0:start;})...({var lim=rx+2;var end=this.wid;end<lim?end:lim;})) {
+                    var cy=this.hei-1;
+                    while (maxY < cy) {
+                        var var54: Bool;
+                        if ((cx>=0 && cx<this.wid && cy>=0 && cy<this.hei ? this.collisions[cx+cy*this.wid]&1 !=0 : true)) {
+                            var above = cy-1;var54=!(cx>=0 && cx<this.wid && above>=0 && above<this.hei ? this.collisions[cx+above*this.wid]&1 !=0 : true);
+                        } else {
+                            var54 = false;
+                        }
+                        if (var54) {
+                            maxY = cy;
+                            break;
+                        }
+                        cy--;
+                    }
                 }
-                if (var54) {
-                    maxY = cy;
-                    break;
+                for (cx1 in lx...(rx+1)) {
+                    var cy1: Int = maxY + Std.int(cast 8);
+                    this.addSpot(12, cx1, cy1);
+                    this.addSpot(12, cx1, cy1 + 1);
+                    this.addSpot(12, cx1, cy1 + 2);
                 }
-                cy--;
-            }
-        }
-        var var57: Int = rx + 1;
-        for (cx1 in lx...var57) {
-            cy1 = maxY + Std.int(cast 8);
-            this.addSpot(12, cx1, cy1);
-            this.addSpot(12, cx1, cy1 + 1);
-            this.addSpot(12, cx1, cy1 + 2);
-        }
-    };
+            };
             var sx: Int = -1;
-            var wid53: Int = this.wid;
-            for (cx in 0...wid53) {
-                var hei5: Int;
-                hei5 = this.hei;
-                var var2119: Int;
-                var2119 = this.hei - 1;
+            for (cx in 0...this.wid) {
+                var hei5: Int = this.hei;
+                var var2119: Int = hei5 - 1;
                 var var2136: Bool;
                 if (cx >= 0 && cx < this.wid && var2119 >= 0 && var2119 < this.hei) {
-                    var wid54: Int;
-                    wid54 = this.wid;
                     var2136 = this.collisions[cx + var2119 * this.wid] & 1 != 0;
                 } else {
                     var2136 = true;
@@ -1668,168 +1092,8 @@ class LevelMap implements hxbit.Serializable {
     }
 
     public function initDecoFlags(): Void {
-        var var27: String;
-        var wid35: Int;
-        var var912: Int;
-        var decoGrid30: Array<Int>;
-        var wid36: Int;
-        var var929: Int;
-        var decoGrid31: Array<Int>;
-        var wid37: Int;
-        var var974: Int;
-        var decoGrid32: Array<Int>;
-        var wid38: Int;
-        var var991: Int;
-        var decoGrid33: Array<Int>;
-        var wid39: Int;
-        var var1006: Int;
-        var decoGrid34: Array<Int>;
-        var wid40: Int;
-        var var1023: Int;
-        var decoGrid35: Array<Int>;
-        var hei3: Int;
-        var wid42: Int;
-        var var29: Bool;
-        var var1057: Int;
-        var wid43: Int;
-        var var32: Bool;
-        var var1074: Bool;
-        var var1076: Int;
-        var wid44: Int;
-        var var1093: Bool;
-        var var1095: Int;
-        var wid45: Int;
-        var var33: Bool;
-        var wid46: Int;
-        var var1123: Int;
-        var decoGrid36: Array<Int>;
-        var var1137: Int;
-        var wid47: Int;
-        var var1154: Bool;
-        var var1156: Int;
-        var wid3: Int;
-        var var34: Bool;
-        var wid48: Int;
-        var var1183: Int;
-        var decoGrid37: Array<Int>;
-        var rWid: Int;
-        var var1205: Int;
-        var rHei: Int;
-        var var1209: Int;
-        var wid49: Int;
-        var var1226: Bool;
-        var wid50: Int;
-        var var1244: Int;
-        var wid51: Int;
-        var var1261: Bool;
-        var wid52: Int;
-        var var1280: Bool;
-        var wid53: Int;
-        var var1290: Int;
-        var wid54: Int;
-        var bgWall: Bool;
-        var rFlags: hxbit.EnumFlagsProxy.EnumFlagsData;
-        var transp: Bool;
-        var wid55: Int;
-        var var1373: Int;
-        var decoGrid38: Array<Int>;
-        var hei4: Int;
-        var wid57: Int;
-        var var1393: Int;
-        var var1396: Bool;
-        var fastSpots2: Array<SpotFlags>;
-        var var37: SpotFlags;
         var var1402: Int;
-        var wid58: Int;
-        var var1412: Int;
-        var var1415: Bool;
-        var fastSpots3: Array<SpotFlags>;
-        var var1418: SpotFlags;
         var var1422: Int;
-        var var1428: Bool;
-        var wid59: Int;
-        var var1432: Int;
-        var decoGrid39: Array<Int>;
-        var wid60: Int;
-        var var1461: Bool;
-        var wid61: Int;
-        var var1464: Int;
-        var decoGrid40: Array<Int>;
-        var wid62: Int;
-        var var1494: Int;
-        var wid63: Int;
-        var var1511: Bool;
-        var wid64: Int;
-        var var1530: Bool;
-        var wid65: Int;
-        var var1533: Int;
-        var decoGrid41: Array<Int>;
-        var collisions2: Array<Int>;
-        var wid66: Int;
-        var var1549: Int;
-        var wid67: Int;
-        var var1563: Int;
-        var decoGrid42: Array<Int>;
-        var hei5: Int;
-        var wid68: Int;
-        var var1586: Int;
-        var var1596: Bool;
-        var wid69: Int;
-        var var1599: Int;
-        var decoGrid43: Array<Int>;
-        var hei6: Int;
-        var wid70: Int;
-        var wid71: Int;
-        var var1633: Int;
-        var decoGrid44: Array<Int>;
-        var var1646: Int;
-        var var1648: Int;
-        var var1667: Bool;
-        var var1668: Int;
-        var var1670: Int;
-        var var1671: Array<Int>;
-        var var1673: Int;
-        var var1684: Int;
-        var var1689: Array<Int>;
-        var var1690: Int;
-        var var1692: Int;
-        var var1694: Int;
-        var var39: Bool;
-        var var1736: Int;
-        var var1738: Int;
-        var var1739: Array<Int>;
-        var var1752: Int;
-        var var1769: Bool;
-        var var1771: Int;
-        var var1781: Int;
-        var var41: Bool;
-        var var1790: Int;
-        var var1792: Int;
-        var var1793: Array<Int>;
-        var wid72: Int;
-        var wid73: Int;
-        var var1824: Bool;
-        var wid74: Int;
-        var var1827: Int;
-        var decoGrid45: Array<Int>;
-        var var1841: Int;
-        var wid75: Int;
-        var var1859: Int;
-        var wid76: Int;
-        var var1876: Bool;
-        var wid77: Int;
-        var var1895: Bool;
-        var wid78: Int;
-        var var1898: Int;
-        var decoGrid46: Array<Int>;
-        var var1912: Int;
-        var wid79: Int;
-        var var1929: Bool;
-        var wid80: Int;
-        var var1948: Bool;
-        var wid81: Int;
-        var var1951: Int;
-        var decoGrid47: Array<Int>;
         var var42: Int = this.wid * this.hei;
         var var4: Array<Int> = ([] : Array<Int>);
         if (var42 > 0) {
@@ -1837,598 +1101,246 @@ class LevelMap implements hxbit.Serializable {
         }
         this.decoGrid = var4;
         this.parser = new Parser(this.decoGrid, this.wid, this.hei);
-        var decoGridLength: Int = this.decoGrid.length;
-        for (i1 in 0...decoGridLength) {
+        for (i1 in 0...this.decoGrid.length) {
             this.decoGrid[i1] = 0;
         }
-        var wid4: Int = this.wid;
         var cx: Int;
-        for (cx in 0...wid4) {
-            var hei2: Int;
-            hei2 = this.hei;
-            for (cy in 0...hei2) {
-                var wid2: Int;
-                wid2 = this.wid;
+        for (cx in 0...this.wid) {
+            for (cy in 0...this.hei) {
                 if (this.collisions[cx + cy * this.wid] & 16 != 0) {
-                    var wid5: Int;
-                    wid5 = this.wid;
                     if (this.collisions[cx + cy * this.wid] & 32 == 0) {
-                        var wid6: Int;
-                        wid6 = this.wid;
-                        var var87: Int;
-                        var87 = cx + cy * this.wid;
-                        var decoGrid2: Array<Int>;
-                        decoGrid2 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid2[var87];
+                        var var87: Int = cx + cy * this.wid;
+                        var decoGrid2: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid2[var87];
                         decoGrid2[var87] = varrmw0 | 16384;
-                        var wid7: Int;
-                        wid7 = this.wid;
                         if (this.collisions[cx + (cy - 1) * this.wid] & 16 == 0) {
-                            var wid8: Int;
-                            wid8 = this.wid;
-                            var var117: Int;
-                            var117 = cx + (cy - 1) * this.wid;
-                            var decoGrid3: Array<Int>;
-                            decoGrid3 = this.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid3[var117];
+                            var var117: Int = cx + (cy - 1) * this.wid;
+                            var decoGrid3: Array<Int> = this.decoGrid;
+                            var varrmw0: Int = decoGrid3[var117];
                             decoGrid3[var117] = varrmw0 | 16384;
-                            var wid9: Int;
-                            wid9 = this.wid;
-                            var var134: Int;
-                            var134 = cx + (cy - 1) * this.wid;
-                            var decoGrid4: Array<Int>;
-                            decoGrid4 = this.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid4[var134];
+                            var var134: Int = cx + (cy - 1) * this.wid;
+                            var decoGrid4: Array<Int> = this.decoGrid;
+                            var varrmw0: Int = decoGrid4[var134];
                             decoGrid4[var134] = varrmw0 | 128;
-                            var wid10: Int;
-                            wid10 = this.wid;
-                            var var151: Int;
-                            var151 = cx + (cy - 2) * this.wid;
-                            var decoGrid5: Array<Int>;
-                            decoGrid5 = this.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid5[var151];
+                            var var151: Int = cx + (cy - 2) * this.wid;
+                            var decoGrid5: Array<Int> = this.decoGrid;
+                            var varrmw0: Int = decoGrid5[var151];
                             decoGrid5[var151] = varrmw0 | 32768;
                         }
                     }
                 }
             }
         }
-        var r: Room = null;
         var cy1: Int;
-        for (r_it in this.rooms) {
-            r = r_it;
+        for(r in this.rooms){
             if (r == null) {
                 continue;
             }
             for (m in (cast r.markers : Array<Marker>)) {
-                var mKind: String;
-                mKind = m.kind;
-                var mCx: Int;
-                var var276: Int;
-                var mCy2: Int;
-                var var279: Int;
-                var wid11: Int;
-                var var282: Int;
-                var decoGrid6: Array<Int>;
-                var mCx2: Int;
-                var var297: Int;
-                var mCy3: Int;
-                var var300: Int;
-                var wid12: Int;
-                var var305: Int;
-                var decoGrid7: Array<Int>;
-                var mCx3: Int;
-                var var320: Int;
-                var mCy4: Int;
-                var var323: Int;
-                var wid13: Int;
-                var var328: Int;
-                var decoGrid8: Array<Int>;
-                var mWidth: Int;
-                var mWidth2: Int;
-                var mWidth3: Int;
-                var mWidth4: Int;
-                var mCx15: Int;
-                var var611: Int;
-                var mCy15: Int;
-                var var614: Int;
-                var wid25: Int;
-                var var619: Int;
-                var decoGrid20: Array<Int>;
-                var mCx16: Int;
-                var var634: Int;
-                var mCy16: Int;
-                var var637: Int;
-                var wid26: Int;
-                var var642: Int;
-                var decoGrid21: Array<Int>;
-                var mCx17: Int;
-                var var659: Int;
-                var mCy17: Int;
-                var var662: Int;
-                var wid27: Int;
-                var var667: Int;
-                var decoGrid22: Array<Int>;
-                var mWidth5: Int;
-                var mWidth6: Int;
-                var var711: Int;
-                var mWidth7: Int;
-                var mWidth8: Int;
-                var mWidth9: Int;
-                var mWidth10: Int;
-                var var829: Int;
-                var mWidth11: Int;
-                switch (mKind) {
+                switch(m.kind){
                     case "ATDoorOrange", "ATMDoor", "BossDoor", "CardLockedDoor", "Door", "KeyLockedDoor":
-                        mCx = m.cx;
-                        var276 = r.x + m.cx;
-                        mCy2 = m.cy;
-                        var279 = r.y + m.cy;
-                        wid11 = this.wid;
-                        var282 = var276 + var279 * this.wid;
-                        decoGrid6 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid6[var282];
+                        var var276: Int = r.x + m.cx;
+                        var var279: Int = r.y + m.cy;
+                        var var282: Int = var276 + var279 * this.wid;
+                        var decoGrid6: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid6[var282];
                         decoGrid6[var282] = varrmw0 | 131072;
-                        mCx2 = m.cx;
-                        var297 = r.x + m.cx;
-                        mCy3 = m.cy;
-                        var300 = r.y + m.cy;
-                        wid12 = this.wid;
-                        var305 = var297 + (var300 - 1) * this.wid;
-                        decoGrid7 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid7[var305];
+                        var var297: Int = r.x + m.cx;
+                        var var300: Int = r.y + m.cy;
+                        var var305: Int = var297 + (var300 - 1) * this.wid;
+                        var decoGrid7: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid7[var305];
                         decoGrid7[var305] = varrmw0 | 131072;
-                        mCx3 = m.cx;
-                        var320 = r.x + m.cx;
-                        mCy4 = m.cy;
-                        var323 = r.y + m.cy;
-                        wid13 = this.wid;
-                        var328 = var320 + (var323 - 2) * this.wid;
-                        decoGrid8 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid8[var328];
+                        var var320: Int = r.x + m.cx;
+                        var var323: Int = r.y + m.cy;
+                        var var328: Int = var320 + (var323 - 2) * this.wid;
+                        var decoGrid8: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid8[var328];
                         decoGrid8[var328] = varrmw0 | 131072;
                     case "BreakableGround":
-                        mWidth = m.width;
-                        for (x in 0...mWidth) {
-                            var mHeight: Int;
-                            mHeight = m.height;
-                            for (y in 0...mHeight) {
-                                var mCx4: Int;
-                                mCx4 = m.cx;
-                                var var348: Int;
-                                var348 = r.x + m.cx + x;
-                                var mCy: Int;
-                                mCy = m.cy;
-                                var var351: Int;
-                                var351 = r.y + m.cy + y;
-                                var wid14: Int;
-                                wid14 = this.wid;
-                                var var354: Int;
-                                var354 = var348 + var351 * this.wid;
-                                var decoGrid9: Array<Int>;
-                                decoGrid9 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid9[var354];
+                        for (x in 0...m.width) {
+                            for (y in 0...m.height) {
+                                var var348: Int = r.x + m.cx + x;
+                                var var351: Int = r.y + m.cy + y;
+                                var var354: Int = var348 + var351 * this.wid;
+                                var decoGrid9: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid9[var354];
                                 decoGrid9[var354] = varrmw0 | 262144;
                             }
                         }
-                        mWidth2 = m.width;
-                        for (x in 0...mWidth2) {
-                            var mCx5: Int;
-                            mCx5 = m.cx;
-                            var var371: Int;
-                            var371 = r.x + m.cx + x;
-                            var mCy5: Int;
-                            mCy5 = m.cy;
-                            var var374: Int;
-                            var374 = r.y + m.cy;
-                            var wid15: Int;
-                            wid15 = this.wid;
-                            var var379: Int;
-                            var379 = var371 + (var374 - 1) * this.wid;
-                            var decoGrid10: Array<Int>;
-                            decoGrid10 = this.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid10[var379];
+                        for (x in 0...m.width) {
+                            var var371: Int = r.x + m.cx + x;
+                            var var374: Int = r.y + m.cy;
+                            var var379: Int = var371 + (var374 - 1) * this.wid;
+                            var decoGrid10: Array<Int> = this.decoGrid;
+                            var varrmw0: Int = decoGrid10[var379];
                             decoGrid10[var379] = varrmw0 | 512;
-                            var mCx6: Int;
-                            mCx6 = m.cx;
-                            var var395: Int;
-                            var395 = r.x + m.cx + x;
-                            var mCy6: Int;
-                            mCy6 = m.cy;
-                            var var398: Int;
-                            var398 = r.y + m.cy;
-                            var wid16: Int;
-                            wid16 = this.wid;
-                            var var403: Int;
-                            var403 = var395 + (var398 - 1) * this.wid;
-                            var decoGrid11: Array<Int>;
-                            decoGrid11 = this.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid11[var403];
+                            var var395: Int = r.x + m.cx + x;
+                            var var398: Int = r.y + m.cy;
+                            var var403: Int = var395 + (var398 - 1) * this.wid;
+                            var decoGrid11: Array<Int> = this.decoGrid;
+                            var varrmw0: Int = decoGrid11[var403];
                             decoGrid11[var403] = varrmw0 | 2;
-                            var mCx7: Int;
-                            mCx7 = m.cx;
-                            var var419: Int;
-                            var419 = r.x + m.cx + x;
-                            var mCy7: Int;
-                            mCy7 = m.cy;
-                            var var422: Int;
-                            var422 = r.y + m.cy;
-                            var wid17: Int;
-                            wid17 = this.wid;
-                            var var427: Int;
-                            var427 = var419 + (var422 - 1) * this.wid;
-                            var decoGrid12: Array<Int>;
-                            decoGrid12 = this.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid12[var427];
+                            var var419: Int = r.x + m.cx + x;
+                            var var422: Int = r.y + m.cy;
+                            var var427: Int = var419 + (var422 - 1) * this.wid;
+                            var decoGrid12: Array<Int> = this.decoGrid;
+                            var varrmw0: Int = decoGrid12[var427];
                             decoGrid12[var427] = varrmw0 | 134217728;
                         }
                     case "BreakableOneWay":
-                        mWidth3 = m.width;
-                        for (x in 0...mWidth3) {
-                            var mCx8: Int;
-                            mCx8 = m.cx;
-                            var var445: Int;
-                            var445 = r.x + m.cx + x;
-                            var mCy8: Int;
-                            mCy8 = m.cy;
-                            var var448: Int;
-                            var448 = r.y + m.cy;
-                            var wid18: Int;
-                            wid18 = this.wid;
-                            var var453: Int;
-                            var453 = var445 + (var448 - 1) * this.wid;
-                            var decoGrid13: Array<Int>;
-                            decoGrid13 = this.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid13[var453];
+                        for (x in 0...m.width) {
+                            var var445: Int = r.x + m.cx + x;
+                            var var448: Int = r.y + m.cy;
+                            var var453: Int = var445 + (var448 - 1) * this.wid;
+                            var decoGrid13: Array<Int> = this.decoGrid;
+                            var varrmw0: Int = decoGrid13[var453];
                             decoGrid13[var453] = varrmw0 | 524288;
-                            var mCx9: Int;
-                            mCx9 = m.cx;
-                            var var469: Int;
-                            var469 = r.x + m.cx + x;
-                            var mCy9: Int;
-                            mCy9 = m.cy;
-                            var var472: Int;
-                            var472 = r.y + m.cy;
-                            var wid19: Int;
-                            wid19 = this.wid;
-                            var var475: Int;
-                            var475 = var469 + var472 * this.wid;
-                            var decoGrid14: Array<Int>;
-                            decoGrid14 = this.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid14[var475];
+                            var var469: Int = r.x + m.cx + x;
+                            var var472: Int = r.y + m.cy;
+                            var var475: Int = var469 + var472 * this.wid;
+                            var decoGrid14: Array<Int> = this.decoGrid;
+                            var varrmw0: Int = decoGrid14[var475];
                             decoGrid14[var475] = varrmw0 | 524288;
                         }
                     case "BreakableTile":
-                        mWidth4 = m.width;
-                        for (x in 0...mWidth4) {
-                            var mHeight2: Int;
-                            mHeight2 = m.height;
-                            for (y in 0...mHeight2) {
-                                var mCx10: Int;
-                                mCx10 = m.cx;
-                                var var495: Int;
-                                var495 = r.x + m.cx + x;
-                                var mCy10: Int;
-                                mCy10 = m.cy;
-                                var var499: Int;
-                                var499 = r.y + m.cy + y;
-                                var wid20: Int;
-                                wid20 = this.wid;
-                                var var502: Int;
-                                var502 = var495 + var499 * this.wid;
-                                var decoGrid15: Array<Int>;
-                                decoGrid15 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid15[var502];
+                        for (x in 0...m.width) {
+                            for (y in 0...m.height) {
+                                var var495: Int = r.x + m.cx + x;
+                                var var499: Int = r.y + m.cy + y;
+                                var var502: Int = var495 + var499 * this.wid;
+                                var decoGrid15: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid15[var502];
                                 decoGrid15[var502] = varrmw0 | 32;
-                                var mCx11: Int;
-                                mCx11 = m.cx;
-                                var var518: Int;
-                                var518 = r.x + m.cx + x;
-                                var mCy11: Int;
-                                mCy11 = m.cy;
-                                var var522: Int;
-                                var522 = r.y + m.cy + y;
-                                var wid21: Int;
-                                wid21 = this.wid;
-                                var var525: Int;
-                                var525 = var518 + var522 * this.wid;
-                                var decoGrid16: Array<Int>;
-                                decoGrid16 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid16[var525];
+                                var var518: Int = r.x + m.cx + x;
+                                var var522: Int = r.y + m.cy + y;
+                                var var525: Int = var518 + var522 * this.wid;
+                                var decoGrid16: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid16[var525];
                                 decoGrid16[var525] = varrmw0 | 64;
-                                var mCx12: Int;
-                                mCx12 = m.cx;
-                                var var541: Int;
-                                var541 = r.x + m.cx + x;
-                                var mCy12: Int;
-                                mCy12 = m.cy;
-                                var var545: Int;
-                                var545 = r.y + m.cy + y;
-                                var wid22: Int;
-                                wid22 = this.wid;
-                                var var548: Int;
-                                var548 = var541 + var545 * this.wid;
-                                var decoGrid17: Array<Int>;
-                                decoGrid17 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid17[var548];
+                                var var541: Int = r.x + m.cx + x;
+                                var var545: Int = r.y + m.cy + y;
+                                var var548: Int = var541 + var545 * this.wid;
+                                var decoGrid17: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid17[var548];
                                 decoGrid17[var548] = varrmw0 | 262144;
-                                var mCx13: Int;
-                                mCx13 = m.cx;
-                                var var564: Int;
-                                var564 = r.x + m.cx + x;
-                                var mCy13: Int;
-                                mCy13 = m.cy;
-                                var var568: Int;
-                                var568 = r.y + m.cy + y;
-                                var wid23: Int;
-                                wid23 = this.wid;
-                                var var571: Int;
-                                var571 = var564 + var568 * this.wid;
-                                var decoGrid18: Array<Int>;
-                                decoGrid18 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid18[var571];
+                                var var564: Int = r.x + m.cx + x;
+                                var var568: Int = r.y + m.cy + y;
+                                var var571: Int = var564 + var568 * this.wid;
+                                var decoGrid18: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid18[var571];
                                 decoGrid18[var571] = varrmw0 | 2;
-                                var mCx14: Int;
-                                mCx14 = m.cx;
-                                var var587: Int;
-                                var587 = r.x + m.cx + x;
-                                var mCy14: Int;
-                                mCy14 = m.cy;
-                                var var591: Int;
-                                var591 = r.y + m.cy + y;
-                                var wid24: Int;
-                                wid24 = this.wid;
-                                var var594: Int;
-                                var594 = var587 + var591 * this.wid;
-                                var decoGrid19: Array<Int>;
-                                decoGrid19 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid19[var594];
+                                var var587: Int = r.x + m.cx + x;
+                                var var591: Int = r.y + m.cy + y;
+                                var var594: Int = var587 + var591 * this.wid;
+                                var decoGrid19: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid19[var594];
                                 decoGrid19[var594] = varrmw0 | 268435456;
                             }
                         }
                     case "CarnivorousPlant":
-                        mCx15 = m.cx;
-                        var611 = r.x + m.cx - 1;
-                        mCy15 = m.cy;
-                        var614 = r.y + m.cy;
-                        wid25 = this.wid;
-                        var619 = var611 + (var614 - 1) * this.wid;
-                        decoGrid20 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid20[var619];
+                        var var611: Int = r.x + m.cx - 1;
+                        var var614: Int = r.y + m.cy;
+                        var var619: Int = var611 + (var614 - 1) * this.wid;
+                        var decoGrid20: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid20[var619];
                         decoGrid20[var619] = varrmw0 | 2;
-                        mCx16 = m.cx;
-                        var634 = r.x + m.cx;
-                        mCy16 = m.cy;
-                        var637 = r.y + m.cy;
-                        wid26 = this.wid;
-                        var642 = var634 + (var637 - 1) * this.wid;
-                        decoGrid21 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid21[var642];
+                        var var634: Int = r.x + m.cx;
+                        var var637: Int = r.y + m.cy;
+                        var var642: Int = var634 + (var637 - 1) * this.wid;
+                        var decoGrid21: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid21[var642];
                         decoGrid21[var642] = varrmw0 | 2;
-                        mCx17 = m.cx;
-                        var659 = r.x + m.cx + 1;
-                        mCy17 = m.cy;
-                        var662 = r.y + m.cy;
-                        wid27 = this.wid;
-                        var667 = var659 + (var662 - 1) * this.wid;
-                        decoGrid22 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid22[var667];
+                        var var659: Int = r.x + m.cx + 1;
+                        var var662: Int = r.y + m.cy;
+                        var var667: Int = var659 + (var662 - 1) * this.wid;
+                        var decoGrid22: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid22[var667];
                         decoGrid22[var667] = varrmw0 | 2;
                     case "CustomDeco":
-                        if (m.customId != "noHoles") {
-                            continue;
-                        }
-                        mWidth5 = m.width;
-                        for (x in 0...mWidth5) {
-                            var mHeight3: Int;
-                            mHeight3 = m.height;
-                            for (y in 0...mHeight3) {
-                                var mCx18: Int;
-                                mCx18 = m.cx;
-                                var var688: Int;
-                                var688 = r.x + m.cx + x;
-                                var mCy18: Int;
-                                mCy18 = m.cy;
-                                var var692: Int;
-                                var692 = r.y + m.cy + y;
-                                var wid28: Int;
-                                wid28 = this.wid;
-                                var var695: Int;
-                                var695 = var688 + var692 * this.wid;
-                                var decoGrid23: Array<Int>;
-                                decoGrid23 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid23[var695];
-                                decoGrid23[var695] = varrmw0 | 32;
-                            }
-                        }
+                        if(m.customId=="noHoles"){
+                            for (x in 0...m.width) {
+                                for (y in 0...m.height) {
+                                    var var688: Int = r.x + m.cx + x;
+                                    var var692: Int = r.y + m.cy + y;
+                                    var var695: Int = var688 + var692 * this.wid;
+                                    var decoGrid23: Array<Int> = this.decoGrid;
+                                    var varrmw0: Int = decoGrid23[var695];
+                                    decoGrid23[var695] = varrmw0 | 32;
+                                }
+                            }}
                     case "FakeBlackWall":
-                        mWidth6 = m.width;
-                        var711 = m.width + 2;
-                        for (x in 0...var711) {
-                            var mHeight4: Int;
-                            mHeight4 = m.height;
-                            var var715: Int;
-                            var715 = m.height + 2;
-                            for (y in 0...var715) {
-                                var mCx19: Int;
-                                mCx19 = m.cx;
-                                var var721: Int;
-                                var721 = r.x + m.cx + x - 1;
-                                var mCy19: Int;
-                                mCy19 = m.cy;
-                                var var725: Int;
-                                var725 = r.y + m.cy + y;
-                                var wid29: Int;
-                                wid29 = this.wid;
-                                var var730: Int;
-                                var730 = var721 + (var725 - 1) * this.wid;
-                                var decoGrid24: Array<Int>;
-                                decoGrid24 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid24[var730];
+                        for (x in 0...m.width + 2) {
+                            for (y in 0...m.height + 2) {
+                                var var721: Int = r.x + m.cx + x - 1;
+                                var var725: Int = r.y + m.cy + y;
+                                var var730: Int = var721 + (var725 - 1) * this.wid;
+                                var decoGrid24: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid24[var730];
                                 decoGrid24[var730] = varrmw0 | 268435456;
                             }
                         }
                     case "FlipPF", "UnstablePF":
-                        mWidth7 = m.width;
-                        for (x in 0...mWidth7) {
-                            var mHeight5: Int;
-                            mHeight5 = m.height;
-                            for (y in 0...mHeight5) {
-                                var mCx20: Int;
-                                mCx20 = m.cx;
-                                var var750: Int;
-                                var750 = r.x + m.cx + x;
-                                var mCy20: Int;
-                                mCy20 = m.cy;
-                                var var754: Int;
-                                var754 = r.y + m.cy + y;
-                                var wid30: Int;
-                                wid30 = this.wid;
-                                var var759: Int;
-                                var759 = var750 + (var754 - 1) * this.wid;
-                                var decoGrid25: Array<Int>;
-                                decoGrid25 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid25[var759];
+                        for (x in 0...m.width) {
+                            for (y in 0...m.height) {
+                                var var750: Int = r.x + m.cx + x;
+                                var var754: Int = r.y + m.cy + y;
+                                var var759: Int = var750 + (var754 - 1) * this.wid;
+                                var decoGrid25: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid25[var759];
                                 decoGrid25[var759] = varrmw0 | 524288;
                             }
                         }
                     case "Lava":
-                        mWidth8 = m.width;
-                        for (x in 0...mWidth8) {
-                            var mHeight6: Int;
-                            mHeight6 = m.height;
-                            for (y in 0...mHeight6) {
-                                var mCx21: Int;
-                                mCx21 = m.cx;
-                                var var779: Int;
-                                var779 = r.x + m.cx + x;
-                                var mCy21: Int;
-                                mCy21 = m.cy;
-                                var var783: Int;
-                                var783 = r.y + m.cy + y;
-                                var wid31: Int;
-                                wid31 = this.wid;
-                                var var786: Int;
-                                var786 = var779 + var783 * this.wid;
-                                var decoGrid26: Array<Int>;
-                                decoGrid26 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid26[var786];
+                        for (x in 0...m.width) {
+                            for (y in 0...m.height) {
+                                var var779: Int = r.x + m.cx + x;
+                                var var783: Int = r.y + m.cy + y;
+                                var var786: Int = var779 + var783 * this.wid;
+                                var decoGrid26: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid26[var786];
                                 decoGrid26[var786] = varrmw0 | 2;
                             }
                         }
                     case "SecretBlackWall":
-                        mWidth9 = m.width;
-                        for (x in 0...mWidth9) {
-                            var mHeight7: Int;
-                            mHeight7 = m.height;
-                            for (y in 0...mHeight7) {
-                                var mCx22: Int;
-                                mCx22 = m.cx;
-                                var var806: Int;
-                                var806 = r.x + m.cx + x;
-                                var mCy22: Int;
-                                mCy22 = m.cy;
-                                var var810: Int;
-                                var810 = r.y + m.cy + y;
-                                var wid32: Int;
-                                wid32 = this.wid;
-                                var var813: Int;
-                                var813 = var806 + var810 * this.wid;
-                                var decoGrid27: Array<Int>;
-                                decoGrid27 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid27[var813];
+                        for (x in 0...m.width) {
+                            for (y in 0...m.height) {
+                                var var806: Int = r.x + m.cx + x;
+                                var var810: Int = r.y + m.cy + y;
+                                var var813: Int = var806 + var810 * this.wid;
+                                var decoGrid27: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid27[var813];
                                 decoGrid27[var813] = varrmw0 | 64;
                             }
                         }
-                        mWidth10 = m.width;
-                        var829 = m.width + 2;
-                        for (x in 0...var829) {
-                            var mHeight8: Int;
-                            mHeight8 = m.height;
-                            var var833: Int;
-                            var833 = m.height + 2;
-                            for (y in 0...var833) {
-                                var mCx23: Int;
-                                mCx23 = m.cx;
-                                var var839: Int;
-                                var839 = r.x + m.cx + x - 1;
-                                var mCy23: Int;
-                                mCy23 = m.cy;
-                                var var843: Int;
-                                var843 = r.y + m.cy + y;
-                                var wid33: Int;
-                                wid33 = this.wid;
-                                var var848: Int;
-                                var848 = var839 + (var843 - 1) * this.wid;
-                                var decoGrid28: Array<Int>;
-                                decoGrid28 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid28[var848];
+                        for (x in 0...m.width + 2) {
+                            for (y in 0...m.height + 2) {
+                                var var839: Int = r.x + m.cx + x - 1;
+                                var var843: Int = r.y + m.cy + y;
+                                var var848: Int = var839 + (var843 - 1) * this.wid;
+                                var decoGrid28: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid28[var848];
                                 decoGrid28[var848] = varrmw0 | 268435456;
                             }
                         }
                     case "Water":
-                        mWidth11 = m.width;
-                        for (x in 0...mWidth11) {
-                            var mHeight9: Int;
-                            mHeight9 = m.height;
-                            for (y in 0...mHeight9) {
-                                var mCx24: Int;
-                                mCx24 = m.cx;
-                                var var868: Int;
-                                var868 = r.x + m.cx + x;
-                                var mCy24: Int;
-                                mCy24 = m.cy;
-                                var var872: Int;
-                                var872 = r.y + m.cy + y;
-                                var wid34: Int;
-                                wid34 = this.wid;
-                                var var875: Int;
-                                var875 = var868 + var872 * this.wid;
-                                var decoGrid29: Array<Int>;
-                                decoGrid29 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid29[var875];
+                        for (x in 0...m.width) {
+                            for (y in 0...m.height) {
+                                var var868: Int = r.x + m.cx + x;
+                                var var872: Int = r.y + m.cy + y;
+                                var var875: Int = var868 + var872 * this.wid;
+                                var decoGrid29: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid29[var875];
                                 decoGrid29[var875] = varrmw0 | 2097152;
                             }
                         }
-                    default:
-                        continue;
                 }
             }
             for (kind in (cast r.loots : Array<RoomLoot>)) {
-                var iKind: tool.InventItemKind;
                 switch ((kind : RoomLoot)) {
                     case FreeItem(enumParam1845, enumParam1844, i, onAltar):
-                        cy1 = enumParam1844;
-                        cx = enumParam1845;
-                        iKind = i.kind;
+                        var iKind: tool.InventItemKind = i.kind;
+                        var var27: String;
                         switch (iKind) {
                             case Weapon(enumParam1846):
                                 var27 = enumParam1846;
@@ -2459,91 +1371,70 @@ class LevelMap implements hxbit.Serializable {
                         }
                         if (var27 == null) {
                             if (onAltar) {
-                                wid35 = this.wid;
-                                var912 = enumParam1845 + enumParam1844 * this.wid;
-                                decoGrid30 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid30[var912];
+                                var var912: Int = enumParam1845 + enumParam1844 * this.wid;
+                                var decoGrid30: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid30[var912];
                                 decoGrid30[var912] = varrmw0 | 2;
-                                wid36 = this.wid;
-                                var929 = enumParam1845 + (enumParam1844 - 1) * this.wid;
-                                decoGrid31 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid31[var929];
+                                var var929: Int = enumParam1845 + (enumParam1844 - 1) * this.wid;
+                                var decoGrid31: Array<Int> = this.decoGrid;
+                                var varrmw0: Int = decoGrid31[var929];
                                 decoGrid31[var929] = varrmw0 | 2;
                             }
                         } else {
                             switch (var27) {
                                 case "AnyUp", "BrutalityUp", "QuarterUp", "SurvivalUp", "TacticUp":
-                                    wid39 = this.wid;
-                                    var1006 = enumParam1845 + enumParam1844 * this.wid;
-                                    decoGrid34 = this.decoGrid;
-                                    var varrmw0: Int;
-                                    varrmw0 = decoGrid34[var1006];
+                                    var var1006: Int = enumParam1845 + enumParam1844 * this.wid;
+                                    var decoGrid34: Array<Int> = this.decoGrid;
+                                    var varrmw0: Int = decoGrid34[var1006];
                                     decoGrid34[var1006] = varrmw0 | 2;
-                                    wid40 = this.wid;
-                                    var1023 = enumParam1845 + (enumParam1844 - 1) * this.wid;
-                                    decoGrid35 = this.decoGrid;
-                                    var varrmw0: Int;
-                                    varrmw0 = decoGrid35[var1023];
+                                    var var1023: Int = enumParam1845 + (enumParam1844 - 1) * this.wid;
+                                    var decoGrid35: Array<Int> = this.decoGrid;
+                                    var varrmw0: Int = decoGrid35[var1023];
                                     decoGrid35[var1023] = varrmw0 | 2;
                                 default:
-                                    if (!onAltar) {
-                                        continue;
-                                    }
-                                    wid37 = this.wid;
-                                    var974 = enumParam1845 + enumParam1844 * this.wid;
-                                    decoGrid32 = this.decoGrid;
-                                    var varrmw0: Int;
-                                    varrmw0 = decoGrid32[var974];
-                                    decoGrid32[var974] = varrmw0 | 2;
-                                    wid38 = this.wid;
-                                    var991 = enumParam1845 + (enumParam1844 - 1) * this.wid;
-                                    decoGrid33 = this.decoGrid;
-                                    var varrmw0: Int;
-                                    varrmw0 = decoGrid33[var991];
-                                    decoGrid33[var991] = varrmw0 | 2;
+                                    if(onAltar){
+                                        var var974: Int = enumParam1845 + enumParam1844 * this.wid;
+                                        var decoGrid32: Array<Int> = this.decoGrid;
+                                        var varrmw0: Int = decoGrid32[var974];
+                                        decoGrid32[var974] = varrmw0 | 2;
+                                        var var991: Int = enumParam1845 + (enumParam1844 - 1) * this.wid;
+                                        var decoGrid33: Array<Int> = this.decoGrid;
+                                        var varrmw0: Int = decoGrid33[var991];
+                                        decoGrid33[var991] = varrmw0 | 2;}
                             }
                         }
                     default:
                 }
             }
         }
-        var wid41: Int = this.wid;
-        for (cx1 in 0...wid41) {
-            hei3 = this.hei;
-            for (cy in 0...hei3) {
+        for (cx1 in 0...this.wid) {
+            for (cy in 0...this.hei) {
+                var var29: Bool;
                 if (cx1 >= 0 && cx1 < this.wid && cy >= 0 && cy < this.hei) {
-                    wid42 = this.wid;
                     var29 = this.collisions[cx1 + cy * this.wid] & 1 != 0;
                 } else {
                     var29 = true;
                 }
+                var var1074: Bool;
                 if (!var29) {
-                    var1057 = cy + 1;
-                    if (cx1 >= 0 && cx1 < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                        wid43 = this.wid;
-                        var32 = this.collisions[cx1 + var1057 * this.wid] & 1 != 0;
-                    } else {
-                        var32 = true;
-                    }
-                    var1074 = !var32;
+                    var var1057: Int = cy + 1;
+                    var1074=!(cx1>=0 && cx1<this.wid && var1057>=0 && var1057<this.hei ? this.collisions[cx1+var1057*this.wid]&1!=0:true);
                 } else {
                     var1074 = false;
                 }
                 if (var1074) {
-                    var1076 = cx1 + 1;
-                    if (cx1 + 1 >= 0 && cx1 + 1 < this.wid && cy >= 0 && cy < this.hei) {
-                        wid44 = this.wid;
+                    var var1076: Int = cx1 + 1;
+                    var var1093: Bool;
+                    if (var1076 >= 0 && var1076 < this.wid && cy >= 0 && cy < this.hei) {
                         var1093 = this.collisions[var1076 + cy * this.wid] & 1 != 0;
                     } else {
                         var1093 = true;
                     }
+                    var var33: Bool;
                     if (!var1093) {
-                        var1095 = cx1 + 1;
-                        if (var1095 >= 0 && var1095 < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                            wid45 = this.wid;
-                            var33 = this.collisions[var1095 + (cy + 1) * this.wid] & 1 != 0;
+                        var var1095: Int = cx1 + 1;
+                        var boundary=cy + 1;                    if (var1095 >= 0 && var1095 < this.wid && boundary >= 0 && boundary < this.hei) {
+                            var33 = this.collisions[var1095 + boundary * this.wid] & 1 != 0;
                         } else {
                             var33 = true;
                         }
@@ -2551,25 +1442,23 @@ class LevelMap implements hxbit.Serializable {
                         var33 = false;
                     }
                     if (var33 && this.getGroundY(cx1, cy + 1) - cy >= 2) {
-                        wid46 = this.wid;
-                        var1123 = cx1 + 1 + cy * this.wid;
-                        decoGrid36 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid36[var1123];
+                        var var1123: Int = cx1 + 1 + cy * this.wid;
+                        var decoGrid36: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid36[var1123];
                         decoGrid36[var1123] = varrmw0 | 1024;
                     }
-                    var1137 = cx1 - 1;
-                    if (cx1 - 1 >= 0 && cx1 - 1 < this.wid && cy >= 0 && cy < this.hei) {
-                        wid47 = this.wid;
+                    var var1137: Int = cx1 - 1;
+                    var var1154: Bool;
+                    if (var1137 >= 0 && var1137 < this.wid && cy >= 0 && cy < this.hei) {
                         var1154 = this.collisions[var1137 + cy * this.wid] & 1 != 0;
                     } else {
                         var1154 = true;
                     }
+                    var var34: Bool;
                     if (!var1154) {
-                        var1156 = cx1 - 1;
-                        if (var1156 >= 0 && var1156 < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                            wid3 = this.wid;
-                            var34 = this.collisions[var1156 + (cy + 1) * this.wid] & 1 != 0;
+                        var var1156: Int = cx1 - 1;
+                        var boundary=cy + 1;                    if (var1156 >= 0 && var1156 < this.wid && boundary >= 0 && boundary < this.hei) {
+                            var34 = this.collisions[var1156 + boundary * this.wid] & 1 != 0;
                         } else {
                             var34 = true;
                         }
@@ -2577,11 +1466,9 @@ class LevelMap implements hxbit.Serializable {
                         var34 = false;
                     }
                     if (var34 && this.getGroundY(cx1, cy + 1) - cy >= 2) {
-                        wid48 = this.wid;
-                        var1183 = cx1 - 1 + cy * this.wid;
-                        decoGrid37 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid37[var1183];
+                        var var1183: Int = cx1 - 1 + cy * this.wid;
+                        var decoGrid37: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid37[var1183];
                         decoGrid37[var1183] = varrmw0 | 1024;
                     }
                 }
@@ -2591,71 +1478,27 @@ class LevelMap implements hxbit.Serializable {
             if (r == null) {
                 continue;
             }
-            rWid = r.wid;
-            var1205 = r.x + r.wid;
-            for (cx in r.x...var1205) {
-                rHei = r.hei;
-                var1209 = r.y + r.hei;
-                for (cy in r.y...var1209) {
+            for(cx in r.x...(r.x+r.wid)){
+                for(cy in r.y...(r.y+r.hei)){
+                    var var1226: Bool;
                     if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                        wid49 = this.wid;
                         var1226 = this.collisions[cx + cy * this.wid] & 225 == 1;
                     } else {
                         var1226 = true;
                     }
+                    var var1280: Bool;
                     if (var1226) {
-                        if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                            wid50 = this.wid;
-                            if (this.collisions[cx + cy * this.wid] & 8 != 0) {
-                                var1244 = cy + 1;
-                                if (cx >= 0 && cx < this.wid && cy + 1 >= 0 && cy + 1 < this.hei) {
-                                    wid51 = this.wid;
-                                    var1261 = this.collisions[cx + var1244 * this.wid] & 1 != 0;
-                                } else {
-                                    var1261 = true;
-                                }
-                                if (var1261) {
-                                    if (cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei) {
-                                        wid52 = this.wid;
-                                        var1280 = this.collisions[cx + (cy - 1) * this.wid] & 512 != 0;
-                                    } else {
-                                        var1280 = false;
-                                    }
-                                } else {
-                                    var1280 = true;
-                                }
-                            } else {
-                                var1280 = false;
-                            }
-                        } else {
-                            var1280 = false;
-                        }
+                        var1280 = if (cx>=0 && cx<this.wid && cy>=0 && cy<this.hei) { if(this.collisions[cx+cy*this.wid]&8!=0) {
+                                var below = cy+1; if ((cx>=0 && cx<this.wid && below>=0 && below<this.hei ? this.collisions[cx+below*this.wid]&1!=0:true)) {
+                                    var above = cy-1; cx>=0 && cx<this.wid && above>=0 && above<this.hei && this.collisions[cx+above*this.wid]&512!=0;
+                                } else true;
+                            } else false;  } else false;
                     } else {
                         var1280 = true;
                     }
-                    if (!var1280) {
-                        if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                            wid53 = this.wid;
-                            var1290 = this.decoGrid[cx + cy * this.wid];
-                        } else {
-                            var1290 = 0;
-                        }
-                        if (var1290 & 16384 == 0) {
-                            if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                                wid54 = this.wid;
-                                bgWall = this.collisions[cx + cy * this.wid] & 64 != 0;
-                            } else {
-                                bgWall = false;
-                            }
-                        } else {
-                            bgWall = true;
-                        }
-                    } else {
-                        bgWall = true;
-                    }
-                    rFlags = r.flags;
+                    var bgWall = var1280 || (cx>=0 && cx<this.wid && cy>=0 && cy<this.hei ? this.decoGrid[cx+cy*this.wid]:0)&16384!=0 || (cx>=0 && cx<this.wid && cy>=0 && cy<this.hei && this.collisions[cx+cy*this.wid]&64!=0);
                     if (r.flags.value & 8 != 0 && r.flags.value & 16 == 0) {
-                        transp = true;
+                        var transp: Bool = true;
                         for (m in r.getMarkersOfType("BgWall")) {
                             if (cx >= r.x + m.cx && cy >= r.y + m.cy && cx < r.x + m.cx + m.width && cy < r.y + m.cy + m.height) {
                                 transp = false;
@@ -2674,39 +1517,34 @@ class LevelMap implements hxbit.Serializable {
                         }
                     }
                     if (bgWall) {
-                        wid55 = this.wid;
-                        var1373 = cx + cy * this.wid;
-                        decoGrid38 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid38[var1373];
+                        var var1373: Int = cx + cy * this.wid;
+                        var decoGrid38: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid38[var1373];
                         decoGrid38[var1373] = varrmw0 | 8;
                     }
                 }
             }
         }
-        var wid56: Int = this.wid;
-        for (cx1 in 0...wid56) {
-            hei4 = this.hei;
-            for (cy1 in 0...hei4) {
-                wid57 = this.wid;
-                var1393 = cx1 + cy1 * this.wid;
+        for (cx1 in 0...this.wid) {
+            for (cy1 in 0...this.hei) {
+                var spotK4: Int = 12;
+                var var1393: Int = cx1 + cy1 * this.wid;
+                var var1396: Bool;
                 if (var1393 >= this.fastSpots.length) {
                     var1396 = false;
                 } else {
-                    fastSpots2 = cast this.fastSpots;
-                    var37 = this.fastSpots[var1393];
-                    var spotK4: Int = 12;
+                    var var37: SpotFlags = this.fastSpots[var1393];
                     if (var37 != null && (spotK4 > 31 ? var37.high : var37.low) & 1 << spotK4 != 0) { var1396 = true; } else { var1396 = false; }
                 }
+                var var1428: Bool;
                 if (var1396) {
-                    wid58 = this.wid;
-                    var1412 = cx1 + (cy1 - 1) * this.wid;
+                    var spotK5: Int = 12;
+                    var var1412: Int = cx1 + (cy1 - 1) * this.wid;
+                    var var1415: Bool;
                     if (var1412 >= this.fastSpots.length) {
                         var1415 = false;
                     } else {
-                        fastSpots3 = cast this.fastSpots;
-                        var1418 = this.fastSpots[var1412];
-                        var spotK5: Int = 12;
+                        var var1418: SpotFlags = this.fastSpots[var1412];
                         if (var1418 != null && (spotK5 > 31 ? var1418.high : var1418.low) & 1 << spotK5 != 0) { var1415 = true; } else { var1415 = false; }
                     }
                     var1428 = !var1415;
@@ -2714,208 +1552,84 @@ class LevelMap implements hxbit.Serializable {
                     var1428 = false;
                 }
                 if (var1428) {
-                    wid59 = this.wid;
-                    var1432 = cx1 + cy1 * this.wid;
-                    decoGrid39 = this.decoGrid;
-                    var varrmw0: Int;
-                    varrmw0 = decoGrid39[var1432];
+                    var var1432: Int = cx1 + cy1 * this.wid;
+                    var decoGrid39: Array<Int> = this.decoGrid;
+                    var varrmw0: Int = decoGrid39[var1432];
                     decoGrid39[var1432] = varrmw0 | 67108864;
                 }
+                var var1461: Bool;
                 if (cx1 >= 0 && cx1 < this.wid && cy1 >= 0 && cy1 < this.hei) {
-                    wid60 = this.wid;
                     var1461 = this.collisions[cx1 + cy1 * this.wid] & 225 == 1;
                 } else {
                     var1461 = true;
                 }
                 if (var1461) {
-                    wid61 = this.wid;
-                    var1464 = cx1 + cy1 * this.wid;
-                    decoGrid40 = this.decoGrid;
-                    var varrmw0: Int;
-                    varrmw0 = decoGrid40[var1464];
+                    var var1464: Int = cx1 + cy1 * this.wid;
+                    var decoGrid40: Array<Int> = this.decoGrid;
+                    var varrmw0: Int = decoGrid40[var1464];
                     decoGrid40[var1464] = varrmw0 | 64;
-                    if (cx1 >= 0 && cx1 < this.wid && cy1 >= 0 && cy1 < this.hei) {
-                        wid62 = this.wid;
-                        if (this.collisions[cx1 + cy1 * this.wid] & 8 != 0) {
-                            var1494 = cy1 + 1;
-                            if (cx1 >= 0 && cx1 < this.wid && cy1 + 1 >= 0 && cy1 + 1 < this.hei) {
-                                wid63 = this.wid;
-                                var1511 = this.collisions[cx1 + var1494 * this.wid] & 1 != 0;
-                            } else {
-                                var1511 = true;
-                            }
-                            if (var1511) {
-                                if (cx1 >= 0 && cx1 < this.wid && cy1 - 1 >= 0 && cy1 - 1 < this.hei) {
-                                    wid64 = this.wid;
-                                    var1530 = this.collisions[cx1 + (cy1 - 1) * this.wid] & 512 != 0;
-                                } else {
-                                    var1530 = false;
-                                }
-                            } else {
-                                var1530 = true;
-                            }
-                        } else {
-                            var1530 = false;
-                        }
-                    } else {
-                        var1530 = false;
-                    }
+                    var var1530: Bool;
+                    var hit2 = if (cx1>=0 && cx1<this.wid && cy1>=0 && cy1<this.hei) { if(this.collisions[cx1+cy1*this.wid]&8!=0) {
+                            var below = cy1+1; if ((cx1>=0 && cx1<this.wid && below>=0 && below<this.hei ? this.collisions[cx1+below*this.wid]&1!=0:true)) {
+                                var above = cy1-1; cx1>=0 && cx1<this.wid && above>=0 && above<this.hei && this.collisions[cx1+above*this.wid]&512!=0;
+                            } else true;
+                        } else false;  } else false;var1530=hit2;
                     if (var1530) {
-                        wid65 = this.wid;
-                        var1533 = cx1 + cy1 * this.wid;
-                        decoGrid41 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid41[var1533];
+                        var var1533: Int = cx1 + cy1 * this.wid;
+                        var decoGrid41: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid41[var1533];
                         decoGrid41[var1533] = varrmw0 | 128;
                     }
                 } else {
-                    collisions2 = this.collisions;
-                    wid66 = this.wid;
-                    var1549 = cx1 + cy1 * this.wid;
-                    if (collisions2[var1549] & 160 != 0 && collisions2[var1549] & 256 == 0) {
-                        wid67 = this.wid;
-                        var1563 = cx1 + cy1 * this.wid;
-                        decoGrid42 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid42[var1563];
+                    var flags = this.collisions[cx1+cy1*this.wid]; if (flags&160!=0 && flags&256==0){
+                        var var1563: Int = cx1 + cy1 * this.wid;
+                        var decoGrid42: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid42[var1563];
                         decoGrid42[var1563] = varrmw0 | 256;
                     } else {
-                        hei5 = this.hei;
+                        var var1596: Bool;
                         if (cy1 < this.hei - 1) {
-                            wid68 = this.wid;
-                            var1586 = this.collisions[cx1 + (cy1 + 1) * this.wid];
+                            var var1586: Int = this.collisions[cx1 + (cy1 + 1) * this.wid];
                             var1596 = var1586 & 160 != 0 && var1586 & 256 == 0;
                         } else {
                             var1596 = false;
                         }
                         if (var1596) {
-                            wid69 = this.wid;
-                            var1599 = cx1 + cy1 * this.wid;
-                            decoGrid43 = this.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid43[var1599];
+                            var var1599: Int = cx1 + cy1 * this.wid;
+                            var decoGrid43: Array<Int> = this.decoGrid;
+                            var varrmw0: Int = decoGrid43[var1599];
                             decoGrid43[var1599] = varrmw0 | 8192;
                         }
                     }
-                    hei6 = this.hei;
-                    if (cy1 < this.hei - 1 && cx1 >= 0 && cx1 < this.wid && cy1 >= 0 && cy1 < this.hei) {
-                        wid70 = this.wid;
-                        if (this.collisions[cx1 + cy1 * this.wid] & 512 != 0) {
-                            wid71 = this.wid;
-                            var1633 = cx1 + cy1 * this.wid;
-                            decoGrid44 = this.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid44[var1633];
-                            decoGrid44[var1633] = varrmw0 | 1073741824;
-                        } else {
-                            var1646 = this.hei;
-                            var1648 = this.hei - 1;
-                            if (cy1 < var1648) {
-                                var1667 = this.hasCollEq(cx1, cy1 + 1, 225, 1);
-                            } else {
-                                var1667 = false;
-                            }
-                            if (var1667) {
-                                var1668 = this.wid;
-                                var1670 = cx1 + cy1 * var1668;
-                                var1671 = this.decoGrid;
-                                var1673 = var1671[var1670];
-                                var1671[var1670] = var1673 | 512;
-                                var1684 = cy1 + 1;
-                                if (cx1 >= 0 && cx1 < this.wid && cy1 + 1 >= 0 && cy1 + 1 < this.hei) {
-                                    var1689 = this.collisions;
-                                    var1690 = this.wid;
-                                    var1692 = cx1 + var1684 * var1690;
-                                    var1694 = var1689[var1692];
-                                    if (var1694 & 8 != 0) {
-                                        if (this.hasColl(cx1, var1684 + 1)) {
-                                            var39 = cx1 >= 0 && cx1 < this.wid && var1684 - 1 >= 0 && var1684 - 1 < this.hei && this.collisions[cx1 + (var1684 - 1) * this.wid] & 512 != 0;
-                                        } else {
-                                            var39 = true;
-                                        }
-                                    } else {
-                                        var39 = false;
-                                    }
-                                } else {
-                                    var39 = false;
-                                }
-                                if (var39) {
-                                    var1736 = this.wid;
-                                    var1738 = cx1 + cy1 * var1736;
-                                    var1739 = this.decoGrid;
-                                    var varrmw0: Int;
-                                    varrmw0 = var1739[var1738];
-                                    var1739[var1738] = varrmw0 | 2048;
-                                }
-                                var1752 = cy1 + 2;
-                                var1769 = cx1 < 0 || cx1 >= this.wid || cy1 + 2 < 0 || cy1 + 2 >= this.hei || this.collisions[cx1 + var1752 * this.wid] & 1 != 0;
-                                if (!var1769) {
-                                    var1771 = cy1 + 2;
-                                    if (cx1 >= 0 && cx1 < this.wid && cy1 + 2 >= 0 && cy1 + 2 < this.hei) {
-                                        var1781 = this.decoGrid[cx1 + var1771 * this.wid];
-                                    } else {
-                                        var1781 = 0;
-                                    }
-                                    var41 = var1781 & 8 == 0;
-                                } else {
-                                    var41 = false;
-                                }
-                                if (var41) {
-                                    var1790 = this.wid;
-                                    var1792 = cx1 + (cy1 + 1) * var1790;
-                                    var1793 = this.decoGrid;
-                                    var varrmw0: Int;
-                                    varrmw0 = var1793[var1792];
-                                    var1793[var1792] = varrmw0 | 1048576;
-                                }
-                            }
-                        }
+                    if(cy1 < this.hei-1 && cx1>=0 && cx1<this.wid && cy1>=0 && cy1<this.hei && this.collisions[cx1+cy1*this.wid]&512!=0){
+                        var var1633: Int = cx1 + cy1 * this.wid;
+                        var decoGrid44: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid44[var1633];
+                        decoGrid44[var1633] = varrmw0 | 1073741824;
                     } else {
-                        var1646 = this.hei;
-                        var1648 = this.hei - 1;
-                        if (cy1 < var1648) {
-                            var1667 = this.hasCollEq(cx1, cy1 + 1, 225, 1);
-                        } else {
-                            var1667 = false;
-                        }
+                        var var1667:Bool;if(cy1<this.hei-1){var nxt=cy1+1;var1667=(cx1>=0 && cx1<this.wid && nxt>=0 && nxt<this.hei ? this.collisions[cx1+nxt*this.wid]&225==1:true);} else var1667=false;
                         if (var1667) {
-                            var1668 = this.wid;
-                            var1670 = cx1 + cy1 * var1668;
-                            var1671 = this.decoGrid;
-                            var1673 = var1671[var1670];
+                            var var1670 = cx1 + cy1 * this.wid;
+                            var var1671 = this.decoGrid;
+                            var var1673 = var1671[var1670];
                             var1671[var1670] = var1673 | 512;
-                            var1684 = cy1 + 1;
-                            if (cx1 >= 0 && cx1 < this.wid && cy1 + 1 >= 0 && cy1 + 1 < this.hei) {
-                                var1689 = this.collisions;
-                                var1690 = this.wid;
-                                var1692 = cx1 + var1684 * var1690;
-                                var1694 = var1689[var1692];
-                                if (var1694 & 8 != 0) {
-                                    if (this.hasColl(cx1, var1684 + 1)) {
-                                        var39 = cx1 >= 0 && cx1 < this.wid && var1684 - 1 >= 0 && var1684 - 1 < this.hei && this.collisions[cx1 + (var1684 - 1) * this.wid] & 512 != 0;
-                                    } else {
-                                        var39 = true;
-                                    }
-                                } else {
-                                    var39 = false;
-                                }
-                            } else {
-                                var39 = false;
-                            }
+                            var var1684 = cy1 + 1;
+                            var hit4 = if (cx1>=0 && cx1<this.wid && var1684>=0 && var1684<this.hei) { if(this.collisions[cx1+var1684*this.wid]&8!=0) {
+                                    var below = var1684+1; if ((cx1>=0 && cx1<this.wid && below>=0 && below<this.hei ? this.collisions[cx1+below*this.wid]&1!=0:true)) {
+                                        var above = var1684-1; cx1>=0 && cx1<this.wid && above>=0 && above<this.hei && this.collisions[cx1+above*this.wid]&512!=0;
+                                    } else true;
+                                } else false;  } else false;var var39=hit4;
                             if (var39) {
-                                var1736 = this.wid;
-                                var1738 = cx1 + cy1 * var1736;
-                                var1739 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = var1739[var1738];
+                                var var1738 = cx1 + cy1 * this.wid;
+                                var var1739 = this.decoGrid;
+                                var varrmw0: Int = var1739[var1738];
                                 var1739[var1738] = varrmw0 | 2048;
                             }
-                            var1752 = cy1 + 2;
-                            var1769 = cx1 < 0 || cx1 >= this.wid || cy1 + 2 < 0 || cy1 + 2 >= this.hei || this.collisions[cx1 + var1752 * this.wid] & 1 != 0;
-                            if (!var1769) {
-                                var1771 = cy1 + 2;
-                                if (cx1 >= 0 && cx1 < this.wid && cy1 + 2 >= 0 && cy1 + 2 < this.hei) {
-                                    wid72 = this.wid;
+                            var var1752 = cy1 + 2;
+                            var var1769=(cx1>=0 && cx1<this.wid && var1752>=0 && var1752<this.hei ? this.collisions[cx1+var1752*this.wid]&1!=0:true);
+                            var var41:Bool;                            if (!var1769) {
+                                var var1771 = cy1 + 2;
+                                var var1781:Int;                                if (cx1 >= 0 && cx1 < this.wid && var1771 >= 0 && var1771 < this.hei) {
                                     var1781 = this.decoGrid[cx1 + var1771 * this.wid];
                                 } else {
                                     var1781 = 0;
@@ -2925,19 +1639,17 @@ class LevelMap implements hxbit.Serializable {
                                 var41 = false;
                             }
                             if (var41) {
-                                var1790 = this.wid;
-                                var1792 = cx1 + (cy1 + 1) * var1790;
-                                var1793 = this.decoGrid;
-                                var varrmw0: Int;
-                                varrmw0 = var1793[var1792];
+                                var var1792 = cx1 + (cy1 + 1) * this.wid;
+                                var var1793 = this.decoGrid;
+                                var varrmw0: Int = var1793[var1792];
                                 var1793[var1792] = varrmw0 | 1048576;
                             }
                         }
                     }
+                    var var1824: Bool;
                     if (cy1 > 0) {
-                        if (cx1 >= 0 && cx1 < this.wid && cy1 - 1 >= 0 && cy1 - 1 < this.hei) {
-                            wid73 = this.wid;
-                            var1824 = this.collisions[cx1 + (cy1 - 1) * this.wid] & 225 == 1;
+                        var boundary=cy1 - 1;                    if (cx1 >= 0 && cx1 < this.wid && boundary >= 0 && boundary < this.hei) {
+                            var1824 = this.collisions[cx1 + boundary * this.wid] & 225 == 1;
                         } else {
                             var1824 = true;
                         }
@@ -2945,59 +1657,35 @@ class LevelMap implements hxbit.Serializable {
                         var1824 = false;
                     }
                     if (var1824) {
-                        wid74 = this.wid;
-                        var1827 = cx1 + cy1 * this.wid;
-                        decoGrid45 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid45[var1827];
+                        var var1827: Int = cx1 + cy1 * this.wid;
+                        var decoGrid45: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid45[var1827];
                         decoGrid45[var1827] = varrmw0 | 4194304;
-                        var1841 = cy1 - 1;
-                        if (cx1 >= 0 && cx1 < this.wid && cy1 - 1 >= 0 && cy1 - 1 < this.hei) {
-                            wid75 = this.wid;
-                            if (this.collisions[cx1 + var1841 * this.wid] & 8 != 0) {
-                                var1859 = var1841 + 1;
-                                if (cx1 >= 0 && cx1 < this.wid && var1841 + 1 >= 0 && var1841 + 1 < this.hei) {
-                                    wid76 = this.wid;
-                                    var1876 = this.collisions[cx1 + var1859 * this.wid] & 1 != 0;
-                                } else {
-                                    var1876 = true;
-                                }
-                                if (var1876) {
-                                    if (cx1 >= 0 && cx1 < this.wid && var1841 - 1 >= 0 && var1841 - 1 < this.hei) {
-                                        wid77 = this.wid;
-                                        var1895 = this.collisions[cx1 + (var1841 - 1) * this.wid] & 512 != 0;
-                                    } else {
-                                        var1895 = false;
-                                    }
-                                } else {
-                                    var1895 = true;
-                                }
-                            } else {
-                                var1895 = false;
-                            }
-                        } else {
-                            var1895 = false;
-                        }
+                        var var1841: Int = cy1 - 1;
+                        var var1895: Bool;
+                        var hit3 = if (cx1>=0 && cx1<this.wid && var1841>=0 && var1841<this.hei) { if(this.collisions[cx1+var1841*this.wid]&8!=0) {
+                                var below = var1841+1; if ((cx1>=0 && cx1<this.wid && below>=0 && below<this.hei ? this.collisions[cx1+below*this.wid]&1!=0:true)) {
+                                    var above = var1841-1; cx1>=0 && cx1<this.wid && above>=0 && above<this.hei && this.collisions[cx1+above*this.wid]&512!=0;
+                                } else true;
+                            } else false;  } else false;var1895=hit3;
                         if (var1895) {
-                            wid78 = this.wid;
-                            var1898 = cx1 + cy1 * this.wid;
-                            decoGrid46 = this.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid46[var1898];
+                            var var1898: Int = cx1 + cy1 * this.wid;
+                            var decoGrid46: Array<Int> = this.decoGrid;
+                            var varrmw0: Int = decoGrid46[var1898];
                             decoGrid46[var1898] = varrmw0 | 4096;
                         }
                     }
-                    var1912 = cx1 + 1;
-                    if (cx1 + 1 >= 0 && cx1 + 1 < this.wid && cy1 >= 0 && cy1 < this.hei) {
-                        wid79 = this.wid;
+                    var var1912: Int = cx1 + 1;
+                    var var1929: Bool;
+                    if (var1912 >= 0 && var1912 < this.wid && cy1 >= 0 && cy1 < this.hei) {
                         var1929 = this.collisions[var1912 + cy1 * this.wid] & 225 == 1;
                     } else {
                         var1929 = true;
                     }
+                    var var1948: Bool;
                     if (!var1929) {
-                        if (cx1 - 1 >= 0 && cx1 - 1 < this.wid && cy1 >= 0 && cy1 < this.hei) {
-                            wid80 = this.wid;
-                            var1948 = this.collisions[cx1 - 1 + cy1 * this.wid] & 225 == 1;
+                        var boundary=cx1 - 1;                    if (boundary >= 0 && boundary < this.wid && cy1 >= 0 && cy1 < this.hei) {
+                            var1948 = this.collisions[boundary + cy1 * this.wid] & 225 == 1;
                         } else {
                             var1948 = true;
                         }
@@ -3005,11 +1693,9 @@ class LevelMap implements hxbit.Serializable {
                         var1948 = true;
                     }
                     if (var1948) {
-                        wid81 = this.wid;
-                        var1951 = cx1 + cy1 * this.wid;
-                        decoGrid47 = this.decoGrid;
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid47[var1951];
+                        var var1951: Int = cx1 + cy1 * this.wid;
+                        var decoGrid47: Array<Int> = this.decoGrid;
+                        var varrmw0: Int = decoGrid47[var1951];
                         decoGrid47[var1951] = varrmw0 | 65536;
                     }
                 }
@@ -3019,148 +1705,63 @@ class LevelMap implements hxbit.Serializable {
 
     public function parseAllPlatforms(): Void {
         this.platforms = ([] : Array<Platform>);
-        var wid2: Int = this.wid;
-        for (cx in 0...wid2) {
-            var hei2: Int;
-            hei2 = this.hei;
-            for (cy in 0...hei2) {
-                var var17: Bool = (!(this.hasColl(cx, cy)) ? cx >= 0 && cx < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[cx + (cy - 1) * this.wid] & 512 != 0 : true);
-                if (var17) {
-                    continue;
-                }
-                var var19: Bool = (cy < this.hei - 1 ? this.hasCollEq(cx, cy + 1, 257, 1) : false);
-                var var267: Bool;
-                if (var19) {
-                    var var118: Int;
-                    var var120: Int;
-                    var var135: Bool;
-                    var var22: Bool;
-                    var var25: Bool;
-                    var var27: Bool;
-                    var var207: Bool;
-                    var var210: Int;
-                    var var230: Bool;
-                    var var236: Int;
-                    var var24: Bool;
-                    var var28: SpotFlags;
-                    var var243: Int;
-                    if (cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei) {
-                        if (this.collisions[cx + cy * this.wid] & 512 == 0) {
-                            if (this.hasCollEq(cx - 1, cy, 257, 1)) {
-                                var118 = cx - 1;
-                                var120 = cy - 1;
-                                var135 = var118 >= 0 && var118 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[var118 + var120 * this.wid] & 512 != 0;
-                                var22 = var118 >= 0 && var118 < this.wid && var120 + 1 >= 0 && var120 + 1 < this.hei && this.collisions[var118 + (var120 + 1) * this.wid] & 8 != 0;
-                                if (var135) {
-                                    if (this.collisions[var118 + var120 * this.wid] & 1024 != 0) {
-                                        var25 = var118 - 1 >= 0 && var118 - 1 < this.wid && var120 >= 0 && var120 < this.hei && this.collisions[var118 - 1 + var120 * this.wid] & 8 != 0;
-                                    } else {
-                                        var25 = var118 + 1 >= 0 && var118 + 1 < this.wid && var120 >= 0 && var120 < this.hei && this.collisions[var118 + 1 + var120 * this.wid] & 8 != 0;
-                                    }
-                                } else {
-                                    var25 = false;
-                                }
-                                var27 = var135 && (var22 || var25);
-                                var207 = !var27;
+        for (cx in 0...this.wid) {
+            for (cy in 0...this.hei) {
+                var coll=(cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei ? this.collisions[cx+cy*this.wid] & 1 != 0 : true);var blocked = if(!coll) {var yy=cy-1;(cx >= 0 && cx < this.wid && yy >= 0 && yy < this.hei && this.collisions[cx+yy*this.wid] & 512 != 0);}else true; if(blocked)continue;
+                var below = cy<this.hei-1 ? {var yy=cy+1;(cx >= 0 && cx < this.wid && yy >= 0 && yy < this.hei ? this.collisions[cx+yy*this.wid] & 257 == 1 : true);} : false;
+                var connected:Bool;
+                if(below && !(cx >= 0 && cx < this.wid && cy >= 0 && cy < this.hei && this.collisions[cx+cy*this.wid] & 512 != 0)) {
+                    var previousX=cx-1;
+                    var collision = (previousX >= 0 && previousX < this.wid && cy >= 0 && cy < this.hei ? this.collisions[previousX+cy*this.wid] & 257 == 1 : true);
+                    var leftOpen:Bool;
+                    if(collision) {
+                        var x=cx-1; var y=cy-1;
+                        var above=(x >= 0 && x < this.wid && y >= 0 && y < this.hei && this.collisions[x+y*this.wid] & 512 != 0);
+                        var y1=y+1;
+                        var ledge=(x >= 0 && x < this.wid && y1 >= 0 && y1 < this.hei && this.collisions[x+(y+1)*this.wid] & 8 != 0);
+                        var side:Bool;
+                        if(above) {
+                            if(this.collisions[x+y*this.wid] & 1024 != 0) {
+                                var x1=x-1;
+                                side=(x1 >= 0 && x1 < this.wid && y >= 0 && y < this.hei && this.collisions[x-1+y*this.wid] & 8 != 0);
                             } else {
-                                var207 = false;
+                                var x1=x+1;
+                                side=(x1 >= 0 && x1 < this.wid && y >= 0 && y < this.hei && this.collisions[x+1+y*this.wid] & 8 != 0);
                             }
-                            if (!var207) {
-                                var210 = cx - 1;
-                                var230 = !(this.hasCollEq(var210, cy + 1, 257, 1));
-                            } else {
-                                var230 = true;
-                            }
-                            if (!var230) {
-                                var236 = cx - 1 + cy * this.wid;
-                                if (var236 >= this.fastSpots.length) {
-                                    var24 = false;
-                                } else {
-                                    var28 = this.fastSpots[var236];
-                                    var spotK6: Int = 3;
-                                    if (var28 != null && (spotK6 > 31 ? var28.high : var28.low) & 1 << spotK6 != 0) { var24 = true; } else { var24 = false; }
-                                }
-                            } else {
-                                var24 = true;
-                            }
-                            if (!var24) {
-                                var267 = cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei && this.collisions[cx - 1 + cy * this.wid] & 512 != 0;
-                            } else {
-                                var267 = true;
-                            }
-                        } else {
-                            var267 = false;
+                        } else side=false;
+                        leftOpen=!(above && (ledge || side));
+                    } else leftOpen=false;
+                    var candidate:Bool;
+                    if(!leftOpen) {
+                        var x=cx-1;var y=cy+1;
+                        candidate=!(x >= 0 && x < this.wid && y >= 0 && y < this.hei ? this.collisions[x+y*this.wid] & 257 == 1 : true);
+                    }else candidate=true;
+                    var isSpot:Bool;
+                    if(!candidate) {
+                        var bit = 3;
+                        var idx = cx-1+cy*this.wid;
+                        if(idx >= this.fastSpots.length) isSpot=false;
+                        else {
+                            var spot:SpotFlags=this.fastSpots[idx];
+                            isSpot=spot != null && (bit>31?spot.high:spot.low) & 1 << bit != 0;
                         }
-                    } else {
-                        if (this.hasCollEq(cx - 1, cy, 257, 1)) {
-                            var118 = cx - 1;
-                            var120 = cy - 1;
-                            var135 = var118 >= 0 && var118 < this.wid && cy - 1 >= 0 && cy - 1 < this.hei && this.collisions[var118 + var120 * this.wid] & 512 != 0;
-                            var22 = var118 >= 0 && var118 < this.wid && var120 + 1 >= 0 && var120 + 1 < this.hei && this.collisions[var118 + (var120 + 1) * this.wid] & 8 != 0;
-                            if (var135) {
-                                if (this.collisions[var118 + var120 * this.wid] & 1024 != 0) {
-                                    var25 = var118 - 1 >= 0 && var118 - 1 < this.wid && var120 >= 0 && var120 < this.hei && this.collisions[var118 - 1 + var120 * this.wid] & 8 != 0;
-                                } else {
-                                    var25 = var118 + 1 >= 0 && var118 + 1 < this.wid && var120 >= 0 && var120 < this.hei && this.collisions[var118 + 1 + var120 * this.wid] & 8 != 0;
-                                }
-                            } else {
-                                var25 = false;
-                            }
-                            var27 = var135 && (var22 || var25);
-                            var207 = !var27;
-                        } else {
-                            var207 = false;
-                        }
-                        if (!var207) {
-                            var210 = cx - 1;
-                            var230 = !(this.hasCollEq(var210, cy + 1, 257, 1));
-                        } else {
-                            var230 = true;
-                        }
-                        if (!var230) {
-                            var236 = cx - 1 + cy * this.wid;
-                            if (var236 >= this.fastSpots.length) {
-                                var24 = false;
-                            } else {
-                                var28 = this.fastSpots[var236];
-                                var spotK7: Int = 3;
-                                if (var28 != null && (spotK7 > 31 ? var28.high : var28.low) & 1 << spotK7 != 0) { var24 = true; } else { var24 = false; }
-                            }
-                        } else {
-                            var24 = true;
-                        }
-                        if (!var24) {
-                            var267 = cx - 1 >= 0 && cx - 1 < this.wid && cy >= 0 && cy < this.hei && this.collisions[cx - 1 + cy * this.wid] & 512 != 0;
-                        } else {
-                            var267 = true;
-                        }
-                    }
-                } else {
-                    var267 = false;
-                }
-                if (var267) {
+                    }else isSpot=true;
+                    if(!isSpot) {
+                        var x = cx-1;
+                        connected=(x >= 0 && x < this.wid && cy >= 0 && cy < this.hei && this.collisions[x+cy*this.wid] & 512 != 0);
+                    }else connected=true;
+                }else connected=false;
+                if(connected) {
                     this.platforms.push(this.parsePlatform(cx, cy));
                 }
             }
         }
-        var platformGridLength: Int = this.platformGrid.length;
-        for (i in 0...platformGridLength) {
+        for (i in 0...this.platformGrid.length) {
             this.platformGrid[i] = null;
         }
         for (pf in this.platforms) {
-            var var291: Int;
-            var291 = pf.left + pf.wid - 1 + 1;
-            for (cx in pf.left...var291) {
-                var platformGrid2: Array<Platform>;
-                platformGrid2 = cast this.platformGrid;
-                var var294: Int;
-                var294 = cx + (pf.walkY : Int) * this.wid;
-                platformGrid2[var294] = pf;
-                var platformGrid3: Array<Platform>;
-                platformGrid3 = cast this.platformGrid;
-                var var303: Int;
-                var303 = cx + (pf.walkY + 1) * this.wid;
-                platformGrid3[var303] = pf;
+            for (cx in pf.left...(pf.left+pf.wid-1+1)) {
+                this.platformGrid[cx+pf.walkY*this.wid]=pf;this.platformGrid[cx+(pf.walkY+1)*this.wid]=pf;
             }
         }
         this.updateGroundYrs();
@@ -3212,181 +1813,67 @@ class LevelMap implements hxbit.Serializable {
         }
         var newPlatforms: Array<Platform> = ([] : Array<Platform>);
         var cy: Int = doorY;
-        var var16: Int = right + 1;
-        for (cx in left...var16) {
-            if (!(this.hasColl(cx, doorY))) {
-                if (cx >= 0 && cx < this.wid && doorY >= 0 && doorY < this.hei) {
-                    if (this.collisions[cx + doorY * this.wid] & 512 != 0) {
-                        continue;
+        for (cx in left...(right+1)) {
+            var coll=(cx >= 0 && cx < this.wid && doorY >= 0 && doorY < this.hei ? this.collisions[cx+doorY*this.wid] & 1 != 0 : true); if(coll || (cx >= 0 && cx < this.wid && doorY >= 0 && doorY < this.hei && this.collisions[cx+doorY*this.wid] & 512 != 0)) continue;
+            var below = doorY<this.hei-1 ? {var yy=doorY+1;(cx >= 0 && cx < this.wid && yy >= 0 && yy < this.hei ? this.collisions[cx+yy*this.wid] & 1 != 0 : true);} : false;
+            var connected:Bool;
+            if(below && !(cx >= 0 && cx < this.wid && doorY >= 0 && doorY < this.hei && this.collisions[cx+doorY*this.wid] & 512 != 0)) {
+                var previousX=cx-1;
+                var collision = (previousX >= 0 && previousX < this.wid && doorY >= 0 && doorY < this.hei ? this.collisions[previousX+doorY*this.wid] & 1 != 0 : true);
+                var leftOpen:Bool;
+                if(collision) {
+                    var x=cx-1; var y=doorY-1;
+                    var above=(x >= 0 && x < this.wid && y >= 0 && y < this.hei && this.collisions[x+y*this.wid] & 512 != 0);
+                    var y1=y+1;
+                    var ledge=(x >= 0 && x < this.wid && y1 >= 0 && y1 < this.hei && this.collisions[x+(y+1)*this.wid] & 8 != 0);
+                    var side:Bool;
+                    if(above) {
+                        if(this.collisions[x+y*this.wid] & 1024 != 0) {
+                            var x1=x-1;
+                            side=(x1 >= 0 && x1 < this.wid && y >= 0 && y < this.hei && this.collisions[x-1+y*this.wid] & 8 != 0);
+                        } else {
+                            var x1=x+1;
+                            side=(x1 >= 0 && x1 < this.wid && y >= 0 && y < this.hei && this.collisions[x+1+y*this.wid] & 8 != 0);
+                        }
+                    } else side=false;
+                    leftOpen=!(above && (ledge || side));
+                } else leftOpen=false;
+                var candidate:Bool;
+                if(!leftOpen) {
+                    var x=cx-1;var y=doorY+1;
+                    candidate=!(x >= 0 && x < this.wid && y >= 0 && y < this.hei ? this.collisions[x+y*this.wid] & 1 != 0 : true);
+                }else candidate=true;
+                var isSpot:Bool;
+                if(!candidate) {
+                    var bit = 3;
+                    var idx = cx-1+doorY*this.wid;
+                    if(idx >= this.fastSpots.length) isSpot=false;
+                    else {
+                        var spot:SpotFlags=this.fastSpots[idx];
+                        isSpot=spot != null && (bit>31?spot.high:spot.low) & 1 << bit != 0;
                     }
-                }
-                var var24: Bool;
-                if (doorY < this.hei - 1) {
-                    if (cx >= 0 && cx < this.wid && doorY + 1 >= 0 && doorY + 1 < this.hei) {
-                        var24 = this.collisions[cx + (doorY + 1) * this.wid] & 1 != 0;
-                    } else {
-                        var24 = true;
-                    }
-                } else {
-                    var24 = false;
-                }
-                var var335: Bool;
-                if (var24) {
-                    var var184: Bool;
-                    var var186: Int;
-                    var var188: Int;
-                    var var203: Bool;
-                    var var28: Bool;
-                    var var31: Bool;
-                    var var33: Bool;
-                    var var275: Bool;
-                    var var278: Int;
-                    var var298: Bool;
-                    var var304: Int;
-                    var var30: Bool;
-                    var var35: SpotFlags;
-                    var var311: Int;
-                    if (cx >= 0 && cx < this.wid && doorY >= 0 && doorY < this.hei) {
-                        if (this.collisions[cx + doorY * this.wid] & 512 == 0) {
-                            if (cx - 1 >= 0 && cx - 1 < this.wid && doorY >= 0 && doorY < this.hei) {
-                                var184 = this.collisions[cx - 1 + doorY * this.wid] & 1 != 0;
-                            } else {
-                                var184 = true;
-                            }
-                            if (var184) {
-                                var186 = cx - 1;
-                                var188 = doorY - 1;
-                                var203 = var186 >= 0 && var186 < this.wid && doorY - 1 >= 0 && doorY - 1 < this.hei && this.collisions[var186 + var188 * this.wid] & 512 != 0;
-                                var28 = var186 >= 0 && var186 < this.wid && var188 + 1 >= 0 && var188 + 1 < this.hei && this.collisions[var186 + (var188 + 1) * this.wid] & 8 != 0;
-                                if (var203) {
-                                    if (this.collisions[var186 + var188 * this.wid] & 1024 != 0) {
-                                        var31 = var186 - 1 >= 0 && var186 - 1 < this.wid && var188 >= 0 && var188 < this.hei && this.collisions[var186 - 1 + var188 * this.wid] & 8 != 0;
-                                    } else {
-                                        var31 = var186 + 1 >= 0 && var186 + 1 < this.wid && var188 >= 0 && var188 < this.hei && this.collisions[var186 + 1 + var188 * this.wid] & 8 != 0;
-                                    }
-                                } else {
-                                    var31 = false;
-                                }
-                                var33 = var203 && (var28 || var31);
-                                var275 = !var33;
-                            } else {
-                                var275 = false;
-                            }
-                            if (!var275) {
-                                var278 = cx - 1;
-                                var298 = !(this.hasColl(var278, doorY + 1));
-                            } else {
-                                var298 = true;
-                            }
-                            if (!var298) {
-                                var304 = cx - 1 + doorY * this.wid;
-                                if (var304 >= this.fastSpots.length) {
-                                    var30 = false;
-                                } else {
-                                    var35 = this.fastSpots[var304];
-                                    var spotK8: Int = 3;
-                                    if (var35 != null && (spotK8 > 31 ? var35.high : var35.low) & 1 << spotK8 != 0) { var30 = true; } else { var30 = false; }
-                                }
-                            } else {
-                                var30 = true;
-                            }
-                            if (!var30) {
-                                var335 = cx - 1 >= 0 && cx - 1 < this.wid && doorY >= 0 && doorY < this.hei && this.collisions[cx - 1 + doorY * this.wid] & 512 != 0;
-                            } else {
-                                var335 = true;
-                            }
-                        } else {
-                            var335 = false;
-                        }
-                    } else {
-                        if (cx - 1 >= 0 && cx - 1 < this.wid && doorY >= 0 && doorY < this.hei) {
-                            var184 = this.collisions[cx - 1 + doorY * this.wid] & 1 != 0;
-                        } else {
-                            var184 = true;
-                        }
-                        if (var184) {
-                            var186 = cx - 1;
-                            var188 = doorY - 1;
-                            var203 = var186 >= 0 && var186 < this.wid && doorY - 1 >= 0 && doorY - 1 < this.hei && this.collisions[var186 + var188 * this.wid] & 512 != 0;
-                            var28 = var186 >= 0 && var186 < this.wid && var188 + 1 >= 0 && var188 + 1 < this.hei && this.collisions[var186 + (var188 + 1) * this.wid] & 8 != 0;
-                            if (var203) {
-                                if (this.collisions[var186 + var188 * this.wid] & 1024 != 0) {
-                                    var31 = var186 - 1 >= 0 && var186 - 1 < this.wid && var188 >= 0 && var188 < this.hei && this.collisions[var186 - 1 + var188 * this.wid] & 8 != 0;
-                                } else {
-                                    var31 = var186 + 1 >= 0 && var186 + 1 < this.wid && var188 >= 0 && var188 < this.hei && this.collisions[var186 + 1 + var188 * this.wid] & 8 != 0;
-                                }
-                            } else {
-                                var31 = false;
-                            }
-                            var33 = var203 && (var28 || var31);
-                            var275 = !var33;
-                        } else {
-                            var275 = false;
-                        }
-                        if (!var275) {
-                            var278 = cx - 1;
-                            var298 = !(this.hasColl(var278, doorY + 1));
-                        } else {
-                            var298 = true;
-                        }
-                        if (!var298) {
-                            var304 = cx - 1 + doorY * this.wid;
-                            if (var304 >= this.fastSpots.length) {
-                                var30 = false;
-                            } else {
-                                var35 = this.fastSpots[var304];
-                                var spotK9: Int = 3;
-                                if (var35 != null && (spotK9 > 31 ? var35.high : var35.low) & 1 << spotK9 != 0) { var30 = true; } else { var30 = false; }
-                            }
-                        } else {
-                            var30 = true;
-                        }
-                        if (!var30) {
-                            var335 = cx - 1 >= 0 && cx - 1 < this.wid && doorY >= 0 && doorY < this.hei && this.collisions[cx - 1 + doorY * this.wid] & 512 != 0;
-                        } else {
-                            var335 = true;
-                        }
-                    }
-                } else {
-                    var335 = false;
-                }
-                if (var335) {
-                    newPlatforms.push(this.parsePlatform(cx, doorY));
-                }
+                }else isSpot=true;
+                if(!isSpot) {
+                    var x = cx-1;
+                    connected=(x >= 0 && x < this.wid && doorY >= 0 && doorY < this.hei && this.collisions[x+doorY*this.wid] & 512 != 0);
+                }else connected=true;
+            }else connected=false;
+            if(connected) {
+                newPlatforms.push(this.parsePlatform(cx, doorY));
             }
         }
-        var var342: Int = right + 1;
-        for (cx in left...var342) {
-            var var345: Int;
-            var345 = cy + 1;
-            for (cy in cy...var345) {
-                var platformGrid2: Array<Platform>;
-                platformGrid2 = cast this.platformGrid;
-                var var349: Int;
-                var349 = cx + cy * this.wid;
-                platformGrid2[var349] = null;
+        for(cx in left...(right+1)) {
+            for(y in cy...(cy+1)) {
+                this.platformGrid[cx+y*this.wid]=null;
             }
         }
-        var pf: Platform = null;
-        for (pf_it in oldPlatforms) {
-            pf = pf_it;
+        for(pf in oldPlatforms) {
             this.platforms.remove(pf);
         }
         for (pf in newPlatforms) {
             this.platforms.push(pf);
-            var var374: Int;
-            var374 = pf.left + pf.wid - 1 + 1;
-            for (cx in pf.left...var374) {
-                var platformGrid3: Array<Platform>;
-                platformGrid3 = cast this.platformGrid;
-                var var379: Int;
-                var379 = cx + pf.walkY * this.wid;
-                platformGrid3[var379] = pf;
-                var platformGrid4: Array<Platform>;
-                platformGrid4 = cast this.platformGrid;
-                var var388: Int;
-                var388 = cx + (pf.walkY + 1) * this.wid;
-                platformGrid4[var388] = pf;
+            for(cx in pf.left...(pf.left+pf.wid-1+1)) {
+                this.platformGrid[cx+pf.walkY*this.wid]=pf;this.platformGrid[cx+(pf.walkY+1)*this.wid]=pf;
             }
         }
         this.updateGroundYrs();

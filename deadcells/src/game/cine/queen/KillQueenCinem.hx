@@ -52,14 +52,13 @@ class KillQueenCinem extends KeyframesCinematic {
             var10 = false;
         }
         if (!var10) {
-            var cur2: Int = this.cur;
             var wrap: ((Float, Float, Float) -> Float);
             var sqrt: ((Float) -> Float);
             var sin: ((Float) -> Float);
             var signMod: ((Float, Float) -> Float);
             var sign: ((Float) -> Int);
             var round: ((Float) -> Int);
-            var rnd: ((Float, Float, ?Null<Bool>) -> Float);
+            var rnd: ((Float, Float, ?Bool) -> Float);
             var randRange: ((Float, Float, (Void -> Float)) -> Float);
             var rand: ((Null<Int>, (Void -> Float)) -> Int);
             var rad: ((Float) -> Float);
@@ -70,7 +69,7 @@ class KillQueenCinem extends KeyframesCinematic {
             var lerp: ((Float, Float, Float) -> Float);
             var isNaN: ((Float) -> Bool);
             var isEven: ((Int) -> Bool);
-            var irnd: ((Int, Int, ?Null<Bool>) -> Int);
+            var irnd: ((Int, Int, ?Bool) -> Int);
             var int: ((Int) -> Int);
             var imin: ((Int, Int) -> Int);
             var floor: ((Float) -> Int);
@@ -79,40 +78,14 @@ class KillQueenCinem extends KeyframesCinematic {
             var dist: ((Float, Float) -> Float);
             var deg: ((Float) -> Float);
             var cos: ((Float) -> Float);
-            var var152: Int;
-            var var155: Float;
-            var var161: Int;
-            var var172: Float;
-            var var177: Int;
-            var var181: Float;
-            var var187: Int;
-            var var198: Float;
-            var var203: Int;
-            var var207: Float;
-            var var213: Int;
-            var var222: Float;
-            var var227: Int;
-            var var231: Float;
-            var var237: Int;
-            var frame: Float;
             var clamp: ((Float, Float, Float) -> Float);
             var ceil: ((Float) -> Int);
             var brightnessInt: ((Int, Float) -> Int);
             var atan2: ((Float, Float) -> Float);
             var abs: ((Float) -> Float);
-            var PIHALF: Float;
-            var PI2: Float;
-            var PI: Float;
-            var GRID: Int;
-            var centerX: Float;
-            var centerY: Float;
-            var wid: Float;
-            var hei: Float;
-            var frequency1: Float;
-            var amount: Int;
-            var p: HParticle;
-            switch (cur2) {
-                case 0, 1, 3, 4, 5, 6:
+            switch (this.cur) {
+                case 0:
+                case 1:
                 case 2:
                     wrap = MLib.fwrap;
                     sqrt = Math.sqrt;
@@ -124,6 +97,7 @@ class KillQueenCinem extends KeyframesCinematic {
                     randRange = MLib.frandRange;
                     rand = MLib.rand;
                     rad = MLib.toRad;
+                    var rpPower = Math.pow;
                     mod = MLib.sMod;
                     min = MLib.fmin;
                     max = MLib.fmax;
@@ -140,136 +114,102 @@ class KillQueenCinem extends KeyframesCinematic {
                     dist = MLib.dist2Sq;
                     deg = MLib.toDeg;
                     cos = Math.cos;
-                    if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                        var152 = Process.CUSTOM_STAGE_WIDTH;
-                    } else {
-                        var152 = hxd.Window.getInstance().get_width();
-                    }
-                    var155 = var152 / this.fxSbAdd.scaleX;
+                var rpOwner = this;
+                    var var155: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) / this.fxSbAdd.scaleX;
+                    var var161: Int;
                     if (var155 > 0.0) {
-                        var var159: Int;
-                        var159 = Std.int(var155 + 0.5);
+                        var var159: Int = Std.int(var155 + 0.5);
                         var161 = (var159 < var155 ? var159 + 1 : var159);
                     } else {
                         if (var155 < 0.0) {
-                            var var165: Int;
-                            var165 = Std.int(var155 - 0.5);
+                            var var165: Int = Std.int(var155 - 0.5);
                             var161 = (var165 < var155 ? var165 + 1 : var165);
                         } else {
                             var161 = 0;
                         }
                     }
-                    var172 = var161 / 2.0;
-                    if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                        var177 = Process.CUSTOM_STAGE_HEIGHT;
-                    } else {
-                        var177 = hxd.Window.getInstance().get_height();
-                    }
-                    var181 = var177 / this.fxSbAdd.scaleY;
+                    var var172: Float = var161 / 2.0;
+                    var var181: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) / this.fxSbAdd.scaleY;
+                    var var187: Int;
                     if (var181 > 0.0) {
-                        var var184: Int;
-                        var184 = Std.int(var181 + 0.5);
+                        var var184: Int = Std.int(var181 + 0.5);
                         var187 = (var184 < var181 ? var184 + 1 : var184);
                     } else {
                         if (var181 < 0.0) {
-                            var var191: Int;
-                            var191 = Std.int(var181 - 0.5);
+                            var var191: Int = Std.int(var181 - 0.5);
                             var187 = (var191 < var181 ? var191 + 1 : var191);
                         } else {
                             var187 = 0;
                         }
                     }
-                    var198 = var187 / 2.0;
-                    if (Process.CUSTOM_STAGE_WIDTH > 0) {
-                        var203 = Process.CUSTOM_STAGE_WIDTH;
-                    } else {
-                        var203 = hxd.Window.getInstance().get_width();
-                    }
-                    var207 = var203 / this.fxSbAdd.scaleX;
+                    var var198: Float = var187 / 2.0;
+                    var var207: Float = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) / this.fxSbAdd.scaleX;
+                    var var213: Int;
                     if (var207 > 0.0) {
-                        var var210: Int;
-                        var210 = Std.int(var207 + 0.5);
+                        var var210: Int = Std.int(var207 + 0.5);
                         var213 = (var210 < var207 ? var210 + 1 : var210);
                     } else {
                         if (var207 < 0.0) {
-                            var var217: Int;
-                            var217 = Std.int(var207 - 0.5);
+                            var var217: Int = Std.int(var207 - 0.5);
                             var213 = (var217 < var207 ? var217 + 1 : var217);
                         } else {
                             var213 = 0;
                         }
                     }
-                    var222 = var213;
-                    if (Process.CUSTOM_STAGE_HEIGHT > 0) {
-                        var227 = Process.CUSTOM_STAGE_HEIGHT;
-                    } else {
-                        var227 = hxd.Window.getInstance().get_height();
-                    }
-                    var231 = var227 / this.fxSbAdd.scaleY;
+                    var var222: Float = var213;
+                    var var231: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) / this.fxSbAdd.scaleY;
+                    var var237: Int;
                     if (var231 > 0.0) {
-                        var var234: Int;
-                        var234 = Std.int(var231 + 0.5);
+                        var var234: Int = Std.int(var231 + 0.5);
                         var237 = (var234 < var231 ? var234 + 1 : var234);
                     } else {
                         if (var231 < 0.0) {
-                            var var241: Int;
-                            var241 = Std.int(var231 - 0.5);
+                            var var241: Int = Std.int(var231 - 0.5);
                             var237 = (var241 < var231 ? var241 + 1 : var241);
                         } else {
                             var237 = 0;
                         }
                     }
-                    frame = this.kfs[this.cur].curFrame;
+                    var rpHeight: Float = var237;
+                    var frame: Float = this.kfs[this.cur].curFrame;
                     clamp = MLib.fclamp;
                     ceil = MLib.ceil;
                     brightnessInt = Color.brightnessInt;
                     atan2 = Math.atan2;
                     abs = MLib.fabs;
-                    PIHALF = 1.5707963267948966;
-                    PI2 = 6.283185307179586;
-                    PI = 3.141592653589793;
-                    GRID = 24;
-                    centerX = var172;
-                    centerY = var198;
-                    wid = var222;
-                    hei = var237;
-                    frequency1 = frequency;
-                    amount = ceil(frequency * 100.0);
-                    if (this.fxPool != null && frame >= 35.0 && frame < 101.0) {
-                        var i: Int;
-                        i = 0;
+                    var PIHALF: Float = 1.5707963267948966;
+                    var PI2: Float = 6.283185307179586;
+                    var PI: Float = 3.141592653589793;
+                    var GRID: Int = 24;
+                    var centerX: Float = var172;
+                    var centerY: Float = var198;
+                    var wid: Float = var222;
+                    var hei: Float = rpHeight;
+                    var frequency1: Float = frequency;
+                    var amount: Int = ceil(frequency * 100.0);
+                    var p: HParticle;
+                    if ((this : KillQueenCinem).fxPool != null && frame >= 35.0 && frame < 101.0) {
+                        var i: Int = 0;
                         while (i < amount) {
                             i++;
-                            var var89: pr.Game;
-                            var89 = pr.Game.ME;
-                            var curLevel2: pr.Level;
-                            curLevel2 = var89.curLevel;
-                            var makeFxTile2: tool.FxTileCache.FxTile;
-                            makeFxTile2 = var89.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxDotLarge", 0.0, 0.0, null, null), null);
-                            var var256: Float;
-                            var256 = rnd(0.0, wid, true) / 2.0;
-                            var var261: Float;
-                            var261 = rnd(0.0, hei, true) / 2.0;
-                            p = this.fxPool.alloc(this.fxSbAdd, makeFxTile2, centerX - var256, centerY - var261, false, null, null);
-                            var var269: Float;
-                            var269 = 16777215 >>> 16;
-                            var var274: Float;
-                            var274 = ((4443621 >>> 16) - var269) * 1.0;
-                            var var108: Float;
-                            var108 = var269 + var274;
-                            p.r = Std.int((var269 + var274 > 0.0 ? var108 + 0.5 : (var108 < 0.0 ? var108 - 0.5 : 0.0))) / 255.0;
-                            var var288: Float;
-                            var288 = 16777215 >>> 8 & 255;
-                            var var296: Float;
-                            var296 = var288 + ((4443621 >>> 8 & 255) - var288) * 1.0;
+                            var var89: pr.Game = pr.Game.ME;
+                            var curLevel2: pr.Level = var89.curLevel;
+                            var makeFxTile2: tool.FxTileCache.FxTile = curLevel2.fx.makeFxTile(Assets.fx.getTileRandom("fxDotLarge", (null : Int -> Int), null), null);
+                            var rpX = centerX - rnd(0.0, wid, true) / 2.0;
+                    var rpY = centerY - rnd(0.0, hei, true) / 2.0;
+                    p = rpOwner.fxPool.alloc(rpOwner.fxSbAdd, makeFxTile2, rpX, rpY, (null : { var __alloc: Int; }), null);
+                            var rtChannelWeight213: Float = 1.0;
+                            var var269: Float = (((16777215 : UInt) >>> 16) : UInt);
+                            var var274: Float = ((((4443621 : UInt) >>> 16) : UInt) - var269) * rtChannelWeight213;
+                            var var108: Float = var269 + var274;
+                            p.r = Std.int((var108 > 0.0 ? var108 + 0.5 : (var108 < 0.0 ? var108 - 0.5 : 0.0))) / 255.0;
+                            var var288: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                            var var296: Float = var288 + ((((4443621 : UInt) >>> 8 & 255) : UInt) - var288) * rtChannelWeight213;
                             p.g = Std.int((var296 > 0.0 ? var296 + 0.5 : (var296 < 0.0 ? var296 - 0.5 : 0.0))) / 255.0;
-                            var var308: Float;
-                            var308 = 16777215 & 255;
-                            var var313: Float;
-                            var313 = ((4443621 & 255) - var308) * 1.0;
-                            var var314: Float;
-                            var314 = var308 + var313;
-                            p.b = Std.int((var308 + var313 > 0.0 ? var314 + 0.5 : (var314 < 0.0 ? var314 - 0.5 : 0.0))) / 255.0;
+                            var var308: Float = (((16777215 : UInt) & 255) : UInt);
+                            var var313: Float = ((((4443621 : UInt) & 255) : UInt) - var308) * rtChannelWeight213;
+                            var var314: Float = var308 + var313;
+                            p.b = Std.int((var314 > 0.0 ? var314 + 0.5 : (var314 < 0.0 ? var314 - 0.5 : 0.0))) / 255.0;
                             p.scaleMul = rnd(0.98, 0.99);
                             p.setFadeS(rnd(0.98, 1.02), 0.0, 1.0);
                             p.dx = rnd(0.0, 0.5, true);
@@ -277,16 +217,11 @@ class KillQueenCinem extends KeyframesCinematic {
                             p.gx = rnd(0.0, 0.02);
                             p.frictX = 0.97;
                             p.frictY = 0.999;
-                            var var350: Float;
-                            var350 = rnd(0.0, frequency1);
-                            var pFps: Int;
-                            pFps = p.fps;
-                            var pFps2: Float;
-                            pFps2 = p.fps;
-                            var var353: Float;
-                            var353 = var350 * pFps2;
-                            var var355: Float;
-                            var355 = (var350 * pFps2 < 0.0 ? 0.0 : var353);
+                            var var350: Float = rnd(0.0, frequency1);
+                            var pFps: Int = p.fps;
+                            var pFps2: Float = pFps;
+                            var var353: Float = var350 * pFps2;
+                            var var355: Float = (var353 < 0.0 ? 0.0 : var353);
                             p.visible = !p.killed && var355 <= 0.0;
                             p.delayF = var355;
                             p.set_lifeS(rnd(0.2, 0.6));
@@ -294,13 +229,10 @@ class KillQueenCinem extends KeyframesCinematic {
                     }
                     if (this.kfs[this.cur].curFrame > 100.0) {
                         if (this.kfs[this.cur].curFrame < 105.0) {
-                            var fxPool2: ParticlePool;
-                            fxPool2 = this.fxPool;
-                            var busyList_DontKillEarly2: HParticleList;
-                            busyList_DontKillEarly2 = fxPool2.busyList_DontKillEarly;
+                            var fxPool2: ParticlePool = this.fxPool;
+                            var busyList_DontKillEarly2: HParticleList = fxPool2.busyList_DontKillEarly;
                             while (!busyList_DontKillEarly2.isEmpty()) {
-                                var p2: HParticle;
-                                p2 = busyList_DontKillEarly2.first().p;
+                                var p2: HParticle = busyList_DontKillEarly2.first().p;
                                 if (p2.onKill != null) {
                                     p2.onKill();
                                 }
@@ -308,11 +240,9 @@ class KillQueenCinem extends KeyframesCinematic {
                                 p2.visible = false;
                                 fxPool2.free(p2);
                             }
-                            var busyList_Killable2: HParticleList;
-                            busyList_Killable2 = fxPool2.busyList_Killable;
+                            var busyList_Killable2: HParticleList = fxPool2.busyList_Killable;
                             while (!busyList_Killable2.isEmpty()) {
-                                var p3: HParticle;
-                                p3 = busyList_Killable2.first().p;
+                                var p3: HParticle = busyList_Killable2.first().p;
                                 if (p3.onKill != null) {
                                     p3.onKill();
                                 }
@@ -322,6 +252,10 @@ class KillQueenCinem extends KeyframesCinematic {
                             }
                         }
                     }
+                case 3:
+                case 4:
+                case 5:
+                case 6:
             }
         }
     }

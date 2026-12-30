@@ -859,7 +859,6 @@ class CeilTurret extends en.active.Turret {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_ceillingturret_deploy.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
         var e: HSprite;
-        var e: HSprite;
         for (e_it in this.balloons) {
             e = e_it;
             if (e != null && e.parent != null) {
@@ -869,62 +868,54 @@ class CeilTurret extends en.active.Turret {
         this.balloons = ([] : Array<HSprite>);
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var marks: haxe.ds.IntMap<Dynamic> = new haxe.ds.IntMap<Dynamic>();
-        Bresenham.iterateDisc(this.cx, this.cy, 4, (__lam0: Int, __lam1: Int) -> __anon_21598(__ClosureCtx_8264.Ctx(pts, marks, this), __lam0, __lam1));
-        var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pts : Array<Dynamic>));
-        var dhElementsCount: Int = dh.elementsCount;
-        for (var130 in 0...dhElementsCount) {
-            if (!dh.all[var130].out) {
-                var item2: tool.CPoint;
-                item2 = dh.all[var130].item;
-                var var142: Float;
-                var142 = this.cx + this.xr;
-                var var149: Float;
-                var149 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                var var152: Float;
-                var152 = item2.cx + 0.5;
-                var var154: Float;
-                var154 = item2.cy + 0.5;
-                var var157: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var157 = dh.all[var130];
-                var157.score += (Math.sqrt((var142 - var152) * (var142 - var152) + (var149 - var154) * (var149 - var154)) <= 2.0 ? -3.0 : 0.0);
+        Bresenham.iterateDisc(this.cx, this.cy, 4, function(__lam0: Int, __lam1: Int): Void {
+            var var4: LevelMap = (this._level == null ? null : this._level.map);
+            var var38: Bool;
+            if (var4.hasColl(__lam0, __lam1)) {
+                var map2: LevelMap = this._level == null ? null : this._level.map;
+                var coordId2: Int = Const.coordId(__lam0, __lam1);
+                var38 = !marks.exists(coordId2);
+            } else {
+                var38 = false;
             }
-        }
-        var dhElementsCount2: Int = dh.elementsCount;
-        for (var171 in 0...dhElementsCount2) {
-            if (!dh.all[var171].out) {
-                var item3: tool.CPoint;
-                item3 = dh.all[var171].item;
-                var var187: Float;
-                var187 = this.cx + this.xr;
-                var var194: Float;
-                var194 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                var var197: Float;
-                var197 = item3.cx + 0.5;
-                var var200: Float;
-                var200 = item3.cy + 0.5;
-                var var203: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var203 = dh.all[var171];
-                var203.score += -Math.sqrt((var187 - var197) * (var187 - var197) + (var194 - var200) * (var194 - var200));
+            if (var38) {
+                var map3: LevelMap = this._level == null ? null : this._level.map;
+                var coordId3: Int = Const.coordId(__lam0, __lam1);
+                marks.set(coordId3, true);
+                pts.push(new tool.CPoint(__lam0, __lam1));
             }
-        }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var219 in 0...dhElementsCount3) {
-            if (!dh.all[var219].out) {
-                var var228: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var228 = dh.all[var219];
-                var228.score += ((dh.all[var219].item : tool.CPoint).cy < this.cy ? 0.5 : 0.0);
-            }
-        }
-        var i: Int = 0;
-        while (i < 5) {
-            i++;
+        });
+        var dh: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast pts : Array<tool.CPoint>));
+        dh.score(function(element1) {
+            var var142: Float;
+            var142 = this.cx + this.xr;
+            var var149: Float;
+            var149 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+            var var152: Float;
+            var152 = element1.cx + 0.5;
+            var var154: Float;
+            var154 = element1.cy + 0.5;
+            return Math.sqrt((var142 - var152) * (var142 - var152) + (var149 - var154) * (var149 - var154)) <= 2.0 ? -3.0 : 0.0;
+        });
+        dh.score(function(element2) {
+            var var187: Float;
+            var187 = this.cx + this.xr;
+            var var194: Float;
+            var194 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+            var var197: Float;
+            var197 = element2.cx + 0.5;
+            var var200: Float;
+            var200 = element2.cy + 0.5;
+            return -Math.sqrt((var187 - var197) * (var187 - var197) + (var194 - var200) * (var194 - var200));
+        });
+        dh.score(function(element3) return element3.cy < this.cy ? 0.5 : 0.0);
+        for (i in 0...5) {
             var pt: tool.CPoint;
             pt = dh.getBest();
             if (pt != null) {
                 var tx: Float = (pt.cx + 0.5) * 24.0 + Math.random() * 12.0 * (Std.random(2) * 2 - 1);
                 var ty: Float = (pt.cy + 0.5) * 24.0 + Math.random() * 12.0 * (Std.random(2) * 2 - 1);
-                var var38: Int = dh.elementsCount;
-                for (var274 in 0...var38) {
+                for (var274 in 0...dh.elementsCount) {
                     if (!dh.all[var274].out) {
                         if (dh.all[var274].item == pt) {
                             dh.all[var274].out = true;
@@ -932,27 +923,29 @@ class CeilTurret extends en.active.Turret {
                     }
                 }
                 var assetsGameElements: SpriteLib = Assets.gameElements;
-                if (0 < 0 || !assetsGameElements.groups.exists("ceilTurretLink") || (assetsGameElements.groups.get("ceilTurretLink") : LibGroup).frames.length <= 0) {
+                var rpRandom: Int->Int = null;
+                var rpParent: h2d.Object<Dynamic> = null;
+                var rpFrame = 0;
+                if (rpFrame < 0 || !assetsGameElements.groups.exists("ceilTurretLink") || (assetsGameElements.groups.get("ceilTurretLink") : LibGroup).frames.length <= rpFrame) {
                     throw "Unknown group " + "ceilTurretLink";
                 }
-                var var58: ((Int) -> Int) = (null == null ? Std.random : null);
-                var38 = (assetsGameElements.groups.get("ceilTurretLink") : LibGroup).frames.length;
-                var38 = var58(var38);
-                var var59: Null<Int> = var38;
+                var var58: ((Int) -> Int) = (rpRandom == null ? Std.random : rpRandom);
+                var var59: Null<Int> = var58((assetsGameElements.groups.get("ceilTurretLink") : LibGroup).frames.length);
+                var rpSmooth: Null<Bool> = null;
                 if (var59 == null) {
                     var59 = 0;
                 }
                 e = new HSprite(assetsGameElements, "ceilTurretLink", var59);
-                if (null != null) {
-                    null.addChild(e);
+                if (rpParent != null) {
+                    rpParent.addChild(e);
                 }
                 var ePivot: SpritePivot = e.pivot;
                 ePivot.centerFactorX = 0.0;
                 ePivot.centerFactorY = 0.0;
                 ePivot.usingFactor = true;
                 ePivot.isUndefined = false;
-                if (null != null) {
-                    e.smooth = null;
+                if (rpSmooth != null) {
+                    e.smooth = rpSmooth;
                 }
                 this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);
                 var ePivot2: SpritePivot = e.pivot;
@@ -987,11 +980,13 @@ class CeilTurret extends en.active.Turret {
                     var realHei2: Float;
                     realHei2 = eFrameData.realHei;
                     var70 = new h2d.col.IPoint();
-                    if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
+                    var rpPivot = e.pivot;
+                    if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
                         var70.x = -Std.int(e.pivot.coordX + realX2);
                         var70.y = -Std.int(e.pivot.coordY + realY2);
                     } else {
-                        if (!e.pivot.isUndefined && e.pivot.usingFactor) {
+                        var rpPivot2 = e.pivot;
+                        if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
                             var70.x = -Std.int(realWid2 * e.pivot.centerFactorX + realX2);
                             var70.y = -Std.int(realHei2 * e.pivot.centerFactorY + realY2);
                         }
@@ -1002,11 +997,13 @@ class CeilTurret extends en.active.Turret {
                     var rawTileHeight: Float;
                     rawTileHeight = e.rawTile.height;
                     var70 = new h2d.col.IPoint();
-                    if (!e.pivot.isUndefined && !e.pivot.usingFactor) {
+                    var rpPivot3 = e.pivot;
+                    if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
                         var70.x = -Std.int(e.pivot.coordX);
                         var70.y = -Std.int(e.pivot.coordY);
                     } else {
-                        if (!e.pivot.isUndefined && e.pivot.usingFactor) {
+                        var rpPivot4 = e.pivot;
+                        if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
                             var70.x = -Std.int(rawTileWidth * e.pivot.centerFactorX);
                             var70.y = -Std.int(rawTileHeight * e.pivot.centerFactorY);
                         }

@@ -206,7 +206,7 @@ class Stomper extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var count: Array<Int> = [0];
+        var count: Int = 0;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = function(): Bool {
@@ -221,77 +221,63 @@ class Stomper extends en.Mob {
         var var51: LevelMap;
         var var53: Int;
         var var54: Int;
-        if (this._level != null) {
-            if (this._level == null) {
-                var2 = null;
-            } else {
-                var2 = this._level.map;
-            }
-            if (var2 != null) {
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                arg0Cx = this.cx;
-                var28 = this.cy + 1;
-                if (var26.hasColl(arg0Cx, var28)) {
-                    arg0Yr = this.yr;
-                    if (this._level == null) {
-                        var8 = null;
-                    } else {
-                        var8 = this._level.map;
-                    }
-                    groundYr = var8.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (arg0Yr >= groundYr && this.dy == 0.0) {
-                        var18 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var51 = null;
-                            } else {
-                                var51 = this._level.map;
-                            }
-                            var53 = this.cx;
-                            var54 = this.cy;
-                            var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                        } else {
-                            var18 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var51 = null;
-                        } else {
-                            var51 = this._level.map;
-                        }
-                        var53 = this.cx;
-                        var54 = this.cy;
-                        var18 = var53 >= 0 && var53 < var51.wid && var54 >= 0 && var54 < var51.hei && var51.collisions[var53 + var54 * var51.wid] & 512 != 0;
-                    } else {
-                        var18 = false;
-                    }
-                }
-            } else {
-                var18 = false;
-            }
-        } else {
-            var18 = false;
-        }
+        var18 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (var18) {
             return !this.cd.fastCheck.exists(1226833920);
         }
         return false;
     };
         atk.addFrontRect(inf.radius, 4.0, null, null, null);
-        atk.dynOnChargeStart = function(): Void { __anon_28809(__ClosureCtx_14200.Ctx(count, inf, atk, this)); };
+        atk.dynOnChargeStart = function(): Void {
+            if (atk.data == null) {
+                count = cast(inf.props.count, Int);
+            } else {
+                var var11: en.mob.Stomper = this;
+                var var52: Int = (var11.dir * -1 >= 0 ? 1 : -1);
+                if (var11.onDirChange != null && var11.dir != var52) {
+                    var11.onDirChange(var52);
+                }
+                var11.dir = var52;
+            }
+            var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
+            if (!loop2.destroyed && loop2.stack.length > 0) {
+                loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
+            }
+            atk.playChargeSfx(null, null);
+            var tcx: Int = this.getStompTcx(cast(inf.props.distance, Float));
+            var var29: LevelMap = (this._level == null ? null : this._level.map);
+            var y: Int = var29.getGroundY(this.cx, this.cy);
+            var d: Float = inf.charge;
+            var propsMove: Float = cast(inf.props.move, Float);
+            var var92: Int = this.cx + this.dir * Std.int(propsMove) - tcx;
+            var dist: Int = (var92 < 0 ? -var92 : var92);
+            for (dx in 0...dist) {
+                var var95: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                var95 = inf;
+                var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                props2 = var95.props;
+                var propsMove2: Float;
+                propsMove2 = cast(props2.move, Float);
+                var var98: en.mob.Stomper;
+                var98 = this;
+                var var99: pr.Level;
+                var99 = var98._level;
+                var fx2: Fx;
+                fx2 = var98._level.fx;
+                var var103: Int;
+                var103 = this.cx + this.dir * Std.int(propsMove2);
+                var var104: en.mob.Stomper;
+                var104 = this;
+                var dir2: Int;
+                dir2 = var104.dir;
+                fx2.groundAreaAnnounce((var103 + dx * dir2 + 0.5) * 24.0, (y + 1) * 24, 8445153, dx / (dist - 1), inf.charge);
+            }
+        };
         atk.dynOnAttackAnim = () -> {
         var var66: Float;
         var var72: Float;
         var var75: Int;
         var pf: Platform;
-        var var83: Float;
         var play2: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
@@ -312,7 +298,7 @@ class Stomper extends en.Mob {
                     pf = this.get_pf();
                     var75 = pf.left + pf.wid - 1 + 1;
                 }
-                var83 = var72 - var75;
+                var var83: Float = var72 - var75;
                 var66 = (var83 < 0.0 ? -var83 : var83);
             }
             if (var63 < var66) {
@@ -321,7 +307,26 @@ class Stomper extends en.Mob {
         }
         return;
     };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28811(__ClosureCtx_14200.Ctx(count, inf, atk, this), __lam0); };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+            this._level.viewport.shakeS(0.2, 0.5, 1.0);
+            var stomp2: tool.CPoint = this.stomp;
+            var propsMove: Float = cast(inf.props.move, Float);
+            var var32: Int = this.cx + this.dir * Std.int(propsMove);
+            var var16: LevelMap = (this._level == null ? null : this._level.map);
+            var groundY: Int = var16.getGroundY(this.cx, this.cy);
+            stomp2.cx = var32;
+            stomp2.cy = groundY;
+            this.stompTcx = this.getStompTcx(cast(inf.props.distance, Float));
+            if (--count > 0) {
+                atk.resetCoolDown();
+                var oldSkill: OldSkill = this.getOldSkill("cc");
+                if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                    throw "Not a OldMobSkill: " + "cc";
+                }
+                var var60: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+                this.queueAttack(var60, false, 1);
+            }
+        };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jump");
         this.jumpInf = inf1;
         var s: OldSkill = super.createOldSkill(inf1.id, null);

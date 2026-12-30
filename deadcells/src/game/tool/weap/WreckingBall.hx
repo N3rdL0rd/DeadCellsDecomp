@@ -37,103 +37,76 @@ class WreckingBall extends tool.Cooldown.Weapon {
     }
 
     public override function initSkill(idx: Int, chainInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }, s: tool.Weapon.WeaponSkill): Void {
-        var impactBehindArea: tool.Area = cast null;
-        var var22: (Void -> Void);
-        var var94: (Void -> Void);
-        var var103: Float;
         super.initSkill(idx, chainInf, s);
-        switch (idx) {
-            case 1:
-                var areaShape: Int = chainInf.area.shape;
+        if (idx == 1) {
+            var impactBehindArea: tool.Area;
+                var areaShape: SwitchCases.ScarfBlendModeCase = chainInf.area.shape;
                 switch (areaShape) {
-                    case 0:
+                case Case0:
                         impactBehindArea = new tool.Area(0.5 * chainInf.area.width * 24.0, null);
-                    case 1:
+                case Case1:
                         impactBehindArea = new tool.Area(chainInf.area.width * 24.0, chainInf.area.height * 24.0);
                 }
                 impactBehindArea.setRelativePos(this.owner, impactBehindArea.widPx * -0.5 - chainInf.area.offsetCaseX * 24.0, chainInf.area.offsetCaseY * 24.0);
-                var firstImpactDone: Array<Dynamic> = [false];
-                var var20: (Void -> Int) = () -> {
-        var var1: Array<Dynamic> = firstImpactDone;
-        var1[0] = false;
-        this.enemiesKilledInOneSwing = 0;
-        return 0;
-    };
-                var22 = var20;
-                s.dynOnChargeStart = var22;
-                s.dynOnCharging = function(__lam0: Float): Void { __anon_36301(__ClosureCtx_23283.Ctx(chainInf, s, impactBehindArea, firstImpactDone, this), __lam0); };
-            case 3:
+                var firstImpactDone: Bool = false;
+            s.dynOnChargeStart = (function():Int {
+        firstImpactDone = false;
+                return this.enemiesKilledInOneSwing = 0;
+            } : Void -> Int);
+                s.dynOnCharging = function(__lam0: Float): Void {
+                    var var6: Bool = firstImpactDone;
+                    var var12: Bool;
+                    if (!var6) {
+                        var var28: Float = s.chargeMaxF - s.chargeF;
+                        var chargeMaxF2: Float = s.chargeMaxF;
+                var var13 = (var28 < 0.0 ? 0.0 : chargeMaxF2 < var28 ? chargeMaxF2 : var28);
+                        var12 = var13 >= cast(chainInf.props.fullCharge, Float) * 2.0;
+                    } else {
+                        var12 = false;
+                    }
+                    if (var12) {
+                        var owner2: en.Hero = this.owner;
+                        var e: tool.Team.TeamIterator;
+                        if (owner2._team == null) {
+                            e = null;
+                        } else {
+                            var var33: tool.Team = owner2._team;
+                            e = var33.opponentsIterator.reset(var33);
+                        }
+                        while (e.hasNext()) {
+                            var e1: Entity = e.next();
+                            if (this.canHit(e1, impactBehindArea)) {
+                                this.hitFromWeapon(e1);
+                            }
+                        }
+                        firstImpactDone = true;
+                    }
+                };
+        } else if (idx == 3) {
                 var startCoords: Array<tool.FPoint> = ([] : Array<tool.FPoint>);
-                var startDx: Array<Float> = [0.0];
-                var startDy: Array<Float> = [0.0];
+                var startDx: Float = 0.0;
+                var startDy: Float = 0.0;
                 var lastCoords: Array<tool.FPoint> = ([] : Array<tool.FPoint>);
                 var bullet: Array<en.bu.WreckingBallHero> = ([] : Array<en.bu.WreckingBallHero>);
-                var var93: (Void -> Int) = () -> {
-        var onWorldAmmo3: en.bu.WreckingBallHeroAmmo;
-        var onWorldAmmo2: en.bu.WreckingBallHeroAmmo;
-        var var69: Array<Dynamic>;
-        var fPoint2: tool.FPoint;
-        var var93: Entity;
-        var var95: Entity;
-        var var21: Entity;
-        var var97: Array<Dynamic>;
-        var var99: tool.FPoint;
-        var var23: Array<Float>;
-        var var124: Array<Float>;
-        var var231: Int;
+            s.dynOnChargeStart = (function():Int {
         var owner2: en.Hero = this.owner;
         var owner3: en.Hero = this.owner;
-        var areaShape: Array<tool.FPoint> = startCoords;
-        var fPoint: tool.FPoint = new tool.FPoint((owner2.cx + owner2.xr) * 24.0 + this.owner.dir * 3, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5);
-        areaShape[0] = fPoint;
-        if (this.onWorldAmmo != null) {
-            var onWorldAmmoDestroyed: Bool = this.onWorldAmmo.destroyed;
-            if (!onWorldAmmoDestroyed) {
-                onWorldAmmo3 = this.onWorldAmmo;
-                onWorldAmmo2 = this.onWorldAmmo;
-                var69 = startCoords;
-                fPoint2 = new tool.FPoint((onWorldAmmo3.cx + onWorldAmmo3.xr) * 24.0, (onWorldAmmo2.cy + onWorldAmmo2.yr) * 24.0 - onWorldAmmo2.hei * 0.5);
-                var69[0] = fPoint2;
+                startCoords[0] = new tool.FPoint((owner2.cx + owner2.xr) * 24.0 + this.owner.dir * 3, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5);
+                if (this.onWorldAmmo != null && !this.onWorldAmmo.destroyed) {
+                var onWorldAmmo3: en.bu.WreckingBallHeroAmmo = this.onWorldAmmo;
+                var onWorldAmmo2: en.bu.WreckingBallHeroAmmo = this.onWorldAmmo;
+                startCoords[0] = new tool.FPoint((onWorldAmmo3.cx + onWorldAmmo3.xr) * 24.0, (onWorldAmmo2.cy + onWorldAmmo2.yr) * 24.0 - onWorldAmmo2.hei * 0.5);
                 this.onWorldAmmo.destroy();
-            } else {
-                if (this.chainedEntity != null) {
-                    var93 = this.chainedEntity;
-                    if (!var93.destroyed) {
-                        var95 = this.chainedEntity;
-                        var21 = this.chainedEntity;
-                        var97 = startCoords;
-                        var99 = new tool.FPoint((var95.cx + var95.xr) * 24.0, (var21.cy + var21.yr) * 24.0 - var21.hei * 0.5);
-                        var97[0] = var99;
-                        var23 = startDx;
-                        var23[0] = this.chainedEntity.dx;
-                        var124 = startDy;
-                        var124[0] = this.chainedEntity.dy;
-                        this.chainedEntity.destroy();
-                        this.chainedEntity = null;
-                    }
-                }
-            }
-        } else {
-            if (this.chainedEntity != null) {
-                var93 = this.chainedEntity;
-                if (!var93.destroyed) {
-                    var95 = this.chainedEntity;
-                    var21 = this.chainedEntity;
-                    var97 = startCoords;
-                    var99 = new tool.FPoint((var95.cx + var95.xr) * 24.0, (var21.cy + var21.yr) * 24.0 - var21.hei * 0.5);
-                    var97[0] = var99;
-                    var23 = startDx;
-                    var23[0] = this.chainedEntity.dx;
-                    var124 = startDy;
-                    var124[0] = this.chainedEntity.dy;
+                } else if (this.chainedEntity != null && !this.chainedEntity.destroyed) {
+                    var var95 = this.chainedEntity;
+                    var var21 = this.chainedEntity;
+                startCoords[0] = new tool.FPoint((var95.cx + var95.xr) * 24.0, (var21.cy + var21.yr) * 24.0 - var21.hei * 0.5);
+                    startDx = this.chainedEntity.dx;
+                    startDy = this.chainedEntity.dy;
                     this.chainedEntity.destroy();
                     this.chainedEntity = null;
                 }
-            }
-        }
-        var var137: Array<tool.FPoint> = lastCoords;
-        var fPoint3: tool.FPoint = new tool.FPoint(startCoords[0].x, startCoords[0].y);
-        var137[0] = fPoint3;
+                lastCoords[0] = new tool.FPoint(startCoords[0].x, startCoords[0].y);
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         atk.addTag(7);
         atk.setTag(2, chainInf.canCrit);
@@ -149,11 +122,12 @@ class WreckingBall extends tool.Cooldown.Weapon {
         var owner5: en.Hero = this.owner;
         var owner4: en.Hero = this.owner;
         var var228: en.bu.WreckingBallHero = bullet[0];
+        var var231: Int;
         if (var228 == null) {
             var231 = owner4.dir;
         } else {
-            var var235: Float = owner4.cx + owner4.xr;
-            var231 = ((bullet[0].cx + bullet[0].xr) * 24.0 < var235 * 24.0 ? -1 : 1);
+            var var235: Float = (owner4.cx + owner4.xr) * 24.0;
+            var231 = ((bullet[0].cx + bullet[0].xr) * 24.0 < var235 ? -1 : 1);
         }
         var var257: Int = (var231 >= 0 ? 1 : -1);
         if (owner5.onDirChange != null && owner5.dir != var257) {
@@ -161,10 +135,37 @@ class WreckingBall extends tool.Cooldown.Weapon {
         }
         owner5.dir = var257;
         return var257;
-    };
-                var94 = var93;
-                s.dynOnChargeStart = var94;
-                s.dynOnCharging = function(__lam0: Float): Void { __anon_36303(__ClosureCtx_23287.Ctx(this, startCoords, lastCoords, bullet), __lam0); };
+            } : Void -> Int);
+                s.dynOnCharging = function(__lam0: Float): Void {
+                    var owner2: en.Hero = this.owner;
+                    var owner3: en.Hero = this.owner;
+                    var var9: en.bu.WreckingBallHero = bullet[0];
+                    var var23: Int;
+                    if (var9 == null) {
+                        var23 = owner3.dir;
+                    } else {
+                        var var25: Float = (owner3.cx + owner3.xr) * 24.0;
+                        var23 = ((bullet[0].cx + bullet[0].xr) * 24.0 < var25 ? -1 : 1);
+                    }
+                    var var46: Int = (var23 >= 0 ? 1 : -1);
+                    if (owner2.onDirChange != null && owner2.dir != var46) {
+                        owner2.onDirChange(var46);
+                    }
+                    owner2.dir = var46;
+                    var var76: Float = (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5;
+                    lastCoords[0].x = (bullet[0].cx + bullet[0].xr) * 24.0;
+                    lastCoords[0].y = var76;
+                    if (__lam0 > 0.5) {
+                var ratio = (__lam0 - 0.5) * 2.0; ratio *= ratio;
+                        var x2: Float = startCoords[0].x;
+                        var owner4: en.Hero = this.owner;
+                        var newX: Float = x2 + ((owner4.cx + owner4.xr) * 24.0 - x2) * ratio;
+                        var y2: Float = startCoords[0].y;
+                        var owner5: en.Hero = this.owner;
+                        var newY: Float = y2 + ((owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5 - y2) * ratio;
+                        bullet[0].setPosFluid(newX, newY);
+                    }
+                };
                 s.dynOnChargeComplete = () -> {
         var fPoint: tool.FPoint = new tool.FPoint((bullet[0].cx + bullet[0].xr) * 24.0 - startCoords[0].x, (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5 - startCoords[0].y);
         fPoint.normalize();
@@ -195,12 +196,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
         }
         if (this.item.hasAffix("SpeedBall")) {
             var affixInf: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; } = Data.affix.byId.get("SpeedBall");
-            if (idx == 3) {
-                var103 = cast(affixInf.props.duration2, Float);
-            } else {
-                var103 = cast(affixInf.props.duration, Float);
-            }
-            s.lockControlsAfterUseS = var103;
+            s.lockControlsAfterUseS = (idx == 3 ? cast(affixInf.props.duration2, Float) : cast(affixInf.props.duration, Float));
         }
     }
 

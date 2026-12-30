@@ -1054,6 +1054,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public override function onDie(): Void {
+        var rtSelf = this;
         if (this.inThirdBossFight) {
             this.manager.onAmazonDeath();
         }
@@ -1065,8 +1066,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 return;
             }
             var hero: en.Hero = this._level.game.hero;
-            var var22: User = (this._level == null ? null : this._level.game.user);
-            var lootGen: level.LootGen = new level.LootGen(var22, [this._level.map], this._level.map.seed, new tool.TierDistribution(), hero, false, true);
+            var lootGen: level.LootGen = new level.LootGen((this._level == null ? null : this._level.game.user), [this._level.map], this._level.map.seed, new tool.TierDistribution(), hero, false, true);
             lootGen.rseed = new Rand(lootGen.baseSeed + 667);
             lootGen.initPools();
             var item: tool.InventItem = tool.InventItem.fromItem("GreedGem", null);
@@ -1131,16 +1131,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     if (item == null) {
                         continue;
                     }
-                    var var211: Null<Int>;
-                    var211 = Std.int(cast 1);
-                    var var56: Room;
-                    if (this._level == null) {
-                        var56 = null;
-                    } else {
-                        var var215: LevelMap = (this._level == null ? null : this._level.map);
-                        var56 = var215.getRoomAt(this.cx, this.cy);
-                    }
-                    lootGen.finalizeItem(item, var211, var56, ["boss"]);
+                    lootGen.finalizeItem(item, Std.int(cast 1), (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)), ["boss"]);
                     var var226: User = (this._level == null ? null : this._level.game.user);
                     var var231: Int;
                     var231 = var226.itemMeta.f_getMaxUpgradeLevel() + 1;
@@ -1164,11 +1155,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 var all: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>;
                 all = ([] : Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>);
                 for (var59 in this._infos.blueprints) {
-                    var var265: User = (this._level == null ? null : this._level.game.user);
+                    var var265: User = (rtSelf._level == null ? null : rtSelf._level.game.user);
                     var hasUnlockedItem2: Bool;
                     hasUnlockedItem2 = var265.itemMeta.hasUnlockedItem(var59.item);
                     if (!hasUnlockedItem2) {
-                        var var272: User = (this._level == null ? null : this._level.game.user);
+                        var var272: User = (rtSelf._level == null ? null : rtSelf._level.game.user);
                         if (!var272.itemMeta.hasRevealedItem(var59.item)) {
                             all.push(var59);
                         }
@@ -1263,7 +1254,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             this._level.game.bossRush.onBossDeath(this);
         }
         if (this.loots != null) {
-            (cast (ArrayStd.shuffle((cast this.loots : Array<Dynamic>), null)));
+            var rtLoot: Array<LootType> = cast ArrayStd.shuffle(this.loots, null);
         }
         super.onDie();
     }

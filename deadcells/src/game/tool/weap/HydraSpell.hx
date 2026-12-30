@@ -66,14 +66,14 @@ class HydraSpell extends tool.Cooldown.Weapon {
         b.init();
         if (super.get_cycle() == 6) {
             b.spr.get_anim().play("shamanicIncenseProjectileEnd", null, null).loop(null);
-            b.doExtraTail = () -> __anon_36196(__ClosureCtx_22903.Ctx(this.doTail, b));
+            b.doExtraTail = this.doTail.bind(b, 2.0, 13369344);
         } else {
             if (super.get_curSkillInf().canCrit) {
                 b.spr.get_anim().play("shamanicIncenseProjectileCrit", null, null).loop(null);
-                b.doExtraTail = () -> __anon_36197(__ClosureCtx_22903.Ctx(this.doTail, b));
+                b.doExtraTail = this.doTail.bind(b, 1.3);
             } else {
                 b.spr.get_anim().play("shamanicIncenseProjectile", null, null).loop(null);
-                b.doExtraTail = () -> __anon_36198(__ClosureCtx_22903.Ctx(this.doTail, b));
+                b.doExtraTail = this.doTail.bind(b, 1.0);
             }
         }
         b.shootFromWeapon(this);
@@ -106,6 +106,7 @@ class HydraSpell extends tool.Cooldown.Weapon {
         var propsHitFx: String = super.get_curSkillInf().props.hitFx;
         var var146: Null<Int> = 1;
         var var148: Null<Bool> = this.isLastCycle();
+        var rtSmooth: Null<Bool> = null;
         var ownerSpr: h2d.Object<Dynamic> = this.owner.spr;
         if (var148 == null) {
             var148 = false;
@@ -113,7 +114,7 @@ class HydraSpell extends tool.Cooldown.Weapon {
         if (var146 == null) {
             var146 = 99999;
         }
-        var hSprite: HSprite = new HSprite(assetsFxWeapon, propsHitFx);
+        var hSprite: HSprite = new HSprite(assetsFxWeapon, propsHitFx, 0);
         if (ownerSpr != null) {
             ownerSpr.addChild(hSprite);
         }
@@ -122,8 +123,8 @@ class HydraSpell extends tool.Cooldown.Weapon {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rtSmooth != null) {
+            hSprite.smooth = rtSmooth;
         }
         hSprite.get_anim().play(propsHitFx, var146, null);
         if (cast(var148, Bool)) {

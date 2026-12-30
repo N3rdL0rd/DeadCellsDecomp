@@ -204,61 +204,60 @@ class EtheralDoor extends en.inter.Door {
         Boot.ME.slowMo(0.2, 0.75, true, null);
     }
 
-    public override function bumpOutOfTheDoor(all: Array<Entity>): Void {
+    @:overload(function<T:Entity>(all: Array<T>): Void {}) public override function bumpOutOfTheDoor(all: Array<Entity>): Void {
         var chei: Int = Std.int(this.hei / 24.0);
-        for (e in (cast all : Array<Entity>)) {
-            if (e.cx == this.cx && e.cy >= this.cy - chei && this.cy >= e.cy) {
-                if (Std.is(e, en.mob.Boss)) {
-                    var var34: Int;
+        for (e in all) {
+            if (e.cx != this.cx || e.cy < this.cy - chei || this.cy < e.cy) {
+                continue;
+            }
+            if (Std.is(e, en.mob.Boss)) {
+                var var34: Int;
+                if (e == null) {
+                    var34 = this.dir;
+                } else {
+                    var34 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                }
+                this.lastHitDir = -var34;
+                this.onDie();
+                return;
+            }
+            var var17: LevelMap;
+            if (this._level == null) {
+                var17 = null;
+            } else {
+                var17 = this._level.map;
+            }
+            var var49: Int;
+            var49 = e.cx + e.dir;
+            var eCy: Int;
+            eCy = e.cy;
+            if (!(var17.hasColl(var49, eCy))) {
+                e.cx += e.dir;
+                e.xr = (e.dir == 1 ? 0.1 : 0.9);
+            } else {
+                var var20: LevelMap;
+                if (this._level == null) {
+                    var20 = null;
+                } else {
+                    var20 = this._level.map;
+                }
+                var var73: Int;
+                var73 = (e.cx : Int) - (e.dir : Int);
+                var eCy2: Int;
+                eCy2 = e.cy;
+                if (!(var20.hasColl(var73, eCy2))) {
+                    e.cx -= e.dir;
+                    e.xr = (e.dir == 1 ? 0.9 : 0.1);
+                } else {
+                    var var96: Int;
                     if (e == null) {
-                        var34 = this.dir;
+                        var96 = this.dir;
                     } else {
-                        var34 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                        var96 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                     }
-                    this.lastHitDir = -var34;
+                    this.lastHitDir = -var96;
                     this.onDie();
                     return;
-                }
-                var var17: LevelMap;
-                if (this._level == null) {
-                    var17 = null;
-                } else {
-                    var17 = this._level.map;
-                }
-                var var49: Int;
-                var49 = e.cx + e.dir;
-                var eCy: Int;
-                eCy = e.cy;
-                if (!(var17.hasColl(var49, eCy))) {
-                    e.cx += e.dir;
-                    e.xr = (e.dir == 1 ? 0.1 : 0.9);
-                } else {
-                    var var20: LevelMap;
-                    if (this._level == null) {
-                        var20 = null;
-                    } else {
-                        var20 = this._level.map;
-                    }
-                    var var73: Int;
-                    var73 = (e.cx : Int) - (e.dir : Int);
-                    var eCy2: Int;
-                    eCy2 = e.cy;
-                    var var95: Float;
-                    if (!(var20.hasColl(var73, eCy2))) {
-                        e.cx -= e.dir;
-                        var95 = (e.dir == 1 ? 0.9 : 0.1);
-                    } else {
-                        var var96: Int;
-                        if (e == null) {
-                            var96 = this.dir;
-                        } else {
-                            var96 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-                        }
-                        this.lastHitDir = -var96;
-                        this.onDie();
-                        return;
-                    }
-                    e.xr = var95;
                 }
             }
         }

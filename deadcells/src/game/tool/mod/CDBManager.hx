@@ -109,110 +109,63 @@ class CDBManager {
         }
     }
 
+    @:analyzer(no_optimize)
     public function expand(_cdbJson: String, _filesContent: haxe.ds.StringMap<Dynamic>, _fileTree: haxe.ds.StringMap<Array<Dynamic>>): Void {
-        var fileName: String;
-        var var23: Dynamic;
-        var var115: String;
-        var var116: String;
-        var indexString: String;
-        var content: String;
-        var var123: String;
-        var var125: String;
-        var var132: String;
         var lineids: Array<String> = ["id", "item", "name", "room", "animId"];
-        var json: { var compress: Bool; var customTypes: Array<DynElem>; var format: String; var sheets: Array<DynElem>; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_cdbJson)).doParse());
+        var json: { var compress: Bool; var customTypes: Array<DynElem>; var format: String; var sheets: Array<{ var columns:Array<String>; var lines:Array<Dynamic>; var name:String; var props:{ var displayColumn:String; var displayIcon:String; var hasGroup:Null<Bool>; var hasIndex:Null<Bool>; var hide:Null<Bool>; var isProps:Null<Bool>; var level:{ var tileSets:Dynamic; }; var separatorTitles:Array<String>; }; var separators:Array<Int>; }>; } = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_cdbJson)).doParse());
         var sheetIndex: Int = 0;
         for (sheet in json.sheets) {
-            var columnNames: Array<Dynamic>;
-            columnNames = new Array();
-            var subDir: String;
-            subDir = sheet.name;
-            var fileList: Array<String>;
-            fileList = new Array();
+            var columnNames: Array<String> = new Array();
+            var subDir: String = sheet.name;
+            var fileList: Array<String> = new Array();
             _fileTree.set(subDir, fileList);
-            var sheetStruct: Dynamic;
-            sheetStruct = {};
+            var sheetStruct: Dynamic = {};
             Reflect.setField(sheetStruct, "__table_index", sheetIndex);
             Reflect.setField(sheetStruct, "__columns", sheet.columns);
-            var var63: String;
-            var63 = subDir + "/";
-            var var65: String;
-            var65 = var63 + "__STRUCTURE__.json";
-            var print2: String;
-            print2 = haxe.format.JsonPrinter.print(sheetStruct, null, null);
-            _filesContent.set(var65, { content: print2, additionalData: "" });
+            _filesContent.set(subDir + "/" + "__STRUCTURE__.json", { content: haxe.format.JsonPrinter.print(sheetStruct, null, null), additionalData: "" });
             fileList.push("__STRUCTURE__.json");
-            var separators: Array<tool.mod.CDBManager.CDBSeparator>;
-            separators = new Array();
+            var separators: Array<tool.mod.CDBManager.CDBSeparator> = new Array();
             var i: Int;
             if (sheet.separators != null && sheet.props != null && sheet.props.separatorTitles != null) {
-                var separatorsLength: Int;
-                separatorsLength = sheet.separators.length;
-                for (i in 0...separatorsLength) {
+                for (i in 0...sheet.separators.length) {
                     separators.push(new tool.mod.CDBManager.CDBSeparator(i, sheet.props.separatorTitles[i], sheet.separators[i]));
                 }
             }
-            var separatorsCount: Int;
-            separatorsCount = separators.length;
+            var separatorsCount: Int = separators.length;
             var lineIndex: Int;
             if (separatorsCount > 0) {
-                var var39: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.lineIndex, b.lineIndex)) == null ? null : (a, b) -> Reflect.compare(a.lineIndex, b.lineIndex));
+                var var39: ((Dynamic, Dynamic) -> Int) = (a:tool.mod.CDBManager.CDBSeparator, b:tool.mod.CDBManager.CDBSeparator) -> Reflect.compare(a.lineIndex, b.lineIndex);
                 separators.sort(var39);
             }
             sheet.props.separatorTitles = null;
-            var value: String;
-            value = haxe.format.JsonPrinter.print(sheet.props, null, null);
-            value = this.stringReplace(value, "\"separatorTitles\":null,", "");
-            var stringReplace2: String;
-            stringReplace2 = this.stringReplace(value, "\"separatorTitles\":null", "");
-            value = stringReplace2;
-            var var89: String;
-            var89 = subDir + "/";
-            var var90: String;
-            var90 = var89 + "__PROPS__.json";
-            var var91: { var additionalData: String; var content: String; };
-            var91 = cast {};
-            var91.content = value;
-            var91.additionalData = "";
-            _filesContent.set(var90, var91);
+            var value: String = haxe.format.JsonPrinter.print(sheet.props, null, null);
+            value = this.stringReplace(this.stringReplace(value, "\"separatorTitles\":null,", ""), "\"separatorTitles\":null", "");
+            _filesContent.set(subDir + "/" + "__PROPS__.json", { content: value, additionalData: "" });
             fileList.push("__PROPS__.json");
             lineIndex = 0;
-            var columnID: String;
-            columnID = "";
-            var count: Int;
-            count = sheet.lines.length;
-            var maxDigitCount: Int;
-            maxDigitCount = this.digitCount(count);
-            var currentGroup: Int;
-            currentGroup = -1;
+            var columnID: String = "";
+            var count: Int = sheet.lines.length;
+            var maxDigitCount: Int = this.digitCount(count);
+            var currentGroup: Int = -1;
             for (line in (cast sheet.lines : Array<Dynamic>)) {
-                while (separatorsCount > 0) {
-                    if (currentGroup + 1 >= separatorsCount) {
-                        break;
-                    }
-                    if (lineIndex >= separators[currentGroup + 1].lineIndex) {
-                        currentGroup++;
-                    } else {
-                        break;
-                    }
+                while (separatorsCount > 0 && currentGroup + 1 < separatorsCount && lineIndex >= separators[currentGroup + 1].lineIndex) {
+                    currentGroup++;
                 }
                 Reflect.setField(line, "__separator_group_ID", currentGroup);
-                var groupName: String;
-                groupName = "";
+                var groupName: String = "";
                 if (currentGroup >= 0 && currentGroup < separatorsCount) {
                     groupName = separators[currentGroup].name;
                 }
                 Reflect.setField(line, "__separator_group_Name", groupName);
                 Reflect.setField(line, "__original_Index", lineIndex);
-                fileName = null;
+                var fileName: String = null;
+                var var23: Dynamic;
                 if (columnID == "") {
-                    i = 0;
-                    while (i < lineids.length) {
-                        if (fileName != null) {
-                            break;
-                        }
+                    var i = 0;
+                    while (i < lineids.length && fileName == null) {
                         try {
                             var23 = Reflect.getProperty(line, lineids[i]);
+                            var var115: String;
                             if (var23 == null) {
                                 var115 = null;
                             } else {
@@ -226,6 +179,7 @@ class CDBManager {
                 } else {
                     try {
                         var23 = Reflect.getProperty(line, columnID);
+                        var var116: String;
                         if (var23 == null) {
                             var116 = null;
                         } else {
@@ -235,16 +189,13 @@ class CDBManager {
                     } catch (var23:Dynamic) {
                     }
                 }
-                indexString = Std.string(lineIndex);
+                var indexString: String = Std.string(lineIndex);
                 if (fileName == null || fileName == "") {
                     fileName = indexString + "-UnnamedLine";
                 }
-                content = haxe.format.JsonPrinter.print(line, null, null);
-                var123 = subDir + "/" + fileName;
-                var125 = var123 + ".json";
-                _filesContent.set(var125, { content: content, additionalData: groupName + ";" + Std.string(currentGroup) });
-                var132 = fileName + ".json";
-                fileList.push(var132);
+                var content = haxe.format.JsonPrinter.print(line, null, null);
+                _filesContent.set(subDir + "/" + fileName + ".json", { content: content, additionalData: groupName + ";" + Std.string(currentGroup) });
+                fileList.push(fileName + ".json");
                 lineIndex++;
             }
             sheetIndex++;
@@ -257,98 +208,102 @@ class CDBManager {
         Reflect.setField(root, "sheets", sheets);
         var sortedSheets: Array<{ var index: Int; var object: Dynamic; }> = new Array();
         var dir: { function hasNext(): Bool; function next(): String; } = _fileTree.keys();
-        var i: Int;
         while (dir.hasNext()) {
             var dir1: String = dir.next();
             var sheet: Dynamic = {};
             var lines: Array<Dynamic> = [];
             var props: Dynamic = null;
             var separators: Array<Dynamic> = [];
-            var name: String;
             Reflect.setField(sheet, "name", dir1);
             var separatorList: Array<tool.mod.CDBManager.CDBSeparator> = new Array();
             var invalidatedGroupID: Int = -2;
             var oldSeparatorList: Array<tool.mod.CDBManager.CDBSeparator> = new Array();
             var originalSeparatorList: Array<String> = new Array();
-            var file: String = null;
-            var fullFileName: String;
-            var fullFileName1: String;
-            var fileContent: { var additionalData: String; var content: String; };
-            var oldSeparatorInfo: String;
-            var whereIs: Int;
-            var sepName: String;
-            var sep: tool.mod.CDBManager.CDBSeparator;
-            for (file_it in (cast _fileTree.get(dir1) : Array<String>)) {
-                file = file_it;
+            for (file in (cast _fileTree : haxe.ds.StringMap<Array<String>>).get(dir1)) {
                 if (file.substr(file.length - 5, 5).toLowerCase() == ".json" && file != "__STRUCTURE__.json" && file != "__PROPS__.json") {
+                    var fullFileName:String;
                     if (dir1 == "") {
                         fullFileName = "";
                     } else {
                         fullFileName = dir1 + "/";
                     }
-                    fullFileName1 = fullFileName + file;
-                    fileContent = _filesContent.get(fullFileName1);
-                    oldSeparatorInfo = fileContent.additionalData;
+                    var fullFileName1 = fullFileName + file;
+                    var fileContent = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName1);
+                    var oldSeparatorInfo = fileContent.additionalData;
                     if (oldSeparatorInfo != "") {
-                        whereIs = oldSeparatorInfo.indexOf(";", null);
-                        sepName = oldSeparatorInfo.substr(0, whereIs);
-                        sep = new tool.mod.CDBManager.CDBSeparator(cast(Std.parseInt(oldSeparatorInfo.substr(whereIs + 1, oldSeparatorInfo.length - (whereIs + 1))), Int), sepName, 0);
+                        var whereIs = oldSeparatorInfo.indexOf(";", null);
+                        var sepName = oldSeparatorInfo.substr(0, whereIs);
+                        var sep = new tool.mod.CDBManager.CDBSeparator(cast(Std.parseInt(oldSeparatorInfo.substr(whereIs + 1, oldSeparatorInfo.length - (whereIs + 1))), Int), sepName, 0);
                         oldSeparatorList.push(sep);
                         originalSeparatorList.push(sepName);
                     }
                 }
             }
-            var file: String = null;
-            var content: String;
-            var line: Dynamic;
-            var groupID: Int;
-            for (file_it in (cast _fileTree.get(dir1) : Array<String>)) {
-                file = file_it;
+            for (file in (cast _fileTree : haxe.ds.StringMap<Array<String>>).get(dir1)) {
                 if (file.substr(file.length - 5, 5).toLowerCase() == ".json" && file != "__STRUCTURE__.json" && file != "__PROPS__.json") {
+                    var fullFileName:String;
                     if (dir1 == "") {
                         fullFileName = "";
                     } else {
                         fullFileName = dir1 + "/";
                     }
-                    fullFileName1 = fullFileName + file;
-                    fileContent = _filesContent.get(fullFileName1);
-                    content = fileContent.content;
-                    line = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(content)).doParse());
-                    groupID = cast(Reflect.field(line, "__separator_group_ID"), Int);
-                    name = (cast Reflect.field(line, "__separator_group_Name") : String);
-                    var sep1: tool.mod.CDBManager.CDBSeparator;
-                    sep1 = new tool.mod.CDBManager.CDBSeparator(groupID, name, 0);
-                    var findOccurence: ((String) -> Bool);
-                    findOccurence = function(_name: String): Bool {
-        for (separator in (cast separatorList : Array<tool.mod.CDBManager.CDBSeparator>)) {
-            if (separator.name == _name) {
-                return true;
-            }
-        }
-        return false;
-    };
+                    var fullFileName1 = fullFileName + file;
+                    var fileContent = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName1);
+                    var content = fileContent.content;
+                    var line = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(content)).doParse());
+                    var groupID = cast(Reflect.field(line, "__separator_group_ID"), Int);
+                    var name = cast(Reflect.field(line, "__separator_group_Name"), String);
+                    var sep1: tool.mod.CDBManager.CDBSeparator = new tool.mod.CDBManager.CDBSeparator(groupID, name, 0);
+                    var findOccurence = function(_name: String): Bool {
+                        for (separator in separatorList) {
+                            if (separator.name == _name) {
+                                return true;
+                            }
+                        }
+                        return false;
+                    };
                     if (groupID != -1 && !findOccurence(name)) {
-                        var bFound: Array<Dynamic>;
-                        bFound = [false];
-                        var bExistedInMaster: Bool;
-                        bExistedInMaster = originalSeparatorList.indexOf(sep1.name, null) != -1;
-                        var removeDuplicates: ((tool.mod.CDBManager.CDBSeparator) -> Void);
-                        removeDuplicates = (__lam0: tool.mod.CDBManager.CDBSeparator) -> __anon_36002(__ClosureCtx_17362.Ctx(separatorList, bFound), __lam0);
+                        var bFound: Bool = false;
+                        var bExistedInMaster: Bool = originalSeparatorList.indexOf(sep1.name, null) != -1;
+                        var removeDuplicates = function(rtLiftedArg0: tool.mod.CDBManager.CDBSeparator): Void {
+                            while (true) {
+                                var length2: Int = separatorList.length;
+                                if (length2 != 0) {
+                                    var i: Int = 0;
+                                    while (i < separatorList.length && separatorList[i].id != rtLiftedArg0.id) {
+                                        i++;
+                                    }
+                                    bFound = i < separatorList.length;
+                                    if (bFound) {
+                                        var var31: Int = 0;
+                                        while (var31 < separatorList.length) {
+                                            var separator: tool.mod.CDBManager.CDBSeparator = separatorList[var31];
+                                            var31++;
+                                            if (separator.id > rtLiftedArg0.id) {
+                                                separator.id += 1;
+                                            }
+                                        }
+                                        rtLiftedArg0.id += 1;
+                                    }
+                                }
+                                if (bFound != true) {
+                                    break;
+                                }
+                            }
+                        };
                         if (bExistedInMaster) {
                             removeDuplicates(sep1);
                             separatorList.push(sep1);
                         } else {
-                            oldSeparatorInfo = fileContent.additionalData;
+                            var oldSeparatorInfo = fileContent.additionalData;
                             if (oldSeparatorInfo != "") {
-                                whereIs = oldSeparatorInfo.indexOf(";", null);
-                                sepName = oldSeparatorInfo.substr(0, whereIs);
-                                var sepID: Null<Int>;
-                                sepID = Std.parseInt(oldSeparatorInfo.substr(whereIs + 1, oldSeparatorInfo.length - (whereIs + 1)));
+                                var whereIs = oldSeparatorInfo.indexOf(";", null);
+                                var sepName = oldSeparatorInfo.substr(0, whereIs);
+                                var sepID: Null<Int> = Std.parseInt(oldSeparatorInfo.substr(whereIs + 1, oldSeparatorInfo.length - (whereIs + 1)));
                                 if (sepID != -1 && !findOccurence(sepName)) {
-                                    var bExistedInMaster1: Bool;
-                                    bExistedInMaster1 = originalSeparatorList.indexOf(sepName, null) != -1;
+                                    var bExistedInMaster1: Bool = originalSeparatorList.indexOf(sepName, null) != -1;
                                     if (bExistedInMaster1) {
-                                        sep = new tool.mod.CDBManager.CDBSeparator(cast(sepID, Int), sepName, 0);
+                                        var sep = new tool.mod.CDBManager.CDBSeparator(cast(sepID, Int), sepName, 0);
                                         removeDuplicates(sep);
                                         separatorList.push(sep);
                                     }
@@ -358,9 +313,8 @@ class CDBManager {
                     }
                 }
             }
-            var var52: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.id, b.id)) == null ? null : (a, b) -> Reflect.compare(a.id, b.id));
-            separatorList.sort(var52);
-            i = 0;
+            separatorList.sort((a,b) -> Reflect.compare(a.id, b.id));
+            var i = 0;
             while (i < separatorList.length) {
                 var var36: tool.mod.CDBManager.CDBSeparator = separatorList[i];
                 var36.id = i;
@@ -368,63 +322,62 @@ class CDBManager {
             }
             var sortedLines: Array<{ var index: Int; var sorter: haxe.Int64; }> = new Array();
             var lineObjs: Array<Dynamic> = new Array<Dynamic>();
-            for (file in (cast _fileTree.get(dir1) : Array<String>)) {
+            for (file in (cast _fileTree : haxe.ds.StringMap<Array<String>>).get(dir1)) {
                 if (file.substr(file.length - 5, 5).toLowerCase() != ".json") {
                     continue;
                 }
+                var fullFileName:String;
                 if (dir1 == "") {
                     fullFileName = "";
                 } else {
                     fullFileName = dir1 + "/";
                 }
-                fullFileName1 = fullFileName + file;
+                var fullFileName1 = fullFileName + file;
                 var get2: { var additionalData: String; var content: String; };
-                get2 = _filesContent.get(fullFileName1);
-                content = get2.content;
-                var jsonObj: Dynamic;
-                jsonObj = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(content)).doParse());
+                get2 = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName1);
+                var content = get2.content;
+                var jsonObj: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(content)).doParse());
                 if (file == "__STRUCTURE__.json") {
                     Reflect.setField(sheet, "columns", (Reflect.field(jsonObj, "__columns") : Array<Dynamic>).copy());
-                    var indexS: Int;
-                    indexS = cast(Reflect.field(jsonObj, "__table_index"), Int);
+                    var indexS: Int = cast(Reflect.field(jsonObj, "__table_index"), Int);
                     sortedSheets.push({ index: indexS, object: sheet });
                 } else {
                     if (file == "__PROPS__.json") {
                         props = jsonObj;
                     } else {
-                        line = jsonObj;
-                        var getGroupIDForName: ((String) -> Int);
-                        getGroupIDForName = (__lam0: String) -> __anon_36004(__ClosureCtx_7272.Ctx(separatorList, invalidatedGroupID), __lam0);
-                        var field2: Dynamic;
-                        field2 = Reflect.field(jsonObj, "__separator_group_Name");
-                        var var189: String = (field2 == null ? null : Std.string(field2));
-                        groupID = getGroupIDForName(var189);
+                        var line = jsonObj;
+                        var getGroupIDForName = function(rtLiftedArg0: String): Int {
+                            var length2: Int = separatorList.length;
+                            if (length2 == 0 || rtLiftedArg0 == "") {
+                                return -1;
+                            }
+                            var i: Int = 0;
+                            while (i < separatorList.length && separatorList[i].name != rtLiftedArg0) {
+                                i++;
+                            }
+                            if (i < separatorList.length) {
+                                return separatorList[i].id;
+                            } else {
+                                return invalidatedGroupID;
+                            }
+                        };
+                        var groupID = getGroupIDForName((cast Reflect.field(jsonObj, "__separator_group_Name") : String));
                         if (groupID != invalidatedGroupID) {
                             jsonObj.group = groupID;
-                            var separatorListLength: Int;
-                            separatorListLength = separatorList.length;
-                            for (i1 in 0...separatorListLength) {
+                            for (i1 in 0...separatorList.length) {
                                 if (groupID < separatorList[i1].id) {
                                     separatorList[i1].pushLine();
                                 } else {
                                     if (separatorList[i1].id == groupID) {
-                                        var field3: Dynamic;
-                                        field3 = Reflect.field(line, "__separator_group_Name");
-                                        if (field3 == null) {
-                                            name = null;
-                                        } else {
-                                            name = Std.string(field3);
-                                        }
+                                        var name:String = Reflect.field(line, "__separator_group_Name");
                                         if (separatorList[i1].name != name) {
                                             separatorList[i1].pushLine();
                                         }
                                     }
                                 }
                             }
-                            var originalIndex: Int;
-                            originalIndex = cast(Reflect.field(line, "__original_Index"), Int);
-                            var var60: Dynamic;
-                            var60 = haxe.Int64.make(groupID + 1, originalIndex);
+                            var originalIndex: Int = cast(Reflect.field(line, "__original_Index"), Int);
+                            var var60: haxe.Int64 = haxe.Int64.make(groupID + 1, originalIndex);
                             sortedLines.push({ sorter: var60, index: lineObjs.length });
                             lineObjs.push(line);
                             Reflect.deleteField(line, "__separator_group_ID");
@@ -434,18 +387,15 @@ class CDBManager {
                     }
                 }
             }
-            var var229: ((Dynamic, Dynamic) -> Int) = (__anon_36005 == null ? null : __anon_36005);
-            sortedLines.sort(var229);
-            var sortedLinesLength: Int = sortedLines.length;
-            for (i1 in 0...sortedLinesLength) {
+            sortedLines.sort(__anon_36005);
+            for (i1 in 0...sortedLines.length) {
                 lines.push(lineObjs[sortedLines[i1].index]);
             }
             if (separatorList.length > 0) {
                 if (props == null) {
                     props = {};
                 }
-                var var243: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.lineIndex, b.lineIndex)) == null ? null : (a, b) -> Reflect.compare(a.lineIndex, b.lineIndex));
-                separatorList.sort(var243);
+                separatorList.sort((a,b) -> Reflect.compare(a.lineIndex, b.lineIndex));
                 var separatorTitles: Array<String> = new Array();
                 Reflect.setField(props, "separatorTitles", separatorTitles);
                 for (sep in separatorList) {
@@ -459,10 +409,8 @@ class CDBManager {
             Reflect.setField(sheet, "separators", separators);
             Reflect.setField(sheet, "props", props);
         }
-        var var260: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(a.index, b.index)) == null ? null : (a, b) -> Reflect.compare(a.index, b.index));
-        sortedSheets.sort(var260);
-        var sortedSheetsLength: Int = sortedSheets.length;
-        for (i in 0...sortedSheetsLength) {
+        sortedSheets.sort((a,b) -> Reflect.compare(a.index, b.index));
+        for (i in 0...sortedSheets.length) {
             sheets.push(sortedSheets[i].object);
         }
         Reflect.setField(root, "compress", false);

@@ -131,36 +131,25 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
                 }
             }
         }
-        var tcx: Int;
-        var txr: Float;
-        var tcy: Int;
-        var dirToAmmo: Int;
-        if (targetAmmo != null && !targetAmmo.magneting) {
-            tcx = targetAmmo.cx;
-            txr = targetAmmo.xr;
-            tcy = targetAmmo.cy;
-            var owner3: en.Hero = this.owner;
-            if (targetAmmo == null) {
-                dirToAmmo = owner3.dir;
-            } else {
-                dirToAmmo = ((targetAmmo.cx + targetAmmo.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1);
-            }
-        } else {
+        if (targetAmmo == null || targetAmmo.magneting) {
             super.onOutOfAmmoTry();
             return;
         }
+        var tcx = targetAmmo.cx;
+        var txr = targetAmmo.xr;
+        var tcy = targetAmmo.cy;
+        var owner3: en.Hero = this.owner;
+        var dirToAmmo = (targetAmmo == null ? owner3.dir : ((owner3.cx + owner3.xr) * 24.0 > (targetAmmo.cx + targetAmmo.xr) * 24.0 ? -1 : 1));
         var map2: LevelMap = this.owner._level.map;
-        var var20: Bool = map2.hasColl(tcx, tcy);
-        if (var20) {
+        if ((map2.hasColl(tcx, tcy))) {
             var map3: LevelMap = this.owner._level.map;
-            var20 = map3.hasColl(tcx, tcy - 1);
-            if (!var20) {
+            if (!(map3.hasColl(tcx, tcy - 1))) {
                 tcy--;
             } else {
                 var map4: LevelMap;
                 map4 = this.owner._level.map;
-                var20 = tcx - dirToAmmo < 0 || tcx - dirToAmmo >= map4.wid || tcy < 0 || tcy >= map4.hei || map4.collisions[tcx - dirToAmmo + tcy * map4.wid] & 1 != 0;
-                if (!var20) {
+                var rtProbeX = tcx - dirToAmmo;
+                if (!((rtProbeX >= 0 && rtProbeX < map4.wid && tcy >= 0 && tcy < map4.hei ? map4.collisions[rtProbeX + tcy * map4.wid] & 1 != 0 : true))) {
                     tcx -= dirToAmmo;
                     txr = 0.5 + 0.4 * dirToAmmo;
                 } else {
@@ -170,19 +159,19 @@ class ThrowingSpearWeapon extends tool.Cooldown.Weapon {
             }
         }
         var map5: LevelMap = this.owner._level.map;
-        var20 = map5.hasColl(tcx, tcy + 1);
-        if (!var20) {
+        if (!(map5.hasColl(tcx, tcy + 1))) {
             tcy++;
         }
         this.owner.cancelVelocities();
-        var owner4: en.Hero = this.owner;
-        var owner2: en.Hero = this.owner;
-        var var188: Int = (targetAmmo == null ? owner2.dir : ((targetAmmo.cx + targetAmmo.xr) * 24.0 < (owner2.cx + owner2.xr) * 24.0 ? -1 : 1));
-        var var202: Int = (var188 >= 0 ? 1 : -1);
-        if (owner4.onDirChange != null && owner4.dir != var202) {
-            owner4.onDirChange(var202);
+        {
+            var owner4: en.Hero = this.owner;
+            var owner2: en.Hero = this.owner;
+            var var202: Int = ((targetAmmo == null ? owner2.dir : ((owner2.cx + owner2.xr) * 24.0 > (targetAmmo.cx + targetAmmo.xr) * 24.0 ? -1 : 1)) >= 0 ? 1 : -1);
+            if (owner4.onDirChange != null && owner4.dir != var202) {
+                owner4.onDirChange(var202);
+            }
+            owner4.dir = var202;
         }
-        owner4.dir = var202;
         var owner5: en.Hero = this.owner;
         var owner6: en.Hero = this.owner;
         this.owner._level.fx.entityTeleport((owner5.cx + owner5.xr) * 24.0, (owner6.cy + owner6.yr) * 24.0 - owner6.hei * 0.5, (tcx + txr) * 24.0, (tcy + 1) * 24 - this.owner.hei * 0.5, cast(this.itemInf.props.color, Int), false, true, true);

@@ -182,7 +182,7 @@ class Options extends OptionsBase {
         var15[0] = GetText.inlineL113(langT, "U29_LONG_ACTIVATE_BIND_DEFAULT", null);
         var langT2: GetText = Lang.t;
         var15[1] = GetText.inlineL113(langT2, "U29_LONG_ACTIVATE_BIND_CUSTOM_BIND", null);
-        super.addListWidget(var23, var27, (v) -> Main.ME.options.longActivateBind = v, optionsLongActivateBind, 2, cast hl.types.ArrayObj.alloc(var15), 5, this.scrollerFlow);
+        super.addListWidget(var23, var27, function(v): Void { Main.ME.options.longActivateBind = v; }, optionsLongActivateBind, 2, cast hl.types.ArrayObj.alloc(var15), 5, this.scrollerFlow);
         var var41: String = GetText.inlineL113(Lang.t, "U29_DIVE_ATTACK_BIND", null);
         var var46: String = GetText.inlineL113(Lang.t, "U29_DIVE_ATTACK_BIND_DESC", null);
         var optionsDiveAttackBind: Int = Main.ME.options.diveAttackBind;
@@ -195,7 +195,7 @@ class Options extends OptionsBase {
         var54[2] = GetText.inlineL113(langT5, "U29_DIVE_ATTACK_BIND_DOUBLE_TAP", null);
         var langT6: GetText = Lang.t;
         var54[3] = GetText.inlineL113(langT6, "U29_DIVE_ATTACK_BIND_CUSTOM_BIND", null);
-        super.addListWidget(var41, var46, (v) -> Main.ME.options.diveAttackBind = v, optionsDiveAttackBind, 4, cast hl.types.ArrayObj.alloc(var54), 5, this.scrollerFlow);
+        super.addListWidget(var41, var46, function(v): Void { Main.ME.options.diveAttackBind = v; }, optionsDiveAttackBind, 4, cast hl.types.ArrayObj.alloc(var54), 5, this.scrollerFlow);
         var var83: String = GetText.inlineL113(Lang.t, "U35_JUMP_DOWN_BIND", null);
         var var88: String = GetText.inlineL113(Lang.t, "U35_JUMP_DOWN_BIND_DESC", null);
         var optionsJumpDownBind: Int = Main.ME.options.jumpDownBind;
@@ -208,13 +208,15 @@ class Options extends OptionsBase {
         var96[2] = GetText.inlineL113(langT9, "U35_JUMP_DOWN_BIND_DOUBLE_TAP", null);
         var langT10: GetText = Lang.t;
         var96[3] = GetText.inlineL113(langT10, "U35_JUMP_DOWN_BIND_CUSTOM_BIND", null);
-        super.addListWidget(var83, var88, (v) -> Main.ME.options.jumpDownBind = v, optionsJumpDownBind, 4, cast hl.types.ArrayObj.alloc(var96), 5, this.scrollerFlow);
+        super.addListWidget(var83, var88, function(v): Void { Main.ME.options.jumpDownBind = v; }, optionsJumpDownBind, 4, cast hl.types.ArrayObj.alloc(var96), 5, this.scrollerFlow);
     }
 
     public function showGamepad(): Void {
         super.createScroller(0.0);
         var padTxt: String = this.getPadTxt();
-        this.title.set_text(padTxt.toUpperCase());
+        var rtReceiver = this.title;
+        var rtArgument = padTxt.toUpperCase();
+        rtReceiver.set_text(rtArgument);
         super.addSimpleWidget(GetText.inlineL113(Lang.t, "U30_REBIND_GAMEPAD", null), null, () -> this.setSection(OptionsSection.S_GamepadRebind), 5, this.scrollerFlow);
         var defaultPadTxt: String = GetText.inlineL113(Lang.t, "Rétablit les touches d'origine. || XBox Terminology", null);
         super.addSimpleWidget(GetText.inlineL113(Lang.t, "Configuration par défaut", null), defaultPadTxt, function() {
@@ -245,7 +247,7 @@ class Options extends OptionsBase {
         var30[1] = GetText.inlineL113(langT2, "U29_LSTICK_CAMERA", null);
         var langT3: GetText = Lang.t;
         var30[2] = GetText.inlineL113(langT3, "U29_LSTICK_BINDABLE", null);
-        super.addListWidget(var66, var71, (v) -> Main.ME.options.lstickFunction = v, optionsLstickFunction, 3, cast hl.types.ArrayObj.alloc(var30), 5, this.scrollerFlow);
+        super.addListWidget(var66, var71, function(v): Void { Main.ME.options.lstickFunction = v; }, optionsLstickFunction, 3, cast hl.types.ArrayObj.alloc(var30), 5, this.scrollerFlow);
         var var96: String = GetText.inlineL113(Lang.t, "U29_RSTICK_FUNCTION", null);
         var var101: String = GetText.inlineL113(Lang.t, "U29_RSTICK_FUNCTION_DESC", null);
         var optionsRstickFunction: Int = Main.ME.options.rstickFunction;
@@ -256,7 +258,7 @@ class Options extends OptionsBase {
         var109[1] = GetText.inlineL113(langT5, "U29_RSTICK_CAMERA", null);
         var langT6: GetText = Lang.t;
         var109[2] = GetText.inlineL113(langT6, "U29_RSTICK_BINDABLE", null);
-        super.addListWidget(var96, var101, (v) -> Main.ME.options.rstickFunction = v, optionsRstickFunction, 3, cast hl.types.ArrayObj.alloc(var109), 5, this.scrollerFlow);
+        super.addListWidget(var96, var101, function(v): Void { Main.ME.options.rstickFunction = v; }, optionsRstickFunction, 3, cast hl.types.ArrayObj.alloc(var109), 5, this.scrollerFlow);
         var var133: String = GetText.inlineL113(Lang.t, "U29_DPAD_FUNCTION || XBox terminology", null);
         var var138: String = GetText.inlineL113(Lang.t, "U29_DPAD_FUNCTION_DESC || XBox terminology", null);
         var optionsDpadFunction: Int = Main.ME.options.dpadFunction;
@@ -267,7 +269,7 @@ class Options extends OptionsBase {
         var146[1] = GetText.inlineL113(langT8, "U29_DPAD_CAMERA", null);
         var langT9: GetText = Lang.t;
         var146[2] = GetText.inlineL113(langT9, "U29_DPAD_BINDABLE", null);
-        super.addListWidget(var133, var138, (v) -> Main.ME.options.dpadFunction = v, optionsDpadFunction, 3, cast hl.types.ArrayObj.alloc(var146), 5, this.scrollerFlow);
+        super.addListWidget(var133, var138, function(v): Void { Main.ME.options.dpadFunction = v; }, optionsDpadFunction, 3, cast hl.types.ArrayObj.alloc(var146), 5, this.scrollerFlow);
         super.updateScroller();
     }
 
@@ -279,9 +281,12 @@ class Options extends OptionsBase {
         var scrollerFlow3: h2d.Flow = this.scrollerFlow;
         var scrollerFlow4: h2d.Flow = this.scrollerFlow;
         var var57: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        scrollerFlow3.set_minWidth(scrollerFlow4.set_maxWidth(Std.int(var57 * 0.8)));
+        var rtScale = var57 * 0.8;
+        scrollerFlow3.set_minWidth(scrollerFlow4.set_maxWidth(Std.int(rtScale)));
         var padTxt: String = this.getPadTxt();
-        this.title.set_text(padTxt.toUpperCase());
+        var rtReceiver = this.title;
+        var rtArgument = padTxt.toUpperCase();
+        rtReceiver.set_text(rtArgument);
         super.addGamepadWidget(this.scrollerFlow, GetText.inlineL113(Lang.t, "Sauter", null), 0);
         if (Main.ME.options.diveAttackBind == 3) {
             super.addGamepadWidget(this.scrollerFlow, GetText.inlineL113(Lang.t, "U29_DIVE_ATTACK", null), 36);
@@ -304,9 +309,9 @@ class Options extends OptionsBase {
         }
         super.addGamepadWidget(this.scrollerFlow, GetText.inlineL113(Lang.t, "Pause", null), 8);
         super.addGamepadWidget(this.scrollerFlow, GetText.inlineL113(Lang.t, "Voir la carte", null), 9);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "Left stick deadzone", null), Main.ME.options.setDeadZoneLeftJoystick, Main.ME.options.leftStickDeadzone, 0.02, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "Right stick deadzone", null), Main.ME.options.setDeadZoneRightJoystick, Main.ME.options.rightStickDeadzone, 0.02, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_TRIGGER_DEADZONE", null), Main.ME.options.setTriggerDeadZone, Main.ME.options.triggerDeadzone, 0.02, this.scrollerFlow, true, false, 0.0, 1.0, null);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "Left stick deadzone", null), Main.ME.options.setDeadZoneLeftJoystick, Main.ME.options.leftStickDeadzone, 0.02, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "Right stick deadzone", null), Main.ME.options.setDeadZoneRightJoystick, Main.ME.options.rightStickDeadzone, 0.02, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_TRIGGER_DEADZONE", null), Main.ME.options.setTriggerDeadZone, Main.ME.options.triggerDeadzone, 0.02, this.scrollerFlow, true);
         super.updateScroller();
     }
 
@@ -511,17 +516,17 @@ class Options extends OptionsBase {
     }
 
     public function showVideo(): Void {
+        var rpMenu = this;
         super.createScroller(0.0);
         this.title.set_text(GetText.inlineL113(Lang.t, "VIDÉO", null));
-        super.addRadioWidget(GetText.inlineL113(Lang.t, "Plein écran", null), null, () -> Main.ME.options.displayMode = 1, Main.ME.options.displayMode == 1, this.scrollerFlow);
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Plein écran", null), null, function(): Void { Main.ME.options.displayMode = 1; }, Main.ME.options.displayMode == 1, this.scrollerFlow);
 #if deadcells_windows
         super.addRadioWidget(GetText.inlineL113(Lang.t, "Plein écran fenêtré", null), null, () -> { Main.ME.options.displayMode = 2; }, Main.ME.options.displayMode == 2, this.scrollerFlow);
 #end
-        super.addRadioWidget(GetText.inlineL113(Lang.t, "Fenêtré", null), null, () -> Main.ME.options.displayMode = 0, Main.ME.options.displayMode == 0, this.scrollerFlow);
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Fenêtré", null), null, function(): Void { Main.ME.options.displayMode = 0; }, Main.ME.options.displayMode == 0, this.scrollerFlow);
         super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer VSync", null), null, __anon_37183, Main.ME.options.vsync, this.scrollerFlow);
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_VIDEO_SEPARATOR_INTERFACE", null), this.scrollerFlow);
-        var var24: Bool = tool.DLC.installMaskCacheDirty;
-        if (var24) {
+        if (tool.DLC.installMaskCacheDirty) {
             var var106: Int = 0;
             var var107: Int = 1;
             for (var33 in Type.allEnums(tool.DLCId)) {
@@ -531,9 +536,9 @@ class Options extends OptionsBase {
                 var107 = var107 << 1;
             }
             tool.DLC.installMask = var106;
-            var24 = false;
             tool.DLC.installMaskCacheDirty = false;
         }
+        var var24: Bool;
         var var115: tool.DLCId = tool.DLCId.Purple;
         switch (var115) {
             case RiseOfTheGiant:
@@ -546,17 +551,10 @@ class Options extends OptionsBase {
                 var24 = tool.DLC.installMask & 8 != 0;
             case Purple:
                 var24 = tool.DLC.installMask & 16 != 0;
-        
         }
         if (var24) {
             var var145: String = GetText.inlineL113(Lang.t, "CHANGE_TITLESCREEN", null);
-            var optionsTitleScreen: Int = Main.ME.options.titleScreen;
-            var var152: hl.NativeArray<String> = new hl.NativeArray<String>(2);
-            var langT: GetText = Lang.t;
-            var152[0] = GetText.inlineL113(langT, "CHANGE_TITLESCREEN_BASE", null);
-            var langT2: GetText = Lang.t;
-            var152[1] = GetText.inlineL113(langT2, "CHANGE_TITLESCREEN_DLCP", null);
-            super.addListWidget(var145, null, __anon_37184, optionsTitleScreen, 2, cast hl.types.ArrayObj.alloc(var152), 0, this.scrollerFlow);
+            super.addListWidget(var145, null, __anon_37184, Main.ME.options.titleScreen, 2, [GetText.inlineL113(Lang.t, "CHANGE_TITLESCREEN_BASE", null), GetText.inlineL113(Lang.t, "CHANGE_TITLESCREEN_DLCP", null)], 0, this.scrollerFlow);
         }
         super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_SYNERGY_FEEDBACK", null), null, __anon_37185, Main.ME.options.synergyFeedback, this.scrollerFlow);
         var available_fonts: Array<String> = ([] : Array<String>);
@@ -565,10 +563,10 @@ class Options extends OptionsBase {
         var f: String;
         while (i < available_fonts.length) {
             f = available_fonts[i];
-            var var189: Int;
-            var189 = -1;
+            var rpFonts = Lang.CUSTOM_FONTS;
+            var var189: Int = -1;
             var var190: Int = -1;
-            for (var192 in Lang.CUSTOM_FONTS) {
+            for (var192 in rpFonts) {
                 var190++;
                 if (var192 == f) {
                     var189 = var190;
@@ -583,8 +581,7 @@ class Options extends OptionsBase {
         }
         if (available_fonts.length > 1) {
             var index: Int = 0;
-            var available_fontsLength: Int = available_fonts.length;
-            for (i in 0...available_fontsLength) {
+            for (i in 0...available_fonts.length) {
                 if (available_fonts[i] == Main.ME.options.font) {
                     index = i;
                     break;
@@ -596,7 +593,11 @@ class Options extends OptionsBase {
             for (f in available_fonts) {
                 var213.push(Lang.getFontName(f));
             }
-            super.addListWidget(var209, null, (__lam0: Int) -> __anon_37186(__ClosureCtx_24168.Ctx(this, available_fonts), __lam0), index, available_fontsLength2, var213, this.scrollerFlow).needResize = true;
+            super.addListWidget(var209, null, function(rtLiftedArg0: Int): Void {
+                Main.ME.options.font = available_fonts[rtLiftedArg0];
+                Lang.set(Lang.LANG);
+                rpMenu.onResize();
+            }, index, available_fontsLength2, var213, this.scrollerFlow).needResize = true;
         }
         if (Main.ME.options.speedrunMode) {
             this.addForbiddenAlertText(GetText.inlineL113(Lang.t, "U34_OPTIONS_BLOCKED_SPEEDRUN_MODE", null));
@@ -605,48 +606,26 @@ class Options extends OptionsBase {
         }
         super.addSeparator(GetText.inlineL113(Lang.t, "U35_VIDEO_SEPARATOR_CONTROL_ICONS", null), this.scrollerFlow);
         var var260: String = GetText.inlineL113(Lang.t, "U35_CONTROL_ICONS_TYPES", null);
-        var optionsControlIconsType: Int = Main.ME.options.controlIconsType;
-        var var269: hl.NativeArray<String> = new hl.NativeArray<String>(3);
-        var langT3: GetText = Lang.t;
-        var269[0] = GetText.inlineL113(langT3, "U35_CONTROL_ICONS_LEGACY", null);
-        var langT4: GetText = Lang.t;
-        var269[1] = GetText.inlineL113(langT4, "U35_CONTROL_ICONS_NEW", null);
-        var langT5: GetText = Lang.t;
-        var269[2] = GetText.inlineL113(langT5, "U35_CONTROL_ICONS_BIG", null);
-        super.addListWidget(var260, null, (v) -> Main.ME.options.controlIconsType = v, optionsControlIconsType, 3, cast hl.types.ArrayObj.alloc(var269), 5, this.scrollerFlow);
+        super.addListWidget(var260, null, function(v: Int): Void { Main.ME.options.controlIconsType = v; }, Main.ME.options.controlIconsType, 3, [GetText.inlineL113(Lang.t, "U35_CONTROL_ICONS_LEGACY", null), GetText.inlineL113(Lang.t, "U35_CONTROL_ICONS_NEW", null), GetText.inlineL113(Lang.t, "U35_CONTROL_ICONS_BIG", null)], 5, this.scrollerFlow);
         var var293: String = GetText.inlineL113(Lang.t, "U35_CONTROL_ICONS_OVERRIDE", null);
-        var optionsOverrideControlIconsController: Int = Main.ME.options.overrideControlIconsController;
-        var var302: hl.NativeArray<String> = new hl.NativeArray<String>(6);
-        var langT6: GetText = Lang.t;
-        var302[0] = GetText.inlineL113(langT6, "U35_CONTROL_ICONS_AUTODETECT", null);
-        var langT7: GetText = Lang.t;
-        var302[1] = GetText.inlineL113(langT7, "U35_CONTROL_ICONS_XBOX", null);
-        var langT8: GetText = Lang.t;
-        var302[2] = GetText.inlineL113(langT8, "U35_CONTROL_ICONS_PS4", null);
-        var langT9: GetText = Lang.t;
-        var302[3] = GetText.inlineL113(langT9, "U35_CONTROL_ICONS_PS5", null);
-        var langT10: GetText = Lang.t;
-        var302[4] = GetText.inlineL113(langT10, "U35_CONTROL_ICONS_JOYCONS", null);
-        var langT11: GetText = Lang.t;
-        var302[5] = GetText.inlineL113(langT11, "U35_CONTROL_ICONS_SWITCH_PRO", null);
-        super.addListWidget(var293, null, (v) -> Main.ME.options.overrideControlIconsController = v, optionsOverrideControlIconsController, 6, cast hl.types.ArrayObj.alloc(var302), 5, this.scrollerFlow);
+        super.addListWidget(var293, null, function(v: Int): Void { Main.ME.options.overrideControlIconsController = v; }, Main.ME.options.overrideControlIconsController, 6, [GetText.inlineL113(Lang.t, "U35_CONTROL_ICONS_AUTODETECT", null), GetText.inlineL113(Lang.t, "U35_CONTROL_ICONS_XBOX", null), GetText.inlineL113(Lang.t, "U35_CONTROL_ICONS_PS4", null), GetText.inlineL113(Lang.t, "U35_CONTROL_ICONS_PS5", null), GetText.inlineL113(Lang.t, "U35_CONTROL_ICONS_JOYCONS", null), GetText.inlineL113(Lang.t, "U35_CONTROL_ICONS_SWITCH_PRO", null)], 5, this.scrollerFlow);
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_VIDEO_SEPARATOR_HUD_LAYOUT", null), this.scrollerFlow);
         super.addToggleWidget(GetText.inlineL113(Lang.t, "Place le sac à dos à côté des armes", null), null, this.toggleBackpackNextToWeapon, Main.ME.options.backpackNextToWeapon, this.scrollerFlow);
         var var360: String = GetText.inlineL113(Lang.t, "Pourcentage de transparence de l'icone backpack", null);
         var backpackAlphaChanged2: ((Float) -> Float) = this.backpackAlphaChanged;
         var var47: ((Float) -> Void);
         var47 = backpackAlphaChanged2;
-        super.addSliderWidget(var360, var47, Main.ME.options.backpackAlpha, 0.1, this.scrollerFlow, true, false, 0.0, 1.0, null);
+        super.addSliderWidget(var360, var47, Main.ME.options.backpackAlpha, 0.1, this.scrollerFlow, true);
         var var374: String = GetText.inlineL113(Lang.t, "U29_HUD_ALPHA_NAME", null);
         var hudAlphaChanged2: ((Float) -> Float) = this.hudAlphaChanged;
         var var376: ((Float) -> Void);
         var376 = hudAlphaChanged2;
-        super.addSliderWidget(var374, var376, Main.ME.options.hudAlpha, 0.1, this.scrollerFlow, true, false, 0.0, 1.0, null);
+        super.addSliderWidget(var374, var376, Main.ME.options.hudAlpha, 0.1, this.scrollerFlow, true);
         var var394: String = GetText.inlineL113(Lang.t, "U29_HUD_SIZE_NAME", null);
         var hudSizeChanged2: ((Float) -> Float) = this.hudSizeChanged;
         var var396: ((Float) -> Void);
         var396 = hudSizeChanged2;
-        super.addSliderWidget(var394, var396, Main.ME.options.hudSize, 0.1, this.scrollerFlow, true, false, 0.5, 1.5, null);
+        super.addSliderWidget(var394, var396, Main.ME.options.hudSize, 0.1, this.scrollerFlow, true, 0.5, 1.5, null);
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_VIDEO_SEPARATOR_HUD_ELEMENTS", null), this.scrollerFlow);
         var hideControlsDesc: String = GetText.inlineL113(Lang.t, "Masque les touches de l'interface. || XBox terminology", null);
         super.addToggleWidget(GetText.inlineL113(Lang.t, "Masquer contrôles", null), hideControlsDesc, __anon_37191, Main.ME.options.hideControls, this.scrollerFlow);
@@ -703,16 +682,17 @@ class Options extends OptionsBase {
         super.createScroller(0.0);
         this.title.set_text(GetText.inlineL113(Lang.t, "U29_ACCESSIBILITY_NAME", null));
         super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les Flash Lumineux", null), GetText.inlineL113(Lang.t, "U29_ENABLE_BRIGHT_FLASHES_DESC", null), __anon_37197, Main.ME.options.lightFlashes, this.scrollerFlow);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_PARTICLE_LIMIT", null), this.particleLimiterChanged, Main.ME.options.particleLimiterValue, 0.1, this.scrollerFlow, true, false, 0.1, 1.0, null);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_PARTICLE_LIMIT", null), this.particleLimiterChanged, Main.ME.options.particleLimiterValue, 0.1, this.scrollerFlow, true, 0.1);
         if (this.pauseUI == null) {
             super.addToggleWidget(GetText.inlineL113(Lang.t, "NO_BLOOD_OPTION", null), GetText.inlineL113(Lang.t, "NO_BLOOD_OPTION_DESC", null), __anon_37198, Main.ME.options.noBlood, this.scrollerFlow);
         } else {
             var text: Text = new Text(this.scrollerFlow, true, null);
             text.set_text(GetText.inlineL113(Lang.t, "NO_BLOOD_OPTION_IMPOSSIBLE", null));
             text.set_textColor(cast(Text.COLORS.get("MI"), Int));
-            var v02: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            var rpGuiKey = "op_paddingLeftSub";
+            var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
             if (v02 == null) {
-                throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
+                throw "Castle - GUI : there is no float value for " + rpGuiKey;
             }
             var var139: Float = cast(v02, Float) * 0.01;
             var var142: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
@@ -721,13 +701,13 @@ class Options extends OptionsBase {
             this.scrollerFlow.getProperties(text).paddingLeft = var144;
         }
         super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_ALT_FAKE_BLACK_WALLS_OPTION", null), GetText.inlineL113(Lang.t, "U29_ALT_FAKE_BLACK_WALLS_OPTION_DESC", null), __anon_37199, Main.ME.options.altFakeBlackWalls, this.scrollerFlow);
-        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_BG_FILTER", null), GetText.inlineL113(Lang.t, "U29_BG_FILTER_DESC", null), __anon_37200, Main.ME.options.backgroundDarkenerShow, (v) -> Main.ME.options.backgroundDarkenerColor = v, Main.ME.options.backgroundDarkenerColor, this.scrollerFlow).needResize = true;
+        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_BG_FILTER", null), GetText.inlineL113(Lang.t, "U29_BG_FILTER_DESC", null), __anon_37200, Main.ME.options.backgroundDarkenerShow, function(v: Int): Void { Main.ME.options.backgroundDarkenerColor = v; }, Main.ME.options.backgroundDarkenerColor, this.scrollerFlow).needResize = true;
         if (Main.ME.options.backgroundDarkenerShow) {
-            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_BG_FILTER_OPACITY", null), (v) -> Main.ME.options.backgroundDarkenerAlpha = v, Main.ME.options.backgroundDarkenerAlpha, 0.1, this.scrollerFlow, true, false, 0.0, 1.0, null);
+            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_BG_FILTER_OPACITY", null), function(v: Float): Void { Main.ME.options.backgroundDarkenerAlpha = v; }, Main.ME.options.backgroundDarkenerAlpha, 0.1, this.scrollerFlow, true);
         }
-        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U35_TEXT_BACKGROUND", null), GetText.inlineL113(Lang.t, "U35_TEXT_BACKGROUND_DESC", null), __anon_37203, Main.ME.options.textBackground, (v) -> Main.ME.options.textBackgroundColor = v, Main.ME.options.textBackgroundColor, this.scrollerFlow).needResize = true;
+        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U35_TEXT_BACKGROUND", null), GetText.inlineL113(Lang.t, "U35_TEXT_BACKGROUND_DESC", null), __anon_37203, Main.ME.options.textBackground, function(v: Int): Void { Main.ME.options.textBackgroundColor = v; }, Main.ME.options.textBackgroundColor, this.scrollerFlow).needResize = true;
         if (Main.ME.options.textBackground) {
-            super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_TEXT_BACKGROUND_OPACITY", null), (v) -> Main.ME.options.textBackgroundAlpha = v, Main.ME.options.textBackgroundAlpha, 0.1, this.scrollerFlow, true, false, 0.0, 1.0, null);
+            super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_TEXT_BACKGROUND_OPACITY", null), function(v: Float): Void { Main.ME.options.textBackgroundAlpha = v; }, Main.ME.options.textBackgroundAlpha, 0.1, this.scrollerFlow, true);
         }
         super.addSeparator(GetText.inlineL113(Lang.t, "U35_ACCESS_SEPARATOR_INVERT", null), this.scrollerFlow);
         var invertPlayerMovement: String = GetText.inlineL113(Lang.t, "U35_INVERT_PLAYER_MOVEMENT", null);
@@ -736,99 +716,111 @@ class Options extends OptionsBase {
         super.addToggleWidget(invertCamMovementTxt, null, __anon_37207, Main.ME.options.invertCameraMovements, this.scrollerFlow);
         super.addSeparator(GetText.inlineL113(Lang.t, "U35_ACCESS_SEPARATOR_CAMERA", null), this.scrollerFlow);
         super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_ENABLE_SCREEN_SHAKE", null), GetText.inlineL113(Lang.t, "U29_ENABLE_SCREEN_SHAKE_DESC", null), __anon_37208, Main.ME.options.screenShakes, this.scrollerFlow);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_CAMERA_PLAYER_MOVEMENT_INFLUENCE", null), (v) -> Main.ME.options.cameraPlayerMovementInfluence = v, Main.ME.options.cameraPlayerMovementInfluence, 0.1, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_CAMERA_COMBAT_INFLUENCE", null), (v) -> Main.ME.options.cameraCombatInfluence = v, Main.ME.options.cameraCombatInfluence, 0.1, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_PLAYER_CAMERA_SPEED", null), (v) -> Main.ME.options.playerCameraSpeed = v, Main.ME.options.playerCameraSpeed, 0.1, this.scrollerFlow, true, false, 0.5, 3.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_POI_CAMERA_SPEED", null), (v) -> Main.ME.options.poiCameraSpeed = v, Main.ME.options.poiCameraSpeed, 0.1, this.scrollerFlow, true, false, 0.5, 3.0, null);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_CAMERA_PLAYER_MOVEMENT_INFLUENCE", null), function(v: Float): Void { Main.ME.options.cameraPlayerMovementInfluence = v; }, Main.ME.options.cameraPlayerMovementInfluence, 0.1, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_CAMERA_COMBAT_INFLUENCE", null), function(v: Float): Void { Main.ME.options.cameraCombatInfluence = v; }, Main.ME.options.cameraCombatInfluence, 0.1, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_PLAYER_CAMERA_SPEED", null), function(v: Float): Void { Main.ME.options.playerCameraSpeed = v; }, Main.ME.options.playerCameraSpeed, 0.1, this.scrollerFlow, true, 0.5, 3.0, null);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_POI_CAMERA_SPEED", null), function(v: Float): Void { Main.ME.options.poiCameraSpeed = v; }, Main.ME.options.poiCameraSpeed, 0.1, this.scrollerFlow, true, 0.5, 3.0, null);
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_ACCESS_SEPARATOR_OUTLINES", null), this.scrollerFlow);
         super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_HERO_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_HERO_OUTLINE_DESC", null), __anon_37213, Main.ME.options.outlineHero, __anon_37214, Main.ME.options.outlineHeroColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_MOBS_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_MOBS_OUTLINE_DESC", null), function(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsOutlineMobs: Bool = Main.ME.options.outlineMobs;
-        options2.outlineMobs = !optionsOutlineMobs;
+        Main.ME.options.outlineMobs = !Main.ME.options.outlineMobs;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            this.toggleOutlineFor(pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 32068), Main.ME.options.outlineMobs, pr.Game.ME.curLevel.teamMob);
+            { var rpEntities = pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 32068);
+            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineMobs, pr.Game.ME.curLevel.teamMob); }
         }
         return Main.ME.options.outlineMobs;
     }, Main.ME.options.outlineMobs, function(v: Int) {
         Main.ME.options.outlineMobsColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            this.setOutlineColorFor(pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 32068), Main.ME.options.outlineMobsColor, pr.Game.ME.curLevel.teamMob);
+            { var rpEntities = pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 32068);
+            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineMobsColor, pr.Game.ME.curLevel.teamMob); }
         }
     }, Main.ME.options.outlineMobsColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_NPCS_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_NPCS_OUTLINE_DESC", null), function(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsOutlineNPCs: Bool = Main.ME.options.outlineNPCs;
-        options2.outlineNPCs = !optionsOutlineNPCs;
+        Main.ME.options.outlineNPCs = !Main.ME.options.outlineNPCs;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            this.toggleOutlineFor(pr.Level.inlineL41(curLevel.entitiesByClass, 151), Main.ME.options.outlineNPCs, null);
-            this.toggleOutlineFor(pr.Level.inlineL41(curLevel.entitiesByClass, 43886), Main.ME.options.outlineNPCs, null);
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 151);
+            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineNPCs, null); }
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 43886);
+            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineNPCs, null); }
         }
         return Main.ME.options.outlineNPCs;
     }, Main.ME.options.outlineNPCs, function(v: Int) {
         Main.ME.options.outlineNPCsColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            this.setOutlineColorFor(pr.Level.inlineL41(curLevel.entitiesByClass, 151), Main.ME.options.outlineNPCsColor, null);
-            this.setOutlineColorFor(pr.Level.inlineL41(curLevel.entitiesByClass, 43886), Main.ME.options.outlineNPCsColor, null);
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 151);
+            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineNPCsColor, null); }
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 43886);
+            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineNPCsColor, null); }
         }
     }, Main.ME.options.outlineNPCsColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_ACTIVES_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_ACTIVES_OUTLINE_DESC", null), function(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsOutlineActives: Bool = Main.ME.options.outlineActives;
-        options2.outlineActives = !optionsOutlineActives;
+        Main.ME.options.outlineActives = !Main.ME.options.outlineActives;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            this.toggleOutlineFor(pr.Level.inlineL41(curLevel.entitiesByClass, 30318), Main.ME.options.outlineActives, null);
-            this.toggleOutlineFor(pr.Level.inlineL41(curLevel.entitiesByClass, 48197), Main.ME.options.outlineActives, null);
-            this.toggleOutlineFor(pr.Level.inlineL41(curLevel.entitiesByClass, 32068), Main.ME.options.outlineActives, pr.Game.ME.curLevel.teamHero);
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 30318);
+            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineActives, null); }
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 48197);
+            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineActives, null); }
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 32068);
+            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineActives, pr.Game.ME.curLevel.teamHero); }
         }
         return Main.ME.options.outlineActives;
     }, Main.ME.options.outlineActives, function(v: Int) {
         Main.ME.options.outlineActivesColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            this.setOutlineColorFor(pr.Level.inlineL41(curLevel.entitiesByClass, 30318), Main.ME.options.outlineActivesColor, null);
-            this.setOutlineColorFor(pr.Level.inlineL41(curLevel.entitiesByClass, 48197), Main.ME.options.outlineActivesColor, null);
-            this.setOutlineColorFor(pr.Level.inlineL41(curLevel.entitiesByClass, 32068), Main.ME.options.outlineActivesColor, pr.Game.ME.curLevel.teamHero);
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 30318);
+            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, null); }
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 48197);
+            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, null); }
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 32068);
+            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, pr.Game.ME.curLevel.teamHero); }
         }
     }, Main.ME.options.outlineActivesColor, this.scrollerFlow).needResize = true;
-        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_PROJECTILES_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_PROJECTILES_OUTLINE_DESC", null), __anon_37221, Main.ME.options.outlineProjectiles, (v) -> Main.ME.options.outlineProjectilesColor = v, Main.ME.options.outlineProjectilesColor, this.scrollerFlow).needResize = true;
+        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_PROJECTILES_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_PROJECTILES_OUTLINE_DESC", null), __anon_37221, Main.ME.options.outlineProjectiles, function(v: Int): Void { Main.ME.options.outlineProjectilesColor = v; }, Main.ME.options.outlineProjectilesColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_SECRETS_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_SECRETS_OUTLINE_DESC", null), function(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsOutlineSecrets: Bool = Main.ME.options.outlineSecrets;
-        options2.outlineSecrets = !optionsOutlineSecrets;
+        Main.ME.options.outlineSecrets = !Main.ME.options.outlineSecrets;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            this.toggleOutlineFor(pr.Level.inlineL41(curLevel.entitiesByClass, 9440), Main.ME.options.outlineSecrets, null);
-            this.toggleOutlineFor(pr.Level.inlineL41(curLevel.entitiesByClass, 56837), Main.ME.options.outlineSecrets, null);
-            this.toggleOutlineFor(pr.Level.inlineL41(curLevel.entitiesByClass, 48324), Main.ME.options.outlineSecrets, null);
-            this.toggleOutlineFor(pr.Level.inlineL41(curLevel.entitiesByClass, 32866), Main.ME.options.outlineSecrets, null);
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 9440);
+            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 56837);
+            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 48324);
+            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 32866);
+            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSecrets, null); }
         }
         return Main.ME.options.outlineSecrets;
     }, Main.ME.options.outlineSecrets, function(v: Int) {
         Main.ME.options.outlineSecretsColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
             var curLevel: pr.Level = pr.Game.ME.curLevel;
-            this.setOutlineColorFor(pr.Level.inlineL41(curLevel.entitiesByClass, 9440), Main.ME.options.outlineSecretsColor, null);
-            this.setOutlineColorFor(pr.Level.inlineL41(curLevel.entitiesByClass, 56837), Main.ME.options.outlineSecretsColor, null);
-            this.setOutlineColorFor(pr.Level.inlineL41(curLevel.entitiesByClass, 48324), Main.ME.options.outlineSecretsColor, null);
-            this.setOutlineColorFor(pr.Level.inlineL41(curLevel.entitiesByClass, 32866), Main.ME.options.outlineSecretsColor, null);
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 9440);
+            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 56837);
+            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 48324);
+            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
+            { var rpEntities = pr.Level.inlineL41(curLevel.entitiesByClass, 32866);
+            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSecretsColor, null); }
         }
     }, Main.ME.options.outlineSecretsColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U35_SPIKES_OUTLINE", null), GetText.inlineL113(Lang.t, "U35_SPIKES_OUTLINE_DESC", null), function(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsOutlineSpikes: Bool = Main.ME.options.outlineSpikes;
-        options2.outlineSpikes = !optionsOutlineSpikes;
+        Main.ME.options.outlineSpikes = !Main.ME.options.outlineSpikes;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            this.toggleOutlineFor(pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 22462), Main.ME.options.outlineSpikes, null);
+            { var rpEntities = pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 22462);
+            this.toggleOutlineFor(rpEntities, Main.ME.options.outlineSpikes, null); }
         }
         return Main.ME.options.outlineSpikes;
     }, Main.ME.options.outlineSpikes, function(v: Int) {
         Main.ME.options.outlineSpikesColor = v;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
-            this.setOutlineColorFor(pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 22462), Main.ME.options.outlineSpikesColor, null);
+            { var rpEntities = pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 22462);
+            this.setOutlineColorFor(rpEntities, Main.ME.options.outlineSpikesColor, null); }
         }
     }, Main.ME.options.outlineSpikesColor, this.scrollerFlow).needResize = true;
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_ACCESS_SEPARATOR_TIERS", null), this.scrollerFlow);
@@ -837,9 +829,9 @@ class Options extends OptionsBase {
         super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_OVERRIDE_COLOR_{TACTIC@TA}_OPTION", null), null, __anon_37230, Main.ME.options.doOverrideTacticColor, __anon_37231, Main.ME.options.overrideTacticColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_OVERRIDE_COLOR_{SURVIVAL@SU}_OPTION", null), null, __anon_37232, Main.ME.options.doOverrideSurvivalColor, __anon_37233, Main.ME.options.overrideSurvivalColor, this.scrollerFlow).needResize = true;
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_ACCESS_SEPARATOR_TEXTS", null), this.scrollerFlow);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ITEM_NAME_TEXTS_SIZE_NAME", null), (v) -> Main.ME.options.itemNameTextScale = v, Main.ME.options.itemNameTextScale, 0.1, this.scrollerFlow, true, false, 1.0, 1.5, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ITEM_DESC_TEXTS_SIZE_NAME", null), (v) -> Main.ME.options.itemDescTextScale = v, Main.ME.options.itemDescTextScale, 0.1, this.scrollerFlow, true, false, 1.0, 2.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_DIALOGUE_TEXTS_SIZE_NAME", null), (v) -> Main.ME.options.dialogueTextScale = v, Main.ME.options.dialogueTextScale, 0.1, this.scrollerFlow, true, false, 1.0, 2.0, null);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ITEM_NAME_TEXTS_SIZE_NAME", null), function(v: Float): Void { Main.ME.options.itemNameTextScale = v; }, Main.ME.options.itemNameTextScale, 0.1, this.scrollerFlow, true, 1.0, 1.5, null);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ITEM_DESC_TEXTS_SIZE_NAME", null), function(v: Float): Void { Main.ME.options.itemDescTextScale = v; }, Main.ME.options.itemDescTextScale, 0.1, this.scrollerFlow, true, 1.0, 2.0, null);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_DIALOGUE_TEXTS_SIZE_NAME", null), function(v: Float): Void { Main.ME.options.dialogueTextScale = v; }, Main.ME.options.dialogueTextScale, 0.1, this.scrollerFlow, true, 1.0, 2.0, null);
         this.scrollerFlow.reflow();
     }
 
@@ -940,13 +932,13 @@ class Options extends OptionsBase {
         super.createScroller(0.0);
         Audio.ME.fadeModalEffect(0.0);
         this.title.set_text(GetText.inlineL113(Lang.t, "SONS", null));
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Muet", null), null, __anon_37237, Main.ME.options.mute, this.scrollerFlow);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "Volume Principal", null), (v) -> Main.ME.options.masterVolume = v, Main.ME.options.masterVolume, 0.025, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "Volume Musique", null), (v) -> Main.ME.options.musicVolume = v, Main.ME.options.musicVolume, 0.025, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "Volume Effets", null), (v) -> Main.ME.options.sfxVolume = v, Main.ME.options.sfxVolume, 0.025, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "Volume Ambiance", null), (v) -> Main.ME.options.ambientVolume = v, Main.ME.options.ambientVolume, 0.025, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Play shop music || Shop music option", null), GetText.inlineL113(Lang.t, "Entering a shop interrupts the biome's music.", null), __anon_37242, Main.ME.options.playShopMusic, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U28_PLAY_ELEVATOR_MUSIC || Elevator music option", null), GetText.inlineL113(Lang.t, "U28_PLAY_ELEVATOR_MUSIC_DESC", null), __anon_37243, Main.ME.options.playElevatorMusic, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Muet", null), null, function(): Bool { return Main.ME.options.mute = !Main.ME.options.mute; }, Main.ME.options.mute, this.scrollerFlow);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "Volume Principal", null), function(v): Void { Main.ME.options.masterVolume = v; }, Main.ME.options.masterVolume, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "Volume Musique", null), function(v): Void { Main.ME.options.musicVolume = v; }, Main.ME.options.musicVolume, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "Volume Effets", null), function(v): Void { Main.ME.options.sfxVolume = v; }, Main.ME.options.sfxVolume, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "Volume Ambiance", null), function(v): Void { Main.ME.options.ambientVolume = v; }, Main.ME.options.ambientVolume, this.scrollerFlow, true);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Play shop music || Shop music option", null), GetText.inlineL113(Lang.t, "Entering a shop interrupts the biome's music.", null), function(): Bool { return Main.ME.options.playShopMusic = !Main.ME.options.playShopMusic; }, Main.ME.options.playShopMusic, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U28_PLAY_ELEVATOR_MUSIC || Elevator music option", null), GetText.inlineL113(Lang.t, "U28_PLAY_ELEVATOR_MUSIC_DESC", null), function(): Bool { return Main.ME.options.playElevatorMusic = !Main.ME.options.playElevatorMusic; }, Main.ME.options.playElevatorMusic, this.scrollerFlow);
         var alternativeMusicName: String = GetText.inlineL113(Lang.t, "Bandes-sons alternatives", null);
         if (this.pauseUI == null) {
             super.addSimpleWidget(alternativeMusicName, GetText.inlineL113(Lang.t, "Choisissez le style musical de la bande-son.", null), () -> this.setSection(OptionsSection.S_Music), 5, this.scrollerFlow);
@@ -1075,48 +1067,53 @@ class Options extends OptionsBase {
     public function showSfxVolumes(): Void {
         super.createScroller(0.0);
         this.title.set_text(GetText.inlineL113(Lang.t, "U26_SFX_VOLUMES_MENU", null));
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ACTIVES_VOLUME", null), (v) -> Main.ME.options.sfxActVolume = v, Main.ME.options.sfxActVolume, 0.025, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_MOBS_VOLUME", null), (v) -> Main.ME.options.sfxEnmVolume = v, Main.ME.options.sfxEnmVolume, 0.025, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ENVIRONMENT_VOLUME", null), (v) -> Main.ME.options.sfxEnvVolume = v, Main.ME.options.sfxEnvVolume, 0.025, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_HERO_VOLUME", null), (v) -> Main.ME.options.sfxHeroVolume = v, Main.ME.options.sfxHeroVolume, 0.025, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_INTERACTIVES_VOLUME", null), (v) -> Main.ME.options.sfxInterVolume = v, Main.ME.options.sfxInterVolume, 0.025, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_NPC_VOLUME", null), (v) -> Main.ME.options.sfxNpcVolume = v, Main.ME.options.sfxNpcVolume, 0.025, this.scrollerFlow, true, false, 0.0, 1.0, null);
-        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_WEAPONS_VOLUME", null), (v) -> Main.ME.options.sfxWeapVolume = v, Main.ME.options.sfxWeapVolume, 0.025, this.scrollerFlow, true, false, 0.0, 1.0, null);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ACTIVES_VOLUME", null), function(v): Void { Main.ME.options.sfxActVolume = v; }, Main.ME.options.sfxActVolume, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_MOBS_VOLUME", null), function(v): Void { Main.ME.options.sfxEnmVolume = v; }, Main.ME.options.sfxEnmVolume, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ENVIRONMENT_VOLUME", null), function(v): Void { Main.ME.options.sfxEnvVolume = v; }, Main.ME.options.sfxEnvVolume, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_HERO_VOLUME", null), function(v): Void { Main.ME.options.sfxHeroVolume = v; }, Main.ME.options.sfxHeroVolume, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_INTERACTIVES_VOLUME", null), function(v): Void { Main.ME.options.sfxInterVolume = v; }, Main.ME.options.sfxInterVolume, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_NPC_VOLUME", null), function(v): Void { Main.ME.options.sfxNpcVolume = v; }, Main.ME.options.sfxNpcVolume, this.scrollerFlow, true);
+        super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_WEAPONS_VOLUME", null), function(v): Void { Main.ME.options.sfxWeapVolume = v; }, Main.ME.options.sfxWeapVolume, this.scrollerFlow, true);
         super.updateScroller();
     }
 
     public function showSfxAdvanced(): Void {
         this.title.set_text(GetText.inlineL113(Lang.t, "U26_ADVANCED_SFX_MENU", null));
         var localBG: h2d.Graphics = super.createScroller(0.0);
-        var var10: hl.NativeArray<String> = new hl.NativeArray<String>(4);
-        var langT: GetText = Lang.t;
-        var10[0] = GetText.inlineL113(langT, "U29_SFX_REDUC_DISABLED", null);
-        var langT2: GetText = Lang.t;
-        var10[1] = GetText.inlineL113(langT2, "U29_SFX_REDUC_LOW", null);
-        var langT3: GetText = Lang.t;
-        var10[2] = GetText.inlineL113(langT3, "U29_SFX_REDUC_MIDDLE", null);
-        var langT4: GetText = Lang.t;
-        var10[3] = GetText.inlineL113(langT4, "U29_SFX_REDUC_HIGH", null);
-        var sfxReductionOptions: Array<String> = cast hl.types.ArrayObj.alloc(var10);
-        super.addListWidget(GetText.inlineL113(Lang.t, "U29_SFX_REDUCTION_WIDGET", null), GetText.inlineL113(Lang.t, "U29_SFX_REDUCTION_WIDGET_DESC", null), __anon_37256, Main.ME.options.sfxThresholdId, sfxReductionOptions.length, sfxReductionOptions, this.scrollerFlow);
-        var var110: hl.NativeArray<String> = new hl.NativeArray<String>(2);
-        var langT5: GetText = Lang.t;
-        var110[0] = GetText.inlineL113(langT5, "U29_SFX_DEFAULT_PRIO", null);
-        var langT6: GetText = Lang.t;
-        var110[1] = GetText.inlineL113(langT6, "U29_SFX_CUSTOM_PRIO", null);
-        var sfxPrioritiesOptions: Array<String> = cast hl.types.ArrayObj.alloc(var110);
+        var sfxReductionOptions: Array<String> = [
+            GetText.inlineL113(Lang.t, "U29_SFX_REDUC_DISABLED", null),
+            GetText.inlineL113(Lang.t, "U29_SFX_REDUC_LOW", null),
+            GetText.inlineL113(Lang.t, "U29_SFX_REDUC_MIDDLE", null),
+            GetText.inlineL113(Lang.t, "U29_SFX_REDUC_HIGH", null)
+        ];
+        super.addListWidget(GetText.inlineL113(Lang.t, "U29_SFX_REDUCTION_WIDGET", null), GetText.inlineL113(Lang.t, "U29_SFX_REDUCTION_WIDGET_DESC", null), function(v: Int): Void {
+            Main.ME.options.sfxThresholdId = v;
+            if (v == 0) {
+                Main.ME.options.sfxThreshold = -1;
+            } else if (v == 1) {
+                Main.ME.options.sfxThreshold = 12;
+            } else if (v == 2) {
+                Main.ME.options.sfxThreshold = 9;
+            } else if (v == 3) {
+                Main.ME.options.sfxThreshold = 6;
+            }
+        }, Main.ME.options.sfxThresholdId, sfxReductionOptions.length, sfxReductionOptions, this.scrollerFlow);
+        var sfxPrioritiesOptions: Array<String> = [
+            GetText.inlineL113(Lang.t, "U29_SFX_DEFAULT_PRIO", null),
+            GetText.inlineL113(Lang.t, "U29_SFX_CUSTOM_PRIO", null)
+        ];
         super.addListWidget(GetText.inlineL113(Lang.t, "U29_SFX_PRIO_PRESET", null), GetText.inlineL113(Lang.t, "U29_SFX_PRIO_PRESET_DESC", null), function(v: Int) {
         Main.ME.options.sfxPrioPresetId = v;
         this.onResize();
     }, Main.ME.options.sfxPrioPresetId, sfxPrioritiesOptions.length, sfxPrioritiesOptions, this.scrollerFlow);
         if (Main.ME.options.sfxPrioPresetId == sfxPrioritiesOptions.length - 1) {
-            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ACTIVES_PRIORITY", null), (v) -> Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxActPriority = v / 10.0, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxActPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_MOBS_PRIORITY", null), (v) -> Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnmPriority = v / 10.0, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnmPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ENVIRONMENT_PRIORITY", null), (v) -> Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnvPriority = v / 10.0, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnvPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_HERO_PRIORITY", null), (v) -> Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxHeroPriority = v / 10.0, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxHeroPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_INTERACTIVES_PRIORITY", null), (v) -> Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxInterPriority = v / 10.0, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxInterPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_NPC_PRIORITY", null), (v) -> Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxNpcPriority = v / 10.0, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxNpcPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
-            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_WEAPONS_PRIORITY", null), (v) -> Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxWeapPriority = v / 10.0, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxWeapPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ACTIVES_PRIORITY", null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxActPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxActPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_MOBS_PRIORITY", null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnmPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnmPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ENVIRONMENT_PRIORITY", null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnvPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxEnvPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_HERO_PRIORITY", null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxHeroPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxHeroPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_INTERACTIVES_PRIORITY", null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxInterPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxInterPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_NPC_PRIORITY", null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxNpcPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxNpcPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
+            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_WEAPONS_PRIORITY", null), function(v: Float): Void { Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxWeapPriority = v / 10.0; }, Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].sfxWeapPriority * 10.0, 1.0, this.scrollerFlow, false, true, 0.0, 10.0, null);
             super.addSimpleWidget(GetText.inlineL113(Lang.t, "U29_DEFAULT_SFX_PRIORITIES", null), null, function() {
         Main.ME.options.sfxPrioPresets[Main.ME.options.sfxPrioPresetId].reset();
         this.onResize();
@@ -1237,26 +1234,20 @@ class Options extends OptionsBase {
         var modStates: Array<tool.mod.ModManager.ModState> = cast tool.mod.ModManager.instance.getMods();
         this.title.set_text(GetText.inlineL113(Lang.t, "MODS", null));
         var text: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Les nouveaux abonnement de mod peuvent mettre un peu de temps à s'afficher ici.", null), Text.COLORS.get("ST"), true, this.mainFlow);
-        var var64: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        text.set_maxWidth((var64 : Float));
+        text.set_maxWidth(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Int));
         text.set_textAlign(h2d.Align.Center);
-        super.addRadioWidget(GetText.inlineL113(Lang.t, "Aucun", null), null, () -> this.activatedMods = ([] : Array<haxe.Int64>), this.activatedMods.length == 0, this.scrollerFlow);
+        super.addRadioWidget(GetText.inlineL113(Lang.t, "Aucun", null), null, function(): Void { this.activatedMods = ([] : Array<haxe.Int64>); }, this.activatedMods.length == 0, this.scrollerFlow);
         for (modState in modStates) {
             var index: Int;
             index = 0;
-            var var39: Bool;
             while (true) {
+                var var39: Bool;
                 if (index < this.activatedMods.length) {
-                    var var35: Dynamic;
+                    var var35: haxe.Int64;
                     var35 = this.activatedMods[index];
-                    var int642: Dynamic;
+                    var int642: haxe.Int64;
                     int642 = (modState.item.id : UID).getInt64();
-                    var39 = var35.high != int642.high;
-                    if (!var39) {
-                        var39 = var35.low != int642.low;
-                    } else {
-                        var39 = true;
-                    }
+                    var39 = var35.high != int642.high || var35.low != int642.low;
                 } else {
                     var39 = false;
                 }
@@ -1269,29 +1260,18 @@ class Options extends OptionsBase {
             enable = index < this.activatedMods.length;
             var untranslated2: String;
             untranslated2 = Lang.t.untranslated(modState.name);
-            var var100: String;
-            if (!enable && !modState.isCompatibleWith(cast this.activatedMods)) {
-                var100 = GetText.inlineL113(Lang.t, "Ce mod n'est pas compatible avec ceux déjà activés", null);
-            } else {
-                if (modState.shouldWarn) {
-                    var100 = GetText.inlineL113(Lang.t, "Attention, ce mod peut débloquer certains objets automatiquement.", null);
-                } else {
-                    var100 = null;
-                }
-            }
+            var var100: String = enable || modState.isCompatibleWith(cast this.activatedMods) ? (modState.shouldWarn ? GetText.inlineL113(Lang.t, "Attention, ce mod peut débloquer certains objets automatiquement.", null) : null) : GetText.inlineL113(Lang.t, "Ce mod n'est pas compatible avec ceux déjà activés", null);
             var var40: (Void -> Bool);
             var40 = () -> {
-        var activatedMods2: Array<Dynamic>;
-        var var8: Dynamic;
-        var int64: Dynamic;
+        var activatedMods2: Array<haxe.Int64>;
         var var25: Bool;
         if (enable) {
             var index: Int = 0;
             while (true) {
                 activatedMods2 = this.activatedMods;
                 if (index < activatedMods2.length) {
-                    var8 = this.activatedMods[index];
-                    int64 = (modState.item.id : UID).getInt64();
+                    var var8 = this.activatedMods[index];
+                    var int64 = (modState.item.id : UID).getInt64();
                     var25 = var8.high != int64.high || var8.low != int64.low;
                 } else {
                     var25 = false;
@@ -1301,7 +1281,7 @@ class Options extends OptionsBase {
                 }
                 index++;
             }
-            var activatedMods3: Array<Dynamic> = this.activatedMods;
+            var activatedMods3: Array<haxe.Int64> = this.activatedMods;
             if (index < activatedMods3.length) {
                 this.activatedMods.splice(index, 1);
             }
@@ -1315,7 +1295,6 @@ class Options extends OptionsBase {
         this.onResize();
         return false;
     };
-            var39 = enable;
             var tw: OptionWidget;
             tw = super.addToggleWidget(untranslated2, var100, var40, enable, this.scrollerFlow);
             if (!this.cd.fastCheck.exists(306184192) && modState.activated) {
@@ -1330,28 +1309,25 @@ class Options extends OptionsBase {
 
     public function showCredits(): Void {
         this.title.set_text(GetText.inlineL113(Lang.t, "CREDITS", null));
-        var mainFlow2: h2d.Flow = this.mainFlow;
-        var bg2: BG = this.bg;
-        var var146: String = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v02: Null<Float> = (cast Data.gui.byId.get(var146) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-        if (v02 == null) {
-            throw "Castle - GUI : there is no float value for " + var146;
+        {
+            var mainFlow2: h2d.Flow = this.mainFlow;
+            var bg2: BG = this.bg;
+            var var146: String = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
+            var v02: Null<Float> = (cast Data.gui.byId.get(var146) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            if (v02 == null) {
+                throw "Castle - GUI : there is no float value for " + var146;
+            }
+            var process2: Process = bg2.process;
+            var var150: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            var pixelScale: Float = this.get_pixelScale();
+            var var155: Float = cast(v02, Float) * 0.01 * var150 + Std.int(pixelScale);
+            mainFlow2.posChanged = true;
+            mainFlow2.y = var155;
         }
-        var process2: Process = bg2.process;
-        var var150: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var pixelScale: Float = this.get_pixelScale();
-        var var155: Float = cast(v02, Float) * 0.01 * var150 + Std.int(pixelScale);
-        mainFlow2.posChanged = true;
-        mainFlow2.y = var155;
         this.mainFlow.set_verticalSpacing(0);
         var var163: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var21: Int = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        if (var21 > 0) {
-            var21 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var21 = hxd.Window.getInstance().get_height();
-        }
-        var var171: Float = var21 - this.mainFlow.y;
+        var var171:Float = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) - this.mainFlow.y;
+        var maskHeight:Float = var171;
         var bg3: BG = this.bg;
         var var174: String = (bg3.topBotSame ? "op_paddingTop" : "op_paddingBot");
         var v06: Null<Float> = (cast Data.gui.byId.get(var174) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1359,14 +1335,11 @@ class Options extends OptionsBase {
             throw "Castle - GUI : there is no float value for " + var174;
         }
         var process3: Process = bg3.process;
-        var var185: Float = cast(v06, Float) * 0.01;
-        var21 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        if (var21 > 0) {
-            var21 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
-        } else {
-            var21 = hxd.Window.getInstance().get_height();
+        {
+            var var185: Float = cast(v06, Float) * 0.01 * (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+            maskHeight -= var185;
+            this.cbmpScroller=new h2d.Mask(var163,Std.int(maskHeight),null);
         }
-        this.cbmpScroller = new h2d.Mask(var163, Std.int(var171 - var185 * var21), null);
         this.mainFlow.addChild(this.cbmpScroller);
         var interactive: h2d.Interactive = new h2d.Interactive(this.cbmpScroller.width, this.cbmpScroller.height, this.cbmpScroller, null);
         var bg: h2d.Graphics = new h2d.Graphics(this.cbmpScroller);
@@ -1379,27 +1352,15 @@ class Options extends OptionsBase {
         this.creditsFlow.set_isVertical(false);
         this.creditsFlow.set_verticalAlign(h2d.FlowAlign.Top);
         var f: h2d.Flow = new h2d.Flow(this.creditsFlow);
-        var var28: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        if (var28 > 0) {
-            var28 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var28 = hxd.Window.getInstance().get_width();
-        }
-        var28 = var28 >> 1;
-        f.set_minWidth(f.set_maxWidth(var28));
+        f.set_minWidth(f.set_maxWidth(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1)));
         f.set_isVertical(true);
-        var v03: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var ctlKey3246 = "op_paddingLeftSub";
+        var v03: Null<Float> = (cast Data.gui.byId.get(ctlKey3246) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v03 == null) {
-            throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
+            throw "Castle - GUI : there is no float value for " + ctlKey3246;
         }
         var var235: Float = cast(v03, Float) * 0.01;
-        var28 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        if (var28 > 0) {
-            var28 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var28 = hxd.Window.getInstance().get_width();
-        }
-        f.set_paddingLeft(Std.int(var235 * var28 * 0.5));
+        f.set_paddingLeft(Std.int(var235 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.5));
         f.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         Assets.makeText(Lang.t.untranslated("Motion Twin"), null, true, f);
         Assets.makeText("Sébastien \"deepnight\" BÉNARD", Text.COLORS.get("ST"), true, f);
@@ -1458,40 +1419,28 @@ class Options extends OptionsBase {
         Assets.makeText("Dylan \"DxW\" WALKER", Text.COLORS.get("ST"), true, f);
         Assets.makeText("Xin \"XYZ\" YANG", Text.COLORS.get("ST"), true, f);
         f.reflow();
-        f = new h2d.Flow(this.creditsFlow);
-        f.set_isVertical(true);
-        var28 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        if (var28 > 0) {
-            var28 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var28 = hxd.Window.getInstance().get_width();
-        }
-        var28 = var28 >> 1;
-        f.set_minWidth(f.set_maxWidth(var28));
-        var v04: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var thanks = new h2d.Flow(this.creditsFlow);
+        thanks.set_isVertical(true);
+        thanks.set_minWidth(thanks.set_maxWidth(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1)));
+        var ctlKey8907 = "op_paddingLeftSub";
+        var v04: Null<Float> = (cast Data.gui.byId.get(ctlKey8907) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v04 == null) {
-            throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
+            throw "Castle - GUI : there is no float value for " + ctlKey8907;
         }
         var var695: Float = cast(v04, Float) * 0.01;
-        var28 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        if (var28 > 0) {
-            var28 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var28 = hxd.Window.getInstance().get_width();
-        }
-        f.set_paddingRight(Std.int(var695 * var28 * 0.5));
-        f.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
-        Assets.makeText(GetText.inlineL113(Lang.t, "Remerciements", null), null, true, f);
-        var cncLogo: HSprite = new HSprite(Assets.ui, "logoCNC");
-        if (f != null) {
-            f.addChild(cncLogo);
+        thanks.set_paddingRight(Std.int(var695 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.5));
+        thanks.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        Assets.makeText(GetText.inlineL113(Lang.t, "Remerciements", null), null, true, thanks);
+        var zzSmooth0: Null<Bool> = null;
+        var cncLogo: HSprite = new HSprite(Assets.ui, "logoCNC", 0);
+        if (thanks != null) {
+            thanks.addChild(cncLogo);
         }
         var cncLogoPivot: SpritePivot = cncLogo.pivot;
         cncLogoPivot.centerFactorX = 0.0;
         cncLogoPivot.centerFactorY = 0.0;
         cncLogoPivot.usingFactor = true;
         cncLogoPivot.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             cncLogo.smooth = zzSmooth0;
         }
@@ -1501,58 +1450,136 @@ class Options extends OptionsBase {
         cncLogo.scaleX = var726;
         cncLogo.posChanged = true;
         cncLogo.scaleY = var726;
-        Assets.makeText(GetText.inlineL113(Lang.t, "Avec la participation du FAJV grâce au Centre National du Cinéma et de l'Image Animé et le Ministère de l'Économie, de l'Industrie et du Numérique.", null), Text.COLORS.get("ST"), true, f);
-        f.addSpacing(Std.int(this.get_pixelScale() * 10.0));
-        Assets.makeText(GetText.inlineL113(Lang.t, "Un grand merci aux joueurs nous ayant aidé à améliorer le jeu durant l'Accès Anticipé, ainsi qu'à Jérémy VITRY, Alexis RIVES, Derek LIEU, Bastien SANCHEZ, et David FJALARSSON.", null), Text.COLORS.get("ST"), true, f);
-        f.addSpacing(Std.int(this.get_pixelScale() * 10.0));
-        Assets.makeText(GetText.inlineL113(Lang.t, "Nous remercions aussi chaleureusement nos amis et nos familles pour leur soutien tout au long de cette aventure !", null), Text.COLORS.get("ST"), true, f);
+        Assets.makeText(GetText.inlineL113(Lang.t, "Avec la participation du FAJV grâce au Centre National du Cinéma et de l'Image Animé et le Ministère de l'Économie, de l'Industrie et du Numérique.", null), Text.COLORS.get("ST"), true, thanks);
+        thanks.addSpacing(Std.int(this.get_pixelScale() * 10.0));
+        Assets.makeText(GetText.inlineL113(Lang.t, "Un grand merci aux joueurs nous ayant aidé à améliorer le jeu durant l'Accès Anticipé, ainsi qu'à Jérémy VITRY, Alexis RIVES, Derek LIEU, Bastien SANCHEZ, et David FJALARSSON.", null), Text.COLORS.get("ST"), true, thanks);
+        thanks.addSpacing(Std.int(this.get_pixelScale() * 10.0));
+        Assets.makeText(GetText.inlineL113(Lang.t, "Nous remercions aussi chaleureusement nos amis et nos familles pour leur soutien tout au long de cette aventure !", null), Text.COLORS.get("ST"), true, thanks);
         this.widgetsHorizontal = true;
         this.mainFlow.addSpacing(Std.int(this.get_pixelScale() * 5.0));
-        f = new h2d.Flow(this.mainFlow);
-        f.set_paddingLeft(Std.int(this.get_pixelScale() * 20.0));
-        var var785: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        f.set_minWidth(var785);
-        f.set_horizontalAlign(h2d.FlowAlign.Middle);
-        f.set_horizontalSpacing(Std.int(this.get_pixelScale() * 10.0));
-        var createWidgetLogo: ((String, String, String) -> Void) = (__lam0: String, __lam1: String, __lam2: String) -> __anon_37278(__ClosureCtx_24180.Ctx(f, this), __lam0, __lam1, __lam2);
-        createWidgetLogo(GetText.inlineL113(Lang.t, "Motion Twin sur Facebook", null), "logoFacebook", "https://www.facebook.com/motiontwin");
-        createWidgetLogo(GetText.inlineL113(Lang.t, "Motion Twin sur Twitter", null), "logoTwitter", "https://twitter.com/motiontwin");
-        f.reflow();
-        var cbmpScroller2: h2d.Mask = this.cbmpScroller;
-        cbmpScroller2.height -= f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
+        {
+            var logos = new h2d.Flow(this.mainFlow);
+            logos.set_paddingLeft(Std.int(this.get_pixelScale() * 20.0));
+            logos.set_minWidth((((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) : Int));
+            logos.set_horizontalAlign(h2d.FlowAlign.Middle);
+            logos.set_horizontalSpacing(Std.int(this.get_pixelScale() * 10.0));
+            var createWidgetLogo = function(this_:String, text:String, idImg:String):Void {
+                var ow: OptionWidget = new OptionWidget(this, logos);
+                ow.set_verticalAlign(h2d.FlowAlign.Middle);
+                this.widgets.push(ow);
+                var zzSmooth2: Null<Bool> = null;
+                var fbLogo: HSprite = new HSprite(Assets.ui, text, 0);
+                if (ow != null) {
+                    ow.addChild(fbLogo);
+                }
+                var fbLogoPivot: SpritePivot = fbLogo.pivot;
+                fbLogoPivot.centerFactorX = 0.0;
+                fbLogoPivot.centerFactorY = 0.0;
+                fbLogoPivot.usingFactor = true;
+                fbLogoPivot.isUndefined = false;
+                if (zzSmooth2 != null) {
+                    fbLogo.smooth = zzSmooth2;
+                }
+                var pixelScale: Float = this.get_pixelScale();
+                fbLogo.posChanged = true;
+                fbLogo.scaleX = pixelScale;
+                fbLogo.posChanged = true;
+                fbLogo.scaleY = pixelScale;
+                ow.set_paddingLeft(0);
+                var text1: Text = Assets.makeText(this_, null, true, ow);
+                ow.onValidate = () -> Main.openURL(idImg);
+                ow.getGlobalX = () -> this.selection.parent.globalToLocal(text1.localToGlobal(null)).x;
+                ow.getGlobalY = () -> this.selection.parent.globalToLocal(text1.localToGlobal(null)).y;
+                var selection2: HSprite = this.selection;
+                var var36: h2d.col.IPoint;
+                if (!selection2.destroyed && selection2.lib != null && selection2.groupName != null && selection2.frameData != null) {
+                    var frameData2: FrameData = selection2.frameData;
+                    selection2.rawTile.setPosition(frameData2.x, frameData2.y);
+                    selection2.rawTile.setSize(frameData2.wid, frameData2.hei);
+                    var realX2: Float = frameData2.realX;
+                    var realY2: Float = frameData2.realY;
+                    var realWid2: Float = frameData2.realWid;
+                    var realHei2: Float = frameData2.realHei;
+                    var36 = new h2d.col.IPoint();
+                    var p228 = selection2.pivot;
+                    if (!p228.isUndefined && !p228.usingFactor) {
+                        var36.x = -Std.int(selection2.pivot.coordX + realX2);
+                        var36.y = -Std.int(selection2.pivot.coordY + realY2);
+                    } else {
+                        var p232 = selection2.pivot;
+                        if (!p232.isUndefined && p232.usingFactor) {
+                            var36.x = -Std.int(realWid2 * selection2.pivot.centerFactorX + realX2);
+                            var36.y = -Std.int(realHei2 * selection2.pivot.centerFactorY + realY2);
+                        }
+                    }
+                } else {
+                    var rawTileWidth: Float = selection2.rawTile.width;
+                    var rawTileHeight: Float = selection2.rawTile.height;
+                    var36 = new h2d.col.IPoint();
+                    var p241 = selection2.pivot;
+                    if (!p241.isUndefined && !p241.usingFactor) {
+                        var36.x = -Std.int(selection2.pivot.coordX);
+                        var36.y = -Std.int(selection2.pivot.coordY);
+                    } else {
+                        var p245 = selection2.pivot;
+                        if (!p245.isUndefined && p245.usingFactor) {
+                            var36.x = -Std.int(rawTileWidth * selection2.pivot.centerFactorX);
+                            var36.y = -Std.int(rawTileHeight * selection2.pivot.centerFactorY);
+                        }
+                    }
+                }
+                selection2.rawTile.dx = var36.x;
+                selection2.rawTile.dy = var36.y;
+                var rawTileWidth2: Float = selection2.rawTile.width;
+                var var141: Int = Std.int(this.get_pixelScale() * rawTileWidth2);
+                ow.getProperties(text1).minWidth = var141;
+                ow.interactive.onClick = function(e:hxd.Event):Void { this.onValidate(); };
+                ow.interactive.onOver = function(e:hxd.Event):Void {
+                    if (!this.cd.fastCheck.exists(285212672)) {
+                        var indexOf2 = this.widgets.indexOf(ow, null);
+                        this.select(indexOf2, false);
+                    }
+                };
+                var owInteractive: h2d.Interactive = ow.interactive;
+                owInteractive.posChanged = true;
+                owInteractive.x = 0.0;
+            };
+            createWidgetLogo(GetText.inlineL113(Lang.t, "Motion Twin sur Facebook", null), "logoFacebook", "https://www.facebook.com/motiontwin");
+            createWidgetLogo(GetText.inlineL113(Lang.t, "Motion Twin sur Twitter", null), "logoTwitter", "https://twitter.com/motiontwin");
+            logos.reflow();
+            var cbmpScroller2: h2d.Mask = this.cbmpScroller;
+            cbmpScroller2.height -= logos.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
+        }
         this.boxScroller = UIBox.drawBoxMain(Std.int(this.get_pixelScale() * 10.0), this.cbmpScroller.height * 0.9, 0, 0, 856613, null);
         var boxScroller3: UIBox = this.boxScroller;
-        var v05: Null<Float> = (cast Data.gui.byId.get("op_paddingLeftSub") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
-        if (v05 == null) {
-            throw "Castle - GUI : there is no float value for " + "op_paddingLeftSub";
+        {
+            var ctlKey12444 = "op_paddingLeftSub";
+            var v05: Null<Float> = (cast Data.gui.byId.get(ctlKey12444) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+            if (v05 == null) {
+                throw "Castle - GUI : there is no float value for " + ctlKey12444;
+            }
+            var var835: Float = cast(v05, Float) * 0.01;
+            var var45 = Std.int(var835 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()));
+            var boxScroller2: UIBox = this.boxScroller;
+            var var852: Int = var45 - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2);
+            var newX:Float = var852 - Std.int(this.get_pixelScale()*20.0);
+            boxScroller3.posChanged = true;
+            boxScroller3.x = newX;
+            boxScroller3.posChanged = true;
+            boxScroller3.y = this.cbmpScroller.height * 0.05;
         }
-        var var835: Float = cast(v05, Float) * 0.01;
-        var var45: Int = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        if (var45 > 0) {
-            var45 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
-        } else {
-            var45 = hxd.Window.getInstance().get_width();
-        }
-        var var840: Float = var45;
-        var45 = Std.int(var835 * var840);
-        var boxScroller2: UIBox = this.boxScroller;
-        var var852: Int = var45 - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2);
-        var var857: Int = Std.int(this.get_pixelScale() * 20.0);
-        boxScroller3.posChanged = true;
-        boxScroller3.x = var852 - var857;
-        boxScroller3.posChanged = true;
-        boxScroller3.y = this.cbmpScroller.height * 0.05;
         this.cbmpScroller.addChild(this.boxScroller);
         var var868: Null<Float> = 0.5;
         var var136: Null<Float> = 0.5;
-        var cbmpScroller3: h2d.Mask = this.cbmpScroller;
+        var zzSmooth1: Null<Bool> = null;
+        var cbmpScroller3: h2d.Object<Dynamic> = this.cbmpScroller;
         if (var136 == null) {
             var136 = 0.0;
         }
         if (var868 == null) {
             var868 = 0.0;
         }
-        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
+        var hSprite: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
         if (cbmpScroller3 != null) {
             cbmpScroller3.addChild(hSprite);
         }
@@ -1561,7 +1588,6 @@ class Options extends OptionsBase {
         pivot2.centerFactorY = cast(var136, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite.smooth = zzSmooth1;
         }
@@ -1581,66 +1607,53 @@ class Options extends OptionsBase {
         sliderScroller3.posChanged = true;
         sliderScroller3.y = this.boxScroller.y;
         interactive.onWheel = function(e: hxd.Event) {
-        var arg0CreditsFlow: h2d.Flow;
-        var var34: Float;
-        var arg0CreditsFlow2: h2d.Flow;
-        var var45: Float;
-        var arg0CreditsFlow3: h2d.Flow;
-        var arg0CreditsFlow4: h2d.Flow;
-        var outerHeight2: Int;
-        var cbmpScrollerHeight: Int;
-        
-        var var19: ((Float) -> Void);
-        var outerHeight: Int = this.creditsFlow.get_outerHeight();
-        if (this.cbmpScroller.height < outerHeight) {
-            if (e.wheelDelta > 0.0) {
-                arg0CreditsFlow = this.creditsFlow;
-                var34 = arg0CreditsFlow.y - Std.int(this.get_pixelScale() * 40.0);
-                arg0CreditsFlow.posChanged = true;
-                arg0CreditsFlow.y = var34;
-            } else {
-                if (e.wheelDelta < 1.0) {
-                    arg0CreditsFlow2 = this.creditsFlow;
-                    var45 = arg0CreditsFlow2.y + Std.int(this.get_pixelScale() * 40.0);
-                    arg0CreditsFlow2.posChanged = true;
-                    arg0CreditsFlow2.y = var45;
+            var var45: Float;
+            var var19: ((Float) -> Void);
+            var outerHeight: Int = this.creditsFlow.get_outerHeight();
+            if (this.cbmpScroller.height < outerHeight) {
+                if (e.wheelDelta > 0.0) {
+                    var arg0CreditsFlow: h2d.Flow = this.creditsFlow;
+                    var var34: Float = arg0CreditsFlow.y - Std.int(this.get_pixelScale() * 40.0);
+                    arg0CreditsFlow.posChanged = true;
+                    arg0CreditsFlow.y = var34;
+                } else {
+                    if (e.wheelDelta < 1.0) {
+                        var arg0CreditsFlow2: h2d.Flow = this.creditsFlow;
+                        var45 = arg0CreditsFlow2.y + Std.int(this.get_pixelScale() * 40.0);
+                        arg0CreditsFlow2.posChanged = true;
+                        arg0CreditsFlow2.y = var45;
+                    }
                 }
+                var creditsFlowY: Float = this.creditsFlow.y;
+                if (creditsFlowY > 0.0) {
+                    var arg0CreditsFlow3: h2d.Flow = this.creditsFlow;
+                    arg0CreditsFlow3.posChanged = true;
+                    arg0CreditsFlow3.y = 0.0;
+                }
+                var creditsFlowY2: Float = this.creditsFlow.y;
+                if (creditsFlowY2 < -this.creditsFlow.get_outerHeight() + this.cbmpScroller.height) {
+                    var arg0CreditsFlow4: h2d.Flow = this.creditsFlow;
+                    var target:Float = -this.creditsFlow.get_outerHeight() + this.cbmpScroller.height;
+                    arg0CreditsFlow4.posChanged = true;
+                    arg0CreditsFlow4.y = target;
+                }
+                var arg0Tw: Tweenie = this.tw;
+                var boxScrollerY: Float = this.boxScroller.y;
+                var arg0BoxScroller: UIBox = this.boxScroller;
+                var hei2: Int = arg0BoxScroller.hei;
+                var var74: Float = arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale();
+                var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
+                    var arg0SliderScroller: HSprite = this.sliderScroller;
+                    arg0SliderScroller.posChanged = true;
+                    arg0SliderScroller.y = cast(_setV, Float);
+                }, null, boxScrollerY + (hei2 + Std.int(var74) * 2) * -(this.creditsFlow.y / (this.creditsFlow.get_outerHeight() - this.cbmpScroller.height)), null, 200.0);
+                this.sliderScroller.set_visible(this.boxScroller.set_visible(true));
+            } else {
+                this.sliderScroller.set_visible(this.boxScroller.set_visible(true));
             }
-            var creditsFlowY: Float = this.creditsFlow.y;
-            if (creditsFlowY > 0.0) {
-                arg0CreditsFlow3 = this.creditsFlow;
-                arg0CreditsFlow3.posChanged = true;
-                arg0CreditsFlow3.y = 0.0;
-            }
-            var creditsFlowY2: Float = this.creditsFlow.y;
-            if (creditsFlowY2 < -this.creditsFlow.get_outerHeight() + this.cbmpScroller.height) {
-                arg0CreditsFlow4 = this.creditsFlow;
-                outerHeight2 = this.creditsFlow.get_outerHeight();
-                cbmpScrollerHeight = this.cbmpScroller.height;
-                arg0CreditsFlow4.posChanged = true;
-                arg0CreditsFlow4.y = -outerHeight2 + cbmpScrollerHeight;
-            }
-            var arg0Tw: Tweenie = this.tw;
-            var boxScrollerY: Float = this.boxScroller.y;
-            var arg0BoxScroller: UIBox = this.boxScroller;
-            var hei2: Int = arg0BoxScroller.hei;
-            var var74: Float = arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale();
-            
-            
-            
-
-            var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
-        arg0SliderScroller.y = cast(_setV, Float);
-        }, null, boxScrollerY + (hei2 + Std.int(var74) * 2) * -(this.creditsFlow.y / (this.creditsFlow.get_outerHeight() - this.cbmpScroller.height)), 200.0);
-            this.sliderScroller.set_visible(this.boxScroller.set_visible(true));
-        } else {
-            this.sliderScroller.set_visible(this.boxScroller.set_visible(true));
-        }
-        this.select(this.curWidgetId, false);
-    };
-        f.reflow();
+            this.select(this.curWidgetId, false);
+        };
+        thanks.reflow();
         this.creditsFlow.reflow();
         this.sliderScroller.set_visible(this.boxScroller.set_visible(bg.set_visible(this.creditsFlow.get_outerHeight() > this.cbmpScroller.height)));
     }

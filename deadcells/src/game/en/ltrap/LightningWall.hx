@@ -421,21 +421,19 @@ class LightningWall extends en.LevelTrap {
                         continue;
                     }
                     var var20: Bool;
-                    if (this.rot != 0 && this.rot != 2) {
-                        var20 = false;
-                    } else {
-                        var var101: Float;
-                        var101 = this.cx - e.cx;
+                    if (this.rot == 0 || this.rot == 2) {
+                        var var101: Float = this.cx - e.cx;
                         var20 = (var101 < 0.0 ? -var101 : var101) > 2.0;
+                    } else {
+                        var20 = false;
                     }
                     var var21: Bool;
                     if (!var20) {
-                        if (this.rot != 1 && this.rot != 3) {
-                            var21 = false;
-                        } else {
-                            var var112: Float;
-                            var112 = this.cy - e.cy;
+                        if (this.rot == 1 || this.rot == 3) {
+                            var var112: Float = this.cy - e.cy;
                             var21 = (var112 < 0.0 ? -var112 : var112) > 2.0;
+                        } else {
+                            var21 = false;
                         }
                     } else {
                         var21 = true;
@@ -443,42 +441,35 @@ class LightningWall extends en.LevelTrap {
                     if (var21) {
                         continue;
                     }
-                    var pLen: Int;
-                    pLen = this.len * 24;
+                    var pLen: Int = this.len * 24;
                     var var23: Bool;
                     if (this.canBeActive()) {
-                        var rot2: Int;
-                        rot2 = this.rot;
-                        var var139: Float;
-                        var var180: Float;
-                        var var236: Float;
-                        var var277: Float;
+                        var rot2: Int = this.rot;
                         switch (rot2) {
                             case 0:
-                                var180 = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                                var23 = this.radius + e.radius >= (var180 < 0.0 ? -var180 : var180) && this.endBallY < (e.cy + e.yr) * 24.0 - e.hei * 0.5 && (this.cy + this.yr) * 24.0 - this.hei * 0.5 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                var var180: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                                var23 = (var180 < 0.0 ? -var180 : var180) <= this.radius + e.radius && (e.cy + e.yr) * 24.0 - e.hei * 0.5 > this.endBallY && (e.cy + e.yr) * 24.0 - e.hei * 0.5 <= (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                             case 1:
-                                var236 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
-                                var23 = this.radius + e.radius >= (var236 < 0.0 ? -var236 : var236) && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 15.0 && (e.cx + e.xr) * 24.0 < this.endBallX + 15.0;
+                                var var236: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                                var23 = (var236 < 0.0 ? -var236 : var236) <= this.radius + e.radius && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 15.0 && (e.cx + e.xr) * 24.0 < this.endBallX + 15.0;
                             case 2:
-                                var277 = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                                var23 = this.radius + e.radius >= (var277 < 0.0 ? -var277 : var277) && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 && (e.cy + e.yr) * 24.0 - e.hei * 0.5 < this.endBallY;
+                                var var277: Float = (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                                var23 = (var277 < 0.0 ? -var277 : var277) <= this.radius + e.radius && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 && (e.cy + e.yr) * 24.0 - e.hei * 0.5 < this.endBallY;
                             default:
-                                var139 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
-                                var23 = this.radius + e.radius >= (var139 < 0.0 ? -var139 : var139) && this.endBallX - 15.0 < (e.cx + e.xr) * 24.0 && (this.cx + this.xr) * 24.0 + 15.0 >= (e.cx + e.xr) * 24.0;
+                                var var139: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
+                                var23 = (var139 < 0.0 ? -var139 : var139) <= this.radius + e.radius && (e.cx + e.xr) * 24.0 > this.endBallX - 15.0 && (e.cx + e.xr) * 24.0 <= (this.cx + this.xr) * 24.0 + 15.0;
                         }
                     } else {
                         var23 = false;
                     }
                     if (var23) {
-                        var a: tool.atk.AttackData;
-                        a = tool.atk.AttackUtils.createFromMob(this, cast 10, null);
+                        var amount:Int = 10;
+                        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, (amount:Float), null);
                         a.addTag(7);
                         a.addTag(9);
                         tool.atk.AttackUtils.hit(a, e);
                         if (a.isSuccess()) {
-                            var f: Float;
-                            f = e.getDiminishingFactor(64, 1, 5, null);
+                            var f: Float = e.getDiminishingFactor(64, 1, 5, null);
                             e.setAffectS(8, 0.2 * f);
                             if (Std.is(e, en.Hero)) {
                                 (cast e : en.Hero).cancelMainSkills(null);
@@ -486,88 +477,32 @@ class LightningWall extends en.LevelTrap {
                             }
                         }
                         e.cancelVelocities();
-                        var rot3: Int;
-                        rot3 = this.rot;
+                        var rot3: Int = this.rot;
                         var var370: tool.Cooldown;
                         var var399: tool.Cooldown;
-                        var r: Float;
                         var var431: Int;
                         var hero: en.Hero;
-                        var from: tool.FPoint;
                         var from1: tool.FPoint;
                         switch (rot3) {
                             case 0, 2:
+                                e.bump(0.45 * ((e.cx + e.xr) * 24.0 > (this.cx + this.xr) * 24.0 ? 1 : -1), 0.0, null);
                             default:
-                                e.bump(0.0, 0.45 * ((this.cy + this.yr) * 24.0 - this.hei * 0.5 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 ? 1 : -1), null);
-                                var370 = e.cd;
-                                var370._setF(981467136, 0.1 * e.cd.baseFps, false);
-                                var399 = this.cd;
-                                var399._setF(952107008, 0.25 * this.cd.baseFps, false);
-                                r = (!Std.is(e, en.Mob) && !Std.is(e, en.Hero) ? 0.1 : 1.0);
-                                var431 = this.rot;
-                                switch (var431) {
-                                    case 0, 2:
-                                    default:
-                                        this._level.fx.lightningWallHit((e.cx + e.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.getWallAng(), r, this.lightningSecColor);
-                                        this._level.fx.disintegrate(e, this.lightningMainColor, r);
-                                        if (!Std.is(e, en.Hero) && !Std.is(e, pow.PolloPower)) {
-                                            e.kill();
-                                            continue;
-                                        }
-                                        if (Std.is(e, pow.PolloPower)) {
-                                            hero = (cast e : pow.PolloPower).pHero;
-                                        } else {
-                                            hero = (cast e : en.Hero);
-                                        }
-                                        from = new tool.FPoint((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5);
-                                        this.hitHero(hero, from);
-                                        continue;
-                                }
-                                this._level.fx.lightningWallHit((this.cx + this.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, this.getWallAng(), r, this.lightningSecColor);
-                                this._level.fx.disintegrate(e, this.lightningMainColor, r);
-                                if (!Std.is(e, en.Hero) && !Std.is(e, pow.PolloPower)) {
-                                    e.kill();
-                                    continue;
-                                }
-                                if (Std.is(e, pow.PolloPower)) {
-                                    hero = (cast e : pow.PolloPower).pHero;
-                                } else {
-                                    hero = (cast e : en.Hero);
-                                }
-                                from1 = new tool.FPoint((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5);
-                                this.hitHero(hero, from1);
-                                continue;
+                                e.bump(0.0, 0.45 * ((e.cy + e.yr) * 24.0 - e.hei * 0.5 > (this.cy + this.yr) * 24.0 - this.hei * 0.5 ? 1 : -1), null);
                         }
-                        e.bump(0.45 * ((this.cx + this.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? 1 : -1), 0.0, null);
                         var370 = e.cd;
                         var370._setF(981467136, 0.1 * e.cd.baseFps, false);
                         var399 = this.cd;
                         var399._setF(952107008, 0.25 * this.cd.baseFps, false);
-                        r = (!Std.is(e, en.Mob) && !Std.is(e, en.Hero) ? 0.1 : 1.0);
+                        var r = (Std.is(e, en.Mob) || Std.is(e, en.Hero)) ? 1.0 : 0.1;
                         var431 = this.rot;
                         switch (var431) {
                             case 0, 2:
+                                this._level.fx.lightningWallHit((this.cx + this.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, this.getWallAng(), r, this.lightningSecColor);
                             default:
                                 this._level.fx.lightningWallHit((e.cx + e.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.getWallAng(), r, this.lightningSecColor);
-                                this._level.fx.disintegrate(e, this.lightningMainColor, r);
-                                if (!Std.is(e, en.Hero) && !Std.is(e, pow.PolloPower)) {
-                                    e.kill();
-                                    continue;
-                                }
-                                if (Std.is(e, pow.PolloPower)) {
-                                    hero = (cast e : pow.PolloPower).pHero;
-                                } else {
-                                    hero = (cast e : en.Hero);
-                                }
-                                from1 = new tool.FPoint((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5);
-                                this.hitHero(hero, from1);
-                                continue;
                         }
-                        this._level.fx.lightningWallHit((this.cx + this.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, this.getWallAng(), r, this.lightningSecColor);
                         this._level.fx.disintegrate(e, this.lightningMainColor, r);
-                        if (!Std.is(e, en.Hero) && !Std.is(e, pow.PolloPower)) {
-                            e.kill();
-                        } else {
+                        if (Std.is(e, en.Hero) || Std.is(e, pow.PolloPower)) {
                             if (Std.is(e, pow.PolloPower)) {
                                 hero = (cast e : pow.PolloPower).pHero;
                             } else {
@@ -575,6 +510,8 @@ class LightningWall extends en.LevelTrap {
                             }
                             from1 = new tool.FPoint((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5);
                             this.hitHero(hero, from1);
+                        } else {
+                            e.kill();
                         }
                     }
                 }

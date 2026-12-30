@@ -107,7 +107,7 @@ class TimeKeeperBot extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var distance: Array<Float> = [0.0];
+        var distance = 0.0;
         this.dashInf = super.getOldSkillInfos("dash");
         this.dashArea = new tool.Area(this.radius * 4.0, this.hei);
         this.dashArea.setRelativePos(this, this.radius * 2.0, 0.0);
@@ -115,7 +115,113 @@ class TimeKeeperBot extends en.Mob {
         this.dash.setTimers(this.dashInf.charge, this.dashInf.coolDown, null);
         this.dash.useSoundsFromMob(this.dashInf);
         this.dash.hitFrame = this.dashInf.hitFrame;
-        this.dash.dynOnChargeStart = function(): Void { __anon_28849(__ClosureCtx_14269.Ctx(distance, this)); };
+        this.dash.dynOnChargeStart = function(): Void {
+            if (this.get_pf() == null || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) == null) {
+            this.dash.interrupt();
+            return;
+        }
+        distance = 0.0;
+                    var pf2: Platform;
+                    pf2 = this.get_pf();
+                    var var53: Room;
+                    if (this._level == null) {
+                        var53 = null;
+                    } else {
+                        var var56: LevelMap = (this._level == null ? null : this._level.map);
+                        var53 = var56.getRoomAt(this.cx, this.cy);
+                    }
+                    var id2: Int;
+                    id2 = var53.id;
+                    var lMap3: LevelMap;
+                    lMap3 = pf2.lMap;
+                    var left2: Int;
+                    left2 = pf2.left;
+                    var walkY2: Int;
+                    walkY2 = pf2.walkY;
+                    var var71: Int = (left2 >= 0 && left2 < lMap3.wid && walkY2 >= 0 && walkY2 < lMap3.hei ? lMap3.cellToRoom[left2 + walkY2 * lMap3.wid] : -1);
+                    var var20: Bool;
+                    if (var71 == id2) {
+                        var lMap2: LevelMap;
+                        lMap2 = pf2.lMap;
+                        var var79: Int;
+                        var79 = pf2.left + pf2.wid - 1;
+                        var walkY3: Int;
+                        walkY3 = pf2.walkY;
+                        var var88: Int = (var79 >= 0 && var79 < lMap2.wid && walkY3 >= 0 && walkY3 < lMap2.hei ? lMap2.cellToRoom[var79 + walkY3 * lMap2.wid] : -1);
+                        var20 = var88 == id2;
+                    } else {
+                        var20 = false;
+                    }
+                    if (!var20) {
+                        while (distance < cast(this.dashInf.props.distance, Float)) {
+                            var pfRoom: Room;
+                            pfRoom = this._level.map.getRoomAt(this.cx + this.dir * Std.int(distance + 1.0), this.get_pf().walkY);
+                            if (pfRoom == null) break;
+                    var pfRoomId: Int;
+                                pfRoomId = pfRoom.id;
+                                var var27: Room;
+                                if (this._level == null) {
+                                    var27 = null;
+                                } else {
+                                    var var126: LevelMap = (this._level == null ? null : this._level.map);
+                                    var27 = var126.getRoomAt(this.cx, this.cy);
+                                }
+                                if (pfRoomId != var27.id) {
+                                    break;
+                                }
+                    distance += 1.0;
+                        }
+                    } else {
+                        var pf3: Platform;
+                        pf3 = this.get_pf();
+                        var cx2: Int;
+                        cx2 = this.cx;
+                        var dir2: Int;
+                        dir2 = this.dir;
+                        var var151: Int = (dir2 == -1 ? cx2 - pf3.left : pf3.left + pf3.wid - 1 - cx2);
+                        var pf: Platform;
+                        pf = this.get_pf();
+                        var dir3: Int;
+                        dir3 = this.dir;
+                        var var29: Bool;
+                        if (dir3 == -1) {
+                            var lMap4: LevelMap;
+                            lMap4 = pf.lMap;
+                            var var164: Int;
+                            var164 = pf.left - 1;
+                            var walkY4: Int;
+                            walkY4 = pf.walkY;
+                            var29 = lMap4.hasColl(var164, walkY4);
+                        } else {
+                            var lMap5: LevelMap;
+                            lMap5 = pf.lMap;
+                            var var187: Int;
+                            var187 = pf.left + pf.wid - 1 + 1;
+                            var walkY5: Int;
+                            walkY5 = pf.walkY;
+                            var29 = lMap5.hasColl(var187, walkY5);
+                        }
+                        var var205: Int;
+                        var205 = (var29 ? 3 : 0);
+                        var propsDistance2: Float;
+                        propsDistance2 = cast(this.dashInf.props.distance, Float);
+                        var min2: Float;
+                        min2 = Math.min(var151 - var205, propsDistance2);
+                        distance = min2;
+                    }
+                    var var223: Float;
+                    var223 = distance;
+                    if (var223 < 3.0) {
+                        this.dash.interrupt();
+                        return;
+                    }
+                    if (this.delayedVolte != null) {
+                        this.onDelayedVolteCancel();
+                        this.delayedVolte = null;
+                    }
+                    this.dash.playChargeSfx(null, null);
+                    return;
+    };
         this.dash.dynOnCharging = (this_) -> {
         var lMap2: LevelMap;
         var var51: Int;
@@ -125,31 +231,30 @@ class TimeKeeperBot extends en.Mob {
         var var72: Int;
         var walkY3: Int;
         var fx2: Fx = this._level.fx;
-        var var25: Float = this.cx + this.xr;
+        var var25: Float = (this.cx + this.xr) * 24.0;
         var var38: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-        var var40: Float = distance[0];
+        var var40: Float = distance;
         if (this.get_pf() != null) {
             var pf: Platform = this.get_pf();
             var dir2: Int = this.dir;
             if (dir2 == -1) {
-                lMap2 = pf.lMap;
-                var51 = pf.left - 1;
-                walkY2 = pf.walkY;
-                var16 = lMap2.hasColl(var51, walkY2);
+                var16 = pf.lMap.hasColl(pf.left - 1, pf.walkY);
             } else {
-                lMap3 = pf.lMap;
-                var72 = pf.left + pf.wid - 1 + 1;
-                walkY3 = pf.walkY;
-                var16 = lMap3.hasColl(var72, walkY3);
+                var16 = pf.lMap.hasColl(pf.left + pf.wid - 1 + 1, pf.walkY);
             }
         } else {
             var16 = false;
         }
-        fx2.timeKeeperDash(var25 * 24.0, var38, (var40 + (var16 ? 3 : 0)) * 24.0, this.dir, this_, 15637265);
+        fx2.timeKeeperDash(var25, var38, (var40 + (var16 ? 3 : 0)) * 24.0, this.dir, this_, 15637265);
         return;
     };
         this.dash.dynOnChargeComplete = function(): Void { this.dash.playReleaseSfx(null, null); };
-        this.dash.dynOnExecute = function(__lam0: Float): Void { __anon_28852(__ClosureCtx_14269.Ctx(distance, this), __lam0); };
+        this.dash.dynOnExecute = function(rtLiftedArg0: Float): Void {
+            this.isDashing = true;
+            this.get_mvWalk().hJump(this.dir * distance, 0.0, cast(this.dashInf.props.speed, Float), false);
+            this.spr.get_anim().play("slash", null, null).loop(null);
+            this._level.fx.playTimeKeeperAttack(this, "kingsBladeFxDash", 1, 16773535, 16530435);
+        };
         this.dash.dynOnInterrupt = function(_arg): Void { this.endDash(true); };
         this.smokebombInf = super.getOldSkillInfos("smokeBomb");
         this.smokebomb = super.createOldSkill("smokeBomb", null);

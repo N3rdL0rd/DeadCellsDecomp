@@ -214,9 +214,9 @@ class KunaiMaster extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("first");
-        var lastShootAng: Array<Float> = [0.0];
-        var ang: Array<Float> = [0.0];
-        var aiming: Array<Bool> = [true];
+        var lastShootAng: Array<Float> = (untyped [0.0]);
+        var ang: Array<Float> = (untyped [0.0]);
+        var aiming: Array<Bool> = (untyped [true]);
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         a.canUse = function(): Bool {
         var arg0ATarget: Entity;
@@ -229,8 +229,10 @@ class KunaiMaster extends en.Mob {
         var arg0Cx: Int;
         var arg0ATarget2: Entity;
         var var18: Int;
-        var var65: Int;
-        if (this.flewOnce && !this.cd.fastCheck.exists(557842432)) {
+        if (!this.flewOnce || this.cd.fastCheck.exists(557842432)) {
+            return false;
+        }
+        {
             if (this.getOldSkill("flee").isReady()) {
                 arg0ATarget = this.aTarget;
                 if (arg0ATarget == null) {
@@ -249,8 +251,6 @@ class KunaiMaster extends en.Mob {
             } else {
                 var16 = true;
             }
-        } else {
-            return false;
         }
         if (!var16) {
             if (this.get_pf() != null) {
@@ -260,31 +260,20 @@ class KunaiMaster extends en.Mob {
                 if (arg0ATarget2 == null) {
                     var18 = this.dir;
                 } else {
-                    var18 = ((arg0ATarget2.cx + arg0ATarget2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                    var18 = ((this.cx + this.xr) * 24.0 > (arg0ATarget2.cx + arg0ATarget2.xr) * 24.0 ? -1 : 1);
                 }
             } else {
                 return false;
             }
-            if (-var18 == -1) {
-                var65 = arg0Cx - pf.left;
-            } else {
-                var65 = pf.left + pf.wid - 1 - arg0Cx;
-            }
-            return var65 <= 3;
+            return (-var18 == -1 ? arg0Cx - pf.left : pf.left + pf.wid - 1 - arg0Cx) <= 3;
         }
         return true;
     };
         a.addSurroundingCircle((cast 11) * 0.8);
         a.dynOnChargeStart = () -> {
-        var eCd: tool.Cooldown;
         var var90: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var1: Array<Dynamic> = aiming;
-        var1[0] = true;
-        var var8: en.mob.KunaiMaster = this;
-        var propsCount: Null<Int> = inf.props.count;
-        var8.count = cast(propsCount, Int);
+        aiming[0] = true;
+        this.count = cast((inf.props.count : Null<Int>), Int);
         var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
@@ -292,35 +281,14 @@ class KunaiMaster extends en.Mob {
         this._level.fx.chargeStarFree(this.get_shootX() - this.dir * 24, this.get_shootY(), inf.charge, 16580608);
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 46303) : Array<en.mob.KunaiMaster>)) {
             if (e.life > 0 && !e.destroyed && e != this) {
-                eCd = e.cd;
-                var90 = Math.ffloor(cast(inf.props.lock, Float) * e.cd.baseFps * 1000.0) / 1000.0;
-                get2 = eCd.fastCheck.get(557842432);
-                if (get2 != null && var90 < get2.frames && false) {
-                    continue;
-                }
-                if (var90 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        eCd.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        eCd.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var90;
-                    } else {
-                        cdInst = new tool.Cooldown.CdInst(557842432, var90);
-                        eCd.fastCheck.set(557842432, cdInst);
-                        eCd.cdList.push(cdInst);
-                    }
-                }
+                e.cd._setF(557842432, cast(inf.props.lock, Float) * e.cd.baseFps, false);
             }
         }
         a.playChargeSfx(null, null);
         return;
     };
         a.dynOnAttackAnim = () -> {
-        var var1: Array<Dynamic> = aiming;
-        var1[0] = false;
+        aiming[0] = false;
         var play2: AnimManager = this.spr.get_anim().play(this.getAnimIdFromShootAng(ang[0]), null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
@@ -328,18 +296,35 @@ class KunaiMaster extends en.Mob {
         a.playReleaseSfx(null, null);
         return;
     };
-        a.dynOnCharging = function(__lam0: Float): Void { __anon_28158(__ClosureCtx_13299.Ctx(inf, ang, aiming, this), __lam0); };
-        a.dynOnExecute = function(__lam0: Float): Void { __anon_28159(__ClosureCtx_13301.Ctx(inf, lastShootAng, ang, this), __lam0); };
+        a.dynOnCharging = function(__lam0: Float): Void {
+            this._level.fx.chargeCircleToDot(this.get_shootX() - this.dir * 24, this.get_shootY(), 24.0, __lam0, 16632320, 16580608);
+            if (aiming[0]) {
+                var rtAim: Float = (this.getClampedShootAng(this.aTarget, (this.dir == 1 ? 0.0 : 3.14), cast(inf.props.ang, Float)) : Float);
+                ang[0] = rtAim;
+            }
+        };
+        a.dynOnExecute = function(__lam0: Float): Void {
+            lastShootAng[0] = ang[0];
+            this.shoot(inf, ang[0]);
+            var var32: en.mob.KunaiMaster = this;
+            var var34: Int = var32.count - 1;
+            var32.count = var34;
+            if (var34 > 0) {
+                var oldSkill: OldSkill = this.getOldSkill("chain");
+                if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                    throw "Not a OldMobSkill: " + "chain";
+                }
+                this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
+            }
+        };
         a.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("chain");
         var a1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         a1.dynOnChargeStart = () -> {
-        var count2: Int = this.count;
-        if (count2 <= 0) {
+        if (this.count <= 0) {
             a1.interrupt();
         }
-        var var6: Array<Dynamic> = aiming;
-        var6[0] = true;
+        aiming[0] = true;
         var loop2: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
@@ -349,8 +334,7 @@ class KunaiMaster extends en.Mob {
         return;
     };
         a1.dynOnAttackAnim = () -> {
-        var var1: Array<Dynamic> = aiming;
-        var1[0] = false;
+        aiming[0] = false;
         var play2: AnimManager = this.spr.get_anim().play(this.getAnimIdFromShootAng(ang[0]), null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
@@ -358,8 +342,27 @@ class KunaiMaster extends en.Mob {
         a1.playReleaseSfx(null, null);
         return;
     };
-        a1.dynOnCharging = function(__lam0: Float): Void { __anon_28163(__ClosureCtx_13308.Ctx(lastShootAng, ang, aiming, this, inf1), __lam0); };
-        a1.dynOnExecute = function(__lam0: Float): Void { __anon_28164(__ClosureCtx_13310.Ctx(lastShootAng, ang, this, inf1), __lam0); };
+        a1.dynOnCharging = function(__lam0: Float): Void {
+            this._level.fx.chargeCircleToDot(this.get_shootX(), this.get_shootY(), 24.0, __lam0, 16632320, 16580608);
+            if (aiming[0]) {
+                var rtAim: Float = (this.getClampedShootAng(this.aTarget, lastShootAng[0], cast(inf1.props.ang, Float)) : Float);
+                ang[0] = rtAim;
+            }
+        };
+        a1.dynOnExecute = function(__lam0: Float): Void {
+            lastShootAng[0] = ang[0];
+            this.shoot(inf1, ang[0]);
+            var var32: en.mob.KunaiMaster = this;
+            var var34: Int = var32.count - 1;
+            var32.count = var34;
+            if (var34 > 0) {
+                var oldSkill: OldSkill = this.getOldSkill("chain");
+                if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                    throw "Not a OldMobSkill: " + "chain";
+                }
+                this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
+            }
+        };
         a1.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("swap");
         this.swapSkill = new OldSkill(inf2.id, this, function(_arg: Float) {
@@ -379,20 +382,11 @@ class KunaiMaster extends en.Mob {
         this.fleeSkill.useSoundsFromMob(inf3);
         this.fleeRange = cast(inf3.props.range, Int);
         this.fleeSkill.dynOnExecute = (inf) -> {
-        var cdInst: tool.Cooldown.CdInst;
-        var var50: Int;
-        this.cd._setS(559939584, cast(inf3.props.duration, Float), false);
+        this.cd._setF(559939584, cast(inf3.props.duration, Float) * this.cd.baseFps, false);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget2: Entity = this.aTarget;
-        if (aTarget2 == null) {
-            var50 = this.dir;
-        } else {
-            var var56: Float = this.cx + this.xr;
-            var50 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var56 * 24.0 ? -1 : 1);
-        }
-        var propsDistance: Float = cast(inf3.props.distance, Float);
-        mvWalk.hJump(-var50 * propsDistance, 0.5, cast(inf3.props.speed, Float), false);
-        this.cd._setS(562036736, 2.0, false);
+        mvWalk.hJump(-(aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf3.props.distance, Float), 0.5, cast(inf3.props.speed, Float), false);
+        this.cd._setF(562036736, 2.0 * this.cd.baseFps, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         this.fleeSkill.playReleaseSfx(null, null);
         this.flewOnce = true;

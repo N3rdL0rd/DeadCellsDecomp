@@ -741,688 +741,67 @@ class Homunculus extends Entity {
             var155 = true;
         }
         if (!var155 && !this.forCinematic && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(255852544) && !this.cd.fastCheck.exists(801112064)) {
-            var var22: Float;
-            var var48: Float;
-            var var50: Float;
-            var var57: Float;
             if (!this.wallClimbing) {
-                var controller5: tool.Controller.ControllerAccess;
-                controller5 = this.controller;
-                var var170: Int;
-                var170 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks: Array<Int>;
-                movementSticks = controller5.getMovementSticks(null);
-                var leftDeadZone2: Null<Float>;
-                leftDeadZone2 = controller5.leftDeadZone;
-                var var183: Float;
-                if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-                    var parent3: tool.Controller;
-                    parent3 = controller5.parent;
-                    var var33: Int;
-                    var33 = parent3.get_bindings().primary[11];
-                    var var191: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var33 >= 0 ? hxd.Key.isDown(var33) : false);
-                    var var38: Bool;
-                    if (!var191) {
-                        var var195: Int;
-                        var195 = parent3.get_bindings().secondary[11];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var195 >= 0) {
-                            var38 = hxd.Key.isDown(var195);
-                        } else {
-                            var38 = false;
-                        }
-                    } else {
-                        var38 = true;
-                    }
-                    var var40: Bool;
-                    if (!var38) {
-                        var var207: Int;
-                        var207 = parent3.get_bindings().third[11];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var207 >= 0) {
-                            var40 = hxd.Key.isDown(var207);
-                        } else {
-                            var40 = false;
-                        }
-                    } else {
-                        var40 = true;
-                    }
-                    if (!(!var40 && !parent3.padIsDown(parent3.get_bindings().padA[11]) && !parent3.padIsDown(parent3.get_bindings().padB[11])) || parent3.padIsDown(parent3.get_bindings().padC[11])) {
-                        var22 = -1.0 * var170;
-                        var183 = var22;
-                    } else {
-                        var parent2: tool.Controller;
-                        parent2 = controller5.parent;
-                        var var244: Int;
-                        var244 = parent2.get_bindings().primary[13];
-                        var var254: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var244 >= 0 ? hxd.Key.isDown(var244) : false);
-                        var var43: Bool;
-                        if (!var254) {
-                            var var258: Int;
-                            var258 = parent2.get_bindings().secondary[13];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var258 >= 0) {
-                                var43 = hxd.Key.isDown(var258);
-                            } else {
-                                var43 = false;
-                            }
-                        } else {
-                            var43 = true;
-                        }
-                        var var45: Bool;
-                        if (!var43) {
-                            var var270: Int;
-                            var270 = parent2.get_bindings().third[13];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var270 >= 0) {
-                                var45 = hxd.Key.isDown(var270);
-                            } else {
-                                var45 = false;
-                            }
-                        } else {
-                            var45 = true;
-                        }
-                        if (!(!var45 && !parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13])) || parent2.padIsDown(parent2.get_bindings().padC[13])) {
-                            var22 = 1.0 * var170;
-                            var183 = var22;
-                        } else {
-                            if (controller5.parent.gc == null) {
-                                var183 = 0.0;
-                            } else {
-                                var22 = 0.0;
-                                for (var308 in movementSticks) {
-                                    var parent4: tool.Controller;
-                                    parent4 = controller5.parent;
-                                    var parentGc: GamePad;
-                                    parentGc = controller5.parent.gc;
-                                    var var314: Float;
-                                    if (leftDeadZone2 == null) {
-                                        var48 = -1.0;
-                                        var314 = -1.0;
-                                    } else {
-                                        var48 = cast(leftDeadZone2, Float);
-                                        var50 = 0.0;
-                                        var314 = (var48 < 0.0 ? 0.0 : (var48 > 1.0 ? 1.0 : var48));
-                                    }
-                                    if (parentGc.device != null) {
-                                        var var316: Int;
-                                        var316 = GamePad.MAPPING[var308];
-                                        if (var316 > -1 && var316 < parentGc.device.values.length) {
-                                            var device2: hxd.Pad;
-                                            device2 = parentGc.device;
-                                            var48 = parentGc.device.values[var316];
-                                        } else {
-                                            var48 = 0.0;
-                                        }
-                                        var var328: Float = (var314 < 0.0 ? parentGc.deadZone : var314);
-                                        var50 = (-var328 < var48 && var48 < var328 ? 0.0 : var48);
-                                    } else {
-                                        var50 = 0.0;
-                                    }
-                                    var48 = var22 + var50;
-                                    var22 = var48;
-                                }
-                                var48 = var170;
-                                var183 = var22 * var48;
-                            }
-                        }
-                    }
-                } else {
-                    var183 = 0.0;
-                }
+                var controller5: tool.Controller.ControllerAccess = this.controller;
+                var var170: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks: Array<Int> = controller5.getMovementSticks(null);
+                var var183=({var neg=11;var pos=13;var zone=controller5.leftDeadZone;if(controller5.isInputLocked()){0.;}else if(controller5.parent.isHeld(neg)){-1.*var170;}else if(controller5.parent.isHeld(pos)){1.*var170;}else if(controller5.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks){var gp=controller5.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var170;}});
                 if (var183 < 0.0) {
                     if (this.dir != -1 && this.dx != 0.0) {
                         this.accelFactor = 0.0;
                     }
-                    if (this.onDirChange != null && this.dir != -1) {
-                        this.onDirChange(-1);
-                    }
-                    this.dir = -1;
-                    var controller3: tool.Controller.ControllerAccess;
-                    controller3 = this.controller;
-                    var var341: Int;
-                    var341 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                    var movementSticks2: Array<Int>;
-                    movementSticks2 = controller3.getMovementSticks(null);
-                    var leftDeadZone3: Null<Float>;
-                    leftDeadZone3 = controller3.leftDeadZone;
-                    if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                        var parent5: tool.Controller;
-                        parent5 = controller3.parent;
-                        var var360: Int;
-                        var360 = parent5.get_bindings().primary[11];
-                        var var370: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var360 >= 0 ? hxd.Key.isDown(var360) : false);
-                        var var384: Bool;
-                        if (!var370) {
-                            var var374: Int;
-                            var374 = parent5.get_bindings().secondary[11];
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var374 >= 0) {
-                                var384 = hxd.Key.isDown(var374);
-                            } else {
-                                var384 = false;
-                            }
-                        } else {
-                            var384 = true;
+                    {var face=-1;                if (this.onDirChange != null && this.dir != face) {
+                            this.onDirChange(face);
                         }
-                        var var398: Bool;
-                        if (!var384) {
-                            var var388: Int;
-                            var388 = parent5.get_bindings().third[11];
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var388 >= 0) {
-                                var398 = hxd.Key.isDown(var388);
-                            } else {
-                                var398 = false;
-                            }
-                        } else {
-                            var398 = true;
-                        }
-                        if (!(!var398 && !parent5.padIsDown(parent5.get_bindings().padA[11]) && !parent5.padIsDown(parent5.get_bindings().padB[11])) || parent5.padIsDown(parent5.get_bindings().padC[11])) {
-                            var22 = -1.0 * var341;
-                        } else {
-                            var parent6: tool.Controller;
-                            parent6 = controller3.parent;
-                            var var429: Int;
-                            var429 = parent6.get_bindings().primary[13];
-                            var var439: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var429 >= 0 ? hxd.Key.isDown(var429) : false);
-                            var var452: Bool;
-                            if (!var439) {
-                                var var443: Int;
-                                var443 = parent6.get_bindings().secondary[13];
-                                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var443 >= 0) {
-                                    var452 = hxd.Key.isDown(var443);
-                                } else {
-                                    var452 = false;
-                                }
-                            } else {
-                                var452 = true;
-                            }
-                            var var466: Bool;
-                            if (!var452) {
-                                var var456: Int;
-                                var456 = parent6.get_bindings().third[13];
-                                if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var456 >= 0) {
-                                    var466 = hxd.Key.isDown(var456);
-                                } else {
-                                    var466 = false;
-                                }
-                            } else {
-                                var466 = true;
-                            }
-                            if (!(!var466 && !parent6.padIsDown(parent6.get_bindings().padA[13]) && !parent6.padIsDown(parent6.get_bindings().padB[13])) || parent6.padIsDown(parent6.get_bindings().padC[13])) {
-                                var22 = 1.0 * var341;
-                            } else {
-                                if (controller3.parent.gc == null) {
-                                    var22 = 0.0;
-                                } else {
-                                    var var496: Float;
-                                    var496 = 0.0;
-                                    for (var500 in movementSticks2) {
-                                        var parent7: tool.Controller;
-                                        parent7 = controller3.parent;
-                                        var parentGc2: GamePad;
-                                        parentGc2 = controller3.parent.gc;
-                                        if (leftDeadZone3 == null) {
-                                            var48 = -1.0;
-                                        } else {
-                                            var var507: Float;
-                                            var507 = cast(leftDeadZone3, Float);
-                                            var50 = (var507 < 0.0 ? 0.0 : (var507 > 1.0 ? 1.0 : var507));
-                                            var48 = var50;
-                                        }
-                                        var var528: Float;
-                                        if (parentGc2.device != null) {
-                                            var var513: Int;
-                                            var513 = GamePad.MAPPING[var500];
-                                            var var523: Float;
-                                            if (var513 > -1 && var513 < parentGc2.device.values.length) {
-                                                var device3: hxd.Pad;
-                                                device3 = parentGc2.device;
-                                                var523 = parentGc2.device.values[var513];
-                                            } else {
-                                                var523 = 0.0;
-                                            }
-                                            if (var48 < 0.0) {
-                                                var50 = parentGc2.deadZone;
-                                            } else {
-                                                var50 = var48;
-                                            }
-                                            var57 = (-var50 < var523 && var523 < var50 ? 0.0 : var523);
-                                            var528 = var57;
-                                        } else {
-                                            var528 = 0.0;
-                                        }
-                                        var496 += var528;
-                                    }
-                                    var22 = var496 * var341;
-                                }
-                            }
-                        }
-                    } else {
-                        var22 = 0.0;
-                    }
-                    var48 = (var22 < 0.0 ? -var22 : var22);
+                        this.dir = face;}
+                    var controller3: tool.Controller.ControllerAccess = this.controller;
+                    var var341: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                    var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
+                    var var22 = ({var neg=11;var pos=13;var zone=controller3.leftDeadZone;if(controller3.isInputLocked()){0.;}else if(controller3.parent.isHeld(neg)){-1.*var341;}else if(controller3.parent.isHeld(pos)){1.*var341;}else if(controller3.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks2){var gp=controller3.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var341;}});
+                    var axis=var22;var var48 = (axis < 0.0 ? -axis : axis);
                     this.frameWalkSpd = var48;
                 }
-                var controller6: tool.Controller.ControllerAccess;
-                controller6 = this.controller;
-                var var538: Int;
-                var538 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks3: Array<Int>;
-                movementSticks3 = controller6.getMovementSticks(null);
-                var leftDeadZone5: Null<Float>;
-                leftDeadZone5 = controller6.leftDeadZone;
-                if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
-                    var parent8: tool.Controller;
-                    parent8 = controller6.parent;
-                    var var559: Int;
-                    var559 = parent8.get_bindings().primary[11];
-                    var var569: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var559 >= 0 ? hxd.Key.isDown(var559) : false);
-                    var var583: Bool;
-                    if (!var569) {
-                        var var573: Int;
-                        var573 = parent8.get_bindings().secondary[11];
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var573 >= 0) {
-                            var583 = hxd.Key.isDown(var573);
-                        } else {
-                            var583 = false;
+                var controller6: tool.Controller.ControllerAccess = this.controller;
+                var var538: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks3: Array<Int> = controller6.getMovementSticks(null);
+                {var var22 = ({var neg=11;var pos=13;var zone=controller6.leftDeadZone;if(controller6.isInputLocked()){0.;}else if(controller6.parent.isHeld(neg)){-1.*var538;}else if(controller6.parent.isHeld(pos)){1.*var538;}else if(controller6.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks3){var gp=controller6.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var538;}});
+                    if (var22 > 0.0) {
+                        if (this.dir != 1 && this.dx != 0.0) {
+                            this.accelFactor = 0.0;
                         }
-                    } else {
-                        var583 = true;
+                        {var face=1;                if (this.onDirChange != null && this.dir != face) {
+                                this.onDirChange(face);
+                            }
+                            this.dir = face;}
+                        var controller4: tool.Controller.ControllerAccess = this.controller;
+                        var var747: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                        var movementSticks4: Array<Int> = controller4.getMovementSticks(null);
+                        var var762=({var neg=11;var pos=13;var zone=controller4.leftDeadZone;if(controller4.isInputLocked()){0.;}else if(controller4.parent.isHeld(neg)){-1.*var747;}else if(controller4.parent.isHeld(pos)){1.*var747;}else if(controller4.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks4){var gp=controller4.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var747;}});
+                        var axis=var762;                this.frameWalkSpd = (axis < 0.0 ? -axis : axis);
                     }
-                    var var597: Bool;
-                    if (!var583) {
-                        var var587: Int;
-                        var587 = parent8.get_bindings().third[11];
-                        if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var587 >= 0) {
-                            var597 = hxd.Key.isDown(var587);
-                        } else {
-                            var597 = false;
-                        }
-                    } else {
-                        var597 = true;
-                    }
-                    if (!(!var597 && !parent8.padIsDown(parent8.get_bindings().padA[11]) && !parent8.padIsDown(parent8.get_bindings().padB[11])) || parent8.padIsDown(parent8.get_bindings().padC[11])) {
-                        var22 = -1.0 * var538;
-                    } else {
-                        var parent9: tool.Controller;
-                        parent9 = controller6.parent;
-                        var var628: Int;
-                        var628 = parent9.get_bindings().primary[13];
-                        var var638: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var628 >= 0 ? hxd.Key.isDown(var628) : false);
-                        var var652: Bool;
-                        if (!var638) {
-                            var var642: Int;
-                            var642 = parent9.get_bindings().secondary[13];
-                            if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var642 >= 0) {
-                                var652 = hxd.Key.isDown(var642);
-                            } else {
-                                var652 = false;
-                            }
-                        } else {
-                            var652 = true;
-                        }
-                        var var666: Bool;
-                        if (!var652) {
-                            var var656: Int;
-                            var656 = parent9.get_bindings().third[13];
-                            if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var656 >= 0) {
-                                var666 = hxd.Key.isDown(var656);
-                            } else {
-                                var666 = false;
-                            }
-                        } else {
-                            var666 = true;
-                        }
-                        if (!(!var666 && !parent9.padIsDown(parent9.get_bindings().padA[13]) && !parent9.padIsDown(parent9.get_bindings().padB[13])) || parent9.padIsDown(parent9.get_bindings().padC[13])) {
-                            var22 = 1.0 * var538;
-                        } else {
-                            if (controller6.parent.gc == null) {
-                                var22 = 0.0;
-                            } else {
-                                var var696: Float;
-                                var696 = 0.0;
-                                for (var700 in movementSticks3) {
-                                    var parent10: tool.Controller;
-                                    parent10 = controller6.parent;
-                                    var parentGc3: GamePad;
-                                    parentGc3 = controller6.parent.gc;
-                                    if (leftDeadZone5 == null) {
-                                        var48 = -1.0;
-                                    } else {
-                                        var var707: Float;
-                                        var707 = cast(leftDeadZone5, Float);
-                                        var50 = (var707 < 0.0 ? 0.0 : (var707 > 1.0 ? 1.0 : var707));
-                                        var48 = var50;
-                                    }
-                                    var var731: Float;
-                                    if (parentGc3.device != null) {
-                                        var var714: Int;
-                                        var714 = GamePad.MAPPING[var700];
-                                        var var725: Float;
-                                        if (var714 > -1 && var714 < parentGc3.device.values.length) {
-                                            var device4: hxd.Pad;
-                                            device4 = parentGc3.device;
-                                            var725 = parentGc3.device.values[var714];
-                                        } else {
-                                            var725 = 0.0;
-                                        }
-                                        if (var48 < 0.0) {
-                                            var50 = parentGc3.deadZone;
-                                        } else {
-                                            var50 = var48;
-                                        }
-                                        var57 = (-var50 < var725 && var725 < var50 ? 0.0 : var725);
-                                        var731 = var57;
-                                    } else {
-                                        var731 = 0.0;
-                                    }
-                                    var696 += var731;
-                                }
-                                var22 = var696 * var538;
-                            }
-                        }
-                    }
-                } else {
-                    var22 = 0.0;
-                }
-                var48 = 0.0;
-                if (var22 > 0.0) {
-                    if (this.dir != 1 && this.dx != 0.0) {
-                        this.accelFactor = 0.0;
-                    }
-                    if (this.onDirChange != null && this.dir != 1) {
-                        this.onDirChange(1);
-                    }
-                    this.dir = 1;
-                    var controller4: tool.Controller.ControllerAccess;
-                    controller4 = this.controller;
-                    var var747: Int;
-                    var747 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                    var movementSticks4: Array<Int>;
-                    movementSticks4 = controller4.getMovementSticks(null);
-                    var leftDeadZone4: Null<Float>;
-                    leftDeadZone4 = controller4.leftDeadZone;
-                    var var762: Float;
-                    if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-                        var parent11: tool.Controller;
-                        parent11 = controller4.parent;
-                        var var766: Int;
-                        var766 = parent11.get_bindings().primary[11];
-                        var var776: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var766 >= 0 ? hxd.Key.isDown(var766) : false);
-                        var var790: Bool;
-                        if (!var776) {
-                            var var780: Int;
-                            var780 = parent11.get_bindings().secondary[11];
-                            if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var780 >= 0) {
-                                var790 = hxd.Key.isDown(var780);
-                            } else {
-                                var790 = false;
-                            }
-                        } else {
-                            var790 = true;
-                        }
-                        var var804: Bool;
-                        if (!var790) {
-                            var var794: Int;
-                            var794 = parent11.get_bindings().third[11];
-                            if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var794 >= 0) {
-                                var804 = hxd.Key.isDown(var794);
-                            } else {
-                                var804 = false;
-                            }
-                        } else {
-                            var804 = true;
-                        }
-                        if (!(!var804 && !parent11.padIsDown(parent11.get_bindings().padA[11]) && !parent11.padIsDown(parent11.get_bindings().padB[11])) || parent11.padIsDown(parent11.get_bindings().padC[11])) {
-                            var48 = -1.0 * var747;
-                            var762 = var48;
-                        } else {
-                            var parent12: tool.Controller;
-                            parent12 = controller4.parent;
-                            var var834: Int;
-                            var834 = parent12.get_bindings().primary[13];
-                            var var844: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var834 >= 0 ? hxd.Key.isDown(var834) : false);
-                            var var857: Bool;
-                            if (!var844) {
-                                var var848: Int;
-                                var848 = parent12.get_bindings().secondary[13];
-                                if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var848 >= 0) {
-                                    var857 = hxd.Key.isDown(var848);
-                                } else {
-                                    var857 = false;
-                                }
-                            } else {
-                                var857 = true;
-                            }
-                            var var871: Bool;
-                            if (!var857) {
-                                var var861: Int;
-                                var861 = parent12.get_bindings().third[13];
-                                if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var861 >= 0) {
-                                    var871 = hxd.Key.isDown(var861);
-                                } else {
-                                    var871 = false;
-                                }
-                            } else {
-                                var871 = true;
-                            }
-                            if (!(!var871 && !parent12.padIsDown(parent12.get_bindings().padA[13]) && !parent12.padIsDown(parent12.get_bindings().padB[13])) || parent12.padIsDown(parent12.get_bindings().padC[13])) {
-                                var48 = 1.0 * var747;
-                                var762 = var48;
-                            } else {
-                                if (controller4.parent.gc == null) {
-                                    var762 = 0.0;
-                                } else {
-                                    var48 = 0.0;
-                                    for (var902 in movementSticks4) {
-                                        var parent13: tool.Controller;
-                                        parent13 = controller4.parent;
-                                        var parentGc4: GamePad;
-                                        parentGc4 = controller4.parent.gc;
-                                        var var908: Float;
-                                        if (leftDeadZone4 == null) {
-                                            var50 = -1.0;
-                                            var908 = -1.0;
-                                        } else {
-                                            var50 = cast(leftDeadZone4, Float);
-                                            var57 = 0.0;
-                                            var908 = (var50 < 0.0 ? 0.0 : (var50 > 1.0 ? 1.0 : var50));
-                                        }
-                                        if (parentGc4.device != null) {
-                                            var var913: Int;
-                                            var913 = GamePad.MAPPING[var902];
-                                            if (var913 > -1 && var913 < parentGc4.device.values.length) {
-                                                var device5: hxd.Pad;
-                                                device5 = parentGc4.device;
-                                                var50 = parentGc4.device.values[var913];
-                                            } else {
-                                                var50 = 0.0;
-                                            }
-                                            var var926: Float = (var908 < 0.0 ? parentGc4.deadZone : var908);
-                                            var57 = (-var926 < var50 && var50 < var926 ? 0.0 : var50);
-                                        } else {
-                                            var57 = 0.0;
-                                        }
-                                        var50 = var48 + var57;
-                                        var48 = var50;
-                                    }
-                                    var50 = var747;
-                                    var762 = var48 * var50;
-                                }
-                            }
-                        }
-                    } else {
-                        var762 = 0.0;
-                    }
-                    this.frameWalkSpd = (var762 < 0.0 ? -var762 : var762);
-                }
-            }
+                }}
             var var1125: Bool;
             if (super.distToGroundCase() <= 0.5) {
-                var controller7: tool.Controller.ControllerAccess;
-                controller7 = this.controller;
-                var var936: Int;
-                var936 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks5: Array<Int>;
-                movementSticks5 = controller7.getMovementSticks(true);
-                var leftDeadZone6: Null<Float>;
-                leftDeadZone6 = controller7.leftDeadZone;
-                var var953: Float;
-                if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
-                    var parent14: tool.Controller;
-                    parent14 = controller7.parent;
-                    var var958: Int;
-                    var958 = parent14.get_bindings().primary[12];
-                    var var968: Bool = (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var958 >= 0 ? hxd.Key.isDown(var958) : false);
-                    var var982: Bool;
-                    if (!var968) {
-                        var var972: Int;
-                        var972 = parent14.get_bindings().secondary[12];
-                        if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var972 >= 0) {
-                            var982 = hxd.Key.isDown(var972);
-                        } else {
-                            var982 = false;
-                        }
-                    } else {
-                        var982 = true;
-                    }
-                    var var996: Bool;
-                    if (!var982) {
-                        var var986: Int;
-                        var986 = parent14.get_bindings().third[12];
-                        if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var986 >= 0) {
-                            var996 = hxd.Key.isDown(var986);
-                        } else {
-                            var996 = false;
-                        }
-                    } else {
-                        var996 = true;
-                    }
-                    if (!(!var996 && !parent14.padIsDown(parent14.get_bindings().padA[12]) && !parent14.padIsDown(parent14.get_bindings().padB[12])) || parent14.padIsDown(parent14.get_bindings().padC[12])) {
-                        var953 = -1.0 * var936;
-                    } else {
-                        var parent15: tool.Controller;
-                        parent15 = controller7.parent;
-                        var var1026: Int;
-                        var1026 = parent15.get_bindings().primary[10];
-                        var var1036: Bool = (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1026 >= 0 ? hxd.Key.isDown(var1026) : false);
-                        var var1050: Bool;
-                        if (!var1036) {
-                            var var1040: Int;
-                            var1040 = parent15.get_bindings().secondary[10];
-                            if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1040 >= 0) {
-                                var1050 = hxd.Key.isDown(var1040);
-                            } else {
-                                var1050 = false;
-                            }
-                        } else {
-                            var1050 = true;
-                        }
-                        var var1064: Bool;
-                        if (!var1050) {
-                            var var1054: Int;
-                            var1054 = parent15.get_bindings().third[10];
-                            if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var1054 >= 0) {
-                                var1064 = hxd.Key.isDown(var1054);
-                            } else {
-                                var1064 = false;
-                            }
-                        } else {
-                            var1064 = true;
-                        }
-                        if (!(!var1064 && !parent15.padIsDown(parent15.get_bindings().padA[10]) && !parent15.padIsDown(parent15.get_bindings().padB[10])) || parent15.padIsDown(parent15.get_bindings().padC[10])) {
-                            var953 = 1.0 * var936;
-                        } else {
-                            if (controller7.parent.gc == null) {
-                                var953 = 0.0;
-                            } else {
-                                var22 = 0.0;
-                                for (var1095 in movementSticks5) {
-                                    var parent16: tool.Controller;
-                                    parent16 = controller7.parent;
-                                    var parentGc5: GamePad;
-                                    parentGc5 = controller7.parent.gc;
-                                    var var1101: Float;
-                                    if (leftDeadZone6 == null) {
-                                        var48 = -1.0;
-                                        var1101 = -1.0;
-                                    } else {
-                                        var48 = cast(leftDeadZone6, Float);
-                                        var50 = 0.0;
-                                        var1101 = (var48 < 0.0 ? 0.0 : (var48 > 1.0 ? 1.0 : var48));
-                                    }
-                                    if (parentGc5.device != null) {
-                                        var var1107: Int;
-                                        var1107 = GamePad.MAPPING[var1095];
-                                        if (var1107 > -1 && var1107 < parentGc5.device.values.length) {
-                                            var device6: hxd.Pad;
-                                            device6 = parentGc5.device;
-                                            var48 = parentGc5.device.values[var1107];
-                                        } else {
-                                            var48 = 0.0;
-                                        }
-                                        var var1121: Float = (var1101 < 0.0 ? parentGc5.deadZone : var1101);
-                                        var50 = (-var1121 < var48 && var48 < var1121 ? 0.0 : var48);
-                                    } else {
-                                        var50 = 0.0;
-                                    }
-                                    var48 = var22 + var50;
-                                    var22 = var48;
-                                }
-                                var953 = var22 * var936;
-                            }
-                        }
-                    }
-                } else {
-                    var953 = 0.0;
-                }
+                var controller7: tool.Controller.ControllerAccess = this.controller;
+                var var936: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks5: Array<Int> = controller7.getMovementSticks(true);
+                var var953: Float = ({var neg=12;var pos=10;var zone=controller7.leftDeadZone;if(controller7.isInputLocked()){0.;}else if(controller7.parent.isHeld(neg)){-1.*var936;}else if(controller7.parent.isHeld(pos)){1.*var936;}else if(controller7.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks5){var gp=controller7.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var936;}});
                 var1125 = var953 < 0.0;
             } else {
                 var1125 = false;
             }
             var var1205: Bool;
             if (var1125) {
-                var controller8: tool.Controller.ControllerAccess;
-                controller8 = this.controller;
-                if (!controller8.manualLock && !controller8.parent.isLocked && (controller8.parent.exclusiveId == null || controller8.parent.exclusiveId == controller8.id) && !(Sys.time() < controller8.parent.suspendTimer)) {
-                    var parent17: tool.Controller;
-                    parent17 = controller8.parent;
-                    if (!parent17.padIsPressed(parent17.get_bindings().padA[0]) && !parent17.padIsPressed(parent17.get_bindings().padB[0]) && !parent17.padIsPressed(parent17.get_bindings().padC[0])) {
-                        var var1166: Int;
-                        var1166 = parent17.get_bindings().primary[0];
-                        var var1176: Bool = (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1166 >= 0 ? hxd.Key.isPressed(var1166) : false);
-                        var var1190: Bool;
-                        if (!var1176) {
-                            var var1180: Int;
-                            var1180 = parent17.get_bindings().secondary[0];
-                            if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1180 >= 0) {
-                                var1190 = hxd.Key.isPressed(var1180);
-                            } else {
-                                var1190 = false;
-                            }
-                        } else {
-                            var1190 = true;
-                        }
-                        if (!var1190) {
-                            var var1194: Int;
-                            var1194 = parent17.get_bindings().third[0];
-                            var var1204: Bool = (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var1194 >= 0 ? hxd.Key.isPressed(var1194) : false);
-                            var1205 = var1204;
-                        } else {
-                            var1205 = true;
-                        }
-                    } else {
-                        var1205 = true;
-                    }
-                } else {
-                    var1205 = false;
-                }
+                var controller8: tool.Controller.ControllerAccess = this.controller;
+                var1205 = controller8.isPressed(0);
             } else {
                 var1205 = false;
             }
             var var1232: Bool;
             if (var1205) {
                 var var71: LevelMap = (this._level == null ? null : this._level.map);
-                var cx2: Int;
-                cx2 = this.cx;
-                var var1215: Int;
-                var1215 = this.cy + 1;
+                var cx2: Int = this.cx;
+                var var1215: Int = this.cy + 1;
                 var1232 = var71.hasColl(cx2, var1215);
             } else {
                 var1232 = false;
@@ -1430,14 +809,12 @@ class Homunculus extends Entity {
             var var1293: Bool;
             if (var1232) {
                 var var1234: LevelMap = (this._level == null ? null : this._level.map);
-                var cx3: Int;
-                cx3 = this.cx;
-                var var1239: Int;
-                var1239 = this.cy + 1;
+                var cx3: Int = this.cx;
+                var var1239: Int = this.cy + 1;
                 if (cx3 >= 0 && cx3 < var1234.wid && var1239 >= 0 && var1239 < var1234.hei) {
                     if (var1234.collisions[cx3 + var1239 * var1234.wid] & 8 != 0) {
                         if (var1234.hasColl(cx3, var1239 + 1)) {
-                            var1293 = cx3 >= 0 && cx3 < var1234.wid && var1239 - 1 >= 0 && var1239 - 1 < var1234.hei && var1234.collisions[cx3 + (var1239 - 1) * var1234.wid] & 512 != 0;
+                            var above=var1239-1;                        var1293 = cx3 >= 0 && cx3 < var1234.wid && above >= 0 && above < var1234.hei && var1234.collisions[cx3 + (above) * var1234.wid] & 512 != 0;
                         } else {
                             var1293 = true;
                         }
@@ -1453,666 +830,90 @@ class Homunculus extends Entity {
             if (var1293) {
                 super.cancelVelocities();
                 var var75: Bool;
-                if (this._level != null) {
-                    var var1296: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var1296 != null) {
-                        var var1299: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx4: Int;
-                        cx4 = this.cx;
-                        var var1304: Int;
-                        var1304 = this.cy + 1;
-                        var var1333: LevelMap;
-                        var var1335: Int;
-                        var var1336: Int;
-                        if (var1299.hasColl(cx4, var1304)) {
-                            var yr2: Float;
-                            yr2 = this.yr;
-                            var var72: LevelMap = (this._level == null ? null : this._level.map);
-                            var22 = var72.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr2 >= var22 && this.dy == 0.0) {
-                                var75 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var1333 = null;
-                                    } else {
-                                        var1333 = this._level.map;
-                                    }
-                                    var1335 = this.cx;
-                                    var1336 = this.cy;
-                                    var75 = var1335 >= 0 && var1335 < var1333.wid && var1336 >= 0 && var1336 < var1333.hei && var1333.collisions[var1335 + var1336 * var1333.wid] & 512 != 0;
-                                } else {
-                                    var75 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var1333 = null;
-                                } else {
-                                    var1333 = this._level.map;
-                                }
-                                var1335 = this.cx;
-                                var1336 = this.cy;
-                                var75 = var1335 >= 0 && var1335 < var1333.wid && var1336 >= 0 && var1336 < var1333.hei && var1333.collisions[var1335 + var1336 * var1333.wid] & 512 != 0;
-                            } else {
-                                var75 = false;
-                            }
-                        }
-                    } else {
-                        var75 = false;
-                    }
-                } else {
-                    var75 = false;
-                }
+                var75 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (var75) {
                     this.dy = -0.1;
                 } else {
                     this.dy = 0.2;
                 }
                 this.ignoreGround = { cx: this.cx, untilY: this.cy + 1 };
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
-                var48 = Math.ffloor(0.1 * this.cd.baseFps * 1000.0);
-                var48 /= 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = cd3.fastCheck.get(538968064);
-                if (get2 == null || !(var48 < get2.frames) || !false) {
-                    if (var48 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd3.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd3.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var48;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(538968064, var48);
-                            cd3.fastCheck.set(538968064, cdInst);
-                            cd3.cdList.push(cdInst);
-                        }
-                    }
-                }
+                this.cd._setF(538968064,0.1*this.cd.baseFps,false);
                 if (Main.ME.options.holdToJump) {
                     this.isHoldJumpLock = true;
-                    var cd4: tool.Cooldown;
-                    cd4 = this.cd;
-                    var48 = Math.ffloor(this.holdNormalJumpLock * this.cd.baseFps * 1000.0);
-                    var48 /= 1000.0;
-                    var get3: tool.Cooldown.CdInst;
-                    get3 = cd4.fastCheck.get(1174405120);
-                    if (get3 == null || !(var48 < get3.frames) || !false) {
-                        if (var48 <= 0.0 && get3 != null) {
-                            if (get3 != null) {
-                                cd4.cdList.remove(get3);
-                                get3.frames = 0.0;
-                                cd4.fastCheck.remove(get3.k);
-                            }
-                        } else {
-                            if (get3 != null) {
-                                get3.frames = var48;
-                            } else {
-                                var cdInst2: tool.Cooldown.CdInst;
-                                cdInst2 = new tool.Cooldown.CdInst(1174405120, var48);
-                                cd4.fastCheck.set(1174405120, cdInst2);
-                                cd4.cdList.push(cdInst2);
-                            }
-                        }
-                    }
+                    this.cd._setF(1174405120,this.holdNormalJumpLock*this.cd.baseFps,false);
                 }
             }
             var var1471: Bool;
-            if (this._level != null) {
-                var var1411: LevelMap = (this._level == null ? null : this._level.map);
-                if (var1411 != null) {
-                    var var1414: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx5: Int;
-                    cx5 = this.cx;
-                    var var1419: Int;
-                    var1419 = this.cy + 1;
-                    var var1451: LevelMap;
-                    var var1453: Int;
-                    var var1454: Int;
-                    if (var1414.hasColl(cx5, var1419)) {
-                        var yr3: Float;
-                        yr3 = this.yr;
-                        var var1439: LevelMap = (this._level == null ? null : this._level.map);
-                        var48 = var1439.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr3 >= var48 && this.dy == 0.0) {
-                            var1471 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var1451 = null;
-                                } else {
-                                    var1451 = this._level.map;
-                                }
-                                var1453 = this.cx;
-                                var1454 = this.cy;
-                                var1471 = var1453 >= 0 && var1453 < var1451.wid && var1454 >= 0 && var1454 < var1451.hei && var1451.collisions[var1453 + var1454 * var1451.wid] & 512 != 0;
-                            } else {
-                                var1471 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var1451 = null;
-                            } else {
-                                var1451 = this._level.map;
-                            }
-                            var1453 = this.cx;
-                            var1454 = this.cy;
-                            var1471 = var1453 >= 0 && var1453 < var1451.wid && var1454 >= 0 && var1454 < var1451.hei && var1451.collisions[var1453 + var1454 * var1451.wid] & 512 != 0;
-                        } else {
-                            var1471 = false;
-                        }
-                    }
-                } else {
-                    var1471 = false;
-                }
-            } else {
-                var1471 = false;
-            }
+            var1471 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (var1471 || this.wallClimbing) {
-                var cd5: tool.Cooldown;
-                cd5 = this.cd;
-                var50 = this._level.game.hero.get_infos().props.coyoteTime * this.cd.baseFps * 1000.0;
-                var50 = Math.ffloor(var50);
-                var50 /= 1000.0;
-                var get4: tool.Cooldown.CdInst;
-                get4 = cd5.fastCheck.get(734003200);
-                if (get4 == null || !(var50 < get4.frames) || !false) {
-                    if (var50 <= 0.0 && get4 != null) {
-                        if (get4 != null) {
-                            cd5.cdList.remove(get4);
-                            get4.frames = 0.0;
-                            cd5.fastCheck.remove(get4.k);
-                        }
-                    } else {
-                        if (get4 != null) {
-                            get4.frames = var50;
-                        } else {
-                            var cdInst3: tool.Cooldown.CdInst;
-                            cdInst3 = new tool.Cooldown.CdInst(734003200, var50);
-                            cd5.fastCheck.set(734003200, cdInst3);
-                            cd5.cdList.push(cdInst3);
-                        }
-                    }
-                }
+                {var cooldown=this.cd;var fpsSource=this.cd;cooldown._setF(734003200,this._level.game.hero.get_infos().props.coyoteTime*fpsSource.baseFps,false);}
             }
-            var var70: Float;
-            var var89: Float;
-            var var91: Float;
             if (!this.cd.fastCheck.exists(538968064) && this.ignoreGround == null) {
                 var var1571: Bool;
                 if (this.isUsingJumpInputs()) {
                     var var83: Bool;
-                    if (this._level != null) {
-                        var var1507: LevelMap = (this._level == null ? null : this._level.map);
-                        if (var1507 != null) {
-                            var var1510: LevelMap = (this._level == null ? null : this._level.map);
-                            var cx6: Int;
-                            cx6 = this.cx;
-                            var var1515: Int;
-                            var1515 = this.cy + 1;
-                            var var1547: LevelMap;
-                            var var1549: Int;
-                            var var1550: Int;
-                            if (var1510.hasColl(cx6, var1515)) {
-                                var yr4: Float;
-                                yr4 = this.yr;
-                                var var1535: LevelMap = (this._level == null ? null : this._level.map);
-                                var50 = var1535.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                if (yr4 >= var50 && this.dy == 0.0) {
-                                    var83 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var1547 = null;
-                                        } else {
-                                            var1547 = this._level.map;
-                                        }
-                                        var1549 = this.cx;
-                                        var1550 = this.cy;
-                                        var83 = var1549 >= 0 && var1549 < var1547.wid && var1550 >= 0 && var1550 < var1547.hei && var1547.collisions[var1549 + var1550 * var1547.wid] & 512 != 0;
-                                    } else {
-                                        var83 = false;
-                                    }
-                                }
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var1547 = null;
-                                    } else {
-                                        var1547 = this._level.map;
-                                    }
-                                    var1549 = this.cx;
-                                    var1550 = this.cy;
-                                    var83 = var1549 >= 0 && var1549 < var1547.wid && var1550 >= 0 && var1550 < var1547.hei && var1547.collisions[var1549 + var1550 * var1547.wid] & 512 != 0;
-                                } else {
-                                    var83 = false;
-                                }
-                            }
-                        } else {
-                            var83 = false;
-                        }
-                    } else {
-                        var83 = false;
-                    }
+                    var83 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     var1571 = var83 || this.cd.fastCheck.exists(734003200);
                 } else {
                     var1571 = false;
                 }
                 if (var1571) {
                     if (this.wallClimbing) {
-                        var controller9: tool.Controller.ControllerAccess;
-                        controller9 = this.controller;
-                        var var1579: Int;
-                        var1579 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                        var movementSticks6: Array<Int>;
-                        movementSticks6 = controller9.getMovementSticks(true);
-                        var leftDeadZone7: Null<Float>;
-                        leftDeadZone7 = controller9.leftDeadZone;
-                        var var1596: Float;
-                        if (!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer)) {
-                            var parent18: tool.Controller;
-                            parent18 = controller9.parent;
-                            var var1601: Int;
-                            var1601 = parent18.get_bindings().primary[12];
-                            var var1611: Bool = (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1601 >= 0 ? hxd.Key.isDown(var1601) : false);
-                            var var1625: Bool;
-                            if (!var1611) {
-                                var var1615: Int;
-                                var1615 = parent18.get_bindings().secondary[12];
-                                if (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1615 >= 0) {
-                                    var1625 = hxd.Key.isDown(var1615);
-                                } else {
-                                    var1625 = false;
-                                }
-                            } else {
-                                var1625 = true;
-                            }
-                            var var85: Bool;
-                            if (!var1625) {
-                                var var1629: Int;
-                                var1629 = parent18.get_bindings().third[12];
-                                if (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var1629 >= 0) {
-                                    var85 = hxd.Key.isDown(var1629);
-                                } else {
-                                    var85 = false;
-                                }
-                            } else {
-                                var85 = true;
-                            }
-                            if (!(!var85 && !parent18.padIsDown(parent18.get_bindings().padA[12]) && !parent18.padIsDown(parent18.get_bindings().padB[12])) || parent18.padIsDown(parent18.get_bindings().padC[12])) {
-                                var1596 = -1.0 * var1579;
-                            } else {
-                                var parent19: tool.Controller;
-                                parent19 = controller9.parent;
-                                var var1668: Int;
-                                var1668 = parent19.get_bindings().primary[10];
-                                var var1678: Bool = (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var1668 >= 0 ? hxd.Key.isDown(var1668) : false);
-                                var var86: Bool;
-                                if (!var1678) {
-                                    var var1682: Int;
-                                    var1682 = parent19.get_bindings().secondary[10];
-                                    if (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var1682 >= 0) {
-                                        var86 = hxd.Key.isDown(var1682);
-                                    } else {
-                                        var86 = false;
-                                    }
-                                } else {
-                                    var86 = true;
-                                }
-                                var var87: Bool;
-                                if (!var86) {
-                                    var var1695: Int;
-                                    var1695 = parent19.get_bindings().third[10];
-                                    if (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var1695 >= 0) {
-                                        var87 = hxd.Key.isDown(var1695);
-                                    } else {
-                                        var87 = false;
-                                    }
-                                } else {
-                                    var87 = true;
-                                }
-                                if (!(!var87 && !parent19.padIsDown(parent19.get_bindings().padA[10]) && !parent19.padIsDown(parent19.get_bindings().padB[10])) || parent19.padIsDown(parent19.get_bindings().padC[10])) {
-                                    var1596 = 1.0 * var1579;
-                                } else {
-                                    if (controller9.parent.gc == null) {
-                                        var1596 = 0.0;
-                                    } else {
-                                        var57 = 0.0;
-                                        for (var1735 in movementSticks6) {
-                                            var parent20: tool.Controller;
-                                            parent20 = controller9.parent;
-                                            var parentGc6: GamePad;
-                                            parentGc6 = controller9.parent.gc;
-                                            var var1741: Float;
-                                            if (leftDeadZone7 == null) {
-                                                var70 = -1.0;
-                                                var1741 = -1.0;
-                                            } else {
-                                                var70 = cast(leftDeadZone7, Float);
-                                                var89 = 0.0;
-                                                var1741 = (var70 < 0.0 ? 0.0 : (var70 > 1.0 ? 1.0 : var70));
-                                            }
-                                            if (parentGc6.device != null) {
-                                                var var1746: Int;
-                                                var1746 = GamePad.MAPPING[var1735];
-                                                if (var1746 > -1 && var1746 < parentGc6.device.values.length) {
-                                                    var device7: hxd.Pad;
-                                                    device7 = parentGc6.device;
-                                                    var70 = parentGc6.device.values[var1746];
-                                                } else {
-                                                    var70 = 0.0;
-                                                }
-                                                var var1760: Float = (var1741 < 0.0 ? parentGc6.deadZone : var1741);
-                                                var89 = (-var1760 < var70 && var70 < var1760 ? 0.0 : var70);
-                                            } else {
-                                                var89 = 0.0;
-                                            }
-                                            var70 = var57 + var89;
-                                            var57 = var70;
-                                        }
-                                        var1596 = var57 * var1579;
-                                    }
-                                }
-                            }
-                        } else {
-                            var1596 = 0.0;
-                        }
+                        var controller9: tool.Controller.ControllerAccess = this.controller;
+                        var var1579: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                        var movementSticks6: Array<Int> = controller9.getMovementSticks(true);
+                        var var1596: Float = ({var neg=12;var pos=10;var zone=controller9.leftDeadZone;if(controller9.isInputLocked()){0.;}else if(controller9.parent.isHeld(neg)){-1.*var1579;}else if(controller9.parent.isHeld(pos)){1.*var1579;}else if(controller9.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks6){var gp=controller9.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var1579;}});
                         if (var1596 < 0.0) {
                             super.bump(0.0, 0.5, null);
-                            var viewport2: Viewport;
-                            viewport2 = this._level.viewport;
-                            var cd2: Cooldown;
-                            cd2 = viewport2.cd;
+                            var viewport2: Viewport = this._level.viewport;
+                            var cd2: Cooldown = viewport2.cd;
                             cd2._setCd(226492416, 0.4 * viewport2.cd.baseFps, false, null);
                         } else {
                             super.bump(-this.dir * 0.25, 0.0, null);
-                            var var1810: Int;
-                            var1810 = (this.dir * -1 >= 0 ? 1 : -1);
-                            if (this.onDirChange != null && this.dir != var1810) {
-                                this.onDirChange(var1810);
+                            var host=this;                        var var1810: Int = (host.dir * -1 >= 0 ? 1 : -1);
+                            if (host.onDirChange != null && host.dir != var1810) {
+                                host.onDirChange(var1810);
                             }
-                            this.dir = var1810;
+                            host.dir = var1810;
                         }
                         this.accelFactor = 1.0;
                     }
                     this.stopClimbing();
                     this._level.fx.homunculusJump(this, this.color);
-                    var cd6: tool.Cooldown;
-                    cd6 = this.cd;
+                    var cd6: tool.Cooldown = this.cd;
                     cd6._unsetK(734003200);
-                    var cd7: tool.Cooldown;
-                    cd7 = this.cd;
-                    var57 = Math.ffloor(0.06 * this.cd.baseFps * 1000.0);
-                    var57 /= 1000.0;
-                    var get6: tool.Cooldown.CdInst;
-                    get6 = cd7.fastCheck.get(-1499463680);
-                    if (get6 == null || !(var57 < get6.frames) || !false) {
-                        if (var57 <= 0.0 && get6 != null) {
-                            if (get6 != null) {
-                                cd7.cdList.remove(get6);
-                                get6.frames = 0.0;
-                                cd7.fastCheck.remove(get6.k);
-                            }
-                        } else {
-                            if (get6 != null) {
-                                get6.frames = var57;
-                            } else {
-                                var cdInst4: tool.Cooldown.CdInst;
-                                cdInst4 = new tool.Cooldown.CdInst(-1499463680, var57);
-                                cd7.fastCheck.set(-1499463680, cdInst4);
-                                cd7.cdList.push(cdInst4);
-                            }
-                        }
-                    }
-                    this.dy = -0.4;
+                    this.cd._setF(-1499463680,0.06*this.cd.baseFps,false);
+                    this.dy= -(0.4:Float);
                     this.jumpExtra = Std.int(cast 3);
                     var audioRecv1 = this._level.lAudio;
                     var loader1: hxd.res.Loader = hxd.Res.get_loader();
                     audioRecv1.playEvent((cast loader1.loadCache("sfx/hero/jump.wav", hxd.res.Sound) : hxd.res.Sound), 0.5, null, null);
                     if (Main.ME.options.holdToJump) {
                         this.isHoldJumpLock = true;
-                        var cd8: tool.Cooldown;
-                        cd8 = this.cd;
-                        var57 = Math.ffloor(this.holdNormalJumpLock * this.cd.baseFps * 1000.0);
-                        var57 /= 1000.0;
-                        var get7: tool.Cooldown.CdInst;
-                        get7 = cd8.fastCheck.get(1174405120);
-                        if (get7 == null || !(var57 < get7.frames) || !false) {
-                            if (var57 <= 0.0 && get7 != null) {
-                                if (get7 != null) {
-                                    cd8.cdList.remove(get7);
-                                    get7.frames = 0.0;
-                                    cd8.fastCheck.remove(get7.k);
-                                }
-                            } else {
-                                if (get7 != null) {
-                                    get7.frames = var57;
-                                } else {
-                                    var cdInst5: tool.Cooldown.CdInst;
-                                    cdInst5 = new tool.Cooldown.CdInst(1174405120, var57);
-                                    cd8.fastCheck.set(1174405120, cdInst5);
-                                    cd8.cdList.push(cdInst5);
-                                }
-                            }
-                        }
+                        this.cd._setF(1174405120,this.holdNormalJumpLock*this.cd.baseFps,false);
                     }
                 }
                 var var1957: Bool;
                 if (this.ignoreGround == null && !this.wallClimbing) {
                     var var1955: Bool;
-                    if (this._level != null) {
-                        var var1895: LevelMap = (this._level == null ? null : this._level.map);
-                        if (var1895 != null) {
-                            var var1898: LevelMap = (this._level == null ? null : this._level.map);
-                            var cx7: Int;
-                            cx7 = this.cx;
-                            var var1903: Int;
-                            var1903 = this.cy + 1;
-                            var var1935: LevelMap;
-                            var var1937: Int;
-                            var var1938: Int;
-                            if (var1898.hasColl(cx7, var1903)) {
-                                var yr5: Float;
-                                yr5 = this.yr;
-                                var var1923: LevelMap = (this._level == null ? null : this._level.map);
-                                var57 = var1923.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                if (yr5 >= var57 && this.dy == 0.0) {
-                                    var1955 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var1935 = null;
-                                        } else {
-                                            var1935 = this._level.map;
-                                        }
-                                        var1937 = this.cx;
-                                        var1938 = this.cy;
-                                        var1955 = var1937 >= 0 && var1937 < var1935.wid && var1938 >= 0 && var1938 < var1935.hei && var1935.collisions[var1937 + var1938 * var1935.wid] & 512 != 0;
-                                    } else {
-                                        var1955 = false;
-                                    }
-                                }
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var1935 = null;
-                                    } else {
-                                        var1935 = this._level.map;
-                                    }
-                                    var1937 = this.cx;
-                                    var1938 = this.cy;
-                                    var1955 = var1937 >= 0 && var1937 < var1935.wid && var1938 >= 0 && var1938 < var1935.hei && var1935.collisions[var1937 + var1938 * var1935.wid] & 512 != 0;
-                                } else {
-                                    var1955 = false;
-                                }
-                            }
-                        } else {
-                            var1955 = false;
-                        }
-                    } else {
-                        var1955 = false;
-                    }
+                    var1955 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     var1957 = !var1955;
                 } else {
                     var1957 = false;
                 }
                 var var2156: Bool;
                 if (var1957 && !this.cd.fastCheck.exists(-1499463680) && this.isUsingAirJumpInputs()) {
-                    var controller10: tool.Controller.ControllerAccess;
-                    controller10 = this.controller;
-                    var var1969: Int;
-                    var1969 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                    var movementSticks7: Array<Int>;
-                    movementSticks7 = controller10.getMovementSticks(true);
-                    var leftDeadZone8: Null<Float>;
-                    leftDeadZone8 = controller10.leftDeadZone;
-                    var var1986: Float;
-                    if (!controller10.manualLock && !controller10.parent.isLocked && (controller10.parent.exclusiveId == null || controller10.parent.exclusiveId == controller10.id) && !(Sys.time() < controller10.parent.suspendTimer)) {
-                        var parent21: tool.Controller;
-                        parent21 = controller10.parent;
-                        var var1991: Int;
-                        var1991 = parent21.get_bindings().primary[12];
-                        var var2001: Bool = (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var1991 >= 0 ? hxd.Key.isDown(var1991) : false);
-                        var var2015: Bool;
-                        if (!var2001) {
-                            var var2005: Int;
-                            var2005 = parent21.get_bindings().secondary[12];
-                            if (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var2005 >= 0) {
-                                var2015 = hxd.Key.isDown(var2005);
-                            } else {
-                                var2015 = false;
-                            }
-                        } else {
-                            var2015 = true;
-                        }
-                        var var2029: Bool;
-                        if (!var2015) {
-                            var var2019: Int;
-                            var2019 = parent21.get_bindings().third[12];
-                            if (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var2019 >= 0) {
-                                var2029 = hxd.Key.isDown(var2019);
-                            } else {
-                                var2029 = false;
-                            }
-                        } else {
-                            var2029 = true;
-                        }
-                        if (!(!var2029 && !parent21.padIsDown(parent21.get_bindings().padA[12]) && !parent21.padIsDown(parent21.get_bindings().padB[12])) || parent21.padIsDown(parent21.get_bindings().padC[12])) {
-                            var1986 = -1.0 * var1969;
-                        } else {
-                            var parent22: tool.Controller;
-                            parent22 = controller10.parent;
-                            var var2059: Int;
-                            var2059 = parent22.get_bindings().primary[10];
-                            var var2069: Bool = (parent22.mode & tool.Controller.ENABLE_KEY != 0 && var2059 >= 0 ? hxd.Key.isDown(var2059) : false);
-                            var var2083: Bool;
-                            if (!var2069) {
-                                var var2073: Int;
-                                var2073 = parent22.get_bindings().secondary[10];
-                                if (parent22.mode & tool.Controller.ENABLE_KEY != 0 && var2073 >= 0) {
-                                    var2083 = hxd.Key.isDown(var2073);
-                                } else {
-                                    var2083 = false;
-                                }
-                            } else {
-                                var2083 = true;
-                            }
-                            var var107: Bool;
-                            if (!var2083) {
-                                var var2087: Int;
-                                var2087 = parent22.get_bindings().third[10];
-                                if (parent22.mode & tool.Controller.ENABLE_KEY != 0 && var2087 >= 0) {
-                                    var107 = hxd.Key.isDown(var2087);
-                                } else {
-                                    var107 = false;
-                                }
-                            } else {
-                                var107 = true;
-                            }
-                            if (!(!var107 && !parent22.padIsDown(parent22.get_bindings().padA[10]) && !parent22.padIsDown(parent22.get_bindings().padB[10])) || parent22.padIsDown(parent22.get_bindings().padC[10])) {
-                                var1986 = 1.0 * var1969;
-                            } else {
-                                if (controller10.parent.gc == null) {
-                                    var1986 = 0.0;
-                                } else {
-                                    var70 = 0.0;
-                                    for (var2127 in movementSticks7) {
-                                        var parent23: tool.Controller;
-                                        parent23 = controller10.parent;
-                                        var parentGc7: GamePad;
-                                        parentGc7 = controller10.parent.gc;
-                                        var var2133: Float;
-                                        if (leftDeadZone8 == null) {
-                                            var89 = -1.0;
-                                            var2133 = -1.0;
-                                        } else {
-                                            var89 = cast(leftDeadZone8, Float);
-                                            var91 = 0.0;
-                                            var2133 = (var89 < 0.0 ? 0.0 : (var89 > 1.0 ? 1.0 : var89));
-                                        }
-                                        if (parentGc7.device != null) {
-                                            var var2139: Int;
-                                            var2139 = GamePad.MAPPING[var2127];
-                                            if (var2139 > -1 && var2139 < parentGc7.device.values.length) {
-                                                var device8: hxd.Pad;
-                                                device8 = parentGc7.device;
-                                                var89 = parentGc7.device.values[var2139];
-                                            } else {
-                                                var89 = 0.0;
-                                            }
-                                            var var2153: Float = (var2133 < 0.0 ? parentGc7.deadZone : var2133);
-                                            var91 = (-var2153 < var89 && var89 < var2153 ? 0.0 : var89);
-                                        } else {
-                                            var91 = 0.0;
-                                        }
-                                        var89 = var70 + var91;
-                                        var70 = var89;
-                                    }
-                                    var1986 = var70 * var1969;
-                                }
-                            }
-                        }
-                    } else {
-                        var1986 = 0.0;
-                    }
+                    var controller10: tool.Controller.ControllerAccess = this.controller;
+                    var var1969: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                    var movementSticks7: Array<Int> = controller10.getMovementSticks(true);
+                    var var1986: Float = ({var neg=12;var pos=10;var zone=controller10.leftDeadZone;if(controller10.isInputLocked()){0.;}else if(controller10.parent.isHeld(neg)){-1.*var1969;}else if(controller10.parent.isHeld(pos)){1.*var1969;}else if(controller10.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks7){var gp=controller10.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var1969;}});
                     var2156 = var1986 >= 0.0;
                 } else {
                     var2156 = false;
                 }
                 if (var2156 && (!Main.ME.options.holdToJump || !this.isHoldJumpLock)) {
-                    var cd9: tool.Cooldown;
-                    cd9 = this.cd;
-                    var70 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0);
-                    var70 /= 1000.0;
-                    var get8: tool.Cooldown.CdInst;
-                    get8 = cd9.fastCheck.get(-1499463680);
-                    if (get8 == null || !(var70 < get8.frames) || !false) {
-                        if (var70 <= 0.0 && get8 != null) {
-                            if (get8 != null) {
-                                cd9.cdList.remove(get8);
-                                get8.frames = 0.0;
-                                cd9.fastCheck.remove(get8.k);
-                            }
-                        } else {
-                            if (get8 != null) {
-                                get8.frames = var70;
-                            } else {
-                                var cdInst6: tool.Cooldown.CdInst;
-                                cdInst6 = new tool.Cooldown.CdInst(-1499463680, var70);
-                                cd9.fastCheck.set(-1499463680, cdInst6);
-                                cd9.cdList.push(cdInst6);
-                            }
-                        }
-                    }
-                    this.dy = -0.8;
+                    this.cd._setF(-1499463680,99999.*this.cd.baseFps,false);
+                    this.dy= -(0.8:Float);
                     this.fallStartY = (this.cy + this.yr) * 24.0;
                     var audioRecv = this._level.lAudio;
                     var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -2121,490 +922,59 @@ class Homunculus extends Entity {
                 }
             }
             var var2269: Bool;
-            if (this._level != null) {
-                var var2209: LevelMap = (this._level == null ? null : this._level.map);
-                if (var2209 != null) {
-                    var var2212: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx8: Int;
-                    cx8 = this.cx;
-                    var var2217: Int;
-                    var2217 = this.cy + 1;
-                    var var2249: LevelMap;
-                    var var2251: Int;
-                    var var2252: Int;
-                    if (var2212.hasColl(cx8, var2217)) {
-                        var yr6: Float;
-                        yr6 = this.yr;
-                        var var2237: LevelMap = (this._level == null ? null : this._level.map);
-                        var70 = var2237.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr6 >= var70 && this.dy == 0.0) {
-                            var2269 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var2249 = null;
-                                } else {
-                                    var2249 = this._level.map;
-                                }
-                                var2251 = this.cx;
-                                var2252 = this.cy;
-                                var2269 = var2251 >= 0 && var2251 < var2249.wid && var2252 >= 0 && var2252 < var2249.hei && var2249.collisions[var2251 + var2252 * var2249.wid] & 512 != 0;
-                            } else {
-                                var2269 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var2249 = null;
-                            } else {
-                                var2249 = this._level.map;
-                            }
-                            var2251 = this.cx;
-                            var2252 = this.cy;
-                            var2269 = var2251 >= 0 && var2251 < var2249.wid && var2252 >= 0 && var2252 < var2249.hei && var2249.collisions[var2251 + var2252 * var2249.wid] & 512 != 0;
-                        } else {
-                            var2269 = false;
-                        }
-                    }
-                } else {
-                    var2269 = false;
-                }
-            } else {
-                var2269 = false;
-            }
+            var2269 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (var2269 && this.cd.fastCheck.exists(-1499463680)) {
-                var cd10: tool.Cooldown;
-                cd10 = this.cd;
+                var cd10: tool.Cooldown = this.cd;
                 cd10._unsetK(-1499463680);
             }
             var var2347: Bool;
-            if (this._level != null) {
-                var var2287: LevelMap = (this._level == null ? null : this._level.map);
-                if (var2287 != null) {
-                    var var2290: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx9: Int;
-                    cx9 = this.cx;
-                    var var2295: Int;
-                    var2295 = this.cy + 1;
-                    var var2327: LevelMap;
-                    var var2329: Int;
-                    var var2330: Int;
-                    if (var2290.hasColl(cx9, var2295)) {
-                        var yr7: Float;
-                        yr7 = this.yr;
-                        var var2315: LevelMap = (this._level == null ? null : this._level.map);
-                        var89 = var2315.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr7 >= var89 && this.dy == 0.0) {
-                            var2347 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var2327 = null;
-                                } else {
-                                    var2327 = this._level.map;
-                                }
-                                var2329 = this.cx;
-                                var2330 = this.cy;
-                                var2347 = var2329 >= 0 && var2329 < var2327.wid && var2330 >= 0 && var2330 < var2327.hei && var2327.collisions[var2329 + var2330 * var2327.wid] & 512 != 0;
-                            } else {
-                                var2347 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var2327 = null;
-                            } else {
-                                var2327 = this._level.map;
-                            }
-                            var2329 = this.cx;
-                            var2330 = this.cy;
-                            var2347 = var2329 >= 0 && var2329 < var2327.wid && var2330 >= 0 && var2330 < var2327.hei && var2327.collisions[var2329 + var2330 * var2327.wid] & 512 != 0;
-                        } else {
-                            var2347 = false;
-                        }
-                    }
-                } else {
-                    var2347 = false;
-                }
-            } else {
-                var2347 = false;
-            }
-            var var109: Float;
-            var var111: Float;
-            var var112: Float;
+            var2347 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var var2548: Bool;
             if (!var2347 && !this.cd.fastCheck.exists(538968064) && !this.cd.fastCheck.exists(-1497366528)) {
-                var controller11: tool.Controller.ControllerAccess;
-                controller11 = this.controller;
-                var var2361: Int;
-                var2361 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks8: Array<Int>;
-                movementSticks8 = controller11.getMovementSticks(true);
-                var leftDeadZone9: Null<Float>;
-                leftDeadZone9 = controller11.leftDeadZone;
-                var var2378: Float;
-                if (!controller11.manualLock && !controller11.parent.isLocked && (controller11.parent.exclusiveId == null || controller11.parent.exclusiveId == controller11.id) && !(Sys.time() < controller11.parent.suspendTimer)) {
-                    var parent24: tool.Controller;
-                    parent24 = controller11.parent;
-                    var var2383: Int;
-                    var2383 = parent24.get_bindings().primary[12];
-                    var var2393: Bool = (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var2383 >= 0 ? hxd.Key.isDown(var2383) : false);
-                    var var2407: Bool;
-                    if (!var2393) {
-                        var var2397: Int;
-                        var2397 = parent24.get_bindings().secondary[12];
-                        if (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var2397 >= 0) {
-                            var2407 = hxd.Key.isDown(var2397);
-                        } else {
-                            var2407 = false;
-                        }
-                    } else {
-                        var2407 = true;
-                    }
-                    var var2421: Bool;
-                    if (!var2407) {
-                        var var2411: Int;
-                        var2411 = parent24.get_bindings().third[12];
-                        if (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var2411 >= 0) {
-                            var2421 = hxd.Key.isDown(var2411);
-                        } else {
-                            var2421 = false;
-                        }
-                    } else {
-                        var2421 = true;
-                    }
-                    if (!(!var2421 && !parent24.padIsDown(parent24.get_bindings().padA[12]) && !parent24.padIsDown(parent24.get_bindings().padB[12])) || parent24.padIsDown(parent24.get_bindings().padC[12])) {
-                        var2378 = -1.0 * var2361;
-                    } else {
-                        var parent25: tool.Controller;
-                        parent25 = controller11.parent;
-                        var var2451: Int;
-                        var2451 = parent25.get_bindings().primary[10];
-                        var var2461: Bool = (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var2451 >= 0 ? hxd.Key.isDown(var2451) : false);
-                        var var2475: Bool;
-                        if (!var2461) {
-                            var var2465: Int;
-                            var2465 = parent25.get_bindings().secondary[10];
-                            if (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var2465 >= 0) {
-                                var2475 = hxd.Key.isDown(var2465);
-                            } else {
-                                var2475 = false;
-                            }
-                        } else {
-                            var2475 = true;
-                        }
-                        var var2489: Bool;
-                        if (!var2475) {
-                            var var2479: Int;
-                            var2479 = parent25.get_bindings().third[10];
-                            if (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var2479 >= 0) {
-                                var2489 = hxd.Key.isDown(var2479);
-                            } else {
-                                var2489 = false;
-                            }
-                        } else {
-                            var2489 = true;
-                        }
-                        if (!(!var2489 && !parent25.padIsDown(parent25.get_bindings().padA[10]) && !parent25.padIsDown(parent25.get_bindings().padB[10])) || parent25.padIsDown(parent25.get_bindings().padC[10])) {
-                            var2378 = 1.0 * var2361;
-                        } else {
-                            if (controller11.parent.gc == null) {
-                                var2378 = 0.0;
-                            } else {
-                                var91 = 0.0;
-                                for (var2520 in movementSticks8) {
-                                    var parent26: tool.Controller;
-                                    parent26 = controller11.parent;
-                                    var parentGc8: GamePad;
-                                    parentGc8 = controller11.parent.gc;
-                                    var var2526: Float;
-                                    if (leftDeadZone9 == null) {
-                                        var109 = -1.0;
-                                        var2526 = -1.0;
-                                    } else {
-                                        var109 = cast(leftDeadZone9, Float);
-                                        var111 = 0.0;
-                                        var2526 = (var109 < 0.0 ? 0.0 : (var109 > 1.0 ? 1.0 : var109));
-                                    }
-                                    if (parentGc8.device != null) {
-                                        var var2531: Int;
-                                        var2531 = GamePad.MAPPING[var2520];
-                                        if (var2531 > -1 && var2531 < parentGc8.device.values.length) {
-                                            var device9: hxd.Pad;
-                                            device9 = parentGc8.device;
-                                            var109 = parentGc8.device.values[var2531];
-                                        } else {
-                                            var109 = 0.0;
-                                        }
-                                        var var2545: Float = (var2526 < 0.0 ? parentGc8.deadZone : var2526);
-                                        var112 = (-var2545 < var109 && var109 < var2545 ? 0.0 : var109);
-                                        var111 = var112;
-                                    } else {
-                                        var111 = 0.0;
-                                    }
-                                    var109 = var91 + var111;
-                                    var91 = var109;
-                                }
-                                var2378 = var91 * var2361;
-                            }
-                        }
-                    }
-                } else {
-                    var2378 = 0.0;
-                }
+                var controller11: tool.Controller.ControllerAccess = this.controller;
+                var var2361: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks8: Array<Int> = controller11.getMovementSticks(true);
+                var var2378: Float = ({var neg=12;var pos=10;var zone=controller11.leftDeadZone;if(controller11.isInputLocked()){0.;}else if(controller11.parent.isHeld(neg)){-1.*var2361;}else if(controller11.parent.isHeld(pos)){1.*var2361;}else if(controller11.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks8){var gp=controller11.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var2361;}});
                 var2548 = var2378 < 0.0;
             } else {
                 var2548 = false;
             }
             var var2628: Bool;
             if (var2548) {
-                var controller12: tool.Controller.ControllerAccess;
-                controller12 = this.controller;
-                if (!controller12.manualLock && !controller12.parent.isLocked && (controller12.parent.exclusiveId == null || controller12.parent.exclusiveId == controller12.id) && !(Sys.time() < controller12.parent.suspendTimer)) {
-                    var parent27: tool.Controller;
-                    parent27 = controller12.parent;
-                    if (!parent27.padIsPressed(parent27.get_bindings().padA[0]) && !parent27.padIsPressed(parent27.get_bindings().padB[0]) && !parent27.padIsPressed(parent27.get_bindings().padC[0])) {
-                        var var2589: Int;
-                        var2589 = parent27.get_bindings().primary[0];
-                        var var2599: Bool = (parent27.mode & tool.Controller.ENABLE_KEY != 0 && var2589 >= 0 ? hxd.Key.isPressed(var2589) : false);
-                        var var2613: Bool;
-                        if (!var2599) {
-                            var var2603: Int;
-                            var2603 = parent27.get_bindings().secondary[0];
-                            if (parent27.mode & tool.Controller.ENABLE_KEY != 0 && var2603 >= 0) {
-                                var2613 = hxd.Key.isPressed(var2603);
-                            } else {
-                                var2613 = false;
-                            }
-                        } else {
-                            var2613 = true;
-                        }
-                        if (!var2613) {
-                            var var2617: Int;
-                            var2617 = parent27.get_bindings().third[0];
-                            var var2627: Bool = (parent27.mode & tool.Controller.ENABLE_KEY != 0 && var2617 >= 0 ? hxd.Key.isPressed(var2617) : false);
-                            var2628 = var2627;
-                        } else {
-                            var2628 = true;
-                        }
-                    } else {
-                        var2628 = true;
-                    }
-                } else {
-                    var2628 = false;
-                }
+                var controller12: tool.Controller.ControllerAccess = this.controller;
+                var2628 = controller12.isPressed(0);
             } else {
                 var2628 = false;
             }
             if (var2628) {
-                var cd11: tool.Cooldown;
-                cd11 = this.cd;
-                var91 = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0);
-                var91 /= 1000.0;
-                var get10: tool.Cooldown.CdInst;
-                get10 = cd11.fastCheck.get(-1497366528);
-                if (get10 == null || !(var91 < get10.frames) || !false) {
-                    if (var91 <= 0.0 && get10 != null) {
-                        if (get10 != null) {
-                            cd11.cdList.remove(get10);
-                            get10.frames = 0.0;
-                            cd11.fastCheck.remove(get10.k);
-                        }
-                    } else {
-                        if (get10 != null) {
-                            get10.frames = var91;
-                        } else {
-                            var cdInst7: tool.Cooldown.CdInst;
-                            cdInst7 = new tool.Cooldown.CdInst(-1497366528, var91);
-                            cd11.fastCheck.set(-1497366528, cdInst7);
-                            cd11.cdList.push(cdInst7);
-                        }
-                    }
-                }
+                this.cd._setF(-1497366528,99999.*this.cd.baseFps,false);
                 super.bump(0.0, 0.8, null);
-                var viewport3: Viewport;
-                viewport3 = this._level.viewport;
-                var cd12: Cooldown;
-                cd12 = viewport3.cd;
-                var91 = Math.ffloor(0.5 * viewport3.cd.baseFps * 1000.0);
-                var91 /= 1000.0;
-                var var2670: CdInst;
-                var2670 = cd12._getCdObject(226492416);
-                if (var2670 == null || !(var91 < var2670.frames) || !false) {
-                    if (var91 <= 0.0) {
-                        if (var2670 != null) {
-                            cd12.cdList.remove(var2670);
-                            var2670.frames = 0.0;
-                            var2670.cb = null;
-                            cd12.fastCheck.remove(var2670.k);
-                        }
-                    } else {
-                        cd12.fastCheck.set(226492416, true);
-                        if (var2670 != null) {
-                            var2670.frames = var91;
-                        } else {
-                            cd12.cdList.push(new CdInst(226492416, var91));
-                        }
-                    }
-                    if (null != null) {
-                        if (var91 <= 0.0) {
-                            (null : () -> Dynamic)();
-                        } else {
-                            var var2690: CdInst;
-                            var2690 = cd12._getCdObject(226492416);
-                            if (var2690 == null) {
-                                throw 'cannot bind onComplete(${226492416}): cooldown ${226492416} isn\'t running';
-                            }
-                            var2690.cb = null;
-                        }
-                    }
-                }
+                var viewport3: Viewport = this._level.viewport;
+                var cd12: Cooldown = viewport3.cd;
+                cd12._setCd(226492416,0.5*viewport3.cd.baseFps,false,null);
             }
             var var2768: Bool;
-            if (this._level != null) {
-                var var2708: LevelMap = (this._level == null ? null : this._level.map);
-                if (var2708 != null) {
-                    var var2711: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx10: Int;
-                    cx10 = this.cx;
-                    var var2716: Int;
-                    var2716 = this.cy + 1;
-                    var var2748: LevelMap;
-                    var var2750: Int;
-                    var var2751: Int;
-                    if (var2711.hasColl(cx10, var2716)) {
-                        var yr8: Float;
-                        yr8 = this.yr;
-                        var var2736: LevelMap = (this._level == null ? null : this._level.map);
-                        var91 = var2736.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr8 >= var91 && this.dy == 0.0) {
-                            var2768 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var2748 = null;
-                                } else {
-                                    var2748 = this._level.map;
-                                }
-                                var2750 = this.cx;
-                                var2751 = this.cy;
-                                var2768 = var2750 >= 0 && var2750 < var2748.wid && var2751 >= 0 && var2751 < var2748.hei && var2748.collisions[var2750 + var2751 * var2748.wid] & 512 != 0;
-                            } else {
-                                var2768 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var2748 = null;
-                            } else {
-                                var2748 = this._level.map;
-                            }
-                            var2750 = this.cx;
-                            var2751 = this.cy;
-                            var2768 = var2750 >= 0 && var2750 < var2748.wid && var2751 >= 0 && var2751 < var2748.hei && var2748.collisions[var2750 + var2751 * var2748.wid] & 512 != 0;
-                        } else {
-                            var2768 = false;
-                        }
-                    }
-                } else {
-                    var2768 = false;
-                }
-            } else {
-                var2768 = false;
-            }
+            var2768 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (var2768 && this.cd.fastCheck.exists(-1497366528)) {
-                var cd13: tool.Cooldown;
-                cd13 = this.cd;
+                var cd13: tool.Cooldown = this.cd;
                 cd13._unsetK(-1497366528);
             }
             var var2810: Bool;
             if (!this.cd.fastCheck.exists(1166016512)) {
                 var var2789: LevelMap = (this._level == null ? null : this._level.map);
-                var cx11: Int;
-                cx11 = this.cx;
-                var cy2: Int;
-                cy2 = this.cy;
+                var cx11: Int = this.cx;
+                var cy2: Int = this.cy;
                 var2810 = !(var2789.hasColl(cx11, cy2));
             } else {
                 var2810 = false;
             }
             var var2970: Bool;
             if (var2810 && this.item != null) {
-                var controller13: tool.Controller.ControllerAccess;
-                controller13 = this.controller;
-                var var2888: Bool;
-                if (!controller13.manualLock && !controller13.parent.isLocked && (controller13.parent.exclusiveId == null || controller13.parent.exclusiveId == controller13.id) && !(Sys.time() < controller13.parent.suspendTimer)) {
-                    var parent28: tool.Controller;
-                    parent28 = controller13.parent;
-                    if (!parent28.padIsPressed(parent28.get_bindings().padA[16]) && !parent28.padIsPressed(parent28.get_bindings().padB[16]) && !parent28.padIsPressed(parent28.get_bindings().padC[16])) {
-                        var var2851: Int;
-                        var2851 = parent28.get_bindings().primary[16];
-                        var var2861: Bool = (parent28.mode & tool.Controller.ENABLE_KEY != 0 && var2851 >= 0 ? hxd.Key.isPressed(var2851) : false);
-                        var var115: Bool;
-                        if (!var2861) {
-                            var var2865: Int;
-                            var2865 = parent28.get_bindings().secondary[16];
-                            if (parent28.mode & tool.Controller.ENABLE_KEY != 0 && var2865 >= 0) {
-                                var115 = hxd.Key.isPressed(var2865);
-                            } else {
-                                var115 = false;
-                            }
-                        } else {
-                            var115 = true;
-                        }
-                        if (!var115) {
-                            var var2878: Int;
-                            var2878 = parent28.get_bindings().third[16];
-                            var var116: Bool = (parent28.mode & tool.Controller.ENABLE_KEY != 0 && var2878 >= 0 ? hxd.Key.isPressed(var2878) : false);
-                            var2888 = var116;
-                        } else {
-                            var2888 = true;
-                        }
-                    } else {
-                        var2888 = true;
-                    }
-                } else {
-                    var2888 = false;
-                }
+                var controller13: tool.Controller.ControllerAccess = this.controller;
+                var var2888: Bool = controller13.isPressed(16);
                 if (!var2888) {
-                    var controller14: tool.Controller.ControllerAccess;
-                    controller14 = this.controller;
-                    if (!controller14.manualLock && !controller14.parent.isLocked && (controller14.parent.exclusiveId == null || controller14.parent.exclusiveId == controller14.id) && !(Sys.time() < controller14.parent.suspendTimer)) {
-                        var parent29: tool.Controller;
-                        parent29 = controller14.parent;
-                        if (!parent29.padIsPressed(parent29.get_bindings().padA[1]) && !parent29.padIsPressed(parent29.get_bindings().padB[1]) && !parent29.padIsPressed(parent29.get_bindings().padC[1])) {
-                            var var2932: Int;
-                            var2932 = parent29.get_bindings().primary[1];
-                            var var2942: Bool = (parent29.mode & tool.Controller.ENABLE_KEY != 0 && var2932 >= 0 ? hxd.Key.isPressed(var2932) : false);
-                            var var2956: Bool;
-                            if (!var2942) {
-                                var var2946: Int;
-                                var2946 = parent29.get_bindings().secondary[1];
-                                if (parent29.mode & tool.Controller.ENABLE_KEY != 0 && var2946 >= 0) {
-                                    var2956 = hxd.Key.isPressed(var2946);
-                                } else {
-                                    var2956 = false;
-                                }
-                            } else {
-                                var2956 = true;
-                            }
-                            if (!var2956) {
-                                var var2960: Int;
-                                var2960 = parent29.get_bindings().third[1];
-                                var var117: Bool = (parent29.mode & tool.Controller.ENABLE_KEY != 0 && var2960 >= 0 ? hxd.Key.isPressed(var2960) : false);
-                                var2970 = var117;
-                            } else {
-                                var2970 = true;
-                            }
-                        } else {
-                            var2970 = true;
-                        }
-                    } else {
-                        var2970 = false;
-                    }
+                    var controller14: tool.Controller.ControllerAccess = this.controller;
+                    var2970 = controller14.isPressed(1);
                 } else {
                     var2970 = true;
                 }
@@ -2617,191 +987,21 @@ class Homunculus extends Entity {
             var var3004: Bool;
             if (!this.cd.fastCheck.exists(736100352) && !this.wallClimbing) {
                 var var2983: LevelMap = (this._level == null ? null : this._level.map);
-                var cx12: Int;
-                cx12 = this.cx;
-                var cy3: Int;
-                cy3 = this.cy;
+                var cx12: Int = this.cx;
+                var cy3: Int = this.cy;
                 var3004 = !(var2983.hasColl(cx12, cy3));
             } else {
                 var3004 = false;
             }
-            var var123: Float;
             var var3258: Bool;
             if (var3004) {
                 var var3067: Bool;
-                if (this._level != null) {
-                    var var3007: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var3007 != null) {
-                        var var3010: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx13: Int;
-                        cx13 = this.cx;
-                        var var3015: Int;
-                        var3015 = this.cy + 1;
-                        var var3047: LevelMap;
-                        var var3049: Int;
-                        var var3050: Int;
-                        if (var3010.hasColl(cx13, var3015)) {
-                            var yr9: Float;
-                            yr9 = this.yr;
-                            var var3035: LevelMap = (this._level == null ? null : this._level.map);
-                            var109 = var3035.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr9 >= var109 && this.dy == 0.0) {
-                                var3067 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var3047 = null;
-                                    } else {
-                                        var3047 = this._level.map;
-                                    }
-                                    var3049 = this.cx;
-                                    var3050 = this.cy;
-                                    var3067 = var3049 >= 0 && var3049 < var3047.wid && var3050 >= 0 && var3050 < var3047.hei && var3047.collisions[var3049 + var3050 * var3047.wid] & 512 != 0;
-                                } else {
-                                    var3067 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var3047 = null;
-                                } else {
-                                    var3047 = this._level.map;
-                                }
-                                var3049 = this.cx;
-                                var3050 = this.cy;
-                                var3067 = var3049 >= 0 && var3049 < var3047.wid && var3050 >= 0 && var3050 < var3047.hei && var3047.collisions[var3049 + var3050 * var3047.wid] & 512 != 0;
-                            } else {
-                                var3067 = false;
-                            }
-                        }
-                    } else {
-                        var3067 = false;
-                    }
-                } else {
-                    var3067 = false;
-                }
+                var3067 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (var3067) {
-                    var controller15: tool.Controller.ControllerAccess;
-                    controller15 = this.controller;
-                    var var3073: Int;
-                    var3073 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                    var movementSticks9: Array<Int>;
-                    movementSticks9 = controller15.getMovementSticks(true);
-                    var leftDeadZone10: Null<Float>;
-                    leftDeadZone10 = controller15.leftDeadZone;
-                    var var3090: Float;
-                    if (!controller15.manualLock && !controller15.parent.isLocked && (controller15.parent.exclusiveId == null || controller15.parent.exclusiveId == controller15.id) && !(Sys.time() < controller15.parent.suspendTimer)) {
-                        var parent30: tool.Controller;
-                        parent30 = controller15.parent;
-                        var var3095: Int;
-                        var3095 = parent30.get_bindings().primary[12];
-                        var var3105: Bool = (parent30.mode & tool.Controller.ENABLE_KEY != 0 && var3095 >= 0 ? hxd.Key.isDown(var3095) : false);
-                        var var118: Bool;
-                        if (!var3105) {
-                            var var3109: Int;
-                            var3109 = parent30.get_bindings().secondary[12];
-                            if (parent30.mode & tool.Controller.ENABLE_KEY != 0 && var3109 >= 0) {
-                                var118 = hxd.Key.isDown(var3109);
-                            } else {
-                                var118 = false;
-                            }
-                        } else {
-                            var118 = true;
-                        }
-                        var var119: Bool;
-                        if (!var118) {
-                            var var3122: Int;
-                            var3122 = parent30.get_bindings().third[12];
-                            if (parent30.mode & tool.Controller.ENABLE_KEY != 0 && var3122 >= 0) {
-                                var119 = hxd.Key.isDown(var3122);
-                            } else {
-                                var119 = false;
-                            }
-                        } else {
-                            var119 = true;
-                        }
-                        if (!(!var119 && !parent30.padIsDown(parent30.get_bindings().padA[12]) && !parent30.padIsDown(parent30.get_bindings().padB[12])) || parent30.padIsDown(parent30.get_bindings().padC[12])) {
-                            var112 = var3073;
-                            var111 = -1.0 * var112;
-                            var3090 = var111;
-                        } else {
-                            var parent31: tool.Controller;
-                            parent31 = controller15.parent;
-                            var var3160: Int;
-                            var3160 = parent31.get_bindings().primary[10];
-                            var var3170: Bool = (parent31.mode & tool.Controller.ENABLE_KEY != 0 && var3160 >= 0 ? hxd.Key.isDown(var3160) : false);
-                            var var120: Bool;
-                            if (!var3170) {
-                                var var3174: Int;
-                                var3174 = parent31.get_bindings().secondary[10];
-                                if (parent31.mode & tool.Controller.ENABLE_KEY != 0 && var3174 >= 0) {
-                                    var120 = hxd.Key.isDown(var3174);
-                                } else {
-                                    var120 = false;
-                                }
-                            } else {
-                                var120 = true;
-                            }
-                            var var121: Bool;
-                            if (!var120) {
-                                var var3187: Int;
-                                var3187 = parent31.get_bindings().third[10];
-                                if (parent31.mode & tool.Controller.ENABLE_KEY != 0 && var3187 >= 0) {
-                                    var121 = hxd.Key.isDown(var3187);
-                                } else {
-                                    var121 = false;
-                                }
-                            } else {
-                                var121 = true;
-                            }
-                            if (!(!var121 && !parent31.padIsDown(parent31.get_bindings().padA[10]) && !parent31.padIsDown(parent31.get_bindings().padB[10])) || parent31.padIsDown(parent31.get_bindings().padC[10])) {
-                                var112 = var3073;
-                                var111 = 1.0 * var112;
-                                var3090 = var111;
-                            } else {
-                                if (controller15.parent.gc == null) {
-                                    var3090 = 0.0;
-                                } else {
-                                    var111 = 0.0;
-                                    for (var3226 in movementSticks9) {
-                                        var parent32: tool.Controller;
-                                        parent32 = controller15.parent;
-                                        var parentGc9: GamePad;
-                                        parentGc9 = controller15.parent.gc;
-                                        if (leftDeadZone10 == null) {
-                                            var112 = -1.0;
-                                        } else {
-                                            var var3233: Float;
-                                            var3233 = cast(leftDeadZone10, Float);
-                                            var123 = 0.0;
-                                            var112 = (var3233 < 0.0 ? 0.0 : (var3233 > 1.0 ? 1.0 : var3233));
-                                        }
-                                        if (parentGc9.device != null) {
-                                            var var3238: Int;
-                                            var3238 = GamePad.MAPPING[var3226];
-                                            var var3249: Float;
-                                            if (var3238 > -1 && var3238 < parentGc9.device.values.length) {
-                                                var device10: hxd.Pad;
-                                                device10 = parentGc9.device;
-                                                var3249 = parentGc9.device.values[var3238];
-                                            } else {
-                                                var3249 = 0.0;
-                                            }
-                                            var var3253: Float = (var112 < 0.0 ? parentGc9.deadZone : var112);
-                                            var123 = (-var3253 < var3249 && var3249 < var3253 ? 0.0 : var3249);
-                                        } else {
-                                            var123 = 0.0;
-                                        }
-                                        var111 += var123;
-                                    }
-                                    var3090 = var111 * var3073;
-                                }
-                            }
-                        }
-                    } else {
-                        var3090 = 0.0;
-                    }
+                    var controller15: tool.Controller.ControllerAccess = this.controller;
+                    var var3073: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                    var movementSticks9: Array<Int> = controller15.getMovementSticks(true);
+                    var var3090=({var neg=12;var pos=10;var zone=controller15.leftDeadZone;if(controller15.isInputLocked()){0.;}else if(controller15.parent.isHeld(neg)){-1.*var3073;}else if(controller15.parent.isHeld(pos)){1.*var3073;}else if(controller15.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks9){var gp=controller15.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var3073;}});
                     var3258 = var3090 > 0.0;
                 } else {
                     var3258 = true;
@@ -2810,131 +1010,15 @@ class Homunculus extends Entity {
                 var3258 = false;
             }
             if (var3258) {
-                var controller16: tool.Controller.ControllerAccess;
-                controller16 = this.controller;
-                var var3266: Int;
-                var3266 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks10: Array<Int>;
-                movementSticks10 = controller16.getMovementSticks(null);
-                var leftDeadZone11: Null<Float>;
-                leftDeadZone11 = controller16.leftDeadZone;
-                var var3282: Float;
-                if (!controller16.manualLock && !controller16.parent.isLocked && (controller16.parent.exclusiveId == null || controller16.parent.exclusiveId == controller16.id) && !(Sys.time() < controller16.parent.suspendTimer)) {
-                    var parent33: tool.Controller;
-                    parent33 = controller16.parent;
-                    var var3287: Int;
-                    var3287 = parent33.get_bindings().primary[11];
-                    var var3297: Bool = (parent33.mode & tool.Controller.ENABLE_KEY != 0 && var3287 >= 0 ? hxd.Key.isDown(var3287) : false);
-                    var var3311: Bool;
-                    if (!var3297) {
-                        var var3301: Int;
-                        var3301 = parent33.get_bindings().secondary[11];
-                        if (parent33.mode & tool.Controller.ENABLE_KEY != 0 && var3301 >= 0) {
-                            var3311 = hxd.Key.isDown(var3301);
-                        } else {
-                            var3311 = false;
-                        }
-                    } else {
-                        var3311 = true;
-                    }
-                    var var3325: Bool;
-                    if (!var3311) {
-                        var var3315: Int;
-                        var3315 = parent33.get_bindings().third[11];
-                        if (parent33.mode & tool.Controller.ENABLE_KEY != 0 && var3315 >= 0) {
-                            var3325 = hxd.Key.isDown(var3315);
-                        } else {
-                            var3325 = false;
-                        }
-                    } else {
-                        var3325 = true;
-                    }
-                    if (!(!var3325 && !parent33.padIsDown(parent33.get_bindings().padA[11]) && !parent33.padIsDown(parent33.get_bindings().padB[11])) || parent33.padIsDown(parent33.get_bindings().padC[11])) {
-                        var111 = -1.0 * var3266;
-                        var3282 = var111;
-                    } else {
-                        var parent34: tool.Controller;
-                        parent34 = controller16.parent;
-                        var var3354: Int;
-                        var3354 = parent34.get_bindings().primary[13];
-                        var var3364: Bool = (parent34.mode & tool.Controller.ENABLE_KEY != 0 && var3354 >= 0 ? hxd.Key.isDown(var3354) : false);
-                        var var3378: Bool;
-                        if (!var3364) {
-                            var var3368: Int;
-                            var3368 = parent34.get_bindings().secondary[13];
-                            if (parent34.mode & tool.Controller.ENABLE_KEY != 0 && var3368 >= 0) {
-                                var3378 = hxd.Key.isDown(var3368);
-                            } else {
-                                var3378 = false;
-                            }
-                        } else {
-                            var3378 = true;
-                        }
-                        var var3392: Bool;
-                        if (!var3378) {
-                            var var3382: Int;
-                            var3382 = parent34.get_bindings().third[13];
-                            if (parent34.mode & tool.Controller.ENABLE_KEY != 0 && var3382 >= 0) {
-                                var3392 = hxd.Key.isDown(var3382);
-                            } else {
-                                var3392 = false;
-                            }
-                        } else {
-                            var3392 = true;
-                        }
-                        if (!(!var3392 && !parent34.padIsDown(parent34.get_bindings().padA[13]) && !parent34.padIsDown(parent34.get_bindings().padB[13])) || parent34.padIsDown(parent34.get_bindings().padC[13])) {
-                            var111 = 1.0 * var3266;
-                            var3282 = var111;
-                        } else {
-                            if (controller16.parent.gc == null) {
-                                var3282 = 0.0;
-                            } else {
-                                var111 = 0.0;
-                                for (var3422 in movementSticks10) {
-                                    var parent35: tool.Controller;
-                                    parent35 = controller16.parent;
-                                    var parentGc10: GamePad;
-                                    parentGc10 = controller16.parent.gc;
-                                    if (leftDeadZone11 == null) {
-                                        var112 = -1.0;
-                                    } else {
-                                        var var3429: Float;
-                                        var3429 = cast(leftDeadZone11, Float);
-                                        var123 = 0.0;
-                                        var112 = (var3429 < 0.0 ? 0.0 : (var3429 > 1.0 ? 1.0 : var3429));
-                                    }
-                                    if (parentGc10.device != null) {
-                                        var var3435: Int;
-                                        var3435 = GamePad.MAPPING[var3422];
-                                        var var3446: Float;
-                                        if (var3435 > -1 && var3435 < parentGc10.device.values.length) {
-                                            var device11: hxd.Pad;
-                                            device11 = parentGc10.device;
-                                            var3446 = parentGc10.device.values[var3435];
-                                        } else {
-                                            var3446 = 0.0;
-                                        }
-                                        var var3450: Float = (var112 < 0.0 ? parentGc10.deadZone : var112);
-                                        var123 = (-var3450 < var3446 && var3446 < var3450 ? 0.0 : var3446);
-                                    } else {
-                                        var123 = 0.0;
-                                    }
-                                    var111 += var123;
-                                }
-                                var3282 = var111 * var3266;
-                            }
-                        }
-                    }
-                } else {
-                    var3282 = 0.0;
-                }
+                var controller16: tool.Controller.ControllerAccess = this.controller;
+                var var3266: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks10: Array<Int> = controller16.getMovementSticks(null);
+                var var3282=({var neg=11;var pos=13;var zone=controller16.leftDeadZone;if(controller16.isInputLocked()){0.;}else if(controller16.parent.isHeld(neg)){-1.*var3266;}else if(controller16.parent.isHeld(pos)){1.*var3266;}else if(controller16.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks10){var gp=controller16.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var3266;}});
                 var var3479: Bool;
                 if (var3282 < 0.0) {
                     var var3457: LevelMap = (this._level == null ? null : this._level.map);
-                    var var3461: Int;
-                    var3461 = this.cx + this.dir;
-                    var cy4: Int;
-                    cy4 = this.cy;
+                    var var3461: Int = this.cx + this.dir;
+                    var cy4: Int = this.cy;
                     var3479 = var3457.hasColl(var3461, cy4);
                 } else {
                     var3479 = false;
@@ -2942,10 +1026,8 @@ class Homunculus extends Entity {
                 var var3504: Bool;
                 if (var3479) {
                     var var3481: LevelMap = (this._level == null ? null : this._level.map);
-                    var var3485: Int;
-                    var3485 = this.cx + this.dir;
-                    var cy5: Int;
-                    cy5 = this.cy;
+                    var var3485: Int = this.cx + this.dir;
+                    var cy5: Int = this.cy;
                     var3504 = !(var3485 >= 0 && var3485 < var3481.wid && cy5 >= 0 && cy5 < var3481.hei && var3481.collisions[var3485 + cy5 * var3481.wid] & 64 != 0);
                 } else {
                     var3504 = false;
@@ -2953,184 +1035,20 @@ class Homunculus extends Entity {
                 if (var3504 && this.xr <= 0.5) {
                     this.startClimbing();
                     var var3565: Bool;
-                    if (this._level != null) {
-                        var var3507: LevelMap = (this._level == null ? null : this._level.map);
-                        if (var3507 != null) {
-                            var var3510: LevelMap = (this._level == null ? null : this._level.map);
-                            var cx14: Int;
-                            cx14 = this.cx;
-                            var var3515: Int;
-                            var3515 = this.cy + 1;
-                            var var3545: LevelMap;
-                            var var3547: Int;
-                            var var3548: Int;
-                            if (var3510.hasColl(cx14, var3515)) {
-                                var111 = this.yr;
-                                var var3534: LevelMap = (this._level == null ? null : this._level.map);
-                                var112 = var3534.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                if (var111 >= var112 && this.dy == 0.0) {
-                                    var3565 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var3545 = null;
-                                        } else {
-                                            var3545 = this._level.map;
-                                        }
-                                        var3547 = this.cx;
-                                        var3548 = this.cy;
-                                        var3565 = var3547 >= 0 && var3547 < var3545.wid && var3548 >= 0 && var3548 < var3545.hei && var3545.collisions[var3547 + var3548 * var3545.wid] & 512 != 0;
-                                    } else {
-                                        var3565 = false;
-                                    }
-                                }
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var3545 = null;
-                                    } else {
-                                        var3545 = this._level.map;
-                                    }
-                                    var3547 = this.cx;
-                                    var3548 = this.cy;
-                                    var3565 = var3547 >= 0 && var3547 < var3545.wid && var3548 >= 0 && var3548 < var3545.hei && var3545.collisions[var3547 + var3548 * var3545.wid] & 512 != 0;
-                                } else {
-                                    var3565 = false;
-                                }
-                            }
-                        } else {
-                            var3565 = false;
-                        }
-                    } else {
-                        var3565 = false;
-                    }
+                    var3565 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     if (var3565) {
                         this.dy = -0.2;
                     }
                 } else {
-                    var controller17: tool.Controller.ControllerAccess;
-                    controller17 = this.controller;
-                    var var3571: Int;
-                    var3571 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                    var movementSticks11: Array<Int>;
-                    movementSticks11 = controller17.getMovementSticks(null);
-                    var leftDeadZone12: Null<Float>;
-                    leftDeadZone12 = controller17.leftDeadZone;
-                    if (!controller17.manualLock && !controller17.parent.isLocked && (controller17.parent.exclusiveId == null || controller17.parent.exclusiveId == controller17.id) && !(Sys.time() < controller17.parent.suspendTimer)) {
-                        var parent36: tool.Controller;
-                        parent36 = controller17.parent;
-                        var var3592: Int;
-                        var3592 = parent36.get_bindings().primary[11];
-                        var var3602: Bool = (parent36.mode & tool.Controller.ENABLE_KEY != 0 && var3592 >= 0 ? hxd.Key.isDown(var3592) : false);
-                        var var3616: Bool;
-                        if (!var3602) {
-                            var var3606: Int;
-                            var3606 = parent36.get_bindings().secondary[11];
-                            if (parent36.mode & tool.Controller.ENABLE_KEY != 0 && var3606 >= 0) {
-                                var3616 = hxd.Key.isDown(var3606);
-                            } else {
-                                var3616 = false;
-                            }
-                        } else {
-                            var3616 = true;
-                        }
-                        var var3630: Bool;
-                        if (!var3616) {
-                            var var3620: Int;
-                            var3620 = parent36.get_bindings().third[11];
-                            if (parent36.mode & tool.Controller.ENABLE_KEY != 0 && var3620 >= 0) {
-                                var3630 = hxd.Key.isDown(var3620);
-                            } else {
-                                var3630 = false;
-                            }
-                        } else {
-                            var3630 = true;
-                        }
-                        if (!(!var3630 && !parent36.padIsDown(parent36.get_bindings().padA[11]) && !parent36.padIsDown(parent36.get_bindings().padB[11])) || parent36.padIsDown(parent36.get_bindings().padC[11])) {
-                            var111 = -1.0 * var3571;
-                        } else {
-                            var parent37: tool.Controller;
-                            parent37 = controller17.parent;
-                            var var3661: Int;
-                            var3661 = parent37.get_bindings().primary[13];
-                            var var3671: Bool = (parent37.mode & tool.Controller.ENABLE_KEY != 0 && var3661 >= 0 ? hxd.Key.isDown(var3661) : false);
-                            var var126: Bool;
-                            if (!var3671) {
-                                var var3675: Int;
-                                var3675 = parent37.get_bindings().secondary[13];
-                                if (parent37.mode & tool.Controller.ENABLE_KEY != 0 && var3675 >= 0) {
-                                    var126 = hxd.Key.isDown(var3675);
-                                } else {
-                                    var126 = false;
-                                }
-                            } else {
-                                var126 = true;
-                            }
-                            var var127: Bool;
-                            if (!var126) {
-                                var var3688: Int;
-                                var3688 = parent37.get_bindings().third[13];
-                                if (parent37.mode & tool.Controller.ENABLE_KEY != 0 && var3688 >= 0) {
-                                    var127 = hxd.Key.isDown(var3688);
-                                } else {
-                                    var127 = false;
-                                }
-                            } else {
-                                var127 = true;
-                            }
-                            if (!(!var127 && !parent37.padIsDown(parent37.get_bindings().padA[13]) && !parent37.padIsDown(parent37.get_bindings().padB[13])) || parent37.padIsDown(parent37.get_bindings().padC[13])) {
-                                var111 = 1.0 * var3571;
-                            } else {
-                                if (controller17.parent.gc == null) {
-                                    var111 = 0.0;
-                                } else {
-                                    var var3727: Float;
-                                    var3727 = 0.0;
-                                    for (var3731 in movementSticks11) {
-                                        var parent38: tool.Controller;
-                                        parent38 = controller17.parent;
-                                        var parentGc11: GamePad;
-                                        parentGc11 = controller17.parent.gc;
-                                        if (leftDeadZone12 == null) {
-                                            var123 = -1.0;
-                                        } else {
-                                            var var3738: Float;
-                                            var3738 = cast(leftDeadZone12, Float);
-                                            var123 = (var3738 < 0.0 ? 0.0 : (var3738 > 1.0 ? 1.0 : var3738));
-                                        }
-                                        var var3762: Float;
-                                        if (parentGc11.device != null) {
-                                            var var3745: Int;
-                                            var3745 = GamePad.MAPPING[var3731];
-                                            var var3756: Float;
-                                            if (var3745 > -1 && var3745 < parentGc11.device.values.length) {
-                                                var device12: hxd.Pad;
-                                                device12 = parentGc11.device;
-                                                var3756 = parentGc11.device.values[var3745];
-                                            } else {
-                                                var3756 = 0.0;
-                                            }
-                                            var var3761: Float = (var123 < 0.0 ? parentGc11.deadZone : var123);
-                                            var3762 = (-var3761 < var3756 && var3756 < var3761 ? 0.0 : var3756);
-                                        } else {
-                                            var3762 = 0.0;
-                                        }
-                                        var3727 += var3762;
-                                    }
-                                    var111 = var3727 * var3571;
-                                }
-                            }
-                        }
-                    } else {
-                        var111 = 0.0;
-                    }
+                    var controller17: tool.Controller.ControllerAccess = this.controller;
+                    var var3571: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                    var movementSticks11: Array<Int> = controller17.getMovementSticks(null);
+                    var var111 = ({var neg=11;var pos=13;var zone=controller17.leftDeadZone;if(controller17.isInputLocked()){0.;}else if(controller17.parent.isHeld(neg)){-1.*var3571;}else if(controller17.parent.isHeld(pos)){1.*var3571;}else if(controller17.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks11){var gp=controller17.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var3571;}});
                     var var3789: Bool;
                     if (var111 > 0.0) {
                         var var3767: LevelMap = (this._level == null ? null : this._level.map);
-                        var var3771: Int;
-                        var3771 = this.cx + this.dir;
-                        var cy6: Int;
-                        cy6 = this.cy;
+                        var var3771: Int = this.cx + this.dir;
+                        var cy6: Int = this.cy;
                         var3789 = var3767.hasColl(var3771, cy6);
                     } else {
                         var3789 = false;
@@ -3138,10 +1056,8 @@ class Homunculus extends Entity {
                     var var3814: Bool;
                     if (var3789) {
                         var var3791: LevelMap = (this._level == null ? null : this._level.map);
-                        var var3795: Int;
-                        var3795 = this.cx + this.dir;
-                        var cy7: Int;
-                        cy7 = this.cy;
+                        var var3795: Int = this.cx + this.dir;
+                        var cy7: Int = this.cy;
                         var3814 = !(var3795 >= 0 && var3795 < var3791.wid && cy7 >= 0 && cy7 < var3791.hei && var3791.collisions[var3795 + cy7 * var3791.wid] & 64 != 0);
                     } else {
                         var3814 = false;
@@ -3149,58 +1065,7 @@ class Homunculus extends Entity {
                     if (var3814 && this.xr >= 0.5) {
                         this.startClimbing();
                         var var3880: Bool;
-                        if (this._level != null) {
-                            var var3818: LevelMap = (this._level == null ? null : this._level.map);
-                            if (var3818 != null) {
-                                var var3821: LevelMap = (this._level == null ? null : this._level.map);
-                                var cx15: Int;
-                                cx15 = this.cx;
-                                var var3826: Int;
-                                var3826 = this.cy + 1;
-                                var var3860: LevelMap;
-                                var var3862: Int;
-                                var var3863: Int;
-                                if (var3821.hasColl(cx15, var3826)) {
-                                    var yr10: Float;
-                                    yr10 = this.yr;
-                                    var var3846: LevelMap = (this._level == null ? null : this._level.map);
-                                    var123 = var3846.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                    if (yr10 >= var123 && this.dy == 0.0) {
-                                        var3880 = true;
-                                    } else {
-                                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                            if (this._level == null) {
-                                                var3860 = null;
-                                            } else {
-                                                var3860 = this._level.map;
-                                            }
-                                            var3862 = this.cx;
-                                            var3863 = this.cy;
-                                            var3880 = var3862 >= 0 && var3862 < var3860.wid && var3863 >= 0 && var3863 < var3860.hei && var3860.collisions[var3862 + var3863 * var3860.wid] & 512 != 0;
-                                        } else {
-                                            var3880 = false;
-                                        }
-                                    }
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var3860 = null;
-                                        } else {
-                                            var3860 = this._level.map;
-                                        }
-                                        var3862 = this.cx;
-                                        var3863 = this.cy;
-                                        var3880 = var3862 >= 0 && var3862 < var3860.wid && var3863 >= 0 && var3863 < var3860.hei && var3860.collisions[var3862 + var3863 * var3860.wid] & 512 != 0;
-                                    } else {
-                                        var3880 = false;
-                                    }
-                                }
-                            } else {
-                                var3880 = false;
-                            }
-                        } else {
-                            var3880 = false;
-                        }
+                        var3880 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                         if (var3880) {
                             this.dy = -0.2;
                         }
@@ -3209,172 +1074,48 @@ class Homunculus extends Entity {
             }
             var var4091: Bool;
             if (!this.cd.fastCheck.exists(736100352) && !this.wallClimbing) {
-                var controller18: tool.Controller.ControllerAccess;
-                controller18 = this.controller;
-                var var3892: Int;
-                var3892 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks12: Array<Int>;
-                movementSticks12 = controller18.getMovementSticks(true);
-                var leftDeadZone13: Null<Float>;
-                leftDeadZone13 = controller18.leftDeadZone;
-                var var3909: Float;
-                if (!controller18.manualLock && !controller18.parent.isLocked && (controller18.parent.exclusiveId == null || controller18.parent.exclusiveId == controller18.id) && !(Sys.time() < controller18.parent.suspendTimer)) {
-                    var parent39: tool.Controller;
-                    parent39 = controller18.parent;
-                    var var3914: Int;
-                    var3914 = parent39.get_bindings().primary[12];
-                    var var3924: Bool = (parent39.mode & tool.Controller.ENABLE_KEY != 0 && var3914 >= 0 ? hxd.Key.isDown(var3914) : false);
-                    var var3938: Bool;
-                    if (!var3924) {
-                        var var3928: Int;
-                        var3928 = parent39.get_bindings().secondary[12];
-                        if (parent39.mode & tool.Controller.ENABLE_KEY != 0 && var3928 >= 0) {
-                            var3938 = hxd.Key.isDown(var3928);
-                        } else {
-                            var3938 = false;
-                        }
-                    } else {
-                        var3938 = true;
-                    }
-                    var var3952: Bool;
-                    if (!var3938) {
-                        var var3942: Int;
-                        var3942 = parent39.get_bindings().third[12];
-                        if (parent39.mode & tool.Controller.ENABLE_KEY != 0 && var3942 >= 0) {
-                            var3952 = hxd.Key.isDown(var3942);
-                        } else {
-                            var3952 = false;
-                        }
-                    } else {
-                        var3952 = true;
-                    }
-                    if (!(!var3952 && !parent39.padIsDown(parent39.get_bindings().padA[12]) && !parent39.padIsDown(parent39.get_bindings().padB[12])) || parent39.padIsDown(parent39.get_bindings().padC[12])) {
-                        var111 = -1.0 * var3892;
-                        var3909 = var111;
-                    } else {
-                        var parent40: tool.Controller;
-                        parent40 = controller18.parent;
-                        var var3982: Int;
-                        var3982 = parent40.get_bindings().primary[10];
-                        var var3992: Bool = (parent40.mode & tool.Controller.ENABLE_KEY != 0 && var3982 >= 0 ? hxd.Key.isDown(var3982) : false);
-                        var var4006: Bool;
-                        if (!var3992) {
-                            var var3996: Int;
-                            var3996 = parent40.get_bindings().secondary[10];
-                            if (parent40.mode & tool.Controller.ENABLE_KEY != 0 && var3996 >= 0) {
-                                var4006 = hxd.Key.isDown(var3996);
-                            } else {
-                                var4006 = false;
-                            }
-                        } else {
-                            var4006 = true;
-                        }
-                        var var4020: Bool;
-                        if (!var4006) {
-                            var var4010: Int;
-                            var4010 = parent40.get_bindings().third[10];
-                            if (parent40.mode & tool.Controller.ENABLE_KEY != 0 && var4010 >= 0) {
-                                var4020 = hxd.Key.isDown(var4010);
-                            } else {
-                                var4020 = false;
-                            }
-                        } else {
-                            var4020 = true;
-                        }
-                        if (!(!var4020 && !parent40.padIsDown(parent40.get_bindings().padA[10]) && !parent40.padIsDown(parent40.get_bindings().padB[10])) || parent40.padIsDown(parent40.get_bindings().padC[10])) {
-                            var111 = 1.0 * var3892;
-                            var3909 = var111;
-                        } else {
-                            if (controller18.parent.gc == null) {
-                                var3909 = 0.0;
-                            } else {
-                                var111 = 0.0;
-                                for (var4051 in movementSticks12) {
-                                    var parent41: tool.Controller;
-                                    parent41 = controller18.parent;
-                                    var parentGc12: GamePad;
-                                    parentGc12 = controller18.parent.gc;
-                                    var var4058: Float;
-                                    if (leftDeadZone13 == null) {
-                                        var4058 = -1.0;
-                                    } else {
-                                        var var4059: Float;
-                                        var4059 = cast(leftDeadZone13, Float);
-                                        var4058 = (var4059 < 0.0 ? 0.0 : (var4059 > 1.0 ? 1.0 : var4059));
-                                    }
-                                    var var4085: Float;
-                                    if (parentGc12.device != null) {
-                                        var var4067: Int;
-                                        var4067 = GamePad.MAPPING[var4051];
-                                        var var4078: Float;
-                                        if (var4067 > -1 && var4067 < parentGc12.device.values.length) {
-                                            var device13: hxd.Pad;
-                                            device13 = parentGc12.device;
-                                            var4078 = parentGc12.device.values[var4067];
-                                        } else {
-                                            var4078 = 0.0;
-                                        }
-                                        var var4083: Float = (var4058 < 0.0 ? parentGc12.deadZone : var4058);
-                                        var4085 = (-var4083 < var4078 && var4078 < var4083 ? 0.0 : var4078);
-                                    } else {
-                                        var4085 = 0.0;
-                                    }
-                                    var111 += var4085;
-                                }
-                                var3909 = var111 * var3892;
-                            }
-                        }
-                    }
-                } else {
-                    var3909 = 0.0;
-                }
+                var controller18: tool.Controller.ControllerAccess = this.controller;
+                var var3892: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks12: Array<Int> = controller18.getMovementSticks(true);
+                var var3909=({var neg=12;var pos=10;var zone=controller18.leftDeadZone;if(controller18.isInputLocked()){0.;}else if(controller18.parent.isHeld(neg)){-1.*var3892;}else if(controller18.parent.isHeld(pos)){1.*var3892;}else if(controller18.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks12){var gp=controller18.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var3892;}});
                 var4091 = var3909 != 0.0;
             } else {
                 var4091 = false;
             }
             if (var4091) {
-                var var4093: LevelMap = (this._level == null ? null : this._level.map);
-                var var4102: Int;
-                var4102 = this.cx + -1 + this.cy * var4093.wid;
+                var var4093: LevelMap = (this._level == null ? null : this._level.map);                var spotK: Int = 0;
+                var var4102: Int = this.cx + -1 + this.cy * var4093.wid;
                 var var4105: Bool;
                 if (var4102 >= var4093.fastSpots.length) {
                     var4105 = false;
                 } else {
-                    var var132: SpotFlags;
-                    var132 = var4093.fastSpots[var4102];
-                    var spotK: Int = 0;
+                    var var132: SpotFlags = var4093.fastSpots[var4102];
                     if (var132 != null && (spotK > 31 ? var132.high : var132.low) & 1 << spotK != 0) { var4105 = true; } else { var4105 = false; }
                 }
                 if (var4105) {
                     this.cx += -1;
                     this.startClimbing();
                 }
-                var var4120: LevelMap = (this._level == null ? null : this._level.map);
-                var var4127: Int;
-                var4127 = this.cx + this.cy * var4120.wid;
+                var var4120: LevelMap = (this._level == null ? null : this._level.map);                var spotK2: Int = 0;
+                var var4127: Int = this.cx + this.cy * var4120.wid;
                 var var4130: Bool;
                 if (var4127 >= var4120.fastSpots.length) {
                     var4130 = false;
                 } else {
-                    var var4133: SpotFlags;
-                    var4133 = var4120.fastSpots[var4127];
-                    var spotK2: Int = 0;
+                    var var4133: SpotFlags = var4120.fastSpots[var4127];
                     if (var4133 != null && (spotK2 > 31 ? var4133.high : var4133.low) & 1 << spotK2 != 0) { var4130 = true; } else { var4130 = false; }
                 }
                 if (var4130) {
                     this.cx += 0;
                     this.startClimbing();
                 }
-                var var76: LevelMap = (this._level == null ? null : this._level.map);
-                var var4154: Int;
-                var4154 = this.cx + 1 + this.cy * var76.wid;
+                var var76: LevelMap = (this._level == null ? null : this._level.map);                var spotK3: Int = 0;
+                var var4154: Int = this.cx + 1 + this.cy * var76.wid;
                 var var4157: Bool;
                 if (var4154 >= var76.fastSpots.length) {
                     var4157 = false;
                 } else {
-                    var var4160: SpotFlags;
-                    var4160 = var76.fastSpots[var4154];
-                    var spotK3: Int = 0;
+                    var var4160: SpotFlags = var76.fastSpots[var4154];
                     if (var4160 != null && (spotK3 > 31 ? var4160.high : var4160.low) & 1 << spotK3 != 0) { var4157 = true; } else { var4157 = false; }
                 }
                 if (var4157) {
@@ -3384,140 +1125,22 @@ class Homunculus extends Entity {
             }
             var var4382: Bool;
             if (!this.cd.fastCheck.exists(736100352) && !this.wallClimbing) {
-                var controller19: tool.Controller.ControllerAccess;
-                controller19 = this.controller;
-                var var4182: Int;
-                var4182 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks13: Array<Int>;
-                movementSticks13 = controller19.getMovementSticks(true);
-                var leftDeadZone14: Null<Float>;
-                leftDeadZone14 = controller19.leftDeadZone;
-                var var4199: Float;
-                if (!controller19.manualLock && !controller19.parent.isLocked && (controller19.parent.exclusiveId == null || controller19.parent.exclusiveId == controller19.id) && !(Sys.time() < controller19.parent.suspendTimer)) {
-                    var parent42: tool.Controller;
-                    parent42 = controller19.parent;
-                    var var4204: Int;
-                    var4204 = parent42.get_bindings().primary[12];
-                    var var4214: Bool = (parent42.mode & tool.Controller.ENABLE_KEY != 0 && var4204 >= 0 ? hxd.Key.isDown(var4204) : false);
-                    var var4228: Bool;
-                    if (!var4214) {
-                        var var4218: Int;
-                        var4218 = parent42.get_bindings().secondary[12];
-                        if (parent42.mode & tool.Controller.ENABLE_KEY != 0 && var4218 >= 0) {
-                            var4228 = hxd.Key.isDown(var4218);
-                        } else {
-                            var4228 = false;
-                        }
-                    } else {
-                        var4228 = true;
-                    }
-                    var var4242: Bool;
-                    if (!var4228) {
-                        var var4232: Int;
-                        var4232 = parent42.get_bindings().third[12];
-                        if (parent42.mode & tool.Controller.ENABLE_KEY != 0 && var4232 >= 0) {
-                            var4242 = hxd.Key.isDown(var4232);
-                        } else {
-                            var4242 = false;
-                        }
-                    } else {
-                        var4242 = true;
-                    }
-                    if (!(!var4242 && !parent42.padIsDown(parent42.get_bindings().padA[12]) && !parent42.padIsDown(parent42.get_bindings().padB[12])) || parent42.padIsDown(parent42.get_bindings().padC[12])) {
-                        var111 = -1.0 * var4182;
-                        var4199 = var111;
-                    } else {
-                        var parent43: tool.Controller;
-                        parent43 = controller19.parent;
-                        var var4272: Int;
-                        var4272 = parent43.get_bindings().primary[10];
-                        var var4282: Bool = (parent43.mode & tool.Controller.ENABLE_KEY != 0 && var4272 >= 0 ? hxd.Key.isDown(var4272) : false);
-                        var var4296: Bool;
-                        if (!var4282) {
-                            var var4286: Int;
-                            var4286 = parent43.get_bindings().secondary[10];
-                            if (parent43.mode & tool.Controller.ENABLE_KEY != 0 && var4286 >= 0) {
-                                var4296 = hxd.Key.isDown(var4286);
-                            } else {
-                                var4296 = false;
-                            }
-                        } else {
-                            var4296 = true;
-                        }
-                        var var4310: Bool;
-                        if (!var4296) {
-                            var var4300: Int;
-                            var4300 = parent43.get_bindings().third[10];
-                            if (parent43.mode & tool.Controller.ENABLE_KEY != 0 && var4300 >= 0) {
-                                var4310 = hxd.Key.isDown(var4300);
-                            } else {
-                                var4310 = false;
-                            }
-                        } else {
-                            var4310 = true;
-                        }
-                        if (!(!var4310 && !parent43.padIsDown(parent43.get_bindings().padA[10]) && !parent43.padIsDown(parent43.get_bindings().padB[10])) || parent43.padIsDown(parent43.get_bindings().padC[10])) {
-                            var111 = 1.0 * var4182;
-                            var4199 = var111;
-                        } else {
-                            if (controller19.parent.gc == null) {
-                                var4199 = 0.0;
-                            } else {
-                                var111 = 0.0;
-                                for (var4341 in movementSticks13) {
-                                    var parent44: tool.Controller;
-                                    parent44 = controller19.parent;
-                                    var parentGc13: GamePad;
-                                    parentGc13 = controller19.parent.gc;
-                                    var var4348: Float;
-                                    if (leftDeadZone14 == null) {
-                                        var4348 = -1.0;
-                                    } else {
-                                        var var4349: Float;
-                                        var4349 = cast(leftDeadZone14, Float);
-                                        var4348 = (var4349 < 0.0 ? 0.0 : (var4349 > 1.0 ? 1.0 : var4349));
-                                    }
-                                    var var4376: Float;
-                                    if (parentGc13.device != null) {
-                                        var var4357: Int;
-                                        var4357 = GamePad.MAPPING[var4341];
-                                        var var4368: Float;
-                                        if (var4357 > -1 && var4357 < parentGc13.device.values.length) {
-                                            var device14: hxd.Pad;
-                                            device14 = parentGc13.device;
-                                            var4368 = parentGc13.device.values[var4357];
-                                        } else {
-                                            var4368 = 0.0;
-                                        }
-                                        var var4373: Float = (var4348 < 0.0 ? parentGc13.deadZone : var4348);
-                                        var4376 = (-var4373 < var4368 && var4368 < var4373 ? 0.0 : var4368);
-                                    } else {
-                                        var4376 = 0.0;
-                                    }
-                                    var111 += var4376;
-                                }
-                                var4199 = var111 * var4182;
-                            }
-                        }
-                    }
-                } else {
-                    var4199 = 0.0;
-                }
+                var controller19: tool.Controller.ControllerAccess = this.controller;
+                var var4182: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks13: Array<Int> = controller19.getMovementSticks(true);
+                var var4199=({var neg=12;var pos=10;var zone=controller19.leftDeadZone;if(controller19.isInputLocked()){0.;}else if(controller19.parent.isHeld(neg)){-1.*var4182;}else if(controller19.parent.isHeld(pos)){1.*var4182;}else if(controller19.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks13){var gp=controller19.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var4182;}});
                 var4382 = var4199 < -0.6;
             } else {
                 var4382 = false;
             }
             if (var4382) {
-                var var4384: LevelMap = (this._level == null ? null : this._level.map);
-                var var4393: Int;
-                var4393 = this.cx + -1 + this.cy * var4384.wid;
+                var var4384: LevelMap = (this._level == null ? null : this._level.map);                var spotK4: Int = 1;
+                var var4393: Int = this.cx + -1 + this.cy * var4384.wid;
                 var var4396: Bool;
                 if (var4393 >= var4384.fastSpots.length) {
                     var4396 = false;
                 } else {
-                    var var4399: SpotFlags;
-                    var4399 = var4384.fastSpots[var4393];
-                    var spotK4: Int = 1;
+                    var var4399: SpotFlags = var4384.fastSpots[var4393];
                     if (var4399 != null && (spotK4 > 31 ? var4399.high : var4399.low) & 1 << spotK4 != 0) { var4396 = true; } else { var4396 = false; }
                 }
                 if (var4396) {
@@ -3526,42 +1149,16 @@ class Homunculus extends Entity {
                     this.xr = 0.5;
                     this.yr = 0.0;
                     this.dy = 0.2;
-                    var cd14: tool.Cooldown;
-                    cd14 = this.cd;
-                    var111 = Math.ffloor(0.15 * this.cd.baseFps * 1000.0);
-                    var111 /= 1000.0;
-                    var get12: tool.Cooldown.CdInst;
-                    get12 = cd14.fastCheck.get(255852544);
-                    if (get12 == null || !(var111 < get12.frames) || !false) {
-                        if (var111 <= 0.0 && get12 != null) {
-                            if (get12 != null) {
-                                cd14.cdList.remove(get12);
-                                get12.frames = 0.0;
-                                cd14.fastCheck.remove(get12.k);
-                            }
-                        } else {
-                            if (get12 != null) {
-                                get12.frames = var111;
-                            } else {
-                                var cdInst8: tool.Cooldown.CdInst;
-                                cdInst8 = new tool.Cooldown.CdInst(255852544, var111);
-                                cd14.fastCheck.set(255852544, cdInst8);
-                                cd14.cdList.push(cdInst8);
-                            }
-                        }
-                    }
+                    this.cd._setF(255852544,0.15*this.cd.baseFps,false);
                     this.startClimbing();
                 }
-                var var4442: LevelMap = (this._level == null ? null : this._level.map);
-                var var4449: Int;
-                var4449 = this.cx + this.cy * var4442.wid;
+                var var4442: LevelMap = (this._level == null ? null : this._level.map);                var spotK5: Int = 1;
+                var var4449: Int = this.cx + this.cy * var4442.wid;
                 var var4452: Bool;
                 if (var4449 >= var4442.fastSpots.length) {
                     var4452 = false;
                 } else {
-                    var var4455: SpotFlags;
-                    var4455 = var4442.fastSpots[var4449];
-                    var spotK5: Int = 1;
+                    var var4455: SpotFlags = var4442.fastSpots[var4449];
                     if (var4455 != null && (spotK5 > 31 ? var4455.high : var4455.low) & 1 << spotK5 != 0) { var4452 = true; } else { var4452 = false; }
                 }
                 if (var4452) {
@@ -3570,42 +1167,16 @@ class Homunculus extends Entity {
                     this.xr = 0.5;
                     this.yr = 0.0;
                     this.dy = 0.2;
-                    var cd15: tool.Cooldown;
-                    cd15 = this.cd;
-                    var111 = Math.ffloor(0.15 * this.cd.baseFps * 1000.0);
-                    var111 /= 1000.0;
-                    var get13: tool.Cooldown.CdInst;
-                    get13 = cd15.fastCheck.get(255852544);
-                    if (get13 == null || !(var111 < get13.frames) || !false) {
-                        if (var111 <= 0.0 && get13 != null) {
-                            if (get13 != null) {
-                                cd15.cdList.remove(get13);
-                                get13.frames = 0.0;
-                                cd15.fastCheck.remove(get13.k);
-                            }
-                        } else {
-                            if (get13 != null) {
-                                get13.frames = var111;
-                            } else {
-                                var cdInst9: tool.Cooldown.CdInst;
-                                cdInst9 = new tool.Cooldown.CdInst(255852544, var111);
-                                cd15.fastCheck.set(255852544, cdInst9);
-                                cd15.cdList.push(cdInst9);
-                            }
-                        }
-                    }
+                    this.cd._setF(255852544,0.15*this.cd.baseFps,false);
                     this.startClimbing();
                 }
-                var var4498: LevelMap = (this._level == null ? null : this._level.map);
-                var var4507: Int;
-                var4507 = this.cx + 1 + this.cy * var4498.wid;
+                var var4498: LevelMap = (this._level == null ? null : this._level.map);                var spotK6: Int = 1;
+                var var4507: Int = this.cx + 1 + this.cy * var4498.wid;
                 var var4510: Bool;
                 if (var4507 >= var4498.fastSpots.length) {
                     var4510 = false;
                 } else {
-                    var var4513: SpotFlags;
-                    var4513 = var4498.fastSpots[var4507];
-                    var spotK6: Int = 1;
+                    var var4513: SpotFlags = var4498.fastSpots[var4507];
                     if (var4513 != null && (spotK6 > 31 ? var4513.high : var4513.low) & 1 << spotK6 != 0) { var4510 = true; } else { var4510 = false; }
                 }
                 if (var4510) {
@@ -3614,44 +1185,18 @@ class Homunculus extends Entity {
                     this.xr = 0.5;
                     this.yr = 0.0;
                     this.dy = 0.2;
-                    var cd16: tool.Cooldown;
-                    cd16 = this.cd;
-                    var111 = Math.ffloor(0.15 * this.cd.baseFps * 1000.0);
-                    var111 /= 1000.0;
-                    var get14: tool.Cooldown.CdInst;
-                    get14 = cd16.fastCheck.get(255852544);
-                    if (get14 == null || !(var111 < get14.frames) || !false) {
-                        if (var111 <= 0.0 && get14 != null) {
-                            if (get14 != null) {
-                                cd16.cdList.remove(get14);
-                                get14.frames = 0.0;
-                                cd16.fastCheck.remove(get14.k);
-                            }
-                        } else {
-                            if (get14 != null) {
-                                get14.frames = var111;
-                            } else {
-                                var cdInst10: tool.Cooldown.CdInst;
-                                cdInst10 = new tool.Cooldown.CdInst(255852544, var111);
-                                cd16.fastCheck.set(255852544, cdInst10);
-                                cd16.cdList.push(cdInst10);
-                            }
-                        }
-                    }
+                    this.cd._setF(255852544,0.15*this.cd.baseFps,false);
                     this.startClimbing();
                 }
             }
             var var4569: Bool;
             if (this.wallClimbing) {
-                var var4557: LevelMap = (this._level == null ? null : this._level.map);
-                var var4566: Int;
-                var4566 = this.cx + (this.cy - 2) * var4557.wid;
+                var var4557: LevelMap = (this._level == null ? null : this._level.map);                var spotK7: Int = 1;
+                var var4566: Int = this.cx + (this.cy - 2) * var4557.wid;
                 if (var4566 >= var4557.fastSpots.length) {
                     var4569 = false;
                 } else {
-                    var var4572: SpotFlags;
-                    var4572 = var4557.fastSpots[var4566];
-                    var spotK7: Int = 1;
+                    var var4572: SpotFlags = var4557.fastSpots[var4566];
                     if (var4572 != null && (spotK7 > 31 ? var4572.high : var4572.low) & 1 << spotK7 != 0) { var4569 = true; } else { var4569 = false; }
                 }
             } else {
@@ -3659,125 +1204,10 @@ class Homunculus extends Entity {
             }
             var var4785: Bool;
             if (var4569) {
-                var controller20: tool.Controller.ControllerAccess;
-                controller20 = this.controller;
-                var var4586: Int;
-                var4586 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks14: Array<Int>;
-                movementSticks14 = controller20.getMovementSticks(true);
-                var leftDeadZone15: Null<Float>;
-                leftDeadZone15 = controller20.leftDeadZone;
-                var var4603: Float;
-                if (!controller20.manualLock && !controller20.parent.isLocked && (controller20.parent.exclusiveId == null || controller20.parent.exclusiveId == controller20.id) && !(Sys.time() < controller20.parent.suspendTimer)) {
-                    var parent45: tool.Controller;
-                    parent45 = controller20.parent;
-                    var var4608: Int;
-                    var4608 = parent45.get_bindings().primary[12];
-                    var var4618: Bool = (parent45.mode & tool.Controller.ENABLE_KEY != 0 && var4608 >= 0 ? hxd.Key.isDown(var4608) : false);
-                    var var4632: Bool;
-                    if (!var4618) {
-                        var var4622: Int;
-                        var4622 = parent45.get_bindings().secondary[12];
-                        if (parent45.mode & tool.Controller.ENABLE_KEY != 0 && var4622 >= 0) {
-                            var4632 = hxd.Key.isDown(var4622);
-                        } else {
-                            var4632 = false;
-                        }
-                    } else {
-                        var4632 = true;
-                    }
-                    var var4646: Bool;
-                    if (!var4632) {
-                        var var4636: Int;
-                        var4636 = parent45.get_bindings().third[12];
-                        if (parent45.mode & tool.Controller.ENABLE_KEY != 0 && var4636 >= 0) {
-                            var4646 = hxd.Key.isDown(var4636);
-                        } else {
-                            var4646 = false;
-                        }
-                    } else {
-                        var4646 = true;
-                    }
-                    if (!(!var4646 && !parent45.padIsDown(parent45.get_bindings().padA[12]) && !parent45.padIsDown(parent45.get_bindings().padB[12])) || parent45.padIsDown(parent45.get_bindings().padC[12])) {
-                        var111 = -1.0 * var4586;
-                        var4603 = var111;
-                    } else {
-                        var parent46: tool.Controller;
-                        parent46 = controller20.parent;
-                        var var4676: Int;
-                        var4676 = parent46.get_bindings().primary[10];
-                        var var4686: Bool = (parent46.mode & tool.Controller.ENABLE_KEY != 0 && var4676 >= 0 ? hxd.Key.isDown(var4676) : false);
-                        var var4700: Bool;
-                        if (!var4686) {
-                            var var4690: Int;
-                            var4690 = parent46.get_bindings().secondary[10];
-                            if (parent46.mode & tool.Controller.ENABLE_KEY != 0 && var4690 >= 0) {
-                                var4700 = hxd.Key.isDown(var4690);
-                            } else {
-                                var4700 = false;
-                            }
-                        } else {
-                            var4700 = true;
-                        }
-                        var var133: Bool;
-                        if (!var4700) {
-                            var var4704: Int;
-                            var4704 = parent46.get_bindings().third[10];
-                            if (parent46.mode & tool.Controller.ENABLE_KEY != 0 && var4704 >= 0) {
-                                var133 = hxd.Key.isDown(var4704);
-                            } else {
-                                var133 = false;
-                            }
-                        } else {
-                            var133 = true;
-                        }
-                        if (!(!var133 && !parent46.padIsDown(parent46.get_bindings().padA[10]) && !parent46.padIsDown(parent46.get_bindings().padB[10])) || parent46.padIsDown(parent46.get_bindings().padC[10])) {
-                            var111 = 1.0 * var4586;
-                            var4603 = var111;
-                        } else {
-                            if (controller20.parent.gc == null) {
-                                var4603 = 0.0;
-                            } else {
-                                var111 = 0.0;
-                                for (var4744 in movementSticks14) {
-                                    var parent47: tool.Controller;
-                                    parent47 = controller20.parent;
-                                    var parentGc14: GamePad;
-                                    parentGc14 = controller20.parent.gc;
-                                    var var4751: Float;
-                                    if (leftDeadZone15 == null) {
-                                        var4751 = -1.0;
-                                    } else {
-                                        var var4752: Float;
-                                        var4752 = cast(leftDeadZone15, Float);
-                                        var4751 = (var4752 < 0.0 ? 0.0 : (var4752 > 1.0 ? 1.0 : var4752));
-                                    }
-                                    var var4779: Float;
-                                    if (parentGc14.device != null) {
-                                        var var4760: Int;
-                                        var4760 = GamePad.MAPPING[var4744];
-                                        var var4771: Float;
-                                        if (var4760 > -1 && var4760 < parentGc14.device.values.length) {
-                                            var device15: hxd.Pad;
-                                            device15 = parentGc14.device;
-                                            var4771 = parentGc14.device.values[var4760];
-                                        } else {
-                                            var4771 = 0.0;
-                                        }
-                                        var var4776: Float = (var4751 < 0.0 ? parentGc14.deadZone : var4751);
-                                        var4779 = (-var4776 < var4771 && var4771 < var4776 ? 0.0 : var4771);
-                                    } else {
-                                        var4779 = 0.0;
-                                    }
-                                    var111 += var4779;
-                                }
-                                var4603 = var111 * var4586;
-                            }
-                        }
-                    }
-                } else {
-                    var4603 = 0.0;
-                }
+                var controller20: tool.Controller.ControllerAccess = this.controller;
+                var var4586: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks14: Array<Int> = controller20.getMovementSticks(true);
+                var var4603=({var neg=12;var pos=10;var zone=controller20.leftDeadZone;if(controller20.isInputLocked()){0.;}else if(controller20.parent.isHeld(neg)){-1.*var4586;}else if(controller20.parent.isHeld(pos)){1.*var4586;}else if(controller20.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks14){var gp=controller20.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var4586;}});
                 var4785 = var4603 > 0.0;
             } else {
                 var4785 = false;
@@ -3790,15 +1220,12 @@ class Homunculus extends Entity {
             }
             var var4803: Bool;
             if (this.wallClimbing) {
-                var var4793: LevelMap = (this._level == null ? null : this._level.map);
-                var var4800: Int;
-                var4800 = this.cx + this.cy * var4793.wid;
+                var var4793: LevelMap = (this._level == null ? null : this._level.map);                var spotK8: Int = 0;
+                var var4800: Int = this.cx + this.cy * var4793.wid;
                 if (var4800 >= var4793.fastSpots.length) {
                     var4803 = false;
                 } else {
-                    var var4806: SpotFlags;
-                    var4806 = var4793.fastSpots[var4800];
-                    var spotK8: Int = 0;
+                    var var4806: SpotFlags = var4793.fastSpots[var4800];
                     if (var4806 != null && (spotK8 > 31 ? var4806.high : var4806.low) & 1 << spotK8 != 0) { var4803 = true; } else { var4803 = false; }
                 }
             } else {
@@ -3809,27 +1236,20 @@ class Homunculus extends Entity {
             }
             if (this.wallClimbing) {
                 var var4818: LevelMap = (this._level == null ? null : this._level.map);
-                var cx16: Int;
-                cx16 = this.cx;
-                var var4823: Int;
-                var4823 = this.cy - 1;
+                var cx16: Int = this.cx;
+                var var4823: Int = this.cy - 1;
                 var var4878: Bool;
                 if (!(var4818.hasColl(cx16, var4823))) {
                     var var4842: LevelMap = (this._level == null ? null : this._level.map);
-                    var var4846: Int;
-                    var4846 = this.cx + this.dir;
-                    var var4849: Int;
-                    var4849 = this.cy - 1;
+                    var var4846: Int = this.cx + this.dir;
+                    var var4849: Int = this.cy - 1;
                     if (!(var4842.hasColl(var4846, var4849))) {
-                        var var4868: LevelMap = (this._level == null ? null : this._level.map);
-                        var var4875: Int;
-                        var4875 = this.cx + this.cy * var4868.wid;
+                        var var4868: LevelMap = (this._level == null ? null : this._level.map);                        var spotK9: Int = 0;
+                        var var4875: Int = this.cx + this.cy * var4868.wid;
                         if (var4875 >= var4868.fastSpots.length) {
                             var4878 = false;
                         } else {
-                            var var4881: SpotFlags;
-                            var4881 = var4868.fastSpots[var4875];
-                            var spotK9: Int = 0;
+                            var var4881: SpotFlags = var4868.fastSpots[var4875];
                             if (var4881 != null && (spotK9 > 31 ? var4881.high : var4881.low) & 1 << spotK9 != 0) { var4878 = true; } else { var4878 = false; }
                         }
                     } else {
@@ -3839,364 +1259,23 @@ class Homunculus extends Entity {
                     var4878 = false;
                 }
                 if (var4878) {
-                    var controller21: tool.Controller.ControllerAccess;
-                    controller21 = this.controller;
-                    var var4895: Int;
-                    var4895 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                    var movementSticks15: Array<Int>;
-                    movementSticks15 = controller21.getMovementSticks(true);
-                    var leftDeadZone16: Null<Float>;
-                    leftDeadZone16 = controller21.leftDeadZone;
-                    var var4912: Float;
-                    if (!controller21.manualLock && !controller21.parent.isLocked && (controller21.parent.exclusiveId == null || controller21.parent.exclusiveId == controller21.id) && !(Sys.time() < controller21.parent.suspendTimer)) {
-                        var parent48: tool.Controller;
-                        parent48 = controller21.parent;
-                        var var4917: Int;
-                        var4917 = parent48.get_bindings().primary[12];
-                        var var4927: Bool = (parent48.mode & tool.Controller.ENABLE_KEY != 0 && var4917 >= 0 ? hxd.Key.isDown(var4917) : false);
-                        var var4941: Bool;
-                        if (!var4927) {
-                            var var4931: Int;
-                            var4931 = parent48.get_bindings().secondary[12];
-                            if (parent48.mode & tool.Controller.ENABLE_KEY != 0 && var4931 >= 0) {
-                                var4941 = hxd.Key.isDown(var4931);
-                            } else {
-                                var4941 = false;
-                            }
-                        } else {
-                            var4941 = true;
-                        }
-                        var var134: Bool;
-                        if (!var4941) {
-                            var var4945: Int;
-                            var4945 = parent48.get_bindings().third[12];
-                            if (parent48.mode & tool.Controller.ENABLE_KEY != 0 && var4945 >= 0) {
-                                var134 = hxd.Key.isDown(var4945);
-                            } else {
-                                var134 = false;
-                            }
-                        } else {
-                            var134 = true;
-                        }
-                        if (!(!var134 && !parent48.padIsDown(parent48.get_bindings().padA[12]) && !parent48.padIsDown(parent48.get_bindings().padB[12])) || parent48.padIsDown(parent48.get_bindings().padC[12])) {
-                            var111 = -1.0 * var4895;
-                            var4912 = var111;
-                        } else {
-                            var parent49: tool.Controller;
-                            parent49 = controller21.parent;
-                            var var4984: Int;
-                            var4984 = parent49.get_bindings().primary[10];
-                            var var4994: Bool = (parent49.mode & tool.Controller.ENABLE_KEY != 0 && var4984 >= 0 ? hxd.Key.isDown(var4984) : false);
-                            var var135: Bool;
-                            if (!var4994) {
-                                var var4998: Int;
-                                var4998 = parent49.get_bindings().secondary[10];
-                                if (parent49.mode & tool.Controller.ENABLE_KEY != 0 && var4998 >= 0) {
-                                    var135 = hxd.Key.isDown(var4998);
-                                } else {
-                                    var135 = false;
-                                }
-                            } else {
-                                var135 = true;
-                            }
-                            var var136: Bool;
-                            if (!var135) {
-                                var var5011: Int;
-                                var5011 = parent49.get_bindings().third[10];
-                                if (parent49.mode & tool.Controller.ENABLE_KEY != 0 && var5011 >= 0) {
-                                    var136 = hxd.Key.isDown(var5011);
-                                } else {
-                                    var136 = false;
-                                }
-                            } else {
-                                var136 = true;
-                            }
-                            if (!(!var136 && !parent49.padIsDown(parent49.get_bindings().padA[10]) && !parent49.padIsDown(parent49.get_bindings().padB[10])) || parent49.padIsDown(parent49.get_bindings().padC[10])) {
-                                var111 = 1.0 * var4895;
-                                var4912 = var111;
-                            } else {
-                                if (controller21.parent.gc == null) {
-                                    var4912 = 0.0;
-                                } else {
-                                    var111 = 0.0;
-                                    for (var5051 in movementSticks15) {
-                                        var parent50: tool.Controller;
-                                        parent50 = controller21.parent;
-                                        var parentGc15: GamePad;
-                                        parentGc15 = controller21.parent.gc;
-                                        var var5058: Float;
-                                        if (leftDeadZone16 == null) {
-                                            var5058 = -1.0;
-                                        } else {
-                                            var var5059: Float;
-                                            var5059 = cast(leftDeadZone16, Float);
-                                            var5058 = (var5059 < 0.0 ? 0.0 : (var5059 > 1.0 ? 1.0 : var5059));
-                                        }
-                                        var var5086: Float;
-                                        if (parentGc15.device != null) {
-                                            var var5067: Int;
-                                            var5067 = GamePad.MAPPING[var5051];
-                                            var var5078: Float;
-                                            if (var5067 > -1 && var5067 < parentGc15.device.values.length) {
-                                                var device16: hxd.Pad;
-                                                device16 = parentGc15.device;
-                                                var5078 = parentGc15.device.values[var5067];
-                                            } else {
-                                                var5078 = 0.0;
-                                            }
-                                            var var5083: Float = (var5058 < 0.0 ? parentGc15.deadZone : var5058);
-                                            var5086 = (-var5083 < var5078 && var5078 < var5083 ? 0.0 : var5078);
-                                        } else {
-                                            var5086 = 0.0;
-                                        }
-                                        var111 += var5086;
-                                    }
-                                    var4912 = var111 * var4895;
-                                }
-                            }
-                        }
-                    } else {
-                        var4912 = 0.0;
-                    }
+                    var controller21: tool.Controller.ControllerAccess = this.controller;
+                    var var4895: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                    var movementSticks15: Array<Int> = controller21.getMovementSticks(true);
+                    var var4912=({var neg=12;var pos=10;var zone=controller21.leftDeadZone;if(controller21.isInputLocked()){0.;}else if(controller21.parent.isHeld(neg)){-1.*var4895;}else if(controller21.parent.isHeld(pos)){1.*var4895;}else if(controller21.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks15){var gp=controller21.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var4895;}});
                     if (var4912 > 0.0) {
-                        var controller22: tool.Controller.ControllerAccess;
-                        controller22 = this.controller;
-                        var var5097: Int;
-                        var5097 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                        var movementSticks16: Array<Int>;
-                        movementSticks16 = controller22.getMovementSticks(true);
-                        var leftDeadZone17: Null<Float>;
-                        leftDeadZone17 = controller22.leftDeadZone;
-                        if (!controller22.manualLock && !controller22.parent.isLocked && (controller22.parent.exclusiveId == null || controller22.parent.exclusiveId == controller22.id) && !(Sys.time() < controller22.parent.suspendTimer)) {
-                            var parent51: tool.Controller;
-                            parent51 = controller22.parent;
-                            var var5119: Int;
-                            var5119 = parent51.get_bindings().primary[12];
-                            var var5129: Bool = (parent51.mode & tool.Controller.ENABLE_KEY != 0 && var5119 >= 0 ? hxd.Key.isDown(var5119) : false);
-                            var var5143: Bool;
-                            if (!var5129) {
-                                var var5133: Int;
-                                var5133 = parent51.get_bindings().secondary[12];
-                                if (parent51.mode & tool.Controller.ENABLE_KEY != 0 && var5133 >= 0) {
-                                    var5143 = hxd.Key.isDown(var5133);
-                                } else {
-                                    var5143 = false;
-                                }
-                            } else {
-                                var5143 = true;
-                            }
-                            var var5157: Bool;
-                            if (!var5143) {
-                                var var5147: Int;
-                                var5147 = parent51.get_bindings().third[12];
-                                if (parent51.mode & tool.Controller.ENABLE_KEY != 0 && var5147 >= 0) {
-                                    var5157 = hxd.Key.isDown(var5147);
-                                } else {
-                                    var5157 = false;
-                                }
-                            } else {
-                                var5157 = true;
-                            }
-                            if (!(!var5157 && !parent51.padIsDown(parent51.get_bindings().padA[12]) && !parent51.padIsDown(parent51.get_bindings().padB[12])) || parent51.padIsDown(parent51.get_bindings().padC[12])) {
-                                var111 = -1.0 * var5097;
-                            } else {
-                                var parent52: tool.Controller;
-                                parent52 = controller22.parent;
-                                var var5189: Int;
-                                var5189 = parent52.get_bindings().primary[10];
-                                var var5199: Bool = (parent52.mode & tool.Controller.ENABLE_KEY != 0 && var5189 >= 0 ? hxd.Key.isDown(var5189) : false);
-                                var var5213: Bool;
-                                if (!var5199) {
-                                    var var5203: Int;
-                                    var5203 = parent52.get_bindings().secondary[10];
-                                    if (parent52.mode & tool.Controller.ENABLE_KEY != 0 && var5203 >= 0) {
-                                        var5213 = hxd.Key.isDown(var5203);
-                                    } else {
-                                        var5213 = false;
-                                    }
-                                } else {
-                                    var5213 = true;
-                                }
-                                var var5227: Bool;
-                                if (!var5213) {
-                                    var var5217: Int;
-                                    var5217 = parent52.get_bindings().third[10];
-                                    if (parent52.mode & tool.Controller.ENABLE_KEY != 0 && var5217 >= 0) {
-                                        var5227 = hxd.Key.isDown(var5217);
-                                    } else {
-                                        var5227 = false;
-                                    }
-                                } else {
-                                    var5227 = true;
-                                }
-                                if (!(!var5227 && !parent52.padIsDown(parent52.get_bindings().padA[10]) && !parent52.padIsDown(parent52.get_bindings().padB[10])) || parent52.padIsDown(parent52.get_bindings().padC[10])) {
-                                    var111 = 1.0 * var5097;
-                                } else {
-                                    if (controller22.parent.gc == null) {
-                                        var111 = 0.0;
-                                    } else {
-                                        var var5258: Float;
-                                        var5258 = 0.0;
-                                        for (var5262 in movementSticks16) {
-                                            var parent53: tool.Controller;
-                                            parent53 = controller22.parent;
-                                            var parentGc16: GamePad;
-                                            parentGc16 = controller22.parent.gc;
-                                            var var5269: Float;
-                                            if (leftDeadZone17 == null) {
-                                                var5269 = -1.0;
-                                            } else {
-                                                var var5270: Float;
-                                                var5270 = cast(leftDeadZone17, Float);
-                                                var5269 = (var5270 < 0.0 ? 0.0 : (var5270 > 1.0 ? 1.0 : var5270));
-                                            }
-                                            var var5296: Float;
-                                            if (parentGc16.device != null) {
-                                                var var5278: Int;
-                                                var5278 = GamePad.MAPPING[var5262];
-                                                var var5289: Float;
-                                                if (var5278 > -1 && var5278 < parentGc16.device.values.length) {
-                                                    var device17: hxd.Pad;
-                                                    device17 = parentGc16.device;
-                                                    var5289 = parentGc16.device.values[var5278];
-                                                } else {
-                                                    var5289 = 0.0;
-                                                }
-                                                var var5294: Float = (var5269 < 0.0 ? parentGc16.deadZone : var5269);
-                                                var5296 = (-var5294 < var5289 && var5289 < var5294 ? 0.0 : var5289);
-                                            } else {
-                                                var5296 = 0.0;
-                                            }
-                                            var5258 += var5296;
-                                        }
-                                        var111 = var5258 * var5097;
-                                    }
-                                }
-                            }
-                        } else {
-                            var111 = 0.0;
-                        }
-                        this.frameClimbSpeed = -(var111 < 0.0 ? -var111 : var111);
+                        var controller22: tool.Controller.ControllerAccess = this.controller;
+                        var var5097: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                        var movementSticks16: Array<Int> = controller22.getMovementSticks(true);
+                        var var111 = ({var neg=12;var pos=10;var zone=controller22.leftDeadZone;if(controller22.isInputLocked()){0.;}else if(controller22.parent.isHeld(neg)){-1.*var5097;}else if(controller22.parent.isHeld(pos)){1.*var5097;}else if(controller22.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks16){var gp=controller22.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var5097;}});
+                        var speed=var111;                    this.frameClimbSpeed = -(speed < 0.0 ? -speed : speed);
                     } else {
                         var var5516: Bool;
                         if (this.dir == 1) {
-                            var controller23: tool.Controller.ControllerAccess;
-                            controller23 = this.controller;
-                            var var5311: Int;
-                            var5311 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                            var movementSticks17: Array<Int>;
-                            movementSticks17 = controller23.getMovementSticks(null);
-                            var leftDeadZone18: Null<Float>;
-                            leftDeadZone18 = controller23.leftDeadZone;
-                            if (!controller23.manualLock && !controller23.parent.isLocked && (controller23.parent.exclusiveId == null || controller23.parent.exclusiveId == controller23.id) && !(Sys.time() < controller23.parent.suspendTimer)) {
-                                var parent54: tool.Controller;
-                                parent54 = controller23.parent;
-                                var var5332: Int;
-                                var5332 = parent54.get_bindings().primary[11];
-                                var var5342: Bool = (parent54.mode & tool.Controller.ENABLE_KEY != 0 && var5332 >= 0 ? hxd.Key.isDown(var5332) : false);
-                                var var5356: Bool;
-                                if (!var5342) {
-                                    var var5346: Int;
-                                    var5346 = parent54.get_bindings().secondary[11];
-                                    if (parent54.mode & tool.Controller.ENABLE_KEY != 0 && var5346 >= 0) {
-                                        var5356 = hxd.Key.isDown(var5346);
-                                    } else {
-                                        var5356 = false;
-                                    }
-                                } else {
-                                    var5356 = true;
-                                }
-                                var var5370: Bool;
-                                if (!var5356) {
-                                    var var5360: Int;
-                                    var5360 = parent54.get_bindings().third[11];
-                                    if (parent54.mode & tool.Controller.ENABLE_KEY != 0 && var5360 >= 0) {
-                                        var5370 = hxd.Key.isDown(var5360);
-                                    } else {
-                                        var5370 = false;
-                                    }
-                                } else {
-                                    var5370 = true;
-                                }
-                                if (!(!var5370 && !parent54.padIsDown(parent54.get_bindings().padA[11]) && !parent54.padIsDown(parent54.get_bindings().padB[11])) || parent54.padIsDown(parent54.get_bindings().padC[11])) {
-                                    var111 = -1.0 * var5311;
-                                } else {
-                                    var parent55: tool.Controller;
-                                    parent55 = controller23.parent;
-                                    var var5402: Int;
-                                    var5402 = parent55.get_bindings().primary[13];
-                                    var var5412: Bool = (parent55.mode & tool.Controller.ENABLE_KEY != 0 && var5402 >= 0 ? hxd.Key.isDown(var5402) : false);
-                                    var var5426: Bool;
-                                    if (!var5412) {
-                                        var var5416: Int;
-                                        var5416 = parent55.get_bindings().secondary[13];
-                                        if (parent55.mode & tool.Controller.ENABLE_KEY != 0 && var5416 >= 0) {
-                                            var5426 = hxd.Key.isDown(var5416);
-                                        } else {
-                                            var5426 = false;
-                                        }
-                                    } else {
-                                        var5426 = true;
-                                    }
-                                    var var5440: Bool;
-                                    if (!var5426) {
-                                        var var5430: Int;
-                                        var5430 = parent55.get_bindings().third[13];
-                                        if (parent55.mode & tool.Controller.ENABLE_KEY != 0 && var5430 >= 0) {
-                                            var5440 = hxd.Key.isDown(var5430);
-                                        } else {
-                                            var5440 = false;
-                                        }
-                                    } else {
-                                        var5440 = true;
-                                    }
-                                    if (!(!var5440 && !parent55.padIsDown(parent55.get_bindings().padA[13]) && !parent55.padIsDown(parent55.get_bindings().padB[13])) || parent55.padIsDown(parent55.get_bindings().padC[13])) {
-                                        var111 = 1.0 * var5311;
-                                    } else {
-                                        if (controller23.parent.gc == null) {
-                                            var111 = 0.0;
-                                        } else {
-                                            var var5471: Float;
-                                            var5471 = 0.0;
-                                            for (var5475 in movementSticks17) {
-                                                var parent56: tool.Controller;
-                                                parent56 = controller23.parent;
-                                                var parentGc17: GamePad;
-                                                parentGc17 = controller23.parent.gc;
-                                                var var5482: Float;
-                                                if (leftDeadZone18 == null) {
-                                                    var5482 = -1.0;
-                                                } else {
-                                                    var var5483: Float;
-                                                    var5483 = cast(leftDeadZone18, Float);
-                                                    var5482 = (var5483 < 0.0 ? 0.0 : (var5483 > 1.0 ? 1.0 : var5483));
-                                                }
-                                                var var5510: Float;
-                                                if (parentGc17.device != null) {
-                                                    var var5491: Int;
-                                                    var5491 = GamePad.MAPPING[var5475];
-                                                    var var5502: Float;
-                                                    if (var5491 > -1 && var5491 < parentGc17.device.values.length) {
-                                                        var device18: hxd.Pad;
-                                                        device18 = parentGc17.device;
-                                                        var5502 = parentGc17.device.values[var5491];
-                                                    } else {
-                                                        var5502 = 0.0;
-                                                    }
-                                                    var var5507: Float = (var5482 < 0.0 ? parentGc17.deadZone : var5482);
-                                                    var5510 = (-var5507 < var5502 && var5502 < var5507 ? 0.0 : var5502);
-                                                } else {
-                                                    var5510 = 0.0;
-                                                }
-                                                var5471 += var5510;
-                                            }
-                                            var111 = var5471 * var5311;
-                                        }
-                                    }
-                                }
-                            } else {
-                                var111 = 0.0;
-                            }
+                            var controller23: tool.Controller.ControllerAccess = this.controller;
+                            var var5311: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                            var movementSticks17: Array<Int> = controller23.getMovementSticks(null);
+                            var var111 = ({var neg=11;var pos=13;var zone=controller23.leftDeadZone;if(controller23.isInputLocked()){0.;}else if(controller23.parent.isHeld(neg)){-1.*var5311;}else if(controller23.parent.isHeld(pos)){1.*var5311;}else if(controller23.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks17){var gp=controller23.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var5311;}});
                             var5516 = var111 > 0.0;
                         } else {
                             var5516 = false;
@@ -4204,123 +1283,10 @@ class Homunculus extends Entity {
                         var var5728: Bool;
                         if (!var5516) {
                             if (this.dir == -1) {
-                                var controller24: tool.Controller.ControllerAccess;
-                                controller24 = this.controller;
-                                var var5524: Int;
-                                var5524 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                                var movementSticks18: Array<Int>;
-                                movementSticks18 = controller24.getMovementSticks(null);
-                                var leftDeadZone19: Null<Float>;
-                                leftDeadZone19 = controller24.leftDeadZone;
-                                if (!controller24.manualLock && !controller24.parent.isLocked && (controller24.parent.exclusiveId == null || controller24.parent.exclusiveId == controller24.id) && !(Sys.time() < controller24.parent.suspendTimer)) {
-                                    var parent57: tool.Controller;
-                                    parent57 = controller24.parent;
-                                    var var5545: Int;
-                                    var5545 = parent57.get_bindings().primary[11];
-                                    var var5555: Bool = (parent57.mode & tool.Controller.ENABLE_KEY != 0 && var5545 >= 0 ? hxd.Key.isDown(var5545) : false);
-                                    var var5569: Bool;
-                                    if (!var5555) {
-                                        var var5559: Int;
-                                        var5559 = parent57.get_bindings().secondary[11];
-                                        if (parent57.mode & tool.Controller.ENABLE_KEY != 0 && var5559 >= 0) {
-                                            var5569 = hxd.Key.isDown(var5559);
-                                        } else {
-                                            var5569 = false;
-                                        }
-                                    } else {
-                                        var5569 = true;
-                                    }
-                                    var var5583: Bool;
-                                    if (!var5569) {
-                                        var var5573: Int;
-                                        var5573 = parent57.get_bindings().third[11];
-                                        if (parent57.mode & tool.Controller.ENABLE_KEY != 0 && var5573 >= 0) {
-                                            var5583 = hxd.Key.isDown(var5573);
-                                        } else {
-                                            var5583 = false;
-                                        }
-                                    } else {
-                                        var5583 = true;
-                                    }
-                                    if (!(!var5583 && !parent57.padIsDown(parent57.get_bindings().padA[11]) && !parent57.padIsDown(parent57.get_bindings().padB[11])) || parent57.padIsDown(parent57.get_bindings().padC[11])) {
-                                        var111 = -1.0 * var5524;
-                                    } else {
-                                        var parent58: tool.Controller;
-                                        parent58 = controller24.parent;
-                                        var var5615: Int;
-                                        var5615 = parent58.get_bindings().primary[13];
-                                        var var5625: Bool = (parent58.mode & tool.Controller.ENABLE_KEY != 0 && var5615 >= 0 ? hxd.Key.isDown(var5615) : false);
-                                        var var5639: Bool;
-                                        if (!var5625) {
-                                            var var5629: Int;
-                                            var5629 = parent58.get_bindings().secondary[13];
-                                            if (parent58.mode & tool.Controller.ENABLE_KEY != 0 && var5629 >= 0) {
-                                                var5639 = hxd.Key.isDown(var5629);
-                                            } else {
-                                                var5639 = false;
-                                            }
-                                        } else {
-                                            var5639 = true;
-                                        }
-                                        var var138: Bool;
-                                        if (!var5639) {
-                                            var var5643: Int;
-                                            var5643 = parent58.get_bindings().third[13];
-                                            if (parent58.mode & tool.Controller.ENABLE_KEY != 0 && var5643 >= 0) {
-                                                var138 = hxd.Key.isDown(var5643);
-                                            } else {
-                                                var138 = false;
-                                            }
-                                        } else {
-                                            var138 = true;
-                                        }
-                                        if (!(!var138 && !parent58.padIsDown(parent58.get_bindings().padA[13]) && !parent58.padIsDown(parent58.get_bindings().padB[13])) || parent58.padIsDown(parent58.get_bindings().padC[13])) {
-                                            var111 = 1.0 * var5524;
-                                        } else {
-                                            if (controller24.parent.gc == null) {
-                                                var111 = 0.0;
-                                            } else {
-                                                var var5683: Float;
-                                                var5683 = 0.0;
-                                                for (var5687 in movementSticks18) {
-                                                    var parent59: tool.Controller;
-                                                    parent59 = controller24.parent;
-                                                    var parentGc18: GamePad;
-                                                    parentGc18 = controller24.parent.gc;
-                                                    var var5694: Float;
-                                                    if (leftDeadZone19 == null) {
-                                                        var5694 = -1.0;
-                                                    } else {
-                                                        var var5695: Float;
-                                                        var5695 = cast(leftDeadZone19, Float);
-                                                        var5694 = (var5695 < 0.0 ? 0.0 : (var5695 > 1.0 ? 1.0 : var5695));
-                                                    }
-                                                    var var5722: Float;
-                                                    if (parentGc18.device != null) {
-                                                        var var5703: Int;
-                                                        var5703 = GamePad.MAPPING[var5687];
-                                                        var var5714: Float;
-                                                        if (var5703 > -1 && var5703 < parentGc18.device.values.length) {
-                                                            var device19: hxd.Pad;
-                                                            device19 = parentGc18.device;
-                                                            var5714 = parentGc18.device.values[var5703];
-                                                        } else {
-                                                            var5714 = 0.0;
-                                                        }
-                                                        var var5719: Float = (var5694 < 0.0 ? parentGc18.deadZone : var5694);
-                                                        var5722 = (-var5719 < var5714 && var5714 < var5719 ? 0.0 : var5714);
-                                                    } else {
-                                                        var5722 = 0.0;
-                                                    }
-                                                    var5683 += var5722;
-                                                }
-                                                var111 = var5683 * var5524;
-                                            }
-                                        }
-                                    }
-                                } else {
-                                    var111 = 0.0;
-                                }
+                                var controller24: tool.Controller.ControllerAccess = this.controller;
+                                var var5524: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                                var movementSticks18: Array<Int> = controller24.getMovementSticks(null);
+                                var var111 = ({var neg=11;var pos=13;var zone=controller24.leftDeadZone;if(controller24.isInputLocked()){0.;}else if(controller24.parent.isHeld(neg)){-1.*var5524;}else if(controller24.parent.isHeld(pos)){1.*var5524;}else if(controller24.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks18){var gp=controller24.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var5524;}});
                                 var5728 = var111 < 0.0;
                             } else {
                                 var5728 = false;
@@ -4329,265 +1295,31 @@ class Homunculus extends Entity {
                             var5728 = true;
                         }
                         if (var5728) {
-                            var controller25: tool.Controller.ControllerAccess;
-                            controller25 = this.controller;
-                            var var5734: Int;
-                            var5734 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                            var movementSticks19: Array<Int>;
-                            movementSticks19 = controller25.getMovementSticks(null);
-                            var leftDeadZone20: Null<Float>;
-                            leftDeadZone20 = controller25.leftDeadZone;
-                            if (!controller25.manualLock && !controller25.parent.isLocked && (controller25.parent.exclusiveId == null || controller25.parent.exclusiveId == controller25.id) && !(Sys.time() < controller25.parent.suspendTimer)) {
-                                var parent60: tool.Controller;
-                                parent60 = controller25.parent;
-                                var var5755: Int;
-                                var5755 = parent60.get_bindings().primary[11];
-                                var var5765: Bool = (parent60.mode & tool.Controller.ENABLE_KEY != 0 && var5755 >= 0 ? hxd.Key.isDown(var5755) : false);
-                                var var5779: Bool;
-                                if (!var5765) {
-                                    var var5769: Int;
-                                    var5769 = parent60.get_bindings().secondary[11];
-                                    if (parent60.mode & tool.Controller.ENABLE_KEY != 0 && var5769 >= 0) {
-                                        var5779 = hxd.Key.isDown(var5769);
-                                    } else {
-                                        var5779 = false;
-                                    }
-                                } else {
-                                    var5779 = true;
-                                }
-                                var var5793: Bool;
-                                if (!var5779) {
-                                    var var5783: Int;
-                                    var5783 = parent60.get_bindings().third[11];
-                                    if (parent60.mode & tool.Controller.ENABLE_KEY != 0 && var5783 >= 0) {
-                                        var5793 = hxd.Key.isDown(var5783);
-                                    } else {
-                                        var5793 = false;
-                                    }
-                                } else {
-                                    var5793 = true;
-                                }
-                                if (!(!var5793 && !parent60.padIsDown(parent60.get_bindings().padA[11]) && !parent60.padIsDown(parent60.get_bindings().padB[11])) || parent60.padIsDown(parent60.get_bindings().padC[11])) {
-                                    var111 = -1.0 * var5734;
-                                } else {
-                                    var parent61: tool.Controller;
-                                    parent61 = controller25.parent;
-                                    var var5825: Int;
-                                    var5825 = parent61.get_bindings().primary[13];
-                                    var var5835: Bool = (parent61.mode & tool.Controller.ENABLE_KEY != 0 && var5825 >= 0 ? hxd.Key.isDown(var5825) : false);
-                                    var var5849: Bool;
-                                    if (!var5835) {
-                                        var var5839: Int;
-                                        var5839 = parent61.get_bindings().secondary[13];
-                                        if (parent61.mode & tool.Controller.ENABLE_KEY != 0 && var5839 >= 0) {
-                                            var5849 = hxd.Key.isDown(var5839);
-                                        } else {
-                                            var5849 = false;
-                                        }
-                                    } else {
-                                        var5849 = true;
-                                    }
-                                    var var139: Bool;
-                                    if (!var5849) {
-                                        var var5853: Int;
-                                        var5853 = parent61.get_bindings().third[13];
-                                        if (parent61.mode & tool.Controller.ENABLE_KEY != 0 && var5853 >= 0) {
-                                            var139 = hxd.Key.isDown(var5853);
-                                        } else {
-                                            var139 = false;
-                                        }
-                                    } else {
-                                        var139 = true;
-                                    }
-                                    if (!(!var139 && !parent61.padIsDown(parent61.get_bindings().padA[13]) && !parent61.padIsDown(parent61.get_bindings().padB[13])) || parent61.padIsDown(parent61.get_bindings().padC[13])) {
-                                        var111 = 1.0 * var5734;
-                                    } else {
-                                        if (controller25.parent.gc == null) {
-                                            var111 = 0.0;
-                                        } else {
-                                            var var5893: Float;
-                                            var5893 = 0.0;
-                                            for (var5897 in movementSticks19) {
-                                                var parent62: tool.Controller;
-                                                parent62 = controller25.parent;
-                                                var parentGc19: GamePad;
-                                                parentGc19 = controller25.parent.gc;
-                                                var var5904: Float;
-                                                if (leftDeadZone20 == null) {
-                                                    var5904 = -1.0;
-                                                } else {
-                                                    var var5905: Float;
-                                                    var5905 = cast(leftDeadZone20, Float);
-                                                    var5904 = (var5905 < 0.0 ? 0.0 : (var5905 > 1.0 ? 1.0 : var5905));
-                                                }
-                                                var var5932: Float;
-                                                if (parentGc19.device != null) {
-                                                    var var5913: Int;
-                                                    var5913 = GamePad.MAPPING[var5897];
-                                                    var var5924: Float;
-                                                    if (var5913 > -1 && var5913 < parentGc19.device.values.length) {
-                                                        var device20: hxd.Pad;
-                                                        device20 = parentGc19.device;
-                                                        var5924 = parentGc19.device.values[var5913];
-                                                    } else {
-                                                        var5924 = 0.0;
-                                                    }
-                                                    var var5929: Float = (var5904 < 0.0 ? parentGc19.deadZone : var5904);
-                                                    var5932 = (-var5929 < var5924 && var5924 < var5929 ? 0.0 : var5924);
-                                                } else {
-                                                    var5932 = 0.0;
-                                                }
-                                                var5893 += var5932;
-                                            }
-                                            var111 = var5893 * var5734;
-                                        }
-                                    }
-                                }
-                            } else {
-                                var111 = 0.0;
-                            }
-                            var var5938: Float;
-                            var5938 = var111 * 0.33;
-                            this.frameClimbSpeed = -(var111 * 0.33 < 0.0 ? -var5938 : var5938);
+                            var controller25: tool.Controller.ControllerAccess = this.controller;
+                            var var5734: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                            var movementSticks19: Array<Int> = controller25.getMovementSticks(null);
+                            var var111 = ({var neg=11;var pos=13;var zone=controller25.leftDeadZone;if(controller25.isInputLocked()){0.;}else if(controller25.parent.isHeld(neg)){-1.*var5734;}else if(controller25.parent.isHeld(pos)){1.*var5734;}else if(controller25.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks19){var gp=controller25.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var5734;}});
+                            var var5938: Float = var111 * 0.33;
+                            this.frameClimbSpeed = -(var5938 < 0.0 ? -var5938 : var5938);
                         }
                     }
                 }
-                var controller26: tool.Controller.ControllerAccess;
-                controller26 = this.controller;
-                var var5947: Int;
-                var5947 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks20: Array<Int>;
-                movementSticks20 = controller26.getMovementSticks(true);
-                var leftDeadZone21: Null<Float>;
-                leftDeadZone21 = controller26.leftDeadZone;
-                var var5964: Float;
-                if (!controller26.manualLock && !controller26.parent.isLocked && (controller26.parent.exclusiveId == null || controller26.parent.exclusiveId == controller26.id) && !(Sys.time() < controller26.parent.suspendTimer)) {
-                    var parent63: tool.Controller;
-                    parent63 = controller26.parent;
-                    var var5969: Int;
-                    var5969 = parent63.get_bindings().primary[12];
-                    var var5979: Bool = (parent63.mode & tool.Controller.ENABLE_KEY != 0 && var5969 >= 0 ? hxd.Key.isDown(var5969) : false);
-                    var var5993: Bool;
-                    if (!var5979) {
-                        var var5983: Int;
-                        var5983 = parent63.get_bindings().secondary[12];
-                        if (parent63.mode & tool.Controller.ENABLE_KEY != 0 && var5983 >= 0) {
-                            var5993 = hxd.Key.isDown(var5983);
-                        } else {
-                            var5993 = false;
-                        }
-                    } else {
-                        var5993 = true;
-                    }
-                    var var6007: Bool;
-                    if (!var5993) {
-                        var var5997: Int;
-                        var5997 = parent63.get_bindings().third[12];
-                        if (parent63.mode & tool.Controller.ENABLE_KEY != 0 && var5997 >= 0) {
-                            var6007 = hxd.Key.isDown(var5997);
-                        } else {
-                            var6007 = false;
-                        }
-                    } else {
-                        var6007 = true;
-                    }
-                    if (!(!var6007 && !parent63.padIsDown(parent63.get_bindings().padA[12]) && !parent63.padIsDown(parent63.get_bindings().padB[12])) || parent63.padIsDown(parent63.get_bindings().padC[12])) {
-                        var111 = -1.0 * var5947;
-                        var5964 = var111;
-                    } else {
-                        var parent64: tool.Controller;
-                        parent64 = controller26.parent;
-                        var var6037: Int;
-                        var6037 = parent64.get_bindings().primary[10];
-                        var var6047: Bool = (parent64.mode & tool.Controller.ENABLE_KEY != 0 && var6037 >= 0 ? hxd.Key.isDown(var6037) : false);
-                        var var6061: Bool;
-                        if (!var6047) {
-                            var var6051: Int;
-                            var6051 = parent64.get_bindings().secondary[10];
-                            if (parent64.mode & tool.Controller.ENABLE_KEY != 0 && var6051 >= 0) {
-                                var6061 = hxd.Key.isDown(var6051);
-                            } else {
-                                var6061 = false;
-                            }
-                        } else {
-                            var6061 = true;
-                        }
-                        var var6075: Bool;
-                        if (!var6061) {
-                            var var6065: Int;
-                            var6065 = parent64.get_bindings().third[10];
-                            if (parent64.mode & tool.Controller.ENABLE_KEY != 0 && var6065 >= 0) {
-                                var6075 = hxd.Key.isDown(var6065);
-                            } else {
-                                var6075 = false;
-                            }
-                        } else {
-                            var6075 = true;
-                        }
-                        if (!(!var6075 && !parent64.padIsDown(parent64.get_bindings().padA[10]) && !parent64.padIsDown(parent64.get_bindings().padB[10])) || parent64.padIsDown(parent64.get_bindings().padC[10])) {
-                            var111 = 1.0 * var5947;
-                            var5964 = var111;
-                        } else {
-                            if (controller26.parent.gc == null) {
-                                var5964 = 0.0;
-                            } else {
-                                var111 = 0.0;
-                                for (var6106 in movementSticks20) {
-                                    var parent65: tool.Controller;
-                                    parent65 = controller26.parent;
-                                    var parentGc20: GamePad;
-                                    parentGc20 = controller26.parent.gc;
-                                    var var6113: Float;
-                                    if (leftDeadZone21 == null) {
-                                        var6113 = -1.0;
-                                    } else {
-                                        var var6114: Float;
-                                        var6114 = cast(leftDeadZone21, Float);
-                                        var6113 = (var6114 < 0.0 ? 0.0 : (var6114 > 1.0 ? 1.0 : var6114));
-                                    }
-                                    var var6141: Float;
-                                    if (parentGc20.device != null) {
-                                        var var6122: Int;
-                                        var6122 = GamePad.MAPPING[var6106];
-                                        var var6133: Float;
-                                        if (var6122 > -1 && var6122 < parentGc20.device.values.length) {
-                                            var device21: hxd.Pad;
-                                            device21 = parentGc20.device;
-                                            var6133 = parentGc20.device.values[var6122];
-                                        } else {
-                                            var6133 = 0.0;
-                                        }
-                                        var var6138: Float = (var6113 < 0.0 ? parentGc20.deadZone : var6113);
-                                        var6141 = (-var6138 < var6133 && var6133 < var6138 ? 0.0 : var6133);
-                                    } else {
-                                        var6141 = 0.0;
-                                    }
-                                    var111 += var6141;
-                                }
-                                var5964 = var111 * var5947;
-                            }
-                        }
-                    }
-                } else {
-                    var5964 = 0.0;
-                }
+                var controller26: tool.Controller.ControllerAccess = this.controller;
+                var var5947: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks20: Array<Int> = controller26.getMovementSticks(true);
+                var var5964=({var neg=12;var pos=10;var zone=controller26.leftDeadZone;if(controller26.isInputLocked()){0.;}else if(controller26.parent.isHeld(neg)){-1.*var5947;}else if(controller26.parent.isHeld(pos)){1.*var5947;}else if(controller26.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks20){var gp=controller26.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var5947;}});
                 var var6184: Bool;
                 if (var5964 < 0.0) {
                     var var6148: LevelMap = (this._level == null ? null : this._level.map);
-                    var var6152: Int;
-                    var6152 = this.cx + this.dir;
-                    var var6155: Int;
-                    var6155 = this.cy + 1;
+                    var var6152: Int = this.cx + this.dir;
+                    var var6155: Int = this.cy + 1;
                     if (!(var6148.hasColl(var6152, var6155))) {
-                        var var6174: LevelMap = (this._level == null ? null : this._level.map);
-                        var var6181: Int;
-                        var6181 = this.cx + this.cy * var6174.wid;
+                        var var6174: LevelMap = (this._level == null ? null : this._level.map);                        var spotK10: Int = 0;
+                        var var6181: Int = this.cx + this.cy * var6174.wid;
                         if (var6181 >= var6174.fastSpots.length) {
                             var6184 = false;
                         } else {
-                            var var6187: SpotFlags;
-                            var6187 = var6174.fastSpots[var6181];
-                            var spotK10: Int = 0;
+                            var var6187: SpotFlags = var6174.fastSpots[var6181];
                             if (var6187 != null && (spotK10 > 31 ? var6187.high : var6187.low) & 1 << spotK10 != 0) { var6184 = true; } else { var6184 = false; }
                         }
                     } else {
@@ -4597,220 +1329,23 @@ class Homunculus extends Entity {
                     var6184 = false;
                 }
                 if (var6184) {
-                    var controller27: tool.Controller.ControllerAccess;
-                    controller27 = this.controller;
-                    var var6201: Int;
-                    var6201 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                    var movementSticks21: Array<Int>;
-                    movementSticks21 = controller27.getMovementSticks(true);
-                    var leftDeadZone22: Null<Float>;
-                    leftDeadZone22 = controller27.leftDeadZone;
-                    if (!controller27.manualLock && !controller27.parent.isLocked && (controller27.parent.exclusiveId == null || controller27.parent.exclusiveId == controller27.id) && !(Sys.time() < controller27.parent.suspendTimer)) {
-                        var parent66: tool.Controller;
-                        parent66 = controller27.parent;
-                        var var6223: Int;
-                        var6223 = parent66.get_bindings().primary[12];
-                        var var6233: Bool = (parent66.mode & tool.Controller.ENABLE_KEY != 0 && var6223 >= 0 ? hxd.Key.isDown(var6223) : false);
-                        var var6247: Bool;
-                        if (!var6233) {
-                            var var6237: Int;
-                            var6237 = parent66.get_bindings().secondary[12];
-                            if (parent66.mode & tool.Controller.ENABLE_KEY != 0 && var6237 >= 0) {
-                                var6247 = hxd.Key.isDown(var6237);
-                            } else {
-                                var6247 = false;
-                            }
-                        } else {
-                            var6247 = true;
-                        }
-                        var var6261: Bool;
-                        if (!var6247) {
-                            var var6251: Int;
-                            var6251 = parent66.get_bindings().third[12];
-                            if (parent66.mode & tool.Controller.ENABLE_KEY != 0 && var6251 >= 0) {
-                                var6261 = hxd.Key.isDown(var6251);
-                            } else {
-                                var6261 = false;
-                            }
-                        } else {
-                            var6261 = true;
-                        }
-                        if (!(!var6261 && !parent66.padIsDown(parent66.get_bindings().padA[12]) && !parent66.padIsDown(parent66.get_bindings().padB[12])) || parent66.padIsDown(parent66.get_bindings().padC[12])) {
-                            var111 = -1.0 * var6201;
-                        } else {
-                            var parent67: tool.Controller;
-                            parent67 = controller27.parent;
-                            var var6293: Int;
-                            var6293 = parent67.get_bindings().primary[10];
-                            var var6303: Bool = (parent67.mode & tool.Controller.ENABLE_KEY != 0 && var6293 >= 0 ? hxd.Key.isDown(var6293) : false);
-                            var var6317: Bool;
-                            if (!var6303) {
-                                var var6307: Int;
-                                var6307 = parent67.get_bindings().secondary[10];
-                                if (parent67.mode & tool.Controller.ENABLE_KEY != 0 && var6307 >= 0) {
-                                    var6317 = hxd.Key.isDown(var6307);
-                                } else {
-                                    var6317 = false;
-                                }
-                            } else {
-                                var6317 = true;
-                            }
-                            var var6331: Bool;
-                            if (!var6317) {
-                                var var6321: Int;
-                                var6321 = parent67.get_bindings().third[10];
-                                if (parent67.mode & tool.Controller.ENABLE_KEY != 0 && var6321 >= 0) {
-                                    var6331 = hxd.Key.isDown(var6321);
-                                } else {
-                                    var6331 = false;
-                                }
-                            } else {
-                                var6331 = true;
-                            }
-                            if (!(!var6331 && !parent67.padIsDown(parent67.get_bindings().padA[10]) && !parent67.padIsDown(parent67.get_bindings().padB[10])) || parent67.padIsDown(parent67.get_bindings().padC[10])) {
-                                var111 = 1.0 * var6201;
-                            } else {
-                                if (controller27.parent.gc == null) {
-                                    var111 = 0.0;
-                                } else {
-                                    var var6362: Float;
-                                    var6362 = 0.0;
-                                    for (var6366 in movementSticks21) {
-                                        var parent68: tool.Controller;
-                                        parent68 = controller27.parent;
-                                        var parentGc21: GamePad;
-                                        parentGc21 = controller27.parent.gc;
-                                        var var6373: Float;
-                                        if (leftDeadZone22 == null) {
-                                            var6373 = -1.0;
-                                        } else {
-                                            var var6374: Float;
-                                            var6374 = cast(leftDeadZone22, Float);
-                                            var6373 = (var6374 < 0.0 ? 0.0 : (var6374 > 1.0 ? 1.0 : var6374));
-                                        }
-                                        var var6401: Float;
-                                        if (parentGc21.device != null) {
-                                            var var6382: Int;
-                                            var6382 = GamePad.MAPPING[var6366];
-                                            var var6393: Float;
-                                            if (var6382 > -1 && var6382 < parentGc21.device.values.length) {
-                                                var device22: hxd.Pad;
-                                                device22 = parentGc21.device;
-                                                var6393 = parentGc21.device.values[var6382];
-                                            } else {
-                                                var6393 = 0.0;
-                                            }
-                                            var var6398: Float = (var6373 < 0.0 ? parentGc21.deadZone : var6373);
-                                            var6401 = (-var6398 < var6393 && var6393 < var6398 ? 0.0 : var6393);
-                                        } else {
-                                            var6401 = 0.0;
-                                        }
-                                        var6362 += var6401;
-                                    }
-                                    var111 = var6362 * var6201;
-                                }
-                            }
-                        }
-                    } else {
-                        var111 = 0.0;
-                    }
-                    this.frameClimbSpeed = (var111 < 0.0 ? -var111 : var111);
+                    var controller27: tool.Controller.ControllerAccess = this.controller;
+                    var var6201: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                    var movementSticks21: Array<Int> = controller27.getMovementSticks(true);
+                    var var111 = ({var neg=12;var pos=10;var zone=controller27.leftDeadZone;if(controller27.isInputLocked()){0.;}else if(controller27.parent.isHeld(neg)){-1.*var6201;}else if(controller27.parent.isHeld(pos)){1.*var6201;}else if(controller27.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks21){var gp=controller27.parent.gc;     var requested:Float=zone==null?-1.:({var amount:Float=cast(zone,Float);amount<0.?0.:(amount>1.?1.:amount);});     var result:Float;     if(gp.device!=null){         var idx=GamePad.MAPPING[stick];         var value:Float=idx > -1 && idx < gp.device.values.length ? gp.device.values[idx]:0.;         var dead:Float=requested<0.?gp.deadZone:requested;         result=value > -dead && value < dead?0.:value;     }else result=0.;     total+=result;}total*var6201;}});
+                    var speed=var111;                this.frameClimbSpeed = (speed < 0.0 ? -speed : speed);
                 }
             }
             var var6474: Bool;
             if (this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab) {
-                if (this._level != null) {
-                    var var6412: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var6412 != null) {
-                        var var6415: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx17: Int;
-                        cx17 = this.cx;
-                        var var6420: Int;
-                        var6420 = this.cy + 1;
-                        var var6454: LevelMap;
-                        var var6456: Int;
-                        var var6457: Int;
-                        if (var6415.hasColl(cx17, var6420)) {
-                            var yr11: Float;
-                            yr11 = this.yr;
-                            var var6440: LevelMap = (this._level == null ? null : this._level.map);
-                            var111 = var6440.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr11 >= var111 && this.dy == 0.0) {
-                                var6474 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var6454 = null;
-                                    } else {
-                                        var6454 = this._level.map;
-                                    }
-                                    var6456 = this.cx;
-                                    var6457 = this.cy;
-                                    var6474 = var6456 >= 0 && var6456 < var6454.wid && var6457 >= 0 && var6457 < var6454.hei && var6454.collisions[var6456 + var6457 * var6454.wid] & 512 != 0;
-                                } else {
-                                    var6474 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var6454 = null;
-                                } else {
-                                    var6454 = this._level.map;
-                                }
-                                var6456 = this.cx;
-                                var6457 = this.cy;
-                                var6474 = var6456 >= 0 && var6456 < var6454.wid && var6457 >= 0 && var6457 < var6454.hei && var6454.collisions[var6456 + var6457 * var6454.wid] & 512 != 0;
-                            } else {
-                                var6474 = false;
-                            }
-                        }
-                    } else {
-                        var6474 = false;
-                    }
-                } else {
-                    var6474 = false;
-                }
+                var6474 =this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 var6474 = false;
             }
             var var6559: Bool;
             if (var6474 && !this.cd.fastCheck.exists(1166016512) && this.focused != null) {
-                var controller28: tool.Controller.ControllerAccess;
-                controller28 = this.controller;
-                if (!controller28.manualLock && !controller28.parent.isLocked && (controller28.parent.exclusiveId == null || controller28.parent.exclusiveId == controller28.id) && !(Sys.time() < controller28.parent.suspendTimer)) {
-                    var parent69: tool.Controller;
-                    parent69 = controller28.parent;
-                    if (!parent69.padIsPressed(parent69.get_bindings().padA[6]) && !parent69.padIsPressed(parent69.get_bindings().padB[6]) && !parent69.padIsPressed(parent69.get_bindings().padC[6])) {
-                        var var6520: Int;
-                        var6520 = parent69.get_bindings().primary[6];
-                        var var6530: Bool = (parent69.mode & tool.Controller.ENABLE_KEY != 0 && var6520 >= 0 ? hxd.Key.isPressed(var6520) : false);
-                        var var6544: Bool;
-                        if (!var6530) {
-                            var var6534: Int;
-                            var6534 = parent69.get_bindings().secondary[6];
-                            if (parent69.mode & tool.Controller.ENABLE_KEY != 0 && var6534 >= 0) {
-                                var6544 = hxd.Key.isPressed(var6534);
-                            } else {
-                                var6544 = false;
-                            }
-                        } else {
-                            var6544 = true;
-                        }
-                        if (!var6544) {
-                            var var6548: Int;
-                            var6548 = parent69.get_bindings().third[6];
-                            var var6558: Bool = (parent69.mode & tool.Controller.ENABLE_KEY != 0 && var6548 >= 0 ? hxd.Key.isPressed(var6548) : false);
-                            var6559 = var6558;
-                        } else {
-                            var6559 = true;
-                        }
-                    } else {
-                        var6559 = true;
-                    }
-                } else {
-                    var6559 = false;
-                }
+                var controller28: tool.Controller.ControllerAccess = this.controller;
+                var6559 = controller28.isPressed(6);
             } else {
                 var6559 = false;
             }
@@ -4904,13 +1439,7 @@ class Homunculus extends Entity {
         if (var124) {
             var headX: Float = this.victim.get_headX();
             var victim3: en.Mob = this.victim;
-            var8 = (headX + (victim3.cx + victim3.xr) * 24.0) * 0.5;
-            var headY: Float = this.victim.get_headY();
-            var victim4: en.Mob = this.victim;
-            var12 = (victim4.cy + victim4.yr) * 24.0;
-            var13 = victim4.hei * 0.5;
-            var12 -= var13;
-            this.setPosPixel(var8, (headY + var12) * 0.5);
+            var xx=(headX + (victim3.cx+victim3.xr)*24.0)*0.5;var headY=this.victim.get_headY();var victim4=this.victim;this.setPosPixel(xx,(headY+((victim4.cy+victim4.yr)*24.-victim4.hei*0.5))*0.5);
         }
         super.postUpdate();
         if (this.wallClimbing) {
@@ -4918,28 +1447,22 @@ class Homunculus extends Entity {
             spr2.posChanged = true;
             spr2.x += 5 * this.dir;
         }
-        var eye2: HSprite = this.eye;
-        var x2: Float = eye2.x;
-        var8 = this.spr.x + this.dir * (this.dx + this.bdx != 0.0 ? 6 : 3) + Math.cos(pr.Game.ME.ftime * 0.052) * 2.0;
-        var8 -= this.eye.x;
-        var8 *= 0.6;
-        eye2.posChanged = true;
-        eye2.x = x2 + var8;
-        var eye3: HSprite = this.eye;
-        var y2: Float = eye3.y;
-        var8 = this.spr.y - 9.0 + Math.sin(pr.Game.ME.ftime * 0.07);
-        var8 -= this.eye.y;
-        var8 *= 0.8;
-        eye3.posChanged = true;
-        eye3.y = y2 + var8;
-        var eye4: HSprite = this.eye;
-        var eyeX: Int = Std.int(this.eye.x);
-        eye4.posChanged = true;
-        eye4.x = eyeX;
-        var eye5: HSprite = this.eye;
-        var eyeY: Int = Std.int(this.eye.y);
-        eye5.posChanged = true;
-        eye5.y = eyeY;
+        {    var eye2: HSprite = this.eye;
+            var deltax=eye2.x+(this.spr.x + this.dir * (this.dx + this.bdx != 0.0 ? 6 : 3) + Math.cos(pr.Game.ME.ftime * 0.052) * 2.0-this.eye.x)*0.6;
+            eye2.posChanged = true;
+            eye2.x=deltax;}
+        {    var eye3: HSprite = this.eye;
+            var deltay=eye3.y+(this.spr.y - 9.0 + Math.sin(pr.Game.ME.ftime * 0.07)-this.eye.y)*0.8;
+            eye3.posChanged = true;
+            eye3.y=deltay;}
+        {    var eye4: HSprite = this.eye;
+            var eyeX: Float = Std.int(this.eye.x);
+            eye4.posChanged = true;
+            eye4.x = eyeX;}
+        {    var eye5: HSprite = this.eye;
+            var eyeY: Float = Std.int(this.eye.y);
+            eye5.posChanged = true;
+            eye5.y = eyeY;}
         this.eye.set_visible(this.visible && this.bodyScale >= 0.75);
         var fxSb2: HSpriteBatch = this.fxSb;
         fxSb2.posChanged = true;
@@ -4952,111 +1475,22 @@ class Homunculus extends Entity {
             eye6.posChanged = true;
             eye6.x += 5 * -this.dir;
         }
-        var var21: LevelMap;
         var var30: Bool;
         if (this.visible) {
-            if (this._level != null) {
-                if (this._level == null) {
-                    var21 = null;
-                } else {
-                    var21 = this._level.map;
-                }
-                if (var21 != null) {
-                    var var192: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var196: Int;
-                    var196 = this.cy + 1;
-                    var var220: LevelMap;
-                    var var222: Int;
-                    var var223: Int;
-                    if (var192.hasColl(cx2, var196)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var24: LevelMap = (this._level == null ? null : this._level.map);
-                        var8 = var24.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= var8 && this.dy == 0.0) {
-                            var30 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var220 = null;
-                                } else {
-                                    var220 = this._level.map;
-                                }
-                                var222 = this.cx;
-                                var223 = this.cy;
-                                var30 = var222 >= 0 && var222 < var220.wid && var223 >= 0 && var223 < var220.hei && var220.collisions[var222 + var223 * var220.wid] & 512 != 0;
-                            } else {
-                                var30 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var220 = null;
-                            } else {
-                                var220 = this._level.map;
-                            }
-                            var222 = this.cx;
-                            var223 = this.cy;
-                            var30 = var222 >= 0 && var222 < var220.wid && var223 >= 0 && var223 < var220.hei && var220.collisions[var222 + var223 * var220.wid] & 512 != 0;
-                        } else {
-                            var30 = false;
-                        }
-                    }
-                } else {
-                    var30 = false;
-                }
-            } else {
-                var30 = false;
-            }
+            var30 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var30 = false;
         }
         var var11: Float;
         var var256: Bool;
         if (var30 && this.dx + this.bdx != 0.0) {
-            var cd2: tool.Cooldown = this.cd;
-            var var241: Float = 0.05 * this.cd.baseFps;
-            var var37: Bool;
-            if (cd2.fastCheck.exists(1904214016)) {
-                var37 = true;
-            } else {
-                var11 = Math.ffloor(var241 * 1000.0);
-                var12 = 1000.0;
-                var11 /= 1000.0;
-                var get2: tool.Cooldown.CdInst;
-                get2 = cd2.fastCheck.get(1904214016);
-                if (get2 == null || !(var11 < get2.frames) || !false) {
-                    if (var11 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var11;
-                        } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(1904214016, var11);
-                            cd2.fastCheck.set(1904214016, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
-                }
-                var37 = false;
-            }
-            var256 = !var37;
+            var256=!this.cd._hasSetF(1904214016,0.05*this.cd.baseFps,false);
         } else {
             var256 = false;
         }
-        var var10: Float;
         var var44: Float;
         var var45: Float;
         var var47: Float;
-        var var48: Float;
         var var49: Float;
         var var51: Float;
         var var50: Float;
@@ -5064,162 +1498,79 @@ class Homunculus extends Entity {
         var var54: Float;
         if (var256) {
             var fx2: Fx = this._level.fx;
-            var color2: Int = this.color;
-            var var271: Float = (color2 >> 16 & 255) / 255.0;
-            var10 = (color2 >> 8 & 255) / 255.0;
-            var11 = (color2 & 255) / 255.0;
-            if (var10 >= var271 && var11 >= var271) {
-                var12 = var271;
+            var baseColor=this.color;var cr=baseColor>>16&255;var cg=baseColor>>8&255;var cb=baseColor&255;var var303=cr/255.;var var306=cg/255.;var var309=cb/255.;
+            var var310: Float;
+            if (var306 >= var303 && var309 >= var303) {
+                var310 = var303;
             } else {
-                if (var11 >= var10) {
-                    var12 = var10;
+                if (var309 >= var306) {
+                    var310 = var306;
                 } else {
-                    var12 = var11;
+                    var310 = var309;
                 }
             }
-            if (var271 >= var10 && var271 >= var11) {
-                var13 = var271;
+            var var47:Float;        if (var303 >= var306 && var303 >= var309) {
+                var47 = var303;
             } else {
-                if (var10 >= var11) {
-                    var13 = var10;
+                if (var306 >= var309) {
+                    var47 = var306;
                 } else {
-                    var13 = var11;
+                    var47 = var309;
                 }
             }
-            var var272: Float = var13 - var12;
-            var44 = 0.0;
-            var45 = 0.0;
-            if (var272 != 0.0) {
-                var45 = var272 / var13;
-                var47 = ((var13 - var271) / 6.0 + var272 / 2.0) / var272;
-                var48 = ((var13 - var10) / 6.0 + var272 / 2.0) / var272;
-                var49 = ((var13 - var11) / 6.0 + var272 / 2.0) / var272;
-                if (var271 == var13) {
-                    var44 = var49 - var48;
+            var var48: Float = var47 - var310;
+            var var49: Float = 0.0;
+            var var50=0.0; var value=0.0;
+            if (var48 != 0.0) {
+                var50 = var48 / var47;
+                var var316: Float = ((var47 - var303) / 6.0 + var48 / 2.0) / var48;
+                var var322: Float = ((var47 - var306) / 6.0 + var48 / 2.0) / var48;
+                var var328: Float = ((var47 - var309) / 6.0 + var48 / 2.0) / var48;
+                if (var303 == var47) {
+                    var49 = var328 - var322;
                 } else {
-                    if (var10 == var13) {
-                        var44 = 0.3333333333333333 + var47 - var49;
+                    if (var306 == var47) {
+                        var49 = 0.3333333333333333 + var316 - var328;
                     } else {
-                        if (var11 == var13) {
-                            var44 = 0.6666666666666666 + var48 - var47;
+                        if (var309 == var47) {
+                            var49 = 0.6666666666666666 + var322 - var316;
                         }
                     }
                 }
-                if (var44 < 0.0) {
-                    var44 += 1.0;
+                if (var49 < 0.0) {
+                    var49 += 1.0;
                 }
-                if (var44 > 1.0) {
-                    var44 -= 1.0;
+                if (var49 > 1.0) {
+                    var49 -= 1.0;
                 }
             }
-            var47 = 0.0;
-            var48 = 0.0;
-            var49 = 0.0;
-            var51 = 0.0;
-            var var276: Int;
-            var var277: Int;
-            var var278: Int;
-            if (var45 == 0.0) {
-                var var52: Int;
-                var52 = Math.round(0.4 * 255.0);
-                var276 = var52;
-                var277 = var52;
-                var278 = var52;
+            value=0.4;
+            var red=0; var green=0; var blue=0;
+            var fr=0.0; var fg=0.0; var fb=0.0;
+            if(var50==0.0) {
+                var n = Math.round(value*255.);
+                blue=n; green=n; red=n;
             } else {
-                var50 = var44 * 6.0;
-                var var279: Int;
-                var279 = Math.floor(var44 * 6.0);
-                var51 = 0.4 * (1.0 - var45);
-                var53 = 0.4 * (1.0 - var45 * (var50 - var279));
-                var54 = 0.4 * (1.0 - var45 * (1.0 - (var50 - var279)));
-                if (var279 != 0 && var279 != 6) {
-                    switch (var279) {
-                        case 1:
-                            var47 = var53;
-                            var48 = 0.4;
-                            var49 = var51;
-                        case 2:
-                            var47 = var51;
-                            var48 = 0.4;
-                            var49 = var54;
-                        case 3:
-                            var47 = var51;
-                            var48 = var53;
-                            var49 = 0.4;
-                        case 4:
-                            var47 = var54;
-                            var48 = var51;
-                            var49 = 0.4;
-                        default:
-                            var47 = 0.4;
-                            var48 = var51;
-                            var49 = var53;
-                    }
-                } else {
-                    var47 = 0.4;
-                    var48 = var54;
-                    var49 = var51;
-                }
-                var278 = Math.round(var47 * 255.0);
-                var277 = Math.round(var48 * 255.0);
-                var276 = Math.round(var49 * 255.0);
+                var d=var49*6.;
+                var n=Math.floor(d);
+                var p=value*(1.0-var50);
+                var q=value*(1.0-var50*(d-n));
+                var t=value*(1.0-var50*(1.0-(d-n)));
+                if(n==0||n==6){fr=value;fg=t;fb=p;}
+                else if(n==1){fr=q;fg=value;fb=p;}
+                else if(n==2){fr=p;fg=value;fb=t;}
+                else if(n==3){fr=p;fg=q;fb=value;}
+                else if(n==4){fr=t;fg=p;fb=value;}
+                else {fr=value;fg=p;fb=q;}
+                red=Math.round(fr*255.);
+                green=Math.round(fg*255.);
+                blue=Math.round(fb*255.);
             }
-            fx2.homunculusWalk(this, var278 << 16 | var277 << 8 | var276);
+            fx2.homunculusWalk(this,red<<16|green<<8|blue);
         }
         var var357: Bool;
         if (this.hasMoveSounds) {
-            if (this._level != null) {
-                var var298: LevelMap = (this._level == null ? null : this._level.map);
-                if (var298 != null) {
-                    var var301: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx3: Int;
-                    cx3 = this.cx;
-                    var var306: Int;
-                    var306 = this.cy + 1;
-                    var var337: LevelMap;
-                    var var339: Int;
-                    var var340: Int;
-                    if (var301.hasColl(cx3, var306)) {
-                        var yr3: Float;
-                        yr3 = this.yr;
-                        var var326: LevelMap = (this._level == null ? null : this._level.map);
-                        var10 = var326.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr3 >= var10 && this.dy == 0.0) {
-                            var357 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var337 = null;
-                                } else {
-                                    var337 = this._level.map;
-                                }
-                                var339 = this.cx;
-                                var340 = this.cy;
-                                var357 = var339 >= 0 && var339 < var337.wid && var340 >= 0 && var340 < var337.hei && var337.collisions[var339 + var340 * var337.wid] & 512 != 0;
-                            } else {
-                                var357 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var337 = null;
-                            } else {
-                                var337 = this._level.map;
-                            }
-                            var339 = this.cx;
-                            var340 = this.cy;
-                            var357 = var339 >= 0 && var339 < var337.wid && var340 >= 0 && var340 < var337.hei && var337.collisions[var339 + var340 * var337.wid] & 512 != 0;
-                        } else {
-                            var357 = false;
-                        }
-                    }
-                } else {
-                    var357 = false;
-                }
-            } else {
-                var357 = false;
-            }
+            var357 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var357 = false;
         }
@@ -5232,225 +1583,97 @@ class Homunculus extends Entity {
         }
         var var387: Bool;
         if (var62) {
-            var cd3: tool.Cooldown = this.cd;
-            var var363: Float = 0.5 * this.cd.baseFps;
-            var var63: Bool;
-            if (cd3.fastCheck.exists(1906311168)) {
-                var63 = true;
-            } else {
-                var13 = Math.ffloor(var363 * 1000.0);
-                var13 /= 1000.0;
-                var get3: tool.Cooldown.CdInst;
-                get3 = cd3.fastCheck.get(1906311168);
-                if (get3 == null || !(var13 < get3.frames) || !false) {
-                    if (var13 <= 0.0 && get3 != null) {
-                        if (get3 != null) {
-                            cd3.cdList.remove(get3);
-                            get3.frames = 0.0;
-                            cd3.fastCheck.remove(get3.k);
-                        }
-                    } else {
-                        if (get3 != null) {
-                            get3.frames = var13;
-                        } else {
-                            var cdInst2: tool.Cooldown.CdInst;
-                            cdInst2 = new tool.Cooldown.CdInst(1906311168, var13);
-                            cd3.fastCheck.set(1906311168, cdInst2);
-                            cd3.cdList.push(cdInst2);
-                        }
-                    }
-                }
-                var63 = false;
-            }
-            var387 = !var63;
+            var387=!this.cd._hasSetF(1906311168,0.5*this.cd.baseFps,false);
         } else {
             var387 = false;
         }
-        var var55: Float;
         var var56: Float;
         if (var387) {
             var fx3: Fx = this._level.fx;
-            var color3: Int = this.color;
-            var var403: Float = (color3 >> 16 & 255) / 255.0;
-            var12 = (color3 >> 8 & 255) / 255.0;
-            var13 = (color3 & 255) / 255.0;
-            var var405: Float;
-            if (var12 >= var403 && var13 >= var403) {
-                var405 = var403;
+            var baseColor=this.color;var cr=baseColor>>16&255;var cg=baseColor>>8&255;var cb=baseColor&255;var var303=cr/255.;var var306=cg/255.;var var309=cb/255.;
+            var var310: Float;
+            if (var306 >= var303 && var309 >= var303) {
+                var310 = var303;
             } else {
-                if (var13 >= var12) {
-                    var405 = var12;
+                if (var309 >= var306) {
+                    var310 = var306;
                 } else {
-                    var405 = var13;
+                    var310 = var309;
                 }
             }
-            if (var403 >= var12 && var403 >= var13) {
-                var44 = var403;
+            var var47:Float;        if (var303 >= var306 && var303 >= var309) {
+                var47 = var303;
             } else {
-                if (var12 >= var13) {
-                    var44 = var12;
+                if (var306 >= var309) {
+                    var47 = var306;
                 } else {
-                    var44 = var13;
+                    var47 = var309;
                 }
             }
-            var45 = var44 - var405;
-            var var46: Float = 0.0;
-            var47 = 0.0;
-            if (var45 != 0.0) {
-                var47 = var45 / var44;
-                var49 = ((var44 - var403) / 6.0 + var45 / 2.0) / var45;
-                var50 = ((var44 - var12) / 6.0 + var45 / 2.0) / var45;
-                var51 = ((var44 - var13) / 6.0 + var45 / 2.0) / var45;
-                if (var403 == var44) {
-                    var46 = var51 - var50;
+            var var48: Float = var47 - var310;
+            var var49: Float = 0.0;
+            var var50=0.0; var value=0.0;
+            if (var48 != 0.0) {
+                var50 = var48 / var47;
+                var var316: Float = ((var47 - var303) / 6.0 + var48 / 2.0) / var48;
+                var var322: Float = ((var47 - var306) / 6.0 + var48 / 2.0) / var48;
+                var var328: Float = ((var47 - var309) / 6.0 + var48 / 2.0) / var48;
+                if (var303 == var47) {
+                    var49 = var328 - var322;
                 } else {
-                    if (var12 == var44) {
-                        var46 = 0.3333333333333333 + var49 - var51;
+                    if (var306 == var47) {
+                        var49 = 0.3333333333333333 + var316 - var328;
                     } else {
-                        if (var13 == var44) {
-                            var46 = 0.6666666666666666 + var50 - var49;
+                        if (var309 == var47) {
+                            var49 = 0.6666666666666666 + var322 - var316;
                         }
                     }
                 }
-                if (var46 < 0.0) {
-                    var46 += 1.0;
+                if (var49 < 0.0) {
+                    var49 += 1.0;
                 }
-                if (var46 > 1.0) {
-                    var46 -= 1.0;
+                if (var49 > 1.0) {
+                    var49 -= 1.0;
                 }
             }
-            var49 = 0.0;
-            var50 = 0.0;
-            var51 = 0.0;
-            var var410: Int;
-            var var411: Int;
-            var var412: Int;
-            if (var47 == 0.0) {
-                var var409: Int;
-                var409 = Math.round(0.4 * 255.0);
-                var410 = var409;
-                var411 = var409;
-                var412 = var409;
+            value=0.4;
+            var red=0; var green=0; var blue=0;
+            var fr=0.0; var fg=0.0; var fb=0.0;
+            if(var50==0.0) {
+                var n = Math.round(value*255.);
+                blue=n; green=n; red=n;
             } else {
-                var53 = var46 * 6.0;
-                var var413: Int;
-                var413 = Math.floor(var46 * 6.0);
-                var54 = 0.4 * (1.0 - var47);
-                var55 = 0.4 * (1.0 - var47 * (var53 - var413));
-                var56 = 0.4 * (1.0 - var47 * (1.0 - (var53 - var413)));
-                if (var413 != 0 && var413 != 6) {
-                    switch (var413) {
-                        case 1:
-                            var49 = var55;
-                            var50 = 0.4;
-                            var51 = var54;
-                        case 2:
-                            var49 = var54;
-                            var50 = 0.4;
-                            var51 = var56;
-                        case 3:
-                            var49 = var54;
-                            var50 = var55;
-                            var51 = 0.4;
-                        case 4:
-                            var49 = var56;
-                            var50 = var54;
-                            var51 = 0.4;
-                        default:
-                            var49 = 0.4;
-                            var50 = var54;
-                            var51 = var55;
-                    }
-                } else {
-                    var49 = 0.4;
-                    var50 = var56;
-                    var51 = var54;
-                }
-                var412 = Math.round(var49 * 255.0);
-                var411 = Math.round(var50 * 255.0);
-                var410 = Math.round(var51 * 255.0);
+                var d=var49*6.;
+                var n=Math.floor(d);
+                var p=value*(1.0-var50);
+                var q=value*(1.0-var50*(d-n));
+                var t=value*(1.0-var50*(1.0-(d-n)));
+                if(n==0||n==6){fr=value;fg=t;fb=p;}
+                else if(n==1){fr=q;fg=value;fb=p;}
+                else if(n==2){fr=p;fg=value;fb=t;}
+                else if(n==3){fr=p;fg=q;fb=value;}
+                else if(n==4){fr=t;fg=p;fb=value;}
+                else {fr=value;fg=p;fb=q;}
+                red=Math.round(fr*255.);
+                green=Math.round(fg*255.);
+                blue=Math.round(fb*255.);
             }
-            fx3.homunculusWalk(this, var412 << 16 | var411 << 8 | var410);
+            fx3.homunculusWalk(this,red<<16|green<<8|blue);
             var lAudio2: LevelAudio = this._level.lAudio;
             var var73: hxd.res.Sound = (this.moveSoundToggle ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/intro_slime_move1.wav", hxd.res.Sound); }) : hxd.res.Sound) : (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/intro_slime_move2.wav", hxd.res.Sound); }) : hxd.res.Sound));
             lAudio2.playEvent(var73, 0.5, null, null);
             var moveSoundToggle2: Bool = this.moveSoundToggle;
             this.moveSoundToggle = !moveSoundToggle2;
         }
-        if (this.visible && !this.forCinematic && !this.cd._hasSetS(377487360, 0.03, false)) {
+        if (this.visible && !this.forCinematic && !this.cd._hasSetF(377487360, 0.03*this.cd.baseFps, false)) {
             this._level.fx.tailLine(this, 16208154, 0.5, 1.0, 0.6);
             var var484: Float = this.dx + this.bdx;
-            var12 = (var484 < 0.0 ? -var484 : var484);
-            var var487: Bool;
-            if (!(var12 >= 0.07)) {
-                var12 = this.dy + this.bdy;
-                var487 = (var12 < 0.0 ? -var12 : var12) >= 0.07;
-            } else {
-                var487 = true;
-            }
-            if (var487) {
-                var fx4: Fx;
-                fx4 = this._level.fx;
-                var color4: Int;
-                color4 = this.color;
-                var var495: Null<Float> = (this.wallClimbing ? (this.dir * 5 : Float) : cast 0);
-                fx4.tailHomunculus(this, color4, var495, cast 0);
+            var var487:Bool; if(!((var484<0.?-var484:var484)>=0.07)){var v=this.dy+this.bdy;var487=(v<0.?-v:v)>=0.07;}else var487=true;if(var487){this._level.fx.tailHomunculus(this,this.color,this.wallClimbing?(this.dir*5:Float):cast 0,cast 0);
             }
         }
         var var564: Bool;
         if (this.visible && this.hasMoveSounds) {
-            if (this._level != null) {
-                var var503: LevelMap = (this._level == null ? null : this._level.map);
-                if (var503 != null) {
-                    var var506: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx4: Int;
-                    cx4 = this.cx;
-                    var var511: Int;
-                    var511 = this.cy + 1;
-                    var var544: LevelMap;
-                    var var546: Int;
-                    var var547: Int;
-                    if (var506.hasColl(cx4, var511)) {
-                        var yr4: Float;
-                        yr4 = this.yr;
-                        var var531: LevelMap = (this._level == null ? null : this._level.map);
-                        var12 = var531.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr4 >= var12 && this.dy == 0.0) {
-                            var564 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var544 = null;
-                                } else {
-                                    var544 = this._level.map;
-                                }
-                                var546 = this.cx;
-                                var547 = this.cy;
-                                var564 = var546 >= 0 && var546 < var544.wid && var547 >= 0 && var547 < var544.hei && var544.collisions[var546 + var547 * var544.wid] & 512 != 0;
-                            } else {
-                                var564 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var544 = null;
-                            } else {
-                                var544 = this._level.map;
-                            }
-                            var546 = this.cx;
-                            var547 = this.cy;
-                            var564 = var546 >= 0 && var546 < var544.wid && var547 >= 0 && var547 < var544.hei && var544.collisions[var546 + var547 * var544.wid] & 512 != 0;
-                        } else {
-                            var564 = false;
-                        }
-                    }
-                } else {
-                    var564 = false;
-                }
-            } else {
-                var564 = false;
-            }
+            var564 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var564 = false;
         }
@@ -5462,77 +1685,26 @@ class Homunculus extends Entity {
             var78 = false;
         }
         if (var78 && !this.cd.fastCheck.exists(1908408320)) {
-            this.cd._setS(1908408320, 99999.0, false);
+            this.cd._setF(1908408320, 99999.0*this.cd.baseFps, false);
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             var e11: Event = audioRecv.playEvent((cast loader.loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
             e11.holdWhile(function(): Bool {
-        var var6: Bool;
-        var headY: LevelMap;
-        var var26: LevelMap;
-        var arg0Cx: Int;
-        var var30: Int;
-        var arg0Yr: Float;
-        var var12: LevelMap;
-        var var56: LevelMap;
-        var arg0Cx2: Int;
-        var arg0Cy: Int;
-        var lAudio2: Int;
-        if (this.life > 0 && !this.destroyed) {
-            var var21: Float = this.dx + this.bdx;
-            var6 = (var21 < 0.0 ? -var21 : var21) >= 0.05;
-        } else {
-            var6 = false;
-        }
-        if (var6) {
-            if (this._level != null) {
-                if (this._level == null) {
-                    headY = null;
+                var headY: LevelMap;
+                var var30: Int;
+                var var12: LevelMap;
+                var var56: LevelMap;
+                var lAudio2: Int;
+                var var6: Bool;
+                if (this.life > 0 && !this.destroyed) {
+                    var var21: LevelMap;
+                    var var21: Float = this.dx + this.bdx;
+                    var6 = (var21 < 0.0 ? -var21 : var21) >= 0.05;
                 } else {
-                    headY = this._level.map;
+                    var6 = false;
                 }
-                if (headY != null) {
-                    if (this._level == null) {
-                        var26 = null;
-                    } else {
-                        var26 = this._level.map;
-                    }
-                    arg0Cx = this.cx;
-                    var30 = this.cy + 1;
-                    if (var26.hasColl(arg0Cx, var30)) {
-                        arg0Yr = this.yr;
-                        if (this._level == null) {
-                            var12 = null;
-                        } else {
-                            var12 = this._level.map;
-                        }
-                        if (arg0Yr >= var12.getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0) {
-                            return true;
-                        }
-                    }
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var56 = null;
-                        } else {
-                            var56 = this._level.map;
-                        }
-                    } else {
-                        return false;
-                    }
-                    arg0Cx2 = this.cx;
-                    arg0Cy = this.cy;
-                    if (arg0Cx2 >= 0 && arg0Cx2 < var56.wid && arg0Cy >= 0 && arg0Cy < var56.hei) {
-                        lAudio2 = var56.collisions[arg0Cx2 + arg0Cy * var56.wid];
-                    } else {
-                        return false;
-                    }
-                    return lAudio2 & 512 != 0;
-                }
-            }
-            return false;
-        }
-        return false;
-    }, true, (null : Null<(hxd.snd.Channel) -> Void>));
+                if(var6)return this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));return false;
+            }, true, (null : Null<(hxd.snd.Channel) -> Void>));
         }
         var var83: Bool;
         if (this.cd.fastCheck.exists(1908408320)) {
@@ -5546,755 +1718,158 @@ class Homunculus extends Entity {
             cd6._unsetK(1908408320);
         }
         if (this.wallClimbing) {
-            var rotation2: Float = this.rotation;
-            var44 = this.bdy;
-            var var626: Float = this.dy + var44;
-            if (this.forCinematic) {
-                var var84: Bool;
-                if (this._level != null) {
-                    var var630: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var630 != null) {
-                        var var633: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx5: Int;
-                        cx5 = this.cx;
-                        var var638: Int;
-                        var638 = this.cy + 1;
-                        var var665: LevelMap;
-                        var var667: Int;
-                        var var668: Int;
-                        if (var633.hasColl(cx5, var638)) {
-                            var44 = this.yr;
-                            var var657: LevelMap = (this._level == null ? null : this._level.map);
-                            var45 = var657.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (var44 >= var45 && this.dy == 0.0) {
-                                var84 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var665 = null;
-                                    } else {
-                                        var665 = this._level.map;
-                                    }
-                                    var667 = this.cx;
-                                    var668 = this.cy;
-                                    var84 = var667 >= 0 && var667 < var665.wid && var668 >= 0 && var668 < var665.hei && var665.collisions[var667 + var668 * var665.wid] & 512 != 0;
-                                } else {
-                                    var84 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var665 = null;
-                                } else {
-                                    var665 = this._level.map;
-                                }
-                                var667 = this.cx;
-                                var668 = this.cy;
-                                var84 = var667 >= 0 && var667 < var665.wid && var668 >= 0 && var668 < var665.hei && var665.collisions[var667 + var668 * var665.wid] & 512 != 0;
-                            } else {
-                                var84 = false;
-                            }
-                        }
-                    } else {
-                        var84 = false;
-                    }
-                } else {
-                    var84 = false;
-                }
-                if (var84) {
-                    var47 = 0.75 + 0.25 * Math.cos(this.moveCos * 0.4);
-                } else {
-                    var47 = 1.0;
-                }
-                var44 = var47;
-            } else {
-                var var742: Bool;
-                if (this._level != null) {
-                    var var687: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var687 != null) {
-                        var var690: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx6: Int;
-                        cx6 = this.cx;
-                        var var695: Int;
-                        var695 = this.cy + 1;
-                        var var722: LevelMap;
-                        var var724: Int;
-                        var var725: Int;
-                        if (var690.hasColl(cx6, var695)) {
-                            var47 = this.yr;
-                            var var714: LevelMap = (this._level == null ? null : this._level.map);
-                            var48 = var714.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (var47 >= var48 && this.dy == 0.0) {
-                                var742 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var722 = null;
-                                    } else {
-                                        var722 = this._level.map;
-                                    }
-                                    var724 = this.cx;
-                                    var725 = this.cy;
-                                    var742 = var724 >= 0 && var724 < var722.wid && var725 >= 0 && var725 < var722.hei && var722.collisions[var724 + var725 * var722.wid] & 512 != 0;
-                                } else {
-                                    var742 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var722 = null;
-                                } else {
-                                    var722 = this._level.map;
-                                }
-                                var724 = this.cx;
-                                var725 = this.cy;
-                                var742 = var724 >= 0 && var724 < var722.wid && var725 >= 0 && var725 < var722.hei && var722.collisions[var724 + var725 * var722.wid] & 512 != 0;
-                            } else {
-                                var742 = false;
-                            }
-                        }
-                    } else {
-                        var742 = false;
-                    }
-                } else {
-                    var742 = false;
-                }
-                if (var742) {
-                    var47 = 0.9 + 0.1 * Math.cos(this.moveCos * 0.4);
-                } else {
-                    var47 = 1.0;
-                }
-                var44 = var47;
-            }
-            this.rotation = rotation2 + var626 * var44 * super.get_tmod();
+            this.rotation+=(this.dy+this.bdy)*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.))*super.get_tmod();
         } else {
-            var rotation3: Float = this.rotation;
-            var var745: Float = this.dx + this.bdx;
-            var var803: Bool;
-            if (this._level != null) {
-                var var748: LevelMap = (this._level == null ? null : this._level.map);
-                if (var748 != null) {
-                    var var751: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx7: Int;
-                    cx7 = this.cx;
-                    var var756: Int;
-                    var756 = this.cy + 1;
-                    var var783: LevelMap;
-                    var var785: Int;
-                    var var786: Int;
-                    if (var751.hasColl(cx7, var756)) {
-                        var44 = this.yr;
-                        var var775: LevelMap = (this._level == null ? null : this._level.map);
-                        var47 = var775.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (var44 >= var47 && this.dy == 0.0) {
-                            var803 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var783 = null;
-                                } else {
-                                    var783 = this._level.map;
-                                }
-                                var785 = this.cx;
-                                var786 = this.cy;
-                                var803 = var785 >= 0 && var785 < var783.wid && var786 >= 0 && var786 < var783.hei && var783.collisions[var785 + var786 * var783.wid] & 512 != 0;
-                            } else {
-                                var803 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var783 = null;
-                            } else {
-                                var783 = this._level.map;
-                            }
-                            var785 = this.cx;
-                            var786 = this.cy;
-                            var803 = var785 >= 0 && var785 < var783.wid && var786 >= 0 && var786 < var783.hei && var783.collisions[var785 + var786 * var783.wid] & 512 != 0;
-                        } else {
-                            var803 = false;
-                        }
-                    }
-                } else {
-                    var803 = false;
-                }
-            } else {
-                var803 = false;
-            }
-            var44 = var745 * (var803 ? 1.0 : 0.5);
-            var51 = (this.dy + this.bdy) * 0.4;
-            var44 += var51;
-            var var861: Bool;
-            if (this._level != null) {
-                var var806: LevelMap = (this._level == null ? null : this._level.map);
-                if (var806 != null) {
-                    var var809: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx8: Int;
-                    cx8 = this.cx;
-                    var var814: Int;
-                    var814 = this.cy + 1;
-                    var var841: LevelMap;
-                    var var843: Int;
-                    var var844: Int;
-                    if (var809.hasColl(cx8, var814)) {
-                        var51 = this.yr;
-                        var var833: LevelMap = (this._level == null ? null : this._level.map);
-                        var53 = var833.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (var51 >= var53 && this.dy == 0.0) {
-                            var861 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var841 = null;
-                                } else {
-                                    var841 = this._level.map;
-                                }
-                                var843 = this.cx;
-                                var844 = this.cy;
-                                var861 = var843 >= 0 && var843 < var841.wid && var844 >= 0 && var844 < var841.hei && var841.collisions[var843 + var844 * var841.wid] & 512 != 0;
-                            } else {
-                                var861 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var841 = null;
-                            } else {
-                                var841 = this._level.map;
-                            }
-                            var843 = this.cx;
-                            var844 = this.cy;
-                            var861 = var843 >= 0 && var843 < var841.wid && var844 >= 0 && var844 < var841.hei && var841.collisions[var843 + var844 * var841.wid] & 512 != 0;
-                        } else {
-                            var861 = false;
-                        }
-                    }
-                } else {
-                    var861 = false;
-                }
-            } else {
-                var861 = false;
-            }
-            if (this.forCinematic) {
-                var var86: Bool;
-                if (this._level != null) {
-                    var var868: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var868 != null) {
-                        var var871: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx9: Int;
-                        cx9 = this.cx;
-                        var var876: Int;
-                        var876 = this.cy + 1;
-                        var var905: LevelMap;
-                        var var907: Int;
-                        var var908: Int;
-                        if (var871.hasColl(cx9, var876)) {
-                            var51 = this.yr;
-                            var var895: LevelMap = (this._level == null ? null : this._level.map);
-                            var55 = var895.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (var51 >= var55 && this.dy == 0.0) {
-                                var86 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var905 = null;
-                                    } else {
-                                        var905 = this._level.map;
-                                    }
-                                    var907 = this.cx;
-                                    var908 = this.cy;
-                                    var86 = var907 >= 0 && var907 < var905.wid && var908 >= 0 && var908 < var905.hei && var905.collisions[var907 + var908 * var905.wid] & 512 != 0;
-                                } else {
-                                    var86 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var905 = null;
-                                } else {
-                                    var905 = this._level.map;
-                                }
-                                var907 = this.cx;
-                                var908 = this.cy;
-                                var86 = var907 >= 0 && var907 < var905.wid && var908 >= 0 && var908 < var905.hei && var905.collisions[var907 + var908 * var905.wid] & 512 != 0;
-                            } else {
-                                var86 = false;
-                            }
-                        }
-                    } else {
-                        var86 = false;
-                    }
-                } else {
-                    var86 = false;
-                }
-                var var927: Float = (var86 ? 0.75 + 0.25 * Math.cos(this.moveCos * 0.4) : 1.0);
-                var51 = var927;
-            } else {
-                var var991: Bool;
-                if (this._level != null) {
-                    var var930: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var930 != null) {
-                        var var933: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx10: Int;
-                        cx10 = this.cx;
-                        var var938: Int;
-                        var938 = this.cy + 1;
-                        var var971: LevelMap;
-                        var var973: Int;
-                        var var974: Int;
-                        if (var933.hasColl(cx10, var938)) {
-                            var yr5: Float;
-                            yr5 = this.yr;
-                            var var958: LevelMap = (this._level == null ? null : this._level.map);
-                            var groundYr: Float;
-                            groundYr = var958.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr5 >= groundYr && this.dy == 0.0) {
-                                var991 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var971 = null;
-                                    } else {
-                                        var971 = this._level.map;
-                                    }
-                                    var973 = this.cx;
-                                    var974 = this.cy;
-                                    var991 = var973 >= 0 && var973 < var971.wid && var974 >= 0 && var974 < var971.hei && var971.collisions[var973 + var974 * var971.wid] & 512 != 0;
-                                } else {
-                                    var991 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var971 = null;
-                                } else {
-                                    var971 = this._level.map;
-                                }
-                                var973 = this.cx;
-                                var974 = this.cy;
-                                var991 = var973 >= 0 && var973 < var971.wid && var974 >= 0 && var974 < var971.hei && var971.collisions[var973 + var974 * var971.wid] & 512 != 0;
-                            } else {
-                                var991 = false;
-                            }
-                        }
-                    } else {
-                        var991 = false;
-                    }
-                } else {
-                    var991 = false;
-                }
-                var var998: Float = (var991 ? 0.9 + 0.1 * Math.cos(this.moveCos * 0.4) : 1.0);
-                var51 = var998;
-            }
-            this.rotation = rotation3 + var44 * (var861 ? 1.0 : 0.5) * var51 * super.get_tmod();
+            this.rotation+=((this.dx+this.bdx)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)+(this.dy+this.bdy)*0.4)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.))*super.get_tmod();
         }
-        var pcx: Int;
-        var pcy: Int;
-        var partsLength: Int = this.parts.length;
-        for (i in 0...partsLength) {
-            var44 = i;
-            var var1010: Float;
-            var1010 = 6.28 * var44;
-            var parts2: Array<HSprite>;
-            parts2 = cast this.parts;
-            var44 = this.parts.length;
-            var a: Float;
-            a = this.rotation + var1010 / var44;
-            var collisionMode2: CollisionMode;
-            collisionMode2 = this.collisionMode;
-            var var89: CollisionMode;
-            var89 = CollisionMode.None;
-            var var1077: Bool;
-            if (collisionMode2 != var89) {
-                var var1075: Bool;
-                if (this._level != null) {
-                    var var1016: LevelMap = (this._level == null ? null : this._level.map);
-                    if (var1016 != null) {
-                        var var1019: LevelMap = (this._level == null ? null : this._level.map);
-                        var cx11: Int;
-                        cx11 = this.cx;
-                        var cy2: Int;
-                        cy2 = this.cy;
-                        var var1024: Int;
-                        var1024 = this.cy + 1;
-                        var var1041: Bool;
-                        if (cx11 >= 0 && cx11 < var1019.wid && var1024 >= 0 && var1024 < var1019.hei) {
-                            var wid2: Int;
-                            wid2 = var1019.wid;
-                            var1041 = var1019.collisions[cx11 + var1024 * var1019.wid] & 1 != 0;
-                        } else {
-                            var1041 = true;
-                        }
-                        var var1057: LevelMap;
-                        var var1059: Int;
-                        var var1060: Int;
-                        if (var1041) {
-                            var yr6: Float;
-                            yr6 = this.yr;
-                            var var1044: LevelMap = (this._level == null ? null : this._level.map);
-                            var44 = this.xr;
-                            var51 = this.yr;
-                            var44 = var1044.getGroundYr(this.cx, this.cy, var44, var51);
-                            if (yr6 >= var44 && this.dy == 0.0) {
-                                var1075 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var1057 = null;
-                                    } else {
-                                        var1057 = this._level.map;
-                                    }
-                                    var1059 = this.cx;
-                                    var1060 = this.cy;
-                                    var1075 = var1059 >= 0 && var1059 < var1057.wid && var1060 >= 0 && var1060 < var1057.hei && var1057.collisions[var1059 + var1060 * var1057.wid] & 512 != 0;
-                                } else {
-                                    var1075 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var1057 = null;
-                                } else {
-                                    var1057 = this._level.map;
-                                }
-                                var1059 = this.cx;
-                                var1060 = this.cy;
-                                var1075 = var1059 >= 0 && var1059 < var1057.wid && var1060 >= 0 && var1060 < var1057.hei && var1057.collisions[var1059 + var1060 * var1057.wid] & 512 != 0;
-                            } else {
-                                var1075 = false;
-                            }
-                        }
-                    } else {
-                        var1075 = false;
-                    }
-                } else {
-                    var1075 = false;
-                }
-                var1077 = !var1075;
-            } else {
-                var1077 = false;
-            }
-            var fallStretch: Bool;
-            fallStretch = var1077 && this.bodyScale >= 0.9;
-            var parts3: Array<HSprite>;
-            parts3 = cast this.parts;
-            var e1: HSprite;
-            e1 = this.parts[i];
-            var visible2: Bool;
-            visible2 = this.visible;
+        var pcx=0;var pcy=0;    for (i in 0...this.parts.length) {
+            var a=this.rotation+6.28*i/this.parts.length;var var1077:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));var1077=!ground;}else var1077=false;var fallStretch=var1077&&this.bodyScale>=0.9;
+            var e1: HSprite = this.parts[i];
             e1.set_visible(this.visible);
-            var spr4: HSprite;
-            spr4 = this.spr;
-            var sprX: Float;
-            sprX = this.spr.x;
-            var var1088: Float;
-            var1088 = Math.cos(a);
-            var var1091: Float;
-            var1091 = var1088 * (!fallStretch ? 5 : 3);
-            var bodyScale2: Float;
-            bodyScale2 = this.bodyScale;
-            var tx: Float;
-            tx = sprX + var1091 * this.bodyScale;
-            var spr5: HSprite;
-            spr5 = this.spr;
-            var sprY: Float;
-            sprY = this.spr.y;
-            var var1096: Float;
-            var1096 = Math.sin(a);
-            var var1099: Float;
-            var1099 = var1096 * (!fallStretch ? 8 : 12);
-            var bodyScale3: Float;
-            bodyScale3 = this.bodyScale;
-            var ty: Float;
-            ty = sprY + var1099 * this.bodyScale;
-            pcx = Std.int(tx / 24.0);
-            pcy = Std.int(ty / 24.0);
-            var var1109: LevelMap = (this._level == null ? null : this._level.map);
-            var var1127: Bool;
-            if (pcx >= 0 && pcx < var1109.wid && pcy >= 0 && pcy < var1109.hei) {
-                var wid3: Int;
-                wid3 = var1109.wid;
-                var1127 = var1109.collisions[pcx + pcy * var1109.wid] & 1 != 0;
-            } else {
-                var1127 = true;
-            }
-            var var1148: Bool;
-            if (var1127) {
-                var var1129: LevelMap = (this._level == null ? null : this._level.map);
-                var var1147: Bool;
-                if (pcx >= 0 && pcx < var1129.wid && pcy >= 0 && pcy < var1129.hei) {
-                    var wid4: Int;
-                    wid4 = var1129.wid;
-                    var1147 = var1129.collisions[pcx + pcy * var1129.wid] & 64 != 0;
-                } else {
-                    var1147 = false;
-                }
-                var1148 = !var1147;
-            } else {
-                var1148 = false;
-            }
-            var var1205: Bool;
-            if (var1148) {
-                var var1150: LevelMap = (this._level == null ? null : this._level.map);
-                var var93: Bool;
-                if (pcx >= 0 && pcx < var1150.wid && pcy >= 0 && pcy < var1150.hei) {
-                    var wid5: Int;
-                    wid5 = var1150.wid;
-                    if (var1150.collisions[pcx + pcy * var1150.wid] & 8 != 0) {
-                        var var1169: Int;
-                        var1169 = pcy + 1;
-                        var var1186: Bool;
-                        if (pcx >= 0 && pcx < var1150.wid && pcy + 1 >= 0 && pcy + 1 < var1150.hei) {
-                            var wid6: Int;
-                            wid6 = var1150.wid;
-                            var1186 = var1150.collisions[pcx + var1169 * var1150.wid] & 1 != 0;
-                        } else {
-                            var1186 = true;
-                        }
-                        if (var1186) {
-                            if (pcx >= 0 && pcx < var1150.wid && pcy - 1 >= 0 && pcy - 1 < var1150.hei) {
-                                var wid7: Int;
-                                wid7 = var1150.wid;
-                                var93 = var1150.collisions[pcx + (pcy - 1) * var1150.wid] & 512 != 0;
-                            } else {
-                                var93 = false;
-                            }
-                        } else {
-                            var93 = true;
-                        }
-                    } else {
-                        var93 = false;
-                    }
-                } else {
-                    var93 = false;
-                }
-                var1205 = !var93;
-            } else {
-                var1205 = false;
-            }
-            if (var1205) {
-                var var1208: Float;
-                var1208 = ty / 24.0;
-                ty = Std.int(var1208) * 24;
-            }
+            var spr4: HSprite = this.spr;
+            var sprX: Float = spr4.x;
+            var var1088: Float = Math.cos(a);
+            var var1091: Float = var1088 * (!fallStretch ? 5 : 3);
+            var bodyScale2: Float = this.bodyScale;
+            var tx: Float = sprX + var1091 * bodyScale2;
+            var spr5: HSprite = this.spr;
+            var sprY: Float = spr5.y;
+            var var1096: Float = Math.sin(a);
+            var var1099: Float = var1096 * (!fallStretch ? 8 : 12);
+            var bodyScale3: Float = this.bodyScale;
+            var ty: Float = sprY + var1099 * bodyScale3;
+            pcx=Std.int(tx/24.);
+            pcy=Std.int(ty/24.);
+            {
+                var map=this._level==null?null:this._level.map;
+                var check:Bool;
+                if(map.hasColl(pcx,pcy)){
+                    var lm=this._level==null?null:this._level.map;
+                    var flagged=pcx>=0&&pcx<lm.wid&&pcy>=0&&pcy<lm.hei&&lm.collisions[pcx+pcy*lm.wid]&64!=0;
+                    check=!flagged;
+                }else check=false;
+                var pass:Bool;
+                if(check){
+                    var lm=this._level==null?null:this._level.map;
+                    var down=if(pcx>=0&&pcx<lm.wid&&pcy>=0&&pcy<lm.hei){
+                        if(lm.collisions[pcx+pcy*lm.wid]&8!=0){
+                            var by=pcy+1;if(lm.hasColl(pcx,by)){
+                                var ay=pcy-1;pcx>=0&&pcx<lm.wid&&ay>=0&&ay<lm.hei&&lm.collisions[pcx+ay*lm.wid]&512!=0;
+                            }else true;
+                        }else false;
+                    }else false;
+                    pass=!down;
+                }else pass=false;
+                if(pass)ty=Std.int(ty/24.)*24;}
             e1.posChanged = true;
-            var e1X: Float;
-            e1X = e1.x;
-            var e1X2: Float;
-            e1X2 = e1.x;
-            var var1216: Float;
-            var1216 = tx - e1.x;
+            var e1X: Float = e1.x;
+            var e1X2: Float = e1.x;
+            var var1216: Float = tx - e1X;
             e1.x = e1X + var1216 * 0.75;
             e1.posChanged = true;
-            var e1Y: Float;
-            e1Y = e1.y;
-            var e1Y2: Float;
-            e1Y2 = e1.y;
-            var var1223: Float;
-            var1223 = ty - e1.y;
+            var e1Y: Float = e1.y;
+            var e1Y2: Float = e1.y;
+            var var1223: Float = ty - e1Y;
             e1.y = e1Y + var1223 * 0.75;
-            var bodyScale4: Float;
-            bodyScale4 = this.bodyScale;
-            var var1231: pr.Game;
-            var1231 = pr.Game.ME;
-            var ftime2: Float;
-            ftime2 = var1231.ftime;
-            var var1236: Float;
-            var1236 = Math.cos(var1231.ftime * 0.031 + i * 0.9);
+            var bodyScale4: Float = this.bodyScale;
+            var scaleFactor=bodyScale4 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 0.9));
             e1.posChanged = true;
-            e1.scaleX = bodyScale4 * (1.0 + 0.3 * var1236);
-            var bodyScale5: Float;
-            bodyScale5 = this.bodyScale;
-            var var1245: pr.Game;
-            var1245 = pr.Game.ME;
-            var ftime3: Float;
-            ftime3 = var1245.ftime;
-            var var1253: Float;
-            var1253 = Math.sin(var1245.ftime * 0.042 + i * 1.2);
+            e1.scaleX=scaleFactor;
+            var bodyScale5: Float = this.bodyScale;
+            var sc=1.0+0.3*Math.sin(pr.Game.ME.ftime * 0.042 + i * 1.2);
             e1.posChanged = true;
-            e1.scaleY = bodyScale5 * (1.0 + 0.3 * var1253 + (!fallStretch ? 0.0 : 0.2));
-            var backParts2: Array<HSprite>;
-            backParts2 = cast this.backParts;
-            var e2: HSprite;
-            e2 = this.backParts[i];
-            var visible3: Bool;
-            visible3 = this.visible;
+            e1.scaleY=bodyScale5*(sc+(!fallStretch?0.:0.2));
+            var e2: HSprite = this.backParts[i];
             e2.set_visible(this.visible);
-            var spr3: HSprite;
-            spr3 = this.spr;
-            var sprX2: Float;
-            sprX2 = this.spr.x;
-            var dir2: Int;
-            dir2 = this.dir;
-            var var1270: Float;
-            var1270 = sprX2 + -this.dir;
-            var var1271: Float;
-            var1271 = Math.cos(a);
-            var var1274: Float;
-            var1274 = var1271 * (!fallStretch ? 6 : 4);
-            var bodyScale6: Float;
-            bodyScale6 = this.bodyScale;
-            var tx1: Float;
-            tx1 = var1270 + var1274 * this.bodyScale;
-            var spr6: HSprite;
-            spr6 = this.spr;
-            var sprY2: Float;
-            sprY2 = this.spr.y;
-            var var1279: Float;
-            var1279 = Math.sin(a);
-            var var1282: Float;
-            var1282 = var1279 * (!fallStretch ? 9 : 13);
-            var bodyScale7: Float;
-            bodyScale7 = this.bodyScale;
-            var ty1: Float;
-            ty1 = sprY2 + var1282 * this.bodyScale;
+            var spr3: HSprite = this.spr;
+            var sprX2: Float = spr3.x;
+            var dir2: Int = this.dir;
+            var var1270: Float = sprX2 + -dir2;
+            var var1271: Float = Math.cos(a);
+            var var1274: Float = var1271 * (!fallStretch ? 6 : 4);
+            var bodyScale6: Float = this.bodyScale;
+            var tx1: Float = var1270 + var1274 * bodyScale6;
+            var spr6: HSprite = this.spr;
+            var sprY2: Float = spr6.y;
+            var var1279: Float = Math.sin(a);
+            var var1282: Float = var1279 * (!fallStretch ? 9 : 13);
+            var bodyScale7: Float = this.bodyScale;
+            var ty1: Float = sprY2 + var1282 * bodyScale7;
             pcx = Std.int(tx1 / 24.0);
             pcy = Std.int(ty1 / 24.0);
-            var var1292: LevelMap = (this._level == null ? null : this._level.map);
-            var var1310: Bool;
-            if (pcx >= 0 && pcx < var1292.wid && pcy >= 0 && pcy < var1292.hei) {
-                var wid8: Int;
-                wid8 = var1292.wid;
-                var1310 = var1292.collisions[pcx + pcy * var1292.wid] & 1 != 0;
-            } else {
-                var1310 = true;
-            }
-            var var1330: Bool;
-            if (var1310) {
-                var var32: LevelMap = (this._level == null ? null : this._level.map);
-                var var1329: Bool;
-                if (pcx >= 0 && pcx < var32.wid && pcy >= 0 && pcy < var32.hei) {
-                    var wid9: Int;
-                    wid9 = var32.wid;
-                    var1329 = var32.collisions[pcx + pcy * var32.wid] & 64 != 0;
-                } else {
-                    var1329 = false;
-                }
-                var1330 = !var1329;
-            } else {
-                var1330 = false;
-            }
-            var var1387: Bool;
-            if (var1330) {
-                var var1332: LevelMap = (this._level == null ? null : this._level.map);
-                var var99: Bool;
-                if (pcx >= 0 && pcx < var1332.wid && pcy >= 0 && pcy < var1332.hei) {
-                    var wid10: Int;
-                    wid10 = var1332.wid;
-                    if (var1332.collisions[pcx + pcy * var1332.wid] & 8 != 0) {
-                        var var1351: Int;
-                        var1351 = pcy + 1;
-                        var var1368: Bool;
-                        if (pcx >= 0 && pcx < var1332.wid && pcy + 1 >= 0 && pcy + 1 < var1332.hei) {
-                            var wid11: Int;
-                            wid11 = var1332.wid;
-                            var1368 = var1332.collisions[pcx + var1351 * var1332.wid] & 1 != 0;
-                        } else {
-                            var1368 = true;
-                        }
-                        if (var1368) {
-                            if (pcx >= 0 && pcx < var1332.wid && pcy - 1 >= 0 && pcy - 1 < var1332.hei) {
-                                var wid12: Int;
-                                wid12 = var1332.wid;
-                                var99 = var1332.collisions[pcx + (pcy - 1) * var1332.wid] & 512 != 0;
-                            } else {
-                                var99 = false;
-                            }
-                        } else {
-                            var99 = true;
-                        }
-                    } else {
-                        var99 = false;
-                    }
-                } else {
-                    var99 = false;
-                }
-                var1387 = !var99;
-            } else {
-                var1387 = false;
-            }
-            if (var1387) {
-                var var1390: Float;
-                var1390 = ty1 / 24.0;
-                ty1 = Std.int(var1390) * 24;
-            }
+            {
+                var map=this._level==null?null:this._level.map;
+                var check:Bool;
+                if(map.hasColl(pcx,pcy)){
+                    var lm=this._level==null?null:this._level.map;
+                    var flagged=pcx>=0&&pcx<lm.wid&&pcy>=0&&pcy<lm.hei&&lm.collisions[pcx+pcy*lm.wid]&64!=0;
+                    check=!flagged;
+                }else check=false;
+                var pass:Bool;
+                if(check){
+                    var lm=this._level==null?null:this._level.map;
+                    var down=if(pcx>=0&&pcx<lm.wid&&pcy>=0&&pcy<lm.hei){
+                        if(lm.collisions[pcx+pcy*lm.wid]&8!=0){
+                            var by=pcy+1;if(lm.hasColl(pcx,by)){
+                                var ay=pcy-1;pcx>=0&&pcx<lm.wid&&ay>=0&&ay<lm.hei&&lm.collisions[pcx+ay*lm.wid]&512!=0;
+                            }else true;
+                        }else false;
+                    }else false;
+                    pass=!down;
+                }else pass=false;
+                if(pass)ty1=Std.int(ty1/24.)*24;}
             e2.posChanged = true;
-            var e2X: Float;
-            e2X = e2.x;
-            var e2X2: Float;
-            e2X2 = e2.x;
-            var var1398: Float;
-            var1398 = tx1 - e2.x;
+            var e2X: Float = e2.x;
+            var e2X2: Float = e2.x;
+            var var1398: Float = tx1 - e2X;
             e2.x = e2X + var1398 * 0.75;
             e2.posChanged = true;
-            var e2Y: Float;
-            e2Y = e2.y;
-            var e2Y2: Float;
-            e2Y2 = e2.y;
-            var var1405: Float;
-            var1405 = ty1 - e2.y;
+            var e2Y: Float = e2.y;
+            var e2Y2: Float = e2.y;
+            var var1405: Float = ty1 - e2Y;
             e2.y = e2Y + var1405 * 0.75;
-            var bodyScale8: Float;
-            bodyScale8 = this.bodyScale;
-            var var1413: pr.Game;
-            var1413 = pr.Game.ME;
-            var ftime4: Float;
-            ftime4 = var1413.ftime;
-            var var1419: Float;
-            var1419 = Math.cos(var1413.ftime * 0.031 + i * 1.7);
+            var bodyScale8: Float = this.bodyScale;
+            var scaleFactor=bodyScale8 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 1.7));
             e2.posChanged = true;
-            e2.scaleX = bodyScale8 * (1.0 + 0.3 * var1419);
-            var bodyScale9: Float;
-            bodyScale9 = this.bodyScale;
-            var var1428: pr.Game;
-            var1428 = pr.Game.ME;
-            var ftime5: Float;
-            ftime5 = var1428.ftime;
-            var var1436: Float;
-            var1436 = Math.sin(var1428.ftime * 0.042 + i * 0.7);
+            e2.scaleX=scaleFactor;
+            var bodyScale9: Float = this.bodyScale;
+            var sc=1.0+0.3*Math.sin(pr.Game.ME.ftime * 0.042 + i * 0.7);
             e2.posChanged = true;
-            e2.scaleY = bodyScale9 * (1.0 + 0.3 * var1436 + (!fallStretch ? 0.0 : 0.2));
+            e2.scaleY=bodyScale9*(sc+(!fallStretch?0.:0.2));
         }
-        if (this.eye.visible && !this.cd._hasSetS(1910505472, 0.02, false)) {
-            var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
-            var var1517: Float = 16777215 >>> 16;
-            var var1524: Float = var1517 + ((13049661 >>> 16) - var1517) * 1.0;
+        if (this.eye.visible && !this.cd._hasSetF(1910505472, 0.02*this.cd.baseFps, false)) {
+            var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
+            var rtChannelWeight1374: Float = 1.0;
+            var var1517: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var var1524: Float = var1517 + ((((13049661 : UInt) >>> 16) : UInt) - var1517) * rtChannelWeight1374;
             p.r = Std.int((var1524 > 0.0 ? var1524 + 0.5 : (var1524 < 0.0 ? var1524 - 0.5 : 0.0))) / 255.0;
-            var var1539: Float = 16777215 >>> 8 & 255;
-            var var1548: Float = var1539 + ((13049661 >>> 8 & 255) - var1539) * 1.0;
+            var var1539: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var var1548: Float = var1539 + ((((13049661 : UInt) >>> 8 & 255) : UInt) - var1539) * rtChannelWeight1374;
             p.g = Std.int((var1548 > 0.0 ? var1548 + 0.5 : (var1548 < 0.0 ? var1548 - 0.5 : 0.0))) / 255.0;
-            var var1561: Float = 16777215 & 255;
-            var var1568: Float = var1561 + ((13049661 & 255) - var1561) * 1.0;
+            var var1561: Float = (((16777215 : UInt) & 255) : UInt);
+            var var1568: Float = var1561 + ((((13049661 : UInt) & 255) : UInt) - var1561) * rtChannelWeight1374;
             p.b = Std.int((var1568 > 0.0 ? var1568 + 0.5 : (var1568 < 0.0 ? var1568 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
-            var random2: Float = Math.random();
-            p.scaleX = p.scaleY = 1.0 + random2;
+            p.scaleX=p.scaleY=1.0+Math.random();
             p.gy = -(0.02 + Math.random() * 0.06999999999999999);
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.9;
             p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.97;
             p.set_lifeS(0.2 + Math.random() * 0.3);
-            p = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, false, null, null);
-            var var1663: Float = 16777215 >>> 16;
-            var var1670: Float = var1663 + ((13049661 >>> 16) - var1663) * 1.0;
+            p = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
+            var rtChannelWeight1393: Float = 1.0;
+            var var1663: Float = (((16777215 : UInt) >>> 16) : UInt);
+            var var1670: Float = var1663 + ((((13049661 : UInt) >>> 16) : UInt) - var1663) * rtChannelWeight1393;
             p.r = Std.int((var1670 > 0.0 ? var1670 + 0.5 : (var1670 < 0.0 ? var1670 - 0.5 : 0.0))) / 255.0;
-            var var1685: Float = 16777215 >>> 8 & 255;
-            var var1694: Float = var1685 + ((13049661 >>> 8 & 255) - var1685) * 1.0;
+            var var1685: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+            var var1694: Float = var1685 + ((((13049661 : UInt) >>> 8 & 255) : UInt) - var1685) * rtChannelWeight1393;
             p.g = Std.int((var1694 > 0.0 ? var1694 + 0.5 : (var1694 < 0.0 ? var1694 - 0.5 : 0.0))) / 255.0;
-            var var1707: Float = 16777215 & 255;
-            var var1714: Float = var1707 + ((13049661 & 255) - var1707) * 1.0;
+            var var1707: Float = (((16777215 : UInt) & 255) : UInt);
+            var var1714: Float = var1707 + ((((13049661 : UInt) & 255) : UInt) - var1707) * rtChannelWeight1393;
             p.b = Std.int((var1714 > 0.0 ? var1714 + 0.5 : (var1714 < 0.0 ? var1714 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
-            var random3: Float = Math.random();
-            p.scaleX = p.scaleY = 1.0 + random3;
+            p.scaleX=p.scaleY=1.0+Math.random();
             p.gy = -(0.02 + Math.random() * 0.06999999999999999);
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.9;
@@ -6310,62 +1885,25 @@ class Homunculus extends Entity {
         if (this.attachedToHero) {
             var i1: Int = 0;
             for (e in this.ligaments) {
-                var var1780: Float;
-                if (this.spr != null) {
-                    var1780 = this.spr.x;
-                } else {
-                    var cx12: Int;
-                    cx12 = this.cx;
-                    var cx13: Float;
-                    cx13 = this.cx;
-                    var xr2: Float;
-                    xr2 = this.xr;
-                    var1780 = (cx13 + this.xr) * 24.0;
-                }
-                var var1788: Float;
-                if (this.spr != null) {
-                    var1788 = this.spr.y;
-                } else {
-                    var cy3: Int;
-                    cy3 = this.cy;
-                    var cy4: Float;
-                    cy4 = this.cy;
-                    var yr7: Float;
-                    yr7 = this.yr;
-                    var1788 = (cy4 + this.yr) * 24.0;
-                }
-                var hei4: Float;
-                hei4 = this.hei;
-                var var1797: Float;
-                var1797 = var1788 - this.hei * 0.5;
-                var var1798: pr.Level;
-                var1798 = this._level;
-                var game2: pr.Game;
-                game2 = this._level.game;
-                var hero2: en.Hero;
-                hero2 = game2.hero;
-                var headX2: Float;
-                headX2 = game2.hero.get_headX();
-                var var1801: pr.Level;
-                var1801 = this._level;
-                var game3: pr.Game;
-                game3 = this._level.game;
-                var hero3: en.Hero;
-                hero3 = game3.hero;
-                var headY2: Float;
-                headY2 = game3.hero.get_headY();
-                var cd8: tool.Cooldown;
-                cd8 = this.cd;
-                var exists2: Bool;
-                exists2 = this.cd.fastCheck.exists(1166016512);
+                var var1780=this.spr!=null?this.spr.x:(this.cx+this.xr)*24.;var var1788=this.spr!=null?this.spr.y:(this.cy+this.yr)*24.;
+                var hei4: Float = this.hei;
+                var var1797: Float = var1788 - hei4 * 0.5;
+                var var1798: pr.Level = this._level;
+                var game2: pr.Game = var1798.game;
+                var hero2: en.Hero = game2.hero;
+                var headX2: Float = hero2.get_headX();
+                var var1801: pr.Level = this._level;
+                var game3: pr.Game = var1801.game;
+                var hero3: en.Hero = game3.hero;
+                var headY2: Float = hero3.get_headY();
+                var cd8: tool.Cooldown = this.cd;
+                var exists2: Bool = cd8.fastCheck.exists(1166016512);
                 var var1810: Float;
                 if (exists2) {
                     var1810 = 1.0;
                 } else {
-                    var var1811: pr.Level;
-                    var1811 = this._level;
-                    var gameHero2: en.Hero;
-                    gameHero2 = this._level.game.hero;
+                    var var1811: pr.Level = this._level;
+                    var gameHero2: en.Hero = var1811.game.hero;
                     var var1815: Float;
                     if (gameHero2 == null) {
                         var1815 = 99999.0;
@@ -6374,57 +1912,15 @@ class Homunculus extends Entity {
                         if (gameHero2 == null) {
                             var1817 = 99999.0;
                         } else {
-                            var cx14: Int;
-                            cx14 = this.cx;
-                            var cx15: Float;
-                            cx15 = this.cx;
-                            var xr3: Float;
-                            xr3 = this.xr;
-                            var var1822: Float;
-                            var1822 = cx15 + this.xr;
-                            var cx16: Int;
-                            cx16 = gameHero2.cx;
-                            var cx17: Float;
-                            cx17 = gameHero2.cx;
-                            var xr4: Float;
-                            xr4 = gameHero2.xr;
-                            var var1827: Float;
-                            var1827 = var1822 - (cx17 + gameHero2.xr);
-                            var cy5: Int;
-                            cy5 = this.cy;
-                            var cy6: Float;
-                            cy6 = this.cy;
-                            var yr8: Float;
-                            yr8 = this.yr;
-                            var var1831: Float;
-                            var1831 = cy6 + this.yr;
-                            var hei2: Float;
-                            hei2 = this.hei;
-                            var var1833: Float;
-                            var1833 = var1831 - 0.020833333333333332 * this.hei;
-                            var cy7: Int;
-                            cy7 = gameHero2.cy;
-                            var cy8: Float;
-                            cy8 = gameHero2.cy;
-                            var yr9: Float;
-                            yr9 = gameHero2.yr;
-                            var var1837: Float;
-                            var1837 = cy8 + gameHero2.yr;
-                            var hei3: Float;
-                            hei3 = gameHero2.hei;
-                            var var1839: Float;
-                            var1839 = var1837 - 0.020833333333333332 * gameHero2.hei;
-                            var1817 = var1827 * var1827 + (var1833 - var1839) * (var1833 - var1839);
+                            var ratio=0.020833333333333332;var dx=(this.cx+this.xr)-(gameHero2.cx+gameHero2.xr);var dy=this.cy+this.yr-ratio*this.hei-(gameHero2.cy+gameHero2.yr-ratio*gameHero2.hei);var1817=dx*dx+dy*dy;
                         }
                         var1815 = Math.sqrt(var1817);
                     }
-                    var var1847: Float;
-                    var1847 = var1815 / (cast 18);
+                    var var1847: Float = var1815 / (cast 18);
                     var1810 = (var1847 < 0.0 ? 0.0 : (var1847 > 1.0 ? 1.0 : var1847));
                 }
                 e.render(var1780, var1797, headX2, headY2, var1810);
-                var visible4: Bool;
-                visible4 = this.visible;
+                var visible4: Bool = this.visible;
                 e.visible = visible4;
                 for (var122 in (cast e.parts : Array<HSpriteBE>)) {
                     var122.visible = visible4;
@@ -6909,51 +2405,41 @@ class Homunculus extends Entity {
     }
 
     public override function fixedUpdate(): Void {
+        var self=this;
         if (this.cd.fastCheck.exists(1170210816)) {
             this.bdx = this.dir * 0.95;
         }
         if (!this._level.game.hasCinematic()) {
             this.hasGravity = this.victim == null && !this.cd.fastCheck.exists(1170210816) && !this.wallClimbing && !this.cd.fastCheck.exists(1166016512);
         }
-        var a1: Float;
-        var var8: Float;
-        var var16: Float;
         if (this.cd.fastCheck.exists(1166016512)) {
-            var gameHero: en.Hero = this._level.game.hero;
-            if (gameHero == null) {
-                a1 = 0.0;
-            } else {
-                var var168: Float;
-                var168 = gameHero.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5);
-                var8 = gameHero.get_headX();
-                var8 -= (this.cx + this.xr) * 24.0;
-                a1 = Math.atan2(var168, var8);
-            }
+            var gameHero: Entity = this._level.game.hero;
+            var a1:Float=(gameHero==null?0.:Math.atan2(gameHero.get_headY()-4.-((this.cy+this.yr)*24.-this.hei*0.5),gameHero.get_headX()-(this.cx+this.xr)*24.));
             this.dx += Math.cos(a1) * 0.45;
             this.dy += Math.sin(a1) * 0.45;
-            var var178: Float = Math.atan2(this.dy, this.dx);
-            var16 = a1;
+            var target=a1;        var var178: Float = Math.atan2(this.dy, this.dx);
+            var var16=target;
             while (var16 < -3.141592653589793) {
                 var16 += 6.283185307179586;
             }
             while (var16 > 3.141592653589793) {
                 var16 -= 6.283185307179586;
             }
-            var var183: Float = var178;
+            target=var16;        var var183: Float = var178;
             while (var183 < -3.141592653589793) {
                 var183 += 6.283185307179586;
             }
             while (var183 > 3.141592653589793) {
                 var183 -= 6.283185307179586;
             }
-            var var189: Float = var16 - var183;
+            var var189: Float = target - var183;
             while (var189 < -3.141592653589793) {
                 var189 += 6.283185307179586;
             }
             while (var189 > 3.141592653589793) {
                 var189 -= 6.283185307179586;
             }
-            this.frict = ((var189 < 0.0 ? -var189 : var189) >= 0.8 ? 0.5 : 0.8);
+            var angleDelta=var189;        this.frict = ((angleDelta < 0.0 ? -angleDelta : angleDelta) >= 0.8 ? 0.5 : 0.8);
         }
         super.fixedUpdate();
         if (this.forCinematic) {
@@ -6966,82 +2452,14 @@ class Homunculus extends Entity {
             if (this.oldPos == null) {
                 this.oldPos = new tool.CPoint(this.cx, this.cy);
             } else {
-                var oldPos2: tool.CPoint;
-                oldPos2 = this.oldPos;
+                var oldPos2: tool.CPoint = this.oldPos;
                 oldPos2.cx = this.cx;
                 oldPos2.cy = this.cy;
             }
         }
-        var var29: LevelMap;
-        var var35: Bool;
         var var263: Bool;
         if (this.focused != null) {
-            if (this._level != null) {
-                var var26: LevelMap;
-                if (this._level == null) {
-                    var26 = null;
-                } else {
-                    var26 = this._level.map;
-                }
-                if (var26 != null) {
-                    var var214: LevelMap;
-                    if (this._level == null) {
-                        var214 = null;
-                    } else {
-                        var214 = this._level.map;
-                    }
-                    var cx2: Int;
-                    cx2 = this.cx;
-                    var var218: Int;
-                    var218 = this.cy + 1;
-                    var var243: LevelMap;
-                    var var245: Int;
-                    var var246: Int;
-                    if (var214.hasColl(cx2, var218)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        if (this._level == null) {
-                            var29 = null;
-                        } else {
-                            var29 = this._level.map;
-                        }
-                        var8 = var29.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= var8 && this.dy == 0.0) {
-                            var35 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var243 = null;
-                                } else {
-                                    var243 = this._level.map;
-                                }
-                                var245 = this.cx;
-                                var246 = this.cy;
-                                var35 = var245 >= 0 && var245 < var243.wid && var246 >= 0 && var246 < var243.hei && var243.collisions[var245 + var246 * var243.wid] & 512 != 0;
-                            } else {
-                                var35 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var243 = null;
-                            } else {
-                                var243 = this._level.map;
-                            }
-                            var245 = this.cx;
-                            var246 = this.cy;
-                            var35 = var245 >= 0 && var245 < var243.wid && var246 >= 0 && var246 < var243.hei && var243.collisions[var245 + var246 * var243.wid] & 512 != 0;
-                        } else {
-                            var35 = false;
-                        }
-                    }
-                } else {
-                    var35 = false;
-                }
-            } else {
-                var35 = false;
-            }
+            var var35 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var263 = !var35 || this.collisionMode == CollisionMode.Ladder || this.collisionMode == CollisionMode.WallGrab;
         } else {
             var263 = false;
@@ -7052,8 +2470,7 @@ class Homunculus extends Entity {
         var var276: Bool;
         if (this.attachedToHero) {
             if (this._level.game.hero != null) {
-                var gameHero2: en.Hero;
-                gameHero2 = this._level.game.hero;
+                var gameHero2: en.Hero = this._level.game.hero;
                 var276 = !(gameHero2.life > 0 && !gameHero2.destroyed);
             } else {
                 var276 = true;
@@ -7065,73 +2482,21 @@ class Homunculus extends Entity {
             super.destroy();
             return;
         }
-        var var52: Bool;
-        var var369: Int;
-        var yr3: Float;
-        var var483: LevelMap;
         var var603: Bool;
-        var var632: LevelMap;
-        var cx6: Int;
-        var var637: Int;
-        var yr5: Float;
-        var groundYr3: Float;
-        var controller3: tool.Controller.ControllerAccess;
         var var37: LevelMap;
         var var107: Bool;
         if (!this.cd.fastCheck.exists(1166016512)) {
             var var291: Bool;
             if (!this.cd.fastCheck.exists(1166016512)) {
-                var controller2: tool.Controller.ControllerAccess;
-                controller2 = this.controller;
+                var controller2: tool.Controller.ControllerAccess = this.controller;
                 var291 = controller2.manualLock || controller2.parent.isLocked || controller2.parent.exclusiveId != null && controller2.parent.exclusiveId != controller2.id || Sys.time() < controller2.parent.suspendTimer;
             } else {
                 var291 = true;
             }
             var jumpKeyDown: Bool;
             if (!var291 && !this.forCinematic && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(255852544) && !this.cd.fastCheck.exists(801112064)) {
-                var controller4: tool.Controller.ControllerAccess;
-                controller4 = this.controller;
-                if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-                    var parent3: tool.Controller;
-                    parent3 = controller4.parent;
-                    if (!parent3.padIsDown(parent3.get_bindings().padA[0]) && !parent3.padIsDown(parent3.get_bindings().padB[0]) && !parent3.padIsDown(parent3.get_bindings().padC[0])) {
-                        var var343: Int;
-                        var343 = parent3.get_bindings().primary[0];
-                        var var352: Bool;
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var343 >= 0) {
-                            var352 = hxd.Key.isDown(var343);
-                        } else {
-                            var352 = false;
-                        }
-                        if (!var352) {
-                            var var356: Int;
-                            var356 = parent3.get_bindings().secondary[0];
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var356 >= 0) {
-                                var52 = hxd.Key.isDown(var356);
-                            } else {
-                                var52 = false;
-                            }
-                        } else {
-                            var52 = true;
-                        }
-                        if (!var52) {
-                            var369 = parent3.get_bindings().third[0];
-                            var var53: Bool;
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var369 >= 0) {
-                                var53 = hxd.Key.isDown(var369);
-                            } else {
-                                var53 = false;
-                            }
-                            jumpKeyDown = var53;
-                        } else {
-                            jumpKeyDown = true;
-                        }
-                    } else {
-                        jumpKeyDown = true;
-                    }
-                } else {
-                    jumpKeyDown = false;
-                }
+                var controller4: tool.Controller.ControllerAccess = this.controller;
+                jumpKeyDown = controller4.isDown(0);
             } else {
                 jumpKeyDown = false;
             }
@@ -7141,403 +2506,20 @@ class Homunculus extends Entity {
             }
             var var455: Bool;
             if (this.jumpExtra > 0) {
-                if (this._level != null) {
-                    var var393: LevelMap;
-                    if (this._level == null) {
-                        var393 = null;
-                    } else {
-                        var393 = this._level.map;
-                    }
-                    if (var393 != null) {
-                        var var396: LevelMap;
-                        if (this._level == null) {
-                            var396 = null;
-                        } else {
-                            var396 = this._level.map;
-                        }
-                        var cx3: Int;
-                        cx3 = this.cx;
-                        var var401: Int;
-                        var401 = this.cy + 1;
-                        var var435: LevelMap;
-                        var var437: Int;
-                        var var438: Int;
-                        if (var396.hasColl(cx3, var401)) {
-                            yr3 = this.yr;
-                            var var421: LevelMap;
-                            if (this._level == null) {
-                                var421 = null;
-                            } else {
-                                var421 = this._level.map;
-                            }
-                            var16 = var421.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr3 >= var16 && this.dy == 0.0) {
-                                var455 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var435 = null;
-                                    } else {
-                                        var435 = this._level.map;
-                                    }
-                                    var437 = this.cx;
-                                    var438 = this.cy;
-                                    var455 = var437 >= 0 && var437 < var435.wid && var438 >= 0 && var438 < var435.hei && var435.collisions[var437 + var438 * var435.wid] & 512 != 0;
-                                } else {
-                                    var455 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var435 = null;
-                                } else {
-                                    var435 = this._level.map;
-                                }
-                                var437 = this.cx;
-                                var438 = this.cy;
-                                var455 = var437 >= 0 && var437 < var435.wid && var438 >= 0 && var438 < var435.hei && var435.collisions[var437 + var438 * var435.wid] & 512 != 0;
-                            } else {
-                                var455 = false;
-                            }
-                        }
-                    } else {
-                        var455 = false;
-                    }
-                } else {
-                    var455 = false;
-                }
+                var455 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             } else {
                 var455 = false;
             }
             if (var455) {
                 this.jumpExtra = 0;
             }
-            var var54: Float;
             if (this.frameWalkSpd > 0.0) {
-                var accelFactor2: Float;
-                accelFactor2 = this.accelFactor;
-                var var462: Float;
-                var462 = 1.0 - this.accelFactor;
-                this.accelFactor = accelFactor2 + var462 * (this.forCinematic ? 0.15 : 0.6);
-                var dx2: Float;
-                dx2 = this.dx;
-                var var476: Float;
-                var476 = (this.forCinematic ? 0.2 : 0.25) * this.accelFactor * this.dir * this.frameWalkSpd;
-                var var542: Float;
-                if (this.forCinematic) {
-                    var var55: Bool;
-                    if (this._level != null) {
-                        var var480: LevelMap;
-                        if (this._level == null) {
-                            var480 = null;
-                        } else {
-                            var480 = this._level.map;
-                        }
-                        if (var480 != null) {
-                            if (this._level == null) {
-                                var483 = null;
-                            } else {
-                                var483 = this._level.map;
-                            }
-                            var cx4: Int;
-                            cx4 = this.cx;
-                            var var488: Int;
-                            var488 = this.cy + 1;
-                            var var520: LevelMap;
-                            var var522: Int;
-                            var var523: Int;
-                            if (var483.hasColl(cx4, var488)) {
-                                var yr4: Float;
-                                yr4 = this.yr;
-                                var var508: LevelMap;
-                                if (this._level == null) {
-                                    var508 = null;
-                                } else {
-                                    var508 = this._level.map;
-                                }
-                                var groundYr: Float;
-                                groundYr = var508.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                if (yr4 >= groundYr && this.dy == 0.0) {
-                                    var55 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var520 = null;
-                                        } else {
-                                            var520 = this._level.map;
-                                        }
-                                        var522 = this.cx;
-                                        var523 = this.cy;
-                                        var55 = var522 >= 0 && var522 < var520.wid && var523 >= 0 && var523 < var520.hei && var520.collisions[var522 + var523 * var520.wid] & 512 != 0;
-                                    } else {
-                                        var55 = false;
-                                    }
-                                }
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var520 = null;
-                                    } else {
-                                        var520 = this._level.map;
-                                    }
-                                    var522 = this.cx;
-                                    var523 = this.cy;
-                                    var55 = var522 >= 0 && var522 < var520.wid && var523 >= 0 && var523 < var520.hei && var520.collisions[var522 + var523 * var520.wid] & 512 != 0;
-                                } else {
-                                    var55 = false;
-                                }
-                            }
-                        } else {
-                            var55 = false;
-                        }
-                    } else {
-                        var55 = false;
-                    }
-                    if (var55) {
-                        var54 = 0.75 + 0.25 * Math.cos(this.moveCos * 0.4);
-                    } else {
-                        var54 = 1.0;
-                    }
-                    var542 = var54;
-                } else {
-                    if (this._level != null) {
-                        var var545: LevelMap;
-                        if (this._level == null) {
-                            var545 = null;
-                        } else {
-                            var545 = this._level.map;
-                        }
-                        if (var545 != null) {
-                            var var548: LevelMap;
-                            if (this._level == null) {
-                                var548 = null;
-                            } else {
-                                var548 = this._level.map;
-                            }
-                            var cx5: Int;
-                            cx5 = this.cx;
-                            var var553: Int;
-                            var553 = this.cy + 1;
-                            var var583: LevelMap;
-                            var var585: Int;
-                            var var586: Int;
-                            if (var548.hasColl(cx5, var553)) {
-                                var54 = this.yr;
-                                var var572: LevelMap;
-                                if (this._level == null) {
-                                    var572 = null;
-                                } else {
-                                    var572 = this._level.map;
-                                }
-                                var groundYr2: Float;
-                                groundYr2 = var572.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                if (var54 >= groundYr2 && this.dy == 0.0) {
-                                    var603 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var583 = null;
-                                        } else {
-                                            var583 = this._level.map;
-                                        }
-                                        var585 = this.cx;
-                                        var586 = this.cy;
-                                        var603 = var585 >= 0 && var585 < var583.wid && var586 >= 0 && var586 < var583.hei && var583.collisions[var585 + var586 * var583.wid] & 512 != 0;
-                                    } else {
-                                        var603 = false;
-                                    }
-                                }
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var583 = null;
-                                    } else {
-                                        var583 = this._level.map;
-                                    }
-                                    var585 = this.cx;
-                                    var586 = this.cy;
-                                    var603 = var585 >= 0 && var585 < var583.wid && var586 >= 0 && var586 < var583.hei && var583.collisions[var585 + var586 * var583.wid] & 512 != 0;
-                                } else {
-                                    var603 = false;
-                                }
-                            }
-                        } else {
-                            var603 = false;
-                        }
-                    } else {
-                        var603 = false;
-                    }
-                    if (var603) {
-                        var54 = 0.9 + 0.1 * Math.cos(this.moveCos * 0.4);
-                    } else {
-                        var54 = 1.0;
-                    }
-                    var542 = var54;
-                }
-                this.dx = dx2 + var476 * var542;
+                this.accelFactor+=(1.-this.accelFactor)*(this.forCinematic?0.15:0.6);
+                this.dx+=(this.forCinematic ? 0.2 : 0.25) * this.accelFactor * this.dir * this.frameWalkSpd*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.));
             }
             if (this.frameClimbSpeed != 0.0) {
-                var accelFactor3: Float;
-                accelFactor3 = this.accelFactor;
-                var var614: Float;
-                var614 = 1.0 - this.accelFactor;
-                this.accelFactor = accelFactor3 + var614 * (this.forCinematic ? 0.15 : 0.6);
-                var dy2: Float;
-                dy2 = this.dy;
-                var var625: Float;
-                var625 = (this.forCinematic ? 0.2 : 0.25) * this.accelFactor * this.frameClimbSpeed;
-                var var696: Float;
-                if (this.forCinematic) {
-                    var var691: Bool;
-                    if (this._level != null) {
-                        var var629: LevelMap;
-                        if (this._level == null) {
-                            var629 = null;
-                        } else {
-                            var629 = this._level.map;
-                        }
-                        if (var629 != null) {
-                            if (this._level == null) {
-                                var632 = null;
-                            } else {
-                                var632 = this._level.map;
-                            }
-                            cx6 = this.cx;
-                            var637 = this.cy + 1;
-                            var var671: LevelMap;
-                            var var673: Int;
-                            var var674: Int;
-                            if (var632.hasColl(cx6, var637)) {
-                                yr5 = this.yr;
-                                var var657: LevelMap;
-                                if (this._level == null) {
-                                    var657 = null;
-                                } else {
-                                    var657 = this._level.map;
-                                }
-                                var54 = var657.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                if (yr5 >= var54 && this.dy == 0.0) {
-                                    var691 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var671 = null;
-                                        } else {
-                                            var671 = this._level.map;
-                                        }
-                                        var673 = this.cx;
-                                        var674 = this.cy;
-                                        var691 = var673 >= 0 && var673 < var671.wid && var674 >= 0 && var674 < var671.hei && var671.collisions[var673 + var674 * var671.wid] & 512 != 0;
-                                    } else {
-                                        var691 = false;
-                                    }
-                                }
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var671 = null;
-                                    } else {
-                                        var671 = this._level.map;
-                                    }
-                                    var673 = this.cx;
-                                    var674 = this.cy;
-                                    var691 = var673 >= 0 && var673 < var671.wid && var674 >= 0 && var674 < var671.hei && var671.collisions[var673 + var674 * var671.wid] & 512 != 0;
-                                } else {
-                                    var691 = false;
-                                }
-                            }
-                        } else {
-                            var691 = false;
-                        }
-                    } else {
-                        var691 = false;
-                    }
-                    var var695: Float;
-                    if (var691) {
-                        var695 = 0.75 + 0.25 * Math.cos(this.moveCos * 0.4);
-                    } else {
-                        var695 = 1.0;
-                    }
-                    var696 = var695;
-                } else {
-                    var var761: Bool;
-                    if (this._level != null) {
-                        var var699: LevelMap;
-                        if (this._level == null) {
-                            var699 = null;
-                        } else {
-                            var699 = this._level.map;
-                        }
-                        if (var699 != null) {
-                            var var702: LevelMap;
-                            if (this._level == null) {
-                                var702 = null;
-                            } else {
-                                var702 = this._level.map;
-                            }
-                            var cx7: Int;
-                            cx7 = this.cx;
-                            var var707: Int;
-                            var707 = this.cy + 1;
-                            var var741: LevelMap;
-                            var var743: Int;
-                            var var744: Int;
-                            if (var702.hasColl(cx7, var707)) {
-                                var yr6: Float;
-                                yr6 = this.yr;
-                                var var727: LevelMap;
-                                if (this._level == null) {
-                                    var727 = null;
-                                } else {
-                                    var727 = this._level.map;
-                                }
-                                groundYr3 = var727.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                if (yr6 >= groundYr3 && this.dy == 0.0) {
-                                    var761 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var741 = null;
-                                        } else {
-                                            var741 = this._level.map;
-                                        }
-                                        var743 = this.cx;
-                                        var744 = this.cy;
-                                        var761 = var743 >= 0 && var743 < var741.wid && var744 >= 0 && var744 < var741.hei && var741.collisions[var743 + var744 * var741.wid] & 512 != 0;
-                                    } else {
-                                        var761 = false;
-                                    }
-                                }
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var741 = null;
-                                    } else {
-                                        var741 = this._level.map;
-                                    }
-                                    var743 = this.cx;
-                                    var744 = this.cy;
-                                    var761 = var743 >= 0 && var743 < var741.wid && var744 >= 0 && var744 < var741.hei && var741.collisions[var743 + var744 * var741.wid] & 512 != 0;
-                                } else {
-                                    var761 = false;
-                                }
-                            }
-                        } else {
-                            var761 = false;
-                        }
-                    } else {
-                        var761 = false;
-                    }
-                    var var767: Float;
-                    if (var761) {
-                        var767 = 0.9 + 0.1 * Math.cos(this.moveCos * 0.4);
-                    } else {
-                        var767 = 1.0;
-                    }
-                    var696 = var767;
-                }
-                this.dy = dy2 + var625 * var696;
+                this.accelFactor+=(1.-this.accelFactor)*(this.forCinematic?0.15:0.6);
+                this.dy+=(this.forCinematic ? 0.2 : 0.25) * this.accelFactor * this.frameClimbSpeed*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.));
             }
             this.moveCos += 1.0;
             if (this.wallClimbing && super.distToGroundCase() <= 1.5 && this.dy > 0.0) {
@@ -7546,37 +2528,21 @@ class Homunculus extends Entity {
             }
             var var806: Bool;
             if (this.wallClimbing) {
-                var var781: LevelMap;
-                if (this._level == null) {
-                    var781 = null;
-                } else {
-                    var781 = this._level.map;
-                }
-                var var785: Int;
-                var785 = this.cx + this.dir;
-                var var788: Int;
-                var788 = this.cy + 1;
-                var806 = !(var781.hasColl(var785, var788));
+                var var781: LevelMap = (this._level == null ? null : this._level.map);
+                var var785: Int = this.cx + this.dir;
+                var806 = !(var781.hasColl(var785, ((this.cy + 1) : Int)));
             } else {
                 var806 = false;
             }
             var var825: Bool;
             if (var806) {
-                var var808: LevelMap;
-                if (this._level == null) {
-                    var808 = null;
-                } else {
-                    var808 = this._level.map;
-                }
-                var var815: Int;
-                var815 = this.cx + this.cy * var808.wid;
+                var var808: LevelMap = (this._level == null ? null : this._level.map);
+                var spotK11: Int = 0;            var var815: Int = this.cx + this.cy * var808.wid;
                 var var66: Bool;
                 if (var815 >= var808.fastSpots.length) {
                     var66 = false;
                 } else {
-                    var var67: SpotFlags;
-                    var67 = var808.fastSpots[var815];
-                    var spotK11: Int = 0;
+                    var var67: SpotFlags = var808.fastSpots[var815];
                     if (var67 != null && (spotK11 > 31 ? var67.high : var67.low) & 1 << spotK11 != 0) { var66 = true; } else { var66 = false; }
                 }
                 var825 = !var66;
@@ -7589,37 +2555,22 @@ class Homunculus extends Entity {
             }
             var var853: Bool;
             if (this.wallClimbing) {
-                var var830: LevelMap;
-                if (this._level == null) {
-                    var830 = null;
-                } else {
-                    var830 = this._level.map;
-                }
-                var var834: Int;
-                var834 = this.cx + this.dir;
-                var cy2: Int;
-                cy2 = this.cy;
+                var var830: LevelMap = (this._level == null ? null : this._level.map);
+                var var834: Int = this.cx + this.dir;
+                var cy2: Int = this.cy;
                 var853 = !(var830.hasColl(var834, cy2));
             } else {
                 var853 = false;
             }
             var var876: Bool;
             if (var853) {
-                var var855: LevelMap;
-                if (this._level == null) {
-                    var855 = null;
-                } else {
-                    var855 = this._level.map;
-                }
-                var var862: Int;
-                var862 = this.cx + this.cy * var855.wid;
+                var var855: LevelMap = (this._level == null ? null : this._level.map);
+                var spotK12: Int = 0;            var var862: Int = this.cx + this.cy * var855.wid;
                 var var70: Bool;
                 if (var862 >= var855.fastSpots.length) {
                     var70 = false;
                 } else {
-                    var var867: SpotFlags;
-                    var867 = var855.fastSpots[var862];
-                    var spotK12: Int = 0;
+                    var var867: SpotFlags = var855.fastSpots[var862];
                     if (var867 != null && (spotK12 > 31 ? var867.high : var867.low) & 1 << spotK12 != 0) { var70 = true; } else { var70 = false; }
                 }
                 var876 = !var70;
@@ -7629,54 +2580,31 @@ class Homunculus extends Entity {
             if (var876) {
                 this.stopClimbing();
             }
-            var var879: LevelMap;
-            if (this._level == null) {
-                var879 = null;
-            } else {
-                var879 = this._level.map;
-            }
-            var var886: Int = this.cx + this.cy * var879.wid;
+            var var879: LevelMap = (this._level == null ? null : this._level.map);
+            var spotK13: Int = 0;        var var886: Int = this.cx + this.cy * var879.wid;
             var var889: Bool;
             if (var886 >= var879.fastSpots.length) {
                 var889 = false;
             } else {
-                var var892: SpotFlags;
-                var892 = var879.fastSpots[var886];
-                var spotK13: Int = 0;
+                var var892: SpotFlags = var879.fastSpots[var886];
                 if (var892 != null && (spotK13 > 31 ? var892.high : var892.low) & 1 << spotK13 != 0) { var889 = true; } else { var889 = false; }
             }
             var var73: Bool;
-            if (var889 && this.wallClimbing || this.ignoreGround != null) {
-                var73 = false;
-            } else {
-                var var903: LevelMap;
-                if (this._level == null) {
-                    var903 = null;
-                } else {
-                    var903 = this._level.map;
-                }
-                var cx8: Int;
-                cx8 = this.cx;
-                var var908: Int;
-                var908 = this.cy - 1;
-                var73 = var903.hasColl(cx8, var908);
-            }
+            if((!var889||!this.wallClimbing)&&this.ignoreGround==null){
+                var var903: LevelMap = (this._level == null ? null : this._level.map);
+                var cx8: Int = this.cx;
+                var73 = var903.hasColl(cx8, ((this.cy - 1) : Int));
+            }else var73=false;
             var var75: Bool;
             if (var73) {
-                var var926: LevelMap;
-                if (this._level == null) {
-                    var926 = null;
-                } else {
-                    var926 = this._level.map;
-                }
-                var cx9: Int;
-                cx9 = this.cx;
-                var var931: Int;
-                var931 = this.cy - 1;
+                var var926: LevelMap = (this._level == null ? null : this._level.map);
+                var cx9: Int = this.cx;
+                var var931: Int = this.cy - 1;
                 if (cx9 >= 0 && cx9 < var926.wid && var931 >= 0 && var931 < var926.hei) {
                     if (var926.collisions[cx9 + var931 * var926.wid] & 8 != 0) {
                         if (var926.hasColl(cx9, var931 + 1)) {
-                            var75 = cx9 >= 0 && cx9 < var926.wid && var931 - 1 >= 0 && var931 - 1 < var926.hei && var926.collisions[cx9 + (var931 - 1) * var926.wid] & 512 != 0;
+                            var rpAbove = var931 - 1;
+                            var75 = cx9 >= 0 && cx9 < var926.wid && rpAbove >= 0 && rpAbove < var926.hei && var926.collisions[cx9 + rpAbove * var926.wid] & 512 != 0;
                         } else {
                             var75 = true;
                         }
@@ -7694,305 +2622,32 @@ class Homunculus extends Entity {
                 super.cancelVelocities();
                 this.yr = 0.3;
                 super.bump(0.0, -0.52, null);
-                var cd2: tool.Cooldown;
-                cd2 = this.cd;
+                var cd2: tool.Cooldown = this.cd;
                 cd2._setF(538968064, 0.2 * this.cd.baseFps, false);
             }
             var var1460: Bool;
             if (this.wallClimbing) {
-                var controller5: tool.Controller.ControllerAccess;
-                controller5 = this.controller;
-                var var1017: Int;
-                var1017 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks: Array<Int>;
-                movementSticks = controller5.getMovementSticks(null);
-                var leftDeadZone2: Null<Float>;
-                leftDeadZone2 = controller5.leftDeadZone;
-                var var1034: Float;
-                if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-                    var parent4: tool.Controller;
-                    parent4 = controller5.parent;
-                    var var1038: Int;
-                    var1038 = parent4.get_bindings().primary[11];
-                    var var1048: Bool;
-                    if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1038 >= 0) {
-                        var1048 = hxd.Key.isDown(var1038);
-                    } else {
-                        var1048 = false;
-                    }
-                    var var86: Bool;
-                    if (!var1048) {
-                        var var1052: Int;
-                        var1052 = parent4.get_bindings().secondary[11];
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1052 >= 0) {
-                            var86 = hxd.Key.isDown(var1052);
-                        } else {
-                            var86 = false;
-                        }
-                    } else {
-                        var86 = true;
-                    }
-                    var var87: Bool;
-                    if (!var86) {
-                        var var1065: Int;
-                        var1065 = parent4.get_bindings().third[11];
-                        if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var1065 >= 0) {
-                            var87 = hxd.Key.isDown(var1065);
-                        } else {
-                            var87 = false;
-                        }
-                    } else {
-                        var87 = true;
-                    }
-                    if (!(!var87 && !parent4.padIsDown(parent4.get_bindings().padA[11]) && !parent4.padIsDown(parent4.get_bindings().padB[11])) || parent4.padIsDown(parent4.get_bindings().padC[11])) {
-                        var1034 = -1.0 * var1017;
-                    } else {
-                        var parent2: tool.Controller;
-                        parent2 = controller5.parent;
-                        var var1105: Int;
-                        var1105 = parent2.get_bindings().primary[13];
-                        var var1115: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1105 >= 0) {
-                            var1115 = hxd.Key.isDown(var1105);
-                        } else {
-                            var1115 = false;
-                        }
-                        var var88: Bool;
-                        if (!var1115) {
-                            var var1119: Int;
-                            var1119 = parent2.get_bindings().secondary[13];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1119 >= 0) {
-                                var88 = hxd.Key.isDown(var1119);
-                            } else {
-                                var88 = false;
-                            }
-                        } else {
-                            var88 = true;
-                        }
-                        var var90: Bool;
-                        if (!var88) {
-                            var var1131: Int;
-                            var1131 = parent2.get_bindings().third[13];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1131 >= 0) {
-                                var90 = hxd.Key.isDown(var1131);
-                            } else {
-                                var90 = false;
-                            }
-                        } else {
-                            var90 = true;
-                        }
-                        if (!(!var90 && !parent2.padIsDown(parent2.get_bindings().padA[13]) && !parent2.padIsDown(parent2.get_bindings().padB[13])) || parent2.padIsDown(parent2.get_bindings().padC[13])) {
-                            var1034 = 1.0 * var1017;
-                        } else {
-                            if (controller5.parent.gc == null) {
-                                var1034 = 0.0;
-                            } else {
-                                var var1169: Float;
-                                var1169 = 0.0;
-                                for (var1173 in movementSticks) {
-                                    var parent5: tool.Controller;
-                                    parent5 = controller5.parent;
-                                    var parentGc: GamePad;
-                                    parentGc = controller5.parent.gc;
-                                    var var1180: Float;
-                                    if (leftDeadZone2 == null) {
-                                        var1180 = -1.0;
-                                    } else {
-                                        var var1181: Float;
-                                        var1181 = cast(leftDeadZone2, Float);
-                                        var1180 = (var1181 < 0.0 ? 0.0 : (var1181 > 1.0 ? 1.0 : var1181));
-                                    }
-                                    var var1202: Float;
-                                    if (parentGc.device != null) {
-                                        var var1186: Int;
-                                        var1186 = GamePad.MAPPING[var1173];
-                                        var var1195: Float;
-                                        if (var1186 > -1 && var1186 < parentGc.device.values.length) {
-                                            var device2: hxd.Pad;
-                                            device2 = parentGc.device;
-                                            var1195 = parentGc.device.values[var1186];
-                                        } else {
-                                            var1195 = 0.0;
-                                        }
-                                        var var1200: Float;
-                                        if (var1180 < 0.0) {
-                                            var1200 = parentGc.deadZone;
-                                        } else {
-                                            var1200 = var1180;
-                                        }
-                                        var1202 = (-var1200 < var1195 && var1195 < var1200 ? 0.0 : var1195);
-                                    } else {
-                                        var1202 = 0.0;
-                                    }
-                                    var1169 += var1202;
-                                }
-                                var1034 = var1169 * var1017;
-                            }
-                        }
-                    }
-                } else {
-                    var1034 = 0.0;
-                }
+                var controller5: tool.Controller.ControllerAccess = this.controller;
+                var var1017: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks: Array<Int> = controller5.getMovementSticks(null);
+                var var1034: Float = ({var neg=11;var pos=13;var zone=controller5.leftDeadZone;if(controller5.isInputLocked()){0.;}else if(controller5.parent.isHeld(neg)){-1.*var1017;}else if(controller5.parent.isHeld(pos)){1.*var1017;}else if(controller5.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks)total+=controller5.parent.gc.stickValue(stick,zone);total*var1017;}});
                 var var1231: Bool;
                 if (var1034 < 0.0) {
-                    var var1209: LevelMap;
-                    if (this._level == null) {
-                        var1209 = null;
-                    } else {
-                        var1209 = this._level.map;
-                    }
-                    var var1213: Int;
-                    var1213 = this.cx - 1;
-                    var cy3: Int;
-                    cy3 = this.cy;
+                    var var1209: LevelMap = (this._level == null ? null : this._level.map);
+                    var var1213: Int = this.cx - 1;
+                    var cy3: Int = this.cy;
                     var1231 = var1213 >= 0 && var1213 < var1209.wid && cy3 >= 0 && cy3 < var1209.hei && var1209.collisions[var1213 + cy3 * var1209.wid] & 64 != 0;
                 } else {
                     var1231 = false;
                 }
                 if (!var1231) {
-                    controller3 = this.controller;
-                    var var1236: Int;
-                    var1236 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                    var movementSticks2: Array<Int>;
-                    movementSticks2 = controller3.getMovementSticks(null);
-                    var leftDeadZone3: Null<Float>;
-                    leftDeadZone3 = controller3.leftDeadZone;
-                    var var1253: Float;
-                    if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                        var parent6: tool.Controller;
-                        parent6 = controller3.parent;
-                        var var1257: Int;
-                        var1257 = parent6.get_bindings().primary[11];
-                        var var1267: Bool;
-                        if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var1257 >= 0) {
-                            var1267 = hxd.Key.isDown(var1257);
-                        } else {
-                            var1267 = false;
-                        }
-                        var var1281: Bool;
-                        if (!var1267) {
-                            var var1271: Int;
-                            var1271 = parent6.get_bindings().secondary[11];
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var1271 >= 0) {
-                                var1281 = hxd.Key.isDown(var1271);
-                            } else {
-                                var1281 = false;
-                            }
-                        } else {
-                            var1281 = true;
-                        }
-                        var var1295: Bool;
-                        if (!var1281) {
-                            var var1285: Int;
-                            var1285 = parent6.get_bindings().third[11];
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var1285 >= 0) {
-                                var1295 = hxd.Key.isDown(var1285);
-                            } else {
-                                var1295 = false;
-                            }
-                        } else {
-                            var1295 = true;
-                        }
-                        if (!(!var1295 && !parent6.padIsDown(parent6.get_bindings().padA[11]) && !parent6.padIsDown(parent6.get_bindings().padB[11])) || parent6.padIsDown(parent6.get_bindings().padC[11])) {
-                            var1253 = -1.0 * var1236;
-                        } else {
-                            var parent7: tool.Controller;
-                            parent7 = controller3.parent;
-                            var var1327: Int;
-                            var1327 = parent7.get_bindings().primary[13];
-                            var var1337: Bool;
-                            if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1327 >= 0) {
-                                var1337 = hxd.Key.isDown(var1327);
-                            } else {
-                                var1337 = false;
-                            }
-                            var var1350: Bool;
-                            if (!var1337) {
-                                var var1341: Int;
-                                var1341 = parent7.get_bindings().secondary[13];
-                                if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1341 >= 0) {
-                                    var1350 = hxd.Key.isDown(var1341);
-                                } else {
-                                    var1350 = false;
-                                }
-                            } else {
-                                var1350 = true;
-                            }
-                            var var101: Bool;
-                            if (!var1350) {
-                                var var1354: Int;
-                                var1354 = parent7.get_bindings().third[13];
-                                if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1354 >= 0) {
-                                    var101 = hxd.Key.isDown(var1354);
-                                } else {
-                                    var101 = false;
-                                }
-                            } else {
-                                var101 = true;
-                            }
-                            if (!(!var101 && !parent7.padIsDown(parent7.get_bindings().padA[13]) && !parent7.padIsDown(parent7.get_bindings().padB[13])) || parent7.padIsDown(parent7.get_bindings().padC[13])) {
-                                var1253 = 1.0 * var1236;
-                            } else {
-                                if (controller3.parent.gc == null) {
-                                    var1253 = 0.0;
-                                } else {
-                                    var var1394: Float;
-                                    var1394 = 0.0;
-                                    for (var1398 in movementSticks2) {
-                                        var parent8: tool.Controller;
-                                        parent8 = controller3.parent;
-                                        var parentGc2: GamePad;
-                                        parentGc2 = controller3.parent.gc;
-                                        var var1405: Float;
-                                        if (leftDeadZone3 == null) {
-                                            var1405 = -1.0;
-                                        } else {
-                                            var var1406: Float;
-                                            var1406 = cast(leftDeadZone3, Float);
-                                            var1405 = (var1406 < 0.0 ? 0.0 : (var1406 > 1.0 ? 1.0 : var1406));
-                                        }
-                                        var var1430: Float;
-                                        if (parentGc2.device != null) {
-                                            var var1413: Int;
-                                            var1413 = GamePad.MAPPING[var1398];
-                                            var var1423: Float;
-                                            if (var1413 > -1 && var1413 < parentGc2.device.values.length) {
-                                                var device3: hxd.Pad;
-                                                device3 = parentGc2.device;
-                                                var1423 = parentGc2.device.values[var1413];
-                                            } else {
-                                                var1423 = 0.0;
-                                            }
-                                            var var1428: Float;
-                                            if (var1405 < 0.0) {
-                                                var1428 = parentGc2.deadZone;
-                                            } else {
-                                                var1428 = var1405;
-                                            }
-                                            var1430 = (-var1428 < var1423 && var1423 < var1428 ? 0.0 : var1423);
-                                        } else {
-                                            var1430 = 0.0;
-                                        }
-                                        var1394 += var1430;
-                                    }
-                                    var1253 = var1394 * var1236;
-                                }
-                            }
-                        }
-                    } else {
-                        var1253 = 0.0;
-                    }
-                    if (var1253 > 0.0) {
-                        var var1437: LevelMap;
-                        if (this._level == null) {
-                            var1437 = null;
-                        } else {
-                            var1437 = this._level.map;
-                        }
-                        var var1441: Int;
-                        var1441 = this.cx + 1;
-                        var cy4: Int;
-                        cy4 = this.cy;
+                    var controller3 = this.controller;
+                    var var1236: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                    var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
+                    if (((({var neg=11;var pos=13;var zone=controller3.leftDeadZone;if(controller3.isInputLocked()){0.;}else if(controller3.parent.isHeld(neg)){-1.*var1236;}else if(controller3.parent.isHeld(pos)){1.*var1236;}else if(controller3.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks2)total+=controller3.parent.gc.stickValue(stick,zone);total*var1236;}})) : Float) > 0.0) {
+                        var var1437: LevelMap = (this._level == null ? null : this._level.map);
+                        var var1441: Int = this.cx + 1;
+                        var cy4: Int = this.cy;
                         var1460 = var1441 >= 0 && var1441 < var1437.wid && cy4 >= 0 && cy4 < var1437.hei && var1437.collisions[var1441 + cy4 * var1437.wid] & 64 != 0;
                     } else {
                         var1460 = false;
@@ -8009,42 +2664,22 @@ class Homunculus extends Entity {
                 this.xr = (this.dir == 1 ? 0.1 : 0.9);
                 this.yr = 1.0;
             }
-            var var1472: LevelMap;
-            if (this._level == null) {
-                var1472 = null;
-            } else {
-                var1472 = this._level.map;
-            }
+            var var1472: LevelMap = (this._level == null ? null : this._level.map);
             var cx10: Int = this.cx;
             var var1477: Int = this.cy - 1;
             var var1520: Bool;
             if (var1472.hasColl(cx10, var1477)) {
-                if (this._level == null) {
-                    var37 = null;
-                } else {
-                    var37 = this._level.map;
-                }
-                var var1499: Int;
-                var1499 = this.cx + this.dir;
-                var var1502: Int;
-                var1502 = this.cy - 1;
-                var1520 = !(var37.hasColl(var1499, var1502));
+                var37 = (this._level == null ? null : this._level.map);
+                var var1499: Int = this.cx + this.dir;
+                var1520 = !(var37.hasColl(var1499, ((this.cy - 1) : Int)));
             } else {
                 var1520 = false;
             }
             var var1548: Bool;
             if (var1520) {
-                var var1522: LevelMap;
-                if (this._level == null) {
-                    var1522 = null;
-                } else {
-                    var1522 = this._level.map;
-                }
-                var var1528: Int;
-                var1528 = this.cx + this.dir * 2;
-                var var1531: Int;
-                var1531 = this.cy - 1;
-                var1548 = var1522.hasColl(var1528, var1531);
+                var var1522: LevelMap = (this._level == null ? null : this._level.map);
+                var var1528: Int = this.cx + this.dir * 2;
+                var1548 = var1522.hasColl(var1528, ((this.cy - 1) : Int));
             } else {
                 var1548 = false;
             }
@@ -8056,77 +2691,45 @@ class Homunculus extends Entity {
             }
             var var1655: Bool;
             if (this.wallClimbing) {
-                var var1571: LevelMap;
-                if (this._level == null) {
-                    var1571 = null;
-                } else {
-                    var1571 = this._level.map;
-                }
-                var var1578: Int;
-                var1578 = this.cx + this.cy * var1571.wid;
+                var var1571: LevelMap = (this._level == null ? null : this._level.map);
+                var spotK14: Int = 15;            var var1578: Int = this.cx + this.cy * var1571.wid;
                 var var1581: Bool;
                 if (var1578 >= var1571.fastSpots.length) {
                     var1581 = false;
                 } else {
-                    var var1584: SpotFlags;
-                    var1584 = var1571.fastSpots[var1578];
-                    var spotK14: Int = 15;
+                    var var1584: SpotFlags = var1571.fastSpots[var1578];
                     if (var1584 != null && (spotK14 > 31 ? var1584.high : var1584.low) & 1 << spotK14 != 0) { var1581 = true; } else { var1581 = false; }
                 }
                 var var1607: Bool;
                 if (var1581) {
-                    var var105: LevelMap;
-                    if (this._level == null) {
-                        var105 = null;
-                    } else {
-                        var105 = this._level.map;
-                    }
-                    var var1604: Int;
-                    var1604 = this.cx + this.dir + (this.cy - 1) * var105.wid;
+                    var var105: LevelMap = (this._level == null ? null : this._level.map);
+                    var spotK15: Int = 7;                var var1604: Int = this.cx + this.dir + (this.cy - 1) * var105.wid;
                     if (var1604 >= var105.fastSpots.length) {
                         var1607 = false;
                     } else {
-                        var var1610: SpotFlags;
-                        var1610 = var105.fastSpots[var1604];
-                        var spotK15: Int = 7;
+                        var var1610: SpotFlags = var105.fastSpots[var1604];
                         if (var1610 != null && (spotK15 > 31 ? var1610.high : var1610.low) & 1 << spotK15 != 0) { var1607 = true; } else { var1607 = false; }
                     }
                 } else {
                     var1607 = false;
                 }
                 if (!var1607) {
-                    var var1620: LevelMap;
-                    if (this._level == null) {
-                        var1620 = null;
-                    } else {
-                        var1620 = this._level.map;
-                    }
-                    var var1627: Int;
-                    var1627 = this.cx + this.cy * var1620.wid;
+                    var var1620: LevelMap = (this._level == null ? null : this._level.map);
+                    var spotK16: Int = 14;                var var1627: Int = this.cx + this.cy * var1620.wid;
                     if (var1627 >= var1620.fastSpots.length) {
                         var107 = false;
                     } else {
-                        var var1632: SpotFlags;
-                        var1632 = var1620.fastSpots[var1627];
-                        var spotK16: Int = 14;
+                        var var1632: SpotFlags = var1620.fastSpots[var1627];
                         if (var1632 != null && (spotK16 > 31 ? var1632.high : var1632.low) & 1 << spotK16 != 0) { var107 = true; } else { var107 = false; }
                     }
                     if (var107) {
-                        var var106: LevelMap;
-                        if (this._level == null) {
-                            var106 = null;
-                        } else {
-                            var106 = this._level.map;
-                        }
-                        var var1652: Int;
-                        var1652 = this.cx + this.dir + (this.cy - 1) * var106.wid;
+                        var var106: LevelMap = (this._level == null ? null : this._level.map);
+                        var spotK17: Int = 8;                    var var1652: Int = this.cx + this.dir + (this.cy - 1) * var106.wid;
                         if (var1652 >= var106.fastSpots.length) {
                             var1655 = false;
                         } else {
-                            var var1658: SpotFlags;
-                            var1658 = var106.fastSpots[var1652];
+                            var var1658: SpotFlags = var106.fastSpots[var1652];
                             var var1667: Bool;
-                            var spotK17: Int = 8;
                             if (var1658 != null && (spotK17 > 31 ? var1658.high : var1658.low) & 1 << spotK17 != 0) { var1667 = true; } else { var1667 = false; }
                             var1655 = var1667;
                         }
@@ -8146,160 +2749,22 @@ class Homunculus extends Entity {
                 this.xr = (this.dir == 1 ? 1.0 : 0.0);
                 this.yr = 1.0;
                 super.bump(0.05 * this.dir, -0.2, null);
-                var cd3: tool.Cooldown;
-                cd3 = this.cd;
+                var cd3: tool.Cooldown = this.cd;
                 cd3._setF(538968064, 0.1 * this.cd.baseFps, false);
             }
             if (!this.cd.fastCheck.exists(-1495269376) && this.dy > 0.0) {
-                var controller6: tool.Controller.ControllerAccess;
-                controller6 = this.controller;
-                var var1723: Int;
-                var1723 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks3: Array<Int>;
-                movementSticks3 = controller6.getMovementSticks(null);
-                var leftDeadZone4: Null<Float>;
-                leftDeadZone4 = controller6.leftDeadZone;
-                var var1741: Float;
-                if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
-                    var parent9: tool.Controller;
-                    parent9 = controller6.parent;
-                    var var1746: Int;
-                    var1746 = parent9.get_bindings().primary[11];
-                    var var1756: Bool;
-                    if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1746 >= 0) {
-                        var1756 = hxd.Key.isDown(var1746);
-                    } else {
-                        var1756 = false;
-                    }
-                    var var1770: Bool;
-                    if (!var1756) {
-                        var var1760: Int;
-                        var1760 = parent9.get_bindings().secondary[11];
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1760 >= 0) {
-                            var1770 = hxd.Key.isDown(var1760);
-                        } else {
-                            var1770 = false;
-                        }
-                    } else {
-                        var1770 = true;
-                    }
-                    var var1784: Bool;
-                    if (!var1770) {
-                        var var1774: Int;
-                        var1774 = parent9.get_bindings().third[11];
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1774 >= 0) {
-                            var1784 = hxd.Key.isDown(var1774);
-                        } else {
-                            var1784 = false;
-                        }
-                    } else {
-                        var1784 = true;
-                    }
-                    if (!(!var1784 && !parent9.padIsDown(parent9.get_bindings().padA[11]) && !parent9.padIsDown(parent9.get_bindings().padB[11])) || parent9.padIsDown(parent9.get_bindings().padC[11])) {
-                        var1741 = -1.0 * var1723;
-                    } else {
-                        var parent10: tool.Controller;
-                        parent10 = controller6.parent;
-                        var var1816: Int;
-                        var1816 = parent10.get_bindings().primary[13];
-                        var var1826: Bool;
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1816 >= 0) {
-                            var1826 = hxd.Key.isDown(var1816);
-                        } else {
-                            var1826 = false;
-                        }
-                        var var1840: Bool;
-                        if (!var1826) {
-                            var var1830: Int;
-                            var1830 = parent10.get_bindings().secondary[13];
-                            if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1830 >= 0) {
-                                var1840 = hxd.Key.isDown(var1830);
-                            } else {
-                                var1840 = false;
-                            }
-                        } else {
-                            var1840 = true;
-                        }
-                        var var109: Bool;
-                        if (!var1840) {
-                            var var1844: Int;
-                            var1844 = parent10.get_bindings().third[13];
-                            if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1844 >= 0) {
-                                var109 = hxd.Key.isDown(var1844);
-                            } else {
-                                var109 = false;
-                            }
-                        } else {
-                            var109 = true;
-                        }
-                        if (!(!var109 && !parent10.padIsDown(parent10.get_bindings().padA[13]) && !parent10.padIsDown(parent10.get_bindings().padB[13])) || parent10.padIsDown(parent10.get_bindings().padC[13])) {
-                            var1741 = 1.0 * var1723;
-                        } else {
-                            if (controller6.parent.gc == null) {
-                                var1741 = 0.0;
-                            } else {
-                                var var1884: Float;
-                                var1884 = 0.0;
-                                for (var1888 in movementSticks3) {
-                                    var parent11: tool.Controller;
-                                    parent11 = controller6.parent;
-                                    var parentGc3: GamePad;
-                                    parentGc3 = controller6.parent.gc;
-                                    var var1895: Float;
-                                    if (leftDeadZone4 == null) {
-                                        var1895 = -1.0;
-                                    } else {
-                                        var var1896: Float;
-                                        var1896 = cast(leftDeadZone4, Float);
-                                        var1895 = (var1896 < 0.0 ? 0.0 : (var1896 > 1.0 ? 1.0 : var1896));
-                                    }
-                                    var var1923: Float;
-                                    if (parentGc3.device != null) {
-                                        var var1904: Int;
-                                        var1904 = GamePad.MAPPING[var1888];
-                                        var var1915: Float;
-                                        if (var1904 > -1 && var1904 < parentGc3.device.values.length) {
-                                            var device4: hxd.Pad;
-                                            device4 = parentGc3.device;
-                                            var1915 = parentGc3.device.values[var1904];
-                                        } else {
-                                            var1915 = 0.0;
-                                        }
-                                        var var1920: Float;
-                                        if (var1895 < 0.0) {
-                                            var1920 = parentGc3.deadZone;
-                                        } else {
-                                            var1920 = var1895;
-                                        }
-                                        var1923 = (-var1920 < var1915 && var1915 < var1920 ? 0.0 : var1915);
-                                    } else {
-                                        var1923 = 0.0;
-                                    }
-                                    var1884 += var1923;
-                                }
-                                var1741 = var1884 * var1723;
-                            }
-                        }
-                    }
-                } else {
-                    var1741 = 0.0;
-                }
+                var controller6: tool.Controller.ControllerAccess = this.controller;
+                var var1723: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks3: Array<Int> = controller6.getMovementSticks(null);
+                var var1741: Float = ({var neg=11;var pos=13;var zone=controller6.leftDeadZone;if(controller6.isInputLocked()){0.;}else if(controller6.parent.isHeld(neg)){-1.*var1723;}else if(controller6.parent.isHeld(pos)){1.*var1723;}else if(controller6.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks3)total+=controller6.parent.gc.stickValue(stick,zone);total*var1723;}});
                 var var1948: Bool;
                 if (var1741 > 0.0 && this.dir == 1 && this.xr >= 0.55 && this.yr >= 0.6) {
-                    var var1936: LevelMap;
-                    if (this._level == null) {
-                        var1936 = null;
-                    } else {
-                        var1936 = this._level.map;
-                    }
-                    var var1945: Int;
-                    var1945 = this.cx + this.dir + this.cy * var1936.wid;
+                    var var1936: LevelMap = (this._level == null ? null : this._level.map);
+                    var spotK18: Int = 7;                var var1945: Int = this.cx + this.dir + this.cy * var1936.wid;
                     if (var1945 >= var1936.fastSpots.length) {
                         var1948 = false;
                     } else {
-                        var var1951: SpotFlags;
-                        var1951 = var1936.fastSpots[var1945];
-                        var spotK18: Int = 7;
+                        var var1951: SpotFlags = var1936.fastSpots[var1945];
                         if (var1951 != null && (spotK18 > 31 ? var1951.high : var1951.low) & 1 << spotK18 != 0) { var1948 = true; } else { var1948 = false; }
                     }
                 } else {
@@ -8309,159 +2774,21 @@ class Homunculus extends Entity {
                     this.stopClimbing();
                     this.dy = 0.0;
                     super.bump(0.05 * this.dir, -0.15, null);
-                    var cd4: tool.Cooldown;
-                    cd4 = this.cd;
+                    var cd4: tool.Cooldown = this.cd;
                     cd4._setF(-1495269376, 0.1 * this.cd.baseFps, false);
                 }
-                var controller7: tool.Controller.ControllerAccess;
-                controller7 = this.controller;
-                var var2001: Int;
-                var2001 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                var movementSticks4: Array<Int>;
-                movementSticks4 = controller7.getMovementSticks(null);
-                var leftDeadZone5: Null<Float>;
-                leftDeadZone5 = controller7.leftDeadZone;
-                var var2019: Float;
-                if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
-                    var parent12: tool.Controller;
-                    parent12 = controller7.parent;
-                    var var2024: Int;
-                    var2024 = parent12.get_bindings().primary[11];
-                    var var2034: Bool;
-                    if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var2024 >= 0) {
-                        var2034 = hxd.Key.isDown(var2024);
-                    } else {
-                        var2034 = false;
-                    }
-                    var var2048: Bool;
-                    if (!var2034) {
-                        var var2038: Int;
-                        var2038 = parent12.get_bindings().secondary[11];
-                        if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var2038 >= 0) {
-                            var2048 = hxd.Key.isDown(var2038);
-                        } else {
-                            var2048 = false;
-                        }
-                    } else {
-                        var2048 = true;
-                    }
-                    var var2062: Bool;
-                    if (!var2048) {
-                        var var2052: Int;
-                        var2052 = parent12.get_bindings().third[11];
-                        if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var2052 >= 0) {
-                            var2062 = hxd.Key.isDown(var2052);
-                        } else {
-                            var2062 = false;
-                        }
-                    } else {
-                        var2062 = true;
-                    }
-                    if (!(!var2062 && !parent12.padIsDown(parent12.get_bindings().padA[11]) && !parent12.padIsDown(parent12.get_bindings().padB[11])) || parent12.padIsDown(parent12.get_bindings().padC[11])) {
-                        var2019 = -1.0 * var2001;
-                    } else {
-                        var parent13: tool.Controller;
-                        parent13 = controller7.parent;
-                        var var2094: Int;
-                        var2094 = parent13.get_bindings().primary[13];
-                        var var2104: Bool;
-                        if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var2094 >= 0) {
-                            var2104 = hxd.Key.isDown(var2094);
-                        } else {
-                            var2104 = false;
-                        }
-                        var var2118: Bool;
-                        if (!var2104) {
-                            var var2108: Int;
-                            var2108 = parent13.get_bindings().secondary[13];
-                            if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var2108 >= 0) {
-                                var2118 = hxd.Key.isDown(var2108);
-                            } else {
-                                var2118 = false;
-                            }
-                        } else {
-                            var2118 = true;
-                        }
-                        var var110: Bool;
-                        if (!var2118) {
-                            var var2122: Int;
-                            var2122 = parent13.get_bindings().third[13];
-                            if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var2122 >= 0) {
-                                var110 = hxd.Key.isDown(var2122);
-                            } else {
-                                var110 = false;
-                            }
-                        } else {
-                            var110 = true;
-                        }
-                        if (!(!var110 && !parent13.padIsDown(parent13.get_bindings().padA[13]) && !parent13.padIsDown(parent13.get_bindings().padB[13])) || parent13.padIsDown(parent13.get_bindings().padC[13])) {
-                            var2019 = 1.0 * var2001;
-                        } else {
-                            if (controller7.parent.gc == null) {
-                                var2019 = 0.0;
-                            } else {
-                                var var2162: Float;
-                                var2162 = 0.0;
-                                for (var2166 in movementSticks4) {
-                                    var parent14: tool.Controller;
-                                    parent14 = controller7.parent;
-                                    var parentGc4: GamePad;
-                                    parentGc4 = controller7.parent.gc;
-                                    var var2173: Float;
-                                    if (leftDeadZone5 == null) {
-                                        var2173 = -1.0;
-                                    } else {
-                                        var var2174: Float;
-                                        var2174 = cast(leftDeadZone5, Float);
-                                        var2173 = (var2174 < 0.0 ? 0.0 : (var2174 > 1.0 ? 1.0 : var2174));
-                                    }
-                                    var var2199: Float;
-                                    if (parentGc4.device != null) {
-                                        var var2181: Int;
-                                        var2181 = GamePad.MAPPING[var2166];
-                                        var var2191: Float;
-                                        if (var2181 > -1 && var2181 < parentGc4.device.values.length) {
-                                            var device5: hxd.Pad;
-                                            device5 = parentGc4.device;
-                                            var2191 = parentGc4.device.values[var2181];
-                                        } else {
-                                            var2191 = 0.0;
-                                        }
-                                        var var2196: Float;
-                                        if (var2173 < 0.0) {
-                                            var2196 = parentGc4.deadZone;
-                                        } else {
-                                            var2196 = var2173;
-                                        }
-                                        var2199 = (-var2196 < var2191 && var2191 < var2196 ? 0.0 : var2191);
-                                    } else {
-                                        var2199 = 0.0;
-                                    }
-                                    var2162 += var2199;
-                                }
-                                var2019 = var2162 * var2001;
-                            }
-                        }
-                    }
-                } else {
-                    var2019 = 0.0;
-                }
+                var controller7: tool.Controller.ControllerAccess = this.controller;
+                var var2001: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var movementSticks4: Array<Int> = controller7.getMovementSticks(null);
+                var var2019: Float = ({var neg=11;var pos=13;var zone=controller7.leftDeadZone;if(controller7.isInputLocked()){0.;}else if(controller7.parent.isHeld(neg)){-1.*var2001;}else if(controller7.parent.isHeld(pos)){1.*var2001;}else if(controller7.parent.gc==null){0.;}else{var total=0.;for(stick in movementSticks4)total+=controller7.parent.gc.stickValue(stick,zone);total*var2001;}});
                 var var2224: Bool;
                 if (var2019 < 0.0 && this.dir == -1 && this.xr <= 0.45 && this.yr >= 0.6) {
-                    var var2212: LevelMap;
-                    if (this._level == null) {
-                        var2212 = null;
-                    } else {
-                        var2212 = this._level.map;
-                    }
-                    var var2221: Int;
-                    var2221 = this.cx + this.dir + this.cy * var2212.wid;
+                    var var2212: LevelMap = (this._level == null ? null : this._level.map);
+                    var spotK19: Int = 8;                var var2221: Int = this.cx + this.dir + this.cy * var2212.wid;
                     if (var2221 >= var2212.fastSpots.length) {
                         var2224 = false;
                     } else {
-                        var var2227: SpotFlags;
-                        var2227 = var2212.fastSpots[var2221];
-                        var spotK19: Int = 8;
+                        var var2227: SpotFlags = var2212.fastSpots[var2221];
                         if (var2227 != null && (spotK19 > 31 ? var2227.high : var2227.low) & 1 << spotK19 != 0) { var2224 = true; } else { var2224 = false; }
                     }
                 } else {
@@ -8471,15 +2798,13 @@ class Homunculus extends Entity {
                     this.stopClimbing();
                     this.dy = 0.0;
                     super.bump(0.05 * this.dir, -0.15, null);
-                    var cd5: tool.Cooldown;
-                    cd5 = this.cd;
+                    var cd5: tool.Cooldown = this.cd;
                     cd5._setF(-1495269376, 0.1 * this.cd.baseFps, false);
                 }
             }
             var var2313: Bool;
             if (this.attachedToHero) {
-                var gameHero3: en.Hero;
-                gameHero3 = this._level.game.hero;
+                var gameHero3: en.Hero = this._level.game.hero;
                 var var2277: Float;
                 if (gameHero3 == null) {
                     var2277 = 99999.0;
@@ -8488,10 +2813,9 @@ class Homunculus extends Entity {
                     if (gameHero3 == null) {
                         var2279 = 99999.0;
                     } else {
-                        var var2289: Float;
-                        var2289 = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
-                        var var2304: Float;
-                        var2304 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero3.cy + gameHero3.yr - 0.020833333333333332 * gameHero3.hei);
+                        var rpHalf = 0.020833333333333332;
+                        var var2289: Float = this.cx + this.xr - (gameHero3.cx + gameHero3.xr);
+                        var var2304: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero3.cy + gameHero3.yr - rpHalf * gameHero3.hei);
                         var2279 = var2289 * var2289 + var2304 * var2304;
                     }
                     var2277 = Math.sqrt(var2279);
@@ -8501,15 +2825,9 @@ class Homunculus extends Entity {
                 var2313 = false;
             }
             if (var2313) {
-                var gameHero4: en.Hero;
-                gameHero4 = this._level.game.hero;
-                if (gameHero4 == null) {
-                    a1 = 0.0;
-                } else {
-                    a1 = Math.atan2((gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (gameHero4.cx + gameHero4.xr) * 24.0 - (this.cx + this.xr) * 24.0);
-                }
-                var gameHero5: en.Hero;
-                gameHero5 = this._level.game.hero;
+                var gameHero4: en.Hero = this._level.game.hero;
+                var a1=gameHero4==null?0.:Math.atan2((gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (gameHero4.cx + gameHero4.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                var gameHero5: en.Hero = this._level.game.hero;
                 var var2355: Float;
                 if (gameHero5 == null) {
                     var2355 = 99999.0;
@@ -8518,16 +2836,14 @@ class Homunculus extends Entity {
                     if (gameHero5 == null) {
                         var2357 = 99999.0;
                     } else {
-                        var var2367: Float;
-                        var2367 = this.cx + this.xr - (gameHero5.cx + gameHero5.xr);
-                        var var2382: Float;
-                        var2382 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero5.cy + gameHero5.yr - 0.020833333333333332 * gameHero5.hei);
+                        var rpHalf2 = 0.020833333333333332;
+                        var var2367: Float = this.cx + this.xr - (gameHero5.cx + gameHero5.xr);
+                        var var2382: Float = this.cy + this.yr - rpHalf2 * this.hei - (gameHero5.cy + gameHero5.yr - rpHalf2 * gameHero5.hei);
                         var2357 = var2367 * var2367 + var2382 * var2382;
                     }
                     var2355 = Math.sqrt(var2357);
                 }
-                var t: Float;
-                t = (var2355 - (cast 18) * 0.8) / ((cast 22) - (cast 18) * 0.8);
+                var t: Float = (var2355 - (cast 18) * 0.8) / ((cast 22) - (cast 18) * 0.8);
                 if (!this.wallClimbing) {
                     this.dx += Math.cos(a1) * (this.forCinematic ? 0.2 : 0.25) * 0.9 * t;
                 } else {
@@ -8587,21 +2903,13 @@ class Homunculus extends Entity {
         }
         var var128: Int;
         if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd._hasSetF(-1493172224, 0.03 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(1166016512)) {
-            var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>));
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var2598 in 0...dhElementsCount) {
-                var dhAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                dhAll = cast dh.all;
+            var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper((cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>));
+            for (var2598 in 0...dh.elementsCount) {
                 var var3279: Bool;
                 if (!dh.all[var2598].out) {
-                    var dhAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    dhAll2 = cast dh.all;
-                    var var2606: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var2606 = dh.all[var2598];
-                    var item4: Dynamic;
-                    item4 = var2606.item;
-                    var item5: en.Mob;
-                    item5 = var2606.item;
+                    var var2606: tool.DecisionHelper.DecisionElement<en.Mob> = dh.all[var2598];
+                    var item4: en.Mob = var2606.item;
+                    var item5: en.Mob = item4;
                     var var2649: Bool;
                     if (item5.life > 0 && !item5.destroyed && item5.canBeHitBy(this)) {
                         var var2616: Float;
@@ -8612,47 +2920,7 @@ class Homunculus extends Entity {
                             if (item5 == null) {
                                 var2618 = 99999.0;
                             } else {
-                                var cx11: Int;
-                                cx11 = this.cx;
-                                var cx12: Float;
-                                cx12 = this.cx;
-                                var xr2: Float;
-                                xr2 = this.xr;
-                                var var2623: Float;
-                                var2623 = cx12 + this.xr;
-                                var cx13: Int;
-                                cx13 = item5.cx;
-                                var cx14: Float;
-                                cx14 = item5.cx;
-                                var xr3: Float;
-                                xr3 = item5.xr;
-                                var var2628: Float;
-                                var2628 = var2623 - (cx14 + item5.xr);
-                                var cy5: Int;
-                                cy5 = this.cy;
-                                var cy6: Float;
-                                cy6 = this.cy;
-                                var yr7: Float;
-                                yr7 = this.yr;
-                                var var2632: Float;
-                                var2632 = cy6 + this.yr;
-                                var hei2: Float;
-                                hei2 = this.hei;
-                                var var2635: Float;
-                                var2635 = var2632 - 0.020833333333333332 * this.hei;
-                                var cy7: Int;
-                                cy7 = item5.cy;
-                                var cy8: Float;
-                                cy8 = item5.cy;
-                                var yr8: Float;
-                                yr8 = item5.yr;
-                                var var2639: Float;
-                                var2639 = cy8 + item5.yr;
-                                var hei3: Float;
-                                hei3 = item5.hei;
-                                var var2642: Float;
-                                var2642 = var2639 - 0.020833333333333332 * item5.hei;
-                                var2618 = var2628 * var2628 + (var2635 - var2642) * (var2635 - var2642);
+                                var hh=0.020833333333333332;var offX=(self.cx+self.xr)-(item5.cx+item5.xr);var offY=(self.cy+self.yr-hh*self.hei)-(item5.cy+item5.yr-hh*item5.hei);var2618=offX*offX+offY*offY;
                             }
                             var2616 = Math.sqrt(var2618);
                         }
@@ -8660,196 +2928,49 @@ class Homunculus extends Entity {
                     } else {
                         var2649 = true;
                     }
-                    if (!var2649 && super.isOpponent(item5) && item5.canBeGrabbedByHomunculus()) {
-                        var is2: Bool;
-                        is2 = Std.is(item5, en.inter.Door);
-                        var var2677: Bool;
-                        if (!is2 && !Std.is(item5, en.active.EtheralDoorSocle)) {
-                            var2677 = false;
-                        } else {
-                            var var2657: LevelMap;
-                            if (this._level == null) {
-                                var2657 = null;
-                            } else {
-                                var2657 = this._level.map;
-                            }
-                            var cx15: Int;
-                            cx15 = item5.cx;
-                            var cy9: Int;
-                            cy9 = item5.cy;
-                            if (cx15 >= 0 && cx15 < var2657.wid && cy9 >= 0 && cy9 < var2657.hei) {
-                                var wid9: Int;
-                                wid9 = var2657.wid;
-                                var2677 = var2657.collisions[cx15 + cy9 * var2657.wid] & 1 != 0;
-                            } else {
-                                var2677 = true;
-                            }
-                        }
+                    if (!var2649 && self.isOpponent(item5) && item5.canBeGrabbedByHomunculus()) {
+                        var checkPlatforms=false;var spot:Dynamic=null;var host:Entity=self;
+                        var var2677:Bool;if(Std.is(item5,en.inter.Door)||Std.is(item5,en.active.EtheralDoorSocle)){var map=(self._level==null?null:self._level.map);var2677=map.hasColl(item5.cx,item5.cy);}else var2677=false;
                         var var2691: Bool;
                         if (var2677) {
-                            var cx16: Int;
-                            cx16 = item5.cx;
-                            var var2680: Int;
-                            var2680 = item5.cx - 1;
-                            var cy10: Int;
-                            cy10 = item5.cy;
-                            var2691 = super.sightCheckCase(var2680, item5.cy, false, null) || super.sightCheckCase(item5.cx + 1, item5.cy, false, null);
+                            var2691 = self.sightCheckCase(item5.cx-1,item5.cy,(null:Null<Int>))||self.sightCheckCase(item5.cx+1,item5.cy,(null:Null<Int>));
                         } else {
-                            var cx17: Int;
-                            cx17 = this.cx;
-                            var cx18: Float;
-                            cx18 = this.cx;
-                            var xr4: Float;
-                            xr4 = this.xr;
-                            var var2700: Int;
-                            var2700 = Std.int((cx18 + this.xr) * 24.0 / 24.0);
-                            var cy11: Int;
-                            cy11 = this.cy;
-                            var cy12: Float;
-                            cy12 = this.cy;
-                            var yr9: Float;
-                            yr9 = this.yr;
-                            var var2706: Float;
-                            var2706 = (cy12 + this.yr) * 24.0;
-                            var hei4: Float;
-                            hei4 = this.hei;
-                            var var2713: Int;
-                            var2713 = Std.int((var2706 - this.hei * 0.5) / 24.0);
-                            var cx19: Int;
-                            cx19 = item5.cx;
-                            var cx20: Float;
-                            cx20 = item5.cx;
-                            var xr5: Float;
-                            xr5 = item5.xr;
-                            var var2722: Int;
-                            var2722 = Std.int((cx20 + item5.xr) * 24.0 / 24.0);
-                            var cy13: Int;
-                            cy13 = item5.cy;
-                            var cy14: Float;
-                            cy14 = item5.cy;
-                            var yr10: Float;
-                            yr10 = item5.yr;
-                            var var2728: Float;
-                            var2728 = (cy14 + item5.yr) * 24.0;
-                            var hei5: Float;
-                            hei5 = item5.hei;
-                            var var2735: Int;
-                            var2735 = Std.int((var2728 - item5.hei * 0.5) / 24.0);
-                            if (null != null) {
-                                var var2736: Int;
-                                var2736 = var2700;
-                                var var2737: Int;
-                                var2737 = var2713;
-                                var var2738: Int;
-                                var2738 = var2722;
-                                var var2739: Int;
-                                var2739 = var2735;
-                                var var2741: LevelMap;
-                                if (this._level == null) {
-                                    var2741 = null;
-                                } else {
-                                    var2741 = this._level.map;
-                                }
-                                var var2777: LevelMap;
-                                var var2783: Array<Int>;
-                                var var2784: Int;
-                                var var2786: Int;
-                                var var2788: Int;
-                                var var2832: Bool;
-                                if (var2700 >= 0 && var2700 < var2741.wid && var2713 >= 0 && var2713 < var2741.hei) {
-                                    var var2763: Bool;
-                                    if (var2700 >= 0 && var2700 < var2741.wid && var2713 >= 0 && var2713 < var2741.hei) {
-                                        var wid10: Int;
-                                        wid10 = var2741.wid;
-                                        var2763 = var2741.collisions[var2700 + var2713 * var2741.wid] & 1 != 0;
-                                    } else {
-                                        var2763 = true;
-                                    }
-                                    if (var2763) {
-                                        var wid11: Int;
-                                        wid11 = var2741.wid;
-                                        if (var2741.collisions[var2700 + var2713 * var2741.wid] & 4 == 0) {
-                                            if (false) {
-                                                if (this._level == null) {
-                                                    var2777 = null;
-                                                } else {
-                                                    var2777 = this._level.map;
-                                                }
-                                                if (var2700 >= 0 && var2700 < var2777.wid && var2713 >= 0 && var2713 < var2777.hei) {
-                                                    var2783 = var2777.collisions;
-                                                    var2784 = var2777.wid;
-                                                    var2786 = var2700 + var2713 * var2784;
-                                                    var2788 = var2783[var2786];
-                                                    if (var2788 & 8 != 0) {
-                                                        if (var2777.hasColl(var2700, var2713 + 1)) {
-                                                            var2832 = var2700 >= 0 && var2700 < var2777.wid && var2713 - 1 >= 0 && var2713 - 1 < var2777.hei && var2777.collisions[var2700 + (var2713 - 1) * var2777.wid] & 512 != 0;
-                                                        } else {
-                                                            var2832 = true;
-                                                        }
-                                                    } else {
-                                                        var2832 = false;
-                                                    }
-                                                } else {
-                                                    var2832 = false;
-                                                }
-                                            } else {
-                                                var2832 = false;
-                                            }
-                                        } else {
-                                            var2832 = true;
-                                        }
-                                    } else {
-                                        var2832 = true;
-                                    }
-                                } else {
-                                    if (false) {
-                                        if (this._level == null) {
-                                            var2777 = null;
-                                        } else {
-                                            var2777 = this._level.map;
-                                        }
-                                        if (var2700 >= 0 && var2700 < var2777.wid && var2713 >= 0 && var2713 < var2777.hei) {
-                                            var2783 = var2777.collisions;
-                                            var2784 = var2777.wid;
-                                            var2786 = var2700 + var2713 * var2784;
-                                            var2788 = var2783[var2786];
-                                            if (var2788 & 8 != 0) {
-                                                if (var2777.hasColl(var2700, var2713 + 1)) {
-                                                    var2832 = var2700 >= 0 && var2700 < var2777.wid && var2713 - 1 >= 0 && var2713 - 1 < var2777.hei && var2777.collisions[var2700 + (var2713 - 1) * var2777.wid] & 512 != 0;
-                                                } else {
-                                                    var2832 = true;
-                                                }
-                                            } else {
-                                                var2832 = false;
-                                            }
-                                        } else {
-                                            var2832 = false;
-                                        }
-                                    } else {
-                                        var2832 = false;
-                                    }
-                                }
+                            var cx17: Int = self.cx;
+                            var cx18: Float = cx17;
+                            var xr4: Float = self.xr;
+                            var var2700: Int = Std.int((cx18 + xr4) * 24.0 / 24.0);
+                            var cy11: Int = self.cy;
+                            var cy12: Float = cy11;
+                            var yr9: Float = self.yr;
+                            var var2706: Float = (cy12 + yr9) * 24.0;
+                            var hei4: Float = self.hei;
+                            var var2713: Int = Std.int((var2706 - hei4 * 0.5) / 24.0);
+                            var cx19: Int = item5.cx;
+                            var cx20: Float = cx19;
+                            var xr5: Float = item5.xr;
+                            var var2722: Int = Std.int((cx20 + xr5) * 24.0 / 24.0);
+                            var cy13: Int = item5.cy;
+                            var cy14: Float = cy13;
+                            var yr10: Float = item5.yr;
+                            var var2728: Float = (cy14 + yr10) * 24.0;
+                            var hei5: Float = item5.hei;
+                            var var2735: Int = Std.int((var2728 - hei5 * 0.5) / 24.0);
+                            if(spot!=null){
+                                var var2736: Int = var2700;
+                                var var2737: Int = var2713;
+                                var var2738: Int = var2722;
+                                var var2739: Int = var2735;
+                                var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var var2832 = (var2700 >= 0 && var2700 < cellMap.wid && var2713 >= 0 && var2713 < cellMap.hei) && (!(cellMap.hasColl(var2700, var2713) && cellMap.collisions[var2700 + var2713 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); var2700 >= 0 && var2700 < extraMap.wid && var2713 >= 0 && var2713 < extraMap.hei && (extraMap.collisions[var2700 + var2713 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(var2700, var2713 + 1)) || ({ var probeY: Int = var2713 - 1; var2700 >= 0 && var2700 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[var2700 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                 var var2842: Bool;
                                 if (!var2832) {
-                                    var var2834: LevelMap;
-                                    if (this._level == null) {
-                                        var2834 = null;
-                                    } else {
-                                        var2834 = this._level.map;
-                                    }
-                                    var var2836: Int;
-                                    var2836 = cast(null, Int);
-                                    var wid12: Int;
-                                    wid12 = var2834.wid;
-                                    var var2839: Int;
-                                    var2839 = var2700 + var2713 * var2834.wid;
+                                    var var2834: LevelMap = (host._level == null ? null : host._level.map);
+                                    var var2836: Int = cast(spot, Int);
+                                    var wid12: Int = var2834.wid;
+                                    var var2839: Int = var2700 + var2713 * wid12;
                                     if (var2839 >= var2834.fastSpots.length) {
                                         var2842 = false;
                                     } else {
-                                        var fastSpots2: Array<SpotFlags>;
-                                        fastSpots2 = cast var2834.fastSpots;
-                                        var var2845: SpotFlags;
-                                        var2845 = var2834.fastSpots[var2839];
+                                        var var2845: SpotFlags = var2834.fastSpots[var2839];
                                         if (var2845 != null && (var2836 > 31 ? var2845.high : var2845.low) & 1 << var2836 != 0) { var2842 = true; } else { var2842 = false; }
                                     }
                                 } else {
@@ -8857,112 +2978,17 @@ class Homunculus extends Entity {
                                 }
                                 var var2969: Bool;
                                 if (var2842) {
-                                    var var2855: LevelMap;
-                                    if (this._level == null) {
-                                        var2855 = null;
-                                    } else {
-                                        var2855 = this._level.map;
-                                    }
-                                    var var2891: LevelMap;
-                                    var var2897: Array<Int>;
-                                    var var2898: Int;
-                                    var var2900: Int;
-                                    var var2902: Int;
-                                    var var2946: Bool;
-                                    if (var2722 >= 0 && var2722 < var2855.wid && var2735 >= 0 && var2735 < var2855.hei) {
-                                        var var2877: Bool;
-                                        if (var2722 >= 0 && var2722 < var2855.wid && var2735 >= 0 && var2735 < var2855.hei) {
-                                            var wid13: Int;
-                                            wid13 = var2855.wid;
-                                            var2877 = var2855.collisions[var2722 + var2735 * var2855.wid] & 1 != 0;
-                                        } else {
-                                            var2877 = true;
-                                        }
-                                        if (var2877) {
-                                            var wid14: Int;
-                                            wid14 = var2855.wid;
-                                            if (var2855.collisions[var2722 + var2735 * var2855.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (this._level == null) {
-                                                        var2891 = null;
-                                                    } else {
-                                                        var2891 = this._level.map;
-                                                    }
-                                                    if (var2722 >= 0 && var2722 < var2891.wid && var2735 >= 0 && var2735 < var2891.hei) {
-                                                        var2897 = var2891.collisions;
-                                                        var2898 = var2891.wid;
-                                                        var2900 = var2722 + var2735 * var2898;
-                                                        var2902 = var2897[var2900];
-                                                        if (var2902 & 8 != 0) {
-                                                            if (var2891.hasColl(var2722, var2735 + 1)) {
-                                                                var2946 = var2722 >= 0 && var2722 < var2891.wid && var2735 - 1 >= 0 && var2735 - 1 < var2891.hei && var2891.collisions[var2722 + (var2735 - 1) * var2891.wid] & 512 != 0;
-                                                            } else {
-                                                                var2946 = true;
-                                                            }
-                                                        } else {
-                                                            var2946 = false;
-                                                        }
-                                                    } else {
-                                                        var2946 = false;
-                                                    }
-                                                } else {
-                                                    var2946 = false;
-                                                }
-                                            } else {
-                                                var2946 = true;
-                                            }
-                                        } else {
-                                            var2946 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (this._level == null) {
-                                                var2891 = null;
-                                            } else {
-                                                var2891 = this._level.map;
-                                            }
-                                            if (var2722 >= 0 && var2722 < var2891.wid && var2735 >= 0 && var2735 < var2891.hei) {
-                                                var2897 = var2891.collisions;
-                                                var2898 = var2891.wid;
-                                                var2900 = var2722 + var2735 * var2898;
-                                                var2902 = var2897[var2900];
-                                                if (var2902 & 8 != 0) {
-                                                    if (var2891.hasColl(var2722, var2735 + 1)) {
-                                                        var2946 = var2722 >= 0 && var2722 < var2891.wid && var2735 - 1 >= 0 && var2735 - 1 < var2891.hei && var2891.collisions[var2722 + (var2735 - 1) * var2891.wid] & 512 != 0;
-                                                    } else {
-                                                        var2946 = true;
-                                                    }
-                                                } else {
-                                                    var2946 = false;
-                                                }
-                                            } else {
-                                                var2946 = false;
-                                            }
-                                        } else {
-                                            var2946 = false;
-                                        }
-                                    }
+                                    var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var var2946 = (var2722 >= 0 && var2722 < cellMap.wid && var2735 >= 0 && var2735 < cellMap.hei) && (!(cellMap.hasColl(var2722, var2735) && cellMap.collisions[var2722 + var2735 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); var2722 >= 0 && var2722 < extraMap.wid && var2735 >= 0 && var2735 < extraMap.hei && (extraMap.collisions[var2722 + var2735 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(var2722, var2735 + 1)) || ({ var probeY: Int = var2735 - 1; var2722 >= 0 && var2722 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[var2722 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                     var var2956: Bool;
                                     if (!var2946) {
-                                        var var2948: LevelMap;
-                                        if (this._level == null) {
-                                            var2948 = null;
-                                        } else {
-                                            var2948 = this._level.map;
-                                        }
-                                        var var2950: Int;
-                                        var2950 = cast(null, Int);
-                                        var wid15: Int;
-                                        wid15 = var2948.wid;
-                                        var var2953: Int;
-                                        var2953 = var2722 + var2735 * var2948.wid;
+                                        var var2948: LevelMap = (host._level == null ? null : host._level.map);
+                                        var var2950: Int = cast(spot, Int);
+                                        var wid15: Int = var2948.wid;
+                                        var var2953: Int = var2722 + var2735 * wid15;
                                         if (var2953 >= var2948.fastSpots.length) {
                                             var2956 = false;
                                         } else {
-                                            var fastSpots3: Array<SpotFlags>;
-                                            fastSpots3 = cast var2948.fastSpots;
-                                            var var2959: SpotFlags;
-                                            var2959 = var2948.fastSpots[var2953];
+                                            var var2959: SpotFlags = var2948.fastSpots[var2953];
                                             if (var2959 != null && (var2950 > 31 ? var2959.high : var2959.low) & 1 << var2950 != 0) { var2956 = true; } else { var2956 = false; }
                                         }
                                     } else {
@@ -8975,156 +3001,47 @@ class Homunculus extends Entity {
                                 if (var2969) {
                                     var2691 = false;
                                 } else {
-                                    var var2972: Int;
-                                    var2972 = var2735 - var2713;
-                                    var var2973: Int;
-                                    var2973 = var2722 - var2700;
-                                    var var2975: Int;
-                                    var2975 = (var2972 < 0 ? -var2972 : var2972);
-                                    var var2977: Int;
-                                    var2977 = (var2973 < 0 ? -var2973 : var2973);
-                                    var var2978: Bool;
-                                    var2978 = var2975 > var2977;
-                                    if (var2975 > var2977) {
+                                    var var2972: Int = var2735 - var2713;
+                                    var var2973: Int = var2722 - var2700;
+                                    var var2975: Int = (var2972 < 0 ? -var2972 : var2972);
+                                    var var2977: Int = (var2973 < 0 ? -var2973 : var2973);
+                                    var var2978: Bool = var2975 > var2977;
+                                    if(var2978){
                                         var2736 = var2713;
                                         var2737 = var2700;
                                         var2738 = var2735;
                                         var2739 = var2722;
                                     }
                                     if (var2738 < var2736) {
-                                        var var2979: Int;
-                                        var2979 = var2736;
+                                        var var2979: Int = var2736;
                                         var2736 = var2738;
                                         var2738 = var2979;
-                                        var var2980: Int;
-                                        var2980 = var2737;
+                                        var var2980: Int = var2737;
                                         var2737 = var2739;
                                         var2739 = var2980;
                                     }
-                                    var var2981: Int;
-                                    var2981 = var2738 - var2736;
-                                    var var2982: Int;
-                                    var2982 = var2739 - var2737;
-                                    var var2985: Int;
+                                    var var2981: Int = var2738 - var2736;
+                                    var var2982: Int = var2739 - var2737;
                                     var var2985T: Int = (var2982 < 0 ? -var2982 : var2982);
-                                    var2985 = Math.floor(var2985T);
-                                    var var2989: Int;
-                                    var2989 = Math.floor(var2981 / 2.0);
-                                    var var125: Int;
-                                    var125 = var2737;
-                                    var var126: Int;
-                                    var126 = (var2737 < var2739 ? 1 : -1);
-                                    var var2990: Bool;
-                                    var2990 = true;
+                                    var var2985: Int = Math.floor(var2985T);
+                                    var var2989: Int = Math.floor(var2981 / 2.0);
+                                    var var125: Int = var2737;
+                                    var var126: Int = (var2737 < var2739 ? 1 : -1);
+                                    var var2990: Bool = true;
                                     if (var2978) {
-                                        var128 = var2738 + 1;
+                                        var var128=var2738+1;
                                         for (var2991 in var2736...var128) {
-                                            var var2993: LevelMap;
-                                            if (this._level == null) {
-                                                var2993 = null;
-                                            } else {
-                                                var2993 = this._level.map;
-                                            }
-                                            var var3026: LevelMap;
-                                            var var3032: Array<Int>;
-                                            var var3033: Int;
-                                            var var3035: Int;
-                                            var var3037: Int;
-                                            var var3079: Bool;
-                                            if (var125 >= 0 && var125 < var2993.wid && var2991 >= 0 && var2991 < var2993.hei) {
-                                                var var3012: Bool;
-                                                if (var125 >= 0 && var125 < var2993.wid && var2991 >= 0 && var2991 < var2993.hei) {
-                                                    var wid8: Int;
-                                                    wid8 = var2993.wid;
-                                                    var3012 = var2993.collisions[var125 + var2991 * var2993.wid] & 1 != 0;
-                                                } else {
-                                                    var3012 = true;
-                                                }
-                                                if (var3012) {
-                                                    var wid16: Int;
-                                                    wid16 = var2993.wid;
-                                                    if (var2993.collisions[var125 + var2991 * var2993.wid] & 4 == 0) {
-                                                        if (false) {
-                                                            if (this._level == null) {
-                                                                var3026 = null;
-                                                            } else {
-                                                                var3026 = this._level.map;
-                                                            }
-                                                            if (var125 >= 0 && var125 < var3026.wid && var2991 >= 0 && var2991 < var3026.hei) {
-                                                                var3032 = var3026.collisions;
-                                                                var3033 = var3026.wid;
-                                                                var3035 = var125 + var2991 * var3033;
-                                                                var3037 = var3032[var3035];
-                                                                if (var3037 & 8 != 0) {
-                                                                    if (var3026.hasColl(var125, var2991 + 1)) {
-                                                                        var3079 = var125 >= 0 && var125 < var3026.wid && var2991 - 1 >= 0 && var2991 - 1 < var3026.hei && var3026.collisions[var125 + (var2991 - 1) * var3026.wid] & 512 != 0;
-                                                                    } else {
-                                                                        var3079 = true;
-                                                                    }
-                                                                } else {
-                                                                    var3079 = false;
-                                                                }
-                                                            } else {
-                                                                var3079 = false;
-                                                            }
-                                                        } else {
-                                                            var3079 = false;
-                                                        }
-                                                    } else {
-                                                        var3079 = true;
-                                                    }
-                                                } else {
-                                                    var3079 = true;
-                                                }
-                                            } else {
-                                                if (false) {
-                                                    if (this._level == null) {
-                                                        var3026 = null;
-                                                    } else {
-                                                        var3026 = this._level.map;
-                                                    }
-                                                    if (var125 >= 0 && var125 < var3026.wid && var2991 >= 0 && var2991 < var3026.hei) {
-                                                        var3032 = var3026.collisions;
-                                                        var3033 = var3026.wid;
-                                                        var3035 = var125 + var2991 * var3033;
-                                                        var3037 = var3032[var3035];
-                                                        if (var3037 & 8 != 0) {
-                                                            if (var3026.hasColl(var125, var2991 + 1)) {
-                                                                var3079 = var125 >= 0 && var125 < var3026.wid && var2991 - 1 >= 0 && var2991 - 1 < var3026.hei && var3026.collisions[var125 + (var2991 - 1) * var3026.wid] & 512 != 0;
-                                                            } else {
-                                                                var3079 = true;
-                                                            }
-                                                        } else {
-                                                            var3079 = false;
-                                                        }
-                                                    } else {
-                                                        var3079 = false;
-                                                    }
-                                                } else {
-                                                    var3079 = false;
-                                                }
-                                            }
+                                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var var3079 = (var125 >= 0 && var125 < cellMap.wid && var2991 >= 0 && var2991 < cellMap.hei) && (!(cellMap.hasColl(var125, var2991) && cellMap.collisions[var125 + var2991 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); var125 >= 0 && var125 < extraMap.wid && var2991 >= 0 && var2991 < extraMap.hei && (extraMap.collisions[var125 + var2991 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(var125, var2991 + 1)) || ({ var probeY: Int = var2991 - 1; var125 >= 0 && var125 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[var125 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                             var var3089: Bool;
                                             if (!var3079) {
-                                                var var3081: LevelMap;
-                                                if (this._level == null) {
-                                                    var3081 = null;
-                                                } else {
-                                                    var3081 = this._level.map;
-                                                }
-                                                var var3083: Int;
-                                                var3083 = cast(null, Int);
-                                                var wid17: Int;
-                                                wid17 = var3081.wid;
-                                                var var3086: Int;
-                                                var3086 = var125 + var2991 * var3081.wid;
+                                                var var3081: LevelMap = (host._level == null ? null : host._level.map);
+                                                var var3083: Int = cast(spot, Int);
+                                                var wid17: Int = var3081.wid;
+                                                var var3086: Int = var125 + var2991 * wid17;
                                                 if (var3086 >= var3081.fastSpots.length) {
                                                     var3089 = false;
                                                 } else {
-                                                    var fastSpots4: Array<SpotFlags>;
-                                                    fastSpots4 = cast var3081.fastSpots;
-                                                    var var3092: SpotFlags;
-                                                    var3092 = var3081.fastSpots[var3086];
+                                                    var var3092: SpotFlags = var3081.fastSpots[var3086];
                                                     if (var3092 != null && (var3083 > 31 ? var3092.high : var3092.low) & 1 << var3083 != 0) { var3089 = true; } else { var3089 = false; }
                                                 }
                                             } else {
@@ -9134,8 +3051,7 @@ class Homunculus extends Entity {
                                                 var2990 = false;
                                                 break;
                                             }
-                                            var var3102: Int;
-                                            var3102 = var2989 - var2985;
+                                            var var3102: Int = var2989 - var2985;
                                             var2989 = var3102;
                                             if (var3102 < 0) {
                                                 var125 += var126;
@@ -9143,115 +3059,18 @@ class Homunculus extends Entity {
                                             }
                                         }
                                     } else {
-                                        var var3108: Int;
-                                        var3108 = var2738 + 1;
-                                        for (var3109 in var2736...var3108) {
-                                            var var3111: LevelMap;
-                                            if (this._level == null) {
-                                                var3111 = null;
-                                            } else {
-                                                var3111 = this._level.map;
-                                            }
-                                            var var3147: LevelMap;
-                                            var var3153: Array<Int>;
-                                            var var3154: Int;
-                                            var var3156: Int;
-                                            var var3158: Int;
-                                            var var3202: Bool;
-                                            if (var3109 >= 0 && var3109 < var3111.wid && var125 >= 0 && var125 < var3111.hei) {
-                                                var var3133: Bool;
-                                                if (var3109 >= 0 && var3109 < var3111.wid && var125 >= 0 && var125 < var3111.hei) {
-                                                    var wid18: Int;
-                                                    wid18 = var3111.wid;
-                                                    var3133 = var3111.collisions[var3109 + var125 * var3111.wid] & 1 != 0;
-                                                } else {
-                                                    var3133 = true;
-                                                }
-                                                if (var3133) {
-                                                    var wid19: Int;
-                                                    wid19 = var3111.wid;
-                                                    if (var3111.collisions[var3109 + var125 * var3111.wid] & 4 == 0) {
-                                                        if (false) {
-                                                            if (this._level == null) {
-                                                                var3147 = null;
-                                                            } else {
-                                                                var3147 = this._level.map;
-                                                            }
-                                                            if (var3109 >= 0 && var3109 < var3147.wid && var125 >= 0 && var125 < var3147.hei) {
-                                                                var3153 = var3147.collisions;
-                                                                var3154 = var3147.wid;
-                                                                var3156 = var3109 + var125 * var3154;
-                                                                var3158 = var3153[var3156];
-                                                                if (var3158 & 8 != 0) {
-                                                                    if (var3147.hasColl(var3109, var125 + 1)) {
-                                                                        var3202 = var3109 >= 0 && var3109 < var3147.wid && var125 - 1 >= 0 && var125 - 1 < var3147.hei && var3147.collisions[var3109 + (var125 - 1) * var3147.wid] & 512 != 0;
-                                                                    } else {
-                                                                        var3202 = true;
-                                                                    }
-                                                                } else {
-                                                                    var3202 = false;
-                                                                }
-                                                            } else {
-                                                                var3202 = false;
-                                                            }
-                                                        } else {
-                                                            var3202 = false;
-                                                        }
-                                                    } else {
-                                                        var3202 = true;
-                                                    }
-                                                } else {
-                                                    var3202 = true;
-                                                }
-                                            } else {
-                                                if (false) {
-                                                    if (this._level == null) {
-                                                        var3147 = null;
-                                                    } else {
-                                                        var3147 = this._level.map;
-                                                    }
-                                                    if (var3109 >= 0 && var3109 < var3147.wid && var125 >= 0 && var125 < var3147.hei) {
-                                                        var3153 = var3147.collisions;
-                                                        var3154 = var3147.wid;
-                                                        var3156 = var3109 + var125 * var3154;
-                                                        var3158 = var3153[var3156];
-                                                        if (var3158 & 8 != 0) {
-                                                            if (var3147.hasColl(var3109, var125 + 1)) {
-                                                                var3202 = var3109 >= 0 && var3109 < var3147.wid && var125 - 1 >= 0 && var125 - 1 < var3147.hei && var3147.collisions[var3109 + (var125 - 1) * var3147.wid] & 512 != 0;
-                                                            } else {
-                                                                var3202 = true;
-                                                            }
-                                                        } else {
-                                                            var3202 = false;
-                                                        }
-                                                    } else {
-                                                        var3202 = false;
-                                                    }
-                                                } else {
-                                                    var3202 = false;
-                                                }
-                                            }
+                                        for (var3109 in var2736...(var2738 + 1)) {
+                                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var var3202 = (var3109 >= 0 && var3109 < cellMap.wid && var125 >= 0 && var125 < cellMap.hei) && (!(cellMap.hasColl(var3109, var125) && cellMap.collisions[var3109 + var125 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); var3109 >= 0 && var3109 < extraMap.wid && var125 >= 0 && var125 < extraMap.hei && (extraMap.collisions[var3109 + var125 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(var3109, var125 + 1)) || ({ var probeY: Int = var125 - 1; var3109 >= 0 && var3109 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[var3109 + probeY * extraMap.wid] & 512 != 0; }))); }));
                                             var var3212: Bool;
                                             if (!var3202) {
-                                                var var3204: LevelMap;
-                                                if (this._level == null) {
-                                                    var3204 = null;
-                                                } else {
-                                                    var3204 = this._level.map;
-                                                }
-                                                var var3206: Int;
-                                                var3206 = cast(null, Int);
-                                                var wid20: Int;
-                                                wid20 = var3204.wid;
-                                                var var3209: Int;
-                                                var3209 = var3109 + var125 * var3204.wid;
+                                                var var3204: LevelMap = (host._level == null ? null : host._level.map);
+                                                var var3206: Int = cast(spot, Int);
+                                                var wid20: Int = var3204.wid;
+                                                var var3209: Int = var3109 + var125 * wid20;
                                                 if (var3209 >= var3204.fastSpots.length) {
                                                     var3212 = false;
                                                 } else {
-                                                    var fastSpots5: Array<SpotFlags>;
-                                                    fastSpots5 = cast var3204.fastSpots;
-                                                    var var3215: SpotFlags;
-                                                    var3215 = var3204.fastSpots[var3209];
+                                                    var var3215: SpotFlags = var3204.fastSpots[var3209];
                                                     if (var3215 != null && (var3206 > 31 ? var3215.high : var3215.low) & 1 << var3206 != 0) { var3212 = true; } else { var3212 = false; }
                                                 }
                                             } else {
@@ -9261,8 +3080,7 @@ class Homunculus extends Entity {
                                                 var2990 = false;
                                                 break;
                                             }
-                                            var var3225: Int;
-                                            var3225 = var2989 - var2985;
+                                            var var3225: Int = var2989 - var2985;
                                             var2989 = var3225;
                                             if (var3225 < 0) {
                                                 var125 += var126;
@@ -9273,74 +3091,46 @@ class Homunculus extends Entity {
                                     var2691 = var2990;
                                 }
                             } else {
-                                var var3229: Int;
-                                var3229 = var2700;
-                                var var3230: Int;
-                                var3230 = var2713;
-                                var var3231: Int;
-                                var3231 = var2722;
-                                var var3232: Int;
-                                var3232 = var2735;
-                                var var135: ((Int, Int) -> Bool);
-                                if (false) {
-                                    var135 = this.isPositionEmptyWithoutOneWay;
-                                } else {
-                                    var135 = this.isPositionEmpty;
-                                }
-                                if (var135(var2700, var2713) && var135(var2722, var2735)) {
-                                    var var3236: Int;
-                                    var3236 = var2735 - var2713;
-                                    var var3237: Int;
-                                    var3237 = var2722 - var2700;
-                                    var var3239: Int;
-                                    var3239 = (var3236 < 0 ? -var3236 : var3236);
-                                    var var3241: Int;
-                                    var3241 = (var3237 < 0 ? -var3237 : var3237);
-                                    var var3242: Bool;
-                                    var3242 = var3239 > var3241;
-                                    if (var3239 > var3241) {
+                                var var3229: Int = var2700;
+                                var var3230: Int = var2713;
+                                var var3231: Int = var2722;
+                                var var3232: Int = var2735;
+                                var var135=checkPlatforms?host.isPositionEmptyWithoutOneWay:host.isPositionEmpty;
+                                if (!(var135(var2700, var2713) && var135(var2722, var2735))) {var2691=false;}else{
+                                    var var3236: Int = var2735 - var2713;
+                                    var var3237: Int = var2722 - var2700;
+                                    var var3239: Int = (var3236 < 0 ? -var3236 : var3236);
+                                    var var3241: Int = (var3237 < 0 ? -var3237 : var3237);
+                                    var var3242: Bool = var3239 > var3241;
+                                    if(var3242){
                                         var3229 = var2713;
                                         var3230 = var2700;
                                         var3231 = var2735;
                                         var3232 = var2722;
                                     }
                                     if (var3231 < var3229) {
-                                        var var3243: Int;
-                                        var3243 = var3229;
+                                        var var3243: Int = var3229;
                                         var3229 = var3231;
                                         var3231 = var3243;
-                                        var var3244: Int;
-                                        var3244 = var3230;
+                                        var var3244: Int = var3230;
                                         var3230 = var3232;
                                         var3232 = var3244;
                                     }
-                                    var var3245: Int;
-                                    var3245 = var3231 - var3229;
-                                    var var3246: Int;
-                                    var3246 = var3232 - var3230;
-                                    var var3250: Int;
+                                    var var3245: Int = var3231 - var3229;
+                                    var var3246: Int = var3232 - var3230;
                                     var var3250T: Int = (var3246 < 0 ? -var3246 : var3246);
-                                    var3250 = Math.floor(var3250T);
-                                    var var3254: Int;
-                                    var3254 = Math.floor(var3245 / 2.0);
-                                    var var3255: Int;
-                                    var3255 = var3230;
-                                    var var3256: Int;
-                                    var3256 = (var3230 < var3232 ? 1 : -1);
-                                    var var3257: Bool;
-                                    var3257 = true;
+                                    var var3250: Int = Math.floor(var3250T);
+                                    var var3254: Int = Math.floor(var3245 / 2.0);
+                                    var var3255: Int = var3230;
+                                    var var3256: Int = (var3230 < var3232 ? 1 : -1);
+                                    var var3257: Bool = true;
                                     if (var3242) {
-                                        var var3260: Int;
-                                        var3260 = var3231 + 1;
-                                        for (var3261 in var3229...var3260) {
-                                            var var3262: Bool;
-                                            var3262 = var135(var3255, var3261);
-                                            if (!var3262) {
+                                        for (var3261 in var3229...(var3231 + 1)) {
+                                            if (!((var135(var3255, var3261)) : Bool)) {
                                                 var3257 = false;
                                                 break;
                                             }
-                                            var var3264: Int;
-                                            var3264 = var3254 - var3250;
+                                            var var3264: Int = var3254 - var3250;
                                             var3254 = var3264;
                                             if (var3264 < 0) {
                                                 var3255 += var3256;
@@ -9348,17 +3138,12 @@ class Homunculus extends Entity {
                                             }
                                         }
                                     } else {
-                                        var var3270: Int;
-                                        var3270 = var3231 + 1;
-                                        for (var3271 in var3229...var3270) {
-                                            var var3272: Bool;
-                                            var3272 = var135(var3271, var3255);
-                                            if (!var3272) {
+                                        for (var3271 in var3229...(var3231 + 1)) {
+                                            if (!((var135(var3271, var3255)) : Bool)) {
                                                 var3257 = false;
                                                 break;
                                             }
-                                            var var3274: Int;
-                                            var3274 = var3254 - var3250;
+                                            var var3274: Int = var3254 - var3250;
                                             var3254 = var3274;
                                             if (var3274 < 0) {
                                                 var3255 += var3256;
@@ -9367,8 +3152,6 @@ class Homunculus extends Entity {
                                         }
                                     }
                                     var2691 = var3257;
-                                } else {
-                                    var2691 = false;
                                 }
                             }
                         }
@@ -9380,70 +3163,38 @@ class Homunculus extends Entity {
                     var3279 = false;
                 }
                 if (var3279) {
-                    var dhAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    dhAll3 = cast dh.all;
                     dh.all[var2598].out = true;
                 }
             }
-            var dhElementsCount2: Int = dh.elementsCount;
-            for (var3290 in 0...dhElementsCount2) {
-                var dhAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                dhAll4 = cast dh.all;
+            for (var3290 in 0...dh.elementsCount) {
                 var var3353: Bool;
                 if (!dh.all[var3290].out) {
-                    var dhAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    dhAll5 = cast dh.all;
-                    var var3299: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var3299 = dh.all[var3290];
-                    var item6: Dynamic;
-                    item6 = var3299.item;
-                    var item7: en.Mob;
-                    item7 = var3299.item;
-                    var cx21: Int;
-                    cx21 = this.cx;
-                    var cx22: Float;
-                    cx22 = this.cx;
-                    var xr6: Float;
-                    xr6 = this.xr;
-                    var var3309: Float;
-                    var3309 = (cx22 + this.xr) * 24.0;
-                    var cx23: Int;
-                    cx23 = item7.cx;
-                    var cx24: Float;
-                    cx24 = item7.cx;
-                    var xr7: Float;
-                    xr7 = item7.xr;
-                    var var3316: Float;
-                    var3316 = var3309 - (cx24 + item7.xr) * 24.0;
-                    var3353 = (var3316 < 0.0 ? -var3316 : var3316) > 48.0 || (this.cy + this.yr) * 24.0 - this.hei * 0.5 < item7.get_headY() - 36.0 - this.radius || (item7.cy + item7.yr) * 24.0 + 15.0 < (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var3299: tool.DecisionHelper.DecisionElement<en.Mob> = dh.all[var3290];
+                    var item6: en.Mob = var3299.item;
+                    var item7: en.Mob = item6;
+                    var cx21: Int = self.cx;
+                    var cx22: Float = cx21;
+                    var xr6: Float = self.xr;
+                    var var3309: Float = (cx22 + xr6) * 24.0;
+                    var cx23: Int = item7.cx;
+                    var cx24: Float = cx23;
+                    var xr7: Float = item7.xr;
+                    var var3316: Float = var3309 - (cx24 + xr7) * 24.0;
+                    var3353 = (var3316 < 0.0 ? -var3316 : var3316) > 48.0 || (self.cy + self.yr) * 24.0 - self.hei * 0.5 < item7.get_headY() - 36.0 - self.radius || (self.cy + self.yr) * 24.0 - self.hei * 0.5 > (item7.cy + item7.yr) * 24.0 + 15.0;
                 } else {
                     var3353 = false;
                 }
                 if (var3353) {
-                    var dhAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    dhAll6 = cast dh.all;
                     dh.all[var3290].out = true;
                 }
             }
-            var dhElementsCount3: Int = dh.elementsCount;
-            for (var3362 in 0...dhElementsCount3) {
-                var dhAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                dhAll7 = cast dh.all;
+            for (var3362 in 0...dh.elementsCount) {
                 if (!dh.all[var3362].out) {
-                    var dhAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    dhAll8 = cast dh.all;
-                    var var3371: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var3371 = dh.all[var3362];
-                    var score2: Float;
-                    score2 = var3371.score;
-                    var dhAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    dhAll9 = cast dh.all;
-                    var var136: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var136 = dh.all[var3362];
-                    var item8: Dynamic;
-                    item8 = var136.item;
-                    var item9: en.Mob;
-                    item9 = var136.item;
+                    var var3371: tool.DecisionHelper.DecisionElement<en.Mob> = dh.all[var3362];
+                    var score2: Float = var3371.score;
+                    var var136: tool.DecisionHelper.DecisionElement<en.Mob> = dh.all[var3362];
+                    var item8: en.Mob = var136.item;
+                    var item9: en.Mob = item8;
                     var var3382: Float;
                     if (item9 == null) {
                         var3382 = 99999.0;
@@ -9452,47 +3203,7 @@ class Homunculus extends Entity {
                         if (item9 == null) {
                             var3384 = 99999.0;
                         } else {
-                            var cx25: Int;
-                            cx25 = this.cx;
-                            var cx26: Float;
-                            cx26 = this.cx;
-                            var xr8: Float;
-                            xr8 = this.xr;
-                            var var3389: Float;
-                            var3389 = cx26 + this.xr;
-                            var cx27: Int;
-                            cx27 = item9.cx;
-                            var cx28: Float;
-                            cx28 = item9.cx;
-                            var xr9: Float;
-                            xr9 = item9.xr;
-                            var var3394: Float;
-                            var3394 = var3389 - (cx28 + item9.xr);
-                            var cy15: Int;
-                            cy15 = this.cy;
-                            var cy16: Float;
-                            cy16 = this.cy;
-                            var yr11: Float;
-                            yr11 = this.yr;
-                            var var3398: Float;
-                            var3398 = cy16 + this.yr;
-                            var hei6: Float;
-                            hei6 = this.hei;
-                            var var3401: Float;
-                            var3401 = var3398 - 0.020833333333333332 * this.hei;
-                            var cy17: Int;
-                            cy17 = item9.cy;
-                            var cy18: Float;
-                            cy18 = item9.cy;
-                            var yr12: Float;
-                            yr12 = item9.yr;
-                            var var3405: Float;
-                            var3405 = cy18 + item9.yr;
-                            var hei7: Float;
-                            hei7 = item9.hei;
-                            var var3408: Float;
-                            var3408 = var3405 - 0.020833333333333332 * item9.hei;
-                            var3384 = var3394 * var3394 + (var3401 - var3408) * (var3401 - var3408);
+                            var hh=0.020833333333333332;var offX=(self.cx+self.xr)-(item9.cx+item9.xr);var offY=(self.cy+self.yr-hh*self.hei)-(item9.cy+item9.yr-hh*item9.hei);var3384=offX*offX+offY*offY;
                         }
                         var3382 = Math.sqrt(var3384);
                     }
@@ -9501,658 +3212,293 @@ class Homunculus extends Entity {
             }
             var e4: en.Mob = dh.getBest();
             if (e4 != null) {
-                var cd8: tool.Cooldown;
-                cd8 = this.cd;
+                var cd8: tool.Cooldown = this.cd;
                 cd8._setF(1916796928, (cast 8) * this.cd.baseFps, false);
                 this.releaseItem(false);
                 this.controlsToHero();
                 this.victim = e4;
                 this.stopClimbing();
                 this.collisionMode = CollisionMode.None;
-                var cd9: tool.Cooldown;
-                cd9 = this.cd;
+                var cd9: tool.Cooldown = this.cd;
                 cd9._unsetK(1170210816);
-                if (0.0 < 0.15) {
-                    var cd10: tool.Cooldown;
-                    cd10 = this.cd;
+                var stunDuration=0.15;            if (stunDuration > 0.) {
+                    var cd10: tool.Cooldown = this.cd;
                     cd10._setF(-1491075072, 0.15 * this.cd.baseFps, false);
                 }
-                var cd11: tool.Cooldown;
-                cd11 = this.cd;
+                var cd11: tool.Cooldown = this.cd;
                 cd11._setF(-1493172224, 99999.0 * this.cd.baseFps, false);
             }
         }
         var tryGrabStuff: ((Entity) -> Bool) = function(e: Entity): Bool {
-        var var69: Int;
-        var var16: Bool;
-        var var14: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var107: Bool;
-        var var116: Int;
-        var var128: Int;
-        var var137: Int;
-        var var148: Int;
-        var var149: Int;
-        var var29: Int;
-        var var30: Int;
-        var var31: Int;
-        var var151: LevelMap;
-        var var19: LevelMap;
-        var var37: Bool;
-        var var237: LevelMap;
-        var var239: Int;
-        var var242: Int;
-        var var40: Bool;
-        var var41: SpotFlags;
-        var var247: Int;
-        var var253: LevelMap;
-        var var35: LevelMap;
-        var controller3: Bool;
-        var var344: LevelMap;
-        var var346: Int;
-        var var349: Int;
-        var var45: Bool;
-        var var354: SpotFlags;
-        var var358: Int;
-        var var363: Bool;
-        var var366: Int;
-        var var367: Int;
-        var var369: Int;
-        var var371: Int;
-        var var372: Bool;
-        var var373: Int;
-        var var374: Int;
-        var var375: Int;
-        var var376: Int;
-        var var378: Int;
-        var var382: Int;
-        var var49: Int;
-        var var50: Int;
-        var var383: Bool;
-        var var52: Int;
-        var var386: LevelMap;
-        var wid2: Int;
-        var var405: Bool;
-        var wid3: Int;
-        var yr3: LevelMap;
-        var var58: Bool;
-        var var473: LevelMap;
-        var var475: Int;
-        var wid4: Int;
-        var var478: Int;
-        var groundYr3: Bool;
-        var var483: SpotFlags;
-        var var487: Int;
-        var var493: Int;
-        var var499: Int;
-        var var502: LevelMap;
-        var wid5: Int;
-        var var524: Bool;
-        var wid6: Int;
-        var var538: LevelMap;
-        var var593: Bool;
-        var var595: LevelMap;
-        var var597: Int;
-        var wid7: Int;
-        var var600: Int;
-        var var603: Bool;
-        var var606: SpotFlags;
-        var var610: Int;
-        var var616: Int;
-        var var620: Int;
-        var var621: Int;
-        var var622: Int;
-        var var623: Int;
-        var var61: ((Int, Int) -> Bool);
-        var var627: Int;
-        var var628: Int;
-        var var630: Int;
-        var var632: Int;
-        var var633: Bool;
-        var cx6: Int;
-        var var635: Int;
-        var var636: Int;
-        var var637: Int;
-        var var641: Int;
-        var var645: Int;
-        var var646: Int;
-        var var647: Int;
-        var var648: Bool;
-        var var651: Int;
-        var yr5: Int;
-        var var661: Int;
-        var var665: Int;
-        var var670: Bool;
-        if (e.life > 0 && !e.destroyed && e._targetable) {
-            var arg0Dir: Int = this.dir;
-            if (e == null) {
-                var69 = this.dir;
-            } else {
-                var69 = ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
-            if (arg0Dir == var69) {
-                if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
-                    var16 = false;
-                } else {
-                    if (this._level == null) {
-                        var14 = null;
+            var var670:Bool;
+            if (e.life > 0 && !e.destroyed && e._targetable) {
+                var arg0Dir: Int = this.dir;
+                var var69:Int=e==null?this.dir:((this.cx+this.xr)*24.>(e.cx+e.xr)*24.?-1:1);
+                if (arg0Dir == var69) {
+                    var checkPlatforms=false;var spot:Dynamic=null;var host:Entity=this;
+                    var var2677:Bool;if(Std.is(e,en.inter.Door)||Std.is(e,en.active.EtheralDoorSocle)){var map=(this._level==null?null:this._level.map);var2677=map.hasColl(e.cx,e.cy);}else var2677=false;
+                    var var2691: Bool;
+                    if (var2677) {
+                        var2691 = this.sightCheckCase(e.cx-1,e.cy,(null:Null<Int>))||this.sightCheckCase(e.cx+1,e.cy,(null:Null<Int>));
                     } else {
-                        var14 = this._level.map;
-                    }
-                    eCx = e.cx;
-                    eCy = e.cy;
-                    var16 = var14.hasColl(eCx, eCy);
-                }
-                if (var16) {
-                    var107 = this.sightCheckCase(e.cx - 1, e.cy, false, null) || this.sightCheckCase(e.cx + 1, e.cy, false, null);
+                        var cx17: Int = this.cx;
+                        var cx18: Float = cx17;
+                        var xr4: Float = this.xr;
+                        var var2700: Int = Std.int((cx18 + xr4) * 24.0 / 24.0);
+                        var cy11: Int = this.cy;
+                        var cy12: Float = cy11;
+                        var yr9: Float = this.yr;
+                        var var2706: Float = (cy12 + yr9) * 24.0;
+                        var hei4: Float = this.hei;
+                        var var2713: Int = Std.int((var2706 - hei4 * 0.5) / 24.0);
+                        var cx19: Int = e.cx;
+                        var cx20: Float = cx19;
+                        var xr5: Float = e.xr;
+                        var var2722: Int = Std.int((cx20 + xr5) * 24.0 / 24.0);
+                        var cy13: Int = e.cy;
+                        var cy14: Float = cy13;
+                        var yr10: Float = e.yr;
+                        var var2728: Float = (cy14 + yr10) * 24.0;
+                        var hei5: Float = e.hei;
+                        var var2735: Int = Std.int((var2728 - hei5 * 0.5) / 24.0);
+                        if(spot!=null){
+                            var var2736: Int = var2700;
+                            var var2737: Int = var2713;
+                            var var2738: Int = var2722;
+                            var var2739: Int = var2735;
+                            var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var var2832 = (var2700 >= 0 && var2700 < cellMap.wid && var2713 >= 0 && var2713 < cellMap.hei) && (!(cellMap.hasColl(var2700, var2713) && cellMap.collisions[var2700 + var2713 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); var2700 >= 0 && var2700 < extraMap.wid && var2713 >= 0 && var2713 < extraMap.hei && (extraMap.collisions[var2700 + var2713 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(var2700, var2713 + 1)) || ({ var probeY: Int = var2713 - 1; var2700 >= 0 && var2700 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[var2700 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                            var var2842: Bool;
+                            if (!var2832) {
+                                var var2834: LevelMap = (host._level == null ? null : host._level.map);
+                                var var2836: Int = cast(spot, Int);
+                                var wid12: Int = var2834.wid;
+                                var var2839: Int = var2700 + var2713 * wid12;
+                                if (var2839 >= var2834.fastSpots.length) {
+                                    var2842 = false;
+                                } else {
+                                    var var2845: SpotFlags = var2834.fastSpots[var2839];
+                                    if (var2845 != null && (var2836 > 31 ? var2845.high : var2845.low) & 1 << var2836 != 0) { var2842 = true; } else { var2842 = false; }
+                                }
+                            } else {
+                                var2842 = true;
+                            }
+                            var var2969: Bool;
+                            if (var2842) {
+                                var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var var2946 = (var2722 >= 0 && var2722 < cellMap.wid && var2735 >= 0 && var2735 < cellMap.hei) && (!(cellMap.hasColl(var2722, var2735) && cellMap.collisions[var2722 + var2735 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); var2722 >= 0 && var2722 < extraMap.wid && var2735 >= 0 && var2735 < extraMap.hei && (extraMap.collisions[var2722 + var2735 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(var2722, var2735 + 1)) || ({ var probeY: Int = var2735 - 1; var2722 >= 0 && var2722 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[var2722 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                var var2956: Bool;
+                                if (!var2946) {
+                                    var var2948: LevelMap = (host._level == null ? null : host._level.map);
+                                    var var2950: Int = cast(spot, Int);
+                                    var wid15: Int = var2948.wid;
+                                    var var2953: Int = var2722 + var2735 * wid15;
+                                    if (var2953 >= var2948.fastSpots.length) {
+                                        var2956 = false;
+                                    } else {
+                                        var var2959: SpotFlags = var2948.fastSpots[var2953];
+                                        if (var2959 != null && (var2950 > 31 ? var2959.high : var2959.low) & 1 << var2950 != 0) { var2956 = true; } else { var2956 = false; }
+                                    }
+                                } else {
+                                    var2956 = true;
+                                }
+                                var2969 = !var2956;
+                            } else {
+                                var2969 = true;
+                            }
+                            if (var2969) {
+                                var2691 = false;
+                            } else {
+                                var var2972: Int = var2735 - var2713;
+                                var var2973: Int = var2722 - var2700;
+                                var var2975: Int = (var2972 < 0 ? -var2972 : var2972);
+                                var var2977: Int = (var2973 < 0 ? -var2973 : var2973);
+                                var var2978: Bool = var2975 > var2977;
+                                if(var2978){
+                                    var2736 = var2713;
+                                    var2737 = var2700;
+                                    var2738 = var2735;
+                                    var2739 = var2722;
+                                }
+                                if (var2738 < var2736) {
+                                    var var2979: Int = var2736;
+                                    var2736 = var2738;
+                                    var2738 = var2979;
+                                    var var2980: Int = var2737;
+                                    var2737 = var2739;
+                                    var2739 = var2980;
+                                }
+                                var var2981: Int = var2738 - var2736;
+                                var var2982: Int = var2739 - var2737;
+                                var var2985T: Int = (var2982 < 0 ? -var2982 : var2982);
+                                var var2985: Int = Math.floor(var2985T);
+                                var var2989: Int = Math.floor(var2981 / 2.0);
+                                var var125: Int = var2737;
+                                var var126: Int = (var2737 < var2739 ? 1 : -1);
+                                var var2990: Bool = true;
+                                if (var2978) {
+                                    var var128=var2738+1;
+                                    for (var2991 in var2736...var128) {
+                                        var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var var3079 = (var125 >= 0 && var125 < cellMap.wid && var2991 >= 0 && var2991 < cellMap.hei) && (!(cellMap.hasColl(var125, var2991) && cellMap.collisions[var125 + var2991 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); var125 >= 0 && var125 < extraMap.wid && var2991 >= 0 && var2991 < extraMap.hei && (extraMap.collisions[var125 + var2991 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(var125, var2991 + 1)) || ({ var probeY: Int = var2991 - 1; var125 >= 0 && var125 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[var125 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                        var var3089: Bool;
+                                        if (!var3079) {
+                                            var var3081: LevelMap = (host._level == null ? null : host._level.map);
+                                            var var3083: Int = cast(spot, Int);
+                                            var wid17: Int = var3081.wid;
+                                            var var3086: Int = var125 + var2991 * wid17;
+                                            if (var3086 >= var3081.fastSpots.length) {
+                                                var3089 = false;
+                                            } else {
+                                                var var3092: SpotFlags = var3081.fastSpots[var3086];
+                                                if (var3092 != null && (var3083 > 31 ? var3092.high : var3092.low) & 1 << var3083 != 0) { var3089 = true; } else { var3089 = false; }
+                                            }
+                                        } else {
+                                            var3089 = true;
+                                        }
+                                        if (!var3089) {
+                                            var2990 = false;
+                                            break;
+                                        }
+                                        var var3102: Int = var2989 - var2985;
+                                        var2989 = var3102;
+                                        if (var3102 < 0) {
+                                            var125 += var126;
+                                            var2989 += var2981;
+                                        }
+                                    }
+                                } else {
+                                    for (var3109 in var2736...(var2738 + 1)) {
+                                        var cellMap=host._level==null?null:host._level.map;var extraMap:LevelMap;            var var3202 = (var3109 >= 0 && var3109 < cellMap.wid && var125 >= 0 && var125 < cellMap.hei) && (!(cellMap.hasColl(var3109, var125) && cellMap.collisions[var3109 + var125 * cellMap.wid] & 4 == 0)) || (checkPlatforms && ({ extraMap = (host._level == null ? null : host._level.map); var3109 >= 0 && var3109 < extraMap.wid && var125 >= 0 && var125 < extraMap.hei && (extraMap.collisions[var3109 + var125 * extraMap.wid] & 8 != 0 && (!(extraMap.hasColl(var3109, var125 + 1)) || ({ var probeY: Int = var125 - 1; var3109 >= 0 && var3109 < extraMap.wid && probeY >= 0 && probeY < extraMap.hei && extraMap.collisions[var3109 + probeY * extraMap.wid] & 512 != 0; }))); }));
+                                        var var3212: Bool;
+                                        if (!var3202) {
+                                            var var3204: LevelMap = (host._level == null ? null : host._level.map);
+                                            var var3206: Int = cast(spot, Int);
+                                            var wid20: Int = var3204.wid;
+                                            var var3209: Int = var3109 + var125 * wid20;
+                                            if (var3209 >= var3204.fastSpots.length) {
+                                                var3212 = false;
+                                            } else {
+                                                var var3215: SpotFlags = var3204.fastSpots[var3209];
+                                                if (var3215 != null && (var3206 > 31 ? var3215.high : var3215.low) & 1 << var3206 != 0) { var3212 = true; } else { var3212 = false; }
+                                            }
+                                        } else {
+                                            var3212 = true;
+                                        }
+                                        if (!var3212) {
+                                            var2990 = false;
+                                            break;
+                                        }
+                                        var var3225: Int = var2989 - var2985;
+                                        var2989 = var3225;
+                                        if (var3225 < 0) {
+                                            var125 += var126;
+                                            var2989 += var2981;
+                                        }
+                                    }
+                                }
+                                var2691 = var2990;
+                            }
+                        } else {
+                            var var3229: Int = var2700;
+                            var var3230: Int = var2713;
+                            var var3231: Int = var2722;
+                            var var3232: Int = var2735;
+                            var var135=checkPlatforms?host.isPositionEmptyWithoutOneWay:host.isPositionEmpty;
+                            if (!(var135(var2700, var2713) && var135(var2722, var2735))) {var2691=false;}else{
+                                var var3236: Int = var2735 - var2713;
+                                var var3237: Int = var2722 - var2700;
+                                var var3239: Int = (var3236 < 0 ? -var3236 : var3236);
+                                var var3241: Int = (var3237 < 0 ? -var3237 : var3237);
+                                var var3242: Bool = var3239 > var3241;
+                                if(var3242){
+                                    var3229 = var2713;
+                                    var3230 = var2700;
+                                    var3231 = var2735;
+                                    var3232 = var2722;
+                                }
+                                if (var3231 < var3229) {
+                                    var var3243: Int = var3229;
+                                    var3229 = var3231;
+                                    var3231 = var3243;
+                                    var var3244: Int = var3230;
+                                    var3230 = var3232;
+                                    var3232 = var3244;
+                                }
+                                var var3245: Int = var3231 - var3229;
+                                var var3246: Int = var3232 - var3230;
+                                var var3250T: Int = (var3246 < 0 ? -var3246 : var3246);
+                                var var3250: Int = Math.floor(var3250T);
+                                var var3254: Int = Math.floor(var3245 / 2.0);
+                                var var3255: Int = var3230;
+                                var var3256: Int = (var3230 < var3232 ? 1 : -1);
+                                var var3257: Bool = true;
+                                if (var3242) {
+                                    for (var3261 in var3229...(var3231 + 1)) {
+                                        if (!((var135(var3255, var3261)) : Bool)) {
+                                            var3257 = false;
+                                            break;
+                                        }
+                                        var var3264: Int = var3254 - var3250;
+                                        var3254 = var3264;
+                                        if (var3264 < 0) {
+                                            var3255 += var3256;
+                                            var3254 += var3245;
+                                        }
+                                    }
+                                } else {
+                                    for (var3271 in var3229...(var3231 + 1)) {
+                                        if (!((var135(var3271, var3255)) : Bool)) {
+                                            var3257 = false;
+                                            break;
+                                        }
+                                        var var3274: Int = var3254 - var3250;
+                                        var3254 = var3274;
+                                        if (var3274 < 0) {
+                                            var3255 += var3256;
+                                            var3254 += var3245;
+                                        }
+                                    }
+                                }
+                                var2691 = var3257;
+                            }
+                        }
+                    }var var107=var2691;
+                    var670 = !var107;
                 } else {
-                    var116 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
-                    var128 = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var137 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
-                    var148 = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
-                    if (null != null) {
-                        var149 = var116;
-                        var29 = var128;
-                        var30 = var137;
-                        var31 = var148;
-                        if (this._level == null) {
-                            var151 = null;
-                        } else {
-                            var151 = this._level.map;
-                        }
-                        if (var116 >= 0 && var116 < var151.wid && var128 >= 0 && var128 < var151.hei) {
-                            if (var151.hasColl(var116, var128) && var151.collisions[var116 + var128 * var151.wid] & 4 == 0) {
-                                if (false) {
-                                    if (this._level == null) {
-                                        var19 = null;
-                                    } else {
-                                        var19 = this._level.map;
-                                    }
-                                    if (var116 >= 0 && var116 < var19.wid && var128 >= 0 && var128 < var19.hei) {
-                                        if (var19.collisions[var116 + var128 * var19.wid] & 8 != 0) {
-                                            if (var19.hasColl(var116, var128 + 1)) {
-                                                var37 = var116 >= 0 && var116 < var19.wid && var128 - 1 >= 0 && var128 - 1 < var19.hei && var19.collisions[var116 + (var128 - 1) * var19.wid] & 512 != 0;
-                                            } else {
-                                                var37 = true;
-                                            }
-                                        } else {
-                                            var37 = false;
-                                        }
-                                    } else {
-                                        var37 = false;
-                                    }
-                                } else {
-                                    var37 = false;
-                                }
-                            } else {
-                                var37 = true;
-                            }
-                        } else {
-                            if (false) {
-                                if (this._level == null) {
-                                    var19 = null;
-                                } else {
-                                    var19 = this._level.map;
-                                }
-                                if (var116 >= 0 && var116 < var19.wid && var128 >= 0 && var128 < var19.hei) {
-                                    if (var19.collisions[var116 + var128 * var19.wid] & 8 != 0) {
-                                        if (var19.hasColl(var116, var128 + 1)) {
-                                            var37 = var116 >= 0 && var116 < var19.wid && var128 - 1 >= 0 && var128 - 1 < var19.hei && var19.collisions[var116 + (var128 - 1) * var19.wid] & 512 != 0;
-                                        } else {
-                                            var37 = true;
-                                        }
-                                    } else {
-                                        var37 = false;
-                                    }
-                                } else {
-                                    var37 = false;
-                                }
-                            } else {
-                                var37 = false;
-                            }
-                        }
-                        if (!var37) {
-                            if (this._level == null) {
-                                var237 = null;
-                            } else {
-                                var237 = this._level.map;
-                            }
-                            var239 = cast(null, Int);
-                            var242 = var116 + var128 * var237.wid;
-                            if (var242 >= var237.fastSpots.length) {
-                                var40 = false;
-                            } else {
-                                var41 = var237.fastSpots[var242];
-                                if (var41 != null && (var239 > 31 ? var41.high : var41.low) & 1 << var239 != 0) { var40 = true; } else { var40 = false; }
-                            }
-                        } else {
-                            var40 = true;
-                        }
-                        if (var40) {
-                            if (this._level == null) {
-                                var253 = null;
-                            } else {
-                                var253 = this._level.map;
-                            }
-                            if (var137 >= 0 && var137 < var253.wid && var148 >= 0 && var148 < var253.hei) {
-                                if (var253.hasColl(var137, var148) && var253.collisions[var137 + var148 * var253.wid] & 4 == 0) {
-                                    if (false) {
-                                        if (this._level == null) {
-                                            var35 = null;
-                                        } else {
-                                            var35 = this._level.map;
-                                        }
-                                        if (var137 >= 0 && var137 < var35.wid && var148 >= 0 && var148 < var35.hei) {
-                                            if (var35.collisions[var137 + var148 * var35.wid] & 8 != 0) {
-                                                if (var35.hasColl(var137, var148 + 1)) {
-                                                    controller3 = var137 >= 0 && var137 < var35.wid && var148 - 1 >= 0 && var148 - 1 < var35.hei && var35.collisions[var137 + (var148 - 1) * var35.wid] & 512 != 0;
-                                                } else {
-                                                    controller3 = true;
-                                                }
-                                            } else {
-                                                controller3 = false;
-                                            }
-                                        } else {
-                                            controller3 = false;
-                                        }
-                                    } else {
-                                        controller3 = false;
-                                    }
-                                } else {
-                                    controller3 = true;
-                                }
-                            } else {
-                                if (false) {
-                                    if (this._level == null) {
-                                        var35 = null;
-                                    } else {
-                                        var35 = this._level.map;
-                                    }
-                                    if (var137 >= 0 && var137 < var35.wid && var148 >= 0 && var148 < var35.hei) {
-                                        if (var35.collisions[var137 + var148 * var35.wid] & 8 != 0) {
-                                            if (var35.hasColl(var137, var148 + 1)) {
-                                                controller3 = var137 >= 0 && var137 < var35.wid && var148 - 1 >= 0 && var148 - 1 < var35.hei && var35.collisions[var137 + (var148 - 1) * var35.wid] & 512 != 0;
-                                            } else {
-                                                controller3 = true;
-                                            }
-                                        } else {
-                                            controller3 = false;
-                                        }
-                                    } else {
-                                        controller3 = false;
-                                    }
-                                } else {
-                                    controller3 = false;
-                                }
-                            }
-                            if (!controller3) {
-                                if (this._level == null) {
-                                    var344 = null;
-                                } else {
-                                    var344 = this._level.map;
-                                }
-                                var346 = cast(null, Int);
-                                var349 = var137 + var148 * var344.wid;
-                                if (var349 >= var344.fastSpots.length) {
-                                    var45 = false;
-                                } else {
-                                    var354 = var344.fastSpots[var349];
-                                    if (var354 != null && (var346 > 31 ? var354.high : var354.low) & 1 << var346 != 0) { var45 = true; } else { var45 = false; }
-                                }
-                            } else {
-                                var45 = true;
-                            }
-                            var363 = !var45;
-                        } else {
-                            var363 = true;
-                        }
-                        if (var363) {
-                            var107 = false;
-                        } else {
-                            var366 = var148 - var128;
-                            var367 = var137 - var116;
-                            var369 = (var366 < 0 ? -var366 : var366);
-                            var371 = (var367 < 0 ? -var367 : var367);
-                            var372 = var369 > var371;
-                            if (var369 > var371) {
-                                var149 = var128;
-                                var29 = var116;
-                                var30 = var148;
-                                var31 = var137;
-                            }
-                            if (var30 < var149) {
-                                var373 = var149;
-                                var149 = var30;
-                                var30 = var373;
-                                var374 = var29;
-                                var29 = var31;
-                                var31 = var374;
-                            }
-                            var375 = var30 - var149;
-                            var376 = var31 - var29;
-                            var var378T: Int = (var376 < 0 ? -var376 : var376);
-                            var378 = Math.floor(var378T);
-                            var382 = Math.floor(var375 / 2.0);
-                            var49 = var29;
-                            var50 = (var29 < var31 ? 1 : -1);
-                            var383 = true;
-                            if (var372) {
-                                var52 = var30 + 1;
-                                for (var384 in var149...var52) {
-                                    if (this._level == null) {
-                                        var386 = null;
-                                    } else {
-                                        var386 = this._level.map;
-                                    }
-                                    if (var49 >= 0 && var49 < var386.wid && var384 >= 0 && var384 < var386.hei) {
-                                        if (var49 >= 0 && var49 < var386.wid && var384 >= 0 && var384 < var386.hei) {
-                                            wid2 = var386.wid;
-                                            var405 = var386.collisions[var49 + var384 * var386.wid] & 1 != 0;
-                                        } else {
-                                            var405 = true;
-                                        }
-                                        if (var405) {
-                                            wid3 = var386.wid;
-                                            if (var386.collisions[var49 + var384 * var386.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (this._level == null) {
-                                                        yr3 = null;
-                                                    } else {
-                                                        yr3 = this._level.map;
-                                                    }
-                                                    if (var49 >= 0 && var49 < yr3.wid && var384 >= 0 && var384 < yr3.hei) {
-                                                        if (yr3.collisions[var49 + var384 * yr3.wid] & 8 != 0) {
-                                                            if (yr3.hasColl(var49, var384 + 1)) {
-                                                                var58 = var49 >= 0 && var49 < yr3.wid && var384 - 1 >= 0 && var384 - 1 < yr3.hei && yr3.collisions[var49 + (var384 - 1) * yr3.wid] & 512 != 0;
-                                                            } else {
-                                                                var58 = true;
-                                                            }
-                                                        } else {
-                                                            var58 = false;
-                                                        }
-                                                    } else {
-                                                        var58 = false;
-                                                    }
-                                                } else {
-                                                    var58 = false;
-                                                }
-                                            } else {
-                                                var58 = true;
-                                            }
-                                        } else {
-                                            var58 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (this._level == null) {
-                                                yr3 = null;
-                                            } else {
-                                                yr3 = this._level.map;
-                                            }
-                                            if (var49 >= 0 && var49 < yr3.wid && var384 >= 0 && var384 < yr3.hei) {
-                                                if (yr3.collisions[var49 + var384 * yr3.wid] & 8 != 0) {
-                                                    if (yr3.hasColl(var49, var384 + 1)) {
-                                                        var58 = var49 >= 0 && var49 < yr3.wid && var384 - 1 >= 0 && var384 - 1 < yr3.hei && yr3.collisions[var49 + (var384 - 1) * yr3.wid] & 512 != 0;
-                                                    } else {
-                                                        var58 = true;
-                                                    }
-                                                } else {
-                                                    var58 = false;
-                                                }
-                                            } else {
-                                                var58 = false;
-                                            }
-                                        } else {
-                                            var58 = false;
-                                        }
-                                    }
-                                    if (!var58) {
-                                        if (this._level == null) {
-                                            var473 = null;
-                                        } else {
-                                            var473 = this._level.map;
-                                        }
-                                        var475 = cast(null, Int);
-                                        wid4 = var473.wid;
-                                        var478 = var49 + var384 * var473.wid;
-                                        if (var478 >= var473.fastSpots.length) {
-                                            groundYr3 = false;
-                                        } else {
-                                            var483 = var473.fastSpots[var478];
-                                            if (var483 != null && (var475 > 31 ? var483.high : var483.low) & 1 << var475 != 0) { groundYr3 = true; } else { groundYr3 = false; }
-                                        }
-                                    } else {
-                                        groundYr3 = true;
-                                    }
-                                    if (!groundYr3) {
-                                        var383 = false;
-                                        break;
-                                    }
-                                    var493 = var382 - var378;
-                                    var382 = var493;
-                                    if (var493 < 0) {
-                                        var49 += var50;
-                                        var382 += var375;
-                                    }
-                                }
-                            } else {
-                                var499 = var30 + 1;
-                                for (var500 in var149...var499) {
-                                    if (this._level == null) {
-                                        var502 = null;
-                                    } else {
-                                        var502 = this._level.map;
-                                    }
-                                    if (var500 >= 0 && var500 < var502.wid && var49 >= 0 && var49 < var502.hei) {
-                                        if (var500 >= 0 && var500 < var502.wid && var49 >= 0 && var49 < var502.hei) {
-                                            wid5 = var502.wid;
-                                            var524 = var502.collisions[var500 + var49 * var502.wid] & 1 != 0;
-                                        } else {
-                                            var524 = true;
-                                        }
-                                        if (var524) {
-                                            wid6 = var502.wid;
-                                            if (var502.collisions[var500 + var49 * var502.wid] & 4 == 0) {
-                                                if (false) {
-                                                    if (this._level == null) {
-                                                        var538 = null;
-                                                    } else {
-                                                        var538 = this._level.map;
-                                                    }
-                                                    if (var500 >= 0 && var500 < var538.wid && var49 >= 0 && var49 < var538.hei) {
-                                                        if (var538.collisions[var500 + var49 * var538.wid] & 8 != 0) {
-                                                            if (var538.hasColl(var500, var49 + 1)) {
-                                                                var593 = var500 >= 0 && var500 < var538.wid && var49 - 1 >= 0 && var49 - 1 < var538.hei && var538.collisions[var500 + (var49 - 1) * var538.wid] & 512 != 0;
-                                                            } else {
-                                                                var593 = true;
-                                                            }
-                                                        } else {
-                                                            var593 = false;
-                                                        }
-                                                    } else {
-                                                        var593 = false;
-                                                    }
-                                                } else {
-                                                    var593 = false;
-                                                }
-                                            } else {
-                                                var593 = true;
-                                            }
-                                        } else {
-                                            var593 = true;
-                                        }
-                                    } else {
-                                        if (false) {
-                                            if (this._level == null) {
-                                                var538 = null;
-                                            } else {
-                                                var538 = this._level.map;
-                                            }
-                                            if (var500 >= 0 && var500 < var538.wid && var49 >= 0 && var49 < var538.hei) {
-                                                if (var538.collisions[var500 + var49 * var538.wid] & 8 != 0) {
-                                                    if (var538.hasColl(var500, var49 + 1)) {
-                                                        var593 = var500 >= 0 && var500 < var538.wid && var49 - 1 >= 0 && var49 - 1 < var538.hei && var538.collisions[var500 + (var49 - 1) * var538.wid] & 512 != 0;
-                                                    } else {
-                                                        var593 = true;
-                                                    }
-                                                } else {
-                                                    var593 = false;
-                                                }
-                                            } else {
-                                                var593 = false;
-                                            }
-                                        } else {
-                                            var593 = false;
-                                        }
-                                    }
-                                    if (!var593) {
-                                        if (this._level == null) {
-                                            var595 = null;
-                                        } else {
-                                            var595 = this._level.map;
-                                        }
-                                        var597 = cast(null, Int);
-                                        wid7 = var595.wid;
-                                        var600 = var500 + var49 * var595.wid;
-                                        if (var600 >= var595.fastSpots.length) {
-                                            var603 = false;
-                                        } else {
-                                            var606 = var595.fastSpots[var600];
-                                            if (var606 != null && (var597 > 31 ? var606.high : var606.low) & 1 << var597 != 0) { var603 = true; } else { var603 = false; }
-                                        }
-                                    } else {
-                                        var603 = true;
-                                    }
-                                    if (!var603) {
-                                        var383 = false;
-                                        break;
-                                    }
-                                    var616 = var382 - var378;
-                                    var382 = var616;
-                                    if (var616 < 0) {
-                                        var49 += var50;
-                                        var382 += var375;
-                                    }
-                                }
-                            }
-                            var107 = var383;
-                        }
-                    } else {
-                        var620 = var116;
-                        var621 = var128;
-                        var622 = var137;
-                        var623 = var148;
-                        if (false) {
-                            var61 = this.isPositionEmptyWithoutOneWay;
-                        } else {
-                            var61 = this.isPositionEmpty;
-                        }
-                        if (var61(var116, var128) && var61(var137, var148)) {
-                            var627 = var148 - var128;
-                            var628 = var137 - var116;
-                            var630 = (var627 < 0 ? -var627 : var627);
-                            var632 = (var628 < 0 ? -var628 : var628);
-                            var633 = var630 > var632;
-                            if (var630 > var632) {
-                                var620 = var128;
-                                var621 = var116;
-                                var622 = var148;
-                                var623 = var137;
-                            }
-                            if (var622 < var620) {
-                                cx6 = var620;
-                                var620 = var622;
-                                var622 = cx6;
-                                var635 = var621;
-                                var621 = var623;
-                                var623 = var635;
-                            }
-                            var636 = var622 - var620;
-                            var637 = var623 - var621;
-                            var var641T: Int = (var637 < 0 ? -var637 : var637);
-                            var641 = Math.floor(var641T);
-                            var645 = Math.floor(var636 / 2.0);
-                            var646 = var621;
-                            var647 = (var621 < var623 ? 1 : -1);
-                            var648 = true;
-                            if (var633) {
-                                var651 = var622 + 1;
-                                for (var652 in var620...var651) {
-                                    if (!var61(var646, var652)) {
-                                        var648 = false;
-                                        break;
-                                    }
-                                    yr5 = var645 - var641;
-                                    var645 = yr5;
-                                    if (yr5 < 0) {
-                                        var646 += var647;
-                                        var645 += var636;
-                                    }
-                                }
-                            } else {
-                                var661 = var622 + 1;
-                                for (var662 in var620...var661) {
-                                    if (!var61(var662, var646)) {
-                                        var648 = false;
-                                        break;
-                                    }
-                                    var665 = var645 - var641;
-                                    var645 = var665;
-                                    if (var665 < 0) {
-                                        var646 += var647;
-                                        var645 += var636;
-                                    }
-                                }
-                            }
-                            var107 = var648;
-                        } else {
-                            var107 = false;
-                        }
-                    }
+                    var670 = true;
                 }
-                var670 = !var107;
             } else {
                 var670 = true;
             }
-        } else {
-            var670 = true;
-        }
-        if (var670) {
-            return false;
-        }
-        var var685: Float = (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0;
-        if ((var685 < 0.0 ? -var685 : var685) > 48.0 || (this.cy + this.yr) * 24.0 - this.hei * 0.5 < e.get_headY() - 36.0 - this.radius || (this.cy + this.yr) * 24.0 + 15.0 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
-            return false;
-        }
-        var arg0Cd: tool.Cooldown = this.cd;
-        arg0Cd._setF(1916796928, (cast 8) * this.cd.baseFps, false);
-        this.releaseItem(false);
-        this.grabbed = e;
-        var arg0Cd2: tool.Cooldown = this.cd;
-        arg0Cd2._unsetK(1170210816);
-        var arg0Cd3: tool.Cooldown = this.cd;
-        arg0Cd3._setF(-1488977920, 99999.0 * this.cd.baseFps, false);
-        var arg0Cd4: tool.Cooldown = this.cd;
-        arg0Cd4._setF(-1493172224, 99999.0 * this.cd.baseFps, false);
-        return true;
-    };
+            if (var670) {
+                return false;
+            }
+            var var685: Float = (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0;
+            if ((var685 < 0.0 ? -var685 : var685) > 48.0 || (this.cy + this.yr) * 24.0 - this.hei * 0.5 < e.get_headY() - 36.0 - this.radius || (this.cy + this.yr) * 24.0 - this.hei * 0.5 > (this.cy + this.yr) * 24.0 + 15.0) {
+                return false;
+            }
+            var arg0Cd: tool.Cooldown = this.cd;
+            arg0Cd._setF(1916796928, (cast 8) * this.cd.baseFps, false);
+            this.releaseItem(false);
+            this.grabbed = e;
+            var arg0Cd2: tool.Cooldown = this.cd;
+            arg0Cd2._unsetK(1170210816);
+            var arg0Cd3=this.cd;
+            arg0Cd3._setF(-1488977920, 99999.0 * this.cd.baseFps, false);
+            var arg0Cd4: tool.Cooldown = this.cd;
+            arg0Cd4._setF(-1493172224, 99999.0 * this.cd.baseFps, false);
+            return true;
+        };
         if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd._hasSetF(-1488977920, 0.03 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(1166016512)) {
             for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 41031) : Array<en.active.Turret>)) {
-                if (e2.canBeGrabbedByHomunculus() && !super.isOpponent(e2) && tryGrabStuff(e2)) {
+                if(!e2.canBeGrabbedByHomunculus()||super.isOpponent(e2))continue;if(tryGrabStuff(e2)){
                     break;
                 }
             }
             if (this.grabbed == null) {
                 for (e3 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 51275) : Array<en.inter.ExplosiveBarrel>)) {
-                    var canBeGrabbedByHomunculus2: Bool;
-                    canBeGrabbedByHomunculus2 = e3.canBeGrabbedByHomunculus();
-                    if (!canBeGrabbedByHomunculus2 || !tryGrabStuff(e3)) {
-                        continue;
-                    }
-                    e3.setActivatedByHero(true);
-                    e3.activate();
-                    break;
+                    if(!e3.canBeGrabbedByHomunculus())continue;if(tryGrabStuff(e3)){
+                        e3.setActivatedByHero(true);
+                        e3.activate();
+                        break;}
                 }
             }
         }
@@ -10179,10 +3525,9 @@ class Homunculus extends Entity {
                 if (gameHero6 == null) {
                     var3623 = 99999.0;
                 } else {
-                    var var3633: Float;
-                    var3633 = this.cx + this.xr - (gameHero6.cx + gameHero6.xr);
-                    var var3648: Float;
-                    var3648 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero6.cy + gameHero6.yr - 0.020833333333333332 * gameHero6.hei);
+                    var rpHalf3 = 0.020833333333333332;
+                    var var3633: Float = this.cx + this.xr - (gameHero6.cx + gameHero6.xr);
+                    var var3648: Float = this.cy + this.yr - rpHalf3 * this.hei - (gameHero6.cy + gameHero6.yr - rpHalf3 * gameHero6.hei);
                     var3623 = var3633 * var3633 + var3648 * var3648;
                 }
                 var3621 = Math.sqrt(var3623);
@@ -10196,31 +3541,26 @@ class Homunculus extends Entity {
         }
         if (this.victim != null) {
             var victim2: en.Mob = this.victim;
-            if (victim2.life > 0 && !victim2.destroyed && this.victim.canBeGrabbedByHomunculus()) {
+            if(victim2.life<=0||victim2.destroyed||!this.victim.canBeGrabbedByHomunculus())this.comeBack();else{
                 super.cancelVelocities();
                 if (this.cd.fastCheck.exists(-1491075072)) {
                     this.victim.setAffectS(15, 0.1);
                 }
-                if (0.0 < 0.15 && (cast 0) != 0.0) {
+                var stunDuration=0.15;            if (stunDuration > 0. && (cast 0) != 0.0) {
                     this.victim.setAffectS(15, 0.15);
                 }
                 if (!this.cd._hasSetF(1918894080, 0.2 * this.cd.baseFps, false)) {
-                    var a: tool.atk.AttackData;
-                    a = tool.atk.AttackUtils.createFromHero(this, (cast 60) * 0.2, null);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, (cast 60) * 0.2, null);
                     a.addTag(7);
                     tool.atk.AttackUtils.hit(a, this.victim);
                     if (this._level.game.user.br_hasAggressiveMobs() && Std.is(this.victim, en.Mob)) {
                         this.victim.setNemesisTarget(this._level.game.hero);
                     }
                 }
-            } else {
-                this.comeBack();
             }
         }
         if (!this._level.game.hasCinematic()) {
-            var bodyScale2: Float = this.bodyScale;
-            var var3739: Float = (1.0 - this.bodyScale) * 0.3;
-            this.bodyScale = bodyScale2 + var3739;
+            this.bodyScale+=(1.-this.bodyScale)*0.3;
         }
     }
 

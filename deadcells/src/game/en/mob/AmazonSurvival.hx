@@ -1204,74 +1204,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         var var28: Bool;
         if (Math.abs(this.dx) >= 0.01) {
-            if (this._level != null) {
-                var var18: LevelMap;
-                if (this._level == null) {
-                    var18 = null;
-                } else {
-                    var18 = this._level.map;
-                }
-                if (var18 != null) {
-                    var var103: LevelMap;
-                    if (this._level == null) {
-                        var103 = null;
-                    } else {
-                        var103 = this._level.map;
-                    }
-                    var cx3: Int;
-                    cx3 = this.cx;
-                    var var107: Int;
-                    var107 = this.cy + 1;
-                    var var132: LevelMap;
-                    var var134: Int;
-                    var var135: Int;
-                    if (var103.hasColl(cx3, var107)) {
-                        var yr2: Float;
-                        yr2 = this.yr;
-                        var var21: LevelMap;
-                        if (this._level == null) {
-                            var21 = null;
-                        } else {
-                            var21 = this._level.map;
-                        }
-                        var groundYr: Float;
-                        groundYr = var21.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr2 >= groundYr && this.dy == 0.0) {
-                            var28 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var132 = null;
-                                } else {
-                                    var132 = this._level.map;
-                                }
-                                var134 = this.cx;
-                                var135 = this.cy;
-                                var28 = var134 >= 0 && var134 < var132.wid && var135 >= 0 && var135 < var132.hei && var132.collisions[var134 + var135 * var132.wid] & 512 != 0;
-                            } else {
-                                var28 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var132 = null;
-                            } else {
-                                var132 = this._level.map;
-                            }
-                            var134 = this.cx;
-                            var135 = this.cy;
-                            var28 = var134 >= 0 && var134 < var132.wid && var135 >= 0 && var135 < var132.hei && var132.collisions[var134 + var135 * var132.wid] & 512 != 0;
-                        } else {
-                            var28 = false;
-                        }
-                    }
-                } else {
-                    var28 = false;
-                }
-            } else {
-                var28 = false;
-            }
+            var28 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var28 = false;
         }
@@ -1287,17 +1220,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 this.spr.get_anim().play("walk", null, null).loop(null);
             }
         }
-        var var27: Float;
-        var var40: Float;
         var var41: Bool;
         if (this.aTarget != null && !super.inBossRoom()) {
-            if (this.cy < this.aTarget.cy) {
-                var aTargetCx: Float;
-                aTargetCx = this.aTarget.cx;
-                var27 = this.aTarget.cy;
-                var cx2: Float;
-                cx2 = this.cx;
-                var40 = this.cy;
+            if (this.aTarget.cy > this.cy) {
+                var aTargetCx: Float = this.aTarget.cx;
+                var var27 = (this.aTarget.cy : Float);
+                var cx2: Float = this.cx;
+                var var40 = (this.cy : Float);
                 var41 = Math.sqrt((aTargetCx - cx2) * (aTargetCx - cx2) + (var27 - var40) * (var27 - var40)) < 8.0;
             } else {
                 var41 = true;
@@ -1325,487 +1254,283 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 this.spr.get_anim().play("land", null, null).stopOnLastFrame();
             }
         }
-        if (this.didIntroduce != false && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(-1746927616) && !this.cd.fastCheck.exists(-1744830464) && !this.cd.fastCheck.exists(1048576000)) {
-            if (this.cd.fastCheck.exists(73400320)) {
-                return;
-            }
-            if (this.cd.fastCheck.exists(1042284544)) {
-                return;
-            }
-            if (this.aTarget != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() == super.get_pf()) {
-                var aTarget4: Entity;
-                aTarget4 = this.aTarget;
-                var var290: Float;
+        if (!(this.didIntroduce != false && !this._level.game.hasCinematic() && !this.cd.fastCheck.exists(-1746927616) && !this.cd.fastCheck.exists(-1744830464) && !this.cd.fastCheck.exists(1048576000))) return;
+        if (this.cd.fastCheck.exists(73400320)) {
+            return;
+        }
+        if (this.cd.fastCheck.exists(1042284544)) {
+            return;
+        }
+        if (this.aTarget != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() == super.get_pf()) {
+            var aTarget4: Entity = this.aTarget;
+            var var290 = if (aTarget4 == null) {
+                99999.0;
+            } else {
+                var var27: Float;
                 if (aTarget4 == null) {
-                    var290 = 99999.0;
+                    var27 = 99999.0;
                 } else {
-                    if (aTarget4 == null) {
-                        var27 = 99999.0;
-                    } else {
-                        var40 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
-                        var var312: Float;
-                        var312 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget4.cy + aTarget4.yr - 0.020833333333333332 * aTarget4.hei);
-                        var27 = var40 * var40 + var312 * var312;
-                    }
-                    var290 = Math.sqrt(var27);
+                    var ctlHalf = 0.020833333333333332;
+                    var var40 = this.cx + this.xr - (aTarget4.cx + aTarget4.xr);
+                    var var312: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget4.cy + aTarget4.yr - ctlHalf * aTarget4.hei);
+                    var27 = var40 * var40 + var312 * var312;
                 }
-                if (var290 > 6.0 && !super.hasSkillCharging()) {
-                    this.walking = true;
-                    var move2: tool.AutoMove;
-                    move2 = this.move;
-                    var pf: Platform;
-                    pf = super.get_pf();
-                    var aTarget2: Entity;
-                    aTarget2 = this.aTarget;
-                    var var321: Int;
-                    if (aTarget2 == null) {
-                        var321 = this.dir;
-                    } else {
-                        var27 = (this.cx + this.xr) * 24.0;
-                        var321 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var27 ? -1 : 1);
-                    }
-                    var var330: Int;
-                    if (var321 == -1) {
-                        var330 = pf.left;
-                    } else {
-                        var330 = pf.left + pf.wid - 1;
-                    }
-                    var pf2: Platform;
-                    pf2 = super.get_pf();
-                    move2.goto(var330, pf2.walkY);
-                }
+                Math.sqrt(var27);
+            };
+            if (var290 > 6.0 && !super.hasSkillCharging()) {
+                this.walking = true;
+                var move2: tool.AutoMove = this.move;
+                var pf: Platform = super.get_pf();
+                var aTarget2: Entity = this.aTarget;
+                move2.goto((aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) == -1 ? pf.left : pf.left + pf.wid - 1, super.get_pf().walkY);
             }
-            if (this.aTarget != null && this.aTarget.get_pf() == null && super.inBossRoom()) {
-                var aTarget5: Entity;
-                aTarget5 = this.aTarget;
-                var var348: Float;
-                var348 = aTarget5.cx + aTarget5.xr - (this.cx + this.xr);
-                var27 = (var348 < 0.0 ? -var348 : var348);
-                if (var27 > 0.5 && !super.hasSkillCharging()) {
-                    this.walking = true;
-                    var move3: tool.AutoMove;
-                    move3 = this.move;
-                    var aTargetCx2: Int;
-                    aTargetCx2 = this.aTarget.cx;
-                    var var357: LevelMap;
-                    if (this._level == null) {
-                        var357 = null;
-                    } else {
-                        var357 = this._level.map;
-                    }
-                    var groundY: Int;
-                    groundY = var357.getGroundY(this.aTarget.cx, this.aTarget.cy);
-                    move3.goto(aTargetCx2, groundY);
-                } else {
-                    if (!super.hasSkillCharging()) {
-                        this.walking = false;
-                        var anim3: AnimManager;
-                        anim3 = this.spr.get_anim();
-                        var var379: String;
-                        if (!anim3.destroyed && anim3.stack.length > 0) {
-                            var379 = anim3.stack[0].group;
-                        } else {
-                            var379 = null;
-                        }
-                        if (var379 != "idle") {
-                            this.spr.get_anim().play("idle", null, null).loop(null);
-                        }
-                    }
-                }
-            }
-            var gameHero: en.Hero = this._level.game.hero;
-            var var392: Room;
-            if (gameHero._level == null) {
-                var392 = null;
+        }
+        if (this.aTarget != null && this.aTarget.get_pf() == null && super.inBossRoom()) {
+            var aTarget5: Entity = this.aTarget;
+            var var348: Float = aTarget5.cx + aTarget5.xr - (this.cx + this.xr);
+            if ((var348 < 0.0 ? -var348 : var348) > 0.5 && !super.hasSkillCharging()) {
+                this.walking = true;
+                this.move.goto(this.aTarget.cx, (this._level == null ? null : this._level.map).getGroundY(this.aTarget.cx, this.aTarget.cy));
             } else {
-                var var394: LevelMap;
-                if (gameHero._level == null) {
-                    var394 = null;
-                } else {
-                    var394 = gameHero._level.map;
+                if (!super.hasSkillCharging()) {
+                    this.walking = false;
+                    var anim3: AnimManager = this.spr.get_anim();
+                    var var379: String;
+                    if (!anim3.destroyed && anim3.stack.length > 0) {
+                        var379 = anim3.stack[0].group;
+                    } else {
+                        var379 = null;
+                    }
+                    if (var379 != "idle") {
+                        this.spr.get_anim().play("idle", null, null).loop(null);
+                    }
                 }
-                var392 = var394.getRoomAt(gameHero.cx, gameHero.cy);
             }
-            var var437: Bool;
-            if (var392 != null && this.aTarget != null && this.touchHeroWreckingBall()) {
-                var aTarget6: Entity;
-                aTarget6 = this.aTarget;
-                var var401: Float;
+        }
+        var gameHero: en.Hero = this._level.game.hero;
+        var var392: Room;
+        if (gameHero._level == null) {
+            var392 = null;
+        } else {
+            var var394: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
+            var392 = var394.getRoomAt(gameHero.cx, gameHero.cy);
+        }
+        var var437: Bool;
+        if (var392 != null && this.aTarget != null && this.touchHeroWreckingBall()) {
+            var aTarget6: Entity = this.aTarget;
+            var var401 = if (aTarget6 == null) {
+                99999.0;
+            } else {
+                var var27: Float;
                 if (aTarget6 == null) {
-                    var401 = 99999.0;
+                    var27 = 99999.0;
                 } else {
-                    if (aTarget6 == null) {
-                        var27 = 99999.0;
-                    } else {
-                        var40 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
-                        var var424: Float;
-                        var424 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget6.cy + aTarget6.yr - 0.020833333333333332 * aTarget6.hei);
-                        var27 = var40 * var40 + var424 * var424;
-                    }
-                    var401 = Math.sqrt(var27);
+                    var ctlHalf = 0.020833333333333332;
+                    var var40 = this.cx + this.xr - (aTarget6.cx + aTarget6.xr);
+                    var var424: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget6.cy + aTarget6.yr - ctlHalf * aTarget6.hei);
+                    var27 = var40 * var40 + var424 * var424;
                 }
-                if (!(var401 >= 5.0)) {
-                    var aTarget7: Entity;
-                    aTarget7 = this.aTarget;
-                    var27 = aTarget7.cy + aTarget7.yr - (this.cy + this.yr);
-                    var437 = (var27 < 0.0 ? -var27 : var27) >= 3.0;
-                } else {
-                    var437 = true;
-                }
+                Math.sqrt(var27);
+            };
+            if (!(var401 >= 5.0)) {
+                var aTarget7: Entity = this.aTarget;
+                var var27 = aTarget7.cy + aTarget7.yr - (this.cy + this.yr);
+                var437 = (var27 < 0.0 ? -var27 : var27) >= 3.0;
             } else {
-                var437 = false;
+                var437 = true;
             }
-            var var473: Bool;
-            if (var437) {
-                var aTarget8: Entity;
-                aTarget8 = this.aTarget;
-                var var439: Float;
+        } else {
+            var437 = false;
+        }
+        var var473: Bool;
+        if (var437) {
+            var aTarget8: Entity = this.aTarget;
+            var var439 = if (aTarget8 == null) {
+                99999.0;
+            } else {
+                var var27: Float;
                 if (aTarget8 == null) {
-                    var439 = 99999.0;
+                    var27 = 99999.0;
                 } else {
-                    if (aTarget8 == null) {
-                        var27 = 99999.0;
-                    } else {
-                        var40 = this.cx + this.xr - (aTarget8.cx + aTarget8.xr);
-                        var var462: Float;
-                        var462 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget8.cy + aTarget8.yr - 0.020833333333333332 * aTarget8.hei);
-                        var27 = var40 * var40 + var462 * var462;
-                    }
-                    var439 = Math.sqrt(var27);
+                    var ctlHalf = 0.020833333333333332;
+                    var var40 = this.cx + this.xr - (aTarget8.cx + aTarget8.xr);
+                    var var462: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget8.cy + aTarget8.yr - ctlHalf * aTarget8.hei);
+                    var27 = var40 * var40 + var462 * var462;
                 }
-                var473 = var439 <= (!this.manager.noChase && this.manager.activeAmazon.length != 1 ? 12.0 : 8.0);
+                Math.sqrt(var27);
+            };
+            var473 = var439 <= (this.manager.noChase || this.manager.activeAmazon.length == 1 ? 8.0 : 12.0);
+        } else {
+            var473 = false;
+        }
+        var var488: Bool;
+        if (var473) {
+            var aTarget9: Entity = this.aTarget;
+            var var480: Float = aTarget9.cx + aTarget9.xr - (this.cx + this.xr);
+            var488 = (var480 < 0.0 ? -var480 : var480) < (this.manager.noChase || this.manager.activeAmazon.length == 1 ? 8.0 : 12.0);
+        } else {
+            var488 = false;
+        }
+        if (var488 && !super.hasSkillCharging() && !super.aiLocked() && !this.cd.fastCheck.exists(-1696595968)) {
+            var oldSkill: OldSkill = super.getOldSkill("wreckingBallThrow");
+            if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                throw "Not a OldMobSkill: " + "wreckingBallThrow";
+            }
+            Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
+            this.walking = false;
+            return;
+        }
+        var var63: Bool;
+        if (!this.tpAwayFromHeroBool && this.aTarget != null && super.get_pf() != null && this.aTarget.get_pf() != null) {
+            var aTarget10: Entity = this.aTarget;
+            var var512 = if (aTarget10 == null) {
+                99999.0;
             } else {
-                var473 = false;
-            }
-            var var488: Bool;
-            if (var473) {
-                var aTarget9: Entity;
-                aTarget9 = this.aTarget;
-                var var480: Float;
-                var480 = aTarget9.cx + aTarget9.xr - (this.cx + this.xr);
-                var27 = (var480 < 0.0 ? -var480 : var480);
-                var488 = var27 < (!this.manager.noChase && this.manager.activeAmazon.length != 1 ? 12.0 : 8.0);
-            } else {
-                var488 = false;
-            }
-            if (var488 && !super.hasSkillCharging() && !super.aiLocked() && !this.cd.fastCheck.exists(-1696595968)) {
-                var oldSkill: OldSkill;
-                oldSkill = super.getOldSkill("wreckingBallThrow");
-                if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-                    throw "Not a OldMobSkill: " + "wreckingBallThrow";
-                }
-                Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
-                this.walking = false;
-                return;
-            }
-            var var63: Bool;
-            if (!this.tpAwayFromHeroBool && this.aTarget != null && super.get_pf() != null && this.aTarget.get_pf() != null) {
-                var aTarget10: Entity;
-                aTarget10 = this.aTarget;
-                var var512: Float;
+                var var27: Float;
                 if (aTarget10 == null) {
-                    var512 = 99999.0;
+                    var27 = 99999.0;
                 } else {
-                    if (aTarget10 == null) {
-                        var27 = 99999.0;
-                    } else {
-                        var40 = this.cx + this.xr - (aTarget10.cx + aTarget10.xr);
-                        var var535: Float;
-                        var535 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget10.cy + aTarget10.yr - 0.020833333333333332 * aTarget10.hei);
-                        var27 = var40 * var40 + var535 * var535;
-                    }
-                    var512 = Math.sqrt(var27);
+                    var ctlHalf = 0.020833333333333332;
+                    var var40 = this.cx + this.xr - (aTarget10.cx + aTarget10.xr);
+                    var var535: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget10.cy + aTarget10.yr - ctlHalf * aTarget10.hei);
+                    var27 = var40 * var40 + var535 * var535;
                 }
-                var63 = var512 > 14.0;
+                Math.sqrt(var27);
+            };
+            var63 = var512 > 14.0;
+        } else {
+            var63 = false;
+        }
+        if (var63 && super.get_pf() != this.aTarget.get_pf() && this.aTarget.get_pf().wid > 3 && !super.hasSkillCharging() && !this.manager.noChase && !super.inBossRoom() && !this.cd.fastCheck.exists(1042284544)) {
+            var oldSkill2: OldSkill = super.getOldSkill("teleport");
+            if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
+                throw "Not a OldMobSkill: " + "teleport";
+            }
+            Std.downcast(oldSkill2, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
+            this.walking = false;
+            return;
+        }
+        var var64: Bool;
+        if (!this.tpAwayFromHeroBool) {
+            var64 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        } else {
+            var64 = false;
+        }
+        var var66: Bool;
+        if (var64 && this.aTarget != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() != super.get_pf() && this.aTarget.canBeDetected() && !this.manager.noChase && !super.moveBlocked() && !super.aiLocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
+            var aTarget11: Entity = this.aTarget;
+            var66 = aTarget11._level != null && (aTarget11._level == null ? null : aTarget11._level.map) != null && ((aTarget11._level == null ? null : aTarget11._level.map).hasColl(aTarget11.cx, aTarget11.cy + 1) && aTarget11.yr >= (aTarget11._level == null ? null : aTarget11._level.map).getGroundYr(aTarget11.cx, aTarget11.cy, aTarget11.xr, aTarget11.yr) && aTarget11.dy == 0.0 || !aTarget11.ignoreSlopes && Math.abs(aTarget11.dy) < 0.1 && ({ var slopeMap: LevelMap = (aTarget11._level == null ? null : aTarget11._level.map); var slopeX: Int = aTarget11.cx; var slopeY: Int = aTarget11.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+        } else {
+            var66 = false;
+        }
+        var var71: Bool;
+        if (var66) {
+            var aTarget12: Entity = this.aTarget;
+            var var717: Float;
+            if (aTarget12 == null) {
+                var717 = 99999.0;
             } else {
-                var63 = false;
-            }
-            if (var63 && super.get_pf() != this.aTarget.get_pf() && this.aTarget.get_pf().wid > 3 && !super.hasSkillCharging() && !this.manager.noChase && !super.inBossRoom() && !this.cd.fastCheck.exists(1042284544)) {
-                var oldSkill2: OldSkill;
-                oldSkill2 = super.getOldSkill("teleport");
-                if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
-                    throw "Not a OldMobSkill: " + "teleport";
-                }
-                Std.downcast(oldSkill2, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
-                this.walking = false;
-                return;
-            }
-            var var64: Bool;
-            if (!this.tpAwayFromHeroBool) {
-                if (this._level != null) {
-                    var var573: LevelMap;
-                    if (this._level == null) {
-                        var573 = null;
-                    } else {
-                        var573 = this._level.map;
-                    }
-                    if (var573 != null) {
-                        var var576: LevelMap;
-                        if (this._level == null) {
-                            var576 = null;
-                        } else {
-                            var576 = this._level.map;
-                        }
-                        var cx4: Int;
-                        cx4 = this.cx;
-                        var var581: Int;
-                        var581 = this.cy + 1;
-                        var var613: LevelMap;
-                        var var615: Int;
-                        var var616: Int;
-                        if (var576.hasColl(cx4, var581)) {
-                            var yr3: Float;
-                            yr3 = this.yr;
-                            var var601: LevelMap;
-                            if (this._level == null) {
-                                var601 = null;
-                            } else {
-                                var601 = this._level.map;
-                            }
-                            var27 = var601.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                            if (yr3 >= var27 && this.dy == 0.0) {
-                                var64 = true;
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var613 = null;
-                                    } else {
-                                        var613 = this._level.map;
-                                    }
-                                    var615 = this.cx;
-                                    var616 = this.cy;
-                                    var64 = var615 >= 0 && var615 < var613.wid && var616 >= 0 && var616 < var613.hei && var613.collisions[var615 + var616 * var613.wid] & 512 != 0;
-                                } else {
-                                    var64 = false;
-                                }
-                            }
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var613 = null;
-                                } else {
-                                    var613 = this._level.map;
-                                }
-                                var615 = this.cx;
-                                var616 = this.cy;
-                                var64 = var615 >= 0 && var615 < var613.wid && var616 >= 0 && var616 < var613.hei && var613.collisions[var615 + var616 * var613.wid] & 512 != 0;
-                            } else {
-                                var64 = false;
-                            }
-                        }
-                    } else {
-                        var64 = false;
-                    }
-                } else {
-                    var64 = false;
-                }
-            } else {
-                var64 = false;
-            }
-            var var66: Bool;
-            if (var64 && this.aTarget != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() != super.get_pf() && this.aTarget.canBeDetected() && !this.manager.noChase && !super.moveBlocked() && !super.aiLocked() && !this.cd.fastCheck.exists(492830720) && this.teleJump.isReady()) {
-                var aTarget11: Entity;
-                aTarget11 = this.aTarget;
-                if (aTarget11._level != null) {
-                    var var653: LevelMap;
-                    if (aTarget11._level == null) {
-                        var653 = null;
-                    } else {
-                        var653 = aTarget11._level.map;
-                    }
-                    if (var653 != null) {
-                        var var656: LevelMap;
-                        if (aTarget11._level == null) {
-                            var656 = null;
-                        } else {
-                            var656 = aTarget11._level.map;
-                        }
-                        var cx5: Int;
-                        cx5 = aTarget11.cx;
-                        var var661: Int;
-                        var661 = aTarget11.cy + 1;
-                        var var695: LevelMap;
-                        var var697: Int;
-                        var var698: Int;
-                        if (var656.hasColl(cx5, var661)) {
-                            var yr4: Float;
-                            yr4 = aTarget11.yr;
-                            var var681: LevelMap;
-                            if (aTarget11._level == null) {
-                                var681 = null;
-                            } else {
-                                var681 = aTarget11._level.map;
-                            }
-                            var40 = var681.getGroundYr(aTarget11.cx, aTarget11.cy, aTarget11.xr, aTarget11.yr);
-                            if (yr4 >= var40 && aTarget11.dy == 0.0) {
-                                var66 = true;
-                            } else {
-                                if (!aTarget11.ignoreSlopes && Math.abs(aTarget11.dy) < 0.1) {
-                                    if (aTarget11._level == null) {
-                                        var695 = null;
-                                    } else {
-                                        var695 = aTarget11._level.map;
-                                    }
-                                    var697 = aTarget11.cx;
-                                    var698 = aTarget11.cy;
-                                    var66 = var697 >= 0 && var697 < var695.wid && var698 >= 0 && var698 < var695.hei && var695.collisions[var697 + var698 * var695.wid] & 512 != 0;
-                                } else {
-                                    var66 = false;
-                                }
-                            }
-                        } else {
-                            if (!aTarget11.ignoreSlopes && Math.abs(aTarget11.dy) < 0.1) {
-                                if (aTarget11._level == null) {
-                                    var695 = null;
-                                } else {
-                                    var695 = aTarget11._level.map;
-                                }
-                                var697 = aTarget11.cx;
-                                var698 = aTarget11.cy;
-                                var66 = var697 >= 0 && var697 < var695.wid && var698 >= 0 && var698 < var695.hei && var695.collisions[var697 + var698 * var695.wid] & 512 != 0;
-                            } else {
-                                var66 = false;
-                            }
-                        }
-                    } else {
-                        var66 = false;
-                    }
-                } else {
-                    var66 = false;
-                }
-            } else {
-                var66 = false;
-            }
-            var var71: Bool;
-            if (var66) {
-                var aTarget12: Entity;
-                aTarget12 = this.aTarget;
-                var var717: Float;
+                var var719: Float;
                 if (aTarget12 == null) {
-                    var717 = 99999.0;
+                    var719 = 99999.0;
                 } else {
-                    var var719: Float;
-                    if (aTarget12 == null) {
-                        var719 = 99999.0;
-                    } else {
-                        var var727: Float;
-                        var727 = this.cx + this.xr - (aTarget12.cx + aTarget12.xr);
-                        var var740: Float;
-                        var740 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget12.cy + aTarget12.yr - 0.020833333333333332 * aTarget12.hei);
-                        var719 = var727 * var727 + var740 * var740;
-                    }
-                    var717 = Math.sqrt(var719);
+                    var ctlHalf = 0.020833333333333332;
+                    var var727: Float = this.cx + this.xr - (aTarget12.cx + aTarget12.xr);
+                    var var740: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget12.cy + aTarget12.yr - ctlHalf * aTarget12.hei);
+                    var719 = var727 * var727 + var740 * var740;
                 }
-                var71 = var717 > 5.0 || Math.abs(this.aTarget.cy - this.cy) > 1.0 && Math.abs(this.aTarget.cy - this.cy) < 10.0;
-            } else {
-                var71 = false;
+                var717 = Math.sqrt(var719);
             }
-            if (var71 && !super.hasSkillCharging()) {
-                this.teleJump.prepare(null);
-                this.walking = false;
-                return;
-            }
-            if (this.nemesisTarget != null && super.get_pf() != null && !super.aiLocked()) {
-                super.setAttackTarget(this.nemesisTarget);
-                if (this.aTarget.get_pf() != null && this.aTarget.get_pf() == super.get_pf()) {
-                    var aTarget13: Entity;
-                    aTarget13 = this.aTarget;
-                    var var776: Float;
+            var71 = var717 > 5.0 || Math.abs(this.aTarget.cy - this.cy) > 1.0 && Math.abs(this.aTarget.cy - this.cy) < 10.0;
+        } else {
+            var71 = false;
+        }
+        if (var71 && !super.hasSkillCharging()) {
+            this.teleJump.prepare(null);
+            this.walking = false;
+            return;
+        }
+        if (this.nemesisTarget != null && super.get_pf() != null && !super.aiLocked()) {
+            super.setAttackTarget(this.nemesisTarget);
+            if (this.aTarget.get_pf() != null && this.aTarget.get_pf() == super.get_pf()) {
+                var aTarget13: Entity = this.aTarget;
+                var var776: Float;
+                if (aTarget13 == null) {
+                    var776 = 99999.0;
+                } else {
+                    var var778: Float;
                     if (aTarget13 == null) {
-                        var776 = 99999.0;
+                        var778 = 99999.0;
                     } else {
-                        var var778: Float;
-                        if (aTarget13 == null) {
-                            var778 = 99999.0;
-                        } else {
-                            var var788: Float;
-                            var788 = this.cx + this.xr - (aTarget13.cx + aTarget13.xr);
-                            var var803: Float;
-                            var803 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget13.cy + aTarget13.yr - 0.020833333333333332 * aTarget13.hei);
-                            var778 = var788 * var788 + var803 * var803;
-                        }
-                        var776 = Math.sqrt(var778);
+                        var ctlHalf = 0.020833333333333332;
+                        var var788: Float = this.cx + this.xr - (aTarget13.cx + aTarget13.xr);
+                        var var803: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget13.cy + aTarget13.yr - ctlHalf * aTarget13.hei);
+                        var778 = var788 * var788 + var803 * var803;
                     }
-                    if (var776 < 5.0 && !super.hasSkillCharging()) {
-                        var avoidedByBump: Bool;
-                        avoidedByBump = false;
-                        var forwardMaxBumpSpeed: Float;
-                        forwardMaxBumpSpeed = 0.2;
-                        var bdx2: Float;
-                        bdx2 = this.bdx;
-                        if (forwardMaxBumpSpeed < (bdx2 < 0.0 ? -bdx2 : bdx2)) {
-                            var aTarget14: Entity;
-                            aTarget14 = this.aTarget;
-                            var var826: Float;
-                            var826 = (aTarget14.cx + aTarget14.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                            var targetDir: Int;
-                            targetDir = (var826 > 0.0 ? 1 : (var826 < 0.0 ? -1 : 0));
-                            var bdx3: Float;
-                            bdx3 = this.bdx;
-                            var var72: Bool;
-                            if (targetDir == (bdx3 > 0.0 ? 1 : (bdx3 < 0.0 ? -1 : 0))) {
-                                var72 = true;
-                                avoidedByBump = true;
+                    var776 = Math.sqrt(var778);
+                }
+                if (var776 < 5.0 && !super.hasSkillCharging()) {
+                    var avoidedByBump: Bool = false;
+                    var forwardMaxBumpSpeed: Float = 0.2;
+                    var bdx2: Float = this.bdx;
+                    if (forwardMaxBumpSpeed < (bdx2 < 0.0 ? -bdx2 : bdx2)) {
+                        var aTarget14: Entity = this.aTarget;
+                        var var826: Float = (aTarget14.cx + aTarget14.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                        var targetDir: Int = (var826 > 0.0 ? 1 : (var826 < 0.0 ? -1 : 0));
+                        var bdx3: Float = this.bdx;
+                        if (targetDir == (bdx3 > 0.0 ? 1 : (bdx3 < 0.0 ? -1 : 0))) {
+                            avoidedByBump = true;
+                        } else {
+                            var aTarget3: Entity = this.aTarget;
+                            var var834: Float;
+                            if (aTarget3 == null) {
+                                var834 = 99999.0;
                             } else {
-                                var aTarget3: Entity;
-                                aTarget3 = this.aTarget;
-                                var var834: Float;
+                                var var836: Float;
                                 if (aTarget3 == null) {
-                                    var834 = 99999.0;
+                                    var836 = 99999.0;
                                 } else {
-                                    var var836: Float;
-                                    if (aTarget3 == null) {
-                                        var836 = 99999.0;
-                                    } else {
-                                        var var843: Float;
-                                        var843 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                                        var var856: Float;
-                                        var856 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
-                                        var836 = var843 * var843 + var856 * var856;
-                                    }
-                                    var834 = Math.sqrt(var836);
+                                    var ctlHalf = 0.020833333333333332;
+                                    var var843: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                                    var var856: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget3.cy + aTarget3.yr - ctlHalf * aTarget3.hei);
+                                    var836 = var843 * var843 + var856 * var856;
                                 }
-                                var72 = var834 < 1.0;
-                                avoidedByBump = var72;
+                                var834 = Math.sqrt(var836);
                             }
-                            if (!var72) {
-                                this.bdx *= 0.2;
-                                var var866: Int;
-                                var866 = (targetDir >= 0 ? 1 : -1);
-                                if (this.onDirChange != null && this.dir != var866) {
-                                    this.onDirChange(var866);
-                                }
-                                this.dir = var866;
-                                var cd5: tool.Cooldown;
-                                cd5 = this.cd;
-                                cd5._setF(618659840, cast(super.getOldSkillInfos("wreckingBallThrow").props.triggerDelay, Float) * this.cd.baseFps, false);
-                                return;
-                            }
+                            avoidedByBump = var834 < 1.0;
                         }
                         if (!avoidedByBump) {
-                            var pickedAttack: String;
-                            pickedAttack = "cc";
-                            if (this.ccNextIsCc2) {
-                                pickedAttack = "cc2";
-                                this.ccNextIsCc2 = false;
-                                this.ccMissedCounter = 0;
+                            this.bdx *= 0.2;
+                            var var866: Int = (targetDir >= 0 ? 1 : -1);
+                            if (this.onDirChange != null && this.dir != var866) {
+                                this.onDirChange(var866);
                             }
-                            var oldSkill3: OldSkill;
-                            oldSkill3 = super.getOldSkill(pickedAttack);
-                            if (!Std.is(oldSkill3, tool.skill.OldMobSkill)) {
-                                throw "Not a OldMobSkill: " + pickedAttack;
-                            }
-                            Std.downcast(oldSkill3, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
+                            this.dir = var866;
+                            var cd5: tool.Cooldown = this.cd;
+                            var rpCD = this.cd;
+                            cd5._setF(618659840, cast(super.getOldSkillInfos("wreckingBallThrow").props.triggerDelay, Float) * rpCD.baseFps, false);
                             return;
                         }
                     }
+                    if (!avoidedByBump) {
+                        var pickedAttack: String = "cc";
+                        if (this.ccNextIsCc2) {
+                            pickedAttack = "cc2";
+                            this.ccNextIsCc2 = false;
+                            this.ccMissedCounter = 0;
+                        }
+                        var oldSkill3: OldSkill = super.getOldSkill(pickedAttack);
+                        if (!Std.is(oldSkill3, tool.skill.OldMobSkill)) {
+                            throw "Not a OldMobSkill: " + pickedAttack;
+                        }
+                        Std.downcast(oldSkill3, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
+                        return;
+                    }
                 }
-                return;
             }
             return;
-        } else {
-            return;
         }
+        return;
     }
 
     public function touchHeroWreckingBall(): Bool {
@@ -2068,8 +1793,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             if (var33 != null) {
                 var var117: Bool;
                 if (this.manager.amazonTactic != null) {
-                    var managerAmazonTactic: en.mob.AmazonTactic;
-                    managerAmazonTactic = this.manager.amazonTactic;
+                    var managerAmazonTactic: en.mob.AmazonTactic = this.manager.amazonTactic;
                     var117 = managerAmazonTactic.life > 0 && !managerAmazonTactic.destroyed;
                 } else {
                     var117 = false;
@@ -2079,8 +1803,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var124 = false;
             }
             if (var124 && this.manager.amazonTactic.didIntroduce) {
-                var gameHero2: en.Hero;
-                gameHero2 = this._level.game.hero;
+                var gameHero2: en.Hero = this._level.game.hero;
                 var var132: Room;
                 if (gameHero2._level == null) {
                     var132 = null;
@@ -2088,13 +1811,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     var var134: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
                     var132 = var134.getRoomAt(gameHero2.cx, gameHero2.cy);
                 }
-                var markerBehindDoor: Marker;
-                markerBehindDoor = var132.getMarker("CustomSpot", "behindDoor");
+                var markerBehindDoor: Marker = var132.getMarker("CustomSpot", "behindDoor");
                 if (this.teleportTo == null) {
                     this.teleportTo = new tool.CPoint(0, 0);
                 }
-                var markerBehindDoorCx: Int;
-                markerBehindDoorCx = markerBehindDoor.cx;
+                var markerBehindDoorCx: Int = markerBehindDoor.cx;
                 var var145: Room;
                 if (this._level == null) {
                     var145 = null;
@@ -2103,8 +1824,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     var145 = var147.getRoomAt(this.cx, this.cy);
                 }
                 this.teleportTo.cx = markerBehindDoorCx + var145.x;
-                var markerBehindDoorCy: Int;
-                markerBehindDoorCy = markerBehindDoor.cy;
+                var markerBehindDoorCy: Int = markerBehindDoor.cy;
                 var var46: Room;
                 if (this._level == null) {
                     var46 = null;
@@ -2113,28 +1833,22 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     var46 = var156.getRoomAt(this.cx, this.cy);
                 }
                 this.teleportTo.cy = markerBehindDoorCy + var46.y;
-                var cd4: tool.Cooldown;
-                cd4 = this.cd;
+                var cd4: tool.Cooldown = this.cd;
                 cd4._setF(-1732247552, 3.0 * this.cd.baseFps, false);
-                var cd5: tool.Cooldown;
-                cd5 = this.cd;
+                var cd5: tool.Cooldown = this.cd;
                 cd5._setF(-1746927616, 99999.0 * this.cd.baseFps, false);
-                var cd6: tool.Cooldown;
-                cd6 = this.cd;
+                var cd6: tool.Cooldown = this.cd;
                 cd6._setF(-1744830464, 99999.0 * this.cd.baseFps, false);
-                var amazonTacticCd2: tool.Cooldown;
-                amazonTacticCd2 = this.manager.amazonTactic.cd;
+                var amazonTacticCd2: tool.Cooldown = this.manager.amazonTactic.cd;
                 amazonTacticCd2._unsetK(1042284544);
                 super.interruptSkills();
                 this.unlockAi();
-                var oldSkill2: OldSkill;
-                oldSkill2 = super.getOldSkill("teleport");
+                var oldSkill2: OldSkill = super.getOldSkill("teleport");
                 if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "teleport";
                 }
                 Std.downcast(oldSkill2, tool.skill.OldMobSkill).resetCoolDown();
-                var oldSkill3: OldSkill;
-                oldSkill3 = super.getOldSkill("teleport");
+                var oldSkill3: OldSkill = super.getOldSkill("teleport");
                 if (!Std.is(oldSkill3, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "teleport";
                 }
@@ -2147,66 +1861,41 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 0, null);
-        if (!this.inFirstBossFight && !this.inSecondBossFight) {
-            gc.cm.__add(() -> this.startDeathAnim(), 0, null);
-            if (this.manager.activeAmazon.length == 1) {
-                gc.cm.__add(() -> __anon_27178(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
-                gc.cm.__add(__anon_27180, 0, "deathAnim");
-                gc.cm.__add(() -> __anon_27181(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
-                gc.cm.__add(() -> __anon_27183(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
-            } else {
-                gc.cm.__add(() -> this.checkForBossRushEnrage(), 0, null);
-                gc.cm.__add(() -> this.spr.get_anim().play("death", null, null).stopOnLastFrame(), 0, null);
-                gc.cm.__add(__anon_27187, 1300, null);
-                gc.cm.__add(() -> __anon_27188(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
-                gc.cm.__add(() -> __anon_27190(__ClosureCtx_12091.Ctx(gc, this)), 0, null);
-            }
-            gc.cm.__add(__anon_27192, 350, null);
-            gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 0, null);
-            gc.cm.__add(() -> this.kill(), 0, null);
-            gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
-            gc.cm.__add(() -> this.tryToPreventDeathBool = false, 0, null);
-            gc.cm.__add(() -> gc.destroyed = true, 0, null);
-        } else {
+        gc.cm.__add(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
+        if (this.inFirstBossFight || this.inSecondBossFight) {
             gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd._setF(-1744830464, 99999.0 * this.cd.baseFps, false);
     }, 0, null);
-            gc.cm.__add(() -> this.tpAwayFromHeroBool = false, 0, null);
+            gc.cm.__add(function(): Void { this.tpAwayFromHeroBool = false; }, 0, null);
             if (this.manager.activeAmazon.length == 1) {
                 if (Std.is(this.manager.activeAmazon[0].amazon, en.mob.AmazonSurvival)) {
-                    gc.cm.__add(() -> this.spr.get_anim().play("death", null, null), 0, null);
-                    gc.cm.__add(() -> this.startPotionAnim(), 0, null);
+                    gc.cm.__add(function(): Void { this.spr.get_anim().play("death", null, null); }, 0, null);
+                    gc.cm.__add(function(): Void { this.startPotionAnim(); }, 0, null);
                     gc.cm.__add(__anon_27143, 800, null);
                 }
             }
-            gc.cm.__add(() -> this.drinkPotion(), 0, null);
+            gc.cm.__add(function(): Void { this.drinkPotion(); }, 0, null);
             gc.cm.__add(__anon_27145, 400, null);
             if (this.inSecondBossFight) {
-                gc.cm.__add(() -> this.inSecondBossFight = false, 0, null);
-                gc.cm.__add(() -> this.secondBossFightPotionTaken = true, 0, null);
+                gc.cm.__add(function(): Void { this.inSecondBossFight = false; }, 0, null);
+                gc.cm.__add(function(): Void { this.secondBossFightPotionTaken = true; }, 0, null);
             }
             if (this.manager.amazonTactic != null && this.manager.amazonTactic.cd != null) {
                 if (this.manager.amazonTactic.cd.fastCheck.exists(-1746927616)) {
-                    gc.cm.__add(() -> this.manager.amazonTactic.drinkPotion(), 0, null);
+                    gc.cm.__add(function(): Void { this.manager.amazonTactic.drinkPotion(); }, 0, null);
                     if (this.inSecondBossFight) {
-                        gc.cm.__add(() -> this.manager.amazonTactic.secondBossFightPotionTaken = true, 0, null);
-                        gc.cm.__add(() -> this.manager.amazonTactic.inSecondBossFight = false, 0, null);
-                        gc.cm.__add(() -> this.manager.amazonTactic.tpAwayFromHeroBool = false, 0, null);
+                        gc.cm.__add(function(): Void { this.manager.amazonTactic.secondBossFightPotionTaken = true; }, 0, null);
+                        gc.cm.__add(function(): Void { this.manager.amazonTactic.inSecondBossFight = false; }, 0, null);
+                        gc.cm.__add(function(): Void { this.manager.amazonTactic.tpAwayFromHeroBool = false; }, 0, null);
                     }
                 }
-                var amazonTacticCx: Float;
-                amazonTacticCx = this.manager.amazonTactic.cx;
-                var amazonTacticCy: Float;
-                amazonTacticCy = this.manager.amazonTactic.cy;
-                var cx2: Float;
-                cx2 = this.cx;
-                var cy2: Float;
-                cy2 = this.cy;
+                var amazonTacticCx: Float = this.manager.amazonTactic.cx;
+                var amazonTacticCy: Float = this.manager.amazonTactic.cy;
+                var cx2: Float = this.cx;
+                var cy2: Float = this.cy;
                 if (Math.sqrt((amazonTacticCx - cx2) * (amazonTacticCx - cx2) + (amazonTacticCy - cy2) * (amazonTacticCy - cy2)) > 16.0) {
-                    gc.cm.__add(() -> this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null), 0, null);
+                    gc.cm.__add(function(): Void { this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null); }, 0, null);
                 } else {
                     gc.cm.__add(function() {
         var managerAmazonSurvival: en.mob.AmazonSurvival = this.manager.amazonSurvival;
@@ -2220,53 +1909,79 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
             gc.cm.__add(__anon_27155, 1000, null);
             if (this.inFirstBossFight || this.inSecondBossFight) {
-                gc.cm.__add(() -> this.endBossFight(0.1), 0, null);
+                gc.cm.__add(function(): Void { this.endBossFight(0.1); }, 0, null);
                 if (this.manager.amazonTactic != null && this.manager.amazonTactic.cd != null && this.manager.amazonTactic.cd.fastCheck.exists(-1746927616)) {
-                    gc.cm.__add(() -> this.manager.amazonTactic.interruptSkills(), 0, null);
-                    gc.cm.__add(() -> this.manager.amazonTactic.unlockAi(), 0, null);
+                    gc.cm.__add(function(): Void { this.manager.amazonTactic.interruptSkills(); }, 0, null);
+                    gc.cm.__add(function(): Void { this.manager.amazonTactic.unlockAi(); }, 0, null);
                     gc.cm.__add(function() {
         var amazonTacticCd: tool.Cooldown = this.manager.amazonTactic.cd;
         amazonTacticCd._unsetK(-1746927616);
     }, 0, null);
-                    gc.cm.__add(() -> this.manager.amazonTactic.endBossFight(0.1), 0, null);
+                    gc.cm.__add(function(): Void { this.manager.amazonTactic.endBossFight(0.1); }, 0, null);
                 }
             }
-            gc.cm.__add(() -> this.manager.fireScroll = false, 0, null);
+            gc.cm.__add(function(): Void { this.manager.fireScroll = false; }, 0, null);
             gc.cm.__add(function() {
+        var cdInst: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
         var managerCd: tool.Cooldown = this.manager.cd;
         managerCd._setF(-1723858944, 3.0 * this.manager.cd.baseFps, false);
     }, 0, null);
             if (this.inSecondBossFight) {
-                gc.cm.__add(() -> this.secondBossFightPotionTaken = true, 0, null);
+                gc.cm.__add(function(): Void { this.secondBossFightPotionTaken = true; }, 0, null);
             } else {
                 if (this.inFirstBossFight) {
-                    gc.cm.__add(() -> this.firstBossFightPotionTaken = true, 0, null);
+                    gc.cm.__add(function(): Void { this.firstBossFightPotionTaken = true; }, 0, null);
                 }
             }
             gc.cm.__add(__anon_27165, 500, null);
-            gc.cm.__add(() -> this.cleanDOT(), 0, null);
+            gc.cm.__add(function(): Void { this.cleanDOT(); }, 0, null);
             if (this.inFirstBossFight) {
-                gc.cm.__add(() -> this.inFirstBossFight = false, 0, null);
+                gc.cm.__add(function(): Void { this.inFirstBossFight = false; }, 0, null);
             }
             if (this.inSecondBossFight) {
-                gc.cm.__add(() -> this.inSecondBossFight = false, 0, null);
+                gc.cm.__add(function(): Void { this.inSecondBossFight = false; }, 0, null);
             }
-            gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
+            gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
             gc.cm.__add(function() {
-        
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        
-        
-        
-
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, (__anon_27172).bind(viewport2, _), null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(rpZoom: Dynamic): Void { viewport2.set_zoom(cast(rpZoom, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
-            gc.cm.__add(() -> this.tryToPreventDeathBool = false, 0, null);
-            gc.cm.__add(() -> this.unlockAi(), 0, null);
-            gc.cm.__add(() -> gc.destroyed = true, 0, null);
-            gc.cm.__add(() -> this.endPotionAnim(), 0, null);
+            gc.cm.__add(function(): Void { this.tryToPreventDeathBool = false; }, 0, null);
+            gc.cm.__add(function(): Void { this.unlockAi(); }, 0, null);
+            gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
+            gc.cm.__add(function(): Void { this.endPotionAnim(); }, 0, null);
+        } else {
+            gc.cm.__add(function(): Void { this.startDeathAnim(); }, 0, null);
+            if (this.manager.activeAmazon.length == 1) {
+                gc.cm.__add(function(): Void {
+                    this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
+                }, 0, null);
+                gc.cm.__add(__anon_27180, 0, "deathAnim");
+                gc.cm.__add(function(): Void {
+                    gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
+                }, 0, null);
+                gc.cm.__add(function(): Void {
+                    gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
+                }, 0, null);
+            } else {
+                gc.cm.__add(function(): Void { this.checkForBossRushEnrage(); }, 0, null);
+                gc.cm.__add(function(): Void { this.spr.get_anim().play("death", null, null).stopOnLastFrame(); }, 0, null);
+                gc.cm.__add(__anon_27187, 1300, null);
+                gc.cm.__add(function(): Void {
+                    gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
+                }, 0, null);
+                gc.cm.__add(function(): Void {
+                    gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
+                }, 0, null);
+            }
+            gc.cm.__add(__anon_27192, 350, null);
+            gc.cm.__add(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
+            gc.cm.__add(function(): Void { this.kill(); }, 0, null);
+            gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
+            gc.cm.__add(function(): Void { this.tryToPreventDeathBool = false; }, 0, null);
+            gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
         }
         return true;
     }

@@ -999,6 +999,8 @@ class Assets {
                 var get2: SpriteLib = Assets.lib.get("atlas/AgressiveZombi.atlas");
                 var var406: Null<Float> = 0.5;
                 var var32: Null<Float> = cast 0;
+                var rpSmooth105: Null<Bool> = null;
+                var rpParent105: h2d.Object<Dynamic> = null;
                 if (var32 == null) {
                     var32 = 0.0;
                 }
@@ -1006,16 +1008,16 @@ class Assets {
                     var406 = 0.0;
                 }
                 var hSprite: HSprite = new HSprite(get2, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite);
+                if (rpParent105 != null) {
+                    rpParent105.addChild(hSprite);
                 }
                 var pivot2: SpritePivot = hSprite.pivot;
                 pivot2.centerFactorX = cast(var406, Float);
                 pivot2.centerFactorY = cast(var32, Float);
                 pivot2.usingFactor = true;
                 pivot2.isUndefined = false;
-                if (null != null) {
-                    hSprite.smooth = null;
+                if (rpSmooth105 != null) {
+                    hSprite.smooth = rpSmooth105;
                 }
                 spr = hSprite;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/AgressiveZombi0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1023,6 +1025,8 @@ class Assets {
                 var get3: SpriteLib = Assets.lib.get("atlas/ServanteC.atlas");
                 var var425: Null<Float> = 0.5;
                 var var427: Null<Float> = cast 0;
+                var rpSmooth104: Null<Bool> = null;
+                var rpParent104: h2d.Object<Dynamic> = null;
                 if (var427 == null) {
                     var427 = 0.0;
                 }
@@ -1030,16 +1034,16 @@ class Assets {
                     var425 = 0.0;
                 }
                 var hSprite2: HSprite = new HSprite(get3, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite2);
+                if (rpParent104 != null) {
+                    rpParent104.addChild(hSprite2);
                 }
                 var pivot3: SpritePivot = hSprite2.pivot;
                 pivot3.centerFactorX = cast(var425, Float);
                 pivot3.centerFactorY = cast(var427, Float);
                 pivot3.usingFactor = true;
                 pivot3.isUndefined = false;
-                if (null != null) {
-                    hSprite2.smooth = null;
+                if (rpSmooth104 != null) {
+                    hSprite2.smooth = rpSmooth104;
                 }
                 spr = hSprite2;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/ServanteC0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1047,6 +1051,8 @@ class Assets {
                 var get4: SpriteLib = Assets.lib.get("atlas/Servante.atlas");
                 var var454: Null<Float> = 0.5;
                 var var456: Null<Float> = 0.5;
+                var rpSmooth103: Null<Bool> = null;
+                var rpParent103: h2d.Object<Dynamic> = null;
                 if (var456 == null) {
                     var456 = 0.0;
                 }
@@ -1054,16 +1060,16 @@ class Assets {
                     var454 = 0.0;
                 }
                 var hSprite3: HSprite = new HSprite(get4, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite3);
+                if (rpParent103 != null) {
+                    rpParent103.addChild(hSprite3);
                 }
                 var pivot4: SpritePivot = hSprite3.pivot;
                 pivot4.centerFactorX = cast(var454, Float);
                 pivot4.centerFactorY = cast(var456, Float);
                 pivot4.usingFactor = true;
                 pivot4.isUndefined = false;
-                if (null != null) {
-                    hSprite3.smooth = null;
+                if (rpSmooth103 != null) {
+                    hSprite3.smooth = rpSmooth103;
                 }
                 spr = hSprite3;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Servante0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1071,6 +1077,8 @@ class Assets {
                 var get5: SpriteLib = Assets.lib.get("atlas/ServanteB.atlas");
                 var var483: Null<Float> = 0.5;
                 var var485: Null<Float> = cast 0;
+                var rpSmooth102: Null<Bool> = null;
+                var rpParent102: h2d.Object<Dynamic> = null;
                 if (var485 == null) {
                     var485 = 0.0;
                 }
@@ -1078,16 +1086,16 @@ class Assets {
                     var483 = 0.0;
                 }
                 var hSprite4: HSprite = new HSprite(get5, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite4);
+                if (rpParent102 != null) {
+                    rpParent102.addChild(hSprite4);
                 }
                 var pivot5: SpritePivot = hSprite4.pivot;
                 pivot5.centerFactorX = cast(var483, Float);
                 pivot5.centerFactorY = cast(var485, Float);
                 pivot5.usingFactor = true;
                 pivot5.isUndefined = false;
-                if (null != null) {
-                    hSprite4.smooth = null;
+                if (rpSmooth102 != null) {
+                    hSprite4.smooth = rpSmooth102;
                 }
                 spr = hSprite4;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/ServanteB0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1095,6 +1103,8 @@ class Assets {
                 var get6: SpriteLib = Assets.lib.get("atlas/AnchorBoy.atlas");
                 var var512: Null<Float> = 0.5;
                 var var514: Null<Float> = 0.5;
+                var rpSmooth101: Null<Bool> = null;
+                var rpParent101: h2d.Object<Dynamic> = null;
                 if (var514 == null) {
                     var514 = 0.0;
                 }
@@ -1102,16 +1112,16 @@ class Assets {
                     var512 = 0.0;
                 }
                 var hSprite5: HSprite = new HSprite(get6, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite5);
+                if (rpParent101 != null) {
+                    rpParent101.addChild(hSprite5);
                 }
                 var pivot6: SpritePivot = hSprite5.pivot;
                 pivot6.centerFactorX = cast(var512, Float);
                 pivot6.centerFactorY = cast(var514, Float);
                 pivot6.usingFactor = true;
                 pivot6.isUndefined = false;
-                if (null != null) {
-                    hSprite5.smooth = null;
+                if (rpSmooth101 != null) {
+                    hSprite5.smooth = rpSmooth101;
                 }
                 spr = hSprite5;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/AnchorBoy0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1119,6 +1129,8 @@ class Assets {
                 var get7: SpriteLib = Assets.lib.get("atlas/arbiter.atlas");
                 var var541: Null<Float> = 0.5;
                 var var543: Null<Float> = cast 0;
+                var rpSmooth100: Null<Bool> = null;
+                var rpParent100: h2d.Object<Dynamic> = null;
                 if (var543 == null) {
                     var543 = 0.0;
                 }
@@ -1126,16 +1138,16 @@ class Assets {
                     var541 = 0.0;
                 }
                 var hSprite6: HSprite = new HSprite(get7, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite6);
+                if (rpParent100 != null) {
+                    rpParent100.addChild(hSprite6);
                 }
                 var pivot7: SpritePivot = hSprite6.pivot;
                 pivot7.centerFactorX = cast(var541, Float);
                 pivot7.centerFactorY = cast(var543, Float);
                 pivot7.usingFactor = true;
                 pivot7.isUndefined = false;
-                if (null != null) {
-                    hSprite6.smooth = null;
+                if (rpSmooth100 != null) {
+                    hSprite6.smooth = rpSmooth100;
                 }
                 spr = hSprite6;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/arbiter0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1143,6 +1155,8 @@ class Assets {
                 var get8: SpriteLib = Assets.lib.get("atlas/skeletonArcher.atlas");
                 var var570: Null<Float> = 0.5;
                 var var572: Null<Float> = cast 0;
+                var rpSmooth99: Null<Bool> = null;
+                var rpParent99: h2d.Object<Dynamic> = null;
                 if (var572 == null) {
                     var572 = 0.0;
                 }
@@ -1150,16 +1164,16 @@ class Assets {
                     var570 = 0.0;
                 }
                 var hSprite7: HSprite = new HSprite(get8, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite7);
+                if (rpParent99 != null) {
+                    rpParent99.addChild(hSprite7);
                 }
                 var pivot8: SpritePivot = hSprite7.pivot;
                 pivot8.centerFactorX = cast(var570, Float);
                 pivot8.centerFactorY = cast(var572, Float);
                 pivot8.usingFactor = true;
                 pivot8.isUndefined = false;
-                if (null != null) {
-                    hSprite7.smooth = null;
+                if (rpSmooth99 != null) {
+                    hSprite7.smooth = rpSmooth99;
                 }
                 spr = hSprite7;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/skeletonArcher_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1167,6 +1181,8 @@ class Assets {
                 var get9: SpriteLib = Assets.lib.get("atlas/Statue4.atlas");
                 var var599: Null<Float> = 0.5;
                 var var601: Null<Float> = 0.5;
+                var rpSmooth98: Null<Bool> = null;
+                var rpParent98: h2d.Object<Dynamic> = null;
                 if (var601 == null) {
                     var601 = 0.0;
                 }
@@ -1174,16 +1190,16 @@ class Assets {
                     var599 = 0.0;
                 }
                 var hSprite8: HSprite = new HSprite(get9, "inactive", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite8);
+                if (rpParent98 != null) {
+                    rpParent98.addChild(hSprite8);
                 }
                 var pivot9: SpritePivot = hSprite8.pivot;
                 pivot9.centerFactorX = cast(var599, Float);
                 pivot9.centerFactorY = cast(var601, Float);
                 pivot9.usingFactor = true;
                 pivot9.isUndefined = false;
-                if (null != null) {
-                    hSprite8.smooth = null;
+                if (rpSmooth98 != null) {
+                    hSprite8.smooth = rpSmooth98;
                 }
                 spr = hSprite8;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Statue40_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1191,6 +1207,8 @@ class Assets {
                 var get10: SpriteLib = Assets.lib.get("atlas/axeKnight.atlas");
                 var var628: Null<Float> = 0.5;
                 var var630: Null<Float> = cast 0;
+                var rpSmooth97: Null<Bool> = null;
+                var rpParent97: h2d.Object<Dynamic> = null;
                 if (var630 == null) {
                     var630 = 0.0;
                 }
@@ -1198,22 +1216,24 @@ class Assets {
                     var628 = 0.0;
                 }
                 var hSprite9: HSprite = new HSprite(get10, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite9);
+                if (rpParent97 != null) {
+                    rpParent97.addChild(hSprite9);
                 }
                 var pivot10: SpritePivot = hSprite9.pivot;
                 pivot10.centerFactorX = cast(var628, Float);
                 pivot10.centerFactorY = cast(var630, Float);
                 pivot10.usingFactor = true;
                 pivot10.isUndefined = false;
-                if (null != null) {
-                    hSprite9.smooth = null;
+                if (rpSmooth97 != null) {
+                    hSprite9.smooth = rpSmooth97;
                 }
                 spr = hSprite9;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/axeKnight_n.png", hxd.res.Image); }) : hxd.res.Image));
             case "BatDasher":
                 var var653: Null<Float> = 0.5;
                 var var655: Null<Float> = cast 0;
+                var rpSmooth96: Null<Bool> = null;
+                var rpParent96: h2d.Object<Dynamic> = null;
                 if (var655 == null) {
                     var655 = 0.0;
                 }
@@ -1221,21 +1241,23 @@ class Assets {
                     var653 = 0.0;
                 }
                 var hSprite10: HSprite = new HSprite(Assets.gameElements, "brigitte", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite10);
+                if (rpParent96 != null) {
+                    rpParent96.addChild(hSprite10);
                 }
                 var pivot11: SpritePivot = hSprite10.pivot;
                 pivot11.centerFactorX = cast(var653, Float);
                 pivot11.centerFactorY = cast(var655, Float);
                 pivot11.usingFactor = true;
                 pivot11.isUndefined = false;
-                if (null != null) {
-                    hSprite10.smooth = null;
+                if (rpSmooth96 != null) {
+                    hSprite10.smooth = rpSmooth96;
                 }
                 spr = hSprite10;
             case "BatDasherPurple":
                 var var674: Null<Float> = 0.5;
                 var var676: Null<Float> = cast 0;
+                var rpSmooth95: Null<Bool> = null;
+                var rpParent95: h2d.Object<Dynamic> = null;
                 if (var676 == null) {
                     var676 = 0.0;
                 }
@@ -1243,21 +1265,23 @@ class Assets {
                     var674 = 0.0;
                 }
                 var hSprite11: HSprite = new HSprite(Assets.gameElements, "brigittePurple", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite11);
+                if (rpParent95 != null) {
+                    rpParent95.addChild(hSprite11);
                 }
                 var pivot12: SpritePivot = hSprite11.pivot;
                 pivot12.centerFactorX = cast(var674, Float);
                 pivot12.centerFactorY = cast(var676, Float);
                 pivot12.usingFactor = true;
                 pivot12.isUndefined = false;
-                if (null != null) {
-                    hSprite11.smooth = null;
+                if (rpSmooth95 != null) {
+                    hSprite11.smooth = rpSmooth95;
                 }
                 spr = hSprite11;
             case "BatKamikaze":
                 var var695: Null<Float> = 0.5;
                 var var697: Null<Float> = cast 0;
+                var rpSmooth94: Null<Bool> = null;
+                var rpParent94: h2d.Object<Dynamic> = null;
                 if (var697 == null) {
                     var697 = 0.0;
                 }
@@ -1265,22 +1289,24 @@ class Assets {
                     var695 = 0.0;
                 }
                 var hSprite12: HSprite = new HSprite(Assets.gameElements, "doorBreaker", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite12);
+                if (rpParent94 != null) {
+                    rpParent94.addChild(hSprite12);
                 }
                 var pivot13: SpritePivot = hSprite12.pivot;
                 pivot13.centerFactorX = cast(var695, Float);
                 pivot13.centerFactorY = cast(var697, Float);
                 pivot13.usingFactor = true;
                 pivot13.isUndefined = false;
-                if (null != null) {
-                    hSprite12.smooth = null;
+                if (rpSmooth94 != null) {
+                    hSprite12.smooth = rpSmooth94;
                 }
                 spr = hSprite12;
             case "Behemoth":
                 var get11: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
                 var var720: Null<Float> = 0.5;
                 var var722: Null<Float> = cast 0;
+                var rpSmooth93: Null<Bool> = null;
+                var rpParent93: h2d.Object<Dynamic> = null;
                 if (var722 == null) {
                     var722 = 0.0;
                 }
@@ -1288,16 +1314,16 @@ class Assets {
                     var720 = 0.0;
                 }
                 var hSprite13: HSprite = new HSprite(get11, "behemothWalkIdleA", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite13);
+                if (rpParent93 != null) {
+                    rpParent93.addChild(hSprite13);
                 }
                 var pivot14: SpritePivot = hSprite13.pivot;
                 pivot14.centerFactorX = cast(var720, Float);
                 pivot14.centerFactorY = cast(var722, Float);
                 pivot14.usingFactor = true;
                 pivot14.isUndefined = false;
-                if (null != null) {
-                    hSprite13.smooth = null;
+                if (rpSmooth93 != null) {
+                    hSprite13.smooth = rpSmooth93;
                 }
                 spr = hSprite13;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/behemoth0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1305,6 +1331,8 @@ class Assets {
                 var get12: SpriteLib = Assets.lib.get("atlas/blobby.atlas");
                 var var749: Null<Float> = 0.5;
                 var var751: Null<Float> = cast 0;
+                var rpSmooth92: Null<Bool> = null;
+                var rpParent92: h2d.Object<Dynamic> = null;
                 if (var751 == null) {
                     var751 = 0.0;
                 }
@@ -1312,22 +1340,24 @@ class Assets {
                     var749 = 0.0;
                 }
                 var hSprite14: HSprite = new HSprite(get12, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite14);
+                if (rpParent92 != null) {
+                    rpParent92.addChild(hSprite14);
                 }
                 var pivot15: SpritePivot = hSprite14.pivot;
                 pivot15.centerFactorX = cast(var749, Float);
                 pivot15.centerFactorY = cast(var751, Float);
                 pivot15.usingFactor = true;
                 pivot15.isUndefined = false;
-                if (null != null) {
-                    hSprite14.smooth = null;
+                if (rpSmooth92 != null) {
+                    hSprite14.smooth = rpSmooth92;
                 }
                 spr = hSprite14;
             case "Blowgunner":
                 var get13: SpriteLib = Assets.lib.get("atlas/Blowgunner.atlas");
                 var var772: Null<Float> = 0.5;
                 var var774: Null<Float> = cast 0;
+                var rpSmooth91: Null<Bool> = null;
+                var rpParent91: h2d.Object<Dynamic> = null;
                 if (var774 == null) {
                     var774 = 0.0;
                 }
@@ -1335,16 +1365,16 @@ class Assets {
                     var772 = 0.0;
                 }
                 var hSprite15: HSprite = new HSprite(get13, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite15);
+                if (rpParent91 != null) {
+                    rpParent91.addChild(hSprite15);
                 }
                 var pivot16: SpritePivot = hSprite15.pivot;
                 pivot16.centerFactorX = cast(var772, Float);
                 pivot16.centerFactorY = cast(var774, Float);
                 pivot16.usingFactor = true;
                 pivot16.isUndefined = false;
-                if (null != null) {
-                    hSprite15.smooth = null;
+                if (rpSmooth91 != null) {
+                    hSprite15.smooth = rpSmooth91;
                 }
                 spr = hSprite15;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Blowgunner0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1352,6 +1382,8 @@ class Assets {
                 var get14: SpriteLib = Assets.lib.get("atlas/boilerroom.atlas");
                 var var801: Null<Float> = 0.5;
                 var var803: Null<Float> = 0.5;
+                var rpSmooth90: Null<Bool> = null;
+                var rpParent90: h2d.Object<Dynamic> = null;
                 if (var803 == null) {
                     var803 = 0.0;
                 }
@@ -1359,16 +1391,16 @@ class Assets {
                     var801 = 0.0;
                 }
                 var hSprite16: HSprite = new HSprite(get14, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite16);
+                if (rpParent90 != null) {
+                    rpParent90.addChild(hSprite16);
                 }
                 var pivot17: SpritePivot = hSprite16.pivot;
                 pivot17.centerFactorX = cast(var801, Float);
                 pivot17.centerFactorY = cast(var803, Float);
                 pivot17.usingFactor = true;
                 pivot17.isUndefined = false;
-                if (null != null) {
-                    hSprite16.smooth = null;
+                if (rpSmooth90 != null) {
+                    hSprite16.smooth = rpSmooth90;
                 }
                 spr = hSprite16;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/boilerroom_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1376,6 +1408,8 @@ class Assets {
                 var get15: SpriteLib = Assets.lib.get("atlas/Bomber.atlas");
                 var var830: Null<Float> = 0.5;
                 var var832: Null<Float> = cast 0;
+                var rpSmooth89: Null<Bool> = null;
+                var rpParent89: h2d.Object<Dynamic> = null;
                 if (var832 == null) {
                     var832 = 0.0;
                 }
@@ -1383,16 +1417,16 @@ class Assets {
                     var830 = 0.0;
                 }
                 var hSprite17: HSprite = new HSprite(get15, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite17);
+                if (rpParent89 != null) {
+                    rpParent89.addChild(hSprite17);
                 }
                 var pivot18: SpritePivot = hSprite17.pivot;
                 pivot18.centerFactorX = cast(var830, Float);
                 pivot18.centerFactorY = cast(var832, Float);
                 pivot18.usingFactor = true;
                 pivot18.isUndefined = false;
-                if (null != null) {
-                    hSprite17.smooth = null;
+                if (rpSmooth89 != null) {
+                    hSprite17.smooth = rpSmooth89;
                 }
                 spr = hSprite17;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Bomber0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1400,6 +1434,8 @@ class Assets {
                 var get16: SpriteLib = Assets.lib.get("atlas/BoneThrower.atlas");
                 var var859: Null<Float> = 0.5;
                 var var861: Null<Float> = cast 0;
+                var rpSmooth88: Null<Bool> = null;
+                var rpParent88: h2d.Object<Dynamic> = null;
                 if (var861 == null) {
                     var861 = 0.0;
                 }
@@ -1407,16 +1443,16 @@ class Assets {
                     var859 = 0.0;
                 }
                 var hSprite18: HSprite = new HSprite(get16, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite18);
+                if (rpParent88 != null) {
+                    rpParent88.addChild(hSprite18);
                 }
                 var pivot19: SpritePivot = hSprite18.pivot;
                 pivot19.centerFactorX = cast(var859, Float);
                 pivot19.centerFactorY = cast(var861, Float);
                 pivot19.usingFactor = true;
                 pivot19.isUndefined = false;
-                if (null != null) {
-                    hSprite18.smooth = null;
+                if (rpSmooth88 != null) {
+                    hSprite18.smooth = rpSmooth88;
                 }
                 spr = hSprite18;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/BoneThrower0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1424,6 +1460,8 @@ class Assets {
                 var get17: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedBow.atlas");
                 var var888: Null<Float> = 0.5;
                 var var890: Null<Float> = cast 0;
+                var rpSmooth87: Null<Bool> = null;
+                var rpParent87: h2d.Object<Dynamic> = null;
                 if (var890 == null) {
                     var890 = 0.0;
                 }
@@ -1431,16 +1469,16 @@ class Assets {
                     var888 = 0.0;
                 }
                 var hSprite19: HSprite = new HSprite(get17, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite19);
+                if (rpParent87 != null) {
+                    rpParent87.addChild(hSprite19);
                 }
                 var pivot20: SpritePivot = hSprite19.pivot;
                 pivot20.centerFactorX = cast(var888, Float);
                 pivot20.centerFactorY = cast(var890, Float);
                 pivot20.usingFactor = true;
                 pivot20.isUndefined = false;
-                if (null != null) {
-                    hSprite19.smooth = null;
+                if (rpSmooth87 != null) {
+                    hSprite19.smooth = rpSmooth87;
                 }
                 spr = hSprite19;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/BootlegBeheadedBow0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1448,6 +1486,8 @@ class Assets {
                 var get18: SpriteLib = Assets.lib.get("atlas/BootlegBeheaded.atlas");
                 var var917: Null<Float> = 0.5;
                 var var919: Null<Float> = cast 0;
+                var rpSmooth86: Null<Bool> = null;
+                var rpParent86: h2d.Object<Dynamic> = null;
                 if (var919 == null) {
                     var919 = 0.0;
                 }
@@ -1455,16 +1495,16 @@ class Assets {
                     var917 = 0.0;
                 }
                 var hSprite20: HSprite = new HSprite(get18, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite20);
+                if (rpParent86 != null) {
+                    rpParent86.addChild(hSprite20);
                 }
                 var pivot21: SpritePivot = hSprite20.pivot;
                 pivot21.centerFactorX = cast(var917, Float);
                 pivot21.centerFactorY = cast(var919, Float);
                 pivot21.usingFactor = true;
                 pivot21.isUndefined = false;
-                if (null != null) {
-                    hSprite20.smooth = null;
+                if (rpSmooth86 != null) {
+                    hSprite20.smooth = rpSmooth86;
                 }
                 spr = hSprite20;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/BootlegBeheaded0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1472,6 +1512,8 @@ class Assets {
                 var get19: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedShovel.atlas");
                 var var946: Null<Float> = 0.5;
                 var var948: Null<Float> = cast 0;
+                var rpSmooth85: Null<Bool> = null;
+                var rpParent85: h2d.Object<Dynamic> = null;
                 if (var948 == null) {
                     var948 = 0.0;
                 }
@@ -1479,16 +1521,16 @@ class Assets {
                     var946 = 0.0;
                 }
                 var hSprite21: HSprite = new HSprite(get19, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite21);
+                if (rpParent85 != null) {
+                    rpParent85.addChild(hSprite21);
                 }
                 var pivot22: SpritePivot = hSprite21.pivot;
                 pivot22.centerFactorX = cast(var946, Float);
                 pivot22.centerFactorY = cast(var948, Float);
                 pivot22.usingFactor = true;
                 pivot22.isUndefined = false;
-                if (null != null) {
-                    hSprite21.smooth = null;
+                if (rpSmooth85 != null) {
+                    hSprite21.smooth = rpSmooth85;
                 }
                 spr = hSprite21;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/BootlegBeheadedShovel0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1496,6 +1538,8 @@ class Assets {
                 var get20: SpriteLib = Assets.lib.get("atlas/BootlegBeheadedSword.atlas");
                 var var975: Null<Float> = 0.5;
                 var var977: Null<Float> = cast 0;
+                var rpSmooth84: Null<Bool> = null;
+                var rpParent84: h2d.Object<Dynamic> = null;
                 if (var977 == null) {
                     var977 = 0.0;
                 }
@@ -1503,16 +1547,16 @@ class Assets {
                     var975 = 0.0;
                 }
                 var hSprite22: HSprite = new HSprite(get20, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite22);
+                if (rpParent84 != null) {
+                    rpParent84.addChild(hSprite22);
                 }
                 var pivot23: SpritePivot = hSprite22.pivot;
                 pivot23.centerFactorX = cast(var975, Float);
                 pivot23.centerFactorY = cast(var977, Float);
                 pivot23.usingFactor = true;
                 pivot23.isUndefined = false;
-                if (null != null) {
-                    hSprite22.smooth = null;
+                if (rpSmooth84 != null) {
+                    hSprite22.smooth = rpSmooth84;
                 }
                 spr = hSprite22;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/BootlegBeheadedSword0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1520,6 +1564,8 @@ class Assets {
                 var get21: SpriteLib = Assets.lib.get("atlas/buer.atlas");
                 var var1004: Null<Float> = 0.5;
                 var var1006: Null<Float> = cast 0;
+                var rpSmooth83: Null<Bool> = null;
+                var rpParent83: h2d.Object<Dynamic> = null;
                 if (var1006 == null) {
                     var1006 = 0.0;
                 }
@@ -1527,16 +1573,16 @@ class Assets {
                     var1004 = 0.0;
                 }
                 var hSprite23: HSprite = new HSprite(get21, "Walk", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite23);
+                if (rpParent83 != null) {
+                    rpParent83.addChild(hSprite23);
                 }
                 var pivot24: SpritePivot = hSprite23.pivot;
                 pivot24.centerFactorX = cast(var1004, Float);
                 pivot24.centerFactorY = cast(var1006, Float);
                 pivot24.usingFactor = true;
                 pivot24.isUndefined = false;
-                if (null != null) {
-                    hSprite23.smooth = null;
+                if (rpSmooth83 != null) {
+                    hSprite23.smooth = rpSmooth83;
                 }
                 spr = hSprite23;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/buer0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1544,6 +1590,8 @@ class Assets {
                 var get22: SpriteLib = Assets.lib.get("atlas/basher.atlas");
                 var var1033: Null<Float> = 0.5;
                 var var1035: Null<Float> = cast 0;
+                var rpSmooth82: Null<Bool> = null;
+                var rpParent82: h2d.Object<Dynamic> = null;
                 if (var1035 == null) {
                     var1035 = 0.0;
                 }
@@ -1551,16 +1599,16 @@ class Assets {
                     var1033 = 0.0;
                 }
                 var hSprite24: HSprite = new HSprite(get22, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite24);
+                if (rpParent82 != null) {
+                    rpParent82.addChild(hSprite24);
                 }
                 var pivot25: SpritePivot = hSprite24.pivot;
                 pivot25.centerFactorX = cast(var1033, Float);
                 pivot25.centerFactorY = cast(var1035, Float);
                 pivot25.usingFactor = true;
                 pivot25.isUndefined = false;
-                if (null != null) {
-                    hSprite24.smooth = null;
+                if (rpSmooth82 != null) {
+                    hSprite24.smooth = rpSmooth82;
                 }
                 spr = hSprite24;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/basher_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1568,6 +1616,8 @@ class Assets {
                 var get23: SpriteLib = Assets.lib.get("atlas/grenadierCluster.atlas");
                 var var1062: Null<Float> = 0.5;
                 var var1064: Null<Float> = cast 0;
+                var rpSmooth81: Null<Bool> = null;
+                var rpParent81: h2d.Object<Dynamic> = null;
                 if (var1064 == null) {
                     var1064 = 0.0;
                 }
@@ -1575,16 +1625,16 @@ class Assets {
                     var1062 = 0.0;
                 }
                 var hSprite25: HSprite = new HSprite(get23, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite25);
+                if (rpParent81 != null) {
+                    rpParent81.addChild(hSprite25);
                 }
                 var pivot26: SpritePivot = hSprite25.pivot;
                 pivot26.centerFactorX = cast(var1062, Float);
                 pivot26.centerFactorY = cast(var1064, Float);
                 pivot26.usingFactor = true;
                 pivot26.isUndefined = false;
-                if (null != null) {
-                    hSprite25.smooth = null;
+                if (rpSmooth81 != null) {
+                    hSprite25.smooth = rpSmooth81;
                 }
                 spr = hSprite25;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/grenadierCluster_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1592,6 +1642,8 @@ class Assets {
                 var get24: SpriteLib = Assets.lib.get("atlas/comboter.atlas");
                 var var1091: Null<Float> = 0.5;
                 var var1093: Null<Float> = cast 0;
+                var rpSmooth80: Null<Bool> = null;
+                var rpParent80: h2d.Object<Dynamic> = null;
                 if (var1093 == null) {
                     var1093 = 0.0;
                 }
@@ -1599,16 +1651,16 @@ class Assets {
                     var1091 = 0.0;
                 }
                 var hSprite26: HSprite = new HSprite(get24, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite26);
+                if (rpParent80 != null) {
+                    rpParent80.addChild(hSprite26);
                 }
                 var pivot27: SpritePivot = hSprite26.pivot;
                 pivot27.centerFactorX = cast(var1091, Float);
                 pivot27.centerFactorY = cast(var1093, Float);
                 pivot27.usingFactor = true;
                 pivot27.isUndefined = false;
-                if (null != null) {
-                    hSprite26.smooth = null;
+                if (rpSmooth80 != null) {
+                    hSprite26.smooth = rpSmooth80;
                 }
                 spr = hSprite26;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/comboter_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1616,6 +1668,8 @@ class Assets {
                 var get25: SpriteLib = Assets.lib.get("atlas/CrossbowMan.atlas");
                 var var1120: Null<Float> = 0.5;
                 var var1122: Null<Float> = cast 0;
+                var rpSmooth79: Null<Bool> = null;
+                var rpParent79: h2d.Object<Dynamic> = null;
                 if (var1122 == null) {
                     var1122 = 0.0;
                 }
@@ -1623,16 +1677,16 @@ class Assets {
                     var1120 = 0.0;
                 }
                 var hSprite27: HSprite = new HSprite(get25, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite27);
+                if (rpParent79 != null) {
+                    rpParent79.addChild(hSprite27);
                 }
                 var pivot28: SpritePivot = hSprite27.pivot;
                 pivot28.centerFactorX = cast(var1120, Float);
                 pivot28.centerFactorY = cast(var1122, Float);
                 pivot28.usingFactor = true;
                 pivot28.isUndefined = false;
-                if (null != null) {
-                    hSprite27.smooth = null;
+                if (rpSmooth79 != null) {
+                    hSprite27.smooth = rpSmooth79;
                 }
                 spr = hSprite27;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/CrossbowMan0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1640,6 +1694,8 @@ class Assets {
                 var get26: SpriteLib = Assets.lib.get("atlas/Curser.atlas");
                 var var1149: Null<Float> = 0.5;
                 var var1151: Null<Float> = cast 0;
+                var rpSmooth78: Null<Bool> = null;
+                var rpParent78: h2d.Object<Dynamic> = null;
                 if (var1151 == null) {
                     var1151 = 0.0;
                 }
@@ -1647,16 +1703,16 @@ class Assets {
                     var1149 = 0.0;
                 }
                 var hSprite28: HSprite = new HSprite(get26, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite28);
+                if (rpParent78 != null) {
+                    rpParent78.addChild(hSprite28);
                 }
                 var pivot29: SpritePivot = hSprite28.pivot;
                 pivot29.centerFactorX = cast(var1149, Float);
                 pivot29.centerFactorY = cast(var1151, Float);
                 pivot29.usingFactor = true;
                 pivot29.isUndefined = false;
-                if (null != null) {
-                    hSprite28.smooth = null;
+                if (rpSmooth78 != null) {
+                    hSprite28.smooth = rpSmooth78;
                 }
                 spr = hSprite28;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Curser0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1664,6 +1720,8 @@ class Assets {
                 var get27: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
                 var var1178: Null<Float> = 0.5;
                 var var1180: Null<Float> = cast 0;
+                var rpSmooth77: Null<Bool> = null;
+                var rpParent77: h2d.Object<Dynamic> = null;
                 if (var1180 == null) {
                     var1180 = 0.0;
                 }
@@ -1671,16 +1729,16 @@ class Assets {
                     var1178 = 0.0;
                 }
                 var hSprite29: HSprite = new HSprite(get27, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite29);
+                if (rpParent77 != null) {
+                    rpParent77.addChild(hSprite29);
                 }
                 var pivot30: SpritePivot = hSprite29.pivot;
                 pivot30.centerFactorX = cast(var1178, Float);
                 pivot30.centerFactorY = cast(var1180, Float);
                 pivot30.usingFactor = true;
                 pivot30.isUndefined = false;
-                if (null != null) {
-                    hSprite29.smooth = null;
+                if (rpSmooth77 != null) {
+                    hSprite29.smooth = rpSmooth77;
                 }
                 spr = hSprite29;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Gardener0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1688,6 +1746,8 @@ class Assets {
                 var get28: SpriteLib = Assets.lib.get("atlas/deathMage.atlas");
                 var var1207: Null<Float> = 0.5;
                 var var1209: Null<Float> = cast 0;
+                var rpSmooth76: Null<Bool> = null;
+                var rpParent76: h2d.Object<Dynamic> = null;
                 if (var1209 == null) {
                     var1209 = 0.0;
                 }
@@ -1695,16 +1755,16 @@ class Assets {
                     var1207 = 0.0;
                 }
                 var hSprite30: HSprite = new HSprite(get28, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite30);
+                if (rpParent76 != null) {
+                    rpParent76.addChild(hSprite30);
                 }
                 var pivot31: SpritePivot = hSprite30.pivot;
                 pivot31.centerFactorX = cast(var1207, Float);
                 pivot31.centerFactorY = cast(var1209, Float);
                 pivot31.usingFactor = true;
                 pivot31.isUndefined = false;
-                if (null != null) {
-                    hSprite30.smooth = null;
+                if (rpSmooth76 != null) {
+                    hSprite30.smooth = rpSmooth76;
                 }
                 spr = hSprite30;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/deathMage0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1712,6 +1772,8 @@ class Assets {
                 var get29: SpriteLib = Assets.lib.get("atlas/defender.atlas");
                 var var1236: Null<Float> = 0.5;
                 var var1238: Null<Float> = cast 0;
+                var rpSmooth75: Null<Bool> = null;
+                var rpParent75: h2d.Object<Dynamic> = null;
                 if (var1238 == null) {
                     var1238 = 0.0;
                 }
@@ -1719,16 +1781,16 @@ class Assets {
                     var1236 = 0.0;
                 }
                 var hSprite31: HSprite = new HSprite(get29, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite31);
+                if (rpParent75 != null) {
+                    rpParent75.addChild(hSprite31);
                 }
                 var pivot32: SpritePivot = hSprite31.pivot;
                 pivot32.centerFactorX = cast(var1236, Float);
                 pivot32.centerFactorY = cast(var1238, Float);
                 pivot32.usingFactor = true;
                 pivot32.isUndefined = false;
-                if (null != null) {
-                    hSprite31.smooth = null;
+                if (rpSmooth75 != null) {
+                    hSprite31.smooth = rpSmooth75;
                 }
                 spr = hSprite31;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/defender0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1736,6 +1798,8 @@ class Assets {
                 var get30: SpriteLib = Assets.lib.get("atlas/Demon.atlas");
                 var var1265: Null<Float> = 0.5;
                 var var1267: Null<Float> = cast 0;
+                var rpSmooth74: Null<Bool> = null;
+                var rpParent74: h2d.Object<Dynamic> = null;
                 if (var1267 == null) {
                     var1267 = 0.0;
                 }
@@ -1743,16 +1807,16 @@ class Assets {
                     var1265 = 0.0;
                 }
                 var hSprite32: HSprite = new HSprite(get30, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite32);
+                if (rpParent74 != null) {
+                    rpParent74.addChild(hSprite32);
                 }
                 var pivot33: SpritePivot = hSprite32.pivot;
                 pivot33.centerFactorX = cast(var1265, Float);
                 pivot33.centerFactorY = cast(var1267, Float);
                 pivot33.usingFactor = true;
                 pivot33.isUndefined = false;
-                if (null != null) {
-                    hSprite32.smooth = null;
+                if (rpSmooth74 != null) {
+                    hSprite32.smooth = rpSmooth74;
                 }
                 spr = hSprite32;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Demon0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1760,6 +1824,8 @@ class Assets {
                 var get31: SpriteLib = Assets.lib.get("atlas/DookuHumanoid.atlas");
                 var var1294: Null<Float> = 0.5;
                 var var1296: Null<Float> = cast 0;
+                var rpSmooth73: Null<Bool> = null;
+                var rpParent73: h2d.Object<Dynamic> = null;
                 if (var1296 == null) {
                     var1296 = 0.0;
                 }
@@ -1767,16 +1833,16 @@ class Assets {
                     var1294 = 0.0;
                 }
                 var hSprite33: HSprite = new HSprite(get31, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite33);
+                if (rpParent73 != null) {
+                    rpParent73.addChild(hSprite33);
                 }
                 var pivot34: SpritePivot = hSprite33.pivot;
                 pivot34.centerFactorX = cast(var1294, Float);
                 pivot34.centerFactorY = cast(var1296, Float);
                 pivot34.usingFactor = true;
                 pivot34.isUndefined = false;
-                if (null != null) {
-                    hSprite33.smooth = null;
+                if (rpSmooth73 != null) {
+                    hSprite33.smooth = rpSmooth73;
                 }
                 spr = hSprite33;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/DookuHumanoid0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1784,6 +1850,8 @@ class Assets {
                 var get32: SpriteLib = Assets.lib.get("atlas/behemoth.atlas");
                 var var1323: Null<Float> = 0.5;
                 var var1325: Null<Float> = cast 0;
+                var rpSmooth72: Null<Bool> = null;
+                var rpParent72: h2d.Object<Dynamic> = null;
                 if (var1325 == null) {
                     var1325 = 0.0;
                 }
@@ -1791,16 +1859,16 @@ class Assets {
                     var1323 = 0.0;
                 }
                 var hSprite34: HSprite = new HSprite(get32, "behemothWalkIdleA", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite34);
+                if (rpParent72 != null) {
+                    rpParent72.addChild(hSprite34);
                 }
                 var pivot35: SpritePivot = hSprite34.pivot;
                 pivot35.centerFactorX = cast(var1323, Float);
                 pivot35.centerFactorY = cast(var1325, Float);
                 pivot35.usingFactor = true;
                 pivot35.isUndefined = false;
-                if (null != null) {
-                    hSprite34.smooth = null;
+                if (rpSmooth72 != null) {
+                    hSprite34.smooth = rpSmooth72;
                 }
                 spr = hSprite34;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/behemoth0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1808,6 +1876,8 @@ class Assets {
                 var get33: SpriteLib = Assets.lib.get("atlas/DoomBringer.atlas");
                 var var1352: Null<Float> = 0.5;
                 var var1354: Null<Float> = cast 0;
+                var rpSmooth71: Null<Bool> = null;
+                var rpParent71: h2d.Object<Dynamic> = null;
                 if (var1354 == null) {
                     var1354 = 0.0;
                 }
@@ -1815,16 +1885,16 @@ class Assets {
                     var1352 = 0.0;
                 }
                 var hSprite35: HSprite = new HSprite(get33, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite35);
+                if (rpParent71 != null) {
+                    rpParent71.addChild(hSprite35);
                 }
                 var pivot36: SpritePivot = hSprite35.pivot;
                 pivot36.centerFactorX = cast(var1352, Float);
                 pivot36.centerFactorY = cast(var1354, Float);
                 pivot36.usingFactor = true;
                 pivot36.isUndefined = false;
-                if (null != null) {
-                    hSprite35.smooth = null;
+                if (rpSmooth71 != null) {
+                    hSprite35.smooth = rpSmooth71;
                 }
                 spr = hSprite35;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/DoomBringer0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1832,6 +1902,8 @@ class Assets {
                 var get34: SpriteLib = Assets.lib.get("atlas/Duelist.atlas");
                 var var1381: Null<Float> = 0.5;
                 var var1383: Null<Float> = cast 0;
+                var rpSmooth70: Null<Bool> = null;
+                var rpParent70: h2d.Object<Dynamic> = null;
                 if (var1383 == null) {
                     var1383 = 0.0;
                 }
@@ -1839,16 +1911,16 @@ class Assets {
                     var1381 = 0.0;
                 }
                 var hSprite36: HSprite = new HSprite(get34, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite36);
+                if (rpParent70 != null) {
+                    rpParent70.addChild(hSprite36);
                 }
                 var pivot37: SpritePivot = hSprite36.pivot;
                 pivot37.centerFactorX = cast(var1381, Float);
                 pivot37.centerFactorY = cast(var1383, Float);
                 pivot37.usingFactor = true;
                 pivot37.isUndefined = false;
-                if (null != null) {
-                    hSprite36.smooth = null;
+                if (rpSmooth70 != null) {
+                    hSprite36.smooth = rpSmooth70;
                 }
                 spr = hSprite36;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Duelist0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1856,6 +1928,8 @@ class Assets {
                 var get35: SpriteLib = Assets.lib.get("atlas/earthquaker.atlas");
                 var var1410: Null<Float> = 0.5;
                 var var1412: Null<Float> = cast 0;
+                var rpSmooth69: Null<Bool> = null;
+                var rpParent69: h2d.Object<Dynamic> = null;
                 if (var1412 == null) {
                     var1412 = 0.0;
                 }
@@ -1863,16 +1937,16 @@ class Assets {
                     var1410 = 0.0;
                 }
                 var hSprite37: HSprite = new HSprite(get35, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite37);
+                if (rpParent69 != null) {
+                    rpParent69.addChild(hSprite37);
                 }
                 var pivot38: SpritePivot = hSprite37.pivot;
                 pivot38.centerFactorX = cast(var1410, Float);
                 pivot38.centerFactorY = cast(var1412, Float);
                 pivot38.usingFactor = true;
                 pivot38.isUndefined = false;
-                if (null != null) {
-                    hSprite37.smooth = null;
+                if (rpSmooth69 != null) {
+                    hSprite37.smooth = rpSmooth69;
                 }
                 spr = hSprite37;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/earthquaker0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1880,6 +1954,8 @@ class Assets {
                 var get36: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
                 var var1439: Null<Float> = 0.5;
                 var var1441: Null<Float> = cast 0;
+                var rpSmooth68: Null<Bool> = null;
+                var rpParent68: h2d.Object<Dynamic> = null;
                 if (var1441 == null) {
                     var1441 = 0.0;
                 }
@@ -1887,16 +1963,16 @@ class Assets {
                     var1439 = 0.0;
                 }
                 var hSprite38: HSprite = new HSprite(get36, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite38);
+                if (rpParent68 != null) {
+                    rpParent68.addChild(hSprite38);
                 }
                 var pivot39: SpritePivot = hSprite38.pivot;
                 pivot39.centerFactorX = cast(var1439, Float);
                 pivot39.centerFactorY = cast(var1441, Float);
                 pivot39.usingFactor = true;
                 pivot39.isUndefined = false;
-                if (null != null) {
-                    hSprite38.smooth = null;
+                if (rpSmooth68 != null) {
+                    hSprite38.smooth = rpSmooth68;
                 }
                 spr = hSprite38;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/zombie0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1904,6 +1980,8 @@ class Assets {
                 var get37: SpriteLib = Assets.lib.get("atlas/Enforcer.atlas");
                 var var1468: Null<Float> = 0.5;
                 var var1470: Null<Float> = cast 0;
+                var rpSmooth67: Null<Bool> = null;
+                var rpParent67: h2d.Object<Dynamic> = null;
                 if (var1470 == null) {
                     var1470 = 0.0;
                 }
@@ -1911,16 +1989,16 @@ class Assets {
                     var1468 = 0.0;
                 }
                 var hSprite39: HSprite = new HSprite(get37, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite39);
+                if (rpParent67 != null) {
+                    rpParent67.addChild(hSprite39);
                 }
                 var pivot40: SpritePivot = hSprite39.pivot;
                 pivot40.centerFactorX = cast(var1468, Float);
                 pivot40.centerFactorY = cast(var1470, Float);
                 pivot40.usingFactor = true;
                 pivot40.isUndefined = false;
-                if (null != null) {
-                    hSprite39.smooth = null;
+                if (rpSmooth67 != null) {
+                    hSprite39.smooth = rpSmooth67;
                 }
                 spr = hSprite39;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Enforcer0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1928,6 +2006,8 @@ class Assets {
                 var get38: SpriteLib = Assets.lib.get("atlas/FatZombie.atlas");
                 var var1497: Null<Float> = 0.5;
                 var var1499: Null<Float> = cast 0;
+                var rpSmooth66: Null<Bool> = null;
+                var rpParent66: h2d.Object<Dynamic> = null;
                 if (var1499 == null) {
                     var1499 = 0.0;
                 }
@@ -1935,16 +2015,16 @@ class Assets {
                     var1497 = 0.0;
                 }
                 var hSprite40: HSprite = new HSprite(get38, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite40);
+                if (rpParent66 != null) {
+                    rpParent66.addChild(hSprite40);
                 }
                 var pivot41: SpritePivot = hSprite40.pivot;
                 pivot41.centerFactorX = cast(var1497, Float);
                 pivot41.centerFactorY = cast(var1499, Float);
                 pivot41.usingFactor = true;
                 pivot41.isUndefined = false;
-                if (null != null) {
-                    hSprite40.smooth = null;
+                if (rpSmooth66 != null) {
+                    hSprite40.smooth = rpSmooth66;
                 }
                 spr = hSprite40;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/FatZombie0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1952,6 +2032,8 @@ class Assets {
                 var get39: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
                 var var1526: Null<Float> = 0.5;
                 var var1528: Null<Float> = cast 0;
+                var rpSmooth65: Null<Bool> = null;
+                var rpParent65: h2d.Object<Dynamic> = null;
                 if (var1528 == null) {
                     var1528 = 0.0;
                 }
@@ -1959,16 +2041,16 @@ class Assets {
                     var1526 = 0.0;
                 }
                 var hSprite41: HSprite = new HSprite(get39, "fly", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite41);
+                if (rpParent65 != null) {
+                    rpParent65.addChild(hSprite41);
                 }
                 var pivot42: SpritePivot = hSprite41.pivot;
                 pivot42.centerFactorX = cast(var1526, Float);
                 pivot42.centerFactorY = cast(var1528, Float);
                 pivot42.usingFactor = true;
                 pivot42.isUndefined = false;
-                if (null != null) {
-                    hSprite41.smooth = null;
+                if (rpSmooth65 != null) {
+                    hSprite41.smooth = rpSmooth65;
                 }
                 spr = hSprite41;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/macFly_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -1976,6 +2058,8 @@ class Assets {
                 var get40: SpriteLib = Assets.lib.get("atlas/immortalZombie.atlas");
                 var var1555: Null<Float> = 0.5;
                 var var1557: Null<Float> = cast 0;
+                var rpSmooth64: Null<Bool> = null;
+                var rpParent64: h2d.Object<Dynamic> = null;
                 if (var1557 == null) {
                     var1557 = 0.0;
                 }
@@ -1983,16 +2067,16 @@ class Assets {
                     var1555 = 0.0;
                 }
                 var hSprite42: HSprite = new HSprite(get40, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite42);
+                if (rpParent64 != null) {
+                    rpParent64.addChild(hSprite42);
                 }
                 var pivot43: SpritePivot = hSprite42.pivot;
                 pivot43.centerFactorX = cast(var1555, Float);
                 pivot43.centerFactorY = cast(var1557, Float);
                 pivot43.usingFactor = true;
                 pivot43.isUndefined = false;
-                if (null != null) {
-                    hSprite42.smooth = null;
+                if (rpSmooth64 != null) {
+                    hSprite42.smooth = rpSmooth64;
                 }
                 spr = hSprite42;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/immortalZombie_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2000,6 +2084,8 @@ class Assets {
                 var get41: SpriteLib = Assets.lib.get("atlas/fogger.atlas");
                 var var1584: Null<Float> = 0.5;
                 var var1586: Null<Float> = cast 0;
+                var rpSmooth63: Null<Bool> = null;
+                var rpParent63: h2d.Object<Dynamic> = null;
                 if (var1586 == null) {
                     var1586 = 0.0;
                 }
@@ -2007,16 +2093,16 @@ class Assets {
                     var1584 = 0.0;
                 }
                 var hSprite43: HSprite = new HSprite(get41, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite43);
+                if (rpParent63 != null) {
+                    rpParent63.addChild(hSprite43);
                 }
                 var pivot44: SpritePivot = hSprite43.pivot;
                 pivot44.centerFactorX = cast(var1584, Float);
                 pivot44.centerFactorY = cast(var1586, Float);
                 pivot44.usingFactor = true;
                 pivot44.isUndefined = false;
-                if (null != null) {
-                    hSprite43.smooth = null;
+                if (rpSmooth63 != null) {
+                    hSprite43.smooth = rpSmooth63;
                 }
                 spr = hSprite43;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/fogger_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2024,6 +2110,8 @@ class Assets {
                 var get42: SpriteLib = Assets.lib.get("atlas/Fugitive.atlas");
                 var var1613: Null<Float> = 0.5;
                 var var1615: Null<Float> = cast 0;
+                var rpSmooth62: Null<Bool> = null;
+                var rpParent62: h2d.Object<Dynamic> = null;
                 if (var1615 == null) {
                     var1615 = 0.0;
                 }
@@ -2031,16 +2119,16 @@ class Assets {
                     var1613 = 0.0;
                 }
                 var hSprite44: HSprite = new HSprite(get42, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite44);
+                if (rpParent62 != null) {
+                    rpParent62.addChild(hSprite44);
                 }
                 var pivot45: SpritePivot = hSprite44.pivot;
                 pivot45.centerFactorX = cast(var1613, Float);
                 pivot45.centerFactorY = cast(var1615, Float);
                 pivot45.usingFactor = true;
                 pivot45.isUndefined = false;
-                if (null != null) {
-                    hSprite44.smooth = null;
+                if (rpSmooth62 != null) {
+                    hSprite44.smooth = rpSmooth62;
                 }
                 spr = hSprite44;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Fugitive0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2048,6 +2136,8 @@ class Assets {
                 var get43: SpriteLib = Assets.lib.get("atlas/Gardener.atlas");
                 var var1642: Null<Float> = 0.5;
                 var var1644: Null<Float> = cast 0;
+                var rpSmooth61: Null<Bool> = null;
+                var rpParent61: h2d.Object<Dynamic> = null;
                 if (var1644 == null) {
                     var1644 = 0.0;
                 }
@@ -2055,23 +2145,26 @@ class Assets {
                     var1642 = 0.0;
                 }
                 var hSprite45: HSprite = new HSprite(get43, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite45);
+                if (rpParent61 != null) {
+                    rpParent61.addChild(hSprite45);
                 }
                 var pivot46: SpritePivot = hSprite45.pivot;
                 pivot46.centerFactorX = cast(var1642, Float);
                 pivot46.centerFactorY = cast(var1644, Float);
                 pivot46.usingFactor = true;
                 pivot46.isUndefined = false;
-                if (null != null) {
-                    hSprite45.smooth = null;
+                if (rpSmooth61 != null) {
+                    hSprite45.smooth = rpSmooth61;
                 }
                 spr = hSprite45;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Gardener0_n.png", hxd.res.Image); }) : hxd.res.Image));
-            case "Beholder", "BeholderTtcl", "GenericEliteInfos", "SewerTtcl", "Giant":
+            case "Beholder", "BeholderTtcl", "GenericEliteInfos", "SewerTtcl":
+            case "Giant":
             case "GoldenBatKamikaze":
                 var var1667: Null<Float> = 0.5;
                 var var1669: Null<Float> = cast 0;
+                var rpSmooth60: Null<Bool> = null;
+                var rpParent60: h2d.Object<Dynamic> = null;
                 if (var1669 == null) {
                     var1669 = 0.0;
                 }
@@ -2079,22 +2172,24 @@ class Assets {
                     var1667 = 0.0;
                 }
                 var hSprite46: HSprite = new HSprite(Assets.gameElements, "doorBreakerGolden", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite46);
+                if (rpParent60 != null) {
+                    rpParent60.addChild(hSprite46);
                 }
                 var pivot47: SpritePivot = hSprite46.pivot;
                 pivot47.centerFactorX = cast(var1667, Float);
                 pivot47.centerFactorY = cast(var1669, Float);
                 pivot47.usingFactor = true;
                 pivot47.isUndefined = false;
-                if (null != null) {
-                    hSprite46.smooth = null;
+                if (rpSmooth60 != null) {
+                    hSprite46.smooth = rpSmooth60;
                 }
                 spr = hSprite46;
             case "Golem":
                 var get44: SpriteLib = Assets.lib.get("atlas/golem.atlas");
                 var var1692: Null<Float> = 0.5;
                 var var1694: Null<Float> = cast 0;
+                var rpSmooth59: Null<Bool> = null;
+                var rpParent59: h2d.Object<Dynamic> = null;
                 if (var1694 == null) {
                     var1694 = 0.0;
                 }
@@ -2102,16 +2197,16 @@ class Assets {
                     var1692 = 0.0;
                 }
                 var hSprite47: HSprite = new HSprite(get44, "Idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite47);
+                if (rpParent59 != null) {
+                    rpParent59.addChild(hSprite47);
                 }
                 var pivot48: SpritePivot = hSprite47.pivot;
                 pivot48.centerFactorX = cast(var1692, Float);
                 pivot48.centerFactorY = cast(var1694, Float);
                 pivot48.usingFactor = true;
                 pivot48.isUndefined = false;
-                if (null != null) {
-                    hSprite47.smooth = null;
+                if (rpSmooth59 != null) {
+                    hSprite47.smooth = rpSmooth59;
                 }
                 spr = hSprite47;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/golem_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2119,6 +2214,8 @@ class Assets {
                 var get45: SpriteLib = Assets.lib.get("atlas/grenadier.atlas");
                 var var1721: Null<Float> = 0.5;
                 var var1723: Null<Float> = cast 0;
+                var rpSmooth58: Null<Bool> = null;
+                var rpParent58: h2d.Object<Dynamic> = null;
                 if (var1723 == null) {
                     var1723 = 0.0;
                 }
@@ -2126,16 +2223,16 @@ class Assets {
                     var1721 = 0.0;
                 }
                 var hSprite48: HSprite = new HSprite(get45, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite48);
+                if (rpParent58 != null) {
+                    rpParent58.addChild(hSprite48);
                 }
                 var pivot49: SpritePivot = hSprite48.pivot;
                 pivot49.centerFactorX = cast(var1721, Float);
                 pivot49.centerFactorY = cast(var1723, Float);
                 pivot49.usingFactor = true;
                 pivot49.isUndefined = false;
-                if (null != null) {
-                    hSprite48.smooth = null;
+                if (rpSmooth58 != null) {
+                    hSprite48.smooth = rpSmooth58;
                 }
                 spr = hSprite48;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/grenadier_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2143,6 +2240,8 @@ class Assets {
                 var get46: SpriteLib = Assets.lib.get("atlas/hammer.atlas");
                 var var1750: Null<Float> = 0.5;
                 var var1752: Null<Float> = cast 0;
+                var rpSmooth57: Null<Bool> = null;
+                var rpParent57: h2d.Object<Dynamic> = null;
                 if (var1752 == null) {
                     var1752 = 0.0;
                 }
@@ -2150,16 +2249,16 @@ class Assets {
                     var1750 = 0.0;
                 }
                 var hSprite49: HSprite = new HSprite(get46, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite49);
+                if (rpParent57 != null) {
+                    rpParent57.addChild(hSprite49);
                 }
                 var pivot50: SpritePivot = hSprite49.pivot;
                 pivot50.centerFactorX = cast(var1750, Float);
                 pivot50.centerFactorY = cast(var1752, Float);
                 pivot50.usingFactor = true;
                 pivot50.isUndefined = false;
-                if (null != null) {
-                    hSprite49.smooth = null;
+                if (rpSmooth57 != null) {
+                    hSprite49.smooth = rpSmooth57;
                 }
                 spr = hSprite49;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/hammer_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2167,6 +2266,8 @@ class Assets {
                 var get47: SpriteLib = Assets.lib.get("atlas/Harpy.atlas");
                 var var1779: Null<Float> = 0.5;
                 var var1781: Null<Float> = cast 0;
+                var rpSmooth56: Null<Bool> = null;
+                var rpParent56: h2d.Object<Dynamic> = null;
                 if (var1781 == null) {
                     var1781 = 0.0;
                 }
@@ -2174,16 +2275,16 @@ class Assets {
                     var1779 = 0.0;
                 }
                 var hSprite50: HSprite = new HSprite(get47, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite50);
+                if (rpParent56 != null) {
+                    rpParent56.addChild(hSprite50);
                 }
                 var pivot51: SpritePivot = hSprite50.pivot;
                 pivot51.centerFactorX = cast(var1779, Float);
                 pivot51.centerFactorY = cast(var1781, Float);
                 pivot51.usingFactor = true;
                 pivot51.isUndefined = false;
-                if (null != null) {
-                    hSprite50.smooth = null;
+                if (rpSmooth56 != null) {
+                    hSprite50.smooth = rpSmooth56;
                 }
                 spr = hSprite50;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Harpy0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2191,6 +2292,8 @@ class Assets {
                 var get48: SpriteLib = Assets.lib.get("atlas/HauntedArmor.atlas");
                 var var1808: Null<Float> = 0.5;
                 var var1810: Null<Float> = cast 0;
+                var rpSmooth55: Null<Bool> = null;
+                var rpParent55: h2d.Object<Dynamic> = null;
                 if (var1810 == null) {
                     var1810 = 0.0;
                 }
@@ -2198,16 +2301,16 @@ class Assets {
                     var1808 = 0.0;
                 }
                 var hSprite51: HSprite = new HSprite(get48, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite51);
+                if (rpParent55 != null) {
+                    rpParent55.addChild(hSprite51);
                 }
                 var pivot52: SpritePivot = hSprite51.pivot;
                 pivot52.centerFactorX = cast(var1808, Float);
                 pivot52.centerFactorY = cast(var1810, Float);
                 pivot52.usingFactor = true;
                 pivot52.isUndefined = false;
-                if (null != null) {
-                    hSprite51.smooth = null;
+                if (rpSmooth55 != null) {
+                    hSprite51.smooth = rpSmooth55;
                 }
                 spr = hSprite51;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/HauntedArmor0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2215,6 +2318,8 @@ class Assets {
                 var get49: SpriteLib = Assets.lib.get("atlas/hooker.atlas");
                 var var1837: Null<Float> = 0.5;
                 var var1839: Null<Float> = cast 0;
+                var rpSmooth54: Null<Bool> = null;
+                var rpParent54: h2d.Object<Dynamic> = null;
                 if (var1839 == null) {
                     var1839 = 0.0;
                 }
@@ -2222,16 +2327,16 @@ class Assets {
                     var1837 = 0.0;
                 }
                 var hSprite52: HSprite = new HSprite(get49, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite52);
+                if (rpParent54 != null) {
+                    rpParent54.addChild(hSprite52);
                 }
                 var pivot53: SpritePivot = hSprite52.pivot;
                 pivot53.centerFactorX = cast(var1837, Float);
                 pivot53.centerFactorY = cast(var1839, Float);
                 pivot53.usingFactor = true;
                 pivot53.isUndefined = false;
-                if (null != null) {
-                    hSprite52.smooth = null;
+                if (rpSmooth54 != null) {
+                    hSprite52.smooth = rpSmooth54;
                 }
                 spr = hSprite52;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/hooker_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2239,6 +2344,8 @@ class Assets {
                 var get50: SpriteLib = Assets.lib.get("atlas/Hurler.atlas");
                 var var1866: Null<Float> = 0.5;
                 var var1868: Null<Float> = cast 0;
+                var rpSmooth53: Null<Bool> = null;
+                var rpParent53: h2d.Object<Dynamic> = null;
                 if (var1868 == null) {
                     var1868 = 0.0;
                 }
@@ -2246,16 +2353,16 @@ class Assets {
                     var1866 = 0.0;
                 }
                 var hSprite53: HSprite = new HSprite(get50, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite53);
+                if (rpParent53 != null) {
+                    rpParent53.addChild(hSprite53);
                 }
                 var pivot54: SpritePivot = hSprite53.pivot;
                 pivot54.centerFactorX = cast(var1866, Float);
                 pivot54.centerFactorY = cast(var1868, Float);
                 pivot54.usingFactor = true;
                 pivot54.isUndefined = false;
-                if (null != null) {
-                    hSprite53.smooth = null;
+                if (rpSmooth53 != null) {
+                    hSprite53.smooth = rpSmooth53;
                 }
                 spr = hSprite53;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Hurler0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2263,6 +2370,8 @@ class Assets {
                 var get51: SpriteLib = Assets.lib.get("atlas/Imp.atlas");
                 var var1895: Null<Float> = 0.5;
                 var var1897: Null<Float> = 0.5;
+                var rpSmooth52: Null<Bool> = null;
+                var rpParent52: h2d.Object<Dynamic> = null;
                 if (var1897 == null) {
                     var1897 = 0.0;
                 }
@@ -2270,16 +2379,16 @@ class Assets {
                     var1895 = 0.0;
                 }
                 var hSprite54: HSprite = new HSprite(get51, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite54);
+                if (rpParent52 != null) {
+                    rpParent52.addChild(hSprite54);
                 }
                 var pivot55: SpritePivot = hSprite54.pivot;
                 pivot55.centerFactorX = cast(var1895, Float);
                 pivot55.centerFactorY = cast(var1897, Float);
                 pivot55.usingFactor = true;
                 pivot55.isUndefined = false;
-                if (null != null) {
-                    hSprite54.smooth = null;
+                if (rpSmooth52 != null) {
+                    hSprite54.smooth = rpSmooth52;
                 }
                 spr = hSprite54;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Imp0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2287,6 +2396,8 @@ class Assets {
                 var get52: SpriteLib = Assets.lib.get("atlas/Serpent.atlas");
                 var var1924: Null<Float> = 0.5;
                 var var1926: Null<Float> = cast 0;
+                var rpSmooth51: Null<Bool> = null;
+                var rpParent51: h2d.Object<Dynamic> = null;
                 if (var1926 == null) {
                     var1926 = 0.0;
                 }
@@ -2294,16 +2405,16 @@ class Assets {
                     var1924 = 0.0;
                 }
                 var hSprite55: HSprite = new HSprite(get52, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite55);
+                if (rpParent51 != null) {
+                    rpParent51.addChild(hSprite55);
                 }
                 var pivot56: SpritePivot = hSprite55.pivot;
                 pivot56.centerFactorX = cast(var1924, Float);
                 pivot56.centerFactorY = cast(var1926, Float);
                 pivot56.usingFactor = true;
                 pivot56.isUndefined = false;
-                if (null != null) {
-                    hSprite55.smooth = null;
+                if (rpSmooth51 != null) {
+                    hSprite55.smooth = rpSmooth51;
                 }
                 spr = hSprite55;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Serpent0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2311,6 +2422,8 @@ class Assets {
                 var get53: SpriteLib = Assets.lib.get("atlas/fingerOfTheKing.atlas");
                 var var1953: Null<Float> = 0.5;
                 var var1955: Null<Float> = cast 0;
+                var rpSmooth50: Null<Bool> = null;
+                var rpParent50: h2d.Object<Dynamic> = null;
                 if (var1955 == null) {
                     var1955 = 0.0;
                 }
@@ -2318,16 +2431,16 @@ class Assets {
                     var1953 = 0.0;
                 }
                 var hSprite56: HSprite = new HSprite(get53, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite56);
+                if (rpParent50 != null) {
+                    rpParent50.addChild(hSprite56);
                 }
                 var pivot57: SpritePivot = hSprite56.pivot;
                 pivot57.centerFactorX = cast(var1953, Float);
                 pivot57.centerFactorY = cast(var1955, Float);
                 pivot57.usingFactor = true;
                 pivot57.isUndefined = false;
-                if (null != null) {
-                    hSprite56.smooth = null;
+                if (rpSmooth50 != null) {
+                    hSprite56.smooth = rpSmooth50;
                 }
                 spr = hSprite56;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/fingerOfTheKing0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2335,6 +2448,8 @@ class Assets {
                 var get54: SpriteLib = Assets.lib.get("atlas/kunai.atlas");
                 var var1982: Null<Float> = 0.5;
                 var var1984: Null<Float> = cast 0;
+                var rpSmooth49: Null<Bool> = null;
+                var rpParent49: h2d.Object<Dynamic> = null;
                 if (var1984 == null) {
                     var1984 = 0.0;
                 }
@@ -2342,16 +2457,16 @@ class Assets {
                     var1982 = 0.0;
                 }
                 var hSprite57: HSprite = new HSprite(get54, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite57);
+                if (rpParent49 != null) {
+                    rpParent49.addChild(hSprite57);
                 }
                 var pivot58: SpritePivot = hSprite57.pivot;
                 pivot58.centerFactorX = cast(var1982, Float);
                 pivot58.centerFactorY = cast(var1984, Float);
                 pivot58.usingFactor = true;
                 pivot58.isUndefined = false;
-                if (null != null) {
-                    hSprite57.smooth = null;
+                if (rpSmooth49 != null) {
+                    hSprite57.smooth = rpSmooth49;
                 }
                 spr = hSprite57;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/kunai0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2359,6 +2474,8 @@ class Assets {
                 var get55: SpriteLib = Assets.lib.get("atlas/lancer.atlas");
                 var var2011: Null<Float> = 0.5;
                 var var2013: Null<Float> = cast 0;
+                var rpSmooth48: Null<Bool> = null;
+                var rpParent48: h2d.Object<Dynamic> = null;
                 if (var2013 == null) {
                     var2013 = 0.0;
                 }
@@ -2366,16 +2483,16 @@ class Assets {
                     var2011 = 0.0;
                 }
                 var hSprite58: HSprite = new HSprite(get55, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite58);
+                if (rpParent48 != null) {
+                    rpParent48.addChild(hSprite58);
                 }
                 var pivot59: SpritePivot = hSprite58.pivot;
                 pivot59.centerFactorX = cast(var2011, Float);
                 pivot59.centerFactorY = cast(var2013, Float);
                 pivot59.usingFactor = true;
                 pivot59.isUndefined = false;
-                if (null != null) {
-                    hSprite58.smooth = null;
+                if (rpSmooth48 != null) {
+                    hSprite58.smooth = rpSmooth48;
                 }
                 spr = hSprite58;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/lancer_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2383,6 +2500,8 @@ class Assets {
                 var get56: SpriteLib = Assets.lib.get("atlas/lancerPurple.atlas");
                 var var2040: Null<Float> = 0.5;
                 var var2042: Null<Float> = cast 0;
+                var rpSmooth47: Null<Bool> = null;
+                var rpParent47: h2d.Object<Dynamic> = null;
                 if (var2042 == null) {
                     var2042 = 0.0;
                 }
@@ -2390,16 +2509,16 @@ class Assets {
                     var2040 = 0.0;
                 }
                 var hSprite59: HSprite = new HSprite(get56, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite59);
+                if (rpParent47 != null) {
+                    rpParent47.addChild(hSprite59);
                 }
                 var pivot60: SpritePivot = hSprite59.pivot;
                 pivot60.centerFactorX = cast(var2040, Float);
                 pivot60.centerFactorY = cast(var2042, Float);
                 pivot60.usingFactor = true;
                 pivot60.isUndefined = false;
-                if (null != null) {
-                    hSprite59.smooth = null;
+                if (rpSmooth47 != null) {
+                    hSprite59.smooth = rpSmooth47;
                 }
                 spr = hSprite59;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/lancerPurple0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2407,6 +2526,8 @@ class Assets {
                 var get57: SpriteLib = Assets.lib.get("atlas/leapingDuelyst.atlas");
                 var var2069: Null<Float> = 0.5;
                 var var2071: Null<Float> = cast 0;
+                var rpSmooth46: Null<Bool> = null;
+                var rpParent46: h2d.Object<Dynamic> = null;
                 if (var2071 == null) {
                     var2071 = 0.0;
                 }
@@ -2414,16 +2535,16 @@ class Assets {
                     var2069 = 0.0;
                 }
                 var hSprite60: HSprite = new HSprite(get57, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite60);
+                if (rpParent46 != null) {
+                    rpParent46.addChild(hSprite60);
                 }
                 var pivot61: SpritePivot = hSprite60.pivot;
                 pivot61.centerFactorX = cast(var2069, Float);
                 pivot61.centerFactorY = cast(var2071, Float);
                 pivot61.usingFactor = true;
                 pivot61.isUndefined = false;
-                if (null != null) {
-                    hSprite60.smooth = null;
+                if (rpSmooth46 != null) {
+                    hSprite60.smooth = rpSmooth46;
                 }
                 spr = hSprite60;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/leapingDuelyst_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2431,6 +2552,8 @@ class Assets {
                 var get58: SpriteLib = Assets.lib.get("atlas/Librarian.atlas");
                 var var2098: Null<Float> = 0.5;
                 var var2100: Null<Float> = cast 0;
+                var rpSmooth45: Null<Bool> = null;
+                var rpParent45: h2d.Object<Dynamic> = null;
                 if (var2100 == null) {
                     var2100 = 0.0;
                 }
@@ -2438,16 +2561,16 @@ class Assets {
                     var2098 = 0.0;
                 }
                 var hSprite61: HSprite = new HSprite(get58, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite61);
+                if (rpParent45 != null) {
+                    rpParent45.addChild(hSprite61);
                 }
                 var pivot62: SpritePivot = hSprite61.pivot;
                 pivot62.centerFactorX = cast(var2098, Float);
                 pivot62.centerFactorY = cast(var2100, Float);
                 pivot62.usingFactor = true;
                 pivot62.isUndefined = false;
-                if (null != null) {
-                    hSprite61.smooth = null;
+                if (rpSmooth45 != null) {
+                    hSprite61.smooth = rpSmooth45;
                 }
                 spr = hSprite61;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Librarian0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2455,6 +2578,8 @@ class Assets {
                 var get59: SpriteLib = Assets.lib.get("atlas/mago360.atlas");
                 var var2127: Null<Float> = 0.5;
                 var var2129: Null<Float> = cast 0;
+                var rpSmooth44: Null<Bool> = null;
+                var rpParent44: h2d.Object<Dynamic> = null;
                 if (var2129 == null) {
                     var2129 = 0.0;
                 }
@@ -2462,16 +2587,16 @@ class Assets {
                     var2127 = 0.0;
                 }
                 var hSprite62: HSprite = new HSprite(get59, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite62);
+                if (rpParent44 != null) {
+                    rpParent44.addChild(hSprite62);
                 }
                 var pivot63: SpritePivot = hSprite62.pivot;
                 pivot63.centerFactorX = cast(var2127, Float);
                 pivot63.centerFactorY = cast(var2129, Float);
                 pivot63.usingFactor = true;
                 pivot63.isUndefined = false;
-                if (null != null) {
-                    hSprite62.smooth = null;
+                if (rpSmooth44 != null) {
+                    hSprite62.smooth = rpSmooth44;
                 }
                 spr = hSprite62;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/mago360_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2479,6 +2604,8 @@ class Assets {
                 var get60: SpriteLib = Assets.lib.get("atlas/Medusa.atlas");
                 var var2156: Null<Float> = 0.5;
                 var var2158: Null<Float> = cast 0;
+                var rpSmooth43: Null<Bool> = null;
+                var rpParent43: h2d.Object<Dynamic> = null;
                 if (var2158 == null) {
                     var2158 = 0.0;
                 }
@@ -2486,16 +2613,16 @@ class Assets {
                     var2156 = 0.0;
                 }
                 var hSprite63: HSprite = new HSprite(get60, "Idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite63);
+                if (rpParent43 != null) {
+                    rpParent43.addChild(hSprite63);
                 }
                 var pivot64: SpritePivot = hSprite63.pivot;
                 pivot64.centerFactorX = cast(var2156, Float);
                 pivot64.centerFactorY = cast(var2158, Float);
                 pivot64.usingFactor = true;
                 pivot64.isUndefined = false;
-                if (null != null) {
-                    hSprite63.smooth = null;
+                if (rpSmooth43 != null) {
+                    hSprite63.smooth = rpSmooth43;
                 }
                 spr = hSprite63;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Medusa0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2503,6 +2630,8 @@ class Assets {
                 var get61: SpriteLib = Assets.lib.get("atlas/Merman.atlas");
                 var var2185: Null<Float> = 0.5;
                 var var2187: Null<Float> = cast 0;
+                var rpSmooth42: Null<Bool> = null;
+                var rpParent42: h2d.Object<Dynamic> = null;
                 if (var2187 == null) {
                     var2187 = 0.0;
                 }
@@ -2510,16 +2639,16 @@ class Assets {
                     var2185 = 0.0;
                 }
                 var hSprite64: HSprite = new HSprite(get61, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite64);
+                if (rpParent42 != null) {
+                    rpParent42.addChild(hSprite64);
                 }
                 var pivot65: SpritePivot = hSprite64.pivot;
                 pivot65.centerFactorX = cast(var2185, Float);
                 pivot65.centerFactorY = cast(var2187, Float);
                 pivot65.usingFactor = true;
                 pivot65.isUndefined = false;
-                if (null != null) {
-                    hSprite64.smooth = null;
+                if (rpSmooth42 != null) {
+                    hSprite64.smooth = rpSmooth42;
                 }
                 spr = hSprite64;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Merman0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2527,6 +2656,8 @@ class Assets {
                 var get62: SpriteLib = Assets.lib.get("atlas/Mimic.atlas");
                 var var2214: Null<Float> = 0.5;
                 var var2216: Null<Float> = cast 0;
+                var rpSmooth41: Null<Bool> = null;
+                var rpParent41: h2d.Object<Dynamic> = null;
                 if (var2216 == null) {
                     var2216 = 0.0;
                 }
@@ -2534,16 +2665,16 @@ class Assets {
                     var2214 = 0.0;
                 }
                 var hSprite65: HSprite = new HSprite(get62, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite65);
+                if (rpParent41 != null) {
+                    rpParent41.addChild(hSprite65);
                 }
                 var pivot66: SpritePivot = hSprite65.pivot;
                 pivot66.centerFactorX = cast(var2214, Float);
                 pivot66.centerFactorY = cast(var2216, Float);
                 pivot66.usingFactor = true;
                 pivot66.isUndefined = false;
-                if (null != null) {
-                    hSprite65.smooth = null;
+                if (rpSmooth41 != null) {
+                    hSprite65.smooth = rpSmooth41;
                 }
                 spr = hSprite65;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Mimic0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2551,6 +2682,8 @@ class Assets {
                 var get63: SpriteLib = Assets.lib.get("atlas/werewolf.atlas");
                 var var2243: Null<Float> = 0.5;
                 var var2245: Null<Float> = cast 0;
+                var rpSmooth40: Null<Bool> = null;
+                var rpParent40: h2d.Object<Dynamic> = null;
                 if (var2245 == null) {
                     var2245 = 0.0;
                 }
@@ -2558,16 +2691,16 @@ class Assets {
                     var2243 = 0.0;
                 }
                 var hSprite66: HSprite = new HSprite(get63, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite66);
+                if (rpParent40 != null) {
+                    rpParent40.addChild(hSprite66);
                 }
                 var pivot67: SpritePivot = hSprite66.pivot;
                 pivot67.centerFactorX = cast(var2243, Float);
                 pivot67.centerFactorY = cast(var2245, Float);
                 pivot67.usingFactor = true;
                 pivot67.isUndefined = false;
-                if (null != null) {
-                    hSprite66.smooth = null;
+                if (rpSmooth40 != null) {
+                    hSprite66.smooth = rpSmooth40;
                 }
                 spr = hSprite66;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/werewolf0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2575,6 +2708,8 @@ class Assets {
                 var get64: SpriteLib = Assets.lib.get("atlas/Minimoth.atlas");
                 var var2272: Null<Float> = 0.5;
                 var var2274: Null<Float> = cast 0;
+                var rpSmooth39: Null<Bool> = null;
+                var rpParent39: h2d.Object<Dynamic> = null;
                 if (var2274 == null) {
                     var2274 = 0.0;
                 }
@@ -2582,16 +2717,16 @@ class Assets {
                     var2272 = 0.0;
                 }
                 var hSprite67: HSprite = new HSprite(get64, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite67);
+                if (rpParent39 != null) {
+                    rpParent39.addChild(hSprite67);
                 }
                 var pivot68: SpritePivot = hSprite67.pivot;
                 pivot68.centerFactorX = cast(var2272, Float);
                 pivot68.centerFactorY = cast(var2274, Float);
                 pivot68.usingFactor = true;
                 pivot68.isUndefined = false;
-                if (null != null) {
-                    hSprite67.smooth = null;
+                if (rpSmooth39 != null) {
+                    hSprite67.smooth = rpSmooth39;
                 }
                 spr = hSprite67;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Minimoth0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2599,6 +2734,8 @@ class Assets {
                 var get65: SpriteLib = Assets.lib.get("atlas/Necromant.atlas");
                 var var2301: Null<Float> = 0.5;
                 var var2303: Null<Float> = cast 0;
+                var rpSmooth38: Null<Bool> = null;
+                var rpParent38: h2d.Object<Dynamic> = null;
                 if (var2303 == null) {
                     var2303 = 0.0;
                 }
@@ -2606,16 +2743,16 @@ class Assets {
                     var2301 = 0.0;
                 }
                 var hSprite68: HSprite = new HSprite(get65, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite68);
+                if (rpParent38 != null) {
+                    rpParent38.addChild(hSprite68);
                 }
                 var pivot69: SpritePivot = hSprite68.pivot;
                 pivot69.centerFactorX = cast(var2301, Float);
                 pivot69.centerFactorY = cast(var2303, Float);
                 pivot69.usingFactor = true;
                 pivot69.isUndefined = false;
-                if (null != null) {
-                    hSprite68.smooth = null;
+                if (rpSmooth38 != null) {
+                    hSprite68.smooth = rpSmooth38;
                 }
                 spr = hSprite68;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Necromant0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2623,6 +2760,8 @@ class Assets {
                 var get66: SpriteLib = Assets.lib.get("atlas/ninja.atlas");
                 var var2330: Null<Float> = 0.5;
                 var var2332: Null<Float> = cast 0;
+                var rpSmooth37: Null<Bool> = null;
+                var rpParent37: h2d.Object<Dynamic> = null;
                 if (var2332 == null) {
                     var2332 = 0.0;
                 }
@@ -2630,16 +2769,16 @@ class Assets {
                     var2330 = 0.0;
                 }
                 var hSprite69: HSprite = new HSprite(get66, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite69);
+                if (rpParent37 != null) {
+                    rpParent37.addChild(hSprite69);
                 }
                 var pivot70: SpritePivot = hSprite69.pivot;
                 pivot70.centerFactorX = cast(var2330, Float);
                 pivot70.centerFactorY = cast(var2332, Float);
                 pivot70.usingFactor = true;
                 pivot70.isUndefined = false;
-                if (null != null) {
-                    hSprite69.smooth = null;
+                if (rpSmooth37 != null) {
+                    hSprite69.smooth = rpSmooth37;
                 }
                 spr = hSprite69;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/ninja_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2647,6 +2786,8 @@ class Assets {
                 var get67: SpriteLib = Assets.lib.get("atlas/rockLauncher.atlas");
                 var var2359: Null<Float> = 0.5;
                 var var2361: Null<Float> = cast 0;
+                var rpSmooth36: Null<Bool> = null;
+                var rpParent36: h2d.Object<Dynamic> = null;
                 if (var2361 == null) {
                     var2361 = 0.0;
                 }
@@ -2654,16 +2795,16 @@ class Assets {
                     var2359 = 0.0;
                 }
                 var hSprite70: HSprite = new HSprite(get67, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite70);
+                if (rpParent36 != null) {
+                    rpParent36.addChild(hSprite70);
                 }
                 var pivot71: SpritePivot = hSprite70.pivot;
                 pivot71.centerFactorX = cast(var2359, Float);
                 pivot71.centerFactorY = cast(var2361, Float);
                 pivot71.usingFactor = true;
                 pivot71.isUndefined = false;
-                if (null != null) {
-                    hSprite70.smooth = null;
+                if (rpSmooth36 != null) {
+                    hSprite70.smooth = rpSmooth36;
                 }
                 spr = hSprite70;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/rockLauncher_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2671,6 +2812,8 @@ class Assets {
                 var get68: SpriteLib = Assets.lib.get("atlas/pirate.atlas");
                 var var2388: Null<Float> = 0.5;
                 var var2390: Null<Float> = cast 0;
+                var rpSmooth35: Null<Bool> = null;
+                var rpParent35: h2d.Object<Dynamic> = null;
                 if (var2390 == null) {
                     var2390 = 0.0;
                 }
@@ -2678,16 +2821,16 @@ class Assets {
                     var2388 = 0.0;
                 }
                 var hSprite71: HSprite = new HSprite(get68, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite71);
+                if (rpParent35 != null) {
+                    rpParent35.addChild(hSprite71);
                 }
                 var pivot72: SpritePivot = hSprite71.pivot;
                 pivot72.centerFactorX = cast(var2388, Float);
                 pivot72.centerFactorY = cast(var2390, Float);
                 pivot72.usingFactor = true;
                 pivot72.isUndefined = false;
-                if (null != null) {
-                    hSprite71.smooth = null;
+                if (rpSmooth35 != null) {
+                    hSprite71.smooth = rpSmooth35;
                 }
                 spr = hSprite71;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/pirate_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2695,6 +2838,8 @@ class Assets {
                 var get69: SpriteLib = Assets.lib.get("atlas/Laurel.atlas");
                 var var2417: Null<Float> = 0.5;
                 var var2419: Null<Float> = cast 0;
+                var rpSmooth34: Null<Bool> = null;
+                var rpParent34: h2d.Object<Dynamic> = null;
                 if (var2419 == null) {
                     var2419 = 0.0;
                 }
@@ -2702,16 +2847,16 @@ class Assets {
                     var2417 = 0.0;
                 }
                 var hSprite72: HSprite = new HSprite(get69, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite72);
+                if (rpParent34 != null) {
+                    rpParent34.addChild(hSprite72);
                 }
                 var pivot73: SpritePivot = hSprite72.pivot;
                 pivot73.centerFactorX = cast(var2417, Float);
                 pivot73.centerFactorY = cast(var2419, Float);
                 pivot73.usingFactor = true;
                 pivot73.isUndefined = false;
-                if (null != null) {
-                    hSprite72.smooth = null;
+                if (rpSmooth34 != null) {
+                    hSprite72.smooth = rpSmooth34;
                 }
                 spr = hSprite72;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Laurel0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2719,6 +2864,8 @@ class Assets {
                 var get70: SpriteLib = Assets.lib.get("atlas/Rampager.atlas");
                 var var2446: Null<Float> = 0.5;
                 var var2448: Null<Float> = cast 0;
+                var rpSmooth33: Null<Bool> = null;
+                var rpParent33: h2d.Object<Dynamic> = null;
                 if (var2448 == null) {
                     var2448 = 0.0;
                 }
@@ -2726,16 +2873,16 @@ class Assets {
                     var2446 = 0.0;
                 }
                 var hSprite73: HSprite = new HSprite(get70, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite73);
+                if (rpParent33 != null) {
+                    rpParent33.addChild(hSprite73);
                 }
                 var pivot74: SpritePivot = hSprite73.pivot;
                 pivot74.centerFactorX = cast(var2446, Float);
                 pivot74.centerFactorY = cast(var2448, Float);
                 pivot74.usingFactor = true;
                 pivot74.isUndefined = false;
-                if (null != null) {
-                    hSprite73.smooth = null;
+                if (rpSmooth33 != null) {
+                    hSprite73.smooth = rpSmooth33;
                 }
                 spr = hSprite73;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Rampager0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2743,6 +2890,8 @@ class Assets {
                 var get71: SpriteLib = Assets.lib.get("atlas/Rat.atlas");
                 var var2475: Null<Float> = 0.5;
                 var var2477: Null<Float> = cast 0;
+                var rpSmooth32: Null<Bool> = null;
+                var rpParent32: h2d.Object<Dynamic> = null;
                 if (var2477 == null) {
                     var2477 = 0.0;
                 }
@@ -2750,16 +2899,16 @@ class Assets {
                     var2475 = 0.0;
                 }
                 var hSprite74: HSprite = new HSprite(get71, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite74);
+                if (rpParent32 != null) {
+                    rpParent32.addChild(hSprite74);
                 }
                 var pivot75: SpritePivot = hSprite74.pivot;
                 pivot75.centerFactorX = cast(var2475, Float);
                 pivot75.centerFactorY = cast(var2477, Float);
                 pivot75.usingFactor = true;
                 pivot75.isUndefined = false;
-                if (null != null) {
-                    hSprite74.smooth = null;
+                if (rpSmooth32 != null) {
+                    hSprite74.smooth = rpSmooth32;
                 }
                 spr = hSprite74;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Rat0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2767,6 +2916,8 @@ class Assets {
                 var get72: SpriteLib = Assets.lib.get("atlas/heroTracker.atlas");
                 var var2504: Null<Float> = 0.5;
                 var var2506: Null<Float> = cast 0;
+                var rpSmooth31: Null<Bool> = null;
+                var rpParent31: h2d.Object<Dynamic> = null;
                 if (var2506 == null) {
                     var2506 = 0.0;
                 }
@@ -2774,16 +2925,16 @@ class Assets {
                     var2504 = 0.0;
                 }
                 var hSprite75: HSprite = new HSprite(get72, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite75);
+                if (rpParent31 != null) {
+                    rpParent31.addChild(hSprite75);
                 }
                 var pivot76: SpritePivot = hSprite75.pivot;
                 pivot76.centerFactorX = cast(var2504, Float);
                 pivot76.centerFactorY = cast(var2506, Float);
                 pivot76.usingFactor = true;
                 pivot76.isUndefined = false;
-                if (null != null) {
-                    hSprite75.smooth = null;
+                if (rpSmooth31 != null) {
+                    hSprite75.smooth = rpSmooth31;
                 }
                 spr = hSprite75;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/heroTracker_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2791,6 +2942,8 @@ class Assets {
                 var get73: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
                 var var2533: Null<Float> = 0.5;
                 var var2535: Null<Float> = cast 0;
+                var rpSmooth30: Null<Bool> = null;
+                var rpParent30: h2d.Object<Dynamic> = null;
                 if (var2535 == null) {
                     var2535 = 0.0;
                 }
@@ -2798,16 +2951,16 @@ class Assets {
                     var2533 = 0.0;
                 }
                 var hSprite76: HSprite = new HSprite(get73, "fly", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite76);
+                if (rpParent30 != null) {
+                    rpParent30.addChild(hSprite76);
                 }
                 var pivot77: SpritePivot = hSprite76.pivot;
                 pivot77.centerFactorX = cast(var2533, Float);
                 pivot77.centerFactorY = cast(var2535, Float);
                 pivot77.usingFactor = true;
                 pivot77.isUndefined = false;
-                if (null != null) {
-                    hSprite76.smooth = null;
+                if (rpSmooth30 != null) {
+                    hSprite76.smooth = rpSmooth30;
                 }
                 spr = hSprite76;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/macFly_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2830,17 +2983,22 @@ class Assets {
                 if (var2577 == null) {
                     var2577 = 1.0;
                 }
-                if (null == null) {
+                if (var2578 == null) {
                     var2578 = 1.0 - cast(var2577, Float);
                 }
-                var var2589: Float = cast(var2577, Float) * (cast 53) / 255.0;
-                var var2593: Float = cast(var2577, Float) * (cast 141) / 255.0;
-                var var2597: Float = cast(var2577, Float) * (cast 141) / 255.0;
+                var red = 53;
+                var green = 141;
+                var blue = 141;
+                var var2589: Float = cast(var2577, Float) * red / 255.0;
+                var var2593: Float = cast(var2577, Float) * green / 255.0;
+                var var2597: Float = cast(var2577, Float) * blue / 255.0;
                 spr.set_colorMatrix(h3d.Matrix.L([cast(var2578, Float) + var2589, var2593, var2597, 0.0, var2589, cast(var2578, Float) + var2593, var2597, 0.0, var2589, var2593, cast(var2578, Float) + var2597, 0.0, 0.0, 0.0, 0.0, 1.0]));
             case "S_ProtectorMushroom":
                 var get74: SpriteLib = Assets.lib.get("atlas/Hardypet.atlas");
                 var var2618: Null<Float> = 0.5;
                 var var2620: Null<Float> = cast 0;
+                var rpSmooth29: Null<Bool> = null;
+                var rpParent29: h2d.Object<Dynamic> = null;
                 if (var2620 == null) {
                     var2620 = 0.0;
                 }
@@ -2848,22 +3006,24 @@ class Assets {
                     var2618 = 0.0;
                 }
                 var hSprite77: HSprite = new HSprite(get74, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite77);
+                if (rpParent29 != null) {
+                    rpParent29.addChild(hSprite77);
                 }
                 var pivot78: SpritePivot = hSprite77.pivot;
                 pivot78.centerFactorX = cast(var2618, Float);
                 pivot78.centerFactorY = cast(var2620, Float);
                 pivot78.usingFactor = true;
                 pivot78.isUndefined = false;
-                if (null != null) {
-                    hSprite77.smooth = null;
+                if (rpSmooth29 != null) {
+                    hSprite77.smooth = rpSmooth29;
                 }
                 spr = hSprite77;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Hardypet0_n.png", hxd.res.Image); }) : hxd.res.Image));
             case "S_WallEggWorm":
                 var var2643: Null<Float> = 0.5;
                 var var2645: Null<Float> = cast 0;
+                var rpSmooth28: Null<Bool> = null;
+                var rpParent28: h2d.Object<Dynamic> = null;
                 if (var2645 == null) {
                     var2645 = 0.0;
                 }
@@ -2871,21 +3031,23 @@ class Assets {
                     var2643 = 0.0;
                 }
                 var hSprite78: HSprite = new HSprite(Assets.gameElements, "redWorm", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite78);
+                if (rpParent28 != null) {
+                    rpParent28.addChild(hSprite78);
                 }
                 var pivot79: SpritePivot = hSprite78.pivot;
                 pivot79.centerFactorX = cast(var2643, Float);
                 pivot79.centerFactorY = cast(var2645, Float);
                 pivot79.usingFactor = true;
                 pivot79.isUndefined = false;
-                if (null != null) {
-                    hSprite78.smooth = null;
+                if (rpSmooth28 != null) {
+                    hSprite78.smooth = rpSmooth28;
                 }
                 spr = hSprite78;
             case "S_Worm":
                 var var2664: Null<Float> = 0.5;
                 var var2666: Null<Float> = cast 0;
+                var rpSmooth27: Null<Bool> = null;
+                var rpParent27: h2d.Object<Dynamic> = null;
                 if (var2666 == null) {
                     var2666 = 0.0;
                 }
@@ -2893,22 +3055,24 @@ class Assets {
                     var2664 = 0.0;
                 }
                 var hSprite79: HSprite = new HSprite(Assets.gameElements, "worm", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite79);
+                if (rpParent27 != null) {
+                    rpParent27.addChild(hSprite79);
                 }
                 var pivot80: SpritePivot = hSprite79.pivot;
                 pivot80.centerFactorX = cast(var2664, Float);
                 pivot80.centerFactorY = cast(var2666, Float);
                 pivot80.usingFactor = true;
                 pivot80.isUndefined = false;
-                if (null != null) {
-                    hSprite79.smooth = null;
+                if (rpSmooth27 != null) {
+                    hSprite79.smooth = rpSmooth27;
                 }
                 spr = hSprite79;
             case "S_ZombieFly":
                 var get75: SpriteLib = Assets.lib.get("atlas/macFly.atlas");
                 var var2689: Null<Float> = 0.5;
                 var var2691: Null<Float> = cast 0;
+                var rpSmooth26: Null<Bool> = null;
+                var rpParent26: h2d.Object<Dynamic> = null;
                 if (var2691 == null) {
                     var2691 = 0.0;
                 }
@@ -2916,16 +3080,16 @@ class Assets {
                     var2689 = 0.0;
                 }
                 var hSprite80: HSprite = new HSprite(get75, "fly", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite80);
+                if (rpParent26 != null) {
+                    rpParent26.addChild(hSprite80);
                 }
                 var pivot81: SpritePivot = hSprite80.pivot;
                 pivot81.centerFactorX = cast(var2689, Float);
                 pivot81.centerFactorY = cast(var2691, Float);
                 pivot81.usingFactor = true;
                 pivot81.isUndefined = false;
-                if (null != null) {
-                    hSprite80.smooth = null;
+                if (rpSmooth26 != null) {
+                    hSprite80.smooth = rpSmooth26;
                 }
                 spr = hSprite80;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/macFly_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -2948,17 +3112,22 @@ class Assets {
                 if (var2737 == null) {
                     var2737 = 1.0;
                 }
-                if (null == null) {
+                if (var2738 == null) {
                     var2738 = 1.0 - cast(var2737, Float);
                 }
-                var var2749: Float = cast(var2737, Float) * (cast 176) / 255.0;
-                var var2754: Float = cast(var2737, Float) * (cast 167) / 255.0;
-                var var2759: Float = cast(var2737, Float) * (cast 102) / 255.0;
+                var red = 176;
+                var green = 167;
+                var blue = 102;
+                var var2749: Float = cast(var2737, Float) * red / 255.0;
+                var var2754: Float = cast(var2737, Float) * green / 255.0;
+                var var2759: Float = cast(var2737, Float) * blue / 255.0;
                 spr.set_colorMatrix(h3d.Matrix.L([cast(var2738, Float) + var2749, var2754, var2759, 0.0, var2749, cast(var2738, Float) + var2754, var2759, 0.0, var2749, var2754, cast(var2738, Float) + var2759, 0.0, 0.0, 0.0, 0.0, 1.0]));
             case "Samurai":
                 var get76: SpriteLib = Assets.lib.get("atlas/Samurai.atlas");
                 var var2782: Null<Float> = 0.5;
                 var var2784: Null<Float> = cast 0;
+                var rpSmooth25: Null<Bool> = null;
+                var rpParent25: h2d.Object<Dynamic> = null;
                 if (var2784 == null) {
                     var2784 = 0.0;
                 }
@@ -2966,22 +3135,24 @@ class Assets {
                     var2782 = 0.0;
                 }
                 var hSprite81: HSprite = new HSprite(get76, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite81);
+                if (rpParent25 != null) {
+                    rpParent25.addChild(hSprite81);
                 }
                 var pivot82: SpritePivot = hSprite81.pivot;
                 pivot82.centerFactorX = cast(var2782, Float);
                 pivot82.centerFactorY = cast(var2784, Float);
                 pivot82.usingFactor = true;
                 pivot82.isUndefined = false;
-                if (null != null) {
-                    hSprite81.smooth = null;
+                if (rpSmooth25 != null) {
+                    hSprite81.smooth = rpSmooth25;
                 }
                 spr = hSprite81;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Samurai0_n.png", hxd.res.Image); }) : hxd.res.Image));
             case "Scarecrow":
                 var var2807: Null<Float> = 0.5;
                 var var2809: Null<Float> = cast 0;
+                var rpSmooth24: Null<Bool> = null;
+                var rpParent24: h2d.Object<Dynamic> = null;
                 if (var2809 == null) {
                     var2809 = 0.0;
                 }
@@ -2989,22 +3160,24 @@ class Assets {
                     var2807 = 0.0;
                 }
                 var hSprite82: HSprite = new HSprite(Assets.gameElements, "scareCrow", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite82);
+                if (rpParent24 != null) {
+                    rpParent24.addChild(hSprite82);
                 }
                 var pivot83: SpritePivot = hSprite82.pivot;
                 pivot83.centerFactorX = cast(var2807, Float);
                 pivot83.centerFactorY = cast(var2809, Float);
                 pivot83.usingFactor = true;
                 pivot83.isUndefined = false;
-                if (null != null) {
-                    hSprite82.smooth = null;
+                if (rpSmooth24 != null) {
+                    hSprite82.smooth = rpSmooth24;
                 }
                 spr = hSprite82;
             case "Scorpio":
                 var get77: SpriteLib = Assets.lib.get("atlas/spitter.atlas");
                 var var2832: Null<Float> = 0.5;
                 var var2834: Null<Float> = cast 0;
+                var rpSmooth23: Null<Bool> = null;
+                var rpParent23: h2d.Object<Dynamic> = null;
                 if (var2834 == null) {
                     var2834 = 0.0;
                 }
@@ -3012,16 +3185,16 @@ class Assets {
                     var2832 = 0.0;
                 }
                 var hSprite83: HSprite = new HSprite(get77, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite83);
+                if (rpParent23 != null) {
+                    rpParent23.addChild(hSprite83);
                 }
                 var pivot84: SpritePivot = hSprite83.pivot;
                 pivot84.centerFactorX = cast(var2832, Float);
                 pivot84.centerFactorY = cast(var2834, Float);
                 pivot84.usingFactor = true;
                 pivot84.isUndefined = false;
-                if (null != null) {
-                    hSprite83.smooth = null;
+                if (rpSmooth23 != null) {
+                    hSprite83.smooth = rpSmooth23;
                 }
                 spr = hSprite83;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/spitter_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3029,6 +3202,8 @@ class Assets {
                 var get78: SpriteLib = Assets.lib.get("atlas/zombieShield.atlas");
                 var var2861: Null<Float> = 0.5;
                 var var2863: Null<Float> = cast 0;
+                var rpSmooth22: Null<Bool> = null;
+                var rpParent22: h2d.Object<Dynamic> = null;
                 if (var2863 == null) {
                     var2863 = 0.0;
                 }
@@ -3036,22 +3211,24 @@ class Assets {
                     var2861 = 0.0;
                 }
                 var hSprite84: HSprite = new HSprite(get78, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite84);
+                if (rpParent22 != null) {
+                    rpParent22.addChild(hSprite84);
                 }
                 var pivot85: SpritePivot = hSprite84.pivot;
                 pivot85.centerFactorX = cast(var2861, Float);
                 pivot85.centerFactorY = cast(var2863, Float);
                 pivot85.usingFactor = true;
                 pivot85.isUndefined = false;
-                if (null != null) {
-                    hSprite84.smooth = null;
+                if (rpSmooth22 != null) {
+                    hSprite84.smooth = rpSmooth22;
                 }
                 spr = hSprite84;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/zombieShield_n.png", hxd.res.Image); }) : hxd.res.Image));
             case "Shielder":
                 var var2886: Null<Float> = 0.5;
                 var var2888: Null<Float> = cast 0;
+                var rpSmooth21: Null<Bool> = null;
+                var rpParent21: h2d.Object<Dynamic> = null;
                 if (var2888 == null) {
                     var2888 = 0.0;
                 }
@@ -3059,22 +3236,24 @@ class Assets {
                     var2886 = 0.0;
                 }
                 var hSprite85: HSprite = new HSprite(Assets.gameElements, "shielder", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite85);
+                if (rpParent21 != null) {
+                    rpParent21.addChild(hSprite85);
                 }
                 var pivot86: SpritePivot = hSprite85.pivot;
                 pivot86.centerFactorX = cast(var2886, Float);
                 pivot86.centerFactorY = cast(var2888, Float);
                 pivot86.usingFactor = true;
                 pivot86.isUndefined = false;
-                if (null != null) {
-                    hSprite85.smooth = null;
+                if (rpSmooth21 != null) {
+                    hSprite85.smooth = rpSmooth21;
                 }
                 spr = hSprite85;
             case "Shocker":
                 var get79: SpriteLib = Assets.lib.get("atlas/shocker.atlas");
                 var var2911: Null<Float> = 0.5;
                 var var2913: Null<Float> = cast 0;
+                var rpSmooth20: Null<Bool> = null;
+                var rpParent20: h2d.Object<Dynamic> = null;
                 if (var2913 == null) {
                     var2913 = 0.0;
                 }
@@ -3082,16 +3261,16 @@ class Assets {
                     var2911 = 0.0;
                 }
                 var hSprite86: HSprite = new HSprite(get79, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite86);
+                if (rpParent20 != null) {
+                    rpParent20.addChild(hSprite86);
                 }
                 var pivot87: SpritePivot = hSprite86.pivot;
                 pivot87.centerFactorX = cast(var2911, Float);
                 pivot87.centerFactorY = cast(var2913, Float);
                 pivot87.usingFactor = true;
                 pivot87.isUndefined = false;
-                if (null != null) {
-                    hSprite86.smooth = null;
+                if (rpSmooth20 != null) {
+                    hSprite86.smooth = rpSmooth20;
                 }
                 spr = hSprite86;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/shocker_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3099,6 +3278,8 @@ class Assets {
                 var get80: SpriteLib = Assets.lib.get("atlas/ShopMimic.atlas");
                 var var2940: Null<Float> = 0.5;
                 var var2942: Null<Float> = cast 0;
+                var rpSmooth19: Null<Bool> = null;
+                var rpParent19: h2d.Object<Dynamic> = null;
                 if (var2942 == null) {
                     var2942 = 0.0;
                 }
@@ -3106,16 +3287,16 @@ class Assets {
                     var2940 = 0.0;
                 }
                 var hSprite87: HSprite = new HSprite(get80, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite87);
+                if (rpParent19 != null) {
+                    rpParent19.addChild(hSprite87);
                 }
                 var pivot88: SpritePivot = hSprite87.pivot;
                 pivot88.centerFactorX = cast(var2940, Float);
                 pivot88.centerFactorY = cast(var2942, Float);
                 pivot88.usingFactor = true;
                 pivot88.isUndefined = false;
-                if (null != null) {
-                    hSprite87.smooth = null;
+                if (rpSmooth19 != null) {
+                    hSprite87.smooth = rpSmooth19;
                 }
                 spr = hSprite87;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/ShopMimic0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3123,6 +3304,8 @@ class Assets {
                 var get81: SpriteLib = Assets.lib.get("atlas/soreLooser.atlas");
                 var var2969: Null<Float> = 0.5;
                 var var2971: Null<Float> = cast 0;
+                var rpSmooth18: Null<Bool> = null;
+                var rpParent18: h2d.Object<Dynamic> = null;
                 if (var2971 == null) {
                     var2971 = 0.0;
                 }
@@ -3130,22 +3313,24 @@ class Assets {
                     var2969 = 0.0;
                 }
                 var hSprite88: HSprite = new HSprite(get81, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite88);
+                if (rpParent18 != null) {
+                    rpParent18.addChild(hSprite88);
                 }
                 var pivot89: SpritePivot = hSprite88.pivot;
                 pivot89.centerFactorX = cast(var2969, Float);
                 pivot89.centerFactorY = cast(var2971, Float);
                 pivot89.usingFactor = true;
                 pivot89.isUndefined = false;
-                if (null != null) {
-                    hSprite88.smooth = null;
+                if (rpSmooth18 != null) {
+                    hSprite88.smooth = rpSmooth18;
                 }
                 spr = hSprite88;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/soreLooser0_n.png", hxd.res.Image); }) : hxd.res.Image));
             case "Spawner":
                 var var2994: Null<Float> = 0.5;
                 var var2996: Null<Float> = cast 0;
+                var rpSmooth17: Null<Bool> = null;
+                var rpParent17: h2d.Object<Dynamic> = null;
                 if (var2996 == null) {
                     var2996 = 0.0;
                 }
@@ -3153,22 +3338,24 @@ class Assets {
                     var2994 = 0.0;
                 }
                 var hSprite89: HSprite = new HSprite(Assets.gameElements, "spawnerCenter", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite89);
+                if (rpParent17 != null) {
+                    rpParent17.addChild(hSprite89);
                 }
                 var pivot90: SpritePivot = hSprite89.pivot;
                 pivot90.centerFactorX = cast(var2994, Float);
                 pivot90.centerFactorY = cast(var2996, Float);
                 pivot90.usingFactor = true;
                 pivot90.isUndefined = false;
-                if (null != null) {
-                    hSprite89.smooth = null;
+                if (rpSmooth17 != null) {
+                    hSprite89.smooth = rpSmooth17;
                 }
                 spr = hSprite89;
             case "Spawnling":
                 var get82: SpriteLib = Assets.lib.get("atlas/limon.atlas");
                 var var3019: Null<Float> = 0.5;
                 var var3021: Null<Float> = cast 0;
+                var rpSmooth16: Null<Bool> = null;
+                var rpParent16: h2d.Object<Dynamic> = null;
                 if (var3021 == null) {
                     var3021 = 0.0;
                 }
@@ -3176,16 +3363,16 @@ class Assets {
                     var3019 = 0.0;
                 }
                 var hSprite90: HSprite = new HSprite(get82, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite90);
+                if (rpParent16 != null) {
+                    rpParent16.addChild(hSprite90);
                 }
                 var pivot91: SpritePivot = hSprite90.pivot;
                 pivot91.centerFactorX = cast(var3019, Float);
                 pivot91.centerFactorY = cast(var3021, Float);
                 pivot91.usingFactor = true;
                 pivot91.isUndefined = false;
-                if (null != null) {
-                    hSprite90.smooth = null;
+                if (rpSmooth16 != null) {
+                    hSprite90.smooth = rpSmooth16;
                 }
                 spr = hSprite90;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/limon_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3193,6 +3380,8 @@ class Assets {
                 var get83: SpriteLib = Assets.lib.get("atlas/satyrSpike.atlas");
                 var var3048: Null<Float> = 0.5;
                 var var3050: Null<Float> = cast 0;
+                var rpSmooth15: Null<Bool> = null;
+                var rpParent15: h2d.Object<Dynamic> = null;
                 if (var3050 == null) {
                     var3050 = 0.0;
                 }
@@ -3200,16 +3389,16 @@ class Assets {
                     var3048 = 0.0;
                 }
                 var hSprite91: HSprite = new HSprite(get83, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite91);
+                if (rpParent15 != null) {
+                    rpParent15.addChild(hSprite91);
                 }
                 var pivot92: SpritePivot = hSprite91.pivot;
                 pivot92.centerFactorX = cast(var3048, Float);
                 pivot92.centerFactorY = cast(var3050, Float);
                 pivot92.usingFactor = true;
                 pivot92.isUndefined = false;
-                if (null != null) {
-                    hSprite91.smooth = null;
+                if (rpSmooth15 != null) {
+                    hSprite91.smooth = rpSmooth15;
                 }
                 spr = hSprite91;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/satyrSpike_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3217,6 +3406,8 @@ class Assets {
                 var get84: SpriteLib = Assets.lib.get("atlas/mushroom.atlas");
                 var var3077: Null<Float> = 0.5;
                 var var3079: Null<Float> = cast 0;
+                var rpSmooth14: Null<Bool> = null;
+                var rpParent14: h2d.Object<Dynamic> = null;
                 if (var3079 == null) {
                     var3079 = 0.0;
                 }
@@ -3224,16 +3415,16 @@ class Assets {
                     var3077 = 0.0;
                 }
                 var hSprite92: HSprite = new HSprite(get84, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite92);
+                if (rpParent14 != null) {
+                    rpParent14.addChild(hSprite92);
                 }
                 var pivot93: SpritePivot = hSprite92.pivot;
                 pivot93.centerFactorX = cast(var3077, Float);
                 pivot93.centerFactorY = cast(var3079, Float);
                 pivot93.usingFactor = true;
                 pivot93.isUndefined = false;
-                if (null != null) {
-                    hSprite92.smooth = null;
+                if (rpSmooth14 != null) {
+                    hSprite92.smooth = rpSmooth14;
                 }
                 spr = hSprite92;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/mushroom_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3241,6 +3432,8 @@ class Assets {
                 var get85: SpriteLib = Assets.lib.get("atlas/spinner.atlas");
                 var var3106: Null<Float> = 0.5;
                 var var3108: Null<Float> = cast 0;
+                var rpSmooth13: Null<Bool> = null;
+                var rpParent13: h2d.Object<Dynamic> = null;
                 if (var3108 == null) {
                     var3108 = 0.0;
                 }
@@ -3248,16 +3441,16 @@ class Assets {
                     var3106 = 0.0;
                 }
                 var hSprite93: HSprite = new HSprite(get85, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite93);
+                if (rpParent13 != null) {
+                    rpParent13.addChild(hSprite93);
                 }
                 var pivot94: SpritePivot = hSprite93.pivot;
                 pivot94.centerFactorX = cast(var3106, Float);
                 pivot94.centerFactorY = cast(var3108, Float);
                 pivot94.usingFactor = true;
                 pivot94.isUndefined = false;
-                if (null != null) {
-                    hSprite93.smooth = null;
+                if (rpSmooth13 != null) {
+                    hSprite93.smooth = rpSmooth13;
                 }
                 spr = hSprite93;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/spinner_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3265,6 +3458,8 @@ class Assets {
                 var get86: SpriteLib = Assets.lib.get("atlas/StompSkeleton.atlas");
                 var var3135: Null<Float> = 0.5;
                 var var3137: Null<Float> = cast 0;
+                var rpSmooth12: Null<Bool> = null;
+                var rpParent12: h2d.Object<Dynamic> = null;
                 if (var3137 == null) {
                     var3137 = 0.0;
                 }
@@ -3272,16 +3467,16 @@ class Assets {
                     var3135 = 0.0;
                 }
                 var hSprite94: HSprite = new HSprite(get86, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite94);
+                if (rpParent12 != null) {
+                    rpParent12.addChild(hSprite94);
                 }
                 var pivot95: SpritePivot = hSprite94.pivot;
                 pivot95.centerFactorX = cast(var3135, Float);
                 pivot95.centerFactorY = cast(var3137, Float);
                 pivot95.usingFactor = true;
                 pivot95.isUndefined = false;
-                if (null != null) {
-                    hSprite94.smooth = null;
+                if (rpSmooth12 != null) {
+                    hSprite94.smooth = rpSmooth12;
                 }
                 spr = hSprite94;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/StompSkeleton0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3289,6 +3484,8 @@ class Assets {
                 var get87: SpriteLib = Assets.lib.get("atlas/stomper.atlas");
                 var var3164: Null<Float> = 0.5;
                 var var3166: Null<Float> = cast 0;
+                var rpSmooth11: Null<Bool> = null;
+                var rpParent11: h2d.Object<Dynamic> = null;
                 if (var3166 == null) {
                     var3166 = 0.0;
                 }
@@ -3296,16 +3493,16 @@ class Assets {
                     var3164 = 0.0;
                 }
                 var hSprite95: HSprite = new HSprite(get87, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite95);
+                if (rpParent11 != null) {
+                    rpParent11.addChild(hSprite95);
                 }
                 var pivot96: SpritePivot = hSprite95.pivot;
                 pivot96.centerFactorX = cast(var3164, Float);
                 pivot96.centerFactorY = cast(var3166, Float);
                 pivot96.usingFactor = true;
                 pivot96.isUndefined = false;
-                if (null != null) {
-                    hSprite95.smooth = null;
+                if (rpSmooth11 != null) {
+                    hSprite95.smooth = rpSmooth11;
                 }
                 spr = hSprite95;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/stomper0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3313,6 +3510,8 @@ class Assets {
                 var get88: SpriteLib = Assets.lib.get("atlas/Hardy.atlas");
                 var var3193: Null<Float> = 0.5;
                 var var3195: Null<Float> = cast 0;
+                var rpSmooth10: Null<Bool> = null;
+                var rpParent10: h2d.Object<Dynamic> = null;
                 if (var3195 == null) {
                     var3195 = 0.0;
                 }
@@ -3320,16 +3519,16 @@ class Assets {
                     var3193 = 0.0;
                 }
                 var hSprite96: HSprite = new HSprite(get88, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite96);
+                if (rpParent10 != null) {
+                    rpParent10.addChild(hSprite96);
                 }
                 var pivot97: SpritePivot = hSprite96.pivot;
                 pivot97.centerFactorX = cast(var3193, Float);
                 pivot97.centerFactorY = cast(var3195, Float);
                 pivot97.usingFactor = true;
                 pivot97.isUndefined = false;
-                if (null != null) {
-                    hSprite96.smooth = null;
+                if (rpSmooth10 != null) {
+                    hSprite96.smooth = rpSmooth10;
                 }
                 spr = hSprite96;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Hardy0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3337,6 +3536,8 @@ class Assets {
                 var get89: SpriteLib = Assets.lib.get("atlas/Tick.atlas");
                 var var3222: Null<Float> = 0.5;
                 var var3224: Null<Float> = cast 0;
+                var rpSmooth9: Null<Bool> = null;
+                var rpParent9: h2d.Object<Dynamic> = null;
                 if (var3224 == null) {
                     var3224 = 0.0;
                 }
@@ -3344,16 +3545,16 @@ class Assets {
                     var3222 = 0.0;
                 }
                 var hSprite97: HSprite = new HSprite(get89, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite97);
+                if (rpParent9 != null) {
+                    rpParent9.addChild(hSprite97);
                 }
                 var pivot98: SpritePivot = hSprite97.pivot;
                 pivot98.centerFactorX = cast(var3222, Float);
                 pivot98.centerFactorY = cast(var3224, Float);
                 pivot98.usingFactor = true;
                 pivot98.isUndefined = false;
-                if (null != null) {
-                    hSprite97.smooth = null;
+                if (rpSmooth9 != null) {
+                    hSprite97.smooth = rpSmooth9;
                 }
                 spr = hSprite97;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/Tick0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3361,6 +3562,8 @@ class Assets {
                 var get90: SpriteLib = Assets.lib.get("atlas/timeKeeper.atlas");
                 var var3251: Null<Float> = 0.5;
                 var var3253: Null<Float> = cast 0;
+                var rpSmooth8: Null<Bool> = null;
+                var rpParent8: h2d.Object<Dynamic> = null;
                 if (var3253 == null) {
                     var3253 = 0.0;
                 }
@@ -3368,16 +3571,16 @@ class Assets {
                     var3251 = 0.0;
                 }
                 var hSprite98: HSprite = new HSprite(get90, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite98);
+                if (rpParent8 != null) {
+                    rpParent8.addChild(hSprite98);
                 }
                 var pivot99: SpritePivot = hSprite98.pivot;
                 pivot99.centerFactorX = cast(var3251, Float);
                 pivot99.centerFactorY = cast(var3253, Float);
                 pivot99.usingFactor = true;
                 pivot99.isUndefined = false;
-                if (null != null) {
-                    hSprite98.smooth = null;
+                if (rpSmooth8 != null) {
+                    hSprite98.smooth = rpSmooth8;
                 }
                 spr = hSprite98;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/timeKeeper0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3385,6 +3588,8 @@ class Assets {
                 var get91: SpriteLib = Assets.lib.get("atlas/TimeKeeperBot.atlas");
                 var var3280: Null<Float> = 0.5;
                 var var3282: Null<Float> = cast 0;
+                var rpSmooth7: Null<Bool> = null;
+                var rpParent7: h2d.Object<Dynamic> = null;
                 if (var3282 == null) {
                     var3282 = 0.0;
                 }
@@ -3392,16 +3597,16 @@ class Assets {
                     var3280 = 0.0;
                 }
                 var hSprite99: HSprite = new HSprite(get91, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite99);
+                if (rpParent7 != null) {
+                    rpParent7.addChild(hSprite99);
                 }
                 var pivot100: SpritePivot = hSprite99.pivot;
                 pivot100.centerFactorX = cast(var3280, Float);
                 pivot100.centerFactorY = cast(var3282, Float);
                 pivot100.usingFactor = true;
                 pivot100.isUndefined = false;
-                if (null != null) {
-                    hSprite99.smooth = null;
+                if (rpSmooth7 != null) {
+                    hSprite99.smooth = rpSmooth7;
                 }
                 spr = hSprite99;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/TimeKeeperBot0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3409,6 +3614,8 @@ class Assets {
                 var get92: SpriteLib = Assets.lib.get("atlas/guillainThief.atlas");
                 var var3309: Null<Float> = 0.5;
                 var var3311: Null<Float> = cast 0;
+                var rpSmooth6: Null<Bool> = null;
+                var rpParent6: h2d.Object<Dynamic> = null;
                 if (var3311 == null) {
                     var3311 = 0.0;
                 }
@@ -3416,16 +3623,16 @@ class Assets {
                     var3309 = 0.0;
                 }
                 var hSprite100: HSprite = new HSprite(get92, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite100);
+                if (rpParent6 != null) {
+                    rpParent6.addChild(hSprite100);
                 }
                 var pivot101: SpritePivot = hSprite100.pivot;
                 pivot101.centerFactorX = cast(var3309, Float);
                 pivot101.centerFactorY = cast(var3311, Float);
                 pivot101.usingFactor = true;
                 pivot101.isUndefined = false;
-                if (null != null) {
-                    hSprite100.smooth = null;
+                if (rpSmooth6 != null) {
+                    hSprite100.smooth = rpSmooth6;
                 }
                 spr = hSprite100;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/zombie0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3433,6 +3640,8 @@ class Assets {
                 var get93: SpriteLib = Assets.lib.get("atlas/GoldGorgerSmall.atlas");
                 var var3338: Null<Float> = 0.5;
                 var var3340: Null<Float> = cast 0;
+                var rpSmooth5: Null<Bool> = null;
+                var rpParent5: h2d.Object<Dynamic> = null;
                 if (var3340 == null) {
                     var3340 = 0.0;
                 }
@@ -3440,16 +3649,16 @@ class Assets {
                     var3338 = 0.0;
                 }
                 var hSprite101: HSprite = new HSprite(get93, "Idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite101);
+                if (rpParent5 != null) {
+                    rpParent5.addChild(hSprite101);
                 }
                 var pivot102: SpritePivot = hSprite101.pivot;
                 pivot102.centerFactorX = cast(var3338, Float);
                 pivot102.centerFactorY = cast(var3340, Float);
                 pivot102.usingFactor = true;
                 pivot102.isUndefined = false;
-                if (null != null) {
-                    hSprite101.smooth = null;
+                if (rpSmooth5 != null) {
+                    hSprite101.smooth = rpSmooth5;
                 }
                 spr = hSprite101;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/golem_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3457,6 +3666,8 @@ class Assets {
                 var get94: SpriteLib = Assets.lib.get("atlas/werewolf.atlas");
                 var var3367: Null<Float> = 0.5;
                 var var3369: Null<Float> = cast 0;
+                var rpSmooth4: Null<Bool> = null;
+                var rpParent4: h2d.Object<Dynamic> = null;
                 if (var3369 == null) {
                     var3369 = 0.0;
                 }
@@ -3464,16 +3675,16 @@ class Assets {
                     var3367 = 0.0;
                 }
                 var hSprite102: HSprite = new HSprite(get94, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite102);
+                if (rpParent4 != null) {
+                    rpParent4.addChild(hSprite102);
                 }
                 var pivot103: SpritePivot = hSprite102.pivot;
                 pivot103.centerFactorX = cast(var3367, Float);
                 pivot103.centerFactorY = cast(var3369, Float);
                 pivot103.usingFactor = true;
                 pivot103.isUndefined = false;
-                if (null != null) {
-                    hSprite102.smooth = null;
+                if (rpSmooth4 != null) {
+                    hSprite102.smooth = rpSmooth4;
                 }
                 spr = hSprite102;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/werewolf0_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3481,6 +3692,8 @@ class Assets {
                 var get95: SpriteLib = Assets.lib.get("atlas/unstableWorm.atlas");
                 var var3396: Null<Float> = 0.5;
                 var var3398: Null<Float> = cast 0;
+                var rpSmooth3: Null<Bool> = null;
+                var rpParent3: h2d.Object<Dynamic> = null;
                 if (var3398 == null) {
                     var3398 = 0.0;
                 }
@@ -3488,16 +3701,16 @@ class Assets {
                     var3396 = 0.0;
                 }
                 var hSprite103: HSprite = new HSprite(get95, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite103);
+                if (rpParent3 != null) {
+                    rpParent3.addChild(hSprite103);
                 }
                 var pivot104: SpritePivot = hSprite103.pivot;
                 pivot104.centerFactorX = cast(var3396, Float);
                 pivot104.centerFactorY = cast(var3398, Float);
                 pivot104.usingFactor = true;
                 pivot104.isUndefined = false;
-                if (null != null) {
-                    hSprite103.smooth = null;
+                if (rpSmooth3 != null) {
+                    hSprite103.smooth = rpSmooth3;
                 }
                 spr = hSprite103;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/unstableWorm_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3505,6 +3718,8 @@ class Assets {
                 var get96: SpriteLib = Assets.lib.get("atlas/zombieWorm.atlas");
                 var var3425: Null<Float> = 0.5;
                 var var3427: Null<Float> = cast 0;
+                var rpSmooth2: Null<Bool> = null;
+                var rpParent2: h2d.Object<Dynamic> = null;
                 if (var3427 == null) {
                     var3427 = 0.0;
                 }
@@ -3512,16 +3727,16 @@ class Assets {
                     var3425 = 0.0;
                 }
                 var hSprite104: HSprite = new HSprite(get96, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite104);
+                if (rpParent2 != null) {
+                    rpParent2.addChild(hSprite104);
                 }
                 var pivot105: SpritePivot = hSprite104.pivot;
                 pivot105.centerFactorX = cast(var3425, Float);
                 pivot105.centerFactorY = cast(var3427, Float);
                 pivot105.usingFactor = true;
                 pivot105.isUndefined = false;
-                if (null != null) {
-                    hSprite104.smooth = null;
+                if (rpSmooth2 != null) {
+                    hSprite104.smooth = rpSmooth2;
                 }
                 spr = hSprite104;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/zombieWorm_n.png", hxd.res.Image); }) : hxd.res.Image));
@@ -3529,6 +3744,8 @@ class Assets {
                 var get97: SpriteLib = Assets.lib.get("atlas/zombie.atlas");
                 var var3454: Null<Float> = 0.5;
                 var var3456: Null<Float> = cast 0;
+                var rpSmooth: Null<Bool> = null;
+                var rpParent: h2d.Object<Dynamic> = null;
                 if (var3456 == null) {
                     var3456 = 0.0;
                 }
@@ -3536,39 +3753,49 @@ class Assets {
                     var3454 = 0.0;
                 }
                 var hSprite105: HSprite = new HSprite(get97, "idle", 0, null);
-                if (null != null) {
-                    null.addChild(hSprite105);
+                if (rpParent != null) {
+                    rpParent.addChild(hSprite105);
                 }
                 var pivot106: SpritePivot = hSprite105.pivot;
                 pivot106.centerFactorX = cast(var3454, Float);
                 pivot106.centerFactorY = cast(var3456, Float);
                 pivot106.usingFactor = true;
                 pivot106.isUndefined = false;
-                if (null != null) {
-                    hSprite105.smooth = null;
+                if (rpSmooth != null) {
+                    hSprite105.smooth = rpSmooth;
                 }
                 spr = hSprite105;
                 nrmTex = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/zombie0_n.png", hxd.res.Image); }) : hxd.res.Image));
             default:
-                spr = new HSprite(null, null, 0, null);
+                spr = new HSprite(null, null);
                 nrmTex = null;
                 spr.rawTile = h2d.Tile.fromColor(16711935, 48, 48, null, null);
                 tool.log.LogUtils.logError("" + id + " is not handle in this case because you forgot it or it's still in WIP section", cast { fileName: "src/Assets.hx", lineNumber: 1447, className: "Assets", methodName: "getSprMob" });
         }
         if (spr != null && spr.lib != null) {
-            if (0 >= 0 && spr.lib.groups.exists("idle") && (spr.lib.groups.get("idle") : LibGroup).frames.length > 0) {
+            var rpLib2776 = spr.lib;
+            var rpFrame2776 = 0;
+            if (rpFrame2776 >= 0 && rpLib2776.groups.exists("idle") && (rpLib2776.groups.get("idle") : LibGroup).frames.length > rpFrame2776) {
                 spr.get_anim().play("idle", null, null).loop(null);
             } else {
-                if (0 >= 0 && spr.lib.groups.exists("Idle") && (spr.lib.groups.get("Idle") : LibGroup).frames.length > 0) {
+                var rpLib2779 = spr.lib;
+                var rpFrame2779 = 0;
+                if (rpFrame2779 >= 0 && rpLib2779.groups.exists("Idle") && (rpLib2779.groups.get("Idle") : LibGroup).frames.length > rpFrame2779) {
                     spr.get_anim().play("Idle", null, null).loop(null);
                 } else {
-                    if (0 >= 0 && spr.lib.groups.exists("fly") && (spr.lib.groups.get("fly") : LibGroup).frames.length > 0) {
+                    var rpLib2782 = spr.lib;
+                    var rpFrame2782 = 0;
+                    if (rpFrame2782 >= 0 && rpLib2782.groups.exists("fly") && (rpLib2782.groups.get("fly") : LibGroup).frames.length > rpFrame2782) {
                         spr.get_anim().play("fly", null, null).loop(null);
                     } else {
-                        if (0 >= 0 && spr.lib.groups.exists("heroTrackerIdleA") && (spr.lib.groups.get("heroTrackerIdleA") : LibGroup).frames.length > 0) {
+                        var rpLib2785 = spr.lib;
+                        var rpFrame2785 = 0;
+                        if (rpFrame2785 >= 0 && rpLib2785.groups.exists("heroTrackerIdleA") && (rpLib2785.groups.get("heroTrackerIdleA") : LibGroup).frames.length > rpFrame2785) {
                             spr.get_anim().play("heroTrackerIdleA", null, null).loop(null);
                         } else {
-                            if (0 >= 0 && spr.lib.groups.exists("behemothWalkIdleA") && (spr.lib.groups.get("behemothWalkIdleA") : LibGroup).frames.length > 0) {
+                            var rpLib2788 = spr.lib;
+                            var rpFrame2788 = 0;
+                            if (rpFrame2788 >= 0 && rpLib2788.groups.exists("behemothWalkIdleA") && (rpLib2788.groups.get("behemothWalkIdleA") : LibGroup).frames.length > rpFrame2788) {
                                 spr.get_anim().play("behemothWalkIdleA", null, null).loop(null);
                             }
                         }
@@ -3580,13 +3807,8 @@ class Assets {
                 (cast spr.addShader(new NormalMap(nrmTex)) : NormalMap);
             }
             if (glow && infos.glowInnerColor != null) {
-                var var170: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                var170 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                var170[0] = cast { inner: cast(infos.glowInnerColor, Int), outer: infos.glowOuterColor };
-                var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-                colorsData = cast hl.types.ArrayObj.alloc(var170);
-                var glowShader: GlowKey;
-                glowShader = (cast spr.getShader(GlowKey) : GlowKey);
+                var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [cast { inner: cast(infos.glowInnerColor, Int), outer: infos.glowOuterColor }];
+                var glowShader: GlowKey = (cast spr.getShader(GlowKey) : GlowKey);
                 if (glowShader == null) {
                     glowShader = new GlowKey(null);
                     (cast spr.addShader(glowShader) : GlowKey);

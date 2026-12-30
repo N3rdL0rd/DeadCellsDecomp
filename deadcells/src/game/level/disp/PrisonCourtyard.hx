@@ -289,6 +289,7 @@ class PrisonCourtyard extends BiomeDisp {
         var scat: Scatterer = new Scatterer(p);
         super.applyScatterConf(scat, this.lmap.biome.scatterConf);
         var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/sky", 0, cast 0, cast 0, null), scat);
+        {
         var pVwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
         var wid: Float = (pBounds.xMax - pBounds.xMin - pVwid) * p.scrollX + pVwid;
@@ -299,20 +300,19 @@ class PrisonCourtyard extends BiomeDisp {
         sky.scaleX = wid / sky.tile.width;
         sky.posChanged = true;
         sky.scaleY = hei / sky.tile.height;
+        }
         sky.blendMode = h2d.BlendMode.None;
         var p1: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.5, 1.0);
         p1.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p1, "BackgroundFar");
+        var rpThis = this;
         var levelSlib: SpriteLib = this.level.slib;
         var var130: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int;
-        var horizonY2: Int;
-        for (var54_it in (levelSlib.groups.get("bg/bgFar") : LibGroup).anim) {
-            horizonY2 = var54_it;
-            var130.push(this.level.slib.getTile("bg/bgFar", horizonY2, 0.0, 1.0, null));
+        for (horizonY2 in (levelSlib.groups.get("bg/bgFar") : LibGroup).anim) {
+            var130.push(rpThis.level.slib.getTile("bg/bgFar", horizonY2, 0.0, 1.0, null));
         }
         p1.hfill(var130, this.horizonY, null, null, 1.0, this.rng.random, null);
-        p1 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.55, 1.0);
+        var p1 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.55, 1.0);
         p1.blendMode = h2d.BlendMode.Alpha;
         var p1Color: h3d.Vector = p1.color;
         var cloudColor2: h3d.Vector = this.cloudColor;
@@ -322,33 +322,36 @@ class PrisonCourtyard extends BiomeDisp {
         p1Color.w = cloudColor2.w;
         (cast p1.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p1);
+        var rpThis = this;
         var levelSlib2: SpriteLib = this.level.slib;
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int;
-        for (var54_it in (levelSlib2.groups.get("bg/fog") : LibGroup).anim) {
-            horizonY2 = var54_it;
-            tiles.push(this.level.slib.getTile("bg/fog", horizonY2, 0.0, 0.8, null));
+        for (horizonY2 in (levelSlib2.groups.get("bg/fog") : LibGroup).anim) {
+            tiles.push(rpThis.level.slib.getTile("bg/fog", horizonY2, 0.0, 0.8, null));
         }
         p1.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
-        p1 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.6, 1.0);
+        var p1 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.6, 1.0);
         p1.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p1, "BackgroundNear");
+        var rpThis = this;
         var levelSlib3: SpriteLib = this.level.slib;
         var var186: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int;
-        for (var54_it in (levelSlib3.groups.get("bg/bgNearD") : LibGroup).anim) {
-            horizonY2 = var54_it;
-            var186.push(this.level.slib.getTile("bg/bgNearD", horizonY2, 0.0, 1.0, null));
+        for (horizonY2 in (levelSlib3.groups.get("bg/bgNearD") : LibGroup).anim) {
+            var186.push(rpThis.level.slib.getTile("bg/bgNearD", horizonY2, 0.0, 1.0, null));
         }
         var botTiles: Array<h2d.Tile> = var186;
+        var rpThis = this;
         var levelSlib4: SpriteLib = this.level.slib;
-        var topTiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int;
-        for (var54_it in (levelSlib4.groups.get("bg/bgNearDTile") : LibGroup).anim) {
-            horizonY2 = var54_it;
-            topTiles.push(this.level.slib.getTile("bg/bgNearDTile", horizonY2, 0.0, 1.0, null));
+        var rptopTiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        for (horizonY2 in (levelSlib4.groups.get("bg/bgNearDTile") : LibGroup).anim) {
+            rptopTiles.push(rpThis.level.slib.getTile("bg/bgNearDTile", horizonY2, 0.0, 1.0, null));
         }
-        p1.hfill(botTiles, this.horizonY, null, null, 1.0, this.rng.random, (function(__a0: Float, __a1: Float, __a2: Int): Void { __anon_33120(p1, botTiles, topTiles, this, __a0, __a1, __a2); }));
+    var topTiles = rptopTiles;
+        p1.hfill(botTiles, this.horizonY, null, null, 1.0, this.rng.random, (p, rpTiles, rpTop) -> {
+        var bounds2: h2d.col.Bounds = p1.bounds;
+        var var36: Float = p1.vhei / (bounds2.yMax - bounds2.yMin);
+        p1.vfill([topTiles[rpTop]], p, rpTiles - botTiles[rpTop].height * ((1.0 - var36) * p1.scrollY + var36), this.lmap.bounds.yMin, null, this.rng.random, null);
+        return;
+    });
         var p2: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.65, 1.0);
         p2.blendMode = h2d.BlendMode.Alpha;
         var p2Color: h3d.Vector = p2.color;
@@ -359,39 +362,34 @@ class PrisonCourtyard extends BiomeDisp {
         p2Color.w = cloudColor3.w;
         (cast p2.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p2);
+        var rpThis = this;
         var levelSlib5: SpriteLib = this.level.slib;
-        tiles = ([] : Array<h2d.Tile>);
-        var horizonY2: Int;
-        for (var54_it in (levelSlib5.groups.get("bg/fog") : LibGroup).anim) {
-            horizonY2 = var54_it;
-            tiles.push(this.level.slib.getTile("bg/fog", horizonY2, 0.0, 0.75, null));
+        var tiles = ([] : Array<h2d.Tile>);
+        for (horizonY2 in (levelSlib5.groups.get("bg/fog") : LibGroup).anim) {
+            tiles.push(rpThis.level.slib.getTile("bg/fog", horizonY2, 0.0, 0.75, null));
         }
         p2.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
-        p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.7, 1.0);
+        var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.7, 1.0);
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundNear");
+        var rpThis = this;
         var levelSlib6: SpriteLib = this.level.slib;
         var var272: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int;
-        for (var54_it in (levelSlib6.groups.get("bg/bgNearC") : LibGroup).anim) {
-            horizonY2 = var54_it;
-            var272.push(this.level.slib.getTile("bg/bgNearC", horizonY2, 0.0, 1.0, null));
+        for (horizonY2 in (levelSlib6.groups.get("bg/bgNearC") : LibGroup).anim) {
+            var272.push(rpThis.level.slib.getTile("bg/bgNearC", horizonY2, 0.0, 1.0, null));
         }
         var botTiles1: Array<h2d.Tile> = var272;
+        var rpThis = this;
         var levelSlib7: SpriteLib = this.level.slib;
-        var topTiles1: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int;
-        for (var54_it in (levelSlib7.groups.get("bg/bgNearCTile") : LibGroup).anim) {
-            horizonY2 = var54_it;
-            topTiles1.push(this.level.slib.getTile("bg/bgNearCTile", horizonY2, 0.0, 1.0, null));
+        var rptopTiles1: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        for (horizonY2 in (levelSlib7.groups.get("bg/bgNearCTile") : LibGroup).anim) {
+            rptopTiles1.push(rpThis.level.slib.getTile("bg/bgNearCTile", horizonY2, 0.0, 1.0, null));
         }
+    var topTiles1 = rptopTiles1;
         p2.hfill(botTiles1, this.horizonY, null, null, 1.0, this.rng.random, (p, botTiles, topTiles) -> {
         var bounds2: h2d.col.Bounds = p2.bounds;
         var var36: Float = p2.vhei / (bounds2.yMax - bounds2.yMin);
-        var var37: ParallaxGroup = p2;
-        var var12: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(1);
-        var12[0] = topTiles1[topTiles];
-        var37.vfill(cast hl.types.ArrayObj.alloc(var12), p, botTiles - botTiles1[topTiles].height * ((1.0 - var36) * p2.scrollY + var36), this.lmap.bounds.yMin, null, this.rng.random, null);
+        p2.vfill([topTiles1[topTiles]], p, botTiles - botTiles1[topTiles].height * ((1.0 - var36) * p2.scrollY + var36), this.lmap.bounds.yMin, null, this.rng.random, null);
         return;
     });
         var p3: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.75, 1.0);
@@ -404,39 +402,34 @@ class PrisonCourtyard extends BiomeDisp {
         p3Color.w = cloudColor4.w;
         (cast p3.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p3);
+        var rpThis = this;
         var levelSlib8: SpriteLib = this.level.slib;
-        tiles = ([] : Array<h2d.Tile>);
-        var horizonY2: Int;
-        for (var54_it in (levelSlib8.groups.get("bg/fog") : LibGroup).anim) {
-            horizonY2 = var54_it;
-            tiles.push(this.level.slib.getTile("bg/fog", horizonY2, 0.0, 0.7, null));
+        var tiles = ([] : Array<h2d.Tile>);
+        for (horizonY2 in (levelSlib8.groups.get("bg/fog") : LibGroup).anim) {
+            tiles.push(rpThis.level.slib.getTile("bg/fog", horizonY2, 0.0, 0.7, null));
         }
         p3.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
-        p3 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.8, 1.0);
+        var p3 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.8, 1.0);
         p3.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p3, "BackgroundNear");
+        var rpThis = this;
         var levelSlib9: SpriteLib = this.level.slib;
         var var360: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int;
-        for (var54_it in (levelSlib9.groups.get("bg/bgNearB") : LibGroup).anim) {
-            horizonY2 = var54_it;
-            var360.push(this.level.slib.getTile("bg/bgNearB", horizonY2, 0.0, 1.0, null));
+        for (horizonY2 in (levelSlib9.groups.get("bg/bgNearB") : LibGroup).anim) {
+            var360.push(rpThis.level.slib.getTile("bg/bgNearB", horizonY2, 0.0, 1.0, null));
         }
         var botTiles2: Array<h2d.Tile> = var360;
+        var rpThis = this;
         var levelSlib10: SpriteLib = this.level.slib;
-        var topTiles2: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var horizonY2: Int;
-        for (var54_it in (levelSlib10.groups.get("bg/bgNearBTile") : LibGroup).anim) {
-            horizonY2 = var54_it;
-            topTiles2.push(this.level.slib.getTile("bg/bgNearBTile", horizonY2, 0.0, 1.0, null));
+        var rptopTiles2: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        for (horizonY2 in (levelSlib10.groups.get("bg/bgNearBTile") : LibGroup).anim) {
+            rptopTiles2.push(rpThis.level.slib.getTile("bg/bgNearBTile", horizonY2, 0.0, 1.0, null));
         }
+    var topTiles2 = rptopTiles2;
         p3.hfill(botTiles2, this.horizonY, null, null, 1.0, this.rng.random, (p, botTiles, topTiles) -> {
         var bounds2: h2d.col.Bounds = p3.bounds;
         var var36: Float = p3.vhei / (bounds2.yMax - bounds2.yMin);
-        var var37: ParallaxGroup = p3;
-        var var12: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(1);
-        var12[0] = topTiles2[topTiles];
-        var37.vfill(cast hl.types.ArrayObj.alloc(var12), p, botTiles - botTiles2[topTiles].height * ((1.0 - var36) * p3.scrollY + var36), this.lmap.bounds.yMin, null, this.rng.random, null);
+        p3.vfill([topTiles2[topTiles]], p, botTiles - botTiles2[topTiles].height * ((1.0 - var36) * p3.scrollY + var36), this.lmap.bounds.yMin, null, this.rng.random, null);
         return;
     });
         var p4: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.85, 1.0);
@@ -449,23 +442,23 @@ class PrisonCourtyard extends BiomeDisp {
         p4Color.w = cloudColor5.w;
         (cast p4.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p4);
+        var rpThis = this;
         var levelSlib11: SpriteLib = this.level.slib;
-        tiles = ([] : Array<h2d.Tile>);
-        var horizonY2: Int;
-        for (var54_it in (levelSlib11.groups.get("bg/fog") : LibGroup).anim) {
-            horizonY2 = var54_it;
-            tiles.push(this.level.slib.getTile("bg/fog", horizonY2, 0.0, 0.65, null));
+        var tiles = ([] : Array<h2d.Tile>);
+        for (horizonY2 in (levelSlib11.groups.get("bg/fog") : LibGroup).anim) {
+            tiles.push(rpThis.level.slib.getTile("bg/fog", horizonY2, 0.0, 0.65, null));
         }
         p4.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
-        p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha"), p);
+        var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
+        var rpKey199 = "bg/" + "linearGradientAlpha";
+        var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile(rpKey199, 0), p);
         e.posChanged = true;
         e.y = -1.0;
         var var96: Float = p.vwid;
         var pBounds3: h2d.col.Bounds = p.bounds;
         e.posChanged = true;
         e.scaleX = ((pBounds3.xMax - pBounds3.xMin - var96) * p.scrollX + var96) / e.tile.width;
-        var96 = p.vhei;
+        var var96 = p.vhei;
         var pBounds4: h2d.col.Bounds = p.bounds;
         e.posChanged = true;
         e.scaleY = ((pBounds4.yMax - pBounds4.yMin - var96) * p.scrollY + var96) / e.tile.height;
@@ -478,28 +471,33 @@ class PrisonCourtyard extends BiomeDisp {
         eColor.w = 1.0;
         e.alpha = 0.3;
         e.blendMode = h2d.BlendMode.Add;
-        p4 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.9, 1.0);
+        {
+        var p4 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.9, 1.0);
         p4.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p4, "BackgroundNear");
+        var rpThis = this;
         var levelSlib12: SpriteLib = this.level.slib;
-        botTiles = ([] : Array<h2d.Tile>);
+        var botTiles = ([] : Array<h2d.Tile>);
         for (var100 in (levelSlib12.groups.get("bg/bgNearA") : LibGroup).anim) {
-            botTiles.push(this.level.slib.getTile("bg/bgNearA", var100, 0.0, 1.0, null));
+            botTiles.push(rpThis.level.slib.getTile("bg/bgNearA", var100, 0.0, 1.0, null));
         }
         p4.hfill(botTiles, this.horizonY, null, null, 1.0, this.rng.random, null);
-        horizonY2 = this.horizonY;
-        var tile2: h2d.Tile = atlas.getTile("bg/" + "bgBot", 0, cast 0, cast 0, null);
+        var horizonY2 = this.horizonY;
+        var rpKey230 = "bg/" + "bgBot";
+        var tile2: h2d.Tile = atlas.getTile(rpKey230, 0, cast 0, cast 0, null);
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         var var103: Int = Math.ceil(lmapBounds.xMax - lmapBounds.xMin);
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
         p4.parallaxAddScaleTo(0.0, horizonY2, tile2, var103, Math.ceil(lmapBounds2.yMax - lmapBounds2.yMin - this.horizonY));
-        p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
+        }
+        var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var pBounds5: h2d.col.Bounds = p.bounds;
         p.posChanged = true;
         p.x = 0.0;
         p.posChanged = true;
         p.y = pBounds5.yMax - pBounds5.yMin;
-        t = atlas.getTile("bg/" + "linearGradientAlpha");
+        var rpKey241 = "bg/" + "linearGradientAlpha";
+        var t = atlas.getTile(rpKey241, 0);
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);
@@ -520,8 +518,9 @@ class PrisonCourtyard extends BiomeDisp {
         e1Color.z = 0.43137254901960786;
         e1Color.w = 1.0;
         e1.alpha = 0.6;
-        p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-        t = atlas.getTile("bg/" + "sun");
+        var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
+        var rpKey263 = "bg/" + "sun";
+        var t = atlas.getTile(rpKey263, 0);
         var e11: h2d.Bitmap = new h2d.Bitmap(t, p);
         e11.blendMode = h2d.BlendMode.Add;
         e11.alpha = 0.5;

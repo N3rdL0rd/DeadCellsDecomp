@@ -564,22 +564,12 @@ class Cemetery extends BiomeDisp {
     public function renderBackground(): Void {
         this.cloudGroups = ([] : Array<ParallaxGroup>);
         var outPlats: Array<DecoPlatform> = this.lmap.listDecoPlatforms(6, 512, 10);
-        var horizonY: Int;
+        var horizonY = 0;
         var stack: Array<Int> = new Array<Int>();
-        var lmapWid: Int = this.lmap.wid;
-        var var19: Int;
-        for (cx in 0...lmapWid) {
-            var19 = this.lmap.hei;
-            for (cy in 1...var19) {
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
-                var collisions2: Array<Int>;
-                collisions2 = lmap2.collisions;
-                var wid2: Int;
-                wid2 = lmap2.wid;
-                var var21: Int;
-                var21 = cx + cy * wid2;
-                var c: Int = ((cx + cy * wid2 : UInt) >= (collisions2.length : UInt) ? 0 : collisions2[var21]);
+        for (cx in 0...this.lmap.wid) {
+            for (cy in 1...this.lmap.hei) {
+                var lmap2: LevelMap = this.lmap;
+                var c = lmap2.collisions[cx + cy * lmap2.wid];
                 if (c & 2 != 0 && c & 8 == 0) {
                     stack.push(cy);
                     break;
@@ -588,7 +578,67 @@ class Cemetery extends BiomeDisp {
         }
         stack.sort((a, b) -> a - b);
         horizonY = (stack[Std.int(stack.length * 0.75)] + 1) * 24;
-        var addWillos: ((Float, Float, Float) -> Void) = (function(__a0: Float, __a1: Float, __a2: Float): Void { __anon_32797(outPlats, horizonY, this, __a0, __a1, __a2); });
+        var addWillos: ((Float, Float, Float) -> Void) = (function(__a0: Float, __a1: Float, __a2: Float): Void {
+            var highest: Int = horizonY - 192;
+            var fxLevelFire: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelFire);
+            for (plat in outPlats) {
+                if (plat.cy * 24 < highest) {
+                    continue;
+                }
+                var rng2: Rand = this.rng;
+                var var56: Float = (rng2.seed * 16807.0) % 2147483647.0;
+                rng2.seed = var56;
+                var scrollX: Float = (__a1 - __a0) * (((Std.int(var56) & 1073741823) % 10007) / 10007.0) + __a0;
+                var p: Parallax = this.createParallax(Const.DP_BACKGROUND, scrollX, 1.0);
+                var rng3: Rand = this.rng;
+                var platCx: Float = plat.cx;
+                var var67: Float = plat.cx + plat.wid;
+                var var70: Float = (rng3.seed * 16807.0) % 2147483647.0;
+                rng3.seed = var70;
+                var var78: Float = (platCx + ((Std.int(var70) & 1073741823) % 10007) / 10007.0 * (var67 - platCx)) * 24.0;
+                var min2: Float = Math.min((plat.cy + 1) * 24, __a2);
+                var rng4: Rand = this.rng;
+                var var87: Float = (rng4.seed * 16807.0) % 2147483647.0;
+                rng4.seed = var87;
+                var rpYP = min2 - (2.0 + ((Std.int(var87) & 1073741823) % 10007) / 10007.0 * 6.0) * 24.0 * (1.0 - scrollX * scrollX);
+                p.posChanged = true;
+                p.x = var78;
+                p.posChanged = true;
+                p.y = rpYP;
+                if (fxLevelFire != null) {
+                    var __dcNs: Null<Bool> = null;
+                    var e: HSprite = new HSprite(fxLevelFire, "fxWillo/fxWillo", 0);
+                    if (p != null) {
+                        p.addChild(e);
+                    }
+                    var ePivot: SpritePivot = e.pivot;
+                    ePivot.centerFactorX = 0.0;
+                    ePivot.centerFactorY = 0.0;
+                    ePivot.usingFactor = true;
+                    ePivot.isUndefined = false;
+                    if (__dcNs != null) {
+                        e.smooth = __dcNs;
+                    }
+                    e.get_anim().play("fxWillo/fxWillo", 99999, null);
+                    var ePivot2: SpritePivot = e.pivot;
+                    ePivot2.centerFactorX = 0.5;
+                    ePivot2.centerFactorY = 1.0;
+                    ePivot2.usingFactor = true;
+                    ePivot2.isUndefined = false;
+                    var var115: Float = scrollX * scrollX * scrollX;
+                    e.posChanged = true;
+                    e.scaleX = var115;
+                    e.posChanged = true;
+                    e.scaleY = var115;
+                    e.get_anim().unsync();
+                    var anim: AnimManager = e.get_anim();
+                    if (!anim.destroyed && anim.stack.length > 0) {
+                        anim.stack[anim.stack.length - 1].speed = 0.5;
+                    }
+                    (cast e.addShader(new GradientHiLo(58845, 16777215, null)) : GradientHiLo);
+                }
+            }
+        });
         var atlas: SpriteLib = this.level.slib;
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -604,6 +654,7 @@ class Cemetery extends BiomeDisp {
         cloudShader.alpha__ = 0.5;
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
         var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/sky", 0, cast 0, cast 0, null), p);
+        {
         var pVwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
         var wid: Float = (pBounds.xMax - pBounds.xMin - pVwid) * p.scrollX + pVwid;
@@ -614,17 +665,20 @@ class Cemetery extends BiomeDisp {
         sky.scaleX = wid / sky.tile.width;
         sky.posChanged = true;
         sky.scaleY = hei / sky.tile.height;
+        }
         sky.blendMode = h2d.BlendMode.None;
-        p = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
+        var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         p.posChanged = true;
         p.x = (lmapBounds.xMax - lmapBounds.xMin) * 0.25;
         p.posChanged = true;
         p.y = horizonY - 312;
         var scat: Scatterer = new Scatterer(p);
-        var moon: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "moon", 0, 0.5, 0.5, null), scat);
+        var rpKey140 = "bg/" + "moon";
+        var moon: h2d.Bitmap = new h2d.Bitmap(atlas.getTile(rpKey140, 0, 0.5, 0.5, null), scat);
         super.applyScatterConf(scat, this.lmap.biome.scatterConf);
         moon.blendMode = h2d.BlendMode.None;
+        var rpThis = this;
         var levelSlib: SpriteLib = this.level.slib;
         if (levelSlib.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -632,56 +686,37 @@ class Cemetery extends BiomeDisp {
         var p1: ParallaxBatch = super.createParallaxBatch(levelSlib.pages[0], Const.DP_BACKGROUND);
         (cast p1.addShader(new LScatContrib(0.25)) : LScatContrib);
         var l: ParallaxLayer = p1.createLayer(0, 0.02, 1.0);
-        var e: ParallaxElement = l.alloc(atlas.getTile("bg/" + "moonClouds", 0, 0.5, 0.5, null));
+        var rpKey151 = "bg/" + "moonClouds";
+        var e: ParallaxElement = l.alloc(atlas.getTile(rpKey151, 0, 0.5, 0.5, null));
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
-        var var81: Float = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.25;
-        var19 = 312;
-        e.setPosition(var81, horizonY - 312);
-        l = p1.createLayer(1, 0.2, 1.0);
+        e.setPosition((lmapBounds2.xMax - lmapBounds2.xMin) * 0.25, horizonY - 312);
+        var l = p1.createLayer(1, 0.2, 1.0);
+        var rpThis = this;
         var levelSlib2: SpriteLib = this.level.slib;
         var var185: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var18: Int = 0;
-        var anim2: Array<Int> = (levelSlib2.groups.get("bg/cloudBg") : LibGroup).anim;
-        while (var18 < anim2.length) {
-            var length2: Int = anim2.length;
-            if ((var18 : UInt) >= (length2 : UInt)) {
-                var19 = 0;
-            } else {
-                var19 = anim2[var18];
-            }
-            var18++;
-            var185.push(this.level.slib.getTile("bg/cloudBg", var19, 0.0, 0.5, null));
+        for (var19 in (levelSlib2.groups.get("bg/cloudBg") : LibGroup).anim) {
+            var185.push(rpThis.level.slib.getTile("bg/cloudBg", var19, 0.0, 0.5, null));
         }
-        var19 = 264;
         l.hfill(var185, horizonY - 264, null, null, null, null, null);
-        l = p1.createLayer(1, 0.25, 1.0);
+        var l = p1.createLayer(1, 0.25, 1.0);
+        var rpThis = this;
         var levelSlib3: SpriteLib = this.level.slib;
         var var87: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var18 = 0;
-        var anim3: Array<Int> = (levelSlib3.groups.get("bg/cloudBg") : LibGroup).anim;
-        while (var18 < anim3.length) {
-            if ((var18 : UInt) >= (anim3.length : UInt)) {
-                var19 = 0;
-            } else {
-                var19 = anim3[var18];
-            }
-            var18++;
-            var87.push(this.level.slib.getTile("bg/cloudBg", var19, 0.0, 0.5, null));
+        for (var19 in (levelSlib3.groups.get("bg/cloudBg") : LibGroup).anim) {
+            var87.push(rpThis.level.slib.getTile("bg/cloudBg", var19, 0.0, 0.5, null));
         }
-        var19 = 336;
         l.hfill(var87, horizonY - 336, null, null, null, null, null);
         var p2: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.25, 1.0);
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundFar");
+        var rpThis = this;
         var levelSlib4: SpriteLib = this.level.slib;
         var var233: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var19: Int;
-        for (var19_it in (levelSlib4.groups.get("bg/bgFarA") : LibGroup).anim) {
-            var19 = var19_it;
-            var233.push(this.level.slib.getTile("bg/bgFarA", var19, 0.0, 1.0, null));
+        for (var19 in (levelSlib4.groups.get("bg/bgFarA") : LibGroup).anim) {
+            var233.push(rpThis.level.slib.getTile("bg/bgFarA", var19, 0.0, 1.0, null));
         }
         p2.hfill(var233, horizonY, null, null, 1.0, this.rng.random, null);
-        p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.3, 1.0);
+        var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.3, 1.0);
         p2.blendMode = h2d.BlendMode.Alpha;
         var p2Color: h3d.Vector = p2.color;
         var cloudColor2: h3d.Vector = this.cloudColor;
@@ -691,26 +726,24 @@ class Cemetery extends BiomeDisp {
         p2Color.w = cloudColor2.w;
         (cast p2.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p2);
+        var rpThis = this;
         var levelSlib5: SpriteLib = this.level.slib;
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var19: Int;
-        for (var19_it in (levelSlib5.groups.get("bg/fog") : LibGroup).anim) {
-            var19 = var19_it;
-            tiles.push(this.level.slib.getTile("bg/fog", var19, 0.0, 1.1, null));
+        for (var19 in (levelSlib5.groups.get("bg/fog") : LibGroup).anim) {
+            tiles.push(rpThis.level.slib.getTile("bg/fog", var19, 0.0, 1.1, null));
         }
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
-        p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.7, 1.0);
+        var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.7, 1.0);
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundNear");
+        var rpThis = this;
         var levelSlib6: SpriteLib = this.level.slib;
         var botTiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        var var19: Int;
-        for (var19_it in (levelSlib6.groups.get("bg/bgNearC") : LibGroup).anim) {
-            var19 = var19_it;
-            botTiles.push(this.level.slib.getTile("bg/bgNearC", var19, 0.0, 1.0, null));
+        for (var19 in (levelSlib6.groups.get("bg/bgNearC") : LibGroup).anim) {
+            botTiles.push(rpThis.level.slib.getTile("bg/bgNearC", var19, 0.0, 1.0, null));
         }
         p2.hfill(botTiles, horizonY, null, null, 1.0, this.rng.random, null);
-        p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.75, 1.0);
+        var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.75, 1.0);
         p2.blendMode = h2d.BlendMode.Alpha;
         var p2Color2: h3d.Vector = p2.color;
         var cloudColor3: h3d.Vector = this.cloudColor;
@@ -720,28 +753,25 @@ class Cemetery extends BiomeDisp {
         p2Color2.w = cloudColor3.w;
         (cast p2.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p2);
+        var rpThis = this;
         var levelSlib7: SpriteLib = this.level.slib;
-        tiles = ([] : Array<h2d.Tile>);
-        var var19: Int;
-        for (var19_it in (levelSlib7.groups.get("bg/fog") : LibGroup).anim) {
-            var19 = var19_it;
-            tiles.push(this.level.slib.getTile("bg/fog", var19, 0.0, 0.85, null));
+        var tiles = ([] : Array<h2d.Tile>);
+        for (var19 in (levelSlib7.groups.get("bg/fog") : LibGroup).anim) {
+            tiles.push(rpThis.level.slib.getTile("bg/fog", var19, 0.0, 0.85, null));
         }
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
-        var19 = 144;
         addWillos(0.8, 0.7, horizonY - 144);
-        p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.8, 1.0);
+        var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.8, 1.0);
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundNear");
+        var rpThis = this;
         var levelSlib8: SpriteLib = this.level.slib;
-        botTiles = ([] : Array<h2d.Tile>);
-        var var19: Int;
-        for (var19_it in (levelSlib8.groups.get("bg/bgNearB") : LibGroup).anim) {
-            var19 = var19_it;
-            botTiles.push(this.level.slib.getTile("bg/bgNearB", var19, 0.0, 1.0, null));
+        var botTiles = ([] : Array<h2d.Tile>);
+        for (var19 in (levelSlib8.groups.get("bg/bgNearB") : LibGroup).anim) {
+            botTiles.push(rpThis.level.slib.getTile("bg/bgNearB", var19, 0.0, 1.0, null));
         }
         p2.hfill(botTiles, horizonY, null, null, 1.0, this.rng.random, null);
-        p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.85, 1.0);
+        var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.85, 1.0);
         p2.blendMode = h2d.BlendMode.Alpha;
         var p2Color3: h3d.Vector = p2.color;
         var cloudColor4: h3d.Vector = this.cloudColor;
@@ -751,16 +781,19 @@ class Cemetery extends BiomeDisp {
         p2Color3.w = cloudColor4.w;
         (cast p2.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p2);
+        var rpThis = this;
         var levelSlib9: SpriteLib = this.level.slib;
-        tiles = ([] : Array<h2d.Tile>);
+        var tiles = ([] : Array<h2d.Tile>);
         for (var19 in (levelSlib9.groups.get("bg/fog") : LibGroup).anim) {
-            tiles.push(this.level.slib.getTile("bg/fog", var19, 0.0, 0.7, null));
+            tiles.push(rpThis.level.slib.getTile("bg/fog", var19, 0.0, 0.7, null));
         }
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
         var e1: h2d.Bitmap;
         if (this.lmap.infos.id == "Cemetery") {
             p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
-            e1 = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha"), p);
+        {
+        var rpKey287 = "bg/" + "linearGradientAlpha";
+            e1 = new h2d.Bitmap(atlas.getTile(rpKey287, 0), p);
             e1.posChanged = true;
             e1.y = -1.0;
             var var114: Float = p.vwid;
@@ -780,27 +813,29 @@ class Cemetery extends BiomeDisp {
             e1Color.w = 1.0;
             e1.alpha = 0.65;
         }
+        }
         addWillos(0.9, 0.8, horizonY - 84.0);
-        p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.9, 1.0);
+        var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.9, 1.0);
         p2.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p2, "BackgroundNear");
+        var rpThis = this;
         var levelSlib10: SpriteLib = this.level.slib;
-        botTiles = ([] : Array<h2d.Tile>);
-        var var119: Int;
-        var var119: Int;
-        for (var119_it in (levelSlib10.groups.get("bg/bgNearA") : LibGroup).anim) {
-            var119 = var119_it;
-            botTiles.push(this.level.slib.getTile("bg/bgNearA", var119, 0.0, 1.0, null));
+        var botTiles = ([] : Array<h2d.Tile>);
+        for (var119 in (levelSlib10.groups.get("bg/bgNearA") : LibGroup).anim) {
+            botTiles.push(rpThis.level.slib.getTile("bg/bgNearA", var119, 0.0, 1.0, null));
         }
         p2.hfill(botTiles, horizonY, null, null, 1.0, this.rng.random, null);
-        var tile2: h2d.Tile = atlas.getTile("bg/" + "bgBot", 0, cast 0, cast 0, null);
+        {
+        var rpKey321 = "bg/" + "bgBot";
+        var tile2: h2d.Tile = atlas.getTile(rpKey321, 0, cast 0, cast 0, null);
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
-        var119 = Math.ceil(lmapBounds3.xMax - lmapBounds3.xMin);
+        var var119 = Math.ceil(lmapBounds3.xMax - lmapBounds3.xMin);
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
         var var123: Int = Math.ceil(lmapBounds4.yMax - lmapBounds4.yMin - horizonY);
         p2.parallaxAddScaleTo(0.0, horizonY, tile2, var119, var123);
+        }
         addWillos(1.0, 0.9, horizonY - 12.0);
-        p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.95, 1.0);
+        var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.95, 1.0);
         p2.blendMode = h2d.BlendMode.Alpha;
         var p2Color4: h3d.Vector = p2.color;
         var cloudColor5: h3d.Vector = this.cloudColor;
@@ -810,10 +845,11 @@ class Cemetery extends BiomeDisp {
         p2Color4.w = cloudColor5.w;
         (cast p2.addShader(cloudShader) : Foggy);
         this.cloudGroups.push(p2);
+        var rpThis = this;
         var levelSlib11: SpriteLib = this.level.slib;
-        tiles = ([] : Array<h2d.Tile>);
+        var tiles = ([] : Array<h2d.Tile>);
         for (var509 in (levelSlib11.groups.get("bg/fog") : LibGroup).anim) {
-            tiles.push(this.level.slib.getTile("bg/fog", var509, 0.0, 0.55, null));
+            tiles.push(rpThis.level.slib.getTile("bg/fog", var509, 0.0, 0.55, null));
         }
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
         if (this.lmap.infos.id == "Cemetery") {
@@ -823,7 +859,8 @@ class Cemetery extends BiomeDisp {
             p.x = 0.0;
             p.posChanged = true;
             p.y = pBounds5.yMax - pBounds5.yMin;
-            t = atlas.getTile("bg/" + "linearGradientAlpha");
+        var rpKey352 = "bg/" + "linearGradientAlpha";
+            t = atlas.getTile(rpKey352, 0);
             t.flipY();
             t.dx = -Std.int(0.0 * t.width);
             t.dy = -Std.int(1.0 * t.height);

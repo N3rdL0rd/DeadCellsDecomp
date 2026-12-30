@@ -129,8 +129,7 @@ class FakeHeroDeath extends GameCinematic {
             heroHealAmount = (var400 < var396 ? var400 + 1 : var400);
         } else {
             if (var396 < 0.0) {
-                var var406: Int;
-                var406 = Std.int(var396 - 0.5);
+                var var406: Int = Std.int(var396 - 0.5);
                 heroHealAmount = (var406 < var396 ? var406 + 1 : var406);
             } else {
                 heroHealAmount = 0;
@@ -151,15 +150,9 @@ class FakeHeroDeath extends GameCinematic {
             this.cm.__add(function() {
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 0, 1.0, cast 2000);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 2000);
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
             this.cm.__add(function(): Void {
         this.gameOverScreen = this.gameOverTitle();
@@ -168,11 +161,7 @@ class FakeHeroDeath extends GameCinematic {
             this.cm.__add(function() {
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, cast 0, 0.6, 500.0);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, cast 0, 0.6, null, 500.0);
     }, 0, null);
             this.cm.__add(function(): Void {
         Boot.ME.slowMo(0.8, 0.25, true, false);
@@ -194,15 +183,11 @@ class FakeHeroDeath extends GameCinematic {
         this.corpse.startLethalFall();
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 1000, null);
             this.cm.__add(function(): Void {
         this.gameOverScreen = this.gameOverTitle();
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 0, "corpseStabilized");
             var corpse3: en.HeroDeadCorpse = this.corpse;
             var var523: Bool;
@@ -210,35 +195,13 @@ class FakeHeroDeath extends GameCinematic {
                 var var65: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
                 if (var65 != null) {
                     var var475: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
-                    var cx2: Int;
-                    cx2 = corpse3.cx;
-                    var var479: Int;
-                    var479 = corpse3.cy + 1;
+                    var cx2: Int = corpse3.cx;
+                    var var479: Int = corpse3.cy + 1;
                     var var505: LevelMap;
                     var var507: Int;
                     var var508: Int;
-                    if (var475.hasColl(cx2, var479)) {
-                        var yr2: Float;
-                        yr2 = corpse3.yr;
-                        var var68: LevelMap = (corpse3._level == null ? null : corpse3._level.map);
-                        var groundYr: Float;
-                        groundYr = var68.getGroundYr(corpse3.cx, corpse3.cy, corpse3.xr, corpse3.yr);
-                        if (yr2 >= groundYr && corpse3.dy == 0.0) {
-                            var523 = true;
-                        } else {
-                            if (!corpse3.ignoreSlopes && Math.abs(corpse3.dy) < 0.1) {
-                                if (corpse3._level == null) {
-                                    var505 = null;
-                                } else {
-                                    var505 = corpse3._level.map;
-                                }
-                                var507 = corpse3.cx;
-                                var508 = corpse3.cy;
-                                var523 = var507 >= 0 && var507 < var505.wid && var508 >= 0 && var508 < var505.hei && var505.collisions[var507 + var508 * var505.wid] & 512 != 0;
-                            } else {
-                                var523 = false;
-                            }
-                        }
+                    if (var475.hasColl(cx2, var479) && corpse3.yr >= (corpse3._level == null ? null : corpse3._level.map).getGroundYr(corpse3.cx, corpse3.cy, corpse3.xr, corpse3.yr) && corpse3.dy == 0.0) {
+                        var523 = true;
                     } else {
                         if (!corpse3.ignoreSlopes && Math.abs(corpse3.dy) < 0.1) {
                             if (corpse3._level == null) {
@@ -270,34 +233,22 @@ class FakeHeroDeath extends GameCinematic {
             this.cm.__add(function() {
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 500.0);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, null, 1.0, null, 500.0);
     }, 0, null);
             if (this.queen != null && !this.queen.destroyed) {
                 this.cm.__add(function() {
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.queen.sprAlpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.queen.set_sprAlpha(cast(_setV, Float));
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, cast 700);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.queen.sprAlpha; }, function(_setV: Dynamic): Void { this.queen.set_sprAlpha(cast(_setV, Float)); }, null, 0.0, null, cast 700);
     }, 0, null);
             }
             this.cm.__add(function(): Void {
         this.homunculusExit();
     }, 0, null);
             this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         }
         this.cm.__add(function(): Void {
-
-    
         }, 1700, null);
         this.cm.__add(function(): Void {
         heroDeathChannel.stop();
@@ -308,24 +259,14 @@ class FakeHeroDeath extends GameCinematic {
         this.cm.__add(function() {
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.mask.alpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.mask.alpha = cast(_setV, Float);
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 0.0, 200.0);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.mask.alpha; }, function(_setV: Dynamic): Void { this.mask.alpha = cast(_setV, Float); }, null, 0.0, null, 200.0);
     }, 0, null);
         this.cm.__add(function() {
         var var6: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var var3: (Void -> Dynamic) = () -> this.queen.sprAlpha;
-        var var4: (Void -> Float) = (var3 == null ? null : () -> cast(var3(), Float));
-        var var5: ((Dynamic) -> Void) = (_setV) -> this.queen.set_sprAlpha(cast(_setV, Float));
-        var6 = var5;
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, var4, var6, null, 1.0, 200.0);
+        var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.queen.sprAlpha; }, function(_setV: Dynamic): Void { this.queen.set_sprAlpha(cast(_setV, Float)); }, null, 1.0, null, 200.0);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function(): Void {
         this.gameOverScreen.dispose();
@@ -389,8 +330,6 @@ class FakeHeroDeath extends GameCinematic {
         this.queen.spr.get_anim().play("idleBulletStop", null, null).play("bulletStop", 99999, true);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "heroBack");
         this.cm.__add(function() {
         var anim: AnimManager = this.hero.spr.get_anim();
@@ -412,15 +351,12 @@ class FakeHeroDeath extends GameCinematic {
         setPlayRatio2.stopOnLastFrame().onEnd(() -> this.cm.signal("beheadedRisen"));
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "beheadedRisen");
         this.cm.__add(function(): Void {
         this.queen.say(GetText.inlineL113(Lang.t, "I'm not done with you. || After Queen recovered beheaded's corpse and is about to revive him.", null), null, null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hideBars(function(): Void {
-
         var arg0TopBar: h2d.Bitmap = (this).topBar;
         if (arg0TopBar != null && arg0TopBar.parent != null) {
             arg0TopBar.parent.removeChild(arg0TopBar);
@@ -432,17 +368,13 @@ class FakeHeroDeath extends GameCinematic {
         if (pr.Game.ME != null) {
             pr.Game.ME.hud.show(null);
         }
-    
         });
     }, 0, null);
         this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
         var heroCd: tool.Cooldown = this.hero.cd;
         heroCd._setF(805306368, 2.0 * this.hero.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 400, null);
         this.cm.__add(() -> {
         var framesToSec2: Float = this.framesToSec(2 * startDurationF);
@@ -450,13 +382,9 @@ class FakeHeroDeath extends GameCinematic {
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
-
         this.delayer.addS(null, () -> this.cm.signal("pop"), this.framesToSec(2 * startDurationF));
-    
         }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 0, "pop");
         this.cm.__add(function(): Void {
         this.hero.pushScarf(2.0);
@@ -487,35 +415,25 @@ class FakeHeroDeath extends GameCinematic {
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.flaskHeal(this.hero, 2337619);
     }, 0, null);
-        this.cm.__add(this.hero.heal.bind(heroHealAmount), 0, null);
-        this.cm.__add(this.hitQueenFor.bind(queenDmgAmount), 0, null);
+        this.cm.__add(function(): Void { this.hero.heal(heroHealAmount); }, 0, null);
+        this.cm.__add(function(): Void { this.hitQueenFor(queenDmgAmount); }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
-        this.cm.__add(this.hero.heal.bind(heroHealAmount), 0, null);
-        this.cm.__add(this.hitQueenFor.bind(queenDmgAmount), 0, null);
+        this.cm.__add(function(): Void { this.hero.heal(heroHealAmount); }, 0, null);
+        this.cm.__add(function(): Void { this.hitQueenFor(queenDmgAmount); }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
-        this.cm.__add(this.hero.heal.bind(heroHealAmount), 0, null);
-        this.cm.__add(this.hitQueenFor.bind(queenDmgAmount), 0, null);
+        this.cm.__add(function(): Void { this.hero.heal(heroHealAmount); }, 0, null);
+        this.cm.__add(function(): Void { this.hitQueenFor(queenDmgAmount); }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
-        this.cm.__add(this.hero.heal.bind(heroHealAmount), 0, null);
-        this.cm.__add(this.hitQueenFor.bind(queenDmgAmount), 0, null);
+        this.cm.__add(function(): Void { this.hero.heal(heroHealAmount); }, 0, null);
+        this.cm.__add(function(): Void { this.hitQueenFor(queenDmgAmount); }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 200, null);
-        this.cm.__add(this.hero.heal.bind(heroHealAmount), 0, null);
-        this.cm.__add(this.hitQueenFor.bind(queenDmgAmount), 0, null);
+        this.cm.__add(function(): Void { this.hero.heal(heroHealAmount); }, 0, null);
+        this.cm.__add(function(): Void { this.hitQueenFor(queenDmgAmount); }, 0, null);
         this.cm.__add(function(): Void {
-
-    
         }, 500, null);
         this.cm.__add(function() {
         var heroCd: tool.Cooldown = this.hero.cd;
@@ -561,6 +479,7 @@ class FakeHeroDeath extends GameCinematic {
         this.queen.unlockAi();
     }, 0, null);
         this.cm.__add(function() {
+        var cdInst: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
         var queenCd: tool.Cooldown = this.queen.cd;
         queenCd._setF(-1755316224, 3.0 * this.queen.cd.baseFps, false);

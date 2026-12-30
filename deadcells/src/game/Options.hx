@@ -637,23 +637,69 @@ class Options {
     }
 
     public static function load(): Options {
-        var setObjectFields: Array<((Dynamic, Dynamic) -> Void)> = [null];
-        var var40: ((Dynamic, Dynamic) -> Void) = function(obj: Dynamic, other: Dynamic) {
-        var field: Dynamic;
+        function setObjectFields(obj: Dynamic, other: Dynamic): Void {
         for (fieldName in Reflect.fields(other)) {
             if (Reflect.hasField(obj, fieldName)) {
-                field = Reflect.field(other, fieldName);
+                var field = Reflect.field(other, fieldName);
                 if (Reflect.isObject(field) && !Std.is(field, String) && !Std.is(field, hl.BaseType.Enum)) {
-                    setObjectFields[0](Reflect.field(obj, fieldName), field);
+                    setObjectFields(Reflect.field(obj, fieldName), field);
                 } else {
                     Reflect.setField(obj, fieldName, field);
                 }
             }
         }
-    };
-        setObjectFields[0] = var40;
+        }
         var o: Options = new Options();
-        var readFile: ((String) -> Void) = (__lam0: String) -> __anon_8398(__ClosureCtx_5566.Ctx(setObjectFields, o), __lam0);
+        var readFile: ((String) -> Void) = function(rtLiftedArg0: String): Void {
+            var d: Dynamic;
+            try {
+                d = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(tool.File.getBytes(rtLiftedArg0).toString())).doParse());
+            } catch (var3:Dynamic) {
+                d = null;
+            }
+            if (d != null) {
+                for (f in Reflect.fields(d)) {
+                    var var11: Int;
+                    if (f == "fullscreen") {
+                        var11 = (Reflect.field(d, f) == false ? 0 : 2);
+                        o.displayMode = var11;
+                    } else {
+                        if (Reflect.hasField(o, f)) {
+                            try {
+                                var field: Dynamic = Reflect.field(d, f);
+                                if (Std.is(field, hl.types.ArrayBase)) {
+                                    var savedArray: Array<Dynamic> = field;
+                                    if (savedArray.length == 0) {
+                                        continue;
+                                    }
+                                    if (!(Reflect.isObject(savedArray[0]) && !Std.is(savedArray[0], String) && !Std.is(savedArray[0], hl.BaseType.Enum))) {
+                                        Reflect.setField(o, f, field);
+                                        continue;
+                                    }
+                                        var localArray: Array<Dynamic> = Reflect.field(o, f);
+                                        var i: Int = 0;
+                                        while (i < savedArray.length) {
+                                            setObjectFields(localArray[i], savedArray[i]);
+                                            i++;
+                                        }
+                                } else {
+                                    if (Reflect.isObject(field) && !Std.is(field, String) && !Std.is(field, hl.BaseType.Enum) && Reflect.field(o, f) != null) {
+                                            var fieldToSet: Dynamic = Reflect.field(o, f);
+                                            setObjectFields(fieldToSet, field);
+                                    } else {
+                                        Reflect.setField(o, f, field);
+                                    }
+                                }
+                            } catch (var8:Dynamic) {
+                            }
+                        }
+                    }
+                }
+            }
+            if (o.genUniqId()) {
+                o.save();
+            }
+        };
         if (tool.File.exists(Options.FILE)) {
             readFile(Options.FILE);
             if (tool.File.exists(Options.LEGACY_FILE)) {
@@ -1054,12 +1100,9 @@ class Options {
             o.pressToggleShield = false;
         }
         if (o.titleScreen == 2) {
-            var var352: Bool = tool.DLC.installMaskCacheDirty;
-            if (var352) {
-                var var353: Int;
-                var353 = 0;
-                var var354: Int;
-                var354 = 1;
+            if (tool.DLC.installMaskCacheDirty) {
+                var var353: Int = 0;
+                var var354: Int = 1;
                 for (var33 in Type.allEnums(tool.DLCId)) {
                     if (Api.isDlcInstalled(tool.DLC.getSteamId(var33))) {
                         var353 = var353 | var354;
@@ -1067,10 +1110,10 @@ class Options {
                     var354 = var354 << 1;
                 }
                 tool.DLC.installMask = var353;
-                var352 = false;
                 tool.DLC.installMaskCacheDirty = false;
             }
             var var366: tool.DLCId = tool.DLCId.Purple;
+            var var352: Bool;
             switch (var366) {
                 case RiseOfTheGiant:
                     var352 = tool.DLC.installMask & 1 != 0;
@@ -1082,17 +1125,16 @@ class Options {
                     var352 = tool.DLC.installMask & 8 != 0;
                 case Purple:
                     var352 = tool.DLC.installMask & 16 != 0;
-            
             }
             o.titleScreen = (var352 ? 1 : 0);
         }
         o.debug = null;
         if ((o.version == null || o.version < "2017-07-25") && o.get_keyboard() != null) {
-            var a: Array<Dynamic> = Reflect.field(o.get_keyboard(), "ui_prev");
+            var a: Array<Null<Int>> = Reflect.field(o.get_keyboard(), "ui_prev");
             if (a != null && a[0] == 33 && a[1] == null) {
                 o.get_keyboard().ui_prev = null;
             }
-            a = Reflect.field(o.get_keyboard(), "ui_next");
+            var a: Array<Null<Int>> = Reflect.field(o.get_keyboard(), "ui_next");
             if (a != null && a[0] == 34 && a[1] == null) {
                 o.get_keyboard().ui_next = null;
             }

@@ -118,82 +118,7 @@ class EntityLight {
     }
 
     public function update(dt: Float): Void {
-        var var165: Float;
-        var var173: Float;
-        var var21: Bool;
-        var var41: Int;
-        var var45: Bool;
-        var var46: SpotFlags;
-        var var298: Bool;
-        var var319: Bool;
-        var levelMap3: LevelMap;
-        var var347: Int;
-        var var55: Bool;
-        var var352: SpotFlags;
         var var356: Int;
-        var l6: PointLight;
-        var levelMap7: LevelMap;
-        var var377: Int;
-        var levelMap4: LevelMap;
-        var var404: Int;
-        var var56: Int;
-        var var408: Int;
-        var var60: Bool;
-        var var413: SpotFlags;
-        var l7: PointLight;
-        var l8: PointLight;
-        var debug4: h2d.Graphics;
-        var lColor: h3d.Vector;
-        var w2: Float;
-        var var481: Float;
-        var var488: Int;
-        var x2: Float;
-        var var76: Float;
-        var var497: Int;
-        var y2: Float;
-        var var80: Float;
-        var var503: Int;
-        var z2: Float;
-        var var84: Float;
-        var debug5: h2d.Graphics;
-        var lColor2: h3d.Vector;
-        var w3: Float;
-        var var519: Float;
-        var var525: Int;
-        var x3: Float;
-        var var98: Float;
-        var var532: Int;
-        var y3: Float;
-        var var102: Float;
-        var var538: Int;
-        var z3: Float;
-        var var106: Float;
-        var debug2: h2d.Graphics;
-        var lColor3: h3d.Vector;
-        var w4: Float;
-        var var113: Float;
-        var var554: Int;
-        var x4: Float;
-        var var117: Float;
-        var var560: Int;
-        var y4: Float;
-        var var123: Float;
-        var var565: Int;
-        var z4: Float;
-        var var128: Float;
-        var debug6: h2d.Graphics;
-        var lColor4: h3d.Vector;
-        var w5: Float;
-        var var136: Float;
-        var var590: Int;
-        var x5: Float;
-        var var141: Float;
-        var var596: Int;
-        var y5: Float;
-        var var147: Float;
-        var var601: Int;
-        var z5: Float;
-        var var152: Float;
         if (this.e == null || this.e.destroyed || this.killed) {
             this.globalAlpha *= 0.97;
             if (this.globalAlpha <= 0.05) {
@@ -203,6 +128,7 @@ class EntityLight {
         }
         this.onUpdate();
         var e4: Entity = this.e;
+        var var165: Float;
         if (e4.spr != null) {
             var165 = e4.spr.x;
         } else {
@@ -210,6 +136,7 @@ class EntityLight {
         }
         var tx: Float = var165 + this.offX;
         var e2: Entity = this.e;
+        var var173: Float;
         if (e2.spr != null) {
             var173 = e2.spr.y;
         } else {
@@ -222,6 +149,7 @@ class EntityLight {
         var e3: Entity = this.e;
         var var191: Float = e3.dy + e3.bdy;
         var recal: Float = (var189 < 0.0 ? -var189 : var189) + ((var191 < 0.0 ? -var191 : var191) >= 0.5 ? 0.8 : 0.4);
+        var var21: Bool;
         if (this.l.x != 0.0) {
             var lX: Float = this.l.x;
             var lY: Float = this.l.y;
@@ -273,31 +201,23 @@ class EntityLight {
         var levelMap: LevelMap = this.level.map;
         var var265: Int = Std.int(this.l.x / 24.0);
         var var32: Int = Std.int(this.l.y / 24.0);
+        var var298: Bool;
         if (levelMap.hasColl(var265, var32)) {
             var levelMap2: LevelMap = this.level.map;
-            var var286: Int = Std.int(this.l.x / 24.0);
-            var41 = Std.int(this.l.y / 24.0) * levelMap2.wid;
-            var var290: Int = var286 + var41;
+            var var45: Bool;
+            var rpBit2 = 0;
+            var var290: Int = Std.int(this.l.x / 24.0) + Std.int(this.l.y / 24.0) * levelMap2.wid;
             if (var290 >= levelMap2.fastSpots.length) {
                 var45 = false;
             } else {
-                var46 = levelMap2.fastSpots[var290];
-                if (var46 != null) {
-                    if (31 < 0) {
-                        var41 = var46.high;
-                    } else {
-                        var41 = var46.low;
-                    }
-                    var41 = var41 & 1 << 0;
-                    var45 = var41 != 0;
-                } else {
-                    var45 = false;
-                }
+                var var46: SpotFlags = levelMap2.fastSpots[var290];
+                var45 = var46 != null && (31 < rpBit2 ? var46.high : var46.low) & (1 << rpBit2) != 0;
             }
             var298 = !var45;
         } else {
             var298 = false;
         }
+        var var319: Bool;
         if (var298) {
             var levelMap5: LevelMap = this.level.map;
             var var306: Int = Std.int(this.l.x / 24.0);
@@ -310,63 +230,54 @@ class EntityLight {
             var levelMap6: LevelMap = this.level.map;
             var var325: Int = Std.int(this.lastStable.x / 24.0);
             var var330: Int = Std.int(this.l.y / 24.0);
+            var var55: Bool;
             if (levelMap6.hasColl(var325, var330)) {
-                levelMap3 = this.level.map;
-                var347 = Std.int(this.lastStable.x / 24.0) + Std.int(this.l.y / 24.0) * levelMap3.wid;
+                var levelMap3: LevelMap = this.level.map;
+                var rpBit3 = 0;
+                var var347: Int = Std.int(this.lastStable.x / 24.0) + Std.int(this.l.y / 24.0) * levelMap3.wid;
                 if (var347 >= levelMap3.fastSpots.length) {
                     var55 = false;
                 } else {
-                    var352 = levelMap3.fastSpots[var347];
-                    var spotK: Int = 0;
-                    if (var352 != null && (spotK > 31 ? var352.high : var352.low) & 1 << spotK != 0) { var55 = true; } else { var55 = false; }
+                    var var352: SpotFlags = levelMap3.fastSpots[var347];
+                    var55 = var352 != null && (31 < rpBit3 ? var352.high : var352.low) & (1 << rpBit3) != 0;
                 }
             } else {
                 var55 = true;
             }
             if (var55) {
-                l6 = this.l;
+                var l6: PointLight = this.l;
                 l6.posChanged = true;
                 l6.x = this.lastStable.x;
                 l6.posChanged = true;
                 l6.y = this.l.y;
                 this.lastStable.y = this.l.y;
             } else {
-                levelMap7 = this.level.map;
-                var377 = Std.int(this.l.x / 24.0);
-                var41 = Std.int(this.lastStable.y / 24.0);
+                var levelMap7: LevelMap = this.level.map;
+                var var377: Int = Std.int(this.l.x / 24.0);
+                var var41: Int = Std.int(this.lastStable.y / 24.0);
+                var var60: Bool;
                 if (levelMap7.hasColl(var377, var41)) {
-                    levelMap4 = this.level.map;
-                    var404 = Std.int(this.l.x / 24.0);
-                    var56 = Std.int(this.lastStable.y / 24.0) * levelMap4.wid;
-                    var408 = var404 + var56;
+                    var levelMap4: LevelMap = this.level.map;
+                    var rpBit4 = 0;
+                    var var408: Int = Std.int(this.l.x / 24.0) + Std.int(this.lastStable.y / 24.0) * levelMap4.wid;
                     if (var408 >= levelMap4.fastSpots.length) {
                         var60 = false;
                     } else {
-                        var413 = levelMap4.fastSpots[var408];
-                        if (var413 != null) {
-                            if (31 < 0) {
-                                var56 = var413.high;
-                            } else {
-                                var56 = var413.low;
-                            }
-                            var56 = var56 & 1 << 0;
-                            var60 = var56 != 0;
-                        } else {
-                            var60 = false;
-                        }
+                        var var413: SpotFlags = levelMap4.fastSpots[var408];
+                        var60 = var413 != null && (31 < rpBit4 ? var413.high : var413.low) & (1 << rpBit4) != 0;
                     }
                 } else {
                     var60 = true;
                 }
                 if (var60) {
-                    l7 = this.l;
+                    var l7: PointLight = this.l;
                     l7.posChanged = true;
                     l7.x = this.l.x;
                     l7.posChanged = true;
                     l7.y = this.lastStable.y;
                     this.lastStable.x = this.l.x;
                 } else {
-                    l8 = this.l;
+                    var l8: PointLight = this.l;
                     l8.posChanged = true;
                     l8.x = this.lastStable.x;
                     l8.posChanged = true;
@@ -401,9 +312,10 @@ class EntityLight {
             if (this.invalidateDebug) {
                 this.invalidateDebug = false;
                 this.debug.clear();
-                debug4 = this.debug;
-                lColor = this.l.color;
-                w2 = lColor.w;
+                var debug4: h2d.Graphics = this.debug;
+                var lColor: h3d.Vector = this.l.color;
+                var w2: Float = lColor.w;
+                var var481: Float;
                 if (w2 < 0.0) {
                     var481 = 0.0;
                 } else {
@@ -413,8 +325,9 @@ class EntityLight {
                         var481 = w2;
                     }
                 }
-                var488 = Std.int(var481 * 255.0 + 0.499) << 24;
-                x2 = lColor.x;
+                var var488: Int = Std.int(var481 * 255.0 + 0.499) << 24;
+                var x2: Float = lColor.x;
+                var var76: Float;
                 if (x2 < 0.0) {
                     var76 = 0.0;
                 } else {
@@ -424,8 +337,9 @@ class EntityLight {
                         var76 = x2;
                     }
                 }
-                var497 = var488 | Std.int(var76 * 255.0 + 0.499) << 16;
-                y2 = lColor.y;
+                var var497: Int = var488 | Std.int(var76 * 255.0 + 0.499) << 16;
+                var y2: Float = lColor.y;
+                var var80: Float;
                 if (y2 < 0.0) {
                     var80 = 0.0;
                 } else {
@@ -435,8 +349,9 @@ class EntityLight {
                         var80 = y2;
                     }
                 }
-                var503 = var497 | Std.int(var80 * 255.0 + 0.499) << 8;
-                z2 = lColor.z;
+                var var503: Int = var497 | Std.int(var80 * 255.0 + 0.499) << 8;
+                var z2: Float = lColor.z;
+                var var84: Float;
                 if (z2 < 0.0) {
                     var84 = 0.0;
                 } else {
@@ -448,9 +363,10 @@ class EntityLight {
                 }
                 debug4.lineStyle(cast 1, var503 | Std.int(var84 * 255.0 + 0.499) & 16777215, 0.3);
                 this.debug.drawCircle(0.0, 0.0, this.l.range * this.l.shader.decayStart__);
-                debug5 = this.debug;
-                lColor2 = this.l.color;
-                w3 = lColor2.w;
+                var debug5: h2d.Graphics = this.debug;
+                var lColor2: h3d.Vector = this.l.color;
+                var w3: Float = lColor2.w;
+                var var519: Float;
                 if (w3 < 0.0) {
                     var519 = 0.0;
                 } else {
@@ -460,8 +376,9 @@ class EntityLight {
                         var519 = w3;
                     }
                 }
-                var525 = Std.int(var519 * 255.0 + 0.499) << 24;
-                x3 = lColor2.x;
+                var var525: Int = Std.int(var519 * 255.0 + 0.499) << 24;
+                var x3: Float = lColor2.x;
+                var var98: Float;
                 if (x3 < 0.0) {
                     var98 = 0.0;
                 } else {
@@ -471,8 +388,9 @@ class EntityLight {
                         var98 = x3;
                     }
                 }
-                var532 = var525 | Std.int(var98 * 255.0 + 0.499) << 16;
-                y3 = lColor2.y;
+                var var532: Int = var525 | Std.int(var98 * 255.0 + 0.499) << 16;
+                var y3: Float = lColor2.y;
+                var var102: Float;
                 if (y3 < 0.0) {
                     var102 = 0.0;
                 } else {
@@ -482,8 +400,9 @@ class EntityLight {
                         var102 = y3;
                     }
                 }
-                var538 = var532 | Std.int(var102 * 255.0 + 0.499) << 8;
-                z3 = lColor2.z;
+                var var538: Int = var532 | Std.int(var102 * 255.0 + 0.499) << 8;
+                var z3: Float = lColor2.z;
+                var var106: Float;
                 if (z3 < 0.0) {
                     var106 = 0.0;
                 } else {
@@ -494,9 +413,10 @@ class EntityLight {
                     }
                 }
                 debug5.beginFill(var538 | Std.int(var106 * 255.0 + 0.499) & 16777215, 0.05 + 0.3 * this.globalAlpha);
-                debug2 = this.debug;
-                lColor3 = this.l.color;
-                w4 = lColor3.w;
+                var debug2: h2d.Graphics = this.debug;
+                var lColor3: h3d.Vector = this.l.color;
+                var w4: Float = lColor3.w;
+                var var113: Float;
                 if (w4 < 0.0) {
                     var113 = 0.0;
                 } else {
@@ -506,8 +426,9 @@ class EntityLight {
                         var113 = w4;
                     }
                 }
-                var554 = Std.int(var113 * 255.0 + 0.499) << 24;
-                x4 = lColor3.x;
+                var var554: Int = Std.int(var113 * 255.0 + 0.499) << 24;
+                var x4: Float = lColor3.x;
+                var var117: Float;
                 if (x4 < 0.0) {
                     var117 = 0.0;
                 } else {
@@ -517,8 +438,9 @@ class EntityLight {
                         var117 = x4;
                     }
                 }
-                var560 = var554 | Std.int(var117 * 255.0 + 0.499) << 16;
-                y4 = lColor3.y;
+                var var560: Int = var554 | Std.int(var117 * 255.0 + 0.499) << 16;
+                var y4: Float = lColor3.y;
+                var var123: Float;
                 if (y4 < 0.0) {
                     var123 = 0.0;
                 } else {
@@ -528,8 +450,9 @@ class EntityLight {
                         var123 = y4;
                     }
                 }
-                var565 = var560 | Std.int(var123 * 255.0 + 0.499) << 8;
-                z4 = lColor3.z;
+                var var565: Int = var560 | Std.int(var123 * 255.0 + 0.499) << 8;
+                var z4: Float = lColor3.z;
+                var var128: Float;
                 if (z4 < 0.0) {
                     var128 = 0.0;
                 } else {
@@ -543,9 +466,10 @@ class EntityLight {
                 this.debug.drawCircle(0.0, 0.0, this.l.range);
                 this.debug.endFill();
                 this.debug.lineStyle(cast 0);
-                debug6 = this.debug;
-                lColor4 = this.l.color;
-                w5 = lColor4.w;
+                var debug6: h2d.Graphics = this.debug;
+                var lColor4: h3d.Vector = this.l.color;
+                var w5: Float = lColor4.w;
+                var var136: Float;
                 if (w5 < 0.0) {
                     var136 = 0.0;
                 } else {
@@ -555,8 +479,9 @@ class EntityLight {
                         var136 = w5;
                     }
                 }
-                var590 = Std.int(var136 * 255.0 + 0.499) << 24;
-                x5 = lColor4.x;
+                var var590: Int = Std.int(var136 * 255.0 + 0.499) << 24;
+                var x5: Float = lColor4.x;
+                var var141: Float;
                 if (x5 < 0.0) {
                     var141 = 0.0;
                 } else {
@@ -566,8 +491,9 @@ class EntityLight {
                         var141 = x5;
                     }
                 }
-                var596 = var590 | Std.int(var141 * 255.0 + 0.499) << 16;
-                y5 = lColor4.y;
+                var var596: Int = var590 | Std.int(var141 * 255.0 + 0.499) << 16;
+                var y5: Float = lColor4.y;
+                var var147: Float;
                 if (y5 < 0.0) {
                     var147 = 0.0;
                 } else {
@@ -577,8 +503,9 @@ class EntityLight {
                         var147 = y5;
                     }
                 }
-                var601 = var596 | Std.int(var147 * 255.0 + 0.499) << 8;
-                z5 = lColor4.z;
+                var var601: Int = var596 | Std.int(var147 * 255.0 + 0.499) << 8;
+                var z5: Float = lColor4.z;
+                var var152: Float;
                 if (z5 < 0.0) {
                     var152 = 0.0;
                 } else {

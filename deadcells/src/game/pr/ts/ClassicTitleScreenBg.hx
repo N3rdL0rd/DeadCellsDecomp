@@ -70,6 +70,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var var6: Null<Int> = 0;
         var var8: Null<Float> = 0.3;
         var var9: Null<Float> = 0.5;
+        var rpFiltere: Null<Bool> = null;
         var wrapper2: h2d.Object<Dynamic> = this.wrapper;
         if (var9 == null) {
             var9 = 0.0;
@@ -89,13 +90,14 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         ePivot3.centerFactorY = cast(var9, Float);
         ePivot3.usingFactor = true;
         ePivot3.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
+        if (rpFiltere != null) {
+            e.smooth = rpFiltere;
         }
-        this.leaves.push(cast { e: e, x: cast 545, y: cast 251 });
+        this.leaves.push({ e: e, x: (545 : Float), y: (251 : Float) });
         var var60: Null<Int> = 0;
         var var62: Null<Float> = 0.3;
         var var64: Null<Float> = 0.5;
+        var rpFiltere1: Null<Bool> = null;
         var wrapper3: h2d.Object<Dynamic> = this.wrapper;
         if (var64 == null) {
             var64 = 0.0;
@@ -115,13 +117,14 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         e1Pivot.centerFactorY = cast(var64, Float);
         e1Pivot.usingFactor = true;
         e1Pivot.isUndefined = false;
-        if (null != null) {
-            e1.smooth = null;
+        if (rpFiltere1 != null) {
+            e1.smooth = rpFiltere1;
         }
-        this.leaves.push(cast { e: e1, x: cast 545, y: cast 251 });
+        this.leaves.push({ e: e1, x: (545 : Float), y: (251 : Float) });
         this.birds = ([] : Array<{ var e: HSprite; var ox: Float; var oy: Float; var x: Float; var y: Float; }>);
         var makeBird: ((String, Int) -> HSprite) = function(id: String, c: Int): HSprite {
         var arg0Wrapper: h2d.Object<Dynamic> = this.wrapper;
+        var rpFiltere: Null<Bool> = null;
         var e: HSprite = new HSprite(Assets.gameElements, id, 0, null);
         if (arg0Wrapper != null) {
             arg0Wrapper.addChild(e);
@@ -131,8 +134,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         ePivot.centerFactorY = 0.0;
         ePivot.usingFactor = true;
         ePivot.isUndefined = false;
-        if (null != null) {
-            e.smooth = null;
+        if (rpFiltere != null) {
+            e.smooth = rpFiltere;
         }
         e.get_anim().play(id, 99999, null);
         var ePivot2: SpritePivot = e.pivot;
@@ -158,62 +161,63 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         eColor.w = (var60 >>> 24) / 255.0;
         return e;
     };
-        this.birds.push(cast { e: makeBird("smallBird", 8988716), x: cast 726, y: cast 312, ox: Math.random() * 10.0 * (Std.random(2) * 2 - 1), oy: Math.random() * 10.0 * (Std.random(2) * 2 - 1) });
-        this.birds.push(cast { e: makeBird("smallBird", 8988716), x: cast 726, y: cast 312, ox: Math.random() * 10.0 * (Std.random(2) * 2 - 1), oy: Math.random() * 10.0 * (Std.random(2) * 2 - 1) });
-        this.birds.push(cast { e: makeBird("smallBird", 8988716), x: cast 726, y: cast 312, ox: Math.random() * 10.0 * (Std.random(2) * 2 - 1), oy: Math.random() * 10.0 * (Std.random(2) * 2 - 1) });
-        this.birds.push(cast { e: makeBird("smallBird", 8988716), x: cast 726, y: cast 312, ox: Math.random() * 10.0 * (Std.random(2) * 2 - 1), oy: Math.random() * 10.0 * (Std.random(2) * 2 - 1) });
-        this.birds.push(cast { e: makeBird("bird", 4860736), x: cast 382, y: cast 258, ox: -5.0 + Math.random() * 18.0, oy: -10.0 + Math.random() * 20.0 });
-        this.birds.push(cast { e: makeBird("bird", 4860736), x: cast 382, y: cast 258, ox: -5.0 + Math.random() * 18.0, oy: -10.0 + Math.random() * 20.0 });
-        this.birds.push(cast { e: makeBird("bird", 4860736), x: cast 382, y: cast 258, ox: -5.0 + Math.random() * 18.0, oy: -10.0 + Math.random() * 20.0 });
+        this.birds.push({ e: makeBird("smallBird", 8988716), x: (726 : Float), y: (312 : Float), ox: Math.random() * 10.0 * (Std.random(2) * 2 - 1), oy: Math.random() * 10.0 * (Std.random(2) * 2 - 1) });
+        this.birds.push({ e: makeBird("smallBird", 8988716), x: (726 : Float), y: (312 : Float), ox: Math.random() * 10.0 * (Std.random(2) * 2 - 1), oy: Math.random() * 10.0 * (Std.random(2) * 2 - 1) });
+        this.birds.push({ e: makeBird("smallBird", 8988716), x: (726 : Float), y: (312 : Float), ox: Math.random() * 10.0 * (Std.random(2) * 2 - 1), oy: Math.random() * 10.0 * (Std.random(2) * 2 - 1) });
+        this.birds.push({ e: makeBird("smallBird", 8988716), x: (726 : Float), y: (312 : Float), ox: Math.random() * 10.0 * (Std.random(2) * 2 - 1), oy: Math.random() * 10.0 * (Std.random(2) * 2 - 1) });
+        this.birds.push({ e: makeBird("bird", 4860736), x: (382 : Float), y: (258 : Float), ox: -5.0 + Math.random() * 18.0, oy: -10.0 + Math.random() * 20.0 });
+        this.birds.push({ e: makeBird("bird", 4860736), x: (382 : Float), y: (258 : Float), ox: -5.0 + Math.random() * 18.0, oy: -10.0 + Math.random() * 20.0 });
+        this.birds.push({ e: makeBird("bird", 4860736), x: (382 : Float), y: (258 : Float), ox: -5.0 + Math.random() * 18.0, oy: -10.0 + Math.random() * 20.0 });
         e = makeBird("smallBird", 15106127);
         e.posChanged = true;
         e.scaleX *= 0.75;
         e.posChanged = true;
         e.scaleY *= 0.75;
-        this.birds.push(cast { e: e, x: cast 545, y: cast 67, ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
+        this.birds.push({ e: e, x: (545 : Float), y: (67 : Float), ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
         e = makeBird("smallBird", 15106127);
         e.posChanged = true;
         e.scaleX *= 0.75;
         e.posChanged = true;
         e.scaleY *= 0.75;
-        this.birds.push(cast { e: e, x: cast 545, y: cast 67, ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
+        this.birds.push({ e: e, x: (545 : Float), y: (67 : Float), ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
         e = makeBird("smallBird", 15106127);
         e.posChanged = true;
         e.scaleX *= 0.75;
         e.posChanged = true;
         e.scaleY *= 0.75;
-        this.birds.push(cast { e: e, x: cast 545, y: cast 67, ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
+        this.birds.push({ e: e, x: (545 : Float), y: (67 : Float), ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
         e = makeBird("smallBird", 15106127);
         e.posChanged = true;
         e.scaleX *= 0.75;
         e.posChanged = true;
         e.scaleY *= 0.75;
-        this.birds.push(cast { e: e, x: cast 545, y: cast 67, ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
+        this.birds.push({ e: e, x: (545 : Float), y: (67 : Float), ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
         e = makeBird("smallBird", 15106127);
         e.posChanged = true;
         e.scaleX *= 0.75;
         e.posChanged = true;
         e.scaleY *= 0.75;
-        this.birds.push(cast { e: e, x: cast 545, y: cast 67, ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
+        this.birds.push({ e: e, x: (545 : Float), y: (67 : Float), ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
         e = makeBird("smallBird", 15106127);
         e.posChanged = true;
         e.scaleX *= 0.75;
         e.posChanged = true;
         e.scaleY *= 0.75;
-        this.birds.push(cast { e: e, x: cast 545, y: cast 67, ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
+        this.birds.push({ e: e, x: (545 : Float), y: (67 : Float), ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
         e = makeBird("smallBird", 15106127);
         e.posChanged = true;
         e.scaleX *= 0.75;
         e.posChanged = true;
         e.scaleY *= 0.75;
-        this.birds.push(cast { e: e, x: cast 545, y: cast 67, ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
+        this.birds.push({ e: e, x: (545 : Float), y: (67 : Float), ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
         e = makeBird("smallBird", 15106127);
         e.posChanged = true;
         e.scaleX *= 0.75;
         e.posChanged = true;
         e.scaleY *= 0.75;
-        this.birds.push(cast { e: e, x: cast 545, y: cast 67, ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
+        this.birds.push({ e: e, x: (545 : Float), y: (67 : Float), ox: -10.0 + Math.random() * 20.0, oy: -7.0 + Math.random() * 14.0 });
         this.crowWrapper = new h2d.Object<Dynamic>(this.wrapper);
+        var rpFilterhSprite: Null<Bool> = null;
         var wrapper4: h2d.Object<Dynamic> = this.wrapper;
         var hSprite: HSprite = new HSprite(this.titleLib, "titleBoat", 0, null);
         if (wrapper4 != null) {
@@ -224,8 +228,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rpFilterhSprite != null) {
+            hSprite.smooth = rpFilterhSprite;
         }
         this.boat = hSprite;
         var boatPivot: SpritePivot = this.boat.pivot;
@@ -233,6 +237,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         boatPivot.centerFactorY = 1.0;
         boatPivot.usingFactor = true;
         boatPivot.isUndefined = false;
+        var rpFilterhSprite2: Null<Bool> = null;
         var wrapper5: h2d.Object<Dynamic> = this.wrapper;
         var hSprite2: HSprite = new HSprite(this.titleLib, "titleBoat", 0, null);
         if (wrapper5 != null) {
@@ -243,8 +248,8 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         pivot3.centerFactorY = 0.0;
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (rpFilterhSprite2 != null) {
+            hSprite2.smooth = rpFilterhSprite2;
         }
         this.reflection = hSprite2;
         var reflectionPivot: SpritePivot = this.reflection.pivot;
@@ -255,26 +260,15 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         this.grass = ([] : Array<{ var alpha: Float; var dr: Float; var e: HSprite; var ox: Float; var oy: Float; var r: Float; var s: Float; }>);
         var n: Int = 140;
         for (i in 0...n) {
-            var titleLib2: SpriteLib;
-            titleLib2 = this.titleLib;
-            var wrapper6: h2d.Object<Dynamic>;
-            wrapper6 = this.wrapper;
-            if (0 < 0 || !titleLib2.groups.exists("titleFrontGrass") || (titleLib2.groups.get("titleFrontGrass") : LibGroup).frames.length <= 0) {
+            var titleLib2: SpriteLib = this.titleLib;
+            var rpRandom: (Int -> Int) = null;
+            var wrapper6: h2d.Object<Dynamic> = this.wrapper;
+            var rpFrame = 0;
+            if (rpFrame < 0 || !titleLib2.groups.exists("titleFrontGrass") || (titleLib2.groups.get("titleFrontGrass") : LibGroup).frames.length <= rpFrame) {
                 throw "Unknown group " + "titleFrontGrass";
             }
-            var var46: ((Int) -> Int);
-            var46 = (null == null ? Std.random : null);
-            var groups2: haxe.ds.StringMap<LibGroup>;
-            groups2 = titleLib2.groups;
-            var get2: LibGroup;
-            get2 = titleLib2.groups.get("titleFrontGrass");
-            var frames2: Array<Dynamic>;
-            frames2 = get2.frames;
-            var var40: Int;
-            var40 = get2.frames.length;
-            var40 = var46(get2.frames.length);
-            var var431: Null<Int>;
-            var431 = var40;
+            var var431: Null<Int> = (rpRandom == null ? Std.random : rpRandom)((titleLib2.groups.get("titleFrontGrass") : LibGroup).frames.length);
+            var rpFiltere: Null<Bool> = null;
             if (var431 == null) {
                 var431 = 0;
             }
@@ -282,86 +276,63 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             if (wrapper6 != null) {
                 wrapper6.addChild(e);
             }
-            var ePivot4: SpritePivot;
-            ePivot4 = e.pivot;
+            var ePivot4: SpritePivot = e.pivot;
             ePivot4.centerFactorX = 0.0;
             ePivot4.centerFactorY = 0.0;
             ePivot4.usingFactor = true;
             ePivot4.isUndefined = false;
-            if (null != null) {
-                e.smooth = null;
+            if (rpFiltere != null) {
+                e.smooth = rpFiltere;
             }
-            var ePivot5: SpritePivot;
-            ePivot5 = e.pivot;
+            var ePivot5: SpritePivot = e.pivot;
             ePivot5.centerFactorX = 0.5;
             ePivot5.centerFactorY = 0.5;
             ePivot5.usingFactor = true;
             ePivot5.isUndefined = false;
             e.alpha = 0.75 + Math.random() * 0.15000000000000002;
-            var grass2: Array<{ var alpha: Float; var dr: Float; var e: HSprite; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
-            grass2 = cast this.grass;
-            var var48: { var alpha: Float; var dr: Float; var e: HSprite; var ox: Float; var oy: Float; var r: Float; var s: Float; };
-            var48 = cast {};
-            var48.e = e;
-            var48.ox = Math.random() * 25.0 * (Std.random(2) * 2 - 1) + 400 * i / n;
-            var48.oy = -16.0 + Math.random() * 4.0 + 26 * i / n;
-            var48.s = (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1);
-            var48.r = Math.random() * 0.3 * (Std.random(2) * 2 - 1);
-            var48.dr = 0.04 + Math.random() * 0.07999999999999999;
-            var eAlpha: Float;
-            eAlpha = e.alpha;
-            var48.alpha = e.alpha;
-            grass2.push(var48);
+            this.grass.push({ e: e, ox: Math.random() * 25.0 * (Std.random(2) * 2 - 1) + 400 * i / n, oy: -16.0 + Math.random() * 4.0 + 26 * i / n, s: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1), r: Math.random() * 0.3 * (Std.random(2) * 2 - 1), dr: 0.04 + Math.random() * 0.07999999999999999, alpha: e.alpha });
         }
     }
 
     public override function updateTitleScreen(): Void {
         super.updateTitleScreen();
-        var x: Float;
-        var y: Float;
-        var i: Int;
         if (!this.cd.fastCheck.exists(264241152)) {
-            var cd2: Cooldown = this.cd;
-            cd2._setCd(264241152, (8.0 + Math.random() * 7.0) * this.cd.baseFps, false, null);
-            var var5: Int = Std.random(100);
-            if (var5 < 33) {
-                var bg2: HSprite;
-                bg2 = this.bg;
+            var cd2:Cooldown=this.cd;var cd3:Cooldown=this.cd;
+            cd2._setCd(264241152, (8.0 + Math.random() * 7.0) * cd3.baseFps, false, null);
+            if(Std.random(100)<33){
+                var bg2: HSprite = this.bg;
                 var var27: h2d.col.IPoint;
                 if (!bg2.destroyed && bg2.lib != null && bg2.groupName != null && bg2.frameData != null) {
-                    var frameData2: FrameData;
-                    frameData2 = bg2.frameData;
+                    var frameData2: FrameData = bg2.frameData;
                     bg2.rawTile.setPosition(frameData2.x, frameData2.y);
                     bg2.rawTile.setSize(frameData2.wid, frameData2.hei);
-                    var realX2: Float;
-                    realX2 = frameData2.realX;
-                    var realY2: Float;
-                    realY2 = frameData2.realY;
-                    var realWid2: Float;
-                    realWid2 = frameData2.realWid;
-                    var realHei2: Float;
-                    realHei2 = frameData2.realHei;
+                    var realX2: Float = frameData2.realX;
+                    var realY2: Float = frameData2.realY;
+                    var realWid2: Float = frameData2.realWid;
+                    var realHei2: Float = frameData2.realHei;
                     var27 = new h2d.col.IPoint();
-                    if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+                    var rpPivot = bg2.pivot;
+                    if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
                         var27.x = -Std.int(bg2.pivot.coordX + realX2);
                         var27.y = -Std.int(bg2.pivot.coordY + realY2);
                     } else {
-                        if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                        var rpPivot2 = bg2.pivot;
+                        if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
                             var27.x = -Std.int(realWid2 * bg2.pivot.centerFactorX + realX2);
                             var27.y = -Std.int(realHei2 * bg2.pivot.centerFactorY + realY2);
                         }
                     }
                 } else {
-                    var rawTileWidth: Float;
-                    rawTileWidth = bg2.rawTile.width;
-                    var rawTileHeight: Float;
-                    rawTileHeight = bg2.rawTile.height;
+                    var rawTileWidth: Float = bg2.rawTile.width;
+                    var rawTileHeight: Float = bg2.rawTile.height;
                     var27 = new h2d.col.IPoint();
-                    if (!bg2.pivot.isUndefined && !bg2.pivot.usingFactor) {
+                    var rpPivot3 = bg2.pivot;
+                    if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
                         var27.x = -Std.int(bg2.pivot.coordX);
                         var27.y = -Std.int(bg2.pivot.coordY);
                     } else {
-                        if (!bg2.pivot.isUndefined && bg2.pivot.usingFactor) {
+                        var rpPivot4 = bg2.pivot;
+                        if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
                             var27.x = -Std.int(rawTileWidth * bg2.pivot.centerFactorX);
                             var27.y = -Std.int(rawTileHeight * bg2.pivot.centerFactorY);
                         }
@@ -369,44 +340,40 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                 }
                 bg2.rawTile.dx = var27.x;
                 bg2.rawTile.dy = var27.y;
-                x = bg2.rawTile.width;
-                var bg3: HSprite;
-                bg3 = this.bg;
+                var x:Float = bg2.rawTile.width;
+                var bg3: HSprite = this.bg;
                 var var144: h2d.col.IPoint;
                 if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
-                    var frameData3: FrameData;
-                    frameData3 = bg3.frameData;
+                    var frameData3: FrameData = bg3.frameData;
                     bg3.rawTile.setPosition(frameData3.x, frameData3.y);
                     bg3.rawTile.setSize(frameData3.wid, frameData3.hei);
-                    var realX3: Float;
-                    realX3 = frameData3.realX;
-                    var realY3: Float;
-                    realY3 = frameData3.realY;
-                    var realWid3: Float;
-                    realWid3 = frameData3.realWid;
-                    var realHei3: Float;
-                    realHei3 = frameData3.realHei;
+                    var realX3: Float = frameData3.realX;
+                    var realY3: Float = frameData3.realY;
+                    var realWid3: Float = frameData3.realWid;
+                    var realHei3: Float = frameData3.realHei;
                     var144 = new h2d.col.IPoint();
-                    if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
+                    var rpPivot5 = bg3.pivot;
+                    if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
                         var144.x = -Std.int(bg3.pivot.coordX + realX3);
                         var144.y = -Std.int(bg3.pivot.coordY + realY3);
                     } else {
-                        if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
+                        var rpPivot6 = bg3.pivot;
+                        if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
                             var144.x = -Std.int(realWid3 * bg3.pivot.centerFactorX + realX3);
                             var144.y = -Std.int(realHei3 * bg3.pivot.centerFactorY + realY3);
                         }
                     }
                 } else {
-                    var rawTileWidth2: Float;
-                    rawTileWidth2 = bg3.rawTile.width;
-                    var rawTileHeight2: Float;
-                    rawTileHeight2 = bg3.rawTile.height;
+                    var rawTileWidth2: Float = bg3.rawTile.width;
+                    var rawTileHeight2: Float = bg3.rawTile.height;
                     var144 = new h2d.col.IPoint();
-                    if (!bg3.pivot.isUndefined && !bg3.pivot.usingFactor) {
+                    var rpPivot7 = bg3.pivot;
+                    if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
                         var144.x = -Std.int(bg3.pivot.coordX);
                         var144.y = -Std.int(bg3.pivot.coordY);
                     } else {
-                        if (!bg3.pivot.isUndefined && bg3.pivot.usingFactor) {
+                        var rpPivot8 = bg3.pivot;
+                        if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
                             var144.x = -Std.int(rawTileWidth2 * bg3.pivot.centerFactorX);
                             var144.y = -Std.int(rawTileHeight2 * bg3.pivot.centerFactorY);
                         }
@@ -414,37 +381,17 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                 }
                 bg3.rawTile.dx = var144.x;
                 bg3.rawTile.dy = var144.y;
-                var5 = bg3.rawTile.height;
-                var var195: Float;
-                var195 = Math.random() * 0.15000000000000002;
-                y = var5 * (0.75 + var195);
-                i = 0;
-                var var199: Int;
-                var199 = 4 + Std.random(5);
-                while (i < var199) {
-                    i++;
-                    this.delayer.addS(null, function(): Void {
-
-        this.addCrow(1380379, x + Math.random() * 50.0, y + Math.random() * 100.0 * (Std.random(2) * 2 - 1), -1, 0.2, Math.random() * 0.1, false);
-    
-        }, Math.random() * 0.3);
+                var y = bg3.rawTile.height * (0.75 + ((Math.random() * 0.15000000000000002) : Float));
+                for(_ in 0...(4+Std.random(5))) {
+                    this.delayer.addS(null, this.addCrow.bind(1380379, x + Math.random() * 50.0, y + Math.random() * 100.0 * (Std.random(2) * 2 - 1), -1, 0.2, Math.random() * 0.1, false), Math.random()*0.3);
                 }
             } else {
-                x = 256.0 + Math.random() * 294.0;
-                y = 366.0 + Math.random() * 34.0;
-                var5 = Std.random(2) * 2 - 1;
-                var vy: Float;
-                vy = 0.2 + Math.random() * 0.3;
-                i = 0;
-                var var239: Int;
-                var239 = 4 + Std.random(5);
-                while (i < var239) {
-                    i++;
-                    this.delayer.addS(null, function(): Void {
-
-        this.addCrow(5446174, x + Math.random() * 50.0 * (Std.random(2) * 2 - 1), y + Math.random() * 30.0 * (Std.random(2) * 2 - 1), var5, vy, 0.4, true);
-    
-        }, Math.random() * 0.3);
+                var x = 256.0 + Math.random() * 294.0;
+                var y = 366.0 + Math.random() * 34.0;
+                var var5 = Std.random(2) * 2 - 1;
+                var vy: Float = 0.2 + Math.random() * 0.3;
+                for(_ in 0...(4+Std.random(5))) {
+                    this.delayer.addS(null, this.addCrow.bind(5446174, x + Math.random() * 50.0 * (Std.random(2) * 2 - 1), y + Math.random() * 30.0 * (Std.random(2) * 2 - 1), var5, vy, 0.4, true), Math.random()*0.3);
                 }
             }
         }
@@ -481,167 +428,119 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         this.reflection.alpha = 0.18;
         var i1: Int = 0;
         for (e in this.grass) {
-            var var336: Float;
-            var336 = 6.28 * i1 / this.grass.length;
-            var eE: HSprite;
-            eE = e.e;
-            var eR: Float;
-            eR = e.r;
-            var eDr: Float;
-            eDr = e.dr;
-            var var344: Float;
-            var344 = Math.cos(var336 + this.ftime * 0.04);
-            var var346: Float;
-            var346 = eR + eDr * var344;
-            var var352: Float;
-            var352 = Math.sin(var336 + this.ftime * 0.01);
+            var var336: Float = 6.28 * i1 / this.grass.length;
+            var eE: HSprite = e.e;
+            var eR: Float = e.r;
+            var eDr: Float = e.dr;
+            var var346: Float = eR + eDr * ((Math.cos(var336 + this.ftime * 0.04)) : Float);
+            var expr158:Float = var346 + 0.1 * (Math.sin(var336 + this.ftime * 0.01));
             eE.posChanged = true;
-            eE.rotation = var346 + 0.1 * var352;
-            var eE2: HSprite;
-            eE2 = e.e;
-            var eS: Float;
-            eS = e.s;
-            var var368: Float;
-            var368 = Math.cos(i1 * 0.3 + var336 + this.ftime * 0.1);
+            eE.rotation = expr158;
+            var eE2: HSprite = e.e;
+            var eS: Float = e.s;
+            var expr163:Float = eS * (1.0 + 0.03 * (Math.cos(i1 * 0.3 + var336 + this.ftime * 0.1)));
             eE2.posChanged = true;
-            eE2.scaleX = eS * (1.0 + 0.03 * var368);
-            var eE3: HSprite;
-            eE3 = e.e;
-            var eS2: Float;
-            eS2 = e.s;
-            var var376: Float;
-            var376 = (eS2 < 0.0 ? -eS2 : eS2);
-            var var387: Float;
-            var387 = Math.sin(i1 * 0.3 + var336 + this.ftime * 0.12);
+            eE2.scaleX = expr163;
+            var eE3: HSprite = e.e;
+            var eS2: Float = e.s;
+            var var376: Float = (eS2 < 0.0 ? -eS2 : eS2);
+            var expr169:Float = var376 * (1.0 + 0.015 * (Math.sin(i1 * 0.3 + var336 + this.ftime * 0.12)));
             eE3.posChanged = true;
-            eE3.scaleY = var376 * (1.0 + 0.015 * var387);
-            var eE4: HSprite;
-            eE4 = e.e;
-            var eOx: Float;
-            eOx = e.ox;
-            var var403: Float;
-            var403 = Math.cos(var336 + this.ftime * 0.1 + i1 * 0.2);
+            eE3.scaleY = expr169;
+            var eE4: HSprite = e.e;
+            var eOx: Float = e.ox;
+            var expr174:Float = eOx + 0.66 * (Math.cos(var336 + this.ftime * 0.1 + i1 * 0.2));
             eE4.posChanged = true;
-            eE4.x = eOx + 0.66 * var403;
-            var eE5: HSprite;
-            eE5 = e.e;
-            var bg4: HSprite;
-            bg4 = this.bg;
+            eE4.x = expr174;
+            var eE5: HSprite = e.e;
+            var bg4: HSprite = this.bg;
             var var428: h2d.col.IPoint;
             if (!bg4.destroyed && bg4.lib != null && bg4.groupName != null && bg4.frameData != null) {
-                var frameData4: FrameData;
-                frameData4 = bg4.frameData;
+                var frameData4: FrameData = bg4.frameData;
                 bg4.rawTile.setPosition(frameData4.x, frameData4.y);
                 bg4.rawTile.setSize(frameData4.wid, frameData4.hei);
-                var realX4: Float;
-                realX4 = frameData4.realX;
-                var realY4: Float;
-                realY4 = frameData4.realY;
-                var realWid4: Float;
-                realWid4 = frameData4.realWid;
-                var realHei4: Float;
-                realHei4 = frameData4.realHei;
+                var realX4: Float = frameData4.realX;
+                var realY4: Float = frameData4.realY;
+                var realWid4: Float = frameData4.realWid;
+                var realHei4: Float = frameData4.realHei;
                 var428 = new h2d.col.IPoint();
-                if (!bg4.pivot.isUndefined && !bg4.pivot.usingFactor) {
+                var rpPivot9 = bg4.pivot;
+                if (!rpPivot9.isUndefined && !rpPivot9.usingFactor) {
                     var428.x = -Std.int(bg4.pivot.coordX + realX4);
                     var428.y = -Std.int(bg4.pivot.coordY + realY4);
                 } else {
-                    if (!bg4.pivot.isUndefined && bg4.pivot.usingFactor) {
+                    var rpPivot10 = bg4.pivot;
+                    if (!rpPivot10.isUndefined && rpPivot10.usingFactor) {
                         var428.x = -Std.int(realWid4 * bg4.pivot.centerFactorX + realX4);
                         var428.y = -Std.int(realHei4 * bg4.pivot.centerFactorY + realY4);
                     }
                 }
             } else {
-                var rawTileWidth3: Float;
-                rawTileWidth3 = bg4.rawTile.width;
-                var rawTileHeight3: Float;
-                rawTileHeight3 = bg4.rawTile.height;
+                var rawTileWidth3: Float = bg4.rawTile.width;
+                var rawTileHeight3: Float = bg4.rawTile.height;
                 var428 = new h2d.col.IPoint();
-                if (!bg4.pivot.isUndefined && !bg4.pivot.usingFactor) {
+                var rpPivot11 = bg4.pivot;
+                if (!rpPivot11.isUndefined && !rpPivot11.usingFactor) {
                     var428.x = -Std.int(bg4.pivot.coordX);
                     var428.y = -Std.int(bg4.pivot.coordY);
                 } else {
-                    if (!bg4.pivot.isUndefined && bg4.pivot.usingFactor) {
+                    var rpPivot12 = bg4.pivot;
+                    if (!rpPivot12.isUndefined && rpPivot12.usingFactor) {
                         var428.x = -Std.int(rawTileWidth3 * bg4.pivot.centerFactorX);
                         var428.y = -Std.int(rawTileHeight3 * bg4.pivot.centerFactorY);
                     }
                 }
             }
-            var rawTile2: h2d.Tile;
-            rawTile2 = bg4.rawTile;
-            bg4.rawTile.dx = var428.x;
-            var rawTile3: h2d.Tile;
-            rawTile3 = bg4.rawTile;
-            bg4.rawTile.dy = var428.y;
+            var rawTile2: h2d.Tile = bg4.rawTile;
+            rawTile2.dx = var428.x;
+            var rawTile3: h2d.Tile = bg4.rawTile;
+            rawTile3.dy = var428.y;
             eE5.posChanged = true;
-            var rawTile4: h2d.Tile;
-            rawTile4 = bg4.rawTile;
-            eE5.y = bg4.rawTile.height + e.oy;
+            var rawTile4: h2d.Tile = bg4.rawTile;
+            eE5.y = rawTile4.height + e.oy;
             i1++;
         }
-        i = 0;
+        var i = 0;
         for (b in this.birds) {
-            var off: Int;
-            off = i * 2;
-            var bE: HSprite;
-            bE = b.e;
-            var var511: Float;
-            var511 = b.x + b.ox;
-            var var518: Float;
-            var518 = Math.cos(off + this.ftime * 0.016);
+            var off: Int = i * 2;
+            var bE: HSprite = b.e;
+            var var511: Float = b.x + b.ox;
+            var expr230:Float = var511 + 8.0 * (Math.cos(off + this.ftime * 0.016));
             bE.posChanged = true;
-            bE.x = var511 + 8.0 * var518;
-            var bE2: HSprite;
-            bE2 = b.e;
-            var var525: Float;
-            var525 = b.y + b.oy;
-            var var534: Float;
-            var534 = Math.sin(off + this.ftime * 0.009);
+            bE.x = expr230;
+            var bE2: HSprite = b.e;
+            var var525: Float = b.y + b.oy;
+            var expr235:Float = var525 + (2 + i) * (Math.sin(off + this.ftime * 0.009));
             bE2.posChanged = true;
-            bE2.y = var525 + (2 + i) * var534;
+            bE2.y = expr235;
             i++;
         }
         var i2: Int = 0;
         for (l in this.leaves) {
-            var var555: Float;
-            var555 = i2 * 2 + 0.5 + 0.5 * Math.cos(this.ftime * 0.02);
-            var var559: Float;
-            var559 = var555 + Math.random() * 0.2;
+            var var559: Float = ((i2 * 2 + 0.5 + 0.5 * Math.cos(this.ftime * 0.02)) : Float) + Math.random() * 0.2;
             l.e.alpha = 0.8;
-            var lE: HSprite;
-            lE = l.e;
-            var lX: Float;
-            lX = l.x;
-            var var569: Float;
-            var569 = Math.cos(var559 + this.ftime * 0.052);
+            var lE: HSprite = l.e;
+            var lX: Float = l.x;
+            var expr247:Float = lX + 0.5 * (Math.cos(var559 + this.ftime * 0.052));
             lE.posChanged = true;
-            lE.x = lX + 0.5 * var569;
-            var lE2: HSprite;
-            lE2 = l.e;
-            var lY: Float;
-            lY = l.y;
-            var var580: Float;
-            var580 = Math.sin(var559 + this.ftime * 0.041);
+            lE.x = expr247;
+            var lE2: HSprite = l.e;
+            var lY: Float = l.y;
+            var expr252:Float = lY + 0.3 * (Math.sin(var559 + this.ftime * 0.041));
             lE2.posChanged = true;
-            lE2.y = lY + 0.3 * var580;
-            var lE3: HSprite;
-            lE3 = l.e;
-            var var590: Float;
-            var590 = Math.cos(var559 + this.ftime * 0.03);
+            lE2.y = expr252;
+            var lE3: HSprite = l.e;
+            var expr256:Float = 0.015 * (Math.cos(var559 + this.ftime * 0.03));
             lE3.posChanged = true;
-            lE3.rotation = 0.015 * var590;
-            var lE4: HSprite;
-            lE4 = l.e;
-            var var600: Float;
-            var600 = Math.cos(var559 + this.ftime * 0.065);
+            lE3.rotation = expr256;
+            var lE4: HSprite = l.e;
+            var expr260:Float = -(1.0 + 0.01 * (Math.cos(var559 + this.ftime * 0.065)));
             lE4.posChanged = true;
-            lE4.scaleX = -(1.0 + 0.01 * var600);
-            var lE5: HSprite;
-            lE5 = l.e;
-            var var612: Float;
-            var612 = Math.sin(var559 + this.ftime * 0.052);
+            lE4.scaleX = expr260;
+            var lE5: HSprite = l.e;
+            var expr264:Float = 1.0 + 0.015 * (Math.sin(var559 + this.ftime * 0.052));
             lE5.posChanged = true;
-            lE5.scaleY = 1.0 + 0.015 * var612;
+            lE5.scaleY = expr264;
             i2++;
         }
     }

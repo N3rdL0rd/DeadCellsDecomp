@@ -173,7 +173,7 @@ class Lancer extends en.Mob {
         this.rangeVert = cast(this._infos.props.range, Float);
         this.atkFx = null;
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc1");
-        var announced: Array<Bool> = [false];
+        var announced=false;
         var atk: OldSkill = super.createOldSkill("cc1", null);
         atk.setTimers(inf.charge, inf.coolDown, null);
         atk.hitFrame = inf.hitFrame * 2;
@@ -181,13 +181,346 @@ class Lancer extends en.Mob {
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         atk.playChargeSfx(null, null);
-        var var14: Array<Dynamic> = announced;
-        var14[0] = false;
+        announced = false;
         return;
     };
-        atk.dynOnCharging = function(__lam0: Float): Void { __anon_28174(__ClosureCtx_13332.Ctx(announced, atk, this), __lam0); };
-        atk.dynOnAttackAnim = function(): Void { __anon_28175(__ClosureCtx_13335.Ctx(atk, this)); };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_28176(__ClosureCtx_13337.Ctx(inf, atk, this), __lam0); };
+        atk.dynOnCharging = function(__lam0: Float): Void {
+            var var6: Bool = announced;
+            if (!var6) {
+                var chargeF2: Float = atk.chargeF;
+                var var18: Float = (chargeF2 > 0.0 ? atk.framesToSec(atk.chargeF) : 0.0);
+                if (var18 <= 0.32) {
+                    announced = true;
+                    this._level.fx.attackAnnounce(this);
+                }
+            }
+        };
+        atk.dynOnAttackAnim = function(): Void {
+            this.spr.get_anim().play("atk", null, null);
+            var fx2: Fx = this._level.fx;
+            var var25: Float = this.cx + this.xr;
+            var var32: Float = this.cy + this.yr;
+            var dir2: Int = this.dir;
+            var castSpeed: Float = atk.getCastSpeed();
+            this.atkFx = fx2.playEnmAnimTop("lancerFxAtk", var25 * 24.0, var32 * 24.0, dir2, cast 1, castSpeed, null);
+        };
+        atk.dynOnExecute = function(__lam0: Float): Void {
+            atk.playReleaseSfx(null, null);
+            var var58: Float = this.dir * this.bumpCCHor;
+            var life2: Int = this.life;
+            if (life2 > 0 && !this.destroyed) {
+                var var62: Int = (var58 > 0.0 ? 1 : -1);
+                var var72: Float = 0.5 + (this.dx + this.bdx + (var58 < 0.0 ? -var58 : var58)) * 5.0;
+                var var75: Float;
+                if (this.get_pf() == null) {
+                    var75 = 0.0;
+                } else {
+                    var var81: Float = this.cx + this.xr;
+                    var var84: Int;
+                    if (var62 == -1) {
+                        var84 = this.get_pf().left;
+                    } else {
+                        var pf: Platform = this.get_pf();
+                        var84 = pf.left + pf.wid - 1 + 1;
+                    }
+                    var var92: Float = var81 - var84;
+                    var75 = (var92 < 0.0 ? -var92 : var92);
+                }
+                if (var72 < var75) {
+                    this.bump(var58, 0.0, true);
+                }
+            }
+            this.lockAiS(inf.lockAiAfter);
+            var o: tool.Team.TeamIterator;
+            if (this._team == null) {
+                o = null;
+            } else {
+                var var101: tool.Team = this._team;
+                o = var101.opponentsIterator.reset(var101);
+            }
+            while (o.hasNext()) {
+                var o1: Entity = o.next();
+                var areaHor2: tool.Area = this.areaHor;
+                var var109: Bool;
+                if (o1.life <= 0 || o1.destroyed) {
+                    var109 = false;
+                } else {
+                    if (o1.useRectHitbox) {
+                        if (areaHor2.isCircle) {
+                            var var112: Float;
+                            if (areaHor2.relativeTo == null) {
+                                var112 = areaHor2.x;
+                            } else {
+                                var relativeTo2: Entity = areaHor2.relativeTo;
+                                var112 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            }
+                            var var34: Bool;
+                            if (var112 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                var var143: Float;
+                                if (areaHor2.relativeTo == null) {
+                                    var143 = areaHor2.x;
+                                } else {
+                                    var relativeTo3: Entity = areaHor2.relativeTo;
+                                    var143 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                }
+                                var34 = var143 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            } else {
+                                var34 = false;
+                            }
+                            var var38: Bool;
+                            if (var34) {
+                                var var175: Float;
+                                if (areaHor2.relativeTo == null) {
+                                    var175 = areaHor2.y;
+                                } else {
+                                    if (areaHor2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo4: Entity = areaHor2.relativeTo;
+                                        var175 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    } else {
+                                        var relativeTo5: Entity = areaHor2.relativeTo;
+                                        var175 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaHor2.y;
+                                    }
+                                }
+                                var38 = var175 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            } else {
+                                var38 = false;
+                            }
+                            if (var38) {
+                                var var232: Float;
+                                if (areaHor2.relativeTo == null) {
+                                    var232 = areaHor2.y;
+                                } else {
+                                    if (areaHor2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo6: Entity = areaHor2.relativeTo;
+                                        var232 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    } else {
+                                        var relativeTo7: Entity = areaHor2.relativeTo;
+                                        var232 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaHor2.y;
+                                    }
+                                }
+                                var109 = var232 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            } else {
+                                var109 = false;
+                            }
+                        } else {
+                            var var294: Float;
+                            if (areaHor2.relativeTo == null) {
+                                var294 = areaHor2.x;
+                            } else {
+                                var relativeTo8: Entity = areaHor2.relativeTo;
+                                var294 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            }
+                            var var345: Bool;
+                            if (var294 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx * 0.5) {
+                                var var320: Float;
+                                if (areaHor2.relativeTo == null) {
+                                    var320 = areaHor2.x;
+                                } else {
+                                    var relativeTo9: Entity = areaHor2.relativeTo;
+                                    var320 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                }
+                                var345 = var320 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx * 0.5;
+                            } else {
+                                var345 = false;
+                            }
+                            var var400: Bool;
+                            if (var345) {
+                                var var347: Float;
+                                if (areaHor2.relativeTo == null) {
+                                    var347 = areaHor2.y;
+                                } else {
+                                    if (areaHor2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo10: Entity = areaHor2.relativeTo;
+                                        var347 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    } else {
+                                        var relativeTo11: Entity = areaHor2.relativeTo;
+                                        var347 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaHor2.y;
+                                    }
+                                }
+                                var400 = var347 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.heiPx * 0.5;
+                            } else {
+                                var400 = false;
+                            }
+                            if (var400) {
+                                var var402: Float;
+                                if (areaHor2.relativeTo == null) {
+                                    var402 = areaHor2.y;
+                                } else {
+                                    if (areaHor2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo12: Entity = areaHor2.relativeTo;
+                                        var402 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    } else {
+                                        var relativeTo13: Entity = areaHor2.relativeTo;
+                                        var402 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaHor2.y;
+                                    }
+                                }
+                                var109 = var402 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.heiPx * 0.5;
+                            } else {
+                                var109 = false;
+                            }
+                        }
+                    } else {
+                        if (areaHor2.isCircle) {
+                            var var460: Float;
+                            if (areaHor2.relativeTo == null) {
+                                var460 = areaHor2.x;
+                            } else {
+                                var relativeTo14: Entity = areaHor2.relativeTo;
+                                var460 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            }
+                            var var476: Float;
+                            if (areaHor2.relativeTo == null) {
+                                var476 = areaHor2.y;
+                            } else {
+                                if (areaHor2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo15: Entity = areaHor2.relativeTo;
+                                    var476 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                } else {
+                                    var relativeTo16: Entity = areaHor2.relativeTo;
+                                    var476 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaHor2.y;
+                                }
+                            }
+                            var var518: Float = (o1.cx + o1.xr) * 24.0;
+                            var var528: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
+                            var109 = (var460 - var518) * (var460 - var518) + (var476 - var528) * (var476 - var528) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                        } else {
+                            var var557: Float;
+                            if (areaHor2.relativeTo == null) {
+                                var557 = areaHor2.x;
+                            } else {
+                                var relativeTo17: Entity = areaHor2.relativeTo;
+                                var557 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            }
+                            var var615: Bool;
+                            if ((o1.cx + o1.xr) * 24.0 >= var557 - areaHor2.widPx * 0.5 - o1.radius * 0.75) {
+                                var var587: Float;
+                                if (areaHor2.relativeTo == null) {
+                                    var587 = areaHor2.x;
+                                } else {
+                                    var relativeTo18: Entity = areaHor2.relativeTo;
+                                    var587 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                }
+                                var615 = (o1.cx + o1.xr) * 24.0 < var587 + areaHor2.widPx * 0.5 + o1.radius * 0.75;
+                            } else {
+                                var615 = false;
+                            }
+                            var var673: Bool;
+                            if (var615) {
+                                var var618: Float;
+                                if (areaHor2.relativeTo == null) {
+                                    var618 = areaHor2.y;
+                                } else {
+                                    if (areaHor2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo19: Entity = areaHor2.relativeTo;
+                                        var618 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    } else {
+                                        var relativeTo20: Entity = areaHor2.relativeTo;
+                                        var618 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaHor2.y;
+                                    }
+                                }
+                                var673 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var618 - areaHor2.heiPx * 0.5 - o1.radius * 0.75;
+                            } else {
+                                var673 = false;
+                            }
+                            if (var673) {
+                                var var676: Float;
+                                if (areaHor2.relativeTo == null) {
+                                    var676 = areaHor2.y;
+                                } else {
+                                    if (areaHor2.relativeTo.affects[0].length > 0) {
+                                        var relativeTo21: Entity = areaHor2.relativeTo;
+                                        var676 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    } else {
+                                        var relativeTo22: Entity = areaHor2.relativeTo;
+                                        var676 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaHor2.y;
+                                    }
+                                }
+                                var109 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var676 + areaHor2.heiPx * 0.5 + o1.radius * 0.75;
+                            } else {
+                                var109 = false;
+                            }
+                        }
+                    }
+                }
+                if (var109) {
+                    tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, o1);
+                }
+            }
+            var var738: Array<{ var e: Int; var s: Int; }> = ([] : Array<{ var e: Int; var s: Int; }>);
+            var var43: { var e: Int; var s: Int; } = null;
+            var areaHor5: tool.Area = this.areaHor;
+            var var741: Float;
+            if (areaHor5.relativeTo == null) {
+                var741 = areaHor5.x;
+            } else {
+                var relativeTo23: Entity = areaHor5.relativeTo;
+                var741 = (relativeTo23.cx + relativeTo23.xr) * 24.0 + areaHor5.x * areaHor5.relativeTo.dir;
+            }
+            var rpStart = Std.int(var741 - areaHor5.widPx * 0.5);
+                    var areaHor3: tool.Area = this.areaHor;
+            var var761: Float;
+            if (areaHor3.relativeTo == null) {
+                var761 = areaHor3.x;
+            } else {
+                var relativeTo24: Entity = areaHor3.relativeTo;
+                var761 = (relativeTo24.cx + relativeTo24.xr) * 24.0 + areaHor3.x * areaHor3.relativeTo.dir;
+            }
+            var var778: Int = Std.int(var761 + areaHor3.widPx * 0.5);
+            for (var779 in rpStart...var778) {
+                var var45: LevelMap = (this._level == null ? null : this._level.map);
+                var var783: Int = Std.int(var779 / 24);
+                var areaHor4: tool.Area = this.areaHor;
+                var var786: Float;
+                if (areaHor4.relativeTo == null) {
+                    var786 = areaHor4.y;
+                } else {
+                    if (areaHor4.relativeTo.affects[0].length > 0) {
+                        var relativeTo25: Entity = areaHor4.relativeTo;
+                        var786 = (relativeTo25.cy + relativeTo25.yr) * 24.0 - areaHor4.relativeTo.hei * 0.5 + areaHor4.y;
+                    } else {
+                        var relativeTo26: Entity = areaHor4.relativeTo;
+                        var786 = (relativeTo26.cy + relativeTo26.yr) * 24.0 - relativeTo26.hei * 0.5 + areaHor4.y;
+                    }
+                }
+                var var821: Int = Std.int(var786 / 24.0);
+                if (var45.hasCollEq(var783, var821, 225, 1)) {
+                    if (var43 == null) {
+                        var var54: { var e: Int; var s: Int; };
+                        var54 = { s: var779, e: 0 };
+                        var43 = var54;
+                        var738.push(var54);
+                    } else {
+                        var43.e = var779;
+                    }
+                } else {
+                    var43 = null;
+                }
+            }
+            for (var841 in var738) {
+                var areaHor6: tool.Area = this.areaHor;
+                var var848: Float;
+                if (areaHor6.relativeTo == null) {
+                    var848 = areaHor6.y;
+                } else {
+                    if (areaHor6.relativeTo.affects[0].length > 0) {
+                        var relativeTo27: Entity = areaHor6.relativeTo;
+                        var848 = (relativeTo27.cy + relativeTo27.yr) * 24.0 - areaHor6.relativeTo.hei * 0.5 + areaHor6.y;
+                    } else {
+                        var relativeTo28: Entity = areaHor6.relativeTo;
+                        var848 = (relativeTo28.cy + relativeTo28.yr) * 24.0 - relativeTo28.hei * 0.5 + areaHor6.y;
+                    }
+                }
+                var var885: en.mob.Lancer = this;
+                var var886: pr.Level = var885._level;
+                var fx2: Fx = var885._level.fx;
+                var var890: Float = var841.s - 4;
+                var var894: Float = var841.e + 4;
+                var var895: en.mob.Lancer = this;
+                var areaHor7: tool.Area = var895.areaHor;
+                fx2.lancerGoThroughWall(var890, var894, var848, var895.areaHor.heiPx * 0.25, this.dir);
+            }
+            this.getOldSkill("cc2").prepare(null);
+        };
         atk.dynOnInterrupt = function(r: Float) {
         if (this.atkFx != null) {
             this.atkFx.kill();
@@ -213,55 +546,30 @@ class Lancer extends en.Mob {
         this.atkFx = this._level.fx.playEnmAnimTop("lancerFxAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, cast 2, null);
     };
         atk1.dynOnExecute = (inf) -> {
-        var var60: Float;
-        var var66: Float;
-        var var69: Int;
         var pf: Platform;
-        var var77: Float;
         var o: tool.Team.TeamIterator;
-        var o1: Entity;
-        var var97: Float;
+
         var relativeTo2: Entity;
-        var var128: Float;
         var relativeTo3: Entity;
         var var33: Bool;
-        var var160: Float;
         var relativeTo4: Entity;
         var relativeTo5: Entity;
         var var37: Bool;
-        var var217: Float;
         var relativeTo6: Entity;
         var relativeTo7: Entity;
-        var var94: Bool;
-        var var279: Float;
         var relativeTo8: Entity;
-        var var305: Float;
         var relativeTo9: Entity;
-        var var330: Bool;
-        var var332: Float;
         var relativeTo10: Entity;
         var relativeTo11: Entity;
-        var var385: Bool;
-        var var387: Float;
         var relativeTo12: Entity;
         var relativeTo13: Entity;
-        var var445: Float;
         var relativeTo14: Entity;
-        var var461: Float;
         var relativeTo15: Entity;
         var relativeTo16: Entity;
-        var var503: Float;
-        var var513: Float;
-        var var542: Float;
         var relativeTo17: Entity;
-        var var572: Float;
         var relativeTo18: Entity;
-        var var600: Bool;
-        var var603: Float;
         var relativeTo19: Entity;
         var relativeTo20: Entity;
-        var var658: Bool;
-        var var661: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
         atk1.playReleaseSfx(null, null);
@@ -270,17 +578,19 @@ class Lancer extends en.Mob {
         if (life2 > 0 && !this.destroyed) {
             var var47: Int = (var43 > 0.0 ? 1 : -1);
             var var57: Float = 0.5 + (this.dx + this.bdx + (var43 < 0.0 ? -var43 : var43)) * 5.0;
+            var var60: Float;
             if (this.get_pf() == null) {
                 var60 = 0.0;
             } else {
-                var66 = this.cx + this.xr;
+                var var66: Float = this.cx + this.xr;
+                var var69: Int;
                 if (var47 == -1) {
                     var69 = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
                     var69 = pf.left + pf.wid - 1 + 1;
                 }
-                var77 = var66 - var69;
+                var var77: Float = var66 - var69;
                 var60 = (var77 < 0.0 ? -var77 : var77);
             }
             if (var57 < var60) {
@@ -295,189 +605,210 @@ class Lancer extends en.Mob {
             o = var86.opponentsIterator.reset(var86);
         }
         while (o.hasNext()) {
-            o1 = o.next();
+            var o1: Entity = o.next();
             var areaHor2: tool.Area = this.areaHor;
-            if (o1.life > 0 && !o1.destroyed) {
+            var var109: Bool;
+            if (o1.life <= 0 || o1.destroyed) {
+                var109 = false;
+            } else {
                 if (o1.useRectHitbox) {
                     if (areaHor2.isCircle) {
+                        var var112: Float;
                         if (areaHor2.relativeTo == null) {
-                            var97 = areaHor2.x;
+                            var112 = areaHor2.x;
                         } else {
-                            relativeTo2 = areaHor2.relativeTo;
-                            var97 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            var relativeTo2: Entity = areaHor2.relativeTo;
+                            var112 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
-                        if (var97 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        var var34: Bool;
+                        if (var112 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var var143: Float;
                             if (areaHor2.relativeTo == null) {
-                                var128 = areaHor2.x;
+                                var143 = areaHor2.x;
                             } else {
-                                relativeTo3 = areaHor2.relativeTo;
-                                var128 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                var relativeTo3: Entity = areaHor2.relativeTo;
+                                var143 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            var33 = var128 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            var34 = var143 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            var33 = false;
+                            var34 = false;
                         }
-                        if (var33) {
+                        var var38: Bool;
+                        if (var34) {
+                            var var175: Float;
                             if (areaHor2.relativeTo == null) {
-                                var160 = areaHor2.y;
-                            } else {
-                                if (areaHor2.relativeTo.affects[0].length > 0) {
-                                    relativeTo4 = areaHor2.relativeTo;
-                                    var160 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
-                                } else {
-                                    relativeTo5 = areaHor2.relativeTo;
-                                    var160 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaHor2.y;
-                                }
-                            }
-                            var37 = var160 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                        } else {
-                            var37 = false;
-                        }
-                        if (var37) {
-                            if (areaHor2.relativeTo == null) {
-                                var217 = areaHor2.y;
+                                var175 = areaHor2.y;
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
-                                    relativeTo6 = areaHor2.relativeTo;
-                                    var217 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    var relativeTo4: Entity = areaHor2.relativeTo;
+                                    var175 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
-                                    relativeTo7 = areaHor2.relativeTo;
-                                    var217 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaHor2.y;
+                                    var relativeTo5: Entity = areaHor2.relativeTo;
+                                    var175 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            var94 = var217 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            var38 = var175 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            var94 = false;
+                            var38 = false;
+                        }
+                        if (var38) {
+                            var var232: Float;
+                            if (areaHor2.relativeTo == null) {
+                                var232 = areaHor2.y;
+                            } else {
+                                if (areaHor2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo6: Entity = areaHor2.relativeTo;
+                                    var232 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                } else {
+                                    var relativeTo7: Entity = areaHor2.relativeTo;
+                                    var232 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaHor2.y;
+                                }
+                            }
+                            var109 = var232 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        } else {
+                            var109 = false;
                         }
                     } else {
+                        var var294: Float;
                         if (areaHor2.relativeTo == null) {
-                            var279 = areaHor2.x;
+                            var294 = areaHor2.x;
                         } else {
-                            relativeTo8 = areaHor2.relativeTo;
-                            var279 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            var relativeTo8: Entity = areaHor2.relativeTo;
+                            var294 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
-                        if (var279 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx * 0.5) {
+                        var var345: Bool;
+                        if (var294 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx * 0.5) {
+                            var var320: Float;
                             if (areaHor2.relativeTo == null) {
-                                var305 = areaHor2.x;
+                                var320 = areaHor2.x;
                             } else {
-                                relativeTo9 = areaHor2.relativeTo;
-                                var305 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                var relativeTo9: Entity = areaHor2.relativeTo;
+                                var320 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            var330 = var305 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx * 0.5;
+                            var345 = var320 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx * 0.5;
                         } else {
-                            var330 = false;
+                            var345 = false;
                         }
-                        if (var330) {
+                        var var400: Bool;
+                        if (var345) {
+                            var var347: Float;
                             if (areaHor2.relativeTo == null) {
-                                var332 = areaHor2.y;
-                            } else {
-                                if (areaHor2.relativeTo.affects[0].length > 0) {
-                                    relativeTo10 = areaHor2.relativeTo;
-                                    var332 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
-                                } else {
-                                    relativeTo11 = areaHor2.relativeTo;
-                                    var332 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaHor2.y;
-                                }
-                            }
-                            var385 = var332 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.heiPx * 0.5;
-                        } else {
-                            var385 = false;
-                        }
-                        if (var385) {
-                            if (areaHor2.relativeTo == null) {
-                                var387 = areaHor2.y;
+                                var347 = areaHor2.y;
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
-                                    relativeTo12 = areaHor2.relativeTo;
-                                    var387 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    var relativeTo10: Entity = areaHor2.relativeTo;
+                                    var347 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
-                                    relativeTo13 = areaHor2.relativeTo;
-                                    var387 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaHor2.y;
+                                    var relativeTo11: Entity = areaHor2.relativeTo;
+                                    var347 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            var94 = var387 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.heiPx * 0.5;
+                            var400 = var347 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.heiPx * 0.5;
                         } else {
-                            var94 = false;
+                            var400 = false;
+                        }
+                        if (var400) {
+                            var var402: Float;
+                            if (areaHor2.relativeTo == null) {
+                                var402 = areaHor2.y;
+                            } else {
+                                if (areaHor2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo12: Entity = areaHor2.relativeTo;
+                                    var402 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                } else {
+                                    var relativeTo13: Entity = areaHor2.relativeTo;
+                                    var402 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaHor2.y;
+                                }
+                            }
+                            var109 = var402 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.heiPx * 0.5;
+                        } else {
+                            var109 = false;
                         }
                     }
                 } else {
                     if (areaHor2.isCircle) {
+                        var var460: Float;
                         if (areaHor2.relativeTo == null) {
-                            var445 = areaHor2.x;
+                            var460 = areaHor2.x;
                         } else {
-                            relativeTo14 = areaHor2.relativeTo;
-                            var445 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            var relativeTo14: Entity = areaHor2.relativeTo;
+                            var460 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
+                        var var476: Float;
                         if (areaHor2.relativeTo == null) {
-                            var461 = areaHor2.y;
+                            var476 = areaHor2.y;
                         } else {
                             if (areaHor2.relativeTo.affects[0].length > 0) {
-                                relativeTo15 = areaHor2.relativeTo;
-                                var461 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                var relativeTo15: Entity = areaHor2.relativeTo;
+                                var476 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                             } else {
-                                relativeTo16 = areaHor2.relativeTo;
-                                var461 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaHor2.y;
+                                var relativeTo16: Entity = areaHor2.relativeTo;
+                                var476 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaHor2.y;
                             }
                         }
-                        var503 = (o1.cx + o1.xr) * 24.0;
-                        var513 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                        var94 = (var445 - var503) * (var445 - var503) + (var461 - var513) * (var461 - var513) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                        var var518: Float = (o1.cx + o1.xr) * 24.0;
+                        var var528: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
+                        var109 = (var460 - var518) * (var460 - var518) + (var476 - var528) * (var476 - var528) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
                     } else {
+                        var var557: Float;
                         if (areaHor2.relativeTo == null) {
-                            var542 = areaHor2.x;
+                            var557 = areaHor2.x;
                         } else {
-                            relativeTo17 = areaHor2.relativeTo;
-                            var542 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            var relativeTo17: Entity = areaHor2.relativeTo;
+                            var557 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
-                        if ((o1.cx + o1.xr) * 24.0 >= var542 - areaHor2.widPx * 0.5 - o1.radius * 0.75) {
+                        var var615: Bool;
+                        if ((o1.cx + o1.xr) * 24.0 >= var557 - areaHor2.widPx * 0.5 - o1.radius * 0.75) {
+                            var var587: Float;
                             if (areaHor2.relativeTo == null) {
-                                var572 = areaHor2.x;
+                                var587 = areaHor2.x;
                             } else {
-                                relativeTo18 = areaHor2.relativeTo;
-                                var572 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                var relativeTo18: Entity = areaHor2.relativeTo;
+                                var587 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            var600 = (o1.cx + o1.xr) * 24.0 < var572 + areaHor2.widPx * 0.5 + o1.radius * 0.75;
+                            var615 = (o1.cx + o1.xr) * 24.0 < var587 + areaHor2.widPx * 0.5 + o1.radius * 0.75;
                         } else {
-                            var600 = false;
+                            var615 = false;
                         }
-                        if (var600) {
+                        var var673: Bool;
+                        if (var615) {
+                            var var618: Float;
                             if (areaHor2.relativeTo == null) {
-                                var603 = areaHor2.y;
-                            } else {
-                                if (areaHor2.relativeTo.affects[0].length > 0) {
-                                    relativeTo19 = areaHor2.relativeTo;
-                                    var603 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
-                                } else {
-                                    relativeTo20 = areaHor2.relativeTo;
-                                    var603 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaHor2.y;
-                                }
-                            }
-                            var658 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var603 - areaHor2.heiPx * 0.5 - o1.radius * 0.75;
-                        } else {
-                            var658 = false;
-                        }
-                        if (var658) {
-                            if (areaHor2.relativeTo == null) {
-                                var661 = areaHor2.y;
+                                var618 = areaHor2.y;
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
-                                    relativeTo21 = areaHor2.relativeTo;
-                                    var661 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    var relativeTo19: Entity = areaHor2.relativeTo;
+                                    var618 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
-                                    relativeTo22 = areaHor2.relativeTo;
-                                    var661 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaHor2.y;
+                                    var relativeTo20: Entity = areaHor2.relativeTo;
+                                    var618 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            var94 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var661 + areaHor2.heiPx * 0.5 + o1.radius * 0.75;
+                            var673 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var618 - areaHor2.heiPx * 0.5 - o1.radius * 0.75;
                         } else {
-                            var94 = false;
+                            var673 = false;
+                        }
+                        if (var673) {
+                            var var676: Float;
+                            if (areaHor2.relativeTo == null) {
+                                var676 = areaHor2.y;
+                            } else {
+                                if (areaHor2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo21: Entity = areaHor2.relativeTo;
+                                    var676 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                } else {
+                                    var relativeTo22: Entity = areaHor2.relativeTo;
+                                    var676 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaHor2.y;
+                                }
+                            }
+                            var109 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var676 + areaHor2.heiPx * 0.5 + o1.radius * 0.75;
+                        } else {
+                            var109 = false;
                         }
                     }
                 }
-            } else {
-                var94 = false;
             }
-            if (var94) {
+            if (var109) {
                 tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, o1);
             }
         }
@@ -515,77 +846,47 @@ class Lancer extends en.Mob {
         return;
     };
         atk2.dynOnExecute = (inf) -> {
-        var var74: Float;
-        var var80: Float;
-        var var83: Int;
         var pf: Platform;
-        var var91: Float;
         var o: tool.Team.TeamIterator;
-        var o1: Entity;
+
         var var109: Float;
         var relativeTo2: Entity;
-        var var140: Float;
         var relativeTo3: Entity;
         var var33: Bool;
-        var var172: Float;
         var relativeTo4: Entity;
         var relativeTo5: Entity;
         var var37: Bool;
-        var var229: Float;
         var relativeTo6: Entity;
         var relativeTo7: Entity;
-        var var106: Bool;
-        var var291: Float;
         var relativeTo8: Entity;
-        var var317: Float;
         var relativeTo9: Entity;
-        var var342: Bool;
-        var var344: Float;
         var relativeTo10: Entity;
         var relativeTo11: Entity;
-        var var397: Bool;
-        var var399: Float;
         var relativeTo12: Entity;
         var relativeTo13: Entity;
-        var var457: Float;
         var relativeTo14: Entity;
-        var var473: Float;
         var relativeTo15: Entity;
         var relativeTo16: Entity;
-        var var515: Float;
-        var var525: Float;
-        var var554: Float;
         var relativeTo17: Entity;
-        var var584: Float;
         var relativeTo18: Entity;
-        var var612: Bool;
         var var615: Float;
         var relativeTo19: Entity;
         var relativeTo20: Entity;
-        var var670: Bool;
         var var673: Float;
         var relativeTo21: Entity;
         var relativeTo22: Entity;
-        var var737: Float;
-        var var757: Float;
         var var45: LevelMap;
-        var var779: Int;
+
         var areaHor4: tool.Area;
-        var var782: Float;
         var relativeTo25: Entity;
         var relativeTo26: Entity;
-        var var817: Int;
         var var54: { var e: Int; var s: Int; };
         var areaHor6: tool.Area;
-        var var844: Float;
         var relativeTo27: Entity;
         var relativeTo28: Entity;
-        var var881: en.mob.Lancer;
-        var var882: pr.Level;
         var fx2: Fx;
-        var var886: Float;
-        var var890: Float;
-        var var891: en.mob.Lancer;
+
+
         var areaHor7: tool.Area;
         atk2.playReleaseSfx(null, null);
         var var57: Float = this.dir * this.bumpCCHor;
@@ -593,17 +894,19 @@ class Lancer extends en.Mob {
         if (life2 > 0 && !this.destroyed) {
             var var61: Int = (var57 > 0.0 ? 1 : -1);
             var var71: Float = 0.5 + (this.dx + this.bdx + (var57 < 0.0 ? -var57 : var57)) * 5.0;
+            var var74: Float;
             if (this.get_pf() == null) {
                 var74 = 0.0;
             } else {
-                var80 = this.cx + this.xr;
+                var var80: Float = this.cx + this.xr;
+                var var83: Int;
                 if (var61 == -1) {
                     var83 = this.get_pf().left;
                 } else {
                     pf = this.get_pf();
                     var83 = pf.left + pf.wid - 1 + 1;
                 }
-                var91 = var80 - var83;
+                var var91: Float = var80 - var83;
                 var74 = (var91 < 0.0 ? -var91 : var91);
             }
             if (var71 < var74) {
@@ -617,202 +920,226 @@ class Lancer extends en.Mob {
             o = var98.opponentsIterator.reset(var98);
         }
         while (o.hasNext()) {
-            o1 = o.next();
+            var o1: Entity = o.next();
             var areaHor2: tool.Area = this.areaHor;
-            if (o1.life > 0 && !o1.destroyed) {
+            var var109: Bool;
+            if (o1.life <= 0 || o1.destroyed) {
+                var109 = false;
+            } else {
                 if (o1.useRectHitbox) {
                     if (areaHor2.isCircle) {
+                        var var112: Float;
                         if (areaHor2.relativeTo == null) {
-                            var109 = areaHor2.x;
+                            var112 = areaHor2.x;
                         } else {
-                            relativeTo2 = areaHor2.relativeTo;
-                            var109 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            var relativeTo2: Entity = areaHor2.relativeTo;
+                            var112 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
-                        if (var109 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        var var34: Bool;
+                        if (var112 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var var143: Float;
                             if (areaHor2.relativeTo == null) {
-                                var140 = areaHor2.x;
+                                var143 = areaHor2.x;
                             } else {
-                                relativeTo3 = areaHor2.relativeTo;
-                                var140 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                var relativeTo3: Entity = areaHor2.relativeTo;
+                                var143 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            var33 = var140 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            var34 = var143 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            var33 = false;
+                            var34 = false;
                         }
-                        if (var33) {
+                        var var38: Bool;
+                        if (var34) {
+                            var var175: Float;
                             if (areaHor2.relativeTo == null) {
-                                var172 = areaHor2.y;
-                            } else {
-                                if (areaHor2.relativeTo.affects[0].length > 0) {
-                                    relativeTo4 = areaHor2.relativeTo;
-                                    var172 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
-                                } else {
-                                    relativeTo5 = areaHor2.relativeTo;
-                                    var172 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaHor2.y;
-                                }
-                            }
-                            var37 = var172 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                        } else {
-                            var37 = false;
-                        }
-                        if (var37) {
-                            if (areaHor2.relativeTo == null) {
-                                var229 = areaHor2.y;
+                                var175 = areaHor2.y;
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
-                                    relativeTo6 = areaHor2.relativeTo;
-                                    var229 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    var relativeTo4: Entity = areaHor2.relativeTo;
+                                    var175 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
-                                    relativeTo7 = areaHor2.relativeTo;
-                                    var229 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaHor2.y;
+                                    var relativeTo5: Entity = areaHor2.relativeTo;
+                                    var175 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            var106 = var229 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            var38 = var175 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            var106 = false;
+                            var38 = false;
+                        }
+                        if (var38) {
+                            var var232: Float;
+                            if (areaHor2.relativeTo == null) {
+                                var232 = areaHor2.y;
+                            } else {
+                                if (areaHor2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo6: Entity = areaHor2.relativeTo;
+                                    var232 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                } else {
+                                    var relativeTo7: Entity = areaHor2.relativeTo;
+                                    var232 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaHor2.y;
+                                }
+                            }
+                            var109 = var232 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        } else {
+                            var109 = false;
                         }
                     } else {
+                        var var294: Float;
                         if (areaHor2.relativeTo == null) {
-                            var291 = areaHor2.x;
+                            var294 = areaHor2.x;
                         } else {
-                            relativeTo8 = areaHor2.relativeTo;
-                            var291 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            var relativeTo8: Entity = areaHor2.relativeTo;
+                            var294 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
-                        if (var291 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx * 0.5) {
+                        var var345: Bool;
+                        if (var294 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx * 0.5) {
+                            var var320: Float;
                             if (areaHor2.relativeTo == null) {
-                                var317 = areaHor2.x;
+                                var320 = areaHor2.x;
                             } else {
-                                relativeTo9 = areaHor2.relativeTo;
-                                var317 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                var relativeTo9: Entity = areaHor2.relativeTo;
+                                var320 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            var342 = var317 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx * 0.5;
+                            var345 = var320 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx * 0.5;
                         } else {
-                            var342 = false;
+                            var345 = false;
                         }
-                        if (var342) {
+                        var var400: Bool;
+                        if (var345) {
+                            var var347: Float;
                             if (areaHor2.relativeTo == null) {
-                                var344 = areaHor2.y;
-                            } else {
-                                if (areaHor2.relativeTo.affects[0].length > 0) {
-                                    relativeTo10 = areaHor2.relativeTo;
-                                    var344 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
-                                } else {
-                                    relativeTo11 = areaHor2.relativeTo;
-                                    var344 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaHor2.y;
-                                }
-                            }
-                            var397 = var344 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.heiPx * 0.5;
-                        } else {
-                            var397 = false;
-                        }
-                        if (var397) {
-                            if (areaHor2.relativeTo == null) {
-                                var399 = areaHor2.y;
+                                var347 = areaHor2.y;
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
-                                    relativeTo12 = areaHor2.relativeTo;
-                                    var399 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    var relativeTo10: Entity = areaHor2.relativeTo;
+                                    var347 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
-                                    relativeTo13 = areaHor2.relativeTo;
-                                    var399 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaHor2.y;
+                                    var relativeTo11: Entity = areaHor2.relativeTo;
+                                    var347 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            var106 = var399 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.heiPx * 0.5;
+                            var400 = var347 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.heiPx * 0.5;
                         } else {
-                            var106 = false;
+                            var400 = false;
+                        }
+                        if (var400) {
+                            var var402: Float;
+                            if (areaHor2.relativeTo == null) {
+                                var402 = areaHor2.y;
+                            } else {
+                                if (areaHor2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo12: Entity = areaHor2.relativeTo;
+                                    var402 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                } else {
+                                    var relativeTo13: Entity = areaHor2.relativeTo;
+                                    var402 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaHor2.y;
+                                }
+                            }
+                            var109 = var402 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.heiPx * 0.5;
+                        } else {
+                            var109 = false;
                         }
                     }
                 } else {
                     if (areaHor2.isCircle) {
+                        var var460: Float;
                         if (areaHor2.relativeTo == null) {
-                            var457 = areaHor2.x;
+                            var460 = areaHor2.x;
                         } else {
-                            relativeTo14 = areaHor2.relativeTo;
-                            var457 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            var relativeTo14: Entity = areaHor2.relativeTo;
+                            var460 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
+                        var var476: Float;
                         if (areaHor2.relativeTo == null) {
-                            var473 = areaHor2.y;
+                            var476 = areaHor2.y;
                         } else {
                             if (areaHor2.relativeTo.affects[0].length > 0) {
-                                relativeTo15 = areaHor2.relativeTo;
-                                var473 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                var relativeTo15: Entity = areaHor2.relativeTo;
+                                var476 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                             } else {
-                                relativeTo16 = areaHor2.relativeTo;
-                                var473 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaHor2.y;
+                                var relativeTo16: Entity = areaHor2.relativeTo;
+                                var476 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaHor2.y;
                             }
                         }
-                        var515 = (o1.cx + o1.xr) * 24.0;
-                        var525 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                        var106 = (var457 - var515) * (var457 - var515) + (var473 - var525) * (var473 - var525) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                        var var518: Float = (o1.cx + o1.xr) * 24.0;
+                        var var528: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
+                        var109 = (var460 - var518) * (var460 - var518) + (var476 - var528) * (var476 - var528) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
                     } else {
+                        var var557: Float;
                         if (areaHor2.relativeTo == null) {
-                            var554 = areaHor2.x;
+                            var557 = areaHor2.x;
                         } else {
-                            relativeTo17 = areaHor2.relativeTo;
-                            var554 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                            var relativeTo17: Entity = areaHor2.relativeTo;
+                            var557 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
-                        if ((o1.cx + o1.xr) * 24.0 >= var554 - areaHor2.widPx * 0.5 - o1.radius * 0.75) {
+                        var var615: Bool;
+                        if ((o1.cx + o1.xr) * 24.0 >= var557 - areaHor2.widPx * 0.5 - o1.radius * 0.75) {
+                            var var587: Float;
                             if (areaHor2.relativeTo == null) {
-                                var584 = areaHor2.x;
+                                var587 = areaHor2.x;
                             } else {
-                                relativeTo18 = areaHor2.relativeTo;
-                                var584 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
+                                var relativeTo18: Entity = areaHor2.relativeTo;
+                                var587 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            var612 = (o1.cx + o1.xr) * 24.0 < var584 + areaHor2.widPx * 0.5 + o1.radius * 0.75;
+                            var615 = (o1.cx + o1.xr) * 24.0 < var587 + areaHor2.widPx * 0.5 + o1.radius * 0.75;
                         } else {
-                            var612 = false;
+                            var615 = false;
                         }
-                        if (var612) {
+                        var var673: Bool;
+                        if (var615) {
+                            var var618: Float;
                             if (areaHor2.relativeTo == null) {
-                                var615 = areaHor2.y;
-                            } else {
-                                if (areaHor2.relativeTo.affects[0].length > 0) {
-                                    relativeTo19 = areaHor2.relativeTo;
-                                    var615 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
-                                } else {
-                                    relativeTo20 = areaHor2.relativeTo;
-                                    var615 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaHor2.y;
-                                }
-                            }
-                            var670 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var615 - areaHor2.heiPx * 0.5 - o1.radius * 0.75;
-                        } else {
-                            var670 = false;
-                        }
-                        if (var670) {
-                            if (areaHor2.relativeTo == null) {
-                                var673 = areaHor2.y;
+                                var618 = areaHor2.y;
                             } else {
                                 if (areaHor2.relativeTo.affects[0].length > 0) {
-                                    relativeTo21 = areaHor2.relativeTo;
-                                    var673 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                    var relativeTo19: Entity = areaHor2.relativeTo;
+                                    var618 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
                                 } else {
-                                    relativeTo22 = areaHor2.relativeTo;
-                                    var673 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaHor2.y;
+                                    var relativeTo20: Entity = areaHor2.relativeTo;
+                                    var618 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            var106 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var673 + areaHor2.heiPx * 0.5 + o1.radius * 0.75;
+                            var673 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var618 - areaHor2.heiPx * 0.5 - o1.radius * 0.75;
                         } else {
-                            var106 = false;
+                            var673 = false;
+                        }
+                        if (var673) {
+                            var var676: Float;
+                            if (areaHor2.relativeTo == null) {
+                                var676 = areaHor2.y;
+                            } else {
+                                if (areaHor2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo21: Entity = areaHor2.relativeTo;
+                                    var676 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaHor2.relativeTo.hei * 0.5 + areaHor2.y;
+                                } else {
+                                    var relativeTo22: Entity = areaHor2.relativeTo;
+                                    var676 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaHor2.y;
+                                }
+                            }
+                            var109 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var676 + areaHor2.heiPx * 0.5 + o1.radius * 0.75;
+                        } else {
+                            var109 = false;
                         }
                     }
                 }
-            } else {
-                var106 = false;
             }
-            if (var106) {
+            if (var109) {
                 tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, o1);
             }
         }
         var var734: Array<{ var e: Int; var s: Int; }> = ([] : Array<{ var e: Int; var s: Int; }>);
         var var43: { var e: Int; var s: Int; } = null;
         var areaHor5: tool.Area = this.areaHor;
+        var var737: Float;
         if (areaHor5.relativeTo == null) {
             var737 = areaHor5.x;
         } else {
             var relativeTo23: Entity = areaHor5.relativeTo;
             var737 = (relativeTo23.cx + relativeTo23.xr) * 24.0 + areaHor5.x * areaHor5.relativeTo.dir;
         }
-        var areaHor3: tool.Area = this.areaHor;
+        var rpStart = Std.int(var737 - areaHor5.widPx * 0.5);
+                    var areaHor3: tool.Area = this.areaHor;
+        var var757: Float;
         if (areaHor3.relativeTo == null) {
             var757 = areaHor3.x;
         } else {
@@ -820,14 +1147,15 @@ class Lancer extends en.Mob {
             var757 = (relativeTo24.cx + relativeTo24.xr) * 24.0 + areaHor3.x * areaHor3.relativeTo.dir;
         }
         var var774: Int = Std.int(var757 + areaHor3.widPx * 0.5);
-        for (var775 in Std.int(var737 - areaHor5.widPx * 0.5)...var774) {
+        for (var775 in rpStart...var774) {
             if (this._level == null) {
                 var45 = null;
             } else {
                 var45 = this._level.map;
             }
-            var779 = Std.int(var775 / 24);
+            var var779 = Std.int(var775 / 24);
             areaHor4 = this.areaHor;
+            var var782: Float;
             if (areaHor4.relativeTo == null) {
                 var782 = areaHor4.y;
             } else {
@@ -839,7 +1167,7 @@ class Lancer extends en.Mob {
                     var782 = (relativeTo26.cy + relativeTo26.yr) * 24.0 - relativeTo26.hei * 0.5 + areaHor4.y;
                 }
             }
-            var817 = Std.int(var782 / 24.0);
+            var var817: Int = Std.int(var782 / 24.0);
             if (var45.hasCollEq(var779, var817, 225, 1)) {
                 if (var43 == null) {
                     var54 = { s: var775, e: 0 };
@@ -854,6 +1182,7 @@ class Lancer extends en.Mob {
         }
         for (var837 in var734) {
             areaHor6 = this.areaHor;
+            var var844: Float;
             if (areaHor6.relativeTo == null) {
                 var844 = areaHor6.y;
             } else {
@@ -865,12 +1194,12 @@ class Lancer extends en.Mob {
                     var844 = (relativeTo28.cy + relativeTo28.yr) * 24.0 - relativeTo28.hei * 0.5 + areaHor6.y;
                 }
             }
-            var881 = this;
-            var882 = var881._level;
+            var var881: en.mob.Lancer = this;
+            var var882: pr.Level = var881._level;
             fx2 = var881._level.fx;
-            var886 = var837.s - 4;
-            var890 = var837.e + 4;
-            var891 = this;
+            var var886 = var837.s - 4;
+            var var890 = var837.e + 4;
+            var var891: en.mob.Lancer = this;
             areaHor7 = var891.areaHor;
             fx2.lancerGoThroughWall(var886, var890, var844, var891.areaHor.heiPx * 0.25, this.dir);
         }
@@ -891,15 +1220,14 @@ class Lancer extends en.Mob {
         }
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccTop");
         var atk3: OldSkill = super.createOldSkill("ccTop", null);
-        var announced1: Array<Bool> = [false];
+        var announced1=false;
         atk3.setTimers(inf3.charge, inf3.coolDown, null);
         atk3.hitFrame = inf3.hitFrame * 2;
         atk3.useSoundsFromMob(inf3);
         atk3.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkUpLoad", null, null).loop(null);
         atk3.playChargeSfx(null, null);
-        var var14: Array<Dynamic> = announced1;
-        var14[0] = false;
+        announced1 = false;
         return;
     };
         atk3.dynOnCharging = (atk) -> {
@@ -909,7 +1237,7 @@ class Lancer extends en.Mob {
         var var53: Float;
         var relativeTo3: Entity;
         var relativeTo4: Entity;
-        var var6: Bool = announced1[0];
+        var var6: Bool = announced1;
         if (!var6) {
             var chargeF2: Float = atk3.chargeF;
             if (chargeF2 > 0.0) {
@@ -918,8 +1246,7 @@ class Lancer extends en.Mob {
                 var28 = 0.0;
             }
             if (var28 <= 0.32) {
-                var30 = announced1;
-                var30[0] = true;
+                announced1 = true;
                 this._level.fx.attackAnnounce(this);
             }
         }
@@ -958,7 +1285,7 @@ class Lancer extends en.Mob {
         atk3.dynOnChargeComplete = function(): Void { atk3.playReleaseSfx(null, null); };
         atk3.dynOnExecute = (inf) -> {
         var o: tool.Team.TeamIterator;
-        var o1: Entity;
+
         var var16: Float;
         var relativeTo2: Entity;
         var var68: Float;
@@ -989,8 +1316,8 @@ class Lancer extends en.Mob {
         var var400: Float;
         var relativeTo15: Entity;
         var relativeTo16: Entity;
-        var var442: Float;
-        var var452: Float;
+
+
         var var480: Float;
         var relativeTo17: Entity;
         var var510: Float;
@@ -1011,189 +1338,210 @@ class Lancer extends en.Mob {
             o = var33.opponentsIterator.reset(var33);
         }
         while (o.hasNext()) {
-            o1 = o.next();
+            var o1: Entity = o.next();
             var areaVertUp2: tool.Area = this.areaVertUp;
-            if (o1.life > 0 && !o1.destroyed) {
+            var var109: Bool;
+            if (o1.life <= 0 || o1.destroyed) {
+                var109 = false;
+            } else {
                 if (o1.useRectHitbox) {
                     if (areaVertUp2.isCircle) {
+                        var var112: Float;
                         if (areaVertUp2.relativeTo == null) {
-                            var16 = areaVertUp2.x;
+                            var112 = areaVertUp2.x;
                         } else {
-                            relativeTo2 = areaVertUp2.relativeTo;
-                            var16 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                            var relativeTo2: Entity = areaVertUp2.relativeTo;
+                            var112 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                         }
-                        if (var16 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        var var34: Bool;
+                        if (var112 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var var143: Float;
                             if (areaVertUp2.relativeTo == null) {
-                                var68 = areaVertUp2.x;
+                                var143 = areaVertUp2.x;
                             } else {
-                                relativeTo3 = areaVertUp2.relativeTo;
-                                var68 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                var relativeTo3: Entity = areaVertUp2.relativeTo;
+                                var143 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                             }
-                            var21 = var68 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            var34 = var143 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            var21 = false;
+                            var34 = false;
                         }
-                        if (var21) {
+                        var var38: Bool;
+                        if (var34) {
+                            var var175: Float;
                             if (areaVertUp2.relativeTo == null) {
-                                var99 = areaVertUp2.y;
-                            } else {
-                                if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                    relativeTo4 = areaVertUp2.relativeTo;
-                                    var99 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
-                                } else {
-                                    relativeTo5 = areaVertUp2.relativeTo;
-                                    var99 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertUp2.y;
-                                }
-                            }
-                            var26 = var99 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                        } else {
-                            var26 = false;
-                        }
-                        if (var26) {
-                            if (areaVertUp2.relativeTo == null) {
-                                var156 = areaVertUp2.y;
+                                var175 = areaVertUp2.y;
                             } else {
                                 if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                    relativeTo6 = areaVertUp2.relativeTo;
-                                    var156 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    var relativeTo4: Entity = areaVertUp2.relativeTo;
+                                    var175 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
                                 } else {
-                                    relativeTo7 = areaVertUp2.relativeTo;
-                                    var156 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertUp2.y;
+                                    var relativeTo5: Entity = areaVertUp2.relativeTo;
+                                    var175 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertUp2.y;
                                 }
                             }
-                            var38 = var156 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            var38 = var175 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             var38 = false;
+                        }
+                        if (var38) {
+                            var var232: Float;
+                            if (areaVertUp2.relativeTo == null) {
+                                var232 = areaVertUp2.y;
+                            } else {
+                                if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo6: Entity = areaVertUp2.relativeTo;
+                                    var232 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                } else {
+                                    var relativeTo7: Entity = areaVertUp2.relativeTo;
+                                    var232 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertUp2.y;
+                                }
+                            }
+                            var109 = var232 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        } else {
+                            var109 = false;
                         }
                     } else {
+                        var var294: Float;
                         if (areaVertUp2.relativeTo == null) {
-                            var218 = areaVertUp2.x;
+                            var294 = areaVertUp2.x;
                         } else {
-                            relativeTo8 = areaVertUp2.relativeTo;
-                            var218 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                            var relativeTo8: Entity = areaVertUp2.relativeTo;
+                            var294 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                         }
-                        if (var218 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertUp2.widPx * 0.5) {
+                        var var345: Bool;
+                        if (var294 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertUp2.widPx * 0.5) {
+                            var var320: Float;
                             if (areaVertUp2.relativeTo == null) {
-                                var244 = areaVertUp2.x;
+                                var320 = areaVertUp2.x;
                             } else {
-                                relativeTo9 = areaVertUp2.relativeTo;
-                                var244 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                var relativeTo9: Entity = areaVertUp2.relativeTo;
+                                var320 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                             }
-                            var269 = var244 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertUp2.widPx * 0.5;
+                            var345 = var320 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertUp2.widPx * 0.5;
                         } else {
-                            var269 = false;
+                            var345 = false;
                         }
-                        if (var269) {
+                        var var400: Bool;
+                        if (var345) {
+                            var var347: Float;
                             if (areaVertUp2.relativeTo == null) {
-                                var271 = areaVertUp2.y;
-                            } else {
-                                if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                    relativeTo10 = areaVertUp2.relativeTo;
-                                    var271 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
-                                } else {
-                                    relativeTo11 = areaVertUp2.relativeTo;
-                                    var271 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertUp2.y;
-                                }
-                            }
-                            var324 = var271 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertUp2.heiPx * 0.5;
-                        } else {
-                            var324 = false;
-                        }
-                        if (var324) {
-                            if (areaVertUp2.relativeTo == null) {
-                                var326 = areaVertUp2.y;
+                                var347 = areaVertUp2.y;
                             } else {
                                 if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                    relativeTo12 = areaVertUp2.relativeTo;
-                                    var326 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    var relativeTo10: Entity = areaVertUp2.relativeTo;
+                                    var347 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
                                 } else {
-                                    relativeTo13 = areaVertUp2.relativeTo;
-                                    var326 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertUp2.y;
+                                    var relativeTo11: Entity = areaVertUp2.relativeTo;
+                                    var347 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertUp2.y;
                                 }
                             }
-                            var38 = var326 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertUp2.heiPx * 0.5;
+                            var400 = var347 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertUp2.heiPx * 0.5;
                         } else {
-                            var38 = false;
+                            var400 = false;
+                        }
+                        if (var400) {
+                            var var402: Float;
+                            if (areaVertUp2.relativeTo == null) {
+                                var402 = areaVertUp2.y;
+                            } else {
+                                if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo12: Entity = areaVertUp2.relativeTo;
+                                    var402 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                } else {
+                                    var relativeTo13: Entity = areaVertUp2.relativeTo;
+                                    var402 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertUp2.y;
+                                }
+                            }
+                            var109 = var402 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertUp2.heiPx * 0.5;
+                        } else {
+                            var109 = false;
                         }
                     }
                 } else {
                     if (areaVertUp2.isCircle) {
+                        var var460: Float;
                         if (areaVertUp2.relativeTo == null) {
-                            var384 = areaVertUp2.x;
+                            var460 = areaVertUp2.x;
                         } else {
-                            relativeTo14 = areaVertUp2.relativeTo;
-                            var384 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                            var relativeTo14: Entity = areaVertUp2.relativeTo;
+                            var460 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                         }
+                        var var476: Float;
                         if (areaVertUp2.relativeTo == null) {
-                            var400 = areaVertUp2.y;
+                            var476 = areaVertUp2.y;
                         } else {
                             if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                relativeTo15 = areaVertUp2.relativeTo;
-                                var400 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                var relativeTo15: Entity = areaVertUp2.relativeTo;
+                                var476 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
                             } else {
-                                relativeTo16 = areaVertUp2.relativeTo;
-                                var400 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp2.y;
+                                var relativeTo16: Entity = areaVertUp2.relativeTo;
+                                var476 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp2.y;
                             }
                         }
-                        var442 = (o1.cx + o1.xr) * 24.0;
-                        var452 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                        var38 = (var384 - var442) * (var384 - var442) + (var400 - var452) * (var400 - var452) <= (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                        var var518: Float = (o1.cx + o1.xr) * 24.0;
+                        var var528: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
+                        var109 = (var460 - var518) * (var460 - var518) + (var476 - var528) * (var476 - var528) <= (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
                     } else {
+                        var var557: Float;
                         if (areaVertUp2.relativeTo == null) {
-                            var480 = areaVertUp2.x;
+                            var557 = areaVertUp2.x;
                         } else {
-                            relativeTo17 = areaVertUp2.relativeTo;
-                            var480 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                            var relativeTo17: Entity = areaVertUp2.relativeTo;
+                            var557 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                         }
-                        if ((o1.cx + o1.xr) * 24.0 >= var480 - areaVertUp2.widPx * 0.5 - o1.radius * 0.75) {
+                        var var615: Bool;
+                        if ((o1.cx + o1.xr) * 24.0 >= var557 - areaVertUp2.widPx * 0.5 - o1.radius * 0.75) {
+                            var var587: Float;
                             if (areaVertUp2.relativeTo == null) {
-                                var510 = areaVertUp2.x;
+                                var587 = areaVertUp2.x;
                             } else {
-                                relativeTo18 = areaVertUp2.relativeTo;
-                                var510 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
+                                var relativeTo18: Entity = areaVertUp2.relativeTo;
+                                var587 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                             }
-                            var538 = (o1.cx + o1.xr) * 24.0 < var510 + areaVertUp2.widPx * 0.5 + o1.radius * 0.75;
+                            var615 = (o1.cx + o1.xr) * 24.0 < var587 + areaVertUp2.widPx * 0.5 + o1.radius * 0.75;
                         } else {
-                            var538 = false;
+                            var615 = false;
                         }
-                        if (var538) {
+                        var var673: Bool;
+                        if (var615) {
+                            var var618: Float;
                             if (areaVertUp2.relativeTo == null) {
-                                var541 = areaVertUp2.y;
-                            } else {
-                                if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                    relativeTo19 = areaVertUp2.relativeTo;
-                                    var541 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
-                                } else {
-                                    relativeTo20 = areaVertUp2.relativeTo;
-                                    var541 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertUp2.y;
-                                }
-                            }
-                            var596 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var541 - areaVertUp2.heiPx * 0.5 - o1.radius * 0.75;
-                        } else {
-                            var596 = false;
-                        }
-                        if (var596) {
-                            if (areaVertUp2.relativeTo == null) {
-                                var599 = areaVertUp2.y;
+                                var618 = areaVertUp2.y;
                             } else {
                                 if (areaVertUp2.relativeTo.affects[0].length > 0) {
-                                    relativeTo21 = areaVertUp2.relativeTo;
-                                    var599 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                    var relativeTo19: Entity = areaVertUp2.relativeTo;
+                                    var618 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
                                 } else {
-                                    relativeTo22 = areaVertUp2.relativeTo;
-                                    var599 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertUp2.y;
+                                    var relativeTo20: Entity = areaVertUp2.relativeTo;
+                                    var618 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertUp2.y;
                                 }
                             }
-                            var38 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var599 + areaVertUp2.heiPx * 0.5 + o1.radius * 0.75;
+                            var673 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var618 - areaVertUp2.heiPx * 0.5 - o1.radius * 0.75;
                         } else {
-                            var38 = false;
+                            var673 = false;
+                        }
+                        if (var673) {
+                            var var676: Float;
+                            if (areaVertUp2.relativeTo == null) {
+                                var676 = areaVertUp2.y;
+                            } else {
+                                if (areaVertUp2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo21: Entity = areaVertUp2.relativeTo;
+                                    var676 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertUp2.relativeTo.hei * 0.5 + areaVertUp2.y;
+                                } else {
+                                    var relativeTo22: Entity = areaVertUp2.relativeTo;
+                                    var676 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertUp2.y;
+                                }
+                            }
+                            var109 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var676 + areaVertUp2.heiPx * 0.5 + o1.radius * 0.75;
+                        } else {
+                            var109 = false;
                         }
                     }
                 }
-            } else {
-                var38 = false;
             }
-            if (var38) {
+            if (var109) {
                 var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
                 ad.addTag(7);
                 tool.atk.AttackUtils.hit(ad, o1);
@@ -1216,15 +1564,14 @@ class Lancer extends en.Mob {
         }
         var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccBot");
         var atk4: OldSkill = super.createOldSkill("ccBot", null);
-        var announced2: Array<Bool> = [false];
+        var announced2=false;
         atk4.setTimers(inf4.charge, inf4.coolDown, null);
         atk4.hitFrame = inf4.hitFrame * 2;
         atk4.useSoundsFromMob(inf4);
         atk4.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkBotLoad", null, null).loop(null);
         atk4.playChargeSfx(null, null);
-        var var14: Array<Dynamic> = announced2;
-        var14[0] = false;
+        announced2 = false;
         return;
     };
         atk4.dynOnCharging = (atk) -> {
@@ -1234,7 +1581,7 @@ class Lancer extends en.Mob {
         var var53: Float;
         var relativeTo3: Entity;
         var relativeTo4: Entity;
-        var var6: Bool = announced2[0];
+        var var6: Bool = announced2;
         if (!var6) {
             var chargeF2: Float = atk4.chargeF;
             if (chargeF2 > 0.0) {
@@ -1243,8 +1590,7 @@ class Lancer extends en.Mob {
                 var28 = 0.0;
             }
             if (var28 <= 0.32) {
-                var30 = announced2;
-                var30[0] = true;
+                announced2 = true;
                 this._level.fx.attackAnnounce(this);
             }
         }
@@ -1283,7 +1629,7 @@ class Lancer extends en.Mob {
         atk4.dynOnChargeComplete = function(): Void { atk4.playReleaseSfx(null, null); };
         atk4.dynOnExecute = (inf) -> {
         var o: tool.Team.TeamIterator;
-        var o1: Entity;
+
         var var16: Float;
         var relativeTo2: Entity;
         var var68: Float;
@@ -1314,8 +1660,8 @@ class Lancer extends en.Mob {
         var var400: Float;
         var relativeTo15: Entity;
         var relativeTo16: Entity;
-        var var442: Float;
-        var var452: Float;
+
+
         var var480: Float;
         var relativeTo17: Entity;
         var var510: Float;
@@ -1336,189 +1682,210 @@ class Lancer extends en.Mob {
             o = var33.opponentsIterator.reset(var33);
         }
         while (o.hasNext()) {
-            o1 = o.next();
+            var o1: Entity = o.next();
             var areaVertBot2: tool.Area = this.areaVertBot;
-            if (o1.life > 0 && !o1.destroyed) {
+            var var109: Bool;
+            if (o1.life <= 0 || o1.destroyed) {
+                var109 = false;
+            } else {
                 if (o1.useRectHitbox) {
                     if (areaVertBot2.isCircle) {
+                        var var112: Float;
                         if (areaVertBot2.relativeTo == null) {
-                            var16 = areaVertBot2.x;
+                            var112 = areaVertBot2.x;
                         } else {
-                            relativeTo2 = areaVertBot2.relativeTo;
-                            var16 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                            var relativeTo2: Entity = areaVertBot2.relativeTo;
+                            var112 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                         }
-                        if (var16 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        var var34: Bool;
+                        if (var112 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            var var143: Float;
                             if (areaVertBot2.relativeTo == null) {
-                                var68 = areaVertBot2.x;
+                                var143 = areaVertBot2.x;
                             } else {
-                                relativeTo3 = areaVertBot2.relativeTo;
-                                var68 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                var relativeTo3: Entity = areaVertBot2.relativeTo;
+                                var143 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                             }
-                            var21 = var68 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            var34 = var143 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
-                            var21 = false;
+                            var34 = false;
                         }
-                        if (var21) {
+                        var var38: Bool;
+                        if (var34) {
+                            var var175: Float;
                             if (areaVertBot2.relativeTo == null) {
-                                var99 = areaVertBot2.y;
-                            } else {
-                                if (areaVertBot2.relativeTo.affects[0].length > 0) {
-                                    relativeTo4 = areaVertBot2.relativeTo;
-                                    var99 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
-                                } else {
-                                    relativeTo5 = areaVertBot2.relativeTo;
-                                    var99 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertBot2.y;
-                                }
-                            }
-                            var26 = var99 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
-                        } else {
-                            var26 = false;
-                        }
-                        if (var26) {
-                            if (areaVertBot2.relativeTo == null) {
-                                var156 = areaVertBot2.y;
+                                var175 = areaVertBot2.y;
                             } else {
                                 if (areaVertBot2.relativeTo.affects[0].length > 0) {
-                                    relativeTo6 = areaVertBot2.relativeTo;
-                                    var156 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                    var relativeTo4: Entity = areaVertBot2.relativeTo;
+                                    var175 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
                                 } else {
-                                    relativeTo7 = areaVertBot2.relativeTo;
-                                    var156 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertBot2.y;
+                                    var relativeTo5: Entity = areaVertBot2.relativeTo;
+                                    var175 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertBot2.y;
                                 }
                             }
-                            var38 = var156 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            var38 = var175 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             var38 = false;
+                        }
+                        if (var38) {
+                            var var232: Float;
+                            if (areaVertBot2.relativeTo == null) {
+                                var232 = areaVertBot2.y;
+                            } else {
+                                if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo6: Entity = areaVertBot2.relativeTo;
+                                    var232 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                } else {
+                                    var relativeTo7: Entity = areaVertBot2.relativeTo;
+                                    var232 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertBot2.y;
+                                }
+                            }
+                            var109 = var232 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                        } else {
+                            var109 = false;
                         }
                     } else {
+                        var var294: Float;
                         if (areaVertBot2.relativeTo == null) {
-                            var218 = areaVertBot2.x;
+                            var294 = areaVertBot2.x;
                         } else {
-                            relativeTo8 = areaVertBot2.relativeTo;
-                            var218 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                            var relativeTo8: Entity = areaVertBot2.relativeTo;
+                            var294 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                         }
-                        if (var218 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertBot2.widPx * 0.5) {
+                        var var345: Bool;
+                        if (var294 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertBot2.widPx * 0.5) {
+                            var var320: Float;
                             if (areaVertBot2.relativeTo == null) {
-                                var244 = areaVertBot2.x;
+                                var320 = areaVertBot2.x;
                             } else {
-                                relativeTo9 = areaVertBot2.relativeTo;
-                                var244 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                var relativeTo9: Entity = areaVertBot2.relativeTo;
+                                var320 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                             }
-                            var269 = var244 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertBot2.widPx * 0.5;
+                            var345 = var320 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertBot2.widPx * 0.5;
                         } else {
-                            var269 = false;
+                            var345 = false;
                         }
-                        if (var269) {
+                        var var400: Bool;
+                        if (var345) {
+                            var var347: Float;
                             if (areaVertBot2.relativeTo == null) {
-                                var271 = areaVertBot2.y;
-                            } else {
-                                if (areaVertBot2.relativeTo.affects[0].length > 0) {
-                                    relativeTo10 = areaVertBot2.relativeTo;
-                                    var271 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
-                                } else {
-                                    relativeTo11 = areaVertBot2.relativeTo;
-                                    var271 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertBot2.y;
-                                }
-                            }
-                            var324 = var271 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertBot2.heiPx * 0.5;
-                        } else {
-                            var324 = false;
-                        }
-                        if (var324) {
-                            if (areaVertBot2.relativeTo == null) {
-                                var326 = areaVertBot2.y;
+                                var347 = areaVertBot2.y;
                             } else {
                                 if (areaVertBot2.relativeTo.affects[0].length > 0) {
-                                    relativeTo12 = areaVertBot2.relativeTo;
-                                    var326 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                    var relativeTo10: Entity = areaVertBot2.relativeTo;
+                                    var347 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
                                 } else {
-                                    relativeTo13 = areaVertBot2.relativeTo;
-                                    var326 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertBot2.y;
+                                    var relativeTo11: Entity = areaVertBot2.relativeTo;
+                                    var347 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertBot2.y;
                                 }
                             }
-                            var38 = var326 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertBot2.heiPx * 0.5;
+                            var400 = var347 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertBot2.heiPx * 0.5;
                         } else {
-                            var38 = false;
+                            var400 = false;
+                        }
+                        if (var400) {
+                            var var402: Float;
+                            if (areaVertBot2.relativeTo == null) {
+                                var402 = areaVertBot2.y;
+                            } else {
+                                if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo12: Entity = areaVertBot2.relativeTo;
+                                    var402 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                } else {
+                                    var relativeTo13: Entity = areaVertBot2.relativeTo;
+                                    var402 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertBot2.y;
+                                }
+                            }
+                            var109 = var402 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertBot2.heiPx * 0.5;
+                        } else {
+                            var109 = false;
                         }
                     }
                 } else {
                     if (areaVertBot2.isCircle) {
+                        var var460: Float;
                         if (areaVertBot2.relativeTo == null) {
-                            var384 = areaVertBot2.x;
+                            var460 = areaVertBot2.x;
                         } else {
-                            relativeTo14 = areaVertBot2.relativeTo;
-                            var384 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                            var relativeTo14: Entity = areaVertBot2.relativeTo;
+                            var460 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                         }
+                        var var476: Float;
                         if (areaVertBot2.relativeTo == null) {
-                            var400 = areaVertBot2.y;
+                            var476 = areaVertBot2.y;
                         } else {
                             if (areaVertBot2.relativeTo.affects[0].length > 0) {
-                                relativeTo15 = areaVertBot2.relativeTo;
-                                var400 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                var relativeTo15: Entity = areaVertBot2.relativeTo;
+                                var476 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
                             } else {
-                                relativeTo16 = areaVertBot2.relativeTo;
-                                var400 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertBot2.y;
+                                var relativeTo16: Entity = areaVertBot2.relativeTo;
+                                var476 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertBot2.y;
                             }
                         }
-                        var442 = (o1.cx + o1.xr) * 24.0;
-                        var452 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                        var38 = (var384 - var442) * (var384 - var442) + (var400 - var452) * (var400 - var452) <= (areaVertBot2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaVertBot2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                        var var518: Float = (o1.cx + o1.xr) * 24.0;
+                        var var528: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
+                        var109 = (var460 - var518) * (var460 - var518) + (var476 - var528) * (var476 - var528) <= (areaVertBot2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaVertBot2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
                     } else {
+                        var var557: Float;
                         if (areaVertBot2.relativeTo == null) {
-                            var480 = areaVertBot2.x;
+                            var557 = areaVertBot2.x;
                         } else {
-                            relativeTo17 = areaVertBot2.relativeTo;
-                            var480 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                            var relativeTo17: Entity = areaVertBot2.relativeTo;
+                            var557 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                         }
-                        if ((o1.cx + o1.xr) * 24.0 >= var480 - areaVertBot2.widPx * 0.5 - o1.radius * 0.75) {
+                        var var615: Bool;
+                        if ((o1.cx + o1.xr) * 24.0 >= var557 - areaVertBot2.widPx * 0.5 - o1.radius * 0.75) {
+                            var var587: Float;
                             if (areaVertBot2.relativeTo == null) {
-                                var510 = areaVertBot2.x;
+                                var587 = areaVertBot2.x;
                             } else {
-                                relativeTo18 = areaVertBot2.relativeTo;
-                                var510 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
+                                var relativeTo18: Entity = areaVertBot2.relativeTo;
+                                var587 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                             }
-                            var538 = (o1.cx + o1.xr) * 24.0 < var510 + areaVertBot2.widPx * 0.5 + o1.radius * 0.75;
+                            var615 = (o1.cx + o1.xr) * 24.0 < var587 + areaVertBot2.widPx * 0.5 + o1.radius * 0.75;
                         } else {
-                            var538 = false;
+                            var615 = false;
                         }
-                        if (var538) {
+                        var var673: Bool;
+                        if (var615) {
+                            var var618: Float;
                             if (areaVertBot2.relativeTo == null) {
-                                var541 = areaVertBot2.y;
-                            } else {
-                                if (areaVertBot2.relativeTo.affects[0].length > 0) {
-                                    relativeTo19 = areaVertBot2.relativeTo;
-                                    var541 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
-                                } else {
-                                    relativeTo20 = areaVertBot2.relativeTo;
-                                    var541 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertBot2.y;
-                                }
-                            }
-                            var596 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var541 - areaVertBot2.heiPx * 0.5 - o1.radius * 0.75;
-                        } else {
-                            var596 = false;
-                        }
-                        if (var596) {
-                            if (areaVertBot2.relativeTo == null) {
-                                var599 = areaVertBot2.y;
+                                var618 = areaVertBot2.y;
                             } else {
                                 if (areaVertBot2.relativeTo.affects[0].length > 0) {
-                                    relativeTo21 = areaVertBot2.relativeTo;
-                                    var599 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                    var relativeTo19: Entity = areaVertBot2.relativeTo;
+                                    var618 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
                                 } else {
-                                    relativeTo22 = areaVertBot2.relativeTo;
-                                    var599 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertBot2.y;
+                                    var relativeTo20: Entity = areaVertBot2.relativeTo;
+                                    var618 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertBot2.y;
                                 }
                             }
-                            var38 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var599 + areaVertBot2.heiPx * 0.5 + o1.radius * 0.75;
+                            var673 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= var618 - areaVertBot2.heiPx * 0.5 - o1.radius * 0.75;
                         } else {
-                            var38 = false;
+                            var673 = false;
+                        }
+                        if (var673) {
+                            var var676: Float;
+                            if (areaVertBot2.relativeTo == null) {
+                                var676 = areaVertBot2.y;
+                            } else {
+                                if (areaVertBot2.relativeTo.affects[0].length > 0) {
+                                    var relativeTo21: Entity = areaVertBot2.relativeTo;
+                                    var676 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - areaVertBot2.relativeTo.hei * 0.5 + areaVertBot2.y;
+                                } else {
+                                    var relativeTo22: Entity = areaVertBot2.relativeTo;
+                                    var676 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertBot2.y;
+                                }
+                            }
+                            var109 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < var676 + areaVertBot2.heiPx * 0.5 + o1.radius * 0.75;
+                        } else {
+                            var109 = false;
                         }
                     }
                 }
-            } else {
-                var38 = false;
             }
-            if (var38) {
+            if (var109) {
                 var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf4.power, null);
                 ad.addTag(7);
                 tool.atk.AttackUtils.hit(ad, o1);

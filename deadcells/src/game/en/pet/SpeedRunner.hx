@@ -435,7 +435,6 @@ class SpeedRunner extends en.Pet {
         var dataItem17: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind18: tool.InventItemKind;
         var var593: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var var602: Float;
         super.fixedUpdate();
         if (!super.aiLocked()) {
             if (!this.cd._hasSetF(694157312, 0.2 * this.cd.baseFps, false)) {
@@ -492,7 +491,8 @@ class SpeedRunner extends en.Pet {
             var d: Float = Math.sqrt((var102 - tx2) * (var102 - tx2) + (var106 - ty2) * (var106 - ty2));
             if (d > 5.0) {
                 a = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
-                dx2 = this.dx;
+                var rtBody = this;
+                dx2 = rtBody.dx;
                 var130 = Math.cos(a);
                 if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
                     if (this._buffedInfCache != null) {
@@ -672,8 +672,8 @@ class SpeedRunner extends en.Pet {
                         var138 = this._baseInfCache;
                     }
                 }
-                this.dx = dx2 + var130 * cast(var138.props.speed, Float);
-                dy2 = this.dy;
+                rtBody.dx = dx2 + var130 * cast(var138.props.speed, Float);
+                dy2 = rtBody.dy;
                 var242 = Math.sin(a);
                 if (this.cd != null && this.cd.fastCheck.exists(230686720)) {
                     if (this._buffedInfCache != null) {
@@ -853,7 +853,7 @@ class SpeedRunner extends en.Pet {
                         var250 = this._baseInfCache;
                     }
                 }
-                this.dy = dy2 + var242 * cast(var250.props.speed, Float);
+                rtBody.dy = dy2 + var242 * cast(var250.props.speed, Float);
             }
             if (d <= 30.0) {
                 this.dx *= 0.92;
@@ -1226,12 +1226,7 @@ class SpeedRunner extends en.Pet {
                 }
             }
             var scaleHeroValueToTier2: Float = Const.scaleHeroValueToTier(var492.props.prct, (cast this.parent : en.Hero).getRelevantTierFor(this.item));
-            if (propsPrct2 < scaleHeroValueToTier2) {
-                var602 = propsPrct2;
-            } else {
-                var602 = scaleHeroValueToTier2;
-            }
-            parent5.setAffectS(116, var602, 0.1, null);
+            parent5.setAffectS(116, propsPrct2 < scaleHeroValueToTier2 ? propsPrct2 : scaleHeroValueToTier2, 0.1, null);
         }
     }
 

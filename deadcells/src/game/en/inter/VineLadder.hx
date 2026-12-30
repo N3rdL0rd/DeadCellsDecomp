@@ -598,71 +598,58 @@ class VineLadder extends en.Interactive {
     public function renderLadder(): Void {
         var nrmShader: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/gameElements_n.png", hxd.res.Image); }) : hxd.res.Image)));
         var var11: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var11[0] = cast { inner: 13496691, outer: 7972425, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
+        var11[0] = cast { inner: 13496691, outer: (7972425 : Null<Int>), animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var11);
         var glowShader: GlowKey = new GlowKey(colorsData);
-        var y: Int;
-        var var26: Int;
+            var var26: Int;
         var e: HSprite;
         if (this.goingUp) {
-            y = this.cy;
+            var y = this.cy;
             while (true) {
                 var var21: LevelMap = (this._level == null ? null : this._level.map);
-                var var70: Int;
-                var70 = this.cx + y * var21.wid;
-                var26 = var21.fastSpots.length;
+                var spotK = 1;
+                var rpvar70 = this.cx + Std.int(y) * var21.wid;
                 var var28: Bool;
-                if (var70 >= var26) {
+                if (rpvar70 >= var21.fastSpots.length) {
                     var28 = false;
                 } else {
-                    var fastSpots2: Array<SpotFlags>;
-                    fastSpots2 = cast var21.fastSpots;
-                    var26 = fastSpots2.length;
-                    var var29: SpotFlags;
-                    var29 = fastSpots2[var70];
-                    var spotK: Int = 1;
+                    var var29: SpotFlags = var21.fastSpots[rpvar70];
                     if (var29 != null && (spotK > 31 ? var29.high : var29.low) & 1 << spotK != 0) { var28 = true; } else { var28 = false; }
                 }
                 if (var28) {
                     break;
                 }
                 var var27: LevelMap = (this._level == null ? null : this._level.map);
-                var26 = this.cx;
-                var26 = this.cx + (y - 1) * var27.wid;
-                var var31: Int;
-                var31 = var27.fastSpots.length;
+                var spotK2 = 1;
+                var rpvar26 = this.cx + (y - 1) * var27.wid;
                 var isLast: Bool;
-                if (var26 >= var31) {
+                if (rpvar26 >= var27.fastSpots.length) {
                     isLast = false;
                 } else {
-                    var fastSpots3: Array<SpotFlags>;
-                    fastSpots3 = cast var27.fastSpots;
-                    var31 = fastSpots3.length;
-                    var var81: SpotFlags;
-                    var81 = fastSpots3[var26];
-                    var spotK2: Int = 1;
+                    var var81: SpotFlags = var27.fastSpots[rpvar26];
                     if (var81 != null && (spotK2 > 31 ? var81.high : var81.low) & 1 << spotK2 != 0) { isLast = true; } else { isLast = false; }
                 }
                 var assetsGameElements: SpriteLib;
                 assetsGameElements = Assets.gameElements;
                 var var86: String;
                 var86 = (isLast ? "vineTopOn" : "vine");
-                if (var86 == null || 0 < 0 || !assetsGameElements.groups.exists(var86) || (assetsGameElements.groups.get(var86) : LibGroup).frames.length <= 0) {
+                var rpRng2: Int -> Int = null;
+                var rpParent2: h2d.Object<Dynamic> = null;
+                var rpFrame2: Int = 0;
+                if (var86 == null || rpFrame2 < 0 || !assetsGameElements.groups.exists(var86) || (assetsGameElements.groups.get(var86) : LibGroup).frames.length <= rpFrame2) {
                     throw "Unknown group " + var86;
                 }
                 var var92: LibGroup = (var86 == null ? assetsGameElements.currentGroup : assetsGameElements.groups.get(var86));
                 var var41: ((Int) -> Int);
-                var41 = (null == null ? Std.random : null);
-                var31 = var92.frames.length;
-                var31 = var41(var92.frames.length);
-                var var96: Null<Int>;
-                var96 = var31;
+                var41 = (rpRng2 == null ? Std.random : rpRng2);
+                var var96: Null<Int> = var41(var92.frames.length);
+                var rpSmooth2: Null<Bool> = null;
                 if (var96 == null) {
                     var96 = 0;
                 }
                 e = new HSprite(assetsGameElements, var86, var96);
-                if (null != null) {
-                    null.addChild(e);
+                if (rpParent2 != null) {
+                    rpParent2.addChild(e);
                 }
                 var ePivot: SpritePivot;
                 ePivot = e.pivot;
@@ -670,8 +657,8 @@ class VineLadder extends en.Interactive {
                 ePivot.centerFactorY = 0.0;
                 ePivot.usingFactor = true;
                 ePivot.isUndefined = false;
-                if (null != null) {
-                    e.smooth = null;
+                if (rpSmooth2 != null) {
+                    e.smooth = rpSmooth2;
                 }
                 e.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(e, "MainProps");
@@ -696,23 +683,17 @@ class VineLadder extends en.Interactive {
                 y--;
             }
         } else {
-            y = this.cy;
+            var y = this.cy;
             var first: Bool = true;
             while (true) {
                 var var126: LevelMap = (this._level == null ? null : this._level.map);
-                var var132: Int;
-                var132 = this.cx + y * var126.wid;
-                var26 = var126.fastSpots.length;
+                var spotK3 = 2;
+                var rpvar132 = this.cx + Std.int(y) * var126.wid;
                 var var134: Bool;
-                if (var132 >= var26) {
+                if (rpvar132 >= var126.fastSpots.length) {
                     var134 = false;
                 } else {
-                    var fastSpots4: Array<SpotFlags>;
-                    fastSpots4 = cast var126.fastSpots;
-                    var26 = fastSpots4.length;
-                    var var136: SpotFlags;
-                    var136 = fastSpots4[var132];
-                    var spotK3: Int = 2;
+                    var var136: SpotFlags = var126.fastSpots[rpvar132];
                     if (var136 != null && (spotK3 > 31 ? var136.high : var136.low) & 1 << spotK3 != 0) { var134 = true; } else { var134 = false; }
                 }
                 if (var134) {
@@ -722,22 +703,23 @@ class VineLadder extends en.Interactive {
                 assetsGameElements2 = Assets.gameElements;
                 var var143: String;
                 var143 = (first ? "vineTopOn" : "vine");
-                if (var143 == null || 0 < 0 || !assetsGameElements2.groups.exists(var143) || (assetsGameElements2.groups.get(var143) : LibGroup).frames.length <= 0) {
+                var rpRng: Int -> Int = null;
+                var rpParent: h2d.Object<Dynamic> = null;
+                var rpFrame: Int = 0;
+                if (var143 == null || rpFrame < 0 || !assetsGameElements2.groups.exists(var143) || (assetsGameElements2.groups.get(var143) : LibGroup).frames.length <= rpFrame) {
                     throw "Unknown group " + var143;
                 }
                 var var156: LibGroup = (var143 == null ? assetsGameElements2.currentGroup : assetsGameElements2.groups.get(var143));
                 var var159: ((Int) -> Int);
-                var159 = (null == null ? Std.random : null);
-                var26 = var156.frames.length;
-                var26 = var159(var156.frames.length);
-                var var161: Null<Int>;
-                var161 = var26;
+                var159 = (rpRng == null ? Std.random : rpRng);
+                var var161: Null<Int> = var159(var156.frames.length);
+                var rpSmooth: Null<Bool> = null;
                 if (var161 == null) {
                     var161 = 0;
                 }
                 e = new HSprite(assetsGameElements2, var143, var161);
-                if (null != null) {
-                    null.addChild(e);
+                if (rpParent != null) {
+                    rpParent.addChild(e);
                 }
                 var ePivot3: SpritePivot;
                 ePivot3 = e.pivot;
@@ -745,8 +727,8 @@ class VineLadder extends en.Interactive {
                 ePivot3.centerFactorY = 0.0;
                 ePivot3.usingFactor = true;
                 ePivot3.isUndefined = false;
-                if (null != null) {
-                    e.smooth = null;
+                if (rpSmooth != null) {
+                    e.smooth = rpSmooth;
                 }
                 first = false;
                 e.blendMode = h2d.BlendMode.None;

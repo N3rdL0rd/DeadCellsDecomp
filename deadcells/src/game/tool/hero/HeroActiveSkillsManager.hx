@@ -1045,7 +1045,6 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         var heroCd: tool.Cooldown = this.hero.cd;
         heroCd._unsetK(482344960);
         this.hero.triggerOnUseAffixes(i);
-        var var35: Float;
         var var44: String;
         if (i.hasAffix("ArrowSalve") && !this.hero.cd.fastCheck.exists(484442112)) {
             var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; } = Data.affix.byId.get("ArrowSalve");
@@ -1053,7 +1052,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             heroCd2._setF(484442112, cast(inf.props.coolDown, Float) * this.hero.cd.baseFps, false);
             var h: Int = 20;
             var n: Null<Int> = inf.props.count;
-            for (j in 0...cast(n, Int)) {
+            for (j in 0...n) {
                 var a: tool.atk.AttackData;
                 a = tool.atk.AttackUtils.createFromHero(this.hero, inf.props.power, this.hero.getRelevantTierFor(i));
                 a.breachBonus = -1.0;
@@ -1062,208 +1061,103 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 hero2 = this.hero;
                 var var131: Float;
                 var131 = (this.hero.dir == 1 ? 0.0 : 3.14);
-                var var144: Float;
-                if (cast(null, Bool)) {
-                    var random2: Float;
-                    random2 = Math.random();
-                    var35 = 0.30000000000000004;
-                    var144 = (1.2 + random2 * 0.30000000000000004) * (Std.random(2) * 2 - 1);
-                } else {
-                    var random3: Float;
-                    random3 = Math.random();
-                    var35 = 0.30000000000000004;
-                    var144 = 1.2 + random3 * 0.30000000000000004;
-                }
                 var var148: Null<Float>;
-                var148 = var144;
+                {
+                    var var144: Float;
+                    if (cast((null : Null<Bool>), Bool)) {
+                        var144 = (1.2 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
+                    } else {
+                        var144 = 1.2 + Math.random() * 0.30000000000000004;
+                    }
+                    var148 = var144;
+                }
                 if (var148 == null) {
                     var148 = 1.0;
                 }
                 var b: en.Bullet;
                 b = new en.Bullet(hero2, a, var131, var148, "smallArrow");
                 b.init();
-                var bSpr: HSprite;
-                bSpr = b.spr;
-                if (null != null) {
-                    if (null.pages == null || null.pages.length == 0) {
-                        throw "sprite sheet has no backing texture, please generate one";
-                    }
-                    if (bSpr.allocated && bSpr.lib != null) {
-                        bSpr.lib.removeChild(bSpr);
-                    }
-                    bSpr.lib = null;
-                    if (bSpr.allocated) {
-                        bSpr.lib.addChild(bSpr);
-                    }
-                    if (bSpr.pivot.isUndefined) {
-                        var pivot2: SpritePivot;
-                        pivot2 = bSpr.pivot;
-                        pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                        pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                        pivot2.usingFactor = true;
-                        pivot2.isUndefined = false;
-                    }
-                }
-                var44 = bSpr.groupName;
-                if (var44 != "magicArrow") {
-                    bSpr.groupName = "magicArrow";
-                }
-                if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-                    var lib3: SpriteLib;
-                    lib3 = bSpr.lib;
-                    var groupName2: String;
-                    groupName2 = bSpr.groupName;
-                    var var45: LibGroup;
-                    if (groupName2 == null) {
-                        var45 = lib3.currentGroup;
-                    } else {
-                        var45 = lib3.groups.get(groupName2);
-                    }
-                    bSpr.group = var45;
-                    var lib2: SpriteLib;
-                    lib2 = bSpr.lib;
-                    var44 = bSpr.groupName;
-                    var var178: LibGroup;
-                    if (var44 == null) {
-                        var178 = lib2.currentGroup;
-                    } else {
-                        var178 = lib2.groups.get(var44);
-                    }
-                    var var49: FrameData;
-                    if (var178 == null) {
-                        var49 = null;
-                    } else {
-                        var49 = var178.frames[0];
-                    }
-                    bSpr.frameData = var49;
-                    if (bSpr.frameData == null) {
-                        throw 'Unknown frame: ${bSpr.groupName}(${0})';
-                    }
-                    if (bSpr.rawTile == null) {
-                        bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-                    } else {
-                        bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-                    }
-                    if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                        bSpr.onPageChange();
-                    }
-                    bSpr.lastPage = bSpr.frameData.page;
-                    bSpr.setFrame(0);
-                } else {
-                    bSpr.setEmptyTexture();
-                }
+        {
+                    var bSpr: HSprite;
+                    bSpr = b.spr;
+                    var rpPage: SpriteLib = null;
+                    var rpFrame = 0;
+                    bSpr.set(rpPage, "magicArrow", rpFrame);
+        }
                 var var225: Float;
                 var225 = Math.random() * 8.0 * (Std.random(2) * 2 - 1);
                 var var226: Float;
                 var226 = h;
-                if (cast(null, Bool)) {
-                    var35 = Math.random();
-                    var35 *= 0.5;
-                    var35 *= Std.random(2) * 2 - 1;
-                } else {
-                    var35 = Math.random();
-                    var35 *= 0.5;
-                }
-                var var235: Float;
-                var235 = var226 * var35;
-                var35 = (j % 2 == 0 ? -1 : 1);
-                b.offsetOrigin(var225, var235 * var35);
+                var rpOff = cast((null : Null<Bool>), Bool) ? Math.random() * 0.5 * (Std.random(2) * 2 - 1) : Math.random() * 0.5;
+                b.offsetOrigin(var225, var226 * rpOff * (j % 2 == 0 ? -1 : 1));
                 b.tail = en.BulletTail.Line(33023, 0.7, null);
                 var var249: Float;
                 var249 = 0.4 * j / cast(n, Int);
-                var random4: Float;
-                random4 = Math.random();
-                var35 = Std.random(2) * 2 - 1;
-                var var259: Float;
-                var259 = var249 + random4 * 0.02 * var35;
+                var var259 = var249 + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
                 b.bulletDelayF = (var259 <= 0.0 ? 0.0 : 60.0 * var259);
             }
         }
         var inf1: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
         var var58: Float;
-        var dmg: Float;
         if (this.hero.inventory.hasItem("P_DmgSkl")) {
             if (this.hero.affects[121].length <= 0) {
                 inf1 = Data.item.byId.get("P_DmgSkl");
                 var propsPower: Dynamic;
                 propsPower = inf1.props.power;
                 var var282: Float;
+                var trR0_var2: libs.Rand = null;
+                var trR0_var3: Bool = false;
                 if (propsPower == null) {
                     var282 = 0.0;
                 } else {
-                    var typeof2: Type.ValueType;
-                    typeof2 = Type.typeof(propsPower);
-                    switch (typeof2) {
+                    var trR0_typeof2: Type.ValueType = Type.typeof(propsPower);
+                    switch (trR0_typeof2) {
                         case TInt, TFloat:
                             var282 = cast(propsPower, Float);
                         case TBool:
                             var282 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var69):
-                            if (var69 != hl.types.ArrayBase) {
-                                if (var69 != String) {
-                                    var282 = 0.0;
+                        case TClass(Array):
+                            var trR0_var15: Array<Float>;
+                            trR0_var15 = propsPower;
+                            if (trR0_var15.length == 1) {
+                                if (trR0_var3 || Cdb.NO_RANDOM) {
+                                    var282 = trR0_var15[0];
                                 } else {
-                                    var var374: String;
-                                    if (propsPower == null) {
-                                        var374 = null;
+                                    var trR0_var41: Float = trR0_var15[0];
+                                    var trR0_var19: Float;
+                                    if (trR0_var2 == null) {
+                                        trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var374 = Std.string(propsPower);
+                                        var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
+                                        trR0_var2.seed = trR0_var51;
+                                        trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var44 = var374.substr(1, 999);
-                                    var282 = cast(Std.parseInt("0x" + var44), Int);
+                                    var trR0_var63: Float = trR0_var41 * trR0_var19;
+                                    var282 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
                                 }
                             } else {
-                                var var72: Array<Float>;
-                                var72 = propsPower;
-                                if (var72.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var var299: Float;
-                                        var299 = var72[0];
-                                        var var303: Float;
-                                        if (null == null) {
-                                            var303 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var35 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var35;
-                                            var303 = 0.9 + ((Std.int(var35) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var35 = var299 * var303;
-                                        var58 = var72[0];
-                                        var typeof3: Type.ValueType;
-                                        typeof3 = Type.typeof(var58);
-                                        if (typeof3 == Type.ValueType.TInt) {
-                                            var58 = Std.int((var35 > 0.0 ? var35 + 0.5 : (var35 < 0.0 ? var35 - 0.5 : 0.0)));
-                                        } else {
-                                            var58 = var35;
-                                        }
-                                        var282 = var58;
-                                    } else {
-                                        var282 = var72[0];
-                                    }
+                                if (trR0_var3) {
+                                    var282 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        var282 = (var72[0] + var72[1]) * 0.5;
+                                    if (trR0_var2 == null) {
+                                        var trR0_var94: Float = trR0_var15[0];
+                                        var trR0_var100: Float = trR0_var15[1];
+                                        var282 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
                                     } else {
-                                        if (null == null) {
-                                            var var340: Float;
-                                            var340 = var72[0];
-                                            var282 = var340 + Math.random() * (var72[1] - var340);
-                                        } else {
-                                            var var353: Float;
-                                            var353 = var72[0];
-                                            var var359: Float;
-                                            var359 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var359;
-                                            var282 = var353 + ((Std.int(var359) & 1073741823) : Int) % 10007 / 10007.0 * (var72[1] - var353);
-                                        }
+                                        var trR0_var110: Float = trR0_var15[0];
+                                        var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
+                                        trR0_var2.seed = trR0_var118;
+                                        var282 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
                                     }
                                 }
                             }
+                        case TClass(String):
+                            var282 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                         default:
                             var282 = 0.0;
                     }
                 }
-                dmg = Const.scaleHeroValueToTier(var282, this.hero.getRelevantPerkTier(inf1.id));
+                var dmg = Const.scaleHeroValueToTier(var282, this.hero.getRelevantPerkTier(inf1.id));
                 this.hero.setAffectS(121, cast(inf1.props.duration, Float), dmg, null);
             }
         }
@@ -1273,80 +1167,59 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 var propsPower2: Dynamic;
                 propsPower2 = inf1.props.power;
                 var var414: Float;
+                var trR1_var2: libs.Rand = null;
+                var trR1_var3: Bool = false;
                 if (propsPower2 == null) {
                     var414 = 0.0;
                 } else {
-                    var typeof4: Type.ValueType;
-                    typeof4 = Type.typeof(propsPower2);
-                    switch (typeof4) {
+                    var trR1_typeof2: Type.ValueType = Type.typeof(propsPower2);
+                    switch (trR1_typeof2) {
                         case TInt, TFloat:
                             var414 = cast(propsPower2, Float);
                         case TBool:
                             var414 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var422):
-                            if (var422 != hl.types.ArrayBase) {
-                                if (var422 != String) {
-                                    var414 = 0.0;
+                        case TClass(Array):
+                            var trR1_var15: Array<Float>;
+                            trR1_var15 = propsPower2;
+                            if (trR1_var15.length == 1) {
+                                if (trR1_var3 || Cdb.NO_RANDOM) {
+                                    var414 = trR1_var15[0];
                                 } else {
-                                    var var532: String;
-                                    if (propsPower2 == null) {
-                                        var532 = null;
+                                    var trR1_var41: Float = trR1_var15[0];
+                                    var trR1_var19: Float;
+                                    if (trR1_var2 == null) {
+                                        trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
                                     } else {
-                                        var532 = Std.string(propsPower2);
+                                        var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
+                                        trR1_var2.seed = trR1_var51;
+                                        trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
                                     }
-                                    var44 = var532.substr(1, 999);
-                                    var414 = cast(Std.parseInt("0x" + var44), Int);
+                                    var trR1_var63: Float = trR1_var41 * trR1_var19;
+                                    var414 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
                                 }
                             } else {
-                                var var426: Array<Float>;
-                                var426 = propsPower2;
-                                if (var426.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var var439: Float;
-                                        var439 = var426[0];
-                                        var var446: Float;
-                                        if (null == null) {
-                                            var446 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var58 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var58;
-                                            var446 = 0.9 + ((Std.int(var58) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var58 = var439 * var446;
-                                        var var475: Float;
-                                        if (Type.typeof(var426[0]) == Type.ValueType.TInt) {
-                                            var475 = Std.int((var58 > 0.0 ? var58 + 0.5 : (var58 < 0.0 ? var58 - 0.5 : 0.0)));
-                                        } else {
-                                            var475 = var58;
-                                        }
-                                        var414 = var475;
-                                    } else {
-                                        var414 = var426[0];
-                                    }
+                                if (trR1_var3) {
+                                    var414 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        var414 = (var426[0] + var426[1]) * 0.5;
+                                    if (trR1_var2 == null) {
+                                        var trR1_var94: Float = trR1_var15[0];
+                                        var trR1_var100: Float = trR1_var15[1];
+                                        var414 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
                                     } else {
-                                        if (null == null) {
-                                            var var493: Float;
-                                            var493 = var426[0];
-                                            var414 = var493 + Math.random() * (var426[1] - var493);
-                                        } else {
-                                            var var508: Float;
-                                            var508 = var426[0];
-                                            var var514: Float;
-                                            var514 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var514;
-                                            var414 = var508 + ((Std.int(var514) & 1073741823) : Int) % 10007 / 10007.0 * (var426[1] - var508);
-                                        }
+                                        var trR1_var110: Float = trR1_var15[0];
+                                        var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
+                                        trR1_var2.seed = trR1_var118;
+                                        var414 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
                                     }
                                 }
                             }
+                        case TClass(String):
+                            var414 = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
                         default:
                             var414 = 0.0;
                     }
                 }
-                dmg = Const.scaleHeroValueToTier(var414, this.hero.getRelevantPerkTier(inf1.id));
+                var dmg = Const.scaleHeroValueToTier(var414, this.hero.getRelevantPerkTier(inf1.id));
                 this.hero.setAffectS(122, cast(inf1.props.duration, Float), dmg, null);
             }
         }

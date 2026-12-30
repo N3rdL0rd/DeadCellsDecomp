@@ -2765,8 +2765,9 @@ class Room implements hxbit.Serializable {
         if (var110 == 0) {
             v0 = null;
         } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var110 - 1, null);
-            __ctx.inPos += var110 - 1;
+            var110--;
+            v0 = __ctx.input.getString(__ctx.inPos, var110, null);
+            __ctx.inPos += var110;
         }
         this.rType = v0;
         var input4: haxe.io.Bytes = __ctx.input;
@@ -2785,13 +2786,13 @@ class Room implements hxbit.Serializable {
         if (var138 == 0) {
             v0 = null;
         } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var138 - 1, null);
-            __ctx.inPos += var138 - 1;
+            var138--;
+            v0 = __ctx.input.getString(__ctx.inPos, var138, null);
+            __ctx.inPos += var138;
         }
         this.rTemplate = v0;
         var input6: haxe.io.Bytes = __ctx.input;
-        var inPos7: Int = __ctx.inPos++;
-        this.revealed = input6.get(inPos7) != 0;
+        this.revealed = input6.get(__ctx.inPos++) != 0;
         var input7: haxe.io.Bytes = __ctx.input;
         var var164: Int = input7.get(__ctx.inPos++);
         if (var164 == 128) {
@@ -2832,8 +2833,8 @@ class Room implements hxbit.Serializable {
             var21 = null;
         } else {
             var21 = ([] : Array<Marker>);
-            var var222: Int = var211 - 1;
-            for (var24 in 0...var222) {
+            var211--;
+            for (var24 in 0...var211) {
                 var e0: Marker;
                 e0 = (cast __ctx.getRef(Marker, Marker.__clid) : Marker);
                 var21[var24] = e0;
@@ -2850,8 +2851,9 @@ class Room implements hxbit.Serializable {
         if (var229 == 0) {
             var9 = null;
         } else {
-            var9 = __ctx.input.getString(__ctx.inPos, var229 - 1, null);
-            __ctx.inPos += var229 - 1;
+            var229--;
+            var9 = __ctx.input.getString(__ctx.inPos, var229, null);
+            __ctx.inPos += var229;
         }
         this.tplName = var9;
         var input13: haxe.io.Bytes = __ctx.input;
@@ -2864,49 +2866,54 @@ class Room implements hxbit.Serializable {
         if (var249 == 0) {
             var11 = null;
         } else {
-            var11 = __ctx.input.getString(__ctx.inPos, var249 - 1, null);
-            __ctx.inPos += var249 - 1;
+            var249--;
+            var11 = __ctx.input.getString(__ctx.inPos, var249, null);
+            __ctx.inPos += var249;
         }
         this.name = var11;
         this.parent = (cast __ctx.getRef(Room, Room.__clid) : Room);
-        var input14: haxe.io.Bytes = __ctx.input;
-        var var271: Int = input14.get(__ctx.inPos++);
-        if (var271 == 128) {
-            var271 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var280: Array<Room>;
-        if (var271 == 0) {
-            var280 = null;
-        } else {
-            var280 = ([] : Array<Room>);
-            var var286: Int = var271 - 1;
-            for (var35 in 0...var286) {
-                var e01: Room;
-                e01 = (cast __ctx.getRef(Room, Room.__clid) : Room);
-                var280[var35] = e01;
+        {
+            var input14: haxe.io.Bytes = __ctx.input;
+            var var271: Int = input14.get(__ctx.inPos++);
+            if (var271 == 128) {
+                var271 = __ctx.input.getInt32(__ctx.inPos);
+                __ctx.inPos += 4;
             }
-        }
-        this.children = var280;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var var295: Int = input15.get(__ctx.inPos++);
-        if (var295 == 128) {
-            var295 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var305: Array<RoomLink>;
-        if (var295 == 0) {
-            var305 = null;
-        } else {
-            var305 = ([] : Array<RoomLink>);
-            var var311: Int = var295 - 1;
-            for (var312 in 0...var311) {
-                var e02: RoomLink;
-                e02 = (cast __ctx.getRef(RoomLink, RoomLink.__clid) : RoomLink);
-                var305[var312] = e02;
+            var var280: Array<Room>;
+            if (var271 == 0) {
+                var280 = null;
+            } else {
+                var280 = ([] : Array<Room>);
+                var271--;
+                for (var35 in 0...var271) {
+                    var e01: Room;
+                    e01 = (cast __ctx.getRef(Room, Room.__clid) : Room);
+                    var280[var35] = e01;
+                }
             }
+            this.children = var280;
         }
-        this.links = var305;
+        {
+            var input15: haxe.io.Bytes = __ctx.input;
+            var var295: Int = input15.get(__ctx.inPos++);
+            if (var295 == 128) {
+                var295 = __ctx.input.getInt32(__ctx.inPos);
+                __ctx.inPos += 4;
+            }
+            var var305: Array<RoomLink>;
+            if (var295 == 0) {
+                var305 = null;
+            } else {
+                var305 = ([] : Array<RoomLink>);
+                var295--;
+                for (var312 in 0...var295) {
+                    var e02: RoomLink;
+                    e02 = (cast __ctx.getRef(RoomLink, RoomLink.__clid) : RoomLink);
+                    var305[var312] = e02;
+                }
+            }
+            this.links = var305;
+        }
         var input16: haxe.io.Bytes = __ctx.input;
         var v: Int = input16.get(__ctx.inPos++);
         if (v == 128) {
@@ -2932,8 +2939,8 @@ class Room implements hxbit.Serializable {
             var355 = null;
         } else {
             var355 = ([] : Array<String>);
-            var var361: Int = var345 - 1;
-            for (var362 in 0...var361) {
+            var345--;
+            for (var362 in 0...var345) {
                 var input19: haxe.io.Bytes;
                 input19 = __ctx.input;
                 var var365: Int;
@@ -2970,8 +2977,9 @@ class Room implements hxbit.Serializable {
         if (var385 == 0) {
             v0 = null;
         } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var385 - 1, null);
-            __ctx.inPos += var385 - 1;
+            var385--;
+            v0 = __ctx.input.getString(__ctx.inPos, var385, null);
+            __ctx.inPos += var385;
         }
         this.exitLevel = v0;
         var input21: haxe.io.Bytes = __ctx.input;
@@ -2984,8 +2992,9 @@ class Room implements hxbit.Serializable {
         if (var405 == 0) {
             var30 = null;
         } else {
-            var30 = __ctx.input.getString(__ctx.inPos, var405 - 1, null);
-            __ctx.inPos += var405 - 1;
+            var405--;
+            var30 = __ctx.input.getString(__ctx.inPos, var405, null);
+            __ctx.inPos += var405;
         }
         this.exitName = var30;
         var input22: haxe.io.Bytes = __ctx.input;
@@ -3002,8 +3011,7 @@ class Room implements hxbit.Serializable {
             this.exitColor = var431;
         }
         var input24: haxe.io.Bytes = __ctx.input;
-        var inPos27: Int = __ctx.inPos++;
-        this.isZChild = input24.get(inPos27) != 0;
+        this.isZChild = input24.get(__ctx.inPos++) != 0;
         var input25: haxe.io.Bytes = __ctx.input;
         var var451: Int = input25.get(__ctx.inPos++);
         if (var451 == 128) {
@@ -3015,8 +3023,8 @@ class Room implements hxbit.Serializable {
             var461 = null;
         } else {
             var461 = ([] : Array<{ var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; }>);
-            var var467: Int = var451 - 1;
-            for (var468 in 0...var467) {
+            var451--;
+            for (var468 in 0...var451) {
                 var input26: haxe.io.Bytes;
                 input26 = __ctx.input;
                 var var473: Int;
@@ -3102,8 +3110,8 @@ class Room implements hxbit.Serializable {
             var543 = null;
         } else {
             var543 = ([] : Array<NpcId>);
-            var var549: Int = var533 - 1;
-            for (var550 in 0...var549) {
+            var533--;
+            for (var550 in 0...var533) {
                 var e033: NpcId;
                 e033 = hxbit.enumSer.Macros.NpcId.doUnserialize(__ctx);
                 var543[var550] = e033;
@@ -3121,8 +3129,8 @@ class Room implements hxbit.Serializable {
             var567 = null;
         } else {
             var567 = ([] : Array<Mob>);
-            var var573: Int = var557 - 1;
-            for (var574 in 0...var573) {
+            var557--;
+            for (var574 in 0...var557) {
                 var e032: Mob;
                 e032 = (cast __ctx.getRef(Mob, Mob.__clid) : Mob);
                 var567[var574] = e032;
@@ -3140,8 +3148,8 @@ class Room implements hxbit.Serializable {
             var593 = null;
         } else {
             var593 = ([] : Array<RoomLoot>);
-            var var599: Int = var583 - 1;
-            for (var600 in 0...var599) {
+            var583--;
+            for (var600 in 0...var583) {
                 var e031: RoomLoot;
                 e031 = hxbit.enumSer.Macros.Level_RoomLoot.doUnserialize(__ctx);
                 var593[var600] = e031;
@@ -3159,8 +3167,8 @@ class Room implements hxbit.Serializable {
             var617 = null;
         } else {
             var617 = ([] : Array<tool.InventItem>);
-            var var623: Int = var607 - 1;
-            for (var624 in 0...var623) {
+            var607--;
+            for (var624 in 0...var607) {
                 var e03: tool.InventItem;
                 e03 = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
                 var617[var624] = e03;
@@ -3361,8 +3369,9 @@ class Room implements hxbit.Serializable {
                 if (var833 == 0) {
                     v1 = null;
                 } else {
-                    v1 = __ctx.input.getString(__ctx.inPos, var833 - 1, null);
-                    __ctx.inPos += var833 - 1;
+                    var833--;
+                    v1 = __ctx.input.getString(__ctx.inPos, var833, null);
+                    __ctx.inPos += var833;
                 }
                 itemInWall = v1;
             }
@@ -3480,8 +3489,9 @@ class Room implements hxbit.Serializable {
                 if (var989 == 0) {
                     v1 = null;
                 } else {
-                    v1 = __ctx.input.getString(__ctx.inPos, var989 - 1, null);
-                    __ctx.inPos += var989 - 1;
+                    var989--;
+                    v1 = __ctx.input.getString(__ctx.inPos, var989, null);
+                    __ctx.inPos += var989;
                 }
                 specificBiome = v1;
             }

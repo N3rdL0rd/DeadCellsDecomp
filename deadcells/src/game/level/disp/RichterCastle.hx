@@ -48,30 +48,36 @@ class RichterCastle extends DookuCastle {
         var var23: DecoFlag = DecoFlag.WallUsed;
         var var82: Int = Std.int(px1 / 24) - 1;
         var var85: Int = Std.int(py1 / 24) - 3;
-        for (var26 in 0...5) {
-            for (var29 in 0...3) {
+        var ctlLimitvar26 = 5;
+        for (var26 in 0...ctlLimitvar26) {
+            var ctlLimitvar29 = 3;
+            for (var29 in 0...ctlLimitvar29) {
                 var var88: Int;
                 var88 = var82 + var29 + (var85 + var26) * lmap4.wid;
                 var decoGrid2: Array<Int>;
                 decoGrid2 = lmap4.decoGrid;
                 var var92: Int;
                 var92 = 1 << Type.enumIndex(var23);
-                decoGrid2[var88] = decoGrid2[var88] | var92;
+                var ctlCell1385 = decoGrid2[var88];
+                decoGrid2[var88] = ctlCell1385 | var92;
             }
         }
         var lmap5: LevelMap = this.lmap;
         var var102: DecoFlag = DecoFlag.NoDeco;
         var var106: Int = Std.int(px1 / 24) - 1;
         var var110: Int = Std.int(py1 / 24) - 3;
-        for (var113 in 0...5) {
-            for (var116 in 0...3) {
+        var ctlLimitvar113 = 5;
+        for (var113 in 0...ctlLimitvar113) {
+            var ctlLimitvar116 = 3;
+            for (var116 in 0...ctlLimitvar116) {
                 var var121: Int;
                 var121 = var106 + var116 + (var110 + var113) * lmap5.wid;
                 var decoGrid3: Array<Int>;
                 decoGrid3 = lmap5.decoGrid;
                 var var125: Int;
                 var125 = 1 << Type.enumIndex(var102);
-                decoGrid3[var121] = decoGrid3[var121] | var125;
+                var ctlCell2032 = decoGrid3[var121];
+                decoGrid3[var121] = ctlCell2032 | var125;
             }
         }
         this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), px1, py1, 0.1);

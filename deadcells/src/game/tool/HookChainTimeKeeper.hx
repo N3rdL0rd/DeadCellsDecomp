@@ -366,21 +366,16 @@ class HookChainTimeKeeper extends Process {
         this.speedMod = (this.owner.affects[24].length > 0 ? 0.05 : 1.0);
         var owner2: en.Mob = this.owner;
         var var89: Bool;
-        if (owner2.life > 0 && !owner2.destroyed) {
-            if (!this.owner.isUnconscious()) {
-                if (this.owner.affects[23].length <= 0) {
-                    var owner3: en.Mob;
-                    owner3 = this.owner;
-                    var89 = !(owner3.life > 0 && !owner3.destroyed);
-                } else {
-                    var89 = true;
-                }
-            } else {
-                var89 = true;
-            }
-        } else {
+        if (owner2.life <= 0 || owner2.destroyed) {
             this.destroyed = true;
             return;
+        }
+        if (!this.owner.isUnconscious() && this.owner.affects[23].length <= 0) {
+                var owner3: en.Mob;
+                owner3 = this.owner;
+                var89 = !(owner3.life > 0 && !owner3.destroyed);
+        } else {
+            var89 = true;
         }
         if (var89 && this.hooked != null) {
             var hooked2: Entity = this.hooked;
@@ -412,8 +407,7 @@ class HookChainTimeKeeper extends Process {
             if (this.hooked == null) {
                 for (e in this.targetGetter()) {
                     var var33: Bool;
-                    if (e.canBeHitBy(this.owner) && e._team != this.owner._team) {
-                        if (e.affects[3].length <= 0) {
+                    if (e.canBeHitBy(this.owner) && e._team != this.owner._team && e.affects[3].length <= 0) {
                             var owner4: en.Mob;
                             owner4 = this.owner;
                             var var162: Float;
@@ -436,9 +430,6 @@ class HookChainTimeKeeper extends Process {
                         } else {
                             var33 = true;
                         }
-                    } else {
-                        var33 = true;
-                    }
                     if (var33) {
                         continue;
                     }
@@ -486,8 +477,9 @@ class HookChainTimeKeeper extends Process {
             var ownerShootXHook: Float = this.owner.shootXHook();
             var ownerShootYHook: Float = this.owner.shootYHook();
             var wx3: Float = this.wx;
+            var ctlWy3 = this.wy;
             var var354: Bool;
-            if (!(Math.sqrt((ownerShootXHook - wx3) * (ownerShootXHook - wx3) + (ownerShootYHook - this.wy) * (ownerShootYHook - this.wy)) >= this.maxChainLength)) {
+            if (!(Math.sqrt((ownerShootXHook - wx3) * (ownerShootXHook - wx3) + (ownerShootYHook - ctlWy3) * (ownerShootYHook - ctlWy3)) >= this.maxChainLength)) {
                 var map2: LevelMap;
                 map2 = this.owner._level.map;
                 var var335: Int;
@@ -498,7 +490,7 @@ class HookChainTimeKeeper extends Process {
             } else {
                 var354 = true;
             }
-            var var364: Bool = (!var354 ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), false, null) : true);
+            var var364: Bool = (!var354 ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), (null:Null<Int>)) : true);
             if (var364 || this.hooked != null) {
                 if (this.hooked != null) {
                     this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, null, null, null);
@@ -519,7 +511,7 @@ class HookChainTimeKeeper extends Process {
                     var458 = Std.int(this.wx / 24.0);
                     var var462: Int;
                     var462 = Std.int(this.wy / 24.0);
-                    var var490: Bool = (!(map3.hasColl(var458, var462)) ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), false, null) : true);
+                    var var490: Bool = (!(map3.hasColl(var458, var462)) ? !this.owner.sightCheckCase(Std.int(this.wx / 24.0), Std.int(this.wy / 24.0), (null:Null<Int>)) : true);
                     if (var490) {
                         this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.wx, this.wy, 0.75, null, null);
                         this.oscil = 1.0;
@@ -568,16 +560,8 @@ class HookChainTimeKeeper extends Process {
                 }
                 var angBack: Float;
                 angBack = Math.atan2(this.owner.shootYHook() - this.wy, this.owner.shootXHook() - this.wx);
-                var var711: Int;
-                var711 = (this.hooked != null ? 30 : 50);
-                var var713: Float;
-                var713 = Math.cos(angBack);
-                this.dx = var711 * var713;
-                var var716: Int;
-                var716 = (this.hooked != null ? 30 : 50);
-                var var718: Float;
-                var718 = Math.sin(angBack);
-                this.dy = var716 * var718;
+                this.dx = (this.hooked != null ? 30 : 50) * Math.cos(angBack);
+                this.dy = (this.hooked != null ? 30 : 50) * Math.sin(angBack);
                 this.wx += this.dx * this.tmod;
                 this.wy += this.dy * this.tmod;
                 if (this.hooked != null) {
@@ -603,7 +587,8 @@ class HookChainTimeKeeper extends Process {
                 ownerShootYHook2 = this.owner.shootYHook();
                 var wx4: Float;
                 wx4 = this.wx;
-                if (this.grapplingWid * this.grapplingWid >= (ownerShootXHook2 - wx4) * (ownerShootXHook2 - wx4) + (ownerShootYHook2 - this.wy) * (ownerShootYHook2 - this.wy)) {
+            var ctlWy4 = this.wy;
+                if ((ownerShootXHook2 - wx4) * (ownerShootXHook2 - wx4) + (ownerShootYHook2 - ctlWy4) * (ownerShootYHook2 - ctlWy4) <= this.grapplingWid * this.grapplingWid) {
                     this.isBack = true;
                     this.canRetract = false;
                     this.onRetractComplete(this.hooked != null);

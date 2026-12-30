@@ -677,31 +677,10 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public function setInfection(infectionValue: Float, max: Float, tierCount: Int, isAlwaysShown: Bool): Void {
-        var beBackground: HSpriteBE = cast null;
-        var var80: Float;
-        var var40: Float;
-        var var91: Float;
-        var var96: Float;
-        var var106: Float;
-        var var112: Float;
-        var assetsUi3: SpriteLib;
-        var hSpriteBE2: HSpriteBE;
-        var pivot3: SpritePivot;
-        var beActiveStep: HSpriteBE = cast null;
-        var var140: Float;
-        var var145: Float;
-        var var159: Float;
-        var var168: Float;
-        var var180: Float;
-        var var187: Float;
-        var fInfection2: h2d.Flow;
-        var step: HSprite;
-        var stepPivot: SpritePivot;
-        var stepColor: h3d.Vector;
-        var var55: Null<Float>;
-        var var217: Int;
         this.fInfection.removeChildren();
         var steps: Array<HSprite> = ([] : Array<HSprite>);
+        var beActiveStep: HSpriteBE;
+        var beBackground: HSpriteBE;
         var stepMax: Float = max / tierCount;
         var fullStep: Int = Std.int(infectionValue / stepMax);
         var activeStepRatio: Float = infectionValue % stepMax / stepMax;
@@ -714,73 +693,76 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         if (0.0 < infectionValue || isAlwaysShown) {
             for (i in 0...tierCount) {
                 if (i == fullStep) {
-                    var assetsUi2: SpriteLib;
-                    assetsUi2 = Assets.ui;
+                    var assetsUi2: SpriteLib = Assets.ui;
                     if (hSpriteBatch.tile.isDisposed() && assetsUi2.pages.length == 1) {
                         hSpriteBatch.tile.setTexture(assetsUi2.pages[0].innerTex);
                     }
-                    var hSpriteBE: HSpriteBE;
-                    hSpriteBE = new HSpriteBE(hSpriteBatch, assetsUi2, "walterWhite", 0);
-                    var pivot2: SpritePivot;
-                    pivot2 = hSpriteBE.pivot;
+                    var hSpriteBE: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsUi2, "walterWhite", 0);
+                    var pivot2: SpritePivot = hSpriteBE.pivot;
                     pivot2.centerFactorX = 0.0;
                     pivot2.centerFactorY = 0.0;
                     pivot2.usingFactor = true;
                     pivot2.isUndefined = false;
                     hSpriteBE.updateTile();
                     beBackground = hSpriteBE;
-                    var80 = 16777215 >>> 16;
-                    var40 = var80 + ((3487029 >>> 16) - var80) * 1.0;
+                    var rtChannelWeight53: Float = 1.0;
+                    {
+                    var var80: Float = (((16777215 : UInt) >>> 16) : UInt);
+                    var var40: Float = var80 + ((((3487029 : UInt) >>> 16) : UInt) - var80) * rtChannelWeight53;
                     beBackground.r = Std.int((var40 > 0.0 ? var40 + 0.5 : (var40 < 0.0 ? var40 - 0.5 : 0.0))) / 255.0;
-                    var91 = 16777215 >>> 8 & 255;
-                    var96 = var91 + ((3487029 >>> 8 & 255) - var91) * 1.0;
+                    var var91: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                    var var96: Float = var91 + ((((3487029 : UInt) >>> 8 & 255) : UInt) - var91) * rtChannelWeight53;
                     beBackground.g = Std.int((var96 > 0.0 ? var96 + 0.5 : (var96 < 0.0 ? var96 - 0.5 : 0.0))) / 255.0;
-                    var106 = 16777215 & 255;
-                    var112 = var106 + ((3487029 & 255) - var106) * 1.0;
+                    var var106: Float = (((16777215 : UInt) & 255) : UInt);
+                    var var112: Float = var106 + ((((3487029 : UInt) & 255) : UInt) - var106) * rtChannelWeight53;
                     beBackground.b = Std.int((var112 > 0.0 ? var112 + 0.5 : (var112 < 0.0 ? var112 - 0.5 : 0.0))) / 255.0;
-                    assetsUi3 = Assets.ui;
+                    }
+                    var assetsUi3: SpriteLib = Assets.ui;
                     if (hSpriteBatch.tile.isDisposed() && assetsUi3.pages.length == 1) {
                         hSpriteBatch.tile.setTexture(assetsUi3.pages[0].innerTex);
                     }
-                    hSpriteBE2 = new HSpriteBE(hSpriteBatch, assetsUi3, "walterWhite", 0);
-                    pivot3 = hSpriteBE2.pivot;
+                    var hSpriteBE2: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsUi3, "walterWhite", 0);
+                    var pivot3: SpritePivot = hSpriteBE2.pivot;
                     pivot3.centerFactorX = 0.0;
                     pivot3.centerFactorY = 0.0;
                     pivot3.usingFactor = true;
                     pivot3.isUndefined = false;
                     hSpriteBE2.updateTile();
                     beActiveStep = hSpriteBE2;
-                    var140 = 16777215 >>> 16;
-                    var145 = var140 + ((16744448 >>> 16) - var140) * 1.0;
+                    var rtChannelWeight74: Float = 1.0;
+                    {
+                    var var140: Float = (((16777215 : UInt) >>> 16) : UInt);
+                    var var145: Float = var140 + ((((16744448 : UInt) >>> 16) : UInt) - var140) * rtChannelWeight74;
                     beActiveStep.r = Std.int((var145 > 0.0 ? var145 + 0.5 : (var145 < 0.0 ? var145 - 0.5 : 0.0))) / 255.0;
-                    var159 = 16777215 >>> 8 & 255;
-                    var168 = var159 + ((16744448 >>> 8 & 255) - var159) * 1.0;
+                    var var159: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                    var var168: Float = var159 + ((((16744448 : UInt) >>> 8 & 255) : UInt) - var159) * rtChannelWeight74;
                     beActiveStep.g = Std.int((var168 > 0.0 ? var168 + 0.5 : (var168 < 0.0 ? var168 - 0.5 : 0.0))) / 255.0;
-                    var180 = 16777215 & 255;
-                    var187 = var180 + ((16744448 & 255) - var180) * 1.0;
+                    var var180: Float = (((16777215 : UInt) & 255) : UInt);
+                    var var187: Float = var180 + ((((16744448 : UInt) & 255) : UInt) - var180) * rtChannelWeight74;
                     beActiveStep.b = Std.int((var187 > 0.0 ? var187 + 0.5 : (var187 < 0.0 ? var187 - 0.5 : 0.0))) / 255.0;
+                    }
                     this.fInfection.addChild(hSpriteBatch);
                 } else {
-                    fInfection2 = this.fInfection;
-                    step = new HSprite(Assets.ui, "walterWhite");
+                    var zzSmooth0: Null<Bool> = null;
+                    var fInfection2: h2d.Object<Dynamic> = this.fInfection;
+                    var step: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
                     if (fInfection2 != null) {
                         fInfection2.addChild(step);
                     }
-                    stepPivot = step.pivot;
+                    var stepPivot: SpritePivot = step.pivot;
                     stepPivot.centerFactorX = 0.0;
                     stepPivot.centerFactorY = 0.0;
                     stepPivot.usingFactor = true;
                     stepPivot.isUndefined = false;
-                    var zzSmooth0: Null<Bool> = null;
                     if (zzSmooth0 != null) {
                         step.smooth = zzSmooth0;
                     }
-                    stepColor = step.color;
-                    var55 = 1.0;
+                    var stepColor: h3d.Vector = step.color;
+                    var var55: Null<Float> = 1.0;
                     if (var55 == null) {
                         var55 = 1.0;
                     }
-                    var217 = Std.int(cast(var55, Float) * 255.0) << 24 | (i < fullStep ? 16744448 : 3487029);
+                    var var217: Int = Std.int(cast(var55, Float) * 255.0) << 24 | (i < fullStep ? 16744448 : 3487029);
                     stepColor.x = (var217 >> 16 & 255) / 255.0;
                     stepColor.y = (var217 >> 8 & 255) / 255.0;
                     stepColor.z = (var217 & 255) / 255.0;
@@ -789,7 +771,44 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                 }
             }
         }
-        this.fInfection.onBeforeReflow = () -> __anon_37739(__ClosureCtx_24504.Ctx(infectionValue, max, tierCount, isAlwaysShown, steps, beActiveStep, beBackground, activeStepRatio, this));
+        this.fInfection.onBeforeReflow = function(): Void {
+            var var31: Float;
+            var w: Float;
+            var h: Int;
+            var var56: Int;
+            var var18: Int;
+            var s: HSprite;
+            var var66: HSpriteBE;
+            var var70: Int;
+            var var81: HSpriteBE;
+            var var85: Int;
+            var var91: Float;
+            var var99: Float;
+            var var106: h2d.Flow;
+            var var108: Null<Int>;
+            if (infectionValue > 0.0 || isAlwaysShown) {
+                    var31 = this.oldState.outerWid;
+                    w = (Std.int((this.curState.outerWid - var31) * this.stateFade + var31) - 2 * Std.int(3.0 * this.get_pixelScale())) / tierCount - Std.int(this.get_pixelScale());
+                    h = Std.int(this.get_pixelScale() * 3.0);
+                    for (s in steps) {
+                        s.posChanged = true;
+                        s.scaleX = w;
+                        s.posChanged = true;
+                        s.scaleY = h;
+                    }
+                    if (infectionValue != max) {
+                        beBackground.scaleX = w / beBackground.frameData.wid;
+                        beBackground.scaleY = h / beBackground.frameData.hei;
+                        beActiveStep.scaleX = w * activeStepRatio / beActiveStep.frameData.wid;
+                        beActiveStep.scaleY = h / beActiveStep.frameData.hei;
+                    }
+                    var91 = this.oldState.outerWid;
+                    var99 = (this.curState.outerWid - var91) * this.stateFade + var91;
+                    this.fInfection.set_minWidth(this.fInfection.set_maxWidth(Std.int(var99)));
+                    this.fInfection.set_minHeight(isAlwaysShown ? h : null);
+                    this.fInfection.set_horizontalSpacing(Std.int(this.get_pixelScale()));
+                }
+        };
         this.fInfection.reflow();
         this.updateSize();
     }

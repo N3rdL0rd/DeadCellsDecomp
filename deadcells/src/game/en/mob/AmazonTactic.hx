@@ -372,13 +372,11 @@ class AmazonTactic extends en.mob.AmazonBase {
     public override function initSkills(): Void {
         super.initSkills();
         super.setAffectS(64, 99999.0);
-        var var8: LevelMap = (this._level == null ? null : this._level.map);
-        for (r in var8.rooms) {
-            if (r.tplName != "LH_AmazonTacticBossRoom" && r.tplName != "LH_AmazonBrutalBossRoom") {
-                for (m in (cast r.markers : Array<Marker>)) {
-                    if (m.kind == "SpawnSpot") {
-                        this.spawnSpots.push(new tool.CPoint(r.x + m.cx, r.y + m.cy));
-                    }
+        for (r in (this._level==null?null:this._level.map).rooms) {
+            if(r.tplName=="LH_AmazonTacticBossRoom" || r.tplName=="LH_AmazonBrutalBossRoom") continue;
+            for (m in (cast r.markers : Array<Marker>)) {
+                if (m.kind == "SpawnSpot") {
+                    this.spawnSpots.push(new tool.CPoint(r.x + m.cx, r.y + m.cy));
                 }
             }
         }
@@ -389,1349 +387,872 @@ class AmazonTactic extends en.mob.AmazonBase {
         atk.ignoreInterrupt = true;
         atk.addSurroundingCircle(inf.radius);
         atk.dynOnChargeStart = () -> {
-        var teleportTo2: tool.CPoint;
-        var chaseFleeSpotX: Int;
-        var chaseFleeSpotY: Int;
-        var manager2: en.AmazonManager;
-        var currentHeroRoomRType: String;
-        var pickAcrossRoomAirShoot: Bool;
-        var activeAmazonLength: Int;
-        var var24: hl.Bytes;
-        var heroCx: Int;
-        var checkX: Array<Int>;
-        var var133: hl.Bytes;
-        var heroCy: Int;
-        var checkY: Array<Int>;
-        var ceilY: Int;
-        var foundOneWay: Bool;
-        var foundCeiling: Bool;
-        var pickSecureSpot: (Void -> Void);
-        var var33: LevelMap;
-        var var156: Int;
-        var var34: LevelMap;
-        var groundCheckRoom: Room;
-        var var179: LevelMap;
-        var var189: Int;
-        var var225: LevelMap;
-        var var235: Int;
-        var var292: Int;
-        var var308: Bool;
-        var var316: Int;
-        var var42: Bool;
-        var var332: Bool;
-        var var343: LevelMap;
-        var var353: Int;
-        var var388: Bool;
-        var var39: LevelMap;
-        var var400: Int;
-        var var458: Int;
-        var var483: Int;
-        var var499: Bool;
-        var var500: Bool;
-        var i: Int;
-        var var515: Int;
-        var var519: LevelMap;
-        var checkRoom: Room;
-        var var538: LevelMap;
-        var wid4: Int;
-        var var593: Bool;
-        var var596: LevelMap;
-        var wid5: Int;
-        var var686: Int;
-        var wid6: Int;
-        var var721: Bool;
-        var var729: Int;
-        var wid7: Int;
-        var var764: Bool;
-        var foundCorrectSpot: Bool;
-        var baseCheckX: Int;
-        var j: Int;
-        var var48: Int;
-        var var45: LevelMap;
-        var wid8: Int;
-        var var833: Bool;
-        var var50: LevelMap;
-        var wid9: Int;
-        var var918: Bool;
-        var wid10: Int;
-        var var978: Int;
-        var wid2: Int;
-        var var1012: Bool;
-        var var1020: Int;
-        var wid3: Int;
-        var var51: Bool;
-        var var1054: Bool;
-        var var1069: Int;
-        var var1073: LevelMap;
-        var wid11: Int;
-        var var1128: Bool;
-        var var1131: LevelMap;
-        var wid12: Int;
-        var var1214: Bool;
-        var wid13: Int;
-        var var1274: Int;
-        var wid14: Int;
-        var var1309: Bool;
-        var var1317: Int;
-        var wid15: Int;
-        var var1352: Bool;
-        var var1354: Bool;
-        var var1366: LevelMap;
-        var minDistFromCeil: Int;
-        var maxDistFromCeil: Int;
-        var var1400: Int;
-        var teleportTo3: tool.CPoint;
-        var var1403: Int;
-        var var1407: LevelMap;
-        var var1420: Int;
-        var teleportTo4: tool.CPoint;
-        var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
-        var cd3: tool.Cooldown;
-        var cd4: tool.Cooldown;
-        var var1451: Float;
-        var get4: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var pickLeft: Bool;
-        var teleportTo5: tool.CPoint;
-        var currentHeroRoomX: Int;
-        var acrossBossRoomAirShootStartSpotCx: Int;
-        var teleportTo6: tool.CPoint;
-        var currentHeroRoomY: Int;
-        var acrossBossRoomAirShootStartSpotCy: Int;
-        var cd5: tool.Cooldown;
-        var cd6: tool.Cooldown;
-        var var1546: en.AmazonManager;
-        var var1551: String;
-        var newPos: { var x: Int; var y: Int; };
-        var cdInst2: tool.Cooldown.CdInst;
-        var var1633: LevelMap;
-        var var1638: LevelMap;
-        var cx2: Int;
-        var var1646: Int;
-        var yr2: Float;
-        var var1667: LevelMap;
-        var cx3: Int;
-        var cy2: Int;
-        var dy2: Float;
-        var var1688: LevelMap;
-        var var1692: Int;
-        var var1694: Int;
-        var var1711: Bool;
-        var var2: Bool = this.cd.fastCheck.exists(-1746927616);
-        if (!var2) {
-            this.tpResistance(true);
-            this.hasGravity = true;
-            this.baseWeight = 1.0;
-            this.frict = 0.3;
-            this.collisionMode = CollisionMode.Normal;
-            if (this.teleportTo == null) {
-                this.teleportTo = new tool.CPoint(0, 0);
-            }
-            var2 = this.fledChase;
-            if (var2) {
-                this.startHolding = false;
-                teleportTo2 = this.teleportTo;
-                chaseFleeSpotX = this.manager.getChaseFleeSpotX(1);
-                chaseFleeSpotY = this.manager.getChaseFleeSpotY(1);
-                teleportTo2.cx = chaseFleeSpotX;
-                teleportTo2.cy = chaseFleeSpotY;
-            } else {
-                var2 = this.tpAwayFromHeroBool;
-                if (var2) {
+            var var225: LevelMap;
+            var var343: LevelMap;
+            var cd2: tool.Cooldown;
+            var get2: tool.Cooldown.CdInst;
+            var cd3: tool.Cooldown;
+            var cdInst: tool.Cooldown.CdInst;
+            var newPos: { var x: Int; var y: Int; };
+            var cdInst2: tool.Cooldown.CdInst;
+            if(!this.cd.fastCheck.exists(-1746927616)){
+                this.tpResistance(true);
+                this.hasGravity = true;
+                this.baseWeight = 1.0;
+                this.frict = 0.3;
+                this.collisionMode = CollisionMode.Normal;
+                if (this.teleportTo == null) {
+                    this.teleportTo = new tool.CPoint(0, 0);
+                }
+                if(this.fledChase){
                     this.startHolding = false;
-                    this.pickASpotToTP(this.endBossFightBool);
-                    this.endBossFightBool = false;
-                    this.acrossBossRoomAirShootForced = false;
+                    var teleportTo2: tool.CPoint = this.teleportTo;
+                    var chaseFleeSpotX: Int = this.manager.getChaseFleeSpotX(1);
+                    var chaseFleeSpotY: Int = this.manager.getChaseFleeSpotY(1);
+                    teleportTo2.cx = chaseFleeSpotX;
+                    teleportTo2.cy = chaseFleeSpotY;
                 } else {
-                    if (this.inBossRoom()) {
-                        manager2 = this.manager;
-                        if (manager2.currentHeroRoom != null) {
-                            currentHeroRoomRType = this.manager.currentHeroRoom.rType;
-                            if (currentHeroRoomRType == "Boss") {
-                                if (!this.cd.fastCheck.exists(1042284544)) {
-                                    pickAcrossRoomAirShoot = false;
-                                    activeAmazonLength = this.manager.activeAmazon.length;
-                                    if (activeAmazonLength > 1) {
-                                        pickAcrossRoomAirShoot = Math.random() <= this.acrossBossRoomAirShootChance;
+                    if(this.tpAwayFromHeroBool){
+                        this.startHolding = false;
+                        this.pickASpotToTP(this.endBossFightBool);
+                        this.endBossFightBool = false;
+                        this.acrossBossRoomAirShootForced = false;
+                    } else {
+                        var var1546: en.AmazonManager;
+                        var var1551: String;
+                        if(this.inBossRoom() && this.manager.currentHeroRoom!=null && this.manager.currentHeroRoom.rType=="Boss" && !this.cd.fastCheck.exists(1042284544)){
+                            var pickAcrossRoomAirShoot: Bool = false;
+                            var activeAmazonLength: Int = this.manager.activeAmazon.length;
+                            if (activeAmazonLength > 1) {
+                                pickAcrossRoomAirShoot = Math.random() <= this.acrossBossRoomAirShootChance;
+                            }
+                            if (!pickAcrossRoomAirShoot) {
+                                this.dx = 0.0;
+                                this.dy = 0.0;
+                                var checkX:Int=this._level.game.hero.cx;var checkY:Int=this._level.game.hero.cy;
+                                var ceilY: Int = checkY;
+                                var foundOneWay: Bool = false;
+                                var foundCeiling: Bool = false;
+                                var pickSecureSpot = () -> {
+                                    var safeMarker: Marker = this.currentBossRoom.getMarker("CustomSpot", "tacticSecureTp");
+                                    checkX=this.currentBossRoom.x+safeMarker.cx;checkY=this.currentBossRoom.y+safeMarker.cy;
+                                    return;
+                                };
+                                var groundCheckRoom:Room=(this._level==null?null:this._level.map).getRoomAt(checkX,(this._level==null?null:this._level.map).getGroundY(checkX,checkY));
+                                if(groundCheckRoom==null||groundCheckRoom.rType!="Boss")pickSecureSpot();else {
+                                    var var179: LevelMap;
+                                    if (this._level == null) {
+                                        var179 = null;
+                                    } else {
+                                        var179 = this._level.map;
                                     }
-                                    if (!pickAcrossRoomAirShoot) {
-                                        this.dx = 0.0;
-                                        this.dy = 0.0;
-                                        var24 = new hl.Bytes(4);
-                                        heroCx = this._level.game.hero.cx;
-                                        var24.setI32(0 << 2, heroCx);
-                                        checkX = cast hl.types.ArrayBase.allocI32(var24, 1);
-                                        var133 = new hl.Bytes(4);
-                                        heroCy = this._level.game.hero.cy;
-                                        var133.setI32(0 << 2, heroCy);
-                                        checkY = cast hl.types.ArrayBase.allocI32(var133, 1);
-                                        ceilY = checkY[0];
-                                        foundOneWay = false;
-                                        foundCeiling = false;
-                                        pickSecureSpot = () -> {
-        var safeMarker: Marker = this.currentBossRoom.getMarker("CustomSpot", "tacticSecureTp");
-        var var8: Array<Int> = checkX;
-        var8[0] = this.currentBossRoom.x + safeMarker.cx;
-        var var19: Array<Int> = checkY;
-        var19[0] = this.currentBossRoom.y + safeMarker.cy;
-        return;
-        };
+                                    var var189: Int = checkX - 1;
+                                    var var332:Bool;var blockedLeft:Bool;
+                                    if(var189>=0&&var189<var179.wid&&checkY>=0&&checkY<var179.hei)blockedLeft=var179.collisions[var189+checkY*var179.wid]&1!=0;else blockedLeft=true;if(blockedLeft){
                                         if (this._level == null) {
-                                            var33 = null;
+                                            var225 = null;
                                         } else {
-                                            var33 = this._level.map;
+                                            var225 = this._level.map;
                                         }
-                                        var156 = checkX[0];
-                                        if (this._level == null) {
-                                            var34 = null;
-                                        } else {
-                                            var34 = this._level.map;
-                                        }
-                                        groundCheckRoom = var33.getRoomAt(var156, var34.getGroundY(checkX[0], checkY[0]));
-                                        if (groundCheckRoom != null && groundCheckRoom.rType == "Boss") {
-                                            if (this._level == null) {
-                                                var179 = null;
-                                            } else {
-                                                var179 = this._level.map;
-                                            }
-                                            var189 = checkX[0] - 1;
-                                            if (var189 < 0 || var189 >= var179.wid || checkY[0] < 0 || checkY[0] >= var179.hei || var179.collisions[var189 + checkY[0] * var179.wid] & 1 != 0) {
-                                                if (this._level == null) {
-                                                    var225 = null;
-                                                } else {
-                                                    var225 = this._level.map;
-                                                }
-                                                var235 = checkX[0] - 1;
-                                                if (var235 >= 0 && var235 < var225.wid && checkY[0] >= 0 && checkY[0] < var225.hei) {
-                                                    if (var235 >= 0 && var235 < var225.wid && checkY[0] >= 0 && checkY[0] < var225.hei) {
-                                                        if (var225.collisions[var235 + checkY[0] * var225.wid] & 8 != 0) {
-                                                            var292 = checkY[0] + 1;
-                                                            if (var235 >= 0 && var235 < var225.wid && var292 >= 0 && var292 < var225.hei) {
-                                                                var308 = var225.collisions[var235 + var292 * var225.wid] & 1 != 0;
-                                                            } else {
-                                                                var308 = true;
-                                                            }
-                                                            if (var308) {
-                                                                var316 = checkY[0] - 1;
-                                                                var42 = var235 >= 0 && var235 < var225.wid && var316 >= 0 && var316 < var225.hei && var225.collisions[var235 + var316 * var225.wid] & 512 != 0;
-                                                            } else {
-                                                                var42 = true;
-                                                            }
-                                                        } else {
-                                                            var42 = false;
-                                                        }
+                                        var var235: Int = checkX - 1;
+                                        var var42:Bool;                                            if (var235 >= 0 && var235 < var225.wid && checkY >= 0 && checkY < var225.hei) {
+                                            if (var235 >= 0 && var235 < var225.wid && checkY >= 0 && checkY < var225.hei) {
+                                                if (var225.collisions[var235 + checkY * var225.wid] & 8 != 0) {
+                                                    var var292: Int = checkY + 1;
+                                                    if(var225.hasColl(var235,var292)){
+                                                        var var316: Int = checkY - 1;
+                                                        var42 = var235 >= 0 && var235 < var225.wid && var316 >= 0 && var316 < var225.hei && var225.collisions[var235 + var316 * var225.wid] & 512 != 0;
                                                     } else {
-                                                        var42 = false;
+                                                        var42 = true;
                                                     }
                                                 } else {
                                                     var42 = false;
                                                 }
-                                                var332 = !var42;
                                             } else {
-                                                var332 = false;
+                                                var42 = false;
                                             }
-                                            if (var332) {
-                                                checkX[0]++;
+                                        } else {
+                                            var42 = false;
+                                        }
+                                        var332 = !var42;
+                                    } else {
+                                        var332 = false;
+                                    }
+                                    if (var332) {
+                                        checkX++;
+                                    } else {
+                                        if (this._level == null) {
+                                            var343 = null;
+                                        } else {
+                                            var343 = this._level.map;
+                                        }
+                                        var var353: Int = checkX + 1;
+                                        var var388: Bool;
+                                        if (var353 >= 0 && var353 < var343.wid && checkY >= 0 && checkY < var343.hei) {
+                                            var388 = var343.collisions[var353 + checkY * var343.wid] & 1 != 0;
+                                        } else {
+                                            var388 = true;
+                                        }
+                                        var var500: Bool;
+                                        if (var388) {
+                                            var var39: LevelMap;
+                                            if (this._level == null) {
+                                                var39 = null;
                                             } else {
-                                                if (this._level == null) {
-                                                    var343 = null;
-                                                } else {
-                                                    var343 = this._level.map;
-                                                }
-                                                var353 = checkX[0] + 1;
-                                                if (var353 >= 0 && var353 < var343.wid && checkY[0] >= 0 && checkY[0] < var343.hei) {
-                                                    var388 = var343.collisions[var353 + checkY[0] * var343.wid] & 1 != 0;
-                                                } else {
-                                                    var388 = true;
-                                                }
-                                                if (var388) {
-                                                    if (this._level == null) {
-                                                        var39 = null;
-                                                    } else {
-                                                        var39 = this._level.map;
-                                                    }
-                                                    var400 = checkX[0] + 1;
-                                                    if (var400 >= 0 && var400 < var39.wid && checkY[0] >= 0 && checkY[0] < var39.hei) {
-                                                        if (var400 >= 0 && var400 < var39.wid && checkY[0] >= 0 && checkY[0] < var39.hei) {
-                                                            if (var39.collisions[var400 + checkY[0] * var39.wid] & 8 != 0) {
-                                                                var458 = checkY[0] + 1;
-                                                                if (var39.hasColl(var400, var458)) {
-                                                                    var483 = checkY[0] - 1;
-                                                                    var499 = var400 >= 0 && var400 < var39.wid && var483 >= 0 && var483 < var39.hei && var39.collisions[var400 + var483 * var39.wid] & 512 != 0;
-                                                                } else {
-                                                                    var499 = true;
-                                                                }
-                                                            } else {
-                                                                var499 = false;
-                                                            }
+                                                var39 = this._level.map;
+                                            }
+                                            var var400: Int = checkX + 1;
+                                            var var499: Bool;
+                                            if (var400 >= 0 && var400 < var39.wid && checkY >= 0 && checkY < var39.hei) {
+                                                if (var400 >= 0 && var400 < var39.wid && checkY >= 0 && checkY < var39.hei) {
+                                                    if (var39.collisions[var400 + checkY * var39.wid] & 8 != 0) {
+                                                        var var458: Int = checkY + 1;
+                                                        if (var39.hasColl(var400, var458)) {
+                                                            var var483: Int = checkY - 1;
+                                                            var499 = var400 >= 0 && var400 < var39.wid && var483 >= 0 && var483 < var39.hei && var39.collisions[var400 + var483 * var39.wid] & 512 != 0;
                                                         } else {
-                                                            var499 = false;
+                                                            var499 = true;
                                                         }
                                                     } else {
                                                         var499 = false;
                                                     }
-                                                    var500 = !var499;
                                                 } else {
-                                                    var500 = false;
+                                                    var499 = false;
                                                 }
-                                                if (var500) {
-                                                    checkX[0]--;
-                                                }
+                                            } else {
+                                                var499 = false;
                                             }
-                                            i = 0;
-                                            while (i < 30) {
-                                                i++;
-                                                var515 = checkY[0];
-                                                checkY[0]--;
+                                            var500 = !var499;
+                                        } else {
+                                            var500 = false;
+                                        }
+                                        if (var500) {
+                                            checkX--;
+                                        }
+                                    }
+                                    var i = 0;
+                                    while (i < 30) {
+                                        i++;
+                                        checkY--;
+                                        var var519: LevelMap;
+                                        if (this._level == null) {
+                                            var519 = null;
+                                        } else {
+                                            var519 = this._level.map;
+                                        }
+                                        var checkRoom: Room = var519.getRoomAt(checkX, checkY);
+                                        if(checkRoom==null||checkRoom.rType!="Boss"){pickSecureSpot();break;}else {
+                                            var var538: LevelMap;
+                                            if (this._level == null) {
+                                                var538 = null;
+                                            } else {
+                                                var538 = this._level.map;
+                                            }
+                                            var var593: Bool;
+                                            if (checkX >= 0 && checkX < var538.wid && checkY >= 0 && checkY < var538.hei) {
+                                                var593 = var538.collisions[checkX + checkY * var538.wid] & 1 != 0;
+                                            } else {
+                                                var593 = true;
+                                            }
+                                            if (var593) {
+                                                var var596: LevelMap;
                                                 if (this._level == null) {
-                                                    var519 = null;
+                                                    var596 = null;
                                                 } else {
-                                                    var519 = this._level.map;
+                                                    var596 = this._level.map;
                                                 }
-                                                checkRoom = var519.getRoomAt(checkX[0], checkY[0]);
-                                                if (checkRoom != null && checkRoom.rType == "Boss") {
-                                                    if (this._level == null) {
-                                                        var538 = null;
-                                                    } else {
-                                                        var538 = this._level.map;
-                                                    }
-                                                    if (checkX[0] >= 0 && checkX[0] < var538.wid && checkY[0] >= 0 && checkY[0] < var538.hei) {
-                                                        wid4 = var538.wid;
-                                                        var593 = var538.collisions[checkX[0] + checkY[0] * var538.wid] & 1 != 0;
-                                                    } else {
-                                                        var593 = true;
-                                                    }
-                                                    if (var593) {
-                                                        if (this._level == null) {
-                                                            var596 = null;
-                                                        } else {
-                                                            var596 = this._level.map;
-                                                        }
-                                                        if (checkX[0] >= 0 && checkX[0] < var596.wid && checkY[0] >= 0 && checkY[0] < var596.hei) {
-                                                            if (checkX[0] >= 0 && checkX[0] < var596.wid && checkY[0] >= 0 && checkY[0] < var596.hei) {
-                                                                wid5 = var596.wid;
-                                                                if (var596.collisions[checkX[0] + checkY[0] * var596.wid] & 8 != 0) {
-                                                                    var686 = checkY[0] + 1;
-                                                                    if (checkX[0] >= 0 && checkX[0] < var596.wid && var686 >= 0 && var686 < var596.hei) {
-                                                                        wid6 = var596.wid;
-                                                                        var721 = var596.collisions[checkX[0] + var686 * var596.wid] & 1 != 0;
-                                                                    } else {
-                                                                        var721 = true;
-                                                                    }
-                                                                    if (var721) {
-                                                                        var729 = checkY[0] - 1;
-                                                                        if (checkX[0] >= 0 && checkX[0] < var596.wid && var729 >= 0 && var729 < var596.hei) {
-                                                                            wid7 = var596.wid;
-                                                                            var764 = var596.collisions[checkX[0] + var729 * var596.wid] & 512 != 0;
-                                                                        } else {
-                                                                            var764 = false;
-                                                                        }
-                                                                    } else {
-                                                                        var764 = true;
-                                                                    }
-                                                                } else {
-                                                                    var764 = false;
-                                                                }
+                                                var var764: Bool;
+                                                if (checkX >= 0 && checkX < var596.wid && checkY >= 0 && checkY < var596.hei) {
+                                                    if (checkX >= 0 && checkX < var596.wid && checkY >= 0 && checkY < var596.hei) {
+                                                        if (var596.collisions[checkX + checkY * var596.wid] & 8 != 0) {
+                                                            var var686: Int = checkY + 1;
+                                                            if(var596.hasColl(checkX,var686)){
+                                                                var var729: Int = checkY - 1;
+                                                                var764 = checkX >= 0 && checkX < var596.wid && var729 >= 0 && var729 < var596.hei && var596.collisions[checkX + var729 * var596.wid] & 512 != 0;
                                                             } else {
-                                                                var764 = false;
+                                                                var764 = true;
                                                             }
                                                         } else {
                                                             var764 = false;
                                                         }
-                                                        if (var764) {
-                                                            foundCorrectSpot = false;
-                                                            baseCheckX = checkX[0];
-                                                            j = 0;
-                                                            while (j < 30) {
-                                                                j++;
-                                                                var48 = checkX[0];
-                                                                checkX[0]--;
-                                                                if (this._level == null) {
-                                                                    var45 = null;
-                                                                } else {
-                                                                    var45 = this._level.map;
-                                                                }
-                                                                if (checkX[0] >= 0 && checkX[0] < var45.wid && checkY[0] >= 0 && checkY[0] < var45.hei) {
-                                                                    wid8 = var45.wid;
-                                                                    var833 = var45.collisions[checkX[0] + checkY[0] * var45.wid] & 1 != 0;
-                                                                } else {
-                                                                    var833 = true;
-                                                                }
-                                                                if (var833) {
-                                                                    if (this._level == null) {
-                                                                        var50 = null;
-                                                                    } else {
-                                                                        var50 = this._level.map;
-                                                                    }
-                                                                    if (checkX[0] >= 0 && checkX[0] < var50.wid && checkY[0] >= 0 && checkY[0] < var50.hei) {
-                                                                        if (checkX[0] >= 0 && checkX[0] < var50.wid && checkY[0] >= 0 && checkY[0] < var50.hei) {
-                                                                            wid9 = var50.wid;
-                                                                            var918 = var50.collisions[checkX[0] + checkY[0] * var50.wid] & 225 == 1;
-                                                                        } else {
-                                                                            var918 = true;
-                                                                        }
-                                                                        if (var918) {
-                                                                            if (checkX[0] >= 0 && checkX[0] < var50.wid && checkY[0] >= 0 && checkY[0] < var50.hei) {
-                                                                                wid10 = var50.wid;
-                                                                                if (var50.collisions[checkX[0] + checkY[0] * var50.wid] & 8 != 0) {
-                                                                                    var978 = checkY[0] + 1;
-                                                                                    if (checkX[0] >= 0 && checkX[0] < var50.wid && var978 >= 0 && var978 < var50.hei) {
-                                                                                        wid2 = var50.wid;
-                                                                                        var1012 = var50.collisions[checkX[0] + var978 * var50.wid] & 1 != 0;
-                                                                                    } else {
-                                                                                        var1012 = true;
-                                                                                    }
-                                                                                    if (var1012) {
-                                                                                        var1020 = checkY[0] - 1;
-                                                                                        if (checkX[0] >= 0 && checkX[0] < var50.wid && var1020 >= 0 && var1020 < var50.hei) {
-                                                                                            wid3 = var50.wid;
-                                                                                            var51 = var50.collisions[checkX[0] + var1020 * var50.wid] & 512 != 0;
-                                                                                        } else {
-                                                                                            var51 = false;
-                                                                                        }
-                                                                                    } else {
-                                                                                        var51 = true;
-                                                                                    }
-                                                                                } else {
-                                                                                    var51 = false;
-                                                                                }
-                                                                            } else {
-                                                                                var51 = false;
-                                                                            }
-                                                                            var1054 = !var51;
-                                                                        } else {
-                                                                            var1054 = false;
-                                                                        }
-                                                                    } else {
-                                                                        var1054 = false;
-                                                                    }
-                                                                    if (var1054) {
-                                                                        break;
-                                                                    }
-                                                                } else {
-                                                                    foundCorrectSpot = true;
-                                                                    break;
-                                                                }
+                                                    } else {
+                                                        var764 = false;
+                                                    }
+                                                } else {
+                                                    var764 = false;
+                                                }
+                                                if (var764) {
+                                                    var foundCorrectSpot: Bool = false;
+                                                    var baseCheckX: Int = checkX;
+                                                    var j: Int = 0;
+                                                    while (j < 30) {
+                                                        j++;
+                                                        checkX--;
+                                                        var var45: LevelMap;
+                                                        if (this._level == null) {
+                                                            var45 = null;
+                                                        } else {
+                                                            var45 = this._level.map;
+                                                        }
+                                                        var var833: Bool;
+                                                        if (checkX >= 0 && checkX < var45.wid && checkY >= 0 && checkY < var45.hei) {
+                                                            var833 = var45.collisions[checkX + checkY * var45.wid] & 1 != 0;
+                                                        } else {
+                                                            var833 = true;
+                                                        }
+                                                        if (var833) {
+                                                            var var50: LevelMap;
+                                                            if (this._level == null) {
+                                                                var50 = null;
+                                                            } else {
+                                                                var50 = this._level.map;
                                                             }
-                                                            if (!foundCorrectSpot) {
-                                                                checkX[0] = baseCheckX;
-                                                                j = 0;
-                                                                while (j < 30) {
-                                                                    j++;
-                                                                    var1069 = checkX[0];
-                                                                    checkX[0]++;
-                                                                    if (this._level == null) {
-                                                                        var1073 = null;
-                                                                    } else {
-                                                                        var1073 = this._level.map;
-                                                                    }
-                                                                    if (checkX[0] >= 0 && checkX[0] < var1073.wid && checkY[0] >= 0 && checkY[0] < var1073.hei) {
-                                                                        wid11 = var1073.wid;
-                                                                        var1128 = var1073.collisions[checkX[0] + checkY[0] * var1073.wid] & 1 != 0;
-                                                                    } else {
-                                                                        var1128 = true;
-                                                                    }
-                                                                    if (!var1128) {
-                                                                        break;
-                                                                    }
-                                                                    if (this._level == null) {
-                                                                        var1131 = null;
-                                                                    } else {
-                                                                        var1131 = this._level.map;
-                                                                    }
-                                                                    if (checkX[0] >= 0 && checkX[0] < var1131.wid && checkY[0] >= 0 && checkY[0] < var1131.hei) {
-                                                                        if (checkX[0] >= 0 && checkX[0] < var1131.wid && checkY[0] >= 0 && checkY[0] < var1131.hei) {
-                                                                            wid12 = var1131.wid;
-                                                                            var1214 = var1131.collisions[checkX[0] + checkY[0] * var1131.wid] & 225 == 1;
-                                                                        } else {
-                                                                            var1214 = true;
-                                                                        }
-                                                                        if (var1214) {
-                                                                            if (checkX[0] >= 0 && checkX[0] < var1131.wid && checkY[0] >= 0 && checkY[0] < var1131.hei) {
-                                                                                wid13 = var1131.wid;
-                                                                                if (var1131.collisions[checkX[0] + checkY[0] * var1131.wid] & 8 != 0) {
-                                                                                    var1274 = checkY[0] + 1;
-                                                                                    if (checkX[0] >= 0 && checkX[0] < var1131.wid && var1274 >= 0 && var1274 < var1131.hei) {
-                                                                                        wid14 = var1131.wid;
-                                                                                        var1309 = var1131.collisions[checkX[0] + var1274 * var1131.wid] & 1 != 0;
-                                                                                    } else {
-                                                                                        var1309 = true;
-                                                                                    }
-                                                                                    if (var1309) {
-                                                                                        var1317 = checkY[0] - 1;
-                                                                                        if (checkX[0] >= 0 && checkX[0] < var1131.wid && var1317 >= 0 && var1317 < var1131.hei) {
-                                                                                            wid15 = var1131.wid;
-                                                                                            var1352 = var1131.collisions[checkX[0] + var1317 * var1131.wid] & 512 != 0;
-                                                                                        } else {
-                                                                                            var1352 = false;
-                                                                                        }
-                                                                                    } else {
-                                                                                        var1352 = true;
-                                                                                    }
-                                                                                } else {
-                                                                                    var1352 = false;
-                                                                                }
+                                                            var var1054: Bool;
+                                                            if (checkX >= 0 && checkX < var50.wid && checkY >= 0 && checkY < var50.hei) {
+                                                                if(var50.hasCollEq(checkX,checkY,225,1)){
+                                                                    var var51: Bool;
+                                                                    if (checkX >= 0 && checkX < var50.wid && checkY >= 0 && checkY < var50.hei) {
+                                                                        if (var50.collisions[checkX + checkY * var50.wid] & 8 != 0) {
+                                                                            var var978: Int = checkY + 1;
+                                                                            if(var50.hasColl(checkX,var978)){
+                                                                                var var1020: Int = checkY - 1;
+                                                                                var51 = checkX >= 0 && checkX < var50.wid && var1020 >= 0 && var1020 < var50.hei && var50.collisions[checkX + var1020 * var50.wid] & 512 != 0;
                                                                             } else {
-                                                                                var1352 = false;
+                                                                                var51 = true;
                                                                             }
-                                                                            var1354 = !var1352;
                                                                         } else {
-                                                                            var1354 = false;
+                                                                            var51 = false;
                                                                         }
                                                                     } else {
-                                                                        var1354 = false;
+                                                                        var51 = false;
                                                                     }
-                                                                    if (var1354) {
-                                                                        break;
-                                                                    }
+                                                                    var1054 = !var51;
+                                                                } else {
+                                                                    var1054 = false;
                                                                 }
+                                                            } else {
+                                                                var1054 = false;
+                                                            }
+                                                            if (var1054) {
+                                                                break;
                                                             }
                                                         } else {
-                                                            foundCeiling = true;
+                                                            foundCorrectSpot = true;
+                                                            break;
                                                         }
-                                                        break;
                                                     }
-                                                } else {
-                                                    pickSecureSpot();
-                                                    break;
-                                                }
-                                            }
-                                        } else {
-                                            pickSecureSpot();
-                                        }
-                                        if (foundCeiling) {
-                                            ceilY = checkY[0];
-                                        } else {
-                                            if (this._level == null) {
-                                                var1366 = null;
-                                            } else {
-                                                var1366 = this._level.map;
-                                            }
-                                            ceilY = var1366.getCeilY(checkX[0], checkY[0], true, null);
-                                        }
-                                        minDistFromCeil = 3;
-                                        maxDistFromCeil = 7;
-                                        this.teleportTo.cx = checkX[0];
-                                        var1400 = Std.int(this._level.game.hero.get_headY() * 0.041666666666666664) - 1 - ceilY;
-                                        teleportTo3 = this.teleportTo;
-                                        if (var1400 < minDistFromCeil) {
-                                            var1403 = minDistFromCeil;
-                                        } else {
-                                            if (maxDistFromCeil < var1400) {
-                                                var1403 = maxDistFromCeil;
-                                            } else {
-                                                var1403 = var1400;
-                                            }
-                                        }
-                                        teleportTo3.cy = ceilY + var1403;
-                                        if (this._level == null) {
-                                            var1407 = null;
-                                        } else {
-                                            var1407 = this._level.map;
-                                        }
-                                        var1420 = var1407.getGroundY(this.teleportTo.cx, this.teleportTo.cy) - this.teleportTo.cy;
-                                        if (var1420 <= 1) {
-                                            teleportTo4 = this.teleportTo;
-                                            teleportTo4.cy--;
-                                        }
-                                        cd2 = this.cd;
-                                        get2 = cd2.fastCheck.get(-1744830464);
-                                        if (get2 != null) {
-                                            cd2.cdList.remove(get2);
-                                            get2.frames = 0.0;
-                                            cd2.fastCheck.remove(get2.k);
-                                        }
-                                        cd3 = this.cd;
-                                        cd3._unsetK(-1746927616);
-                                        cd4 = this.cd;
-                                        var1451 = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                                        get4 = cd4.fastCheck.get(-1742733312);
-                                        if (get4 == null || !(var1451 < get4.frames) || !false) {
-                                            if (var1451 <= 0.0 && get4 != null) {
-                                                if (get4 != null) {
-                                                    cd4.cdList.remove(get4);
-                                                    get4.frames = 0.0;
-                                                    cd4.fastCheck.remove(get4.k);
-                                                }
-                                            } else {
-                                                if (get4 != null) {
-                                                    get4.frames = var1451;
-                                                } else {
-                                                    cdInst = new tool.Cooldown.CdInst(-1742733312, var1451);
-                                                    cd4.fastCheck.set(-1742733312, cdInst);
-                                                    cd4.cdList.push(cdInst);
-                                                }
-                                            }
-                                        }
-                                        this.hasGravity = false;
-                                        this.gravity = 0.0;
-                                        this.baseWeight = 0.0;
-                                    } else {
-                                        this.dx = 0.0;
-                                        this.dy = 0.0;
-                                        this.acrossBossRoomAirShootForced = true;
-                                        this.acrossBossRoomAirShootForcedFromTp = true;
-                                        pickLeft = Math.random() < 0.5;
-                                        this.acrossBossRoomAirShootStartSpot = this.manager.currentHeroRoom.getMarker("CustomSpot", (pickLeft ? "airShootLeft" : "airShootRight"));
-                                        this.acrossBossRoomAirShootTargetSpot = this.manager.currentHeroRoom.getMarker("CustomSpot", (pickLeft ? "airShootRight" : "airShootLeft"));
-                                        teleportTo5 = this.teleportTo;
-                                        currentHeroRoomX = this.manager.currentHeroRoom.x;
-                                        acrossBossRoomAirShootStartSpotCx = this.acrossBossRoomAirShootStartSpot.cx;
-                                        teleportTo5.cx = currentHeroRoomX + acrossBossRoomAirShootStartSpotCx;
-                                        teleportTo6 = this.teleportTo;
-                                        currentHeroRoomY = this.manager.currentHeroRoom.y;
-                                        acrossBossRoomAirShootStartSpotCy = this.acrossBossRoomAirShootStartSpot.cy;
-                                        teleportTo6.cy = currentHeroRoomY + acrossBossRoomAirShootStartSpotCy;
-                                        cd5 = this.cd;
-                                        cd5._unsetK(-1744830464);
-                                        cd6 = this.cd;
-                                        cd6._unsetK(-1746927616);
-                                    }
+                                                    if(foundCorrectSpot)break;
+                                                    checkX = baseCheckX;
+                                                    var j = 0;
+                                                    while (j < 30) {
+                                                        j++;
+                                                        checkX++;
+                                                        var var1073: LevelMap;
+                                                        if (this._level == null) {
+                                                            var1073 = null;
+                                                        } else {
+                                                            var1073 = this._level.map;
+                                                        }
+                                                        var var1128: Bool;
+                                                        if (checkX >= 0 && checkX < var1073.wid && checkY >= 0 && checkY < var1073.hei) {
+                                                            var1128 = var1073.collisions[checkX + checkY * var1073.wid] & 1 != 0;
+                                                        } else {
+                                                            var1128 = true;
+                                                        }
+                                                        if(var1128){
+                                                            var var1131: LevelMap;
+                                                            if (this._level == null) {
+                                                                var1131 = null;
+                                                            } else {
+                                                                var1131 = this._level.map;
+                                                            }
+                                                            var var1354: Bool;
+                                                            if (checkX >= 0 && checkX < var1131.wid && checkY >= 0 && checkY < var1131.hei) {
+                                                                if(var1131.hasCollEq(checkX,checkY,225,1)){
+                                                                    var var1352: Bool;
+                                                                    if (checkX >= 0 && checkX < var1131.wid && checkY >= 0 && checkY < var1131.hei) {
+                                                                        if (var1131.collisions[checkX + checkY * var1131.wid] & 8 != 0) {
+                                                                            var var1274: Int = checkY + 1;
+                                                                            if(var1131.hasColl(checkX,var1274)){
+                                                                                var var1317: Int = checkY - 1;
+                                                                                var1352 = checkX >= 0 && checkX < var1131.wid && var1317 >= 0 && var1317 < var1131.hei && var1131.collisions[checkX + var1317 * var1131.wid] & 512 != 0;
+                                                                            } else {
+                                                                                var1352 = true;
+                                                                            }
+                                                                        } else {
+                                                                            var1352 = false;
+                                                                        }
+                                                                    } else {
+                                                                        var1352 = false;
+                                                                    }
+                                                                    var1354 = !var1352;
+                                                                } else {
+                                                                    var1354 = false;
+                                                                }
+                                                            } else {
+                                                                var1354 = false;
+                                                            }
+                                                            if (var1354) {
+                                                                break;
+                                                            }
+                                                        }else break;} } else {foundCeiling=true;} break;}}}}
+                                if (foundCeiling) {
+                                    ceilY = checkY;
                                 } else {
-                                    if (!this.tpAwayFromHeroBool) {
-                                        if (!this.inBossRoom()) {
-                                            var1546 = this.manager;
-                                            if (var1546.currentHeroRoom != null) {
-                                                var1551 = this.manager.currentHeroRoom.rType;
-                                                if (var1551 != "Boss") {
-                                                    newPos = this.getSpotPosition();
-                                                    if (newPos == null) {
-                                                        this.teleportCloseToHero();
-                                                    } else {
-                                                        this.teleportTo.cx = newPos.x;
-                                                        this.teleportTo.cy = newPos.y;
-                                                    }
-                                                } else {
-                                                    this.teleportCloseToHero();
-                                                }
-                                            } else {
-                                                this.teleportCloseToHero();
-                                            }
-                                        } else {
-                                            this.teleportCloseToHero();
-                                        }
+                                    var var1366: LevelMap;
+                                    if (this._level == null) {
+                                        var1366 = null;
+                                    } else {
+                                        var1366 = this._level.map;
                                     }
+                                    ceilY = var1366.getCeilY(checkX, checkY, true, null);
                                 }
+                                var minDistFromCeil: Int = 3;
+                                var maxDistFromCeil: Int = 7;
+                                this.teleportTo.cx = checkX;
+                                var var1400: Int = Std.int(this._level.game.hero.get_headY() * 0.041666666666666664) - 1 - ceilY;
+                                this.teleportTo.cy=ceilY+(var1400<minDistFromCeil?minDistFromCeil:maxDistFromCeil<var1400?maxDistFromCeil:var1400);
+                                var var1407: LevelMap;
+                                if (this._level == null) {
+                                    var1407 = null;
+                                } else {
+                                    var1407 = this._level.map;
+                                }
+                                var var1420: Int = var1407.getGroundY(this.teleportTo.cx, this.teleportTo.cy) - this.teleportTo.cy;
+                                if (var1420 <= 1) {
+                                    var teleportTo4: tool.CPoint = this.teleportTo;
+                                    teleportTo4.cy--;
+                                }
+                                cd2 = this.cd;
+                                get2 = cd2.fastCheck.get(-1744830464);
+                                if (get2 != null) {
+                                    cd2.cdList.remove(get2);
+                                    get2.frames = 0.0;
+                                    cd2.fastCheck.remove(get2.k);
+                                }
+                                cd3 = this.cd;
+                                cd3._unsetK(-1746927616);
+                                this.cd._setF(-1742733312,this.cd.baseFps,false);
+                                this.hasGravity = false;
+                                this.gravity = 0.0;
+                                this.baseWeight = 0.0;
                             } else {
-                                if (!this.tpAwayFromHeroBool) {
-                                    if (!this.inBossRoom()) {
-                                        var1546 = this.manager;
-                                        if (var1546.currentHeroRoom != null) {
-                                            var1551 = this.manager.currentHeroRoom.rType;
-                                            if (var1551 != "Boss") {
-                                                newPos = this.getSpotPosition();
-                                                if (newPos == null) {
-                                                    this.teleportCloseToHero();
-                                                } else {
-                                                    this.teleportTo.cx = newPos.x;
-                                                    this.teleportTo.cy = newPos.y;
-                                                }
-                                            } else {
-                                                this.teleportCloseToHero();
-                                            }
-                                        } else {
-                                            this.teleportCloseToHero();
-                                        }
-                                    } else {
-                                        this.teleportCloseToHero();
-                                    }
-                                }
+                                this.dx = 0.0;
+                                this.dy = 0.0;
+                                this.acrossBossRoomAirShootForced = true;
+                                this.acrossBossRoomAirShootForcedFromTp = true;
+                                var pickLeft: Bool = Math.random() < 0.5;
+                                this.acrossBossRoomAirShootStartSpot = this.manager.currentHeroRoom.getMarker("CustomSpot", (pickLeft ? "airShootLeft" : "airShootRight"));
+                                this.acrossBossRoomAirShootTargetSpot = this.manager.currentHeroRoom.getMarker("CustomSpot", (pickLeft ? "airShootRight" : "airShootLeft"));
+                                this.teleportTo.cx=this.manager.currentHeroRoom.x+this.acrossBossRoomAirShootStartSpot.cx;this.teleportTo.cy=this.manager.currentHeroRoom.y+this.acrossBossRoomAirShootStartSpot.cy;
+                                var cd5: tool.Cooldown = this.cd;
+                                cd5._unsetK(-1744830464);
+                                var cd6: tool.Cooldown = this.cd;
+                                cd6._unsetK(-1746927616);
                             }
-                        } else {
-                            if (!this.tpAwayFromHeroBool) {
-                                if (!this.inBossRoom()) {
-                                    var1546 = this.manager;
-                                    if (var1546.currentHeroRoom != null) {
-                                        var1551 = this.manager.currentHeroRoom.rType;
-                                        if (var1551 != "Boss") {
-                                            newPos = this.getSpotPosition();
-                                            if (newPos == null) {
-                                                this.teleportCloseToHero();
-                                            } else {
-                                                this.teleportTo.cx = newPos.x;
-                                                this.teleportTo.cy = newPos.y;
-                                            }
-                                        } else {
-                                            this.teleportCloseToHero();
-                                        }
-                                    } else {
-                                        this.teleportCloseToHero();
-                                    }
-                                } else {
-                                    this.teleportCloseToHero();
-                                }
-                            }
-                        }
-                    } else {
-                        if (!this.tpAwayFromHeroBool) {
-                            if (!this.inBossRoom()) {
-                                var1546 = this.manager;
-                                if (var1546.currentHeroRoom != null) {
-                                    var1551 = this.manager.currentHeroRoom.rType;
-                                    if (var1551 != "Boss") {
-                                        newPos = this.getSpotPosition();
-                                        if (newPos == null) {
-                                            this.teleportCloseToHero();
-                                        } else {
-                                            this.teleportTo.cx = newPos.x;
-                                            this.teleportTo.cy = newPos.y;
-                                        }
-                                    } else {
-                                        this.teleportCloseToHero();
-                                    }
-                                } else {
-                                    this.teleportCloseToHero();
-                                }
-                            } else {
-                                this.teleportCloseToHero();
-                            }
-                        }
+                        } else if (!this.tpAwayFromHeroBool) {    if (!this.inBossRoom() && this.manager.currentHeroRoom!=null && this.manager.currentHeroRoom.rType!="Boss"){newPos=this.getSpotPosition();       if(newPos==null)this.teleportCloseToHero();else{this.teleportTo.cx=newPos.x;this.teleportTo.cy=newPos.y;}    } else this.teleportCloseToHero();}
                     }
                 }
-            }
-        } else {
-            var cd7: tool.Cooldown = this.cd;
-            cd7._unsetK(1044381696);
-        }
-        if (this.inBossRoom()) {
-            this.addAfterImage((this.teleportTo.cx + 4 * this.dir * -1) * 24, (this.teleportTo.cy - 4) * 24, this.dir);
-        }
-        this.forcedTp = false;
-        var cd8: tool.Cooldown = this.cd;
-        var var22: Float = this.cd.baseFps * 1000.0;
-        var22 = Math.ffloor(var22);
-        var22 /= 1000.0;
-        var get8: tool.Cooldown.CdInst = cd8.fastCheck.get(1061158912);
-        if (get8 == null || !(var22 < get8.frames) || !false) {
-            if (var22 <= 0.0 && get8 != null) {
-                if (get8 != null) {
-                    cd8.cdList.remove(get8);
-                    get8.frames = 0.0;
-                    cd8.fastCheck.remove(get8.k);
-                }
             } else {
-                if (get8 != null) {
-                    get8.frames = var22;
-                } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1061158912, var22);
-                    cd8.fastCheck.set(1061158912, cdInst2);
-                    cd8.cdList.push(cdInst2);
-                }
+                var cd7: tool.Cooldown = this.cd;
+                cd7._unsetK(1044381696);
             }
-        }
-        if (this._level != null) {
-            if (this._level == null) {
-                var1633 = null;
-            } else {
-                var1633 = this._level.map;
+            if (this.inBossRoom()) {
+                this.addAfterImage((this.teleportTo.cx + 4 * this.dir * -1) * 24, (this.teleportTo.cy - 4) * 24, this.dir);
             }
-            if (var1633 != null) {
+            this.forcedTp = false;
+            this.cd._setF(1061158912,this.cd.baseFps,false);
+            var var1711: Bool;
+            if(this._level!=null&&(this._level==null?null:this._level.map)!=null){
+                var var1638: LevelMap;
                 if (this._level == null) {
                     var1638 = null;
                 } else {
                     var1638 = this._level.map;
                 }
-                cx2 = this.cx;
-                var1646 = this.cy + 1;
-                if (var1638.hasColl(cx2, var1646)) {
-                    yr2 = this.yr;
-                    if (this._level == null) {
-                        var1667 = null;
-                    } else {
-                        var1667 = this._level.map;
-                    }
-                    cx3 = this.cx;
-                    cy2 = this.cy;
-                    var22 = this.xr;
-                    var22 = var1667.getGroundYr(cx3, cy2, var22, this.yr);
-                    if (yr2 >= var22) {
-                        dy2 = this.dy;
-                        if (dy2 != 0.0) {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var1688 = null;
-                                } else {
-                                    var1688 = this._level.map;
-                                }
-                                var1692 = this.cx;
-                                var1694 = this.cy;
-                                if (var1692 >= 0 && var1692 < var1688.wid && var1694 >= 0 && var1694 < var1688.hei) {
-                                    var1711 = var1688.collisions[var1692 + var1694 * var1688.wid] & 512 != 0;
-                                } else {
-                                    var1711 = false;
-                                }
-                            } else {
-                                var1711 = false;
-                            }
-                        } else {
-                            var1711 = true;
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var1688 = null;
-                            } else {
-                                var1688 = this._level.map;
-                            }
-                            var1692 = this.cx;
-                            var1694 = this.cy;
-                            if (var1692 >= 0 && var1692 < var1688.wid && var1694 >= 0 && var1694 < var1688.hei) {
-                                var1711 = var1688.collisions[var1692 + var1694 * var1688.wid] & 512 != 0;
-                            } else {
-                                var1711 = false;
-                            }
-                        } else {
-                            var1711 = false;
-                        }
-                    }
-                } else {
+                var cx2 = this.cx;
+                var var1646: Int = this.cy + 1;
+                if (!(var1638.hasColl(cx2,var1646) && this.yr >= (this._level==null?null:this._level.map).getGroundYr(this.cx,this.cy,this.xr,this.yr) && this.dy==0.0)) {
                     if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
+                        var var1688:LevelMap;                        if (this._level == null) {
                             var1688 = null;
                         } else {
                             var1688 = this._level.map;
                         }
-                        var1692 = this.cx;
-                        var1694 = this.cy;
-                        if (var1692 >= 0 && var1692 < var1688.wid && var1694 >= 0 && var1694 < var1688.hei) {
-                            var1711 = var1688.collisions[var1692 + var1694 * var1688.wid] & 512 != 0;
-                        } else {
-                            var1711 = false;
-                        }
+                        var var1692 = this.cx;
+                        var var1694 = this.cy;
+                        var1711 = var1692 >= 0 && var1692 < var1688.wid && var1694 >= 0 && var1694 < var1688.hei && var1688.collisions[var1692 + var1694 * var1688.wid] & 512 != 0;
                     } else {
                         var1711 = false;
                     }
-                }
+                }else var1711=true;
             } else {
                 var1711 = false;
             }
-        } else {
-            var1711 = false;
-        }
-        if (var1711) {
-            this.spr.get_anim().play(inf.chargeAnim, null, null);
-        }
-        atk.playChargeSfx(null, null);
-        this.targetedShootRowCounter = 0;
-        this.bossRoomHitCount = 0;
-        this.bossRoomJumpAway = false;
-        this.acrossBossRoomAirShootPlayed = false;
-        var oldSkill: OldSkill = this.getOldSkill("shoot");
-        if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-            throw "Not a OldMobSkill: " + "shoot";
-        }
-        var shootAtk: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-        if (shootAtk.chargeF > 0.0) {
-            shootAtk.interrupt();
-        }
-        return;
-    };
+            if (var1711) {
+                this.spr.get_anim().play(inf.chargeAnim, null, null);
+            }
+            atk.playChargeSfx(null, null);
+            this.targetedShootRowCounter = 0;
+            this.bossRoomHitCount = 0;
+            this.bossRoomJumpAway = false;
+            this.acrossBossRoomAirShootPlayed = false;
+            var oldSkill: OldSkill = this.getOldSkill("shoot");
+            if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                throw "Not a OldMobSkill: " + "shoot";
+            }
+            var shootAtk: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+            if (shootAtk.chargeF > 0.0) {
+                shootAtk.interrupt();
+            }
+            return;
+        };
         atk.dynOnInterrupt = function(_arg: Float) {
-        this.tpResistance(false);
-        this.forcedTp = false;
-        this.bossRoomJumpAway = false;
-        this.acrossBossRoomAirShootForced = false;
-        this.acrossBossRoomAirShootForcedFromTp = false;
-    };
+            this.tpResistance(false);
+            this.forcedTp = false;
+            this.bossRoomJumpAway = false;
+            this.acrossBossRoomAirShootForced = false;
+            this.acrossBossRoomAirShootForcedFromTp = false;
+        };
         atk.dynOnCharging = (this_) -> {
-        var var17: Bool;
-        var var42: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        var var58: Bool;
-        if (this_ > 0.3) {
-            this.spr.get_anim().play(inf.execAnim, null, null);
-        }
-        if (this_ >= 0.4) {
-            var cd2: tool.Cooldown = this.cd;
-            var cdBaseFps: Float = this.cd.baseFps;
-            if (cd2.fastCheck.exists(-1740636160)) {
-                var17 = true;
-            } else {
-                var42 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                get2 = cd2.fastCheck.get(-1740636160);
-                if (get2 == null || !(var42 < get2.frames) || !false) {
-                    if (var42 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            cd2.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            cd2.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var42;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1740636160, var42);
-                            cd2.fastCheck.set(-1740636160, cdInst);
-                            cd2.cdList.push(cdInst);
-                        }
-                    }
+            var var17: Bool;
+            var var42: Float;
+            var get2: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.CdInst;
+            if (this_ > 0.3) {
+                this.spr.get_anim().play(inf.execAnim, null, null);
+            }
+            if (this_ >= 0.4 && !this.cd._hasSetF(-1740636160, this.cd.baseFps,false)) {
+                var var59: en.mob.AmazonTactic = this;
+                var o: tool.OnionSkin = tool.OnionSkin.fromEntity(var59, null, 16776960, cast 1, inf.charge*0.8, false);
+                var var71: Float = (this.teleportTo.cx + 0.5) * 24.0;
+                var var77: Int = (this.teleportTo.cy + 1) * 24;
+                o.posChanged = true;
+                o.x = var71;
+                o.posChanged = true;
+                o.y = var77;
+                if (!this.inBossRoom()) {
+                    this._level.fx.dust_effect((this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 1) * 24 - 15.0, 1.0, 12299659);
                 }
-                var17 = false;
             }
-            var58 = !var17;
-        } else {
-            var58 = false;
-        }
-        if (var58) {
-            var var59: en.mob.AmazonTactic = this;
-            var var61: Null<Int> = 16776960;
-            var var4: Float = inf.charge * 0.8;
-            var o: tool.OnionSkin = tool.OnionSkin.fromEntity(var59, null, var61, cast 1, var4, false);
-            var var71: Float = (this.teleportTo.cx + 0.5) * 24.0;
-            var var77: Int = (this.teleportTo.cy + 1) * 24;
-            o.posChanged = true;
-            o.x = var71;
-            o.posChanged = true;
-            o.y = var77;
-            if (!this.inBossRoom()) {
-                this._level.fx.dust_effect((this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 1) * 24 - 15.0, 1.0, 12299659);
+            this._level.fx.chargeCaster(this, this_, 15286550);
+            return;
+        };
+        atk.dynOnChargeComplete = function(): Void {
+            this.needResetFromPos = true;
+            if(this.tpAwayFromHeroBool || this.fledChase){
+                atk.playReleaseSfx(null, null);
+                this._level.fx.entityTeleport((this.cx+this.xr)*24.0,(this.cy+this.yr)*24.0-this.hei*0.5,this.teleportTo.cx*24,(this.teleportTo.cy+1)*24-this.hei*0.5,16612096);
+                this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
+                this.tpAwayFromHeroBool = false;
+            } else {
+                this._level.fx.entityTeleport((this.cx+this.xr)*24.0,(this.cy+this.yr)*24.0-this.hei*0.5,this.teleportTo.cx*24,(this.teleportTo.cy+1)*24-this.hei*0.5,16612096);
+                this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
+                atk.playReleaseSfx(null, null);
             }
-        }
-        this._level.fx.chargeCaster(this, this_, 15286550);
-        return;
-    };
-        atk.dynOnChargeComplete = function(): Void { __anon_27208(__ClosureCtx_12108.Ctx(inf, atk, this)); };
+            this.teleJump.interrupt();
+            var teleJump2: tool.skill.mobSkill.TeleJump = this.teleJump;
+            if (teleJump2.jumpData != null) {
+                this.teleJump.jumpData.jumpFrom = new tool.FPoint(this.teleportTo.cx * 24, this.teleportTo.cy * 24);
+                this.teleJump.jumpData.jumpTo = new tool.FPoint(this.teleportTo.cx * 24, this.teleportTo.cy * 24);
+            }
+            this.tpResistance(false);
+            if (this.cd.fastCheck.exists(1056964608)) {
+                var cd2: tool.Cooldown = this.cd;
+                cd2._unsetK(1056964608);
+            }
+            var aTarget2: Entity = this.aTarget;
+            var var201 = aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
+            var var217: Int = (var201 >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var217) {
+                this.onDirChange(var217);
+            }
+            this.dir = var217;
+            if (this.cd.fastCheck.exists(-1746927616)) {
+                this.spr.get_anim().play("weak", null, null).loop(null);
+            } else {
+                this.spr.get_anim().play(inf.execAnim, null, null).onEnd(() -> this.spr.get_anim().stopWithStateAnims());
+            }
+            this.bossRoomJumpAway = false;
+            if (!this.acrossBossRoomAirShootForcedFromTp) {
+                this.acrossBossRoomAirShootForced = false;
+            } else {
+                this.acrossBossRoomAirShootForcedFromTp = false;
+            }
+            if(this.inSecondBossFight||this.inThirdBossFight)this.cd._unsetK(1061158912);
+        };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         var var79: Float = (this.bossRushModifiers.modifiersEnabled && this.tacticBossRushModifiers.shootChargeTriggerDelay > 0.0 ? this.tacticBossRushModifiers.shootChargeTriggerDelay : cast(inf1.props.triggerDelay, Float));
         this.targetedShootMaxRow = Std.int(var79);
         atk1.addFrontRect(cast(inf1.props.range, Int), 3.0, null, null, null);
-        var targetedShootArrowFxStarted: Array<Bool> = [false];
+        var targetedShootArrowFxStarted: Bool = false;
         var killTargetedShootFx: (Void -> Void) = function() {
-        if (this.amazonTargetedShootArrowFx != null) {
-            this.amazonTargetedShootArrowFx.kill();
-            this.amazonTargetedShootArrowFx.resetAnimCursor();
-        }
-        this.amazonTargetFxBig.kill();
-        this.amazonTargetFxBig.resetAnimCursor();
-        this.amazonTargetFxMedium.kill();
-        this.amazonTargetFxMedium.resetAnimCursor();
-        this.amazonTargetFxLittle.kill();
-        this.amazonTargetFxLittle.resetAnimCursor();
-        if (this.shootStarsFx != null) {
-            for (p in this.shootStarsFx) {
-                p.kill();
-                p.resetAnimCursor();
+            if (this.amazonTargetedShootArrowFx != null) {
+                this.amazonTargetedShootArrowFx.kill();
+                this.amazonTargetedShootArrowFx.resetAnimCursor();
             }
-        }
-        this.amazonTargetedShootArrowFx = null;
-        this.shootStarsFx = null;
-    };
+            this.amazonTargetFxBig.kill();
+            this.amazonTargetFxBig.resetAnimCursor();
+            this.amazonTargetFxMedium.kill();
+            this.amazonTargetFxMedium.resetAnimCursor();
+            this.amazonTargetFxLittle.kill();
+            this.amazonTargetFxLittle.resetAnimCursor();
+            if (this.shootStarsFx != null) {
+                for (p in this.shootStarsFx) {
+                    p.kill();
+                    p.resetAnimCursor();
+                }
+            }
+            this.amazonTargetedShootArrowFx = null;
+            this.shootStarsFx = null;
+        };
         atk1.dynOnChargeStart = () -> {
-        var var6: Float;
-        if (this.curTarget == null) {
-            return;
-        }
-        var var5: tool.skill.OldMobSkill = atk1;
-        var bossRushModifiers2: { var enabled: Bool; var modifiersEnabled: Bool; } = this.bossRushModifiers;
-        if (bossRushModifiers2.modifiersEnabled) {
-            var6 = this.tacticBossRushModifiers.shootChargeMultiplier;
-        } else {
-            var6 = 1.0;
-        }
-        var5.setChargeMul(var6);
-        this.airShootIsDownAnim = false;
-        this.startHolding = false;
-        var var10: Array<Dynamic> = targetedShootArrowFxStarted;
-        var10[0] = false;
-        this.dirOnShootChargeStart = this.dir;
-        atk1.playChargeSfx(null, null);
-        this.airShoot = false;
-        this.spr.get_anim().play(inf1.chargeAnim, null, null).onEnd(this.holdBeforeShot);
-        var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
-        }
-        this.lookAt(this.aTarget);
-        this.curTargetedShootX = this.get_shootStartX();
-        this.curTargetedShootY = this.get_shootStartY();
-        var var117: Int = this.get_shootStartY() - this.curTarget.cy;
-        var var122: Int = this.get_shootStartX() - this.curTarget.cx;
-        this.angle = Math.atan2(var117, var122);
-        this.curTargetedShootAngle = this.angle;
-        var fx2: Fx = this._level.fx;
-        var sbFx2: HSpriteBatch = this.sbFx;
-        var curTargetedShootX2: Float = this.curTargetedShootX;
-        var curTargetedShootY4: Float = this.curTargetedShootY;
-        var dir4: Int = this.dir;
-        var var138: Float = 2.0 * atk1.getCastSpeed();
-        this.amazonTargetFxBig = fx2.playDynamicAtlasAnim(sbFx2, DynamicLoadAtlas.FxServante, "fxTarget", curTargetedShootX2, curTargetedShootY4, dir4, false, true, 90, 1.0, var138);
-        var fx3: Fx = this._level.fx;
-        var sbFx3: HSpriteBatch = this.sbFx;
-        var curTargetedShootX3: Float = this.curTargetedShootX;
-        var curTargetedShootY2: Float = this.curTargetedShootY;
-        var dir2: Int = this.dir;
-        var var151: Float = 2.0 * atk1.getCastSpeed();
-        this.amazonTargetFxMedium = fx3.playDynamicAtlasAnim(sbFx3, DynamicLoadAtlas.FxServante, "fxTarget", curTargetedShootX3, curTargetedShootY2, dir2, false, true, 90, 1.0, var151);
-        this.amazonTargetFxMedium.a = this.amazonTargetMediumAlpha;
-        var amazonTargetFxMedium3: HParticle = this.amazonTargetFxMedium;
-        var amazonTargetFxMedium2: HParticle = this.amazonTargetFxMedium;
-        var var168: en.mob.AmazonTactic = this;
-        amazonTargetFxMedium3.scaleX = amazonTargetFxMedium2.scaleY = var168.amazonTargetMediumScale;
-        var fx4: Fx = this._level.fx;
-        var sbFx4: HSpriteBatch = this.sbFx;
-        var curTargetedShootX4: Float = this.curTargetedShootX;
-        var curTargetedShootY3: Float = this.curTargetedShootY;
-        var dir3: Int = this.dir;
-        var var178: Float = 2.0 * atk1.getCastSpeed();
-        this.amazonTargetFxLittle = fx4.playDynamicAtlasAnim(sbFx4, DynamicLoadAtlas.FxServante, "fxTarget", curTargetedShootX4, curTargetedShootY3, dir3, false, true, 90, 1.0, var178);
-        this.amazonTargetFxLittle.a = this.amazonTargetLittleAlpha;
-        var amazonTargetFxLittle2: HParticle = this.amazonTargetFxLittle;
-        var amazonTargetFxLittle3: HParticle = this.amazonTargetFxLittle;
-        var var196: en.mob.AmazonTactic = this;
-        amazonTargetFxLittle2.scaleX = amazonTargetFxLittle3.scaleY = var196.amazonTargetLittleScale;
-        var fx5: Fx = this._level.fx;
-        var shootX: Float = this.get_shootX();
-        var shootY: Float = this.get_shootY();
-        this.shootStarsFx = fx5.chargeStarFree(shootX, shootY, inf1.charge, 11836390);
-        this.isChargingTargetedShoot = true;
-        var var207: en.mob.AmazonTactic = this;
-        var207.targetedShootRowCounter++;
-        return;
-    };
-        atk1.dynOnCharging = (atk) -> {
-        var var29: Int;
-        var var180: Array<Dynamic>;
-        var fx2: Fx;
-        var sbFx2: HSpriteBatch;
-        var var192: Float;
-        var var200: Float;
-        var dir2: Int;
-        var castSpeed: Float;
-        if (atk <= 0.66) {
-            var curTargetEntity2: Entity = this.curTargetEntity;
-            var targetX: Float = (curTargetEntity2.cx + curTargetEntity2.xr) * 24.0;
-            var curTargetEntity3: Entity = this.curTargetEntity;
-            var targetY: Float = (curTargetEntity3.cy + curTargetEntity3.yr) * 24.0 - curTargetEntity3.hei * 0.5;
-            var var62: en.mob.AmazonTactic = this;
-            var curTargetedShootX3: Float = var62.curTargetedShootX;
-            var var64: Float = targetX - this.curTargetedShootX;
-            var62.curTargetedShootX = curTargetedShootX3 + var64 / 15.0;
-            var var68: en.mob.AmazonTactic = this;
-            var curTargetedShootY2: Float = var68.curTargetedShootY;
-            var var72: Float = targetY - this.curTargetedShootY;
-            var68.curTargetedShootY = curTargetedShootY2 + var72 / 15.0;
-            var shootStartY: Int = this.get_shootStartY();
-            var var79: en.mob.AmazonTactic = this;
-            var var81: Float = shootStartY - var79.curTargetedShootY;
-            var shootStartX: Int = this.get_shootStartX();
-            var var85: en.mob.AmazonTactic = this;
-            var var87: Float = shootStartX - var85.curTargetedShootX;
-            this.angle = Math.atan2(var81, var87);
+            if (this.curTarget == null) {
+                return;
+            }
+            var var5: tool.skill.OldMobSkill = atk1;
+            var5.setChargeMul(this.bossRushModifiers.modifiersEnabled?this.tacticBossRushModifiers.shootChargeMultiplier:1.0);
+            this.airShootIsDownAnim = false;
+            this.startHolding = false;
+            targetedShootArrowFxStarted=false;
+            this.dirOnShootChargeStart = this.dir;
+            atk1.playChargeSfx(null, null);
+            this.airShoot = false;
+            this.spr.get_anim().play(inf1.chargeAnim, null, null).onEnd(this.holdBeforeShot);
+            var anim: AnimManager = this.spr.get_anim();
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+            }
+            this.lookAt(this.aTarget);
+            this.curTargetedShootX = this.get_shootStartX();
+            this.curTargetedShootY = this.get_shootStartY();
+            var var117: Int = this.get_shootStartY() - this.curTarget.cy;
+            var var122: Int = this.get_shootStartX() - this.curTarget.cx;
+            this.angle = Math.atan2(var117, var122);
             this.curTargetedShootAngle = this.angle;
-            this.amazonTargetFxBig.x = this.curTargetedShootX;
-            this.amazonTargetFxBig.y = this.curTargetedShootY;
-            this.amazonTargetFxBig.rotation = this.angle;
-            var otherTargetsDistRatio: Float = atk * 2.0;
-            if (otherTargetsDistRatio > 1.0) {
-                otherTargetsDistRatio = 1.0;
-            }
+            var fx2: Fx = this._level.fx;
+            var sbFx2: HSpriteBatch = this.sbFx;
             var curTargetedShootX2: Float = this.curTargetedShootX;
-            var var112: Int = Std.int(Math.cos(this.angle) * this.amazonTargetMediumDist * otherTargetsDistRatio);
-            this.amazonTargetFxMedium.x = curTargetedShootX2 - var112;
-            var curTargetedShootY3: Float = this.curTargetedShootY;
-            var var124: Int = Std.int(Math.sin(this.angle) * this.amazonTargetMediumDist * otherTargetsDistRatio);
-            this.amazonTargetFxMedium.y = curTargetedShootY3 - var124;
-            this.amazonTargetFxMedium.rotation = this.angle;
-            var curTargetedShootX4: Float = this.curTargetedShootX;
-            var var20: Int = Std.int(Math.cos(this.angle) * this.amazonTargetLittleDist * otherTargetsDistRatio);
-            this.amazonTargetFxLittle.x = curTargetedShootX4 - var20;
             var curTargetedShootY4: Float = this.curTargetedShootY;
-            var var151: Int = Std.int(Math.sin(this.angle) * this.amazonTargetLittleDist * otherTargetsDistRatio);
-            this.amazonTargetFxLittle.y = curTargetedShootY4 - var151;
-            this.amazonTargetFxLittle.rotation = this.angle;
-            var var167: Float = this.curTargetedShootX - (this.cx + this.xr) * 24.0;
-            var tempDiff: Int = (var167 > 0.0 ? 1 : (var167 < 0.0 ? -1 : 0));
-            if (tempDiff != 0) {
-                var29 = (tempDiff >= 0 ? 1 : -1);
-                if (this.onDirChange != null && this.dir != var29) {
-                    this.onDirChange(var29);
+            var dir4: Int = this.dir;
+            var var138: Float = 2.0 * atk1.getCastSpeed();
+            this.amazonTargetFxBig = fx2.playDynamicAtlasAnim(sbFx2, DynamicLoadAtlas.FxServante, "fxTarget", curTargetedShootX2, curTargetedShootY4, dir4, false, true, 90, 1.0, var138);
+            var fx3: Fx = this._level.fx;
+            var sbFx3: HSpriteBatch = this.sbFx;
+            var curTargetedShootX3: Float = this.curTargetedShootX;
+            var curTargetedShootY2: Float = this.curTargetedShootY;
+            var dir2: Int = this.dir;
+            var var151: Float = 2.0 * atk1.getCastSpeed();
+            this.amazonTargetFxMedium = fx3.playDynamicAtlasAnim(sbFx3, DynamicLoadAtlas.FxServante, "fxTarget", curTargetedShootX3, curTargetedShootY2, dir2, false, true, 90, 1.0, var151);
+            this.amazonTargetFxMedium.a = this.amazonTargetMediumAlpha;
+            var amazonTargetFxMedium3: HParticle = this.amazonTargetFxMedium;
+            var amazonTargetFxMedium2: HParticle = this.amazonTargetFxMedium;
+            var var168: en.mob.AmazonTactic = this;
+            amazonTargetFxMedium3.scaleX = amazonTargetFxMedium2.scaleY = var168.amazonTargetMediumScale;
+            var fx4: Fx = this._level.fx;
+            var sbFx4: HSpriteBatch = this.sbFx;
+            var curTargetedShootX4: Float = this.curTargetedShootX;
+            var curTargetedShootY3: Float = this.curTargetedShootY;
+            var dir3: Int = this.dir;
+            var var178: Float = 2.0 * atk1.getCastSpeed();
+            this.amazonTargetFxLittle = fx4.playDynamicAtlasAnim(sbFx4, DynamicLoadAtlas.FxServante, "fxTarget", curTargetedShootX4, curTargetedShootY3, dir3, false, true, 90, 1.0, var178);
+            this.amazonTargetFxLittle.a = this.amazonTargetLittleAlpha;
+            var amazonTargetFxLittle2: HParticle = this.amazonTargetFxLittle;
+            var amazonTargetFxLittle3: HParticle = this.amazonTargetFxLittle;
+            var var196: en.mob.AmazonTactic = this;
+            amazonTargetFxLittle2.scaleX = amazonTargetFxLittle3.scaleY = var196.amazonTargetLittleScale;
+            var fx5: Fx = this._level.fx;
+            var shootX: Float = this.get_shootX();
+            var shootY: Float = this.get_shootY();
+            this.shootStarsFx = fx5.chargeStarFree(shootX, shootY, inf1.charge, 11836390);
+            this.isChargingTargetedShoot = true;
+            var var207: en.mob.AmazonTactic = this;
+            var207.targetedShootRowCounter++;
+            return;
+        };
+        atk1.dynOnCharging = (atk) -> {
+            var fx2: Fx;
+            var sbFx2: HSpriteBatch;
+            var dir2: Int;
+            var castSpeed: Float;
+            if (atk <= 0.66) {
+                var curTargetEntity2: Entity = this.curTargetEntity;
+                var targetX: Float = (curTargetEntity2.cx + curTargetEntity2.xr) * 24.0;
+                var curTargetEntity3: Entity = this.curTargetEntity;
+                var targetY: Float = (curTargetEntity3.cy + curTargetEntity3.yr) * 24.0 - curTargetEntity3.hei * 0.5;
+                var var62: en.mob.AmazonTactic = this;
+                var curTargetedShootX3: Float = var62.curTargetedShootX;
+                var var64: Float = targetX - this.curTargetedShootX;
+                var62.curTargetedShootX = curTargetedShootX3 + var64 / 15.0;
+                var var68: en.mob.AmazonTactic = this;
+                var curTargetedShootY2: Float = var68.curTargetedShootY;
+                var var72: Float = targetY - this.curTargetedShootY;
+                var68.curTargetedShootY = curTargetedShootY2 + var72 / 15.0;
+                var shootStartY: Float = this.get_shootStartY();
+                var var81: Float = shootStartY - this.curTargetedShootY;
+                var shootStartX: Float = this.get_shootStartX();
+                var var87: Float = shootStartX - this.curTargetedShootX;
+                this.angle = Math.atan2(var81, var87);
+                this.curTargetedShootAngle = this.angle;
+                this.amazonTargetFxBig.x = this.curTargetedShootX;
+                this.amazonTargetFxBig.y = this.curTargetedShootY;
+                this.amazonTargetFxBig.rotation = this.angle;
+                var otherTargetsDistRatio: Float = atk * 2.0;
+                if (otherTargetsDistRatio > 1.0) {
+                    otherTargetsDistRatio = 1.0;
                 }
-                this.dir = var29;
+                var curTargetedShootX2: Float = this.curTargetedShootX;
+                var var112: Int = Std.int(Math.cos(this.angle) * this.amazonTargetMediumDist * otherTargetsDistRatio);
+                this.amazonTargetFxMedium.x = curTargetedShootX2 - var112;
+                var curTargetedShootY3: Float = this.curTargetedShootY;
+                var var124: Int = Std.int(Math.sin(this.angle) * this.amazonTargetMediumDist * otherTargetsDistRatio);
+                this.amazonTargetFxMedium.y = curTargetedShootY3 - var124;
+                this.amazonTargetFxMedium.rotation = this.angle;
+                var curTargetedShootX4: Float = this.curTargetedShootX;
+                var var20: Int = Std.int(Math.cos(this.angle) * this.amazonTargetLittleDist * otherTargetsDistRatio);
+                this.amazonTargetFxLittle.x = curTargetedShootX4 - var20;
+                var curTargetedShootY4: Float = this.curTargetedShootY;
+                var var151: Int = Std.int(Math.sin(this.angle) * this.amazonTargetLittleDist * otherTargetsDistRatio);
+                this.amazonTargetFxLittle.y = curTargetedShootY4 - var151;
+                this.amazonTargetFxLittle.rotation = this.angle;
+                var var167: Float = this.curTargetedShootX - (this.cx + this.xr) * 24.0;
+                var tempDiff: Int = (var167 > 0.0 ? 1 : (var167 < 0.0 ? -1 : 0));
+                if (tempDiff != 0) {
+                    var var29: Int = (tempDiff >= 0 ? 1 : -1);
+                    if (this.onDirChange != null && this.dir != var29) {
+                        this.onDirChange(var29);
+                    }
+                    this.dir = var29;
+                }
             }
-        }
-        if (atk >= 0.2) {
-            var var33: Bool = targetedShootArrowFxStarted[0];
-            if (!var33) {
-                var180 = targetedShootArrowFxStarted;
-                var180[0] = true;
-                fx2 = this._level.fx;
-                sbFx2 = this.sbFx;
-                var192 = this.cx + this.xr;
-                var200 = this.cy + this.yr;
-                dir2 = this.dir;
-                castSpeed = atk1.getCastSpeed();
-                this.amazonTargetedShootArrowFx = fx2.playDynamicAtlasAnim(sbFx2, DynamicLoadAtlas.FxServante, "fxServanteBAtkALoad", var192 * 24.0, var200 * 24.0, dir2, false, true, 90, 1.0, castSpeed);
-                this._level.fx.attachToEntity(this.amazonTargetedShootArrowFx, this, null, null);
+            if (atk >= 0.2) {
+                if(!targetedShootArrowFxStarted){
+                    targetedShootArrowFxStarted=true;
+                    fx2 = this._level.fx;
+                    sbFx2 = this.sbFx;
+                    var var192: Float = (this.cx + this.xr)*24.0;
+                    var var200: Float = (this.cy + this.yr)*24.0;
+                    dir2 = this.dir;
+                    var csNow = atk1.getCastSpeed();
+                    this.amazonTargetedShootArrowFx = fx2.playDynamicAtlasAnim(sbFx2, DynamicLoadAtlas.FxServante, "fxServanteBAtkALoad", var192, var200, dir2, false, true, 90, 1.0, csNow);
+                    this._level.fx.attachToEntity(this.amazonTargetedShootArrowFx, this, null, null);
+                }
             }
-        }
-        return;
-    };
+            return;
+        };
         atk1.dynOnExecute = (inf) -> {
-        var var164: Float;
-        var var172: Float;
-        var var52: Float;
-        var var173: Float;
-        var var178: Float;
-        var var180: Float;
-        var barrelTouchesLine: Bool;
-        var pulleyPlate: en.inter.PulleyAttachPoint;
-        var var213: Float;
-        var var223: Float;
-        var var225: Float;
-        var var227: Float;
-        var var234: Float;
-        var var237: Float;
-        var pulleyTouchesLine: Bool;
-        var var268: Float;
-        var hitDir: Int;
-        var dir2: Int;
-        var var435: Float;
-        var var447: Int;
-        var var455: en.mob.AmazonTactic;
-        var var456: pr.Level;
-        var cdInst: tool.Cooldown.CdInst;
-        var hero: en.Hero = this._level.game.hero;
-        this.spr.get_anim().play(inf1.execAnim, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
-        }
-        atk1.playReleaseSfx(null, null);
-        this.startHolding = false;
-        if (inf1.fxId != null) {
-            var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, inf1.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, true, 90, 1.0, atk1.getCastSpeed());
-            this._level.fx.attachToEntity(p, this, null, null);
-        }
-        var ang: Float = this.curTargetedShootAngle;
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, 16711680);
-        var shootStartX: Float = this.get_shootStartX();
-        var shootStartY: Float = this.get_shootStartY();
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
-        a.addTag(14);
-        a.addTag(19);
-        var arBarrel: Array<Dynamic> = pr.Level.inlineL41(this._level.entitiesByClass, 51275);
-        for (barrel in (cast arBarrel : Array<en.inter.ExplosiveBarrel>)) {
-            if (barrel != null && barrel.isOnScreen) {
-                var164 = (barrel.cx + barrel.xr) * 24.0;
-                var172 = (barrel.cy + barrel.yr) * 24.0 - barrel.hei * 0.5;
-                var52 = shootStartX + Math.cos(ang);
-                var173 = shootStartY + Math.sin(ang);
-                var178 = (var164 - shootStartX) * (var52 - shootStartX) + (var172 - shootStartY) * (var173 - shootStartY);
-                var180 = shootStartX + ((var164 - shootStartX) * (var52 - shootStartX) + (var172 - shootStartY) * (var173 - shootStartY)) * (var52 - shootStartX);
-                barrelTouchesLine = Math.sqrt((var164 - var180) * (var164 - var180) + (var172 - (shootStartY + var178 * (var173 - shootStartY))) * (var172 - (shootStartY + var178 * (var173 - shootStartY)))) <= barrel.radius + this.targetedShootWidth;
-                if (barrelTouchesLine) {
-                    tool.atk.AttackUtils.hit(a, barrel);
+            var var178: Float;
+            var var180: Float;
+            var var225: Float;
+            var dir2: Int;
+            var cdInst: tool.Cooldown.CdInst;
+            var hero: en.Hero = this._level.game.hero;
+            this.spr.get_anim().play(inf1.execAnim, null, null);
+            var anim: AnimManager = this.spr.get_anim();
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+            }
+            atk1.playReleaseSfx(null, null);
+            this.startHolding = false;
+            if (inf1.fxId != null) {
+                var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, inf1.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, true, 90, 1.0, atk1.getCastSpeed());
+                this._level.fx.attachToEntity(p, this, null, null);
+            }
+            var ang: Float = this.curTargetedShootAngle;
+            this._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, 16711680);
+            var shootStartX: Float = this.get_shootStartX();
+            var shootStartY: Float = this.get_shootStartY();
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
+            a.addTag(14);
+            a.addTag(19);
+            var arBarrel: Array<en.inter.ExplosiveBarrel> = cast pr.Level.inlineL41(this._level.entitiesByClass, 51275);
+            for (barrel in arBarrel) {
+                if (barrel != null && barrel.isOnScreen) {
+                    var var164: Float = (barrel.cx + barrel.xr) * 24.0;
+                    var var172: Float = (barrel.cy + barrel.yr) * 24.0 - barrel.hei * 0.5;
+                    var var52: Float = shootStartX + Math.cos(ang);
+                    var var173: Float = shootStartY + Math.sin(ang);
+                    var178 = (var164 - shootStartX) * (var52 - shootStartX) + (var172 - shootStartY) * (var173 - shootStartY);
+                    var180 = shootStartX + var178 * (var52 - shootStartX); var hitY = shootStartY + var178 * (var173 - shootStartY);
+                    var barrelTouchesLine: Bool = Math.sqrt((var164 - var180) * (var164 - var180) + (var172 - hitY) * (var172 - hitY)) <= barrel.radius + this.targetedShootWidth;
+                    if (barrelTouchesLine) {
+                        tool.atk.AttackUtils.hit(a, barrel);
+                    }
                 }
             }
-        }
-        var arPulley: Array<Dynamic> = pr.Level.inlineL41(this._level.entitiesByClass, 29422);
-        for (pulley in (cast arPulley : Array<en.ltrap.Pulley>)) {
-            if (this.inBossRoom()) {
-                break;
-            }
-            if (pulley != null) {
-                pulleyPlate = pulley.triggerPlate;
-                if (!pulleyPlate.active || pulleyPlate == null || !pulleyPlate.isOnScreen) {
-                    continue;
+            var arPulley: Array<en.ltrap.Pulley> = cast pr.Level.inlineL41(this._level.entitiesByClass, 29422);
+            for (pulley in arPulley) {
+                if (this.inBossRoom()) {
+                    break;
                 }
-                var213 = (pulleyPlate.cx + pulleyPlate.xr) * 24.0;
-                var223 = (pulleyPlate.cy + pulleyPlate.yr) * 24.0 - pulleyPlate.hei * 0.5;
-                var225 = shootStartX + Math.cos(ang);
-                var227 = shootStartY + Math.sin(ang);
-                var234 = (var213 - shootStartX) * (var225 - shootStartX) + (var223 - shootStartY) * (var227 - shootStartY);
-                var237 = shootStartX + ((var213 - shootStartX) * (var225 - shootStartX) + (var223 - shootStartY) * (var227 - shootStartY)) * (var225 - shootStartX);
-                pulleyTouchesLine = Math.sqrt((var213 - var237) * (var213 - var237) + (var223 - (shootStartY + var234 * (var227 - shootStartY))) * (var223 - (shootStartY + var234 * (var227 - shootStartY)))) <= pulleyPlate.radius + this.targetedShootWidth;
-                if (pulleyTouchesLine) {
-                    tool.atk.AttackUtils.hit(a, pulleyPlate);
-                    pulley.overrideSuspendedWeightSource(this);
-                    var268 = (pulleyPlate.cx + pulleyPlate.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-                    hitDir = (var268 > 0.0 ? 1 : (var268 < 0.0 ? -1 : 0));
-                    this._level.fx.pulleyExplosion((pulleyPlate.cx + pulleyPlate.xr) * 24.0, (pulleyPlate.cy + pulleyPlate.yr) * 24.0 - pulleyPlate.hei * 0.5, 14063996, 16776960);
-                    this._level.fx.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 50, hitDir);
-                    var audioTmp1 = this._level.lAudio;
-                    var loaderTmp1 = hxd.Res.get_loader();
-                    audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), (pulleyPlate.cx + pulleyPlate.xr) * 24.0, (pulleyPlate.cy + pulleyPlate.yr) * 24.0 - pulleyPlate.hei * 0.5, null, null, null);
+                if (pulley != null) {
+                    var pulleyPlate: en.inter.PulleyAttachPoint = pulley.triggerPlate;
+                    if(!pulleyPlate.active)continue; if(pulleyPlate!=null&&pulleyPlate.isOnScreen){
+                        var var213: Float = (pulleyPlate.cx + pulleyPlate.xr) * 24.0;
+                        var var223: Float = (pulleyPlate.cy + pulleyPlate.yr) * 24.0 - pulleyPlate.hei * 0.5;
+                        var225 = shootStartX + Math.cos(ang);
+                        var var227: Float = shootStartY + Math.sin(ang);
+                        var var234: Float = (var213 - shootStartX) * (var225 - shootStartX) + (var223 - shootStartY) * (var227 - shootStartY);
+                        var var237: Float = shootStartX + var234 * (var225 - shootStartX); var hitY = shootStartY + var234 * (var227 - shootStartY);
+                        var pulleyTouchesLine: Bool = Math.sqrt((var213 - var237) * (var213 - var237) + (var223 - hitY) * (var223 - hitY)) <= pulleyPlate.radius + this.targetedShootWidth;
+                        if (pulleyTouchesLine) {
+                            tool.atk.AttackUtils.hit(a, pulleyPlate);
+                            pulley.overrideSuspendedWeightSource(this);
+                            var var268: Float = (pulleyPlate.cx + pulleyPlate.xr) * 24.0 - (this.cx + this.xr) * 24.0;
+                            var hitDir: Int = (var268 > 0.0 ? 1 : (var268 < 0.0 ? -1 : 0));
+                            this._level.fx.pulleyExplosion((pulleyPlate.cx + pulleyPlate.xr) * 24.0, (pulleyPlate.cy + pulleyPlate.yr) * 24.0 - pulleyPlate.hei * 0.5, 14063996, 16776960);
+                            this._level.fx.wood((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 50, hitDir);
+                            var audioTmp1 = this._level.lAudio;
+                            var loaderTmp1 = hxd.Res.get_loader();
+                            audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/inter/door_break.wav", hxd.res.Sound) : hxd.res.Sound), (pulleyPlate.cx + pulleyPlate.xr) * 24.0, (pulleyPlate.cy + pulleyPlate.yr) * 24.0 - pulleyPlate.hei * 0.5, null, null, null);
+                        }}
                 }
             }
-        }
-        var dist: Int = 1440;
-        var var343: Int = this.get_shootStartX() - Std.int(Math.cos(ang) * dist);
-        var shootStartY2: Int = this.get_shootStartY();
-        var var75: Int = Std.int(Math.sin(ang) * dist);
-        var farTarget: tool.FPoint = new tool.FPoint(var343, shootStartY2 - var75);
-        var ptUnderLine: Array<Dynamic> = Bresenham.getFatLine(Math.floor(this.get_shootStartX() / 24.0), Math.floor(this.get_shootStartY() / 24.0), Math.floor(farTarget.x / 24.0), Math.floor(farTarget.y / 24.0), null);
-        a.removeTag(19);
-        var var376: Float = (hero.cx + hero.xr) * 24.0;
-        var var385: Float = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
-        var var387: Float = shootStartX + Math.cos(ang);
-        var var389: Float = shootStartY + Math.sin(ang);
-        var var396: Float = (var376 - shootStartX) * (var387 - shootStartX) + (var385 - shootStartY) * (var389 - shootStartY);
-        var var399: Float = shootStartX + ((var376 - shootStartX) * (var387 - shootStartX) + (var385 - shootStartY) * (var389 - shootStartY)) * (var387 - shootStartX);
-        var heroTouchesLine: Bool = Math.sqrt((var376 - var399) * (var376 - var399) + (var385 - (shootStartY + var396 * (var389 - shootStartY))) * (var385 - (shootStartY + var396 * (var389 - shootStartY)))) <= hero.radius + this.targetedShootWidth;
-        if (heroTouchesLine) {
-            if ((hero.cx + hero.xr) * 24.0 < (this.cx + this.xr) * 24.0) {
-                dir2 = this.dir;
-                if (dir2 != -1) {
-                    var435 = hero.cx + hero.xr;
-                    if ((this.cx + this.xr) * 24.0 < var435 * 24.0) {
-                        var447 = this.dir;
-                        if (var447 == 1) {
-                            tool.atk.AttackUtils.hit(a, hero);
+            var dist: Int = 1440;
+            var var343: Int = this.get_shootStartX() - Std.int(Math.cos(ang) * dist);
+            var shootStartY2: Int = this.get_shootStartY();
+            var var75: Int = Std.int(Math.sin(ang) * dist);
+            var farTarget: tool.FPoint = new tool.FPoint(var343, shootStartY2 - var75);
+            var ptUnderLine: Array<{x:Int,y:Int}> = cast Bresenham.getFatLine(Math.floor(this.get_shootStartX() / 24.0), Math.floor(this.get_shootStartY() / 24.0), Math.floor(farTarget.x / 24.0), Math.floor(farTarget.y / 24.0), null);
+            a.removeTag(19);
+            var var376: Float = (hero.cx + hero.xr) * 24.0;
+            var var385: Float = (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5;
+            var var387: Float = shootStartX + Math.cos(ang);
+            var var389: Float = shootStartY + Math.sin(ang);
+            var var396: Float = (var376 - shootStartX) * (var387 - shootStartX) + (var385 - shootStartY) * (var389 - shootStartY);
+            var var399: Float = shootStartX + var396 * (var387 - shootStartX); var hitY = shootStartY + var396 * (var389 - shootStartY);
+            var heroTouchesLine: Bool = Math.sqrt((var376 - var399) * (var376 - var399) + (var385 - hitY) * (var385 - hitY)) <= hero.radius + this.targetedShootWidth;
+            if(heroTouchesLine && ((hero.cx+hero.xr)*24.0<(this.cx+this.xr)*24.0 && this.dir==-1 || (this.cx+this.xr)*24.0<(hero.cx+hero.xr)*24.0 && this.dir==1)) tool.atk.AttackUtils.hit(a,hero);
+            for (pt in ptUnderLine) {
+                for(entity in this._level.listCurrentQuadElements){
+                    if (entity.cx == pt.x && entity.cy == pt.y) {
+                        if (Std.is(entity, en.Mob)) {
+                            a.onHit= function(b: Entity, entity: Entity): Void { var var20: Bool; if (entity._level != null) { var var4: LevelMap = (entity._level == null ? null : entity._level.map); if (var4 != null) { var var29: LevelMap = (entity._level == null ? null : entity._level.map); var entityCx: Int; entityCx = entity.cx; var var31: Int; var31 = entity.cy + 1; var var54: LevelMap; var var56: Int; var var57: Int; if(var29.hasColl(entityCx,var31)&&entity.yr >= (entity._level==null?null:entity._level.map).getGroundYr(entity.cx,entity.cy,entity.xr,entity.yr) && entity.dy==0.0){var20=true;}else{if (!entity.ignoreSlopes && Math.abs(entity.dy) < 0.1) { if (entity._level == null) { var54 = null; } else { var54 = entity._level.map; } var56 = entity.cx; var57 = entity.cy; var20 = var56 >= 0 && var56 < var54.wid && var57 >= 0 && var57 < var54.hei && var54.collisions[var56 + var57 * var54.wid] & 512 != 0; } else { var20 = false; } } }else var20=false;}else var20=false;if (!var20) { var var77: Float = b.dir * (0.02 + Math.random() * 0.06999999999999999); var var88: Float = Math.random() * 0.02 * (Std.random(2) * 2 - 1); entity.bump(var77, var88, null); } else { var var96: Float = b.dir * (0.01 + Math.random() * 0.03); entity.bump(var96, 0.0, null); } };
                         }
+                        tool.atk.AttackUtils.hit(a, entity);
+                    }
+                }
+            }
+            this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y + 2.0, 16711680, 1.0, 2.0, 0.3);
+            this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y - 2.0, 16711680, 1.0, 2.0, 0.3);
+            this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y, 16711680, 1.0, 2.0, 0.3);
+            this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y, 16772710, 1.0, 2.0, 0.5);
+            killTargetedShootFx();
+            this.isChargingTargetedShoot = false;
+            var cd2: tool.Cooldown = this.cd;
+            var var532: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
+            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(4194304);
+            if (get2 != null && var532 < get2.frames && false) {} else {
+                if (var532 <= 0.0 && get2 != null) {
+                    if (get2 != null) {
+                        cd2.cdList.remove(get2);
+                        get2.frames = 0.0;
+                        cd2.fastCheck.remove(get2.k);
                     }
                 } else {
-                    tool.atk.AttackUtils.hit(a, hero);
-                }
-            } else {
-                var435 = hero.cx + hero.xr;
-                if ((this.cx + this.xr) * 24.0 < var435 * 24.0) {
-                    var447 = this.dir;
-                    if (var447 == 1) {
-                        tool.atk.AttackUtils.hit(a, hero);
+                    if (get2 != null) {
+                        get2.frames = var532;
+                    } else {
+                        cdInst = new tool.Cooldown.CdInst(4194304, var532);
+                        cd2.fastCheck.set(4194304, cdInst);
+                        cd2.cdList.push(cdInst);
                     }
                 }
             }
-        }
-        for (pt in ptUnderLine) {
-            var455 = this;
-            var456 = var455._level;
-            for (entity in var455._level.listCurrentQuadElements) {
-                if (entity.cx == pt.x && entity.cy == pt.y) {
-                    if (Std.is(entity, en.Mob)) {
-                        a.onHit = __anon_27214;
-                    }
-                    tool.atk.AttackUtils.hit(a, entity);
-                }
-            }
-        }
-        this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y + 2.0, 16711680, 1.0, 2.0, 0.3);
-        this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y - 2.0, 16711680, 1.0, 2.0, 0.3);
-        this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y, 16711680, 1.0, 2.0, 0.3);
-        this._level.fx.railgunLine(this.get_shootX(), this.get_shootY(), farTarget.x, farTarget.y, 16772710, 1.0, 2.0, 0.5);
-        killTargetedShootFx();
-        this.isChargingTargetedShoot = false;
-        var cd2: tool.Cooldown = this.cd;
-        var var532: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(4194304);
-        if (get2 == null || !(var532 < get2.frames) || !false) {
-            if (var532 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    cd2.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    cd2.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var532;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(4194304, var532);
-                    cd2.fastCheck.set(4194304, cdInst);
-                    cd2.cdList.push(cdInst);
-                }
-            }
-        }
-        return;
-    };
+            return;
+        };
         atk1.dynOnInterrupt = (this_) -> {
-        this.isChargingTargetedShoot = false;
-        killTargetedShootFx();
-        return;
-    };
+            this.isChargingTargetedShoot = false;
+            killTargetedShootFx();
+            return;
+        };
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("topDownShoot");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.dynOnChargeStart = () -> {
-        var var31: LevelMap;
-        var var102: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
-        var ox: Int;
-        var var108: LevelMap;
-        var var111: en.mob.AmazonTactic;
-        var cx2: Int;
-        var var112: Int;
-        if (this.curTarget == null) {
-            return;
-        }
-        atk2.playChargeSfx(null, null);
-        this.hasGravity = false;
-        this.gravity = 0.0;
-        this.baseWeight = 0.0;
-        this.lockAiS(1.5);
-        this.spr.get_anim().play(inf2.chargeAnim, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
-        }
-        this.lookAt(this.aTarget);
-        this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 100.0, null);
-        if (this._level == null) {
-            var31 = null;
-        } else {
-            var31 = this._level.map;
-        }
-        var targetGroundCy: Int = var31.getGroundY(this.cx, this.cy) + 1;
-        var var101: Int = (Std.int(cast(inf2.props.distance, Float)) : Int) * 2 + 1;
-        for (i in 0...var101) {
-            var102 = inf2;
-            props2 = var102.props;
-            ox = (Std.int(cast(var102.props.distance, Float)) : Int) - i;
+            var var102: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+            var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+            var cx2: Int;
+            var var112: Int;
+            if (this.curTarget == null) {
+                return;
+            }
+            atk2.playChargeSfx(null, null);
+            this.hasGravity = false;
+            this.gravity = 0.0;
+            this.baseWeight = 0.0;
+            this.lockAiS(1.5);
+            this.spr.get_anim().play(inf2.chargeAnim, null, null);
+            var anim: AnimManager = this.spr.get_anim();
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
+            }
+            this.lookAt(this.aTarget);
+            this._level.fx.attackAnnounceFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 100.0, null);
+            var var31: LevelMap;
             if (this._level == null) {
-                var108 = null;
+                var31 = null;
             } else {
-                var108 = this._level.map;
+                var31 = this._level.map;
             }
-            var111 = this;
-            cx2 = var111.cx;
-            var112 = var111.cx + ox;
-            if (var108.hasColl(var112, targetGroundCy)) {
-                this._level.fx.tacticServantDiveAttackSign((this.cx + 0.5 + ox) * 24.0, targetGroundCy * 24, 16724787, inf2.charge, 0.7);
+            var targetGroundCy: Int = var31.getGroundY(this.cx, this.cy) + 1;
+            for (i in 0...(Std.int(cast(inf2.props.distance, Float)) : Int) * 2 + 1) {
+                var102 = inf2;
+                props2 = var102.props;
+                var ox: Int = (Std.int(cast(props2.distance, Float)) : Int) - i;
+                var var108: LevelMap;
+                if (this._level == null) {
+                    var108 = null;
+                } else {
+                    var108 = this._level.map;
+                }
+                var var111: en.mob.AmazonTactic = this;
+                cx2 = var111.cx;
+                var112 = cx2 + ox;
+                if (var108.hasColl(var112, targetGroundCy)) {
+                    this._level.fx.tacticServantDiveAttackSign((this.cx + 0.5 + ox) * 24.0, targetGroundCy * 24, 16724787, inf2.charge, 0.7);
+                }
             }
-        }
-        this.targetedShootRowCounter = 0;
-        return;
-    };
+            this.targetedShootRowCounter = 0;
+            return;
+        };
         atk2.dynOnExecute = (inf) -> {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
-        var hero: en.Hero = this._level.game.hero;
-        this.spr.get_anim().play(inf2.execAnim, null, null);
-        var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
-        }
-        atk2.playReleaseSfx(null, null);
-        this.teleJump.interrupt();
-        this.cd._setS(-1738539008, 1.25, false);
-        this.bump(0.0, cast(inf2.props.speed, Float), null);
-        var cd3: tool.Cooldown = this.cd;
-        cd3._setF(2097152, this.cd.baseFps, false);
-        this.collisionMode = CollisionMode.Normal;
-        return;
-    };
+            var cdInst: tool.Cooldown.CdInst;
+            var cdInst2: tool.Cooldown.CdInst;
+            var hero: en.Hero = this._level.game.hero;
+            this.spr.get_anim().play(inf2.execAnim, null, null);
+            var anim: AnimManager = this.spr.get_anim();
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
+            }
+            atk2.playReleaseSfx(null, null);
+            this.teleJump.interrupt();
+            this.cd._setF(-1738539008, (1.25) * this.cd.baseFps, false);
+            this.bump(0.0, cast(inf2.props.speed, Float), null);
+            var cd3: tool.Cooldown = this.cd;
+            cd3._setF(2097152, this.cd.baseFps, false);
+            this.collisionMode = CollisionMode.Normal;
+            return;
+        };
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("airShoot");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
-        atk3.addFrontRect((cast 11) * (this.elite ? 2 : 1), 3.0, null, null, null);
+        atk3.addFrontRect((11:Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         atk3.dynOnChargeStart = () -> {
-        var var59: en.Hero;
-        var var71: Float;
-        var sideDist: Float;
-        var var17: en.Hero;
-        var downDist: Float;
-        var game2: pr.Game = this._level.game;
-        if (game2.hero == null) {
-            return;
-        }
-        this.startHolding = false;
-        atk3.playChargeSfx(null, null);
-        this.airShoot = true;
-        this.dirOnShootChargeStart = this.dir;
-        this.airShootIsDownAnim = false;
-        var var7: Bool = this.acrossBossRoomAirShootForced;
-        if (var7) {
-            var7 = this.acrossBossRoomAirShootVertical;
-            if (var7) {
+            var var59: en.Hero;
+            var var71: Float;
+            var var17: en.Hero;
+            var game2: pr.Game = this._level.game;
+            if (game2.hero == null) {
+                return;
+            }
+            this.startHolding = false;
+            atk3.playChargeSfx(null, null);
+            this.airShoot = true;
+            this.dirOnShootChargeStart = this.dir;
+            this.airShootIsDownAnim = false;
+            var sideDist: Float;
+            var downDist: Float;
+            if(this.acrossBossRoomAirShootForced && this.acrossBossRoomAirShootVertical){
                 this.airShootIsDownAnim = true;
             } else {
                 var59 = this._level.game.hero;
@@ -1741,46 +1262,140 @@ class AmazonTactic extends en.mob.AmazonBase {
                 downDist = (var17.cy + var17.yr) * 24.0 - (this.cy + this.yr) * 24.0;
                 this.airShootIsDownAnim = downDist > sideDist;
             }
-        } else {
-            var59 = this._level.game.hero;
-            var71 = (var59.cx + var59.xr) * 24.0 - (this.cx + this.xr) * 24.0;
-            sideDist = (var71 < 0.0 ? -var71 : var71);
-            var17 = this._level.game.hero;
-            downDist = (var17.cy + var17.yr) * 24.0 - (this.cy + this.yr) * 24.0;
-            this.airShootIsDownAnim = downDist > sideDist;
-        }
-        var chargeAnimId: String = '${inf3.chargeAnim}${(this.airShootIsDownAnim ? "_down" : "_side")}';
-        this.spr.get_anim().play(chargeAnimId, null, null).onEnd(this.holdBeforeShot);
-        var anim: AnimManager = this.spr.get_anim();
-        if (!anim.destroyed && anim.stack.length > 0) {
-            anim.stack[anim.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
-        }
-        var chargeFxId: String = (this.airShootIsDownAnim ? "fxServanteBAtkBLoad_down" : "fxServanteBAtkBLoad_side");
-        var fx2: Fx = this._level.fx;
-        var sbFx2: HSpriteBatch = this.sbFx;
-        var var117: Float = this.cx + this.xr;
-        var var125: Float = this.cy + this.yr;
-        var dir2: Int = this.dir;
-        var var135: Float = cast(inf3.chargeAnimSpd, Float) * atk3.getCastSpeed();
-        this.amazonAirShootArrowFx = fx2.playDynamicAtlasAnim(sbFx2, DynamicLoadAtlas.FxServante, chargeFxId, var117 * 24.0, var125 * 24.0, dir2, false, true, 90, 1.0, var135);
-        this._level.fx.attachToEntity(this.amazonAirShootArrowFx, this, null, null);
-        this.lookAt(this.aTarget);
-        this.shootStarsFx = this._level.fx.chargeStar(this, inf3.charge, 11836390, null);
-        var gameHero: en.Hero = this._level.game.hero;
-        this.airShootTargetX = (gameHero.cx + gameHero.xr) * 24.0;
-        var gameHero2: en.Hero = this._level.game.hero;
-        this.airShootTargetY = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
-        this.targetedShootRowCounter = 0;
-        return;
-    };
-        atk3.dynOnExecute = function(__lam0: Float): Void { __anon_27219(__ClosureCtx_12121.Ctx(this, inf3, atk3), __lam0); };
-        atk3.dynOnInterrupt = function(r: Float) {
-        if (this.amazonAirShootArrowFx != null) {
+            var chargeAnimId: String = '${inf3.chargeAnim}${(this.airShootIsDownAnim ? "_down" : "_side")}';
+            this.spr.get_anim().play(chargeAnimId, null, null).onEnd(this.holdBeforeShot);
+            var anim: AnimManager = this.spr.get_anim();
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
+            }
+            var chargeFxId: String = (this.airShootIsDownAnim ? "fxServanteBAtkBLoad_down" : "fxServanteBAtkBLoad_side");
+            var fx2: Fx = this._level.fx;
+            var sbFx2: HSpriteBatch = this.sbFx;
+            var var117: Float = (this.cx + this.xr)*24.0;
+            var var125: Float = (this.cy + this.yr)*24.0;
+            var dir2: Int = this.dir;
+            var var135: Float = cast(inf3.chargeAnimSpd, Float) * atk3.getCastSpeed();
+            this.amazonAirShootArrowFx = fx2.playDynamicAtlasAnim(sbFx2, DynamicLoadAtlas.FxServante, chargeFxId, var117, var125, dir2, false, true, 90, 1.0, var135);
+            this._level.fx.attachToEntity(this.amazonAirShootArrowFx, this, null, null);
+            this.lookAt(this.aTarget);
+            this.shootStarsFx = this._level.fx.chargeStar(this, inf3.charge, 11836390, null);
+            var gameHero: en.Hero = this._level.game.hero;
+            this.airShootTargetX = (gameHero.cx + gameHero.xr) * 24.0;
+            var gameHero2: en.Hero = this._level.game.hero;
+            this.airShootTargetY = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+            this.targetedShootRowCounter = 0;
+            return;
+        };
+        atk3.dynOnExecute = function(inf: Float): Void {
+            var execAnimId: String = '${inf3.execAnim}${(this.airShootIsDownAnim ? "_down" : "_side")}';
+            this.spr.get_anim().play(execAnimId, null, null);
+            var anim: AnimManager = this.spr.get_anim();
+            if (!anim.destroyed && anim.stack.length > 0) {
+                anim.stack[anim.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
+            }
+            atk3.playReleaseSfx(null, null);
+            this.startHolding = false;
             this.amazonAirShootArrowFx.kill();
             this.amazonAirShootArrowFx.resetAnimCursor();
             this.amazonAirShootArrowFx = null;
-        }
-    };
+            if (inf3.fxId != null) {
+                var shotFxId: String = '${inf3.fxId}${(this.airShootIsDownAnim ? "_down" : "_side")}';
+                var fx2: Fx = this._level.fx;
+                var sbFx2: HSpriteBatch = this.sbFx;
+                var var85: Float = (this.cx + this.xr)*24.0;
+                var var92: Float = (this.cy + this.yr)*24.0;
+                var dir2: Int = this.dir;
+                var castSpeed: Float = atk3.getCastSpeed();
+                this.amazonAirShootArrowFx = fx2.playDynamicAtlasAnim(sbFx2, DynamicLoadAtlas.FxServante, shotFxId, var85, var92, dir2, false, true, 90, 1.0, castSpeed);
+            }
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
+            a.onHit = function(inf: Entity, atk: Entity) {
+                var atkCd: tool.Cooldown = atk.cd;
+                var var20: Int = 1690304512 | (this.__uid & 2097151);
+                atkCd._setF(var20, atk.cd.baseFps, false);
+            };
+            var arrowCount: Int = 3;
+            var bossRushModifiers2: { var enabled: Bool; var modifiersEnabled: Bool; } = this.bossRushModifiers;
+            var var113: { var enabled: Bool; var modifiersEnabled: Bool; };
+            if (bossRushModifiers2.enabled && !this.bossRushModifiers.modifiersEnabled){
+                arrowCount = 2;
+            } else {
+                var113 = this.bossRushModifiers;
+                if (var113.modifiersEnabled) {
+                    arrowCount = this.tacticBossRushModifiers.airShootArrowCount;
+                }
+            }
+            for (i in 0...arrowCount) {
+                var charge: Float = inf3.charge / (2 * arrowCount / 3.0) * i;
+                this.delayer.addS(null, function(): Void {
+                    if (this.telejumping && !this.playingDeathAnim && !this.playingPotionAnim) {
+                        var gameHero: en.Hero = this._level.game.hero;
+                        var var67: Float = this.get_shootStartX() / 24.0;
+                        var var71: Float = this.get_shootStartY() / 24.0;
+                        var var74: Float = gameHero.cx + gameHero.xr;
+                        var var80: Float = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
+                        var var82: Float = var67 + 0.5;
+                        var distToHero: Float = Math.sqrt((var74 - var82) * (var74 - var82) + (var80 - (var71 + 0.5)) * (var80 - (var71 + 0.5)));
+                        if (!this.inBossRoom()) {
+                            var propsTriggerDelay: Float;
+                            propsTriggerDelay = cast(inf3.props.triggerDelay, Float);
+                            if (distToHero < propsTriggerDelay) {
+                                return;
+                            }
+                        }
+                        var shootDown: Bool = this.acrossBossRoomAirShootForced && this.acrossBossRoomAirShootVertical;
+                        if (shootDown) {
+                            this.angle = -1.5707963267948966;
+                        } else {
+                            var shootStartY: Int;
+                            shootStartY = this.get_shootStartY();
+                            var var101: en.mob.AmazonTactic;
+                            var101 = this;
+                            var var103: Float;
+                            var103 = shootStartY - var101.airShootTargetY;
+                            var shootStartX: Int;
+                            shootStartX = this.get_shootStartX();
+                            var var107: en.mob.AmazonTactic;
+                            var107 = this;
+                            var var108: Float;
+                            var108 = shootStartX - var107.airShootTargetX;
+                            this.angle = Math.atan2(var103, var108);
+                        }
+                        var var112: Null<Float> = 0.5;
+                        if (var112 == null) {
+                            var112 = 1.0;
+                        }
+                        var b: en.Bullet = new en.Bullet(this, a, this.angle + 3.141592653589793, var112, "smallArrow");
+                        b.init();
+                        var diffHeight: Float = 5.0;
+                        b.setPosPixel((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight);
+                        b.maxDist = (cast 11) * 2.0 * 24.0;
+                        b.tail = en.BulletTail.Line(16772710, 1.0, null);
+                        var bSpr: HSprite = b.spr;
+                        bSpr.set(null, "amazonArrow");
+                        b.ammoSkin = "brokenAmazonArrow";
+                        var var205: Null<Float> = cast 2;
+                        if (var205 == null) {
+                            var205 = 1.0;
+                        }
+                        b.removeAllLights(true);
+                        b.createLight(16772710, 1.2 * cast(var205, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
+                        b.sprScaleX = b.sprScaleY = 1.0;
+                        b.radius = 24.0 * cast(inf3.props.width, Float);
+                        b.canHit = (inf) -> !inf.cd.fastCheck.exists(1690304512 | (this.__uid & 2097151));
+                        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16772710);
+                        return;
+                    }
+                }, charge);
+            }
+        };
+        atk3.dynOnInterrupt = function(r: Float) {
+            if (this.amazonAirShootArrowFx != null) {
+                this.amazonAirShootArrowFx.kill();
+                this.amazonAirShootArrowFx.resetAnimCursor();
+                this.amazonAirShootArrowFx = null;
+            }
+        };
         this.acrossBossRoomAirShootChance = cast(inf3.props.chance, Float);
         this.acrossBossRoomAirShootVertical = inf3.props.lock != (cast 0);
         this.bossRoomHitBeforeJump = Std.int(cast(inf3.props.triggerDelay2, Float) * this.maxLife);
@@ -1789,58 +1404,58 @@ class AmazonTactic extends en.mob.AmazonBase {
         this.teleJump.setTeleJumpData(this.jumpData);
         this.teleJump.chooseDestination = this.getSpotPosition;
         this.teleJump.listAlikes = function(): Array<Entity> {
-        var var1: Array<Entity> = ([] : Array<Entity>);
-        for (var8 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)) {
-            var1.push(var8);
-        }
-        return var1;
-    };
-        this.teleJump.onJumpChargeStartCallback = function() {
-        this.playingDelayTpAction = true;
-        this.telejumping = true;
-    };
-        this.teleJump.dynOnInterrupt = function(r: Float) {
-        this.playingDelayTpAction = false;
-        this.telejumping = false;
-        if (this.nextIsTPBool) {
-            this.nextIsTPBool = false;
-            this.tpAwayFromHero(0.15, true);
-        }
-    };
-        this.teleJump.onJumpEndCallback = function() {
-        this.telejumping = false;
-        var arg0BossRoomJumpAway: Bool = this.bossRoomJumpAway;
-        if (arg0BossRoomJumpAway) {
-            this.bossRoomJumpAway = false;
-            this.acrossBossRoomAirShootForced = true;
-            this.teleJump.resetCoolDown();
-        } else {
-            if (this.acrossBossRoomAirShootForced) {
-                this.acrossBossRoomAirShootForced = false;
-                this.acrossBossRoomAirShootPlayed = true;
+            var var1: Array<Entity> = ([] : Array<Entity>);
+            for (var8 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 52880) : Array<en.mob.AmazonTactic>)) {
+                var1.push(var8);
             }
-        }
-        var oldSkill: OldSkill = this.getOldSkill("airShoot");
-        if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-            throw "Not a OldMobSkill: " + "airShoot";
-        }
-        var airShootAttack: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
-        if (airShootAttack.chargeF > 0.0) {
-            airShootAttack.interrupt();
-        }
-        this.playingDelayTpAction = false;
-        if (this.nextIsTPBool) {
-            this.nextIsTPBool = false;
-            this.tpAwayFromHero(0.15, true);
-        }
-        this.airShoot = false;
-        this.shootStarsFx = null;
-        if (this.amazonAirShootArrowFx != null) {
-            this.amazonAirShootArrowFx.kill();
-            this.amazonAirShootArrowFx.resetAnimCursor();
-            this.amazonAirShootArrowFx = null;
-        }
-    };
+            return var1;
+        };
+        this.teleJump.onJumpChargeStartCallback = function() {
+            this.playingDelayTpAction = true;
+            this.telejumping = true;
+        };
+        this.teleJump.dynOnInterrupt = function(r: Float) {
+            this.playingDelayTpAction = false;
+            this.telejumping = false;
+            if (this.nextIsTPBool) {
+                this.nextIsTPBool = false;
+                this.tpAwayFromHero(0.15, true);
+            }
+        };
+        this.teleJump.onJumpEndCallback = function() {
+            this.telejumping = false;
+            var arg0BossRoomJumpAway: Bool = this.bossRoomJumpAway;
+            if (arg0BossRoomJumpAway) {
+                this.bossRoomJumpAway = false;
+                this.acrossBossRoomAirShootForced = true;
+                this.teleJump.resetCoolDown();
+            } else {
+                if (this.acrossBossRoomAirShootForced) {
+                    this.acrossBossRoomAirShootForced = false;
+                    this.acrossBossRoomAirShootPlayed = true;
+                }
+            }
+            var oldSkill: OldSkill = this.getOldSkill("airShoot");
+            if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                throw "Not a OldMobSkill: " + "airShoot";
+            }
+            var airShootAttack: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
+            if (airShootAttack.chargeF > 0.0) {
+                airShootAttack.interrupt();
+            }
+            this.playingDelayTpAction = false;
+            if (this.nextIsTPBool) {
+                this.nextIsTPBool = false;
+                this.tpAwayFromHero(0.15, true);
+            }
+            this.airShoot = false;
+            this.shootStarsFx = null;
+            if (this.amazonAirShootArrowFx != null) {
+                this.amazonAirShootArrowFx.kill();
+                this.amazonAirShootArrowFx.resetAnimCursor();
+                this.amazonAirShootArrowFx = null;
+            }
+        };
     }
 
     public function updateShootFxLocations(): Void {
@@ -2704,14 +2319,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var68 = var9.x + targetSpotMarker.cx;
                 var gameHero2: en.Hero;
                 gameHero2 = this._level.game.hero;
-                var var72: Room;
-                if (gameHero2._level == null) {
-                    var72 = null;
-                } else {
-                    var var74: LevelMap = (gameHero2._level == null ? null : gameHero2._level.map);
-                    var72 = var74.getRoomAt(gameHero2.cx, gameHero2.cy);
-                }
-                this.currentSpot = new tool.CPoint(var68, var72.y + targetSpotMarker.cy);
+                this.currentSpot = new tool.CPoint(var68, (gameHero2._level == null ? null : (gameHero2._level == null ? null : gameHero2._level.map).getRoomAt(gameHero2.cx, gameHero2.cy)).y + targetSpotMarker.cy);
                 var gameHero3: en.Hero;
                 gameHero3 = this._level.game.hero;
                 var var82: Room;
@@ -2725,34 +2333,25 @@ class AmazonTactic extends en.mob.AmazonBase {
                 var90 = var82.x + targetSpotMarker.cx;
                 var gameHero4: en.Hero;
                 gameHero4 = this._level.game.hero;
-                var var18: { var x: Int; var y: Int; };
-                var18 = cast {};
-                var18.x = var90;
-                var var94: Room;
-                if (gameHero4._level == null) {
-                    var94 = null;
-                } else {
-                    var var96: LevelMap = (gameHero4._level == null ? null : gameHero4._level.map);
-                    var94 = var96.getRoomAt(gameHero4.cx, gameHero4.cy);
-                }
-                var18.y = var94.y + targetSpotMarker.cy;
-                return var18;
+                return { x: var90, y: (gameHero4._level == null ? null : (gameHero4._level == null ? null : gameHero4._level.map).getRoomAt(gameHero4.cx, gameHero4.cy)).y + targetSpotMarker.cy };
             }
         }
         var minPreferredDistance: Int = 6;
         var maxPreferredDistance: Int = 12;
         var maxPreferredUpDist: Int = 6;
         var heroOnTrajectoryCheckWidth: Int = 120;
-        var bestSpotDistanceFromHero: Array<Float> = [999.0];
-        var bestSpotDistanceUpFromHero: Array<Float> = [999.0];
-        var bestSpotIndex: Array<Int> = [-1];
+        var bestSpotDistanceFromHero: Array<Float> = (untyped [999.0]);
+        var bestSpotDistanceUpFromHero: Array<Float> = (untyped [999.0]);
+        var bestSpotIndex: Array<Int> = (untyped [-1]);
         var bestSpotHasHeroOnTrajectory: Bool = true;
         var oldSpot: tool.CPoint = this.currentSpot;
         var checkHeroDistToSpot: Float;
-        var checkHeroDistUpToSpot: Array<Float> = [0.0];
+        var checkHeroDistUpToSpot: Array<Float> = (untyped [0.0]);
         var checkSpotHasHeroOnTrajectory: Bool = true;
         var checkLine: { var angle: Float; var centerX: Float; var centerY: Float; } = null;
-        var isInIdealRange: ((Float) -> Bool) = (__lam0: Float) -> __anon_27230(__ClosureCtx_6337.Ctx(minPreferredDistance, maxPreferredDistance), __lam0);
+        var isInIdealRange: ((Float) -> Bool) = function(rtLiftedArg0: Float): Bool {
+            return rtLiftedArg0 >= minPreferredDistance && rtLiftedArg0 <= maxPreferredDistance;
+        };
         for (i in 0...(this.spawnSpots.length)) {
             var checkSpot: tool.CPoint;
             checkSpot = this.spawnSpots[i];
@@ -2885,7 +2484,13 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var skillRange: Null<Int> = super.getOldSkillInfos("shoot").props.range;
         var heroSafeDistanceOffset: Int = 192;
-        var checkHeroSafeDist: ((Entity, Float, Bool) -> Bool) = (__lam0: Entity, __lam1: Float, __lam2: Bool) -> __anon_27232(__ClosureCtx_12139.Ctx(distSelfToHero, heroSafeDistanceOffset), __lam0, __lam1, __lam2);
+        var checkHeroSafeDist: ((Entity, Float, Bool) -> Bool) = function(rtLiftedArg0: Entity, entity: Float, distSelfToEntity: Bool): Bool {
+            if (entity < distSelfToHero) {
+                return true;
+            }
+            var distOffset: Float = entity - distSelfToHero;
+            return distOffset < heroSafeDistanceOffset;
+        };
         var getEntityZone: ((Entity, Int, Int, Int) -> Int) = function(entity: Entity, lowY: Int, middleY: Int, highY: Int): Int {
         var verticalDistToHero: Int = entity.cy - this._level.game.hero.cy;
         if (verticalDistToHero < highY) {
@@ -2896,7 +2501,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         return (verticalDistToHero >= middleY && lowY >= verticalDistToHero ? 0 : 1);
     };
-        var isFarEnough: ((Float, ?Null<Float>) -> Bool) = (distSelfToEntity, safeDist = 60.0) -> distSelfToEntity >= safeDist;
+        var isFarEnough: ((Float, ?Float) -> Bool) = (distSelfToEntity, safeDist = 60.0) -> distSelfToEntity >= safeDist;
         var isAtAttackRange: ((Float, Bool) -> Bool) = (this_, distSelfToEntity) -> this_ <= (cast(skillRange, Int) : Int) * 24 * (distSelfToEntity ? 1.5 : 1.0) * (this.insideRoom() ? 1.5 : 1.0);
         var var28: Room;
         if (this._level == null) {
@@ -2912,16 +2517,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var var121: Room;
         var var123: LevelMap;
         var var35: Bool;
-        if (var28 != null) {
-            var var101: Room;
-            if (this._level == null) {
-                var101 = null;
-            } else {
-                var var103: LevelMap = (this._level == null ? null : this._level.map);
-                var101 = var103.getRoomAt(this.cx, this.cy);
-            }
-            var hasMarker2: Bool = var101.hasMarker("Pulley", null);
-            if (!hasMarker2) {
+        if (var28 == null || !(this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).hasMarker("Pulley", null)) {
                 var110 = this._level.game.hero;
                 if (var110._level == null) {
                     var112 = null;
@@ -2952,37 +2548,6 @@ class AmazonTactic extends en.mob.AmazonBase {
             } else {
                 var35 = true;
             }
-        } else {
-            var110 = this._level.game.hero;
-            if (var110._level == null) {
-                var112 = null;
-            } else {
-                if (var110._level == null) {
-                    var114 = null;
-                } else {
-                    var114 = var110._level.map;
-                }
-                var112 = var114.getRoomAt(var110.cx, var110.cy);
-            }
-            if (var112 != null) {
-                var34 = this._level.game.hero;
-                if (var34._level == null) {
-                    var121 = null;
-                } else {
-                    if (var34._level == null) {
-                        var123 = null;
-                    } else {
-                        var123 = var34._level.map;
-                    }
-                    var121 = var123.getRoomAt(var34.cx, var34.cy);
-                }
-                var35 = var121.hasMarker("Pulley", null);
-            } else {
-                var35 = false;
-            }
-        }
-        var zone: Int;
-        var safeDistFromHero: Bool;
         if (var35) {
             var arPulley: Array<en.ltrap.Pulley> = pr.Level.inlineL41(this._level.entitiesByClass, 29422);
             var selectedClosePulley: en.ltrap.Pulley = null;
@@ -2998,66 +2563,49 @@ class AmazonTactic extends en.mob.AmazonBase {
                 if (pulley.triggered) {
                     continue;
                 }
-                var pulleyPressurePlate: en.inter.PulleyAttachPoint;
-                pulleyPressurePlate = pulley.triggerPlate;
+                var pulleyPressurePlate: en.inter.PulleyAttachPoint = pulley.triggerPlate;
                 var distSelfToPulley: Float;
                 if (pulleyPressurePlate == null) {
                     distSelfToPulley = 99999.0;
                 } else {
-                    var var139: Float;
-                    var139 = (this.cx + this.xr) * 24.0;
-                    var var149: Float;
-                    var149 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var var155: Float;
-                    var155 = (pulleyPressurePlate.cx + pulleyPressurePlate.xr) * 24.0;
-                    var var163: Float;
-                    var163 = (pulleyPressurePlate.cy + pulleyPressurePlate.yr) * 24.0 - pulleyPressurePlate.hei * 0.5;
+                    var var139: Float = (this.cx + this.xr) * 24.0;
+                    var var149: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var155: Float = (pulleyPressurePlate.cx + pulleyPressurePlate.xr) * 24.0;
+                    var var163: Float = (pulleyPressurePlate.cy + pulleyPressurePlate.yr) * 24.0 - pulleyPressurePlate.hei * 0.5;
                     distSelfToPulley = Math.sqrt((var139 - var155) * (var139 - var155) + (var149 - var163) * (var149 - var163));
                 }
-                if (!isAtAttackRange(distSelfToPulley, true) || !isFarEnough(distSelfToPulley)) {
-                    continue;
-                }
-                zone = getEntityZone(pulleyPressurePlate, pulleysLowZoneY, pulleysMediumZoneY, pulleysHighZoneY);
-                if (zone >= -1 && zone <= 0) {
-                    safeDistFromHero = checkHeroSafeDist(pulleyPressurePlate, distSelfToPulley, zone == -1);
+            if (!isAtAttackRange(distSelfToPulley, true)) continue;
+            if (!isFarEnough(distSelfToPulley)) continue;
+                var zone = getEntityZone(pulleyPressurePlate, pulleysLowZoneY, pulleysMediumZoneY, pulleysHighZoneY);
+            if (zone < -1 || zone > 0) continue;
+                    var safeDistFromHero = checkHeroSafeDist(pulleyPressurePlate, distSelfToPulley, zone == -1);
                     if (!safeDistFromHero) {
                         continue;
                     }
-                    if (zone != -1) {
-                        if (zone != 0) {
-                            continue;
-                        }
-                        var gameHero3: en.Hero;
-                        gameHero3 = this._level.game.hero;
-                        var var233: Float;
-                        var233 = (gameHero3.cx + gameHero3.xr) * 24.0 - pulley.get_ballCenterX();
-                        var lateralDistHeroToPulley: Float;
-                        lateralDistHeroToPulley = (var233 < 0.0 ? -var233 : var233);
-                        if (lateralDistHeroToPulley < maxHeroDistanceFromClosePulley && (lateralDistHeroToPulley < selectedClosePulleyMinDist || selectedClosePulley == null)) {
-                            selectedClosePulley = pulley;
-                        }
-                    } else {
-                        var gameHero2: en.Hero;
-                        gameHero2 = this._level.game.hero;
+            switch (zone) {
+            case -1:
+                        var gameHero2: en.Hero = this._level.game.hero;
                         var distHeroToPulley: Float;
                         if (pulleyPressurePlate == null) {
                             distHeroToPulley = 99999.0;
                         } else {
-                            var var188: Float;
-                            var188 = (gameHero2.cx + gameHero2.xr) * 24.0;
-                            var var198: Float;
-                            var198 = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
-                            var var204: Float;
-                            var204 = (pulleyPressurePlate.cx + pulleyPressurePlate.xr) * 24.0;
-                            var var214: Float;
-                            var214 = (pulleyPressurePlate.cy + pulleyPressurePlate.yr) * 24.0 - pulleyPressurePlate.hei * 0.5;
+                            var var188: Float = (gameHero2.cx + gameHero2.xr) * 24.0;
+                            var var198: Float = (gameHero2.cy + gameHero2.yr) * 24.0 - gameHero2.hei * 0.5;
+                            var var204: Float = (pulleyPressurePlate.cx + pulleyPressurePlate.xr) * 24.0;
+                            var var214: Float = (pulleyPressurePlate.cy + pulleyPressurePlate.yr) * 24.0 - pulleyPressurePlate.hei * 0.5;
                             distHeroToPulley = Math.sqrt((var188 - var204) * (var188 - var204) + (var198 - var214) * (var198 - var214));
                         }
                         if (distHeroToPulley < maxHeroDistanceFromHighPulley && (distHeroToPulley < selectedHighPulleyMinDist || selectedHighPulley == null)) {
                             selectedHighPulley = pulley;
                         }
-                    }
-                }
+            case 0:
+                        var gameHero3: en.Hero = this._level.game.hero;
+                        var var233: Float = (gameHero3.cx + gameHero3.xr) * 24.0 - pulley.get_ballCenterX();
+                        var lateralDistHeroToPulley: Float = (var233 < 0.0 ? -var233 : var233);
+                        if (lateralDistHeroToPulley < maxHeroDistanceFromClosePulley && (lateralDistHeroToPulley < selectedClosePulleyMinDist || selectedClosePulley == null)) {
+                            selectedClosePulley = pulley;
+                        }
+            }
             }
             var pickedPulley: en.ltrap.Pulley = null;
             if (selectedClosePulley != null && selectedHighPulley != null) {
@@ -3074,8 +2622,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             if (pickedPulley != null) {
                 this.curTargetEntity = pickedPulley.triggerPlate;
-                var targetPoint: tool.CPoint;
-                targetPoint = new tool.CPoint(pickedPulley.triggerPlate.cx, pickedPulley.triggerPlate.cy);
+                var targetPoint: tool.CPoint = new tool.CPoint(pickedPulley.triggerPlate.cx, pickedPulley.triggerPlate.cy);
                 return targetPoint;
             }
         }
@@ -3093,16 +2640,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         var var271: Room;
         var var273: LevelMap;
         var var56: Bool;
-        if (var241 != null) {
-            var var248: Room;
-            if (this._level == null) {
-                var248 = null;
-            } else {
-                var var250: LevelMap = (this._level == null ? null : this._level.map);
-                var248 = var250.getRoomAt(this.cx, this.cy);
-            }
-            var hasMarker3: Bool = var248.hasMarker("Barrel", null);
-            if (!hasMarker3) {
+        if (var241 == null || !(this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).hasMarker("Barrel", null)) {
                 var259 = this._level.game.hero;
                 if (var259._level == null) {
                     var261 = null;
@@ -3133,35 +2671,6 @@ class AmazonTactic extends en.mob.AmazonBase {
             } else {
                 var56 = true;
             }
-        } else {
-            var259 = this._level.game.hero;
-            if (var259._level == null) {
-                var261 = null;
-            } else {
-                if (var259._level == null) {
-                    var263 = null;
-                } else {
-                    var263 = var259._level.map;
-                }
-                var261 = var263.getRoomAt(var259.cx, var259.cy);
-            }
-            if (var261 != null) {
-                var269 = this._level.game.hero;
-                if (var269._level == null) {
-                    var271 = null;
-                } else {
-                    if (var269._level == null) {
-                        var273 = null;
-                    } else {
-                        var273 = var269._level.map;
-                    }
-                    var271 = var273.getRoomAt(var269.cx, var269.cy);
-                }
-                var56 = var271.hasMarker("Barrel", null);
-            } else {
-                var56 = false;
-            }
-        }
         if (var56) {
             var arBarrel: Array<en.inter.ExplosiveBarrel> = pr.Level.inlineL41(this._level.entitiesByClass, 51275);
             var selectedCloseBarrel: en.inter.ExplosiveBarrel = null;
@@ -3178,57 +2687,41 @@ class AmazonTactic extends en.mob.AmazonBase {
                 if (barrel == null) {
                     distSelfToBarrel = 99999.0;
                 } else {
-                    var var294: Float;
-                    var294 = (this.cx + this.xr) * 24.0;
-                    var var304: Float;
-                    var304 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-                    var var310: Float;
-                    var310 = (barrel.cx + barrel.xr) * 24.0;
-                    var var320: Float;
-                    var320 = (barrel.cy + barrel.yr) * 24.0 - barrel.hei * 0.5;
+                    var var294: Float = (this.cx + this.xr) * 24.0;
+                    var var304: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+                    var var310: Float = (barrel.cx + barrel.xr) * 24.0;
+                    var var320: Float = (barrel.cy + barrel.yr) * 24.0 - barrel.hei * 0.5;
                     distSelfToBarrel = Math.sqrt((var294 - var310) * (var294 - var310) + (var304 - var320) * (var304 - var320));
                 }
-                if (!isAtAttackRange(distSelfToBarrel, true) || !isFarEnough(distSelfToBarrel)) {
-                    continue;
-                }
-                zone = getEntityZone(barrel, barrelsLowZoneY, barrelsMediumZoneY, barrelsHighZoneY);
-                if (zone >= -1 && zone <= 0) {
-                    safeDistFromHero = checkHeroSafeDist(barrel, distSelfToBarrel, zone == -1);
+            if (!isAtAttackRange(distSelfToBarrel, true)) continue;
+            if (!isFarEnough(distSelfToBarrel)) continue;
+                var zone = getEntityZone(barrel, barrelsLowZoneY, barrelsMediumZoneY, barrelsHighZoneY);
+            if (zone < -1 || zone > 0) continue;
+                    var safeDistFromHero = checkHeroSafeDist(barrel, distSelfToBarrel, zone == -1);
                     if (!safeDistFromHero) {
                         continue;
                     }
-                    var gameHero4: en.Hero;
-                    gameHero4 = this._level.game.hero;
+                    var gameHero4: en.Hero = this._level.game.hero;
                     var distHeroToBarrel: Float;
                     if (barrel == null) {
                         distHeroToBarrel = 99999.0;
                     } else {
-                        var var346: Float;
-                        var346 = (gameHero4.cx + gameHero4.xr) * 24.0;
-                        var var356: Float;
-                        var356 = (gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5;
-                        var var362: Float;
-                        var362 = (barrel.cx + barrel.xr) * 24.0;
-                        var var372: Float;
-                        var372 = (barrel.cy + barrel.yr) * 24.0 - barrel.hei * 0.5;
+                        var var346: Float = (gameHero4.cx + gameHero4.xr) * 24.0;
+                        var var356: Float = (gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5;
+                        var var362: Float = (barrel.cx + barrel.xr) * 24.0;
+                        var var372: Float = (barrel.cy + barrel.yr) * 24.0 - barrel.hei * 0.5;
                         distHeroToBarrel = Math.sqrt((var346 - var362) * (var346 - var362) + (var356 - var372) * (var356 - var372));
                     }
                     var heroMaxDistToBarrel: Int = (zone == 0 ? maxHeroDistanceFromCloseBarrel : maxHeroDistanceFromHighBarrel);
                     if (heroMaxDistToBarrel < distHeroToBarrel) {
                         continue;
                     }
-                    if (zone != -1) {
-                        if (zone != 0 || !(distHeroToBarrel < selectedCloseBarrelMinDist) && selectedCloseBarrel != null) {
-                            continue;
-                        }
-                        selectedCloseBarrel = barrel;
-                    } else {
-                        if (!(distHeroToBarrel < selectedHighBarrelMinDist) && selectedHighBarrel != null) {
-                            continue;
-                        }
-                        selectedHighBarrel = barrel;
-                    }
-                }
+            switch (zone) {
+            case -1:
+                if (distHeroToBarrel < selectedHighBarrelMinDist || selectedHighBarrel == null) selectedHighBarrel = barrel;
+            case 0:
+                if (distHeroToBarrel < selectedCloseBarrelMinDist || selectedCloseBarrel == null) selectedCloseBarrel = barrel;
+            }
             }
             var pickedBarrel: Entity = null;
             if (selectedCloseBarrel != null && selectedHighBarrel != null) {
@@ -3286,17 +2779,13 @@ class AmazonTactic extends en.mob.AmazonBase {
     }
 
     public function defaultBehaviour(aloneInBossRoom: Bool = false): Void {
-        var var9: Float;
-        var var11: Float;
         var var12: Bool;
         if (this.aTarget != null && !super.inBossRoom()) {
-            if (this.cy < this.aTarget.cy) {
-                var aTargetCx: Float;
-                aTargetCx = this.aTarget.cx;
-                var9 = this.aTarget.cy;
-                var cx2: Float;
-                cx2 = this.cx;
-                var11 = this.cy;
+            if (this.aTarget.cy > this.cy) {
+                var aTargetCx: Float = this.aTarget.cx;
+                var var9: Float = this.aTarget.cy;
+                var cx2: Float = this.cx;
+                var var11: Float = this.cy;
                 var12 = Math.sqrt((aTargetCx - cx2) * (aTargetCx - cx2) + (var9 - var11) * (var9 - var11)) < 8.0;
             } else {
                 var12 = true;
@@ -3323,71 +2812,13 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var bossFightForcedTelejump: Bool = this.acrossBossRoomAirShootForced || this.bossRoomJumpAway;
         var var210: Bool;
-        if (super.inBossRoom() && !this.manager.noChase && !super.hasSkillCharging()) {
-            var var28: LevelMap = (this._level == null ? null : this._level.map);
-            var var153: Float = Math.abs(var28.getGroundY(this.cx, this.cy) - this.cy);
-            if (var153 > 1.0) {
+        if (super.inBossRoom() && !this.manager.noChase && !super.hasSkillCharging() && Math.abs((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) - this.cy) > 1.0) {
                 if (!this.cd.fastCheck.exists(-1742733312)) {
-                    var var37: Bool;
-                    if (this._level != null) {
-                        var var160: LevelMap = (this._level == null ? null : this._level.map);
-                        if (var160 != null) {
-                            var var163: LevelMap = (this._level == null ? null : this._level.map);
-                            var cx3: Int;
-                            cx3 = this.cx;
-                            var var167: Int;
-                            var167 = this.cy + 1;
-                            var var192: LevelMap;
-                            var var194: Int;
-                            var var195: Int;
-                            if (var163.hasColl(cx3, var167)) {
-                                var yr2: Float;
-                                yr2 = this.yr;
-                                var var31: LevelMap = (this._level == null ? null : this._level.map);
-                                var9 = var31.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                                if (yr2 >= var9 && this.dy == 0.0) {
-                                    var37 = true;
-                                } else {
-                                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                        if (this._level == null) {
-                                            var192 = null;
-                                        } else {
-                                            var192 = this._level.map;
-                                        }
-                                        var194 = this.cx;
-                                        var195 = this.cy;
-                                        var37 = var194 >= 0 && var194 < var192.wid && var195 >= 0 && var195 < var192.hei && var192.collisions[var194 + var195 * var192.wid] & 512 != 0;
-                                    } else {
-                                        var37 = false;
-                                    }
-                                }
-                            } else {
-                                if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                    if (this._level == null) {
-                                        var192 = null;
-                                    } else {
-                                        var192 = this._level.map;
-                                    }
-                                    var194 = this.cx;
-                                    var195 = this.cy;
-                                    var37 = var194 >= 0 && var194 < var192.wid && var195 >= 0 && var195 < var192.hei && var192.collisions[var194 + var195 * var192.wid] & 512 != 0;
-                                } else {
-                                    var37 = false;
-                                }
-                            }
-                        } else {
-                            var37 = false;
-                        }
-                    } else {
-                        var37 = false;
-                    }
+                    var var37: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                     var210 = !var37;
                 } else {
                     var210 = true;
                 }
-            } else {
-                var210 = false;
-            }
         } else {
             var210 = false;
         }
@@ -3402,31 +2833,32 @@ class AmazonTactic extends en.mob.AmazonBase {
             Std.downcast(oldSkill, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
             return;
         }
-        var var14: Float;
-        var var16: Float;
+
+
         var var300: Bool;
         if (this.aTarget != null && this.cd.fastCheck.exists(73400320) && !this.bossRoomJumpAway) {
             var aTarget2: Entity = this.aTarget;
             var var245: Float;
+            {
+            var var11: Float;
             if (aTarget2 == null) {
                 var245 = 99999.0;
             } else {
                 if (aTarget2 == null) {
                     var11 = 99999.0;
                 } else {
-                    var14 = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
-                    var var256: Float;
-                    var256 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                    var16 = aTarget2.cy + aTarget2.yr - 0.020833333333333332 * aTarget2.hei;
-                    var11 = var14 * var14 + (var256 - var16) * (var256 - var16);
+                    var ctlDistance = 0.020833333333333332;
+                    var var14: Float = this.cx + this.xr - (aTarget2.cx + aTarget2.xr);
+                    var var256: Float = this.cy + this.yr - ctlDistance * this.hei - (aTarget2.cy + aTarget2.yr - ctlDistance * aTarget2.hei);
+                    var11 = var14 * var14 + var256 * var256;
                 }
                 var245 = Math.sqrt(var11);
             }
-            var propsRange: Float = cast(super.getOldSkillInfos("airShoot").props.range, Int);
+            }
             var var298: Bool;
-            if (var245 < propsRange && this.isOnScreen && !this.cd.fastCheck.exists(-1742733312) && Math.abs(this.cy - this.aTarget.cy) <= 8.0) {
-                var aTarget3: Entity;
-                aTarget3 = this.aTarget;
+            if (var245 < cast(super.getOldSkillInfos("airShoot").props.range, Int) && this.isOnScreen && !this.cd.fastCheck.exists(-1742733312) && Math.abs(this.cy - this.aTarget.cy) <= 8.0) {
+                var aTarget3: Entity = this.aTarget;
+                var var11: Float;
                 if (aTarget3 == null) {
                     var11 = 99999.0;
                 } else {
@@ -3434,9 +2866,9 @@ class AmazonTactic extends en.mob.AmazonBase {
                     if (aTarget3 == null) {
                         var278 = 99999.0;
                     } else {
-                        var var284: Float;
-                        var284 = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
-                        var16 = this.cy + this.yr - 0.020833333333333332 * this.hei - (aTarget3.cy + aTarget3.yr - 0.020833333333333332 * aTarget3.hei);
+                        var ctlHalf = 0.020833333333333332;
+                        var var284: Float = this.cx + this.xr - (aTarget3.cx + aTarget3.xr);
+                        var var16: Float = this.cy + this.yr - ctlHalf * this.hei - (aTarget3.cy + aTarget3.yr - ctlHalf * aTarget3.hei);
                         var278 = var284 * var284 + var16 * var16;
                     }
                     var11 = Math.sqrt(var278);
@@ -3452,16 +2884,16 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (var300) {
             var gameHero: en.Hero = this._level.game.hero;
             var var307: Float = this.get_shootStartX() / 24.0;
-            var11 = this.get_shootStartY() / 24.0;
+            var var11: Float = this.get_shootStartY() / 24.0;
             var var312: Float = gameHero.cx + gameHero.xr;
-            var14 = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
+            var var14: Float = gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei;
             var var317: Float = var307 + 0.5;
-            var distToHero: Float = Math.sqrt((var312 - var317) * (var312 - var317) + (var14 - (var11 + 0.5)) * (var14 - (var11 + 0.5)));
+            var ctlY = var11 + 0.5;
+            var distToHero: Float = Math.sqrt((var312 - var317) * (var312 - var317) + (var14 - ctlY) * (var14 - ctlY));
             if (super.inBossRoom() || cast(super.getOldSkillInfos("airShoot").props.triggerDelay, Float) < distToHero) {
                 this.curTarget = this.getShootingTarget();
                 if (this.curTarget != null && !super.isChargingSkill("airShoot")) {
-                    var oldSkill2: OldSkill;
-                    oldSkill2 = super.getOldSkill("airShoot");
+                    var oldSkill2: OldSkill = super.getOldSkill("airShoot");
                     if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                         throw "Not a OldMobSkill: " + "airShoot";
                     }
@@ -3472,58 +2904,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var var415: Bool;
         if (this.manager.currentHeroRoom != null && this.manager.currentHeroRoom.rType != "Boss" || bossFightForcedTelejump) {
-            if (this._level != null) {
-                var var355: LevelMap = (this._level == null ? null : this._level.map);
-                if (var355 != null) {
-                    var var358: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx4: Int;
-                    cx4 = this.cx;
-                    var var363: Int;
-                    var363 = this.cy + 1;
-                    var var395: LevelMap;
-                    var var397: Int;
-                    var var398: Int;
-                    if (var358.hasColl(cx4, var363)) {
-                        var yr3: Float;
-                        yr3 = this.yr;
-                        var var383: LevelMap = (this._level == null ? null : this._level.map);
-                        var11 = var383.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr3 >= var11 && this.dy == 0.0) {
-                            var415 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var395 = null;
-                                } else {
-                                    var395 = this._level.map;
-                                }
-                                var397 = this.cx;
-                                var398 = this.cy;
-                                var415 = var397 >= 0 && var397 < var395.wid && var398 >= 0 && var398 < var395.hei && var395.collisions[var397 + var398 * var395.wid] & 512 != 0;
-                            } else {
-                                var415 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var395 = null;
-                            } else {
-                                var395 = this._level.map;
-                            }
-                            var397 = this.cx;
-                            var398 = this.cy;
-                            var415 = var397 >= 0 && var397 < var395.wid && var398 >= 0 && var398 < var395.hei && var395.collisions[var397 + var398 * var395.wid] & 512 != 0;
-                        } else {
-                            var415 = false;
-                        }
-                    }
-                } else {
-                    var415 = false;
-                }
-            } else {
-                var415 = false;
-            }
+            var415 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var415 = false;
         }
@@ -3542,58 +2923,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var var60: Bool;
         if (aloneInBossRoom) {
-            if (this._level != null) {
-                var var451: LevelMap = (this._level == null ? null : this._level.map);
-                if (var451 != null) {
-                    var var454: LevelMap = (this._level == null ? null : this._level.map);
-                    var cx5: Int;
-                    cx5 = this.cx;
-                    var var459: Int;
-                    var459 = this.cy + 1;
-                    var var491: LevelMap;
-                    var var493: Int;
-                    var var494: Int;
-                    if (var454.hasColl(cx5, var459)) {
-                        var yr4: Float;
-                        yr4 = this.yr;
-                        var var479: LevelMap = (this._level == null ? null : this._level.map);
-                        var14 = var479.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                        if (yr4 >= var14 && this.dy == 0.0) {
-                            var60 = true;
-                        } else {
-                            if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                                if (this._level == null) {
-                                    var491 = null;
-                                } else {
-                                    var491 = this._level.map;
-                                }
-                                var493 = this.cx;
-                                var494 = this.cy;
-                                var60 = var493 >= 0 && var493 < var491.wid && var494 >= 0 && var494 < var491.hei && var491.collisions[var493 + var494 * var491.wid] & 512 != 0;
-                            } else {
-                                var60 = false;
-                            }
-                        }
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var491 = null;
-                            } else {
-                                var491 = this._level.map;
-                            }
-                            var493 = this.cx;
-                            var494 = this.cy;
-                            var60 = var493 >= 0 && var493 < var491.wid && var494 >= 0 && var494 < var491.hei && var491.collisions[var493 + var494 * var491.wid] & 512 != 0;
-                        } else {
-                            var60 = false;
-                        }
-                    }
-                } else {
-                    var60 = false;
-                }
-            } else {
-                var60 = false;
-            }
+            var60 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         } else {
             var60 = false;
         }
@@ -3605,64 +2935,11 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             Std.downcast(oldSkill3, tool.skill.OldMobSkill).prepareOnOwnerTarget(null, null);
         }
-        var var61: Bool;
-        if (this._level != null) {
-            var var536: LevelMap = (this._level == null ? null : this._level.map);
-            if (var536 != null) {
-                var var539: LevelMap = (this._level == null ? null : this._level.map);
-                var cx6: Int;
-                cx6 = this.cx;
-                var var544: Int;
-                var544 = this.cy + 1;
-                var var578: LevelMap;
-                var var580: Int;
-                var var581: Int;
-                if (var539.hasColl(cx6, var544)) {
-                    var yr5: Float;
-                    yr5 = this.yr;
-                    var var564: LevelMap = (this._level == null ? null : this._level.map);
-                    var16 = var564.getGroundYr(this.cx, this.cy, this.xr, this.yr);
-                    if (yr5 >= var16 && this.dy == 0.0) {
-                        var61 = true;
-                    } else {
-                        if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                            if (this._level == null) {
-                                var578 = null;
-                            } else {
-                                var578 = this._level.map;
-                            }
-                            var580 = this.cx;
-                            var581 = this.cy;
-                            var61 = var580 >= 0 && var580 < var578.wid && var581 >= 0 && var581 < var578.hei && var578.collisions[var580 + var581 * var578.wid] & 512 != 0;
-                        } else {
-                            var61 = false;
-                        }
-                    }
-                } else {
-                    if (!this.ignoreSlopes && Math.abs(this.dy) < 0.1) {
-                        if (this._level == null) {
-                            var578 = null;
-                        } else {
-                            var578 = this._level.map;
-                        }
-                        var580 = this.cx;
-                        var581 = this.cy;
-                        var61 = var580 >= 0 && var580 < var578.wid && var581 >= 0 && var581 < var578.hei && var578.collisions[var580 + var581 * var578.wid] & 512 != 0;
-                    } else {
-                        var61 = false;
-                    }
-                }
-            } else {
-                var61 = false;
-            }
-        } else {
-            var61 = false;
-        }
+        var var61: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (var61 && this.aTarget != null && !this.manager.noChase && !super.moveBlocked() && this.isOnScreen && super.canBeDetected() && !super.hasSkillCharging() && !this.cd.fastCheck.exists(1044381696) && !this.cd.fastCheck.exists(1046478848) && !this.cd.fastCheck.exists(-1742733312) && !bossFightForcedTelejump) {
             this.curTarget = this.getShootingTarget();
             if (this.curTarget != null) {
-                var oldSkill4: OldSkill;
-                oldSkill4 = super.getOldSkill("shoot");
+                var oldSkill4: OldSkill = super.getOldSkill("shoot");
                 if (!Std.is(oldSkill4, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "shoot";
                 }
@@ -3803,15 +3080,13 @@ class AmazonTactic extends en.mob.AmazonBase {
         if (this.inSecondBossFight) {
             var var111: Bool;
             if (this.manager.amazonSurvival != null) {
-                var managerAmazonSurvival3: en.mob.AmazonSurvival;
-                managerAmazonSurvival3 = this.manager.amazonSurvival;
+                var managerAmazonSurvival3: en.mob.AmazonSurvival = this.manager.amazonSurvival;
                 var111 = managerAmazonSurvival3.life > 0 && !managerAmazonSurvival3.destroyed;
             } else {
                 var111 = false;
             }
             if (var111 && !this.manager.amazonSurvival.cd.fastCheck.exists(-1746927616)) {
-                var gameHero: en.Hero;
-                gameHero = this._level.game.hero;
+                var gameHero: en.Hero = this._level.game.hero;
                 var var38: Room;
                 if (gameHero._level == null) {
                     var38 = null;
@@ -3819,13 +3094,11 @@ class AmazonTactic extends en.mob.AmazonBase {
                     var var40: LevelMap = (gameHero._level == null ? null : gameHero._level.map);
                     var38 = var40.getRoomAt(gameHero.cx, gameHero.cy);
                 }
-                var markerBehindDoor: Marker;
-                markerBehindDoor = var38.getMarker("CustomSpot", "behindDoor");
+                var markerBehindDoor: Marker = var38.getMarker("CustomSpot", "behindDoor");
                 if (this.teleportTo == null) {
                     this.teleportTo = new tool.CPoint(0, 0);
                 }
-                var markerBehindDoorCx: Int;
-                markerBehindDoorCx = markerBehindDoor.cx;
+                var markerBehindDoorCx: Int = markerBehindDoor.cx;
                 var var131: Room;
                 if (this._level == null) {
                     var131 = null;
@@ -3834,8 +3107,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     var131 = var133.getRoomAt(this.cx, this.cy);
                 }
                 this.teleportTo.cx = markerBehindDoorCx + var131.x;
-                var markerBehindDoorCy: Int;
-                markerBehindDoorCy = markerBehindDoor.cy;
+                var markerBehindDoorCy: Int = markerBehindDoor.cy;
                 var var44: Room;
                 if (this._level == null) {
                     var44 = null;
@@ -3844,25 +3116,20 @@ class AmazonTactic extends en.mob.AmazonBase {
                     var44 = var142.getRoomAt(this.cx, this.cy);
                 }
                 this.teleportTo.cy = markerBehindDoorCy + var44.y;
-                var cd4: tool.Cooldown;
-                cd4 = this.cd;
+                var cd4: tool.Cooldown = this.cd;
                 cd4._setF(-1732247552, 3.0 * this.cd.baseFps, false);
-                var cd5: tool.Cooldown;
-                cd5 = this.cd;
+                var cd5: tool.Cooldown = this.cd;
                 cd5._setF(-1746927616, 99999.0 * this.cd.baseFps, false);
-                var cd6: tool.Cooldown;
-                cd6 = this.cd;
+                var cd6: tool.Cooldown = this.cd;
                 cd6._setF(-1744830464, 99999.0 * this.cd.baseFps, false);
                 super.interruptSkills();
                 this.unlockAi();
-                var oldSkill2: OldSkill;
-                oldSkill2 = super.getOldSkill("teleport");
+                var oldSkill2: OldSkill = super.getOldSkill("teleport");
                 if (!Std.is(oldSkill2, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "teleport";
                 }
                 Std.downcast(oldSkill2, tool.skill.OldMobSkill).resetCoolDown();
-                var oldSkill3: OldSkill;
-                oldSkill3 = super.getOldSkill("teleport");
+                var oldSkill3: OldSkill = super.getOldSkill("teleport");
                 if (!Std.is(oldSkill3, tool.skill.OldMobSkill)) {
                     throw "Not a OldMobSkill: " + "teleport";
                 }
@@ -3876,47 +3143,42 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 0, null);
+        gc.cm.__add(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_defeat.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
         if (this.inSecondBossFight) {
             gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd._setF(-1744830464, 99999.0 * this.cd.baseFps, false);
     }, 0, null);
-            gc.cm.__add(() -> this.tpAwayFromHeroBool = false, 0, null);
+            gc.cm.__add(function(): Void { this.tpAwayFromHeroBool = false; }, 0, null);
             if (this.manager.activeAmazon.length == 1) {
                 if (Std.is(this.manager.activeAmazon[0].amazon, en.mob.AmazonTactic)) {
-                    gc.cm.__add(() -> this.spr.get_anim().play("death", null, null), 0, null);
-                    gc.cm.__add(() -> this.startPotionAnim(), 0, null);
-                    gc.cm.__add(() -> this.gravity = 0.065, 0, null);
+                    gc.cm.__add(function(): Void { this.spr.get_anim().play("death", null, null); }, 0, null);
+                    gc.cm.__add(function(): Void { this.startPotionAnim(); }, 0, null);
+                    gc.cm.__add(function(): Void { this.gravity = 0.065; }, 0, null);
                     gc.cm.__add(__anon_27242, 800, null);
                 }
             }
-            gc.cm.__add(() -> this.drinkPotion(cast 0), 0, null);
+            gc.cm.__add(function(): Void { this.drinkPotion(cast 0); }, 0, null);
             gc.cm.__add(__anon_27244, 400, null);
             if (this.inSecondBossFight) {
-                gc.cm.__add(() -> this.inSecondBossFight = false, 0, null);
-                gc.cm.__add(() -> this.secondBossFightPotionTaken = true, 0, null);
+                gc.cm.__add(function(): Void { this.inSecondBossFight = false; }, 0, null);
+                gc.cm.__add(function(): Void { this.secondBossFightPotionTaken = true; }, 0, null);
             }
             if (this.manager.amazonSurvival != null && this.manager.amazonSurvival.cd != null) {
                 if (this.manager.amazonSurvival.cd.fastCheck.exists(-1746927616)) {
-                    gc.cm.__add(() -> this.manager.amazonSurvival.drinkPotion(), 0, null);
+                    gc.cm.__add(function(): Void { this.manager.amazonSurvival.drinkPotion(); }, 0, null);
                     if (this.inSecondBossFight) {
-                        gc.cm.__add(() -> this.manager.amazonSurvival.secondBossFightPotionTaken = true, 0, null);
-                        gc.cm.__add(() -> this.manager.amazonSurvival.inSecondBossFight = false, 0, null);
-                        gc.cm.__add(() -> this.manager.amazonSurvival.tpAwayFromHeroBool = false, 0, null);
+                        gc.cm.__add(function(): Void { this.manager.amazonSurvival.secondBossFightPotionTaken = true; }, 0, null);
+                        gc.cm.__add(function(): Void { this.manager.amazonSurvival.inSecondBossFight = false; }, 0, null);
+                        gc.cm.__add(function(): Void { this.manager.amazonSurvival.tpAwayFromHeroBool = false; }, 0, null);
                     }
                 }
-                var amazonSurvivalCx: Float;
-                amazonSurvivalCx = this.manager.amazonSurvival.cx;
-                var amazonSurvivalCy: Float;
-                amazonSurvivalCy = this.manager.amazonSurvival.cy;
-                var cx2: Float;
-                cx2 = this.cx;
-                var cy2: Float;
-                cy2 = this.cy;
+                var amazonSurvivalCx: Float = this.manager.amazonSurvival.cx;
+                var amazonSurvivalCy: Float = this.manager.amazonSurvival.cy;
+                var cx2: Float = this.cx;
+                var cy2: Float = this.cy;
                 if (Math.sqrt((amazonSurvivalCx - cx2) * (amazonSurvivalCx - cx2) + (amazonSurvivalCy - cy2) * (amazonSurvivalCy - cy2)) > 16.0) {
-                    gc.cm.__add(() -> this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null), 0, null);
+                    gc.cm.__add(function(): Void { this._level.viewport.goTo((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null); }, 0, null);
                 } else {
                     gc.cm.__add(function() {
         var managerAmazonSurvival: en.mob.AmazonSurvival = this.manager.amazonSurvival;
@@ -3930,49 +3192,45 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             gc.cm.__add(__anon_27254, 1000, null);
             if (this.inSecondBossFight) {
-                gc.cm.__add(() -> this.endBossFight(0.1), 0, null);
-                gc.cm.__add(() -> this.inFirstBossFight = false, 0, null);
+                gc.cm.__add(function(): Void { this.endBossFight(0.1); }, 0, null);
+                gc.cm.__add(function(): Void { this.inFirstBossFight = false; }, 0, null);
                 if (this.manager.amazonSurvival != null && this.manager.amazonSurvival.cd != null && this.manager.amazonSurvival.cd.fastCheck.exists(-1746927616)) {
-                    gc.cm.__add(() -> this.manager.amazonSurvival.interruptSkills(), 0, null);
-                    gc.cm.__add(() -> this.manager.amazonSurvival.unlockAi(), 0, null);
+                    gc.cm.__add(function(): Void { this.manager.amazonSurvival.interruptSkills(); }, 0, null);
+                    gc.cm.__add(function(): Void { this.manager.amazonSurvival.unlockAi(); }, 0, null);
                     gc.cm.__add(function() {
         var amazonSurvivalCd: tool.Cooldown = this.manager.amazonSurvival.cd;
         amazonSurvivalCd._unsetK(-1746927616);
     }, 0, null);
-                    gc.cm.__add(() -> this.manager.amazonSurvival.endBossFight(0.1), 0, null);
+                    gc.cm.__add(function(): Void { this.manager.amazonSurvival.endBossFight(0.1); }, 0, null);
                 }
             }
-            gc.cm.__add(() -> this.manager.fireScroll = false, 0, null);
+            gc.cm.__add(function(): Void { this.manager.fireScroll = false; }, 0, null);
             gc.cm.__add(function() {
+        var cdInst: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
         var managerCd: tool.Cooldown = this.manager.cd;
         managerCd._setF(-1723858944, 3.0 * this.manager.cd.baseFps, false);
     }, 0, null);
             if (this.inSecondBossFight) {
-                gc.cm.__add(() -> this.secondBossFightPotionTaken = true, 0, null);
+                gc.cm.__add(function(): Void { this.secondBossFightPotionTaken = true; }, 0, null);
             }
             gc.cm.__add(__anon_27264, 500, null);
             if (this.inSecondBossFight) {
-                gc.cm.__add(() -> this.inSecondBossFight = false, 0, null);
+                gc.cm.__add(function(): Void { this.inSecondBossFight = false; }, 0, null);
             }
-            gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
+            gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
             gc.cm.__add(function() {
-        
         var viewport2: Viewport = this._level.viewport;
         var tw2: Tweenie = viewport2.tw;
-        
-        
-        
-
-        tw2.create_(function(): Dynamic { return viewport2.zoom; }, (__anon_27269).bind(viewport2, _), null, 1.0, null, 500.0).update(viewport2.updateSizes);
+        tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(rpZoom: Dynamic): Void { viewport2.set_zoom(cast(rpZoom, Float)); }, null, 1.0, null, 500.0).update(viewport2.updateSizes);
     }, 0, null);
-            gc.cm.__add(() -> this.tryToPreventDeathBool = false, 0, null);
-            gc.cm.__add(() -> this.unlockAi(), 0, null);
-            gc.cm.__add(() -> gc.destroyed = true, 0, null);
-            gc.cm.__add(() -> this.endPotionAnim(), 0, null);
+            gc.cm.__add(function(): Void { this.tryToPreventDeathBool = false; }, 0, null);
+            gc.cm.__add(function(): Void { this.unlockAi(); }, 0, null);
+            gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
+            gc.cm.__add(function(): Void { this.endPotionAnim(); }, 0, null);
         } else {
-            gc.cm.__add(() -> this.startDeathAnim(), 0, null);
-            gc.cm.__add(() -> this.gravity = 0.065, 0, null);
+            gc.cm.__add(function(): Void { this.startDeathAnim(); }, 0, null);
+            gc.cm.__add(function(): Void { this.gravity = 0.065; }, 0, null);
             gc.cm.__add(function() {
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd._unsetK(-1738539008);
@@ -3982,23 +3240,33 @@ class AmazonTactic extends en.mob.AmazonBase {
         arg0Cd._unsetK(2097152);
     }, 0, null);
             if (this.manager.activeAmazon.length == 1) {
-                gc.cm.__add(() -> __anon_27278(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
+                gc.cm.__add(function(): Void {
+                    this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
+                }, 0, null);
                 gc.cm.__add(__anon_27280, 0, "deathAnim");
-                gc.cm.__add(() -> __anon_27281(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
-                gc.cm.__add(() -> __anon_27283(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
+                gc.cm.__add(function(): Void {
+                    gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
+                }, 0, null);
+                gc.cm.__add(function(): Void {
+                    gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
+                }, 0, null);
             } else {
-                gc.cm.__add(() -> this.checkForBossRushEnrage(), 0, null);
-                gc.cm.__add(() -> this.spr.get_anim().play("death", null, null).stopOnLastFrame(), 0, null);
+                gc.cm.__add(function(): Void { this.checkForBossRushEnrage(); }, 0, null);
+                gc.cm.__add(function(): Void { this.spr.get_anim().play("death", null, null).stopOnLastFrame(); }, 0, null);
                 gc.cm.__add(__anon_27287, 1300, null);
-                gc.cm.__add(() -> __anon_27288(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
-                gc.cm.__add(() -> __anon_27290(__ClosureCtx_12151.Ctx(gc, this)), 0, null);
+                gc.cm.__add(function(): Void {
+                    gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
+                }, 0, null);
+                gc.cm.__add(function(): Void {
+                    gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
+                }, 0, null);
             }
             gc.cm.__add(__anon_27292, 350, null);
-            gc.cm.__add(() -> this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null), 0, null);
-            gc.cm.__add(() -> this.kill(), 0, null);
-            gc.cm.__add(() -> this._level.viewport.track(this._level.game.hero, null), 0, null);
-            gc.cm.__add(() -> this.tryToPreventDeathBool = false, 0, null);
-            gc.cm.__add(() -> gc.destroyed = true, 0, null);
+            gc.cm.__add(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
+            gc.cm.__add(function(): Void { this.kill(); }, 0, null);
+            gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
+            gc.cm.__add(function(): Void { this.tryToPreventDeathBool = false; }, 0, null);
+            gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
         }
         return false;
     }

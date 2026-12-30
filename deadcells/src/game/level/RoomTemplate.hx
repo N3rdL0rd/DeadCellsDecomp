@@ -30,124 +30,12 @@ class RoomTemplate {
     public var possibleExits: Int;
 
     public function new(dat: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; }, flip: Null<Bool> = false, flipLink: Null<Bool> = false) {
-        var tmxResource: hxd.res.Any = cast null;
-        var var13: Dynamic = null;
-        var y: Int = 0;
-        var wid2: Int;
-        var x: Int = 0;
-        var tmxWidth: Int;
-        var ia: Int;
-        var wid4: Int;
-        var ib: Int;
-        var cell: Int;
-        var var154: UInt;
-        var cellType: ColType;
-        var hei3: Int;
-        var wid6: Int;
-        var datId: String;
-        var cols2: Array<ColType>;
-        var wid7: Int;
-        var var227: Int;
-        var datId2: String;
-        var hei4: Int;
-        var cols3: Array<ColType>;
-        var wid8: Int;
-        var var259: Int;
-        var datId3: String;
-        var wid9: Int;
-        var wid10: Int;
-        var wid11: Int;
-        var datId4: String;
-        var wid12: Int;
-        var wid13: Int;
-        var var342: Int;
-        var var352: UInt;
-        var var3510: Int;
-        var wid14: Int;
-        var wid15: Int;
-        var wid16: Int;
-        var var404: Int;
-        var wid17: Int;
-        var var408: Int;
-        var wid18: Int;
-        var hei7: Int;
-        var wid20: Int;
-        var idx: Int;
-        var col: ColType;
-        var l: Int;
-        var valid: Bool;
-        var datId5: String;
-        var var57: RoomLinkType;
-        var tmxMarkerType2: String;
-        var markerId: String;
-        var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic> = cast null;
-        var byId2: haxe.ds.StringMap<Dynamic>;
-        var cdbMarkerDef: { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; } = null;
-        var tmxMarkerType: String;
-        var var518: String;
-        var tmxMarkerX: Float;
-        var var523: String;
-        var var525: String;
-        var tmxMarkerY: Float;
-        var defaultXr: Null<Float>;
-        var defaultYr: Null<Float>;
-        var mCx: Int;
-        var mCy: Int;
-        var mXr: Float;
-        var mYr: Float;
-        var mWidth: Int;
-        var mHeight: Int;
-        var tmxMarkerShape: tiled.TmxShape = cast null;
-        var var562: Float;
-        var tmxMarkerWidth: Float;
-        var wid21: Int;
-        var var571: Int;
-        var var3610: Int;
-        var xr: Null<Float>;
-        var yr: Null<Float>;
-        var int2: Int;
-        var dir: Int;
-        var m: Marker = cast null;
-        var wid3: Int;
-        var wid22: Int;
-        var wid23: Int;
-        var wid24: Int;
-        var markers2: Array<Marker>;
-        var var644: String;
-        var tmxMarkerType3: String;
-        var var650: String;
-        var tmxMarkerId: Int;
-        var var655: String;
-        var var657: String;
-        var var658: String;
-        var var660: String;
-        var var661: String;
-        var hei8: Int;
-        var hei9: Int;
-        var var710: Int;
-        var wid26: Int;
-        var pcol: ColType;
-        var var721: Int;
-        var wid27: Int;
-        var var725: Int;
-        var var738: Int;
-        var wid28: Int;
-        var var742: Int;
-        var var743: Int;
-        var datId6: String;
-        var lnkType: RoomLinkType;
-        var var802: Int;
+        var self=this;var tmxResource:hxd.res.Any;
         this.dat = dat;
         var tmxPath: String = 'tiled/tmx/${Data.Room_group.NAMES[dat.group]}/${dat.id}.tmx';
         try {
             tmxResource = hxd.Res.load(tmxPath);
-        } catch (var13:Dynamic) {
-            var check: Bool = Std.is(var13, hxd.fs.NotFound);
-            if (check) {
-                var13;
-                throw 'Tmx missing for room ${dat.id} with path $tmxPath';
-            }
-            throw var13;
+        }catch(e:hxd.fs.NotFound){            throw 'Tmx missing for room ${dat.id} with path $tmxPath';
         }
         var tmx: tiled.Tmx = tiled.TmxXmlParser.parseRes(tmxResource, null);
         this.wid = tmx.width;
@@ -156,7 +44,7 @@ class RoomTemplate {
         var var116: Int = this.wid * this.hei;
         var var119: Array<ColType> = ([] : Array<ColType>);
         if (var116 > 0) {
-            var119[var116 - 1] = null;
+            var119[var116 - 1] = cast(null,ColType);
         }
         this.cols = var119;
         this.name = dat.id + (cast(flip, Bool) ? " <=>" : "");
@@ -167,35 +55,16 @@ class RoomTemplate {
         var lnkLayer: tiled.TmxTileLayer = tmx.rootLayer.findTileLayer("lnk");
         var markersLayer: tiled.TmxObjectLayer = tmx.rootLayer.findObjectLayer("markers");
         var colTilesetFirstGid: Null<Int> = tmx.tilesetGIDs.get("col");
-        var13 = tmx.tilesetGIDs.get("lnk");
-        var lnkTilesetFirstGid: Null<Int> = var13;
-        var hei2: Int = this.hei;
-        for (y in 0...hei2) {
-            wid2 = this.wid;
-            for (x in 0...wid2) {
-                tmxWidth = tmx.width;
-                ia = x + y * tmx.width;
-                if (cast(flip, Bool)) {
-                    wid4 = this.wid;
-                    ib = this.wid - x - 1 + y * tmx.width;
-                } else {
-                    ib = ia;
-                }
-                cell = colLayer.data[ib] & tiled.Tmx.CLEAR_UPPER_BITS;
+        var lnkTilesetFirstGid:Null<Int>=tmx.tilesetGIDs.get("lnk");
+        for (y in 0...this.hei) {
+            for (x in 0...this.wid) {
+                var ia=x+y*tmx.width;var ib=cast(flip,Bool)?this.wid-x-1+y*tmx.width:ia;
+                var cell:UInt = colLayer.data[ib] & tiled.Tmx.CLEAR_UPPER_BITS;
                 if ((0 : UInt) < (cell : UInt)) {
-                    var154 = cell - cast(colTilesetFirstGid, Int) + 1;
-                    cell = var154;
-                    if (!((cell : UInt) < (0 : UInt))) {
-                        if (var154 > RoomTemplate.MAX_COL_CELL_ID) {
-                            var13 = (var154 : Float);
-                            throw 'Illegal col cell! #${Std.string(var13)} at $x,$y in ${dat.id}';
-                        }
-                    } else {
-                        var13 = (var154 : Float);
-                        throw 'Illegal col cell! #${Std.string(var13)} at $x,$y in ${dat.id}';
-                    }
+                    cell=cell-cast(colTilesetFirstGid,Int)+1;
+                    if(cell<0 || cell>RoomTemplate.MAX_COL_CELL_ID) throw 'Illegal col cell! #$cell at $x,$y in ${dat.id}';
                 }
-                cellType = RoomTemplate.getCellType(cell);
+                var cellType: ColType = RoomTemplate.getCellType(cell);
                 if (cast(flip, Bool)) {
                     switch (cellType) {
                         case SlopeRight:
@@ -208,121 +77,72 @@ class RoomTemplate {
                 this.cols[ia] = cellType;
             }
         }
-        var wid5: Int = this.wid;
-        for (x1 in 0...wid5) {
-            hei3 = this.hei;
-            for (y in 0...hei3) {
-                wid6 = this.wid;
+        for (x1 in 0...this.wid) {
+            for (y in 0...this.hei) {
                 if (this.cols[x1 + y * this.wid] == ColType.Ladder) {
                     if ((y == 0 || y == this.hei - 1) && dat.group != 105 && dat.group != 104) {
-                        datId = dat.id;
-                        throw 'Invalid ladder on ${dat.id} at [$x1,$y]';
+                        throw 'Invalid ladder on ${dat.id}' + ' at [$x1,$y]';
                     }
-                    cols2 = cast this.cols;
-                    wid7 = this.wid;
-                    var227 = Type.enumIndex(cols2[x1 + (y - 1) * this.wid]);
-                    switch (var227) {
-                        case 1, 2, 3, 5:
+                    switch(this.cols[x1+(y-1)*this.wid]) {
+                        case Plain,OneWay,Ladder,Invisible:
                         default:
-                            datId2 = dat.id;
-                            throw 'Invalid ladder on ${dat.id} at [$x1,$y]';
+                            throw 'Invalid ladder on ${dat.id}' + ' at [$x1,$y]';
                     }
-                    hei4 = this.hei;
                     if (y < this.hei - 1) {
-                        cols3 = cast this.cols;
-                        wid8 = this.wid;
-                        var259 = Type.enumIndex(cols3[x1 + (y + 1) * this.wid]);
-                        switch (var259) {
-                            case 1, 2, 3, 5:
+                        switch(this.cols[x1+(y+1)*this.wid]) {
+                            case Plain,OneWay,Ladder,Invisible:
                             default:
                                 if (dat.group != 105 && dat.group != 104) {
-                                    datId3 = dat.id;
-                                    throw 'Invalid ladder on ${dat.id} at [$x1,$y]';
+                                    throw 'Invalid ladder on ${dat.id}' + ' at [$x1,$y]';
                                 }
                         }
                     }
                 }
-                wid9 = this.wid;
                 if (this.cols[x1 + y * this.wid] == ColType.Empty) {
-                    wid10 = this.wid;
                     if (this.cols[x1 + (y - 1) * this.wid] == ColType.Plain) {
-                        wid11 = this.wid;
                         if (this.cols[x1 + (y + 1) * this.wid] == ColType.Plain) {
-                            datId4 = dat.id;
-                            throw 'Missing RollZone on ${dat.id} at [$x1,$y]';
+                            throw 'Missing RollZone on ${dat.id}' + ' at [$x1,$y]';
                         }
                     }
                 }
             }
         }
         var lnkData: Array<Int> = ([] : Array<Int>);
-        var hei5: Int = this.hei;
-        for (y1 in 0...hei5) {
-            wid12 = this.wid;
-            for (x in 0...wid12) {
-                wid13 = this.wid;
-                var342 = lnkLayer.data[y1 * this.wid + x];
-                var342 = var342 & tiled.Tmx.CLEAR_UPPER_BITS;
-                if ((0 : UInt) < (var342 : UInt)) {
-                    var352 = var342 - cast(lnkTilesetFirstGid, Int) + 1;
-                    cell = var352;
-                    if (!((cell : UInt) < (1 : UInt))) {
-                        if ((8 : UInt) < (var352 : UInt)) {
-                            var13 = (var352 : Float);
-                            throw 'Illegal lnk cell! #${Std.string(var13)} at $x,$y1 in ${dat.id}';
-                        }
-                    } else {
-                        var13 = (var352 : Float);
-                        throw 'Illegal lnk cell! #${Std.string(var13)} at $x,$y1 in ${dat.id}';
-                    }
-                    var3510 = cell;
-                } else {
-                    var3510 = var342;
-                }
-                wid14 = this.wid;
-                lnkData[y1 * this.wid + x] = var3510;
+        for (y1 in 0...this.hei) {
+            for (x in 0...this.wid) {
+                var cell:UInt=lnkLayer.data[y1*this.wid+x]&tiled.Tmx.CLEAR_UPPER_BITS;
+                if(cell>0){cell=cell-cast(lnkTilesetFirstGid,Int)+1;
+                    if(cell<1||cell>8)throw 'Illegal lnk cell! #$cell at $x,$y1 in ${dat.id}';}
+                lnkData[y1*this.wid+x]=cell;
             }
         }
         var var386: Int = this.wid * this.hei;
         var var390: Array<Bool> = [];
         if (var386 > 0) {
-            var13 = cast(null, Bool);
-            var390[var386 - 1] = cast var13;
+            var390[var386-1]=cast(null,Bool);
         }
         var tmpGrid: Array<Bool> = var390;
-        var tmpGridLength: Int = tmpGrid.length;
-        for (i in 0...tmpGridLength) {
-            var13 = false;
-            tmpGrid[i] = cast var13;
+        for (i in 0...tmpGrid.length) {
+            tmpGrid[i]=false;
         }
         if (cast(flip, Bool)) {
             var old: Array<Int> = lnkData.copy();
-            var hei6: Int = this.hei;
-            for (y in 0...hei6) {
-                wid15 = this.wid;
-                for (x in 0...wid15) {
-                    wid16 = this.wid;
-                    var404 = x + y * this.wid;
-                    wid17 = this.wid;
-                    var408 = this.wid - 1 - x;
-                    wid18 = this.wid;
-                    lnkData[var404] = old[var408 + y * this.wid];
+            for (y in 0...this.hei) {
+                for (x in 0...this.wid) {
+                    lnkData[x+y*this.wid]=old[this.wid-1-x+y*this.wid];
                 }
             }
         }
-        var wid19: Int = this.wid;
-        for (x in 0...wid19) {
-            hei7 = this.hei;
-            for (y in 0...hei7) {
-                wid20 = this.wid;
-                idx = x + y * this.wid;
-                col = this.cols[idx];
+        for (x in 0...this.wid) {
+            for (y in 0...this.hei) {
+                var idx: Int = x + y * this.wid;
+                var col = this.cols[idx];
                 if (col == ColType.Empty) {
                     continue;
                 }
-                l = lnkData[idx];
-                if (l >= 1 && l <= 6) {
-                    valid = col == ColType.Ladder || col == ColType.OneWay || col == ColType.RollZone || col == ColType.SlopeRight || col == ColType.SlopeLeft;
+                var l: Int = lnkData[idx];
+                if(l<1 || l>6)continue;{
+                    var valid: Bool = col == ColType.Ladder || col == ColType.OneWay || col == ColType.RollZone || col == ColType.SlopeRight || col == ColType.SlopeLeft;
                     if ((l == 2 || l == 4 || l == 5) && (x == 0 || x == this.wid - 1)) {
                         valid = false;
                     }
@@ -330,7 +150,6 @@ class RoomTemplate {
                         valid = false;
                     }
                     if (!valid) {
-                        datId5 = dat.id;
                         throw 'Error on ${dat.id} at [$x,$y]: collision on link.';
                     }
                 }
@@ -348,7 +167,7 @@ class RoomTemplate {
         this.addVLinks(6, 0, lnkData, tmpGrid);
         if (cast(flipLink, Bool)) {
             for (lnk in this.links) {
-                var57 = lnk.type;
+                var var57: RoomLinkType = lnk.type;
                 switch (var57) {
                     case Enter:
                         var57 = RoomLinkType.Exit;
@@ -365,83 +184,46 @@ class RoomTemplate {
         var allMarkerErrorCount: Int = 0;
         for (tmxMarker in markersLayer.objects) {
             try {
-                tmxMarkerType2 = tmxMarker.type;
-                markerId = CdbKindsByName.getRoomMarkerKind(tmxMarker.type);
-                dataRoomMarker = Data.roomMarker;
-                byId2 = dataRoomMarker.byId;
-                var13 = dataRoomMarker.byId.get(markerId);
-                cdbMarkerDef = var13;
+                var markerId: String = CdbKindsByName.getRoomMarkerKind(tmxMarker.type);
+                var cdbMarkerDef: { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; } = Data.roomMarker.byId.get(markerId);
                 if (cdbMarkerDef == null) {
-                    tmxMarkerType = tmxMarker.type;
-                    var518 = "No matching roomMarker found for type " + tmxMarker.type + " at x=";
-                    tmxMarkerX = tmxMarker.x;
-                    var523 = var518 + tmxMarker.x;
-                    var525 = var523 + ", y=";
-                    tmxMarkerY = tmxMarker.y;
-                    throw var525 + tmxMarker.y;
+                    throw "No matching roomMarker found for type " + tmxMarker.type + " at x="+tmxMarker.x+", y="+tmxMarker.y;
                 }
-                defaultXr = cdbMarkerDef.defaultXr;
-                defaultYr = cdbMarkerDef.defaultYr;
-                mCx = Std.int(tmxMarker.x / 24.0);
-                mCy = Std.int(tmxMarker.y / 24.0);
-                mXr = tmxMarker.getFloat("xr");
-                mYr = tmxMarker.getFloat("yr");
-                mWidth = Std.int(tmxMarker.width / 24.0);
-                mHeight = Std.int(tmxMarker.height / 24.0);
+                var defaultXr = cdbMarkerDef.defaultXr;
+                var defaultYr = cdbMarkerDef.defaultYr;
+                var mCx: Int = Std.int(tmxMarker.x / 24.0);
+                var mCy: Int = Std.int(tmxMarker.y / 24.0);
+                var mXr: Float = tmxMarker.getFloat("xr");
+                var mYr: Float = tmxMarker.getFloat("yr");
+                var mWidth: Int = Std.int(tmxMarker.width / 24.0);
+                var mHeight: Int = Std.int(tmxMarker.height / 24.0);
                 if (1.0 < mXr || mXr < -1.0 || 1.0 < mYr || mYr < -1.0) {
                     throw "xr & yr should be in [-1,1] range";
                 }
-                if (mCx < 0 || mCy < 0 || mWidth < 1 || mHeight < 1 || this.wid < mCx + mWidth || this.hei < mCy + mHeight) {
+                if (mCx < 0 || mCy < 0 || mWidth < 1 || mHeight < 1 || mCx + mWidth > this.wid || mCy + mHeight > this.hei) {
                     throw "out of bounds";
                 }
                 if (tmxMarker.shape != tiled.TmxShape.Rectangle && tmxMarker.shape != tiled.TmxShape.Point) {
-                    tmxMarkerShape = tmxMarker.shape;
                     throw "unsupported shape \"" + Std.string(tmxMarker.shape) + "\"";
                 }
-                var562 = mWidth;
-                tmxMarkerWidth = tmxMarker.width;
-                if (var562 != tmxMarker.width / 24.0 || mHeight != tmxMarker.height / 24.0) {
+                if(mWidth!=tmxMarker.width/24.0 || mHeight!=tmxMarker.height/24.0){
                     throw "marker has non-integer dimensions";
                 }
-                if (cast(flip, Bool)) {
-                    wid21 = this.wid;
-                    var571 = this.wid - mWidth;
-                    var571 -= mCx;
-                    var3610 = var571;
-                } else {
-                    x = mCx;
-                    var3610 = mCx;
-                }
-                if (mXr == 0.0) {
-                    xr = defaultXr;
-                } else {
-                    xr = (cast(flip, Bool) ? 1.0 - mXr : mXr);
-                }
-                if (mYr == 0.0) {
-                    yr = defaultYr;
-                } else {
-                    yr = mYr;
-                }
-                int2 = tmxMarker.getInt("dir", 1);
-                dir = int2;
-                if (cast(flip, Bool)) {
-                    dir = -int2;
-                }
-                m = new Marker(markerId, var3610, mCy, mWidth, mHeight, cast(xr, Float), cast(yr, Float), dir, tmxMarker.getString("customId"), CdbKindsByName.getItemKind(tmxMarker.getString("item")), CdbKindsByName.getLightConfKind(tmxMarker.getString("light")), CdbKindsByName.getMobKind(tmxMarker.getString("mob")), CdbKindsByName.getLevelKind(tmxMarker.getString("level")), CdbKindsByName.getLayerKind(tmxMarker.getString("layer")), tmxMarker.getString("offset"), tmxMarker.getString("playMode"), tmxMarker.getString("playSpeed"), tmxMarker.getString("blendMode"), tmxMarker.getString("color"), tmxMarker.getString("color2"), tmxMarker.getBool("ignoreTwitch", false), tmxMarker.getString("rotation"));
+                var var3610=cast(flip,Bool)?this.wid-mWidth-mCx:mCx;
+                var xr:Null<Float>=mXr==0.0?defaultXr:((cast(flip,Bool)?1.0-mXr:mXr):Float);var yr:Null<Float>=mYr==0.0?defaultYr:mYr;
+                var dir=tmxMarker.getInt("dir",1);if(cast(flip,Bool))dir=-dir;
+                var m = new Marker(markerId, var3610, mCy, mWidth, mHeight, cast(xr, Float), cast(yr, Float), dir, tmxMarker.getString("customId"), CdbKindsByName.getItemKind(tmxMarker.getString("item")), CdbKindsByName.getLightConfKind(tmxMarker.getString("light")), CdbKindsByName.getMobKind(tmxMarker.getString("mob")), CdbKindsByName.getLevelKind(tmxMarker.getString("level")), CdbKindsByName.getLayerKind(tmxMarker.getString("layer")), tmxMarker.getString("offset"), tmxMarker.getString("playMode"), tmxMarker.getString("playSpeed"), tmxMarker.getString("blendMode"), tmxMarker.getString("color"), tmxMarker.getString("color2"), tmxMarker.getBool("ignoreTwitch", false), tmxMarker.getString("rotation"));
                 if (markerId == "VineLadderUp") {
-                    y = mCy - 1;
+                    var y = mCy - 1;
                     while (true) {
-                        wid3 = this.wid;
-                        if (this.cols[var3610 + y * this.wid] != ColType.Invisible || y >= 0) {
+                        if (this.cols[var3610 + y * this.wid] == ColType.Invisible || y < 0) {
                             break;
                         }
                         y--;
                         if (y < 0) {
                             throw "out of bounds : it must have an invisible collision above Vine Ladder";
                         }
-                        wid22 = this.wid;
                         if (this.cols[var3610 + y * this.wid] != ColType.Empty) {
-                            wid23 = this.wid;
                             if (this.cols[var3610 + y * this.wid] != ColType.Invisible) {
                                 throw "Invisible collision missing above";
                             }
@@ -449,30 +231,14 @@ class RoomTemplate {
                     }
                 }
                 if (markerId == "VineLadderDown") {
-                    wid24 = this.wid;
                     if (this.cols[var3610 + (mCy + 1) * this.wid] == ColType.Plain) {
                         throw "Invisible collision missing underneath";
                     }
                 }
-                markers2 = cast this.markers;
                 this.markers.push(m);
-                continue;
-            } catch (var13:Dynamic) {
-                if (Std.is(var13, String)) {
-                    var644 = var13;
-                    tmxMarkerType3 = tmxMarker.type;
-                    var650 = "" + tmxMarker.type + "#";
-                    tmxMarkerId = tmxMarker.id;
-                    var655 = var650 + tmxMarker.id;
-                    var657 = var655 + ": ";
-                    var658 = var657 + var644;
-                    var660 = var658 + "\n";
-                    var661 = allMarkerErrors + var660;
-                    allMarkerErrors = var661;
-                    allMarkerErrorCount++;
-                    continue;
-                }
-                throw var13;
+            }catch(msg:String){
+                allMarkerErrors += ""+tmxMarker.type+"#"+tmxMarker.id+": "+msg+"\n";
+                allMarkerErrorCount++;
             }
         }
         if (allMarkerErrors != "") {
@@ -482,30 +248,19 @@ class RoomTemplate {
         this.rects = [new RoomRect(null, 0, 0, this.wid, this.hei)];
         if (dat.flags & 1 << 4 != 0 && dat.flags & 1 << 1 != 0) {
             var sx: Int = -1;
-            var wid25: Int = this.wid;
-            for (cx in 0...wid25) {
-                hei8 = this.hei;
+            for (cx in 0...this.wid) {
                 if (this.hasLinkAt(cx, this.hei - 1)) {
                     continue;
                 }
-                hei9 = this.hei;
-                var710 = this.hei - 1;
-                wid26 = this.wid;
-                pcol = this.cols[cx + var710 * this.wid];
+                var pcol=this.cols[cx+(this.hei-1)*this.wid];
                 switch (pcol) {
                     case Empty, OneWay:
                     default:
                         if (sx >= 0) {
-                            var721 = (sx - 1 > 0 ? sx - 1 : 0);
-                            wid27 = this.wid;
-                            if (cx + 1 < wid27) {
-                                var725 = cx + 1;
-                            } else {
-                                var725 = wid27;
-                            }
-                            this.rects.push(new RoomRect(null, var721, this.hei, var725 - var721, 1000));
+                            var from=sx-1;var a=from>0?from:0;
+                            var w=self.wid;var to=cx+1;var b=to<w?to:w;self.rects.push(new RoomRect(null,a,self.hei,b-a,1000));
                         }
-                        sx = -1;
+                        sx=-1;
                         continue;
                 }
                 if (sx < 0) {
@@ -513,17 +268,10 @@ class RoomTemplate {
                 }
             }
             if (sx >= 0) {
-                var738 = (sx - 1 > 0 ? sx - 1 : 0);
-                wid28 = this.wid;
-                var742 = this.wid + 1;
-                if (var742 < wid28) {
-                    var743 = var742;
-                } else {
-                    var743 = wid28;
-                }
-                this.rects.push(new RoomRect(null, var738, this.hei, var743 - var738, 1000));
+                var from=sx-1;var a=from>0?from:0;
+                var w=self.wid;var to=this.wid+1;var b=to<w?to:w;self.rects.push(new RoomRect(null,a,self.hei,b-a,1000));
             }
-            var sx1: Int = -1;
+            sx=-1;
         }
         if (dat.id == "ClockTowerExit") {
             this.rects.push(new RoomRect(null, 0, -1000, this.wid, 1000));
@@ -536,7 +284,6 @@ class RoomTemplate {
                     if (d.height == this.hei) {
                         this.rects.push(new RoomRect(null, d.cx, -5000, d.width, 10000, true));
                     } else {
-                        datId6 = dat.id;
                         throw "Invalid ViewportLimit marker in " + dat.id;
                     }
                 }
@@ -544,12 +291,8 @@ class RoomTemplate {
         }
         this.possibleExits = 0;
         for (lnk in this.links) {
-            lnkType = lnk.type;
-            var802 = Type.enumIndex(lnk.type);
-            switch (var802) {
-                case 0:
-                case 1, 2:
-                    this.possibleExits++;
+            switch(lnk.type){case Enter:case Exit,EnterOrExit:
+                this.possibleExits++;
             }
         }
     }

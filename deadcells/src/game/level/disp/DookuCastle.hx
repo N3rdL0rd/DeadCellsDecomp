@@ -502,12 +502,10 @@ class DookuCastle extends BiomeDisp {
         var frame: Int;
         var rng3: Rand;
         var levelSlib: SpriteLib;
-        var var18: Int;
         var groups2: haxe.ds.StringMap<LibGroup>;
         var get2: Dynamic;
         var var69: LibGroup;
         var frames2: Array<Dynamic>;
-        var var17: Int;
         var tile: h2d.Tile;
         var var76: hl.Ref<Int>;
         var var40: hl.Bytes;
@@ -540,16 +538,11 @@ class DookuCastle extends BiomeDisp {
             } else {
                 rng3 = this.rng;
                 levelSlib = this.level.slib;
-                var18 = 0;
-                if (var18 > 0 || !levelSlib.groups.exists("alcovestatue") || (levelSlib.groups.get("alcovestatue") : LibGroup).frames.length <= 0) {
+                var var18 = 0;
+                if (var18 < 0 || !levelSlib.groups.exists("alcovestatue") || (levelSlib.groups.get("alcovestatue") : LibGroup).frames.length <= var18) {
                     throw "Unknown group " + "alcovestatue";
                 }
-                groups2 = levelSlib.groups;
-                get2 = levelSlib.groups.get("alcovestatue");
-                var69 = get2;
-                frames2 = var69.frames;
-                var17 = var69.frames.length;
-                var13 = rng3.seed;
+                var var17 = (levelSlib.groups.get("alcovestatue") : LibGroup).frames.length;
                 var13 = rng3.seed * 16807.0;
                 var13 %= 2147483647.0;
                 rng3.seed = var13;
@@ -560,30 +553,19 @@ class DookuCastle extends BiomeDisp {
             }
             tile = this.level.slib.getTile("alcovestatue", frame, 0.5, 1.0, null);
             super.addPixelTile(this.groupBackWallProps, tile, alcovePos.x, alcovePos.y, null, null, null, null, null, null);
-            var17 = frame;
-            var76 = new hl.Ref(var17);
-            var40 = Native.n6267_itos(var17, var76);
-            var78 = "alcovestatue_" + (@:privateAccess String.__alloc__(var40, var17));
+            var78 = "alcovestatue_" + frame;
             fireFxSprName = var78 + "_fx";
             levelSlib3 = this.level.slib;
-            var17 = 0;
-            if (fireFxSprName != null && var17 >= 0 && levelSlib3.groups.exists(fireFxSprName) && var17 < (levelSlib3.groups.get(fireFxSprName) : LibGroup).frames.length) {
+            var var17 = 0;
+            if (fireFxSprName != null && var17 >= 0 && levelSlib3.groups.exists(fireFxSprName) && (levelSlib3.groups.get(fireFxSprName) : LibGroup).frames.length > var17) {
                 levelSlib2 = this.level.slib;
                 sbLevelBackAdd2 = this.sbLevelBackAdd;
-                var18 = frame;
-                var91 = new hl.Ref(var18);
-                var92 = Native.n6267_itos(var18, var91);
-                var93 = "alcovestatue_" + (@:privateAccess String.__alloc__(var92, var18));
+                var93 = "alcovestatue_" + frame;
                 var95 = var93 + "_fx";
                 if (sbLevelBackAdd2.tile.isDisposed() && levelSlib2.pages.length == 1) {
-                    tile2 = sbLevelBackAdd2.tile;
-                    pages2 = cast levelSlib2.pages;
-                    var18 = 0;
-                    var44 = pages2[var18];
-                    tile2.setTexture(var44.innerTex);
+                    sbLevelBackAdd2.tile.setTexture(levelSlib2.pages[0].innerTex);
                 }
-                var18 = 0;
-                fireFx = new HSpriteBE(sbLevelBackAdd2, levelSlib2, var95, var18);
+                fireFx = new HSpriteBE(sbLevelBackAdd2, levelSlib2, var95, 0);
                 fireFxPivot = fireFx.pivot;
                 fireFxPivot.centerFactorX = 0.0;
                 fireFxPivot.centerFactorY = 0.0;

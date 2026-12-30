@@ -51,111 +51,35 @@ class BeholderPit extends BiomeDisp {
     }
 
     public override function decorateRoom(r: Room): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
+        var rpOwner = this;
         super.decorateRoom(r);
-        var var5: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var5[0] = cast { inner: 1160175, outer: 63231, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture(), animationSpeed: 0.049999999999999996 };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var5);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 1160175, outer: 63231, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture(), animationSpeed: 0.049999999999999996 }];
         var glowShader: GlowKey = new GlowKey(colorsData);
         var normalShader: NormalMap = new NormalMap(this.level.norm);
         for (m in r.getMarkersOfType("CustomDeco")) {
-            var mcx: Int;
-            mcx = r.x + m.cx;
-            var mcy: Int;
-            mcy = r.y + m.cy;
-            var mCustomId: String;
-            mCustomId = m.customId;
+            var mcx: Int = r.x + m.cx;
+            var mcy: Int = r.y + m.cy;
+            var mCustomId: String = m.customId;
             if (mCustomId != null) {
-                var var118: Int;
-                var var120: Null<Float>;
-                var var34: Null<Float>;
-                var hSprite: HSprite;
-                var pivot2: SpritePivot;
-                var addShader2: hxsl.Shader;
-                var addShader3: hxsl.Shader;
-                var var138: Int;
-                var var140: Null<Float>;
-                var var142: Null<Float>;
-                var hSprite2: HSprite;
-                var pivot3: SpritePivot;
-                var addShader4: hxsl.Shader;
-                var addShader5: hxsl.Shader;
-                var var182: Int;
-                var var47: Int;
-                var var185: Null<Float>;
-                var var187: Null<Float>;
-                var e: HSprite;
-                var ePivot: SpritePivot;
-                var addShader6: hxsl.Shader;
-                var addShader7: hxsl.Shader;
-                var shader2: hxsl.Shader;
-                var var224: NormalMap;
-                var scale__2: h3d.Vector;
-                var var57: Int;
-                var var226: Float;
-                var var58: Int;
-                var var228: Null<Float>;
-                var var63: Null<Float>;
-                var ePivot2: SpritePivot;
-                var addShader8: hxsl.Shader;
-                var addShader9: hxsl.Shader;
-                var shader3: hxsl.Shader;
-                var var264: NormalMap;
-                var scale__3: h3d.Vector;
-                var var268: Null<Float>;
-                var var71: Null<Float>;
-                var ePivot3: SpritePivot;
-                var var289: Float;
-                var var69: Int;
-                var addShader10: hxsl.Shader;
-                var var76: Int;
-                var var329: Int;
-                var var331: Null<Float>;
-                var var333: Null<Float>;
-                var hSprite3: HSprite;
-                var pivot4: SpritePivot;
-                var var369: Int;
-                var var371: Null<Float>;
-                var var373: Null<Float>;
-                var hSprite4: HSprite;
-                var pivot5: SpritePivot;
-                var var409: Int;
-                var var411: Null<Float>;
-                var var413: Null<Float>;
-                var hSprite5: HSprite;
-                var pivot6: SpritePivot;
-                var var449: Int;
-                var var451: Null<Float>;
-                var var453: Null<Float>;
-                var hSprite6: HSprite;
-                var pivot7: SpritePivot;
-                var var489: Int;
-                var var491: Null<Float>;
-                var var493: Null<Float>;
-                var hSprite7: HSprite;
-                var pivot8: SpritePivot;
-                var var530: Int;
-                var var532: Null<Float>;
-                var var534: Null<Float>;
-                var hSprite8: HSprite;
-                var pivot9: SpritePivot;
                 switch (mCustomId) {
                     case "CemBuilding":
-                        var118 = Const.DP_ROOM_WALLS_BG;
-                        var120 = 0.0;
-                        var34 = 1.0;
+                        {
+                        var var118: Int = Const.DP_ROOM_WALLS_BG;
+                        var var120: Null<Float> = 0.0;
+                        var var34: Null<Float> = 1.0;
+                    var __dcNs: Null<Bool> = null;
+                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
                         if (var34 == null) {
                             var34 = 0.0;
                         }
                         if (var120 == null) {
                             var120 = 0.0;
                         }
-                        hSprite = new HSprite(this.level.slib, "buildingTop", 0, null);
+                        var hSprite: HSprite = new HSprite(rpOwner.level.slib, "buildingTop", 0, null);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite);
                         }
-                        pivot2 = hSprite.pivot;
+                        var pivot2: SpritePivot = hSprite.pivot;
                         pivot2.centerFactorX = cast(var120, Float);
                         pivot2.centerFactorY = cast(var34, Float);
                         pivot2.usingFactor = true;
@@ -168,27 +92,31 @@ class BeholderPit extends BiomeDisp {
                         hSprite.x = mcx * 24;
                         hSprite.posChanged = true;
                         hSprite.y = mcy * 24;
-                        addShader2 = hSprite.addShader(normalShader);
+                        var addShader2: hxsl.Shader = hSprite.addShader(normalShader);
                         (cast addShader2 : NormalMap);
-                        addShader3 = hSprite.addShader(glowShader);
+                        var addShader3: hxsl.Shader = hSprite.addShader(glowShader);
                         (cast addShader3 : GlowKey);
-                        this.level.lDisp.applyLayerConf(hSprite, "MainBackWalls");
-                        this.level.scroller.addChildAt(hSprite, var118);
-                        this.sprites.push(hSprite);
-                        var138 = Const.DP_ROOM_WALLS_BG;
-                        var140 = 0.0;
-                        var142 = 0.0;
+                        rpOwner.level.lDisp.applyLayerConf(hSprite, "MainBackWalls");
+                        rpOwner.level.scroller.addChildAt(hSprite, var118);
+                        rpOwner.sprites.push(hSprite);
+                        }
+                        {
+                        var var138: Int = Const.DP_ROOM_WALLS_BG;
+                        var var140: Null<Float> = 0.0;
+                        var var142: Null<Float> = 0.0;
+                    var __dcNs: Null<Bool> = null;
+                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
                         if (var142 == null) {
                             var142 = 0.0;
                         }
                         if (var140 == null) {
                             var140 = 0.0;
                         }
-                        hSprite2 = new HSprite(this.level.slib, "buildingBot", 0, null);
+                        var hSprite2: HSprite = new HSprite(rpOwner.level.slib, "buildingBot", 0, null);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite2);
                         }
-                        pivot3 = hSprite2.pivot;
+                        var pivot3: SpritePivot = hSprite2.pivot;
                         pivot3.centerFactorX = cast(var140, Float);
                         pivot3.centerFactorY = cast(var142, Float);
                         pivot3.usingFactor = true;
@@ -201,28 +129,31 @@ class BeholderPit extends BiomeDisp {
                         hSprite2.x = mcx * 24;
                         hSprite2.posChanged = true;
                         hSprite2.y = mcy * 24;
-                        addShader4 = hSprite2.addShader(normalShader);
+                        var addShader4: hxsl.Shader = hSprite2.addShader(normalShader);
                         (cast addShader4 : NormalMap);
-                        addShader5 = hSprite2.addShader(glowShader);
+                        var addShader5: hxsl.Shader = hSprite2.addShader(glowShader);
                         (cast addShader5 : GlowKey);
-                        this.level.lDisp.applyLayerConf(hSprite2, "MainBackWalls");
-                        this.level.scroller.addChildAt(hSprite2, var138);
-                        this.sprites.push(hSprite2);
-                        var182 = Std.int((mcx + m.width - 14.5) * 24.0);
-                        var47 = Const.DP_ROOM_WALLS_BG;
-                        var185 = 1.0;
-                        var187 = 1.0;
+                        rpOwner.level.lDisp.applyLayerConf(hSprite2, "MainBackWalls");
+                        rpOwner.level.scroller.addChildAt(hSprite2, var138);
+                        rpOwner.sprites.push(hSprite2);
+                        }
+                        var var182: Int = Std.int((mcx + m.width - 14.5) * 24.0);
+                        var var47: Int = Const.DP_ROOM_WALLS_BG;
+                        var var185: Null<Float> = 1.0;
+                        var var187: Null<Float> = 1.0;
+                    var __dcNs: Null<Bool> = null;
+                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
                         if (var187 == null) {
                             var187 = 0.0;
                         }
                         if (var185 == null) {
                             var185 = 0.0;
                         }
-                        e = new HSprite(this.level.slib, "buildingTop", 0, null);
+                        var e: HSprite = new HSprite(rpOwner.level.slib, "buildingTop", 0, null);
                         if (__dcNp != null) {
                             __dcNp.addChild(e);
                         }
-                        ePivot = e.pivot;
+                        var ePivot: SpritePivot = e.pivot;
                         ePivot.centerFactorX = cast(var185, Float);
                         ePivot.centerFactorY = cast(var187, Float);
                         ePivot.usingFactor = true;
@@ -235,38 +166,33 @@ class BeholderPit extends BiomeDisp {
                         e.x = var182;
                         e.posChanged = true;
                         e.y = mcy * 24;
-                        addShader6 = e.addShader(normalShader);
+                        var addShader6: hxsl.Shader = e.addShader(normalShader);
                         (cast addShader6 : NormalMap);
-                        addShader7 = e.addShader(glowShader);
+                        var addShader7: hxsl.Shader = e.addShader(glowShader);
                         (cast addShader7 : GlowKey);
-                        this.level.lDisp.applyLayerConf(e, "MainBackWalls");
-                        this.level.scroller.addChildAt(e, var47);
-                        this.sprites.push(e);
+                        rpOwner.level.lDisp.applyLayerConf(e, "MainBackWalls");
+                        rpOwner.level.scroller.addChildAt(e, var47);
+                        rpOwner.sprites.push(e);
                         e.posChanged = true;
                         e.scaleX = -1.0;
-                        shader2 = e.getShader(NormalMap);
-                        var224 = (cast shader2 : NormalMap);
-                        scale__2 = var224.scale__;
-                        var224.scale__.x = -1.0;
-                        var57 = mcx + m.width;
-                        var57 -= 5;
-                        var57 *= 24;
-                        var226 = var57;
-                        var57 = Std.int(var226);
-                        var58 = Const.DP_ROOM_WALLS_BG;
-                        var228 = 1.0;
-                        var63 = 0.0;
+                        (cast e.getShader(NormalMap) : NormalMap).scale__.x = -1.0;
+                    var var57 = Std.int(((mcx + m.width - 5) * 24 : Float));
+                        var var58: Int = Const.DP_ROOM_WALLS_BG;
+                        var var228: Null<Float> = 1.0;
+                        var var63: Null<Float> = 0.0;
+                    var __dcNs: Null<Bool> = null;
+                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
                         if (var63 == null) {
                             var63 = 0.0;
                         }
                         if (var228 == null) {
                             var228 = 0.0;
                         }
-                        e = new HSprite(this.level.slib, "buildingBot", 0, null);
+                        e = new HSprite(rpOwner.level.slib, "buildingBot", 0, null);
                         if (__dcNp != null) {
                             __dcNp.addChild(e);
                         }
-                        ePivot2 = e.pivot;
+                        var ePivot2: SpritePivot = e.pivot;
                         ePivot2.centerFactorX = cast(var228, Float);
                         ePivot2.centerFactorY = cast(var63, Float);
                         ePivot2.usingFactor = true;
@@ -279,21 +205,20 @@ class BeholderPit extends BiomeDisp {
                         e.x = var57;
                         e.posChanged = true;
                         e.y = mcy * 24;
-                        addShader8 = e.addShader(normalShader);
+                        var addShader8: hxsl.Shader = e.addShader(normalShader);
                         (cast addShader8 : NormalMap);
-                        addShader9 = e.addShader(glowShader);
+                        var addShader9: hxsl.Shader = e.addShader(glowShader);
                         (cast addShader9 : GlowKey);
-                        this.level.lDisp.applyLayerConf(e, "MainBackWalls");
-                        this.level.scroller.addChildAt(e, var58);
-                        this.sprites.push(e);
+                        rpOwner.level.lDisp.applyLayerConf(e, "MainBackWalls");
+                        rpOwner.level.scroller.addChildAt(e, var58);
+                        rpOwner.sprites.push(e);
                         e.posChanged = true;
                         e.scaleX = -1.0;
-                        shader3 = e.getShader(NormalMap);
-                        var264 = (cast shader3 : NormalMap);
-                        scale__3 = var264.scale__;
-                        var264.scale__.x = -1.0;
-                        var268 = 0.5;
-                        var71 = 1.0;
+                        (cast e.getShader(NormalMap) : NormalMap).scale__.x = -1.0;
+                        var var268: Null<Float> = 0.5;
+                        var var71: Null<Float> = 1.0;
+                    var __dcNs: Null<Bool> = null;
+                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
                         if (var71 == null) {
                             var71 = 0.0;
                         }
@@ -304,7 +229,7 @@ class BeholderPit extends BiomeDisp {
                         if (__dcNp != null) {
                             __dcNp.addChild(e);
                         }
-                        ePivot3 = e.pivot;
+                        var ePivot3: SpritePivot = e.pivot;
                         ePivot3.centerFactorX = cast(var268, Float);
                         ePivot3.centerFactorY = cast(var71, Float);
                         ePivot3.usingFactor = true;
@@ -313,41 +238,35 @@ class BeholderPit extends BiomeDisp {
                             e.smooth = __dcNs;
                         }
                         e.blendMode = h2d.BlendMode.None;
-                        var289 = Std.int((mcx + m.width * 0.5) * 24.0);
+                        var var289: Float = Std.int((mcx + m.width * 0.5) * 24.0);
                         e.posChanged = true;
                         e.x = var289;
                         e.posChanged = true;
-                        var69 = mcy + m.height;
-                        var69 *= 24;
-                        e.y = var69;
-                        addShader10 = e.addShader(new NormalMap(this.level.norm));
+                    e.y = (mcy + m.height) * 24;
+                        var addShader10: hxsl.Shader = e.addShader(new NormalMap(this.level.norm));
                         (cast addShader10 : NormalMap);
                         this.level.lDisp.applyLayerConf(e, "MainBackWalls");
                         this.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS);
                         this.sprites.push(e);
-                        var69 = Std.int((mcx + m.width * 0.5 - 5.0) * 24.0);
-                        var76 = mcy + m.height;
-                        var76 *= 24;
-                        super.addCauldronBrasero(var69, var76, true, null);
-                        var69 = Std.int((mcx + m.width * 0.5 + 5.0) * 24.0);
-                        var76 = mcy + m.height;
-                        var76 *= 24;
-                        super.addCauldronBrasero(var69, var76, true, null);
+                    super.addCauldronBrasero(Std.int((mcx + m.width * 0.5 - 5.0) * 24.0), (mcy + m.height) * 24);
+                    super.addCauldronBrasero(Std.int((mcx + m.width * 0.5 + 5.0) * 24.0), (mcy + m.height) * 24);
                     case "botLeft":
-                        var329 = Const.DP_ROOM_WALLS;
-                        var331 = 0.0;
-                        var333 = 0.0;
+                        var var329: Int = Const.DP_ROOM_WALLS;
+                        var var331: Null<Float> = 0.0;
+                        var var333: Null<Float> = 0.0;
+                    var __dcNs: Null<Bool> = null;
+                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
                         if (var333 == null) {
                             var333 = 0.0;
                         }
                         if (var331 == null) {
                             var331 = 0.0;
                         }
-                        hSprite3 = new HSprite(this.level.slib, "botLeft", 0, null);
+                        var hSprite3: HSprite = new HSprite(rpOwner.level.slib, "botLeft", 0, null);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite3);
                         }
-                        pivot4 = hSprite3.pivot;
+                        var pivot4: SpritePivot = hSprite3.pivot;
                         pivot4.centerFactorX = cast(var331, Float);
                         pivot4.centerFactorY = cast(var333, Float);
                         pivot4.usingFactor = true;
@@ -362,24 +281,26 @@ class BeholderPit extends BiomeDisp {
                         hSprite3.y = mcy * 24;
                         (cast hSprite3.addShader(normalShader) : NormalMap);
                         (cast hSprite3.addShader(glowShader) : GlowKey);
-                        this.level.lDisp.applyLayerConf(hSprite3, "MainBackWalls");
-                        this.level.scroller.addChildAt(hSprite3, var329);
-                        this.sprites.push(hSprite3);
+                        rpOwner.level.lDisp.applyLayerConf(hSprite3, "MainBackWalls");
+                        rpOwner.level.scroller.addChildAt(hSprite3, var329);
+                        rpOwner.sprites.push(hSprite3);
                     case "botRight":
-                        var369 = Const.DP_ROOM_WALLS;
-                        var371 = 0.0;
-                        var373 = 0.0;
+                        var var369: Int = Const.DP_ROOM_WALLS;
+                        var var371: Null<Float> = 0.0;
+                        var var373: Null<Float> = 0.0;
+                    var __dcNs: Null<Bool> = null;
+                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
                         if (var373 == null) {
                             var373 = 0.0;
                         }
                         if (var371 == null) {
                             var371 = 0.0;
                         }
-                        hSprite4 = new HSprite(this.level.slib, "botRight", 0, null);
+                        var hSprite4: HSprite = new HSprite(rpOwner.level.slib, "botRight", 0, null);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite4);
                         }
-                        pivot5 = hSprite4.pivot;
+                        var pivot5: SpritePivot = hSprite4.pivot;
                         pivot5.centerFactorX = cast(var371, Float);
                         pivot5.centerFactorY = cast(var373, Float);
                         pivot5.usingFactor = true;
@@ -394,24 +315,26 @@ class BeholderPit extends BiomeDisp {
                         hSprite4.y = mcy * 24;
                         (cast hSprite4.addShader(normalShader) : NormalMap);
                         (cast hSprite4.addShader(glowShader) : GlowKey);
-                        this.level.lDisp.applyLayerConf(hSprite4, "MainBackWalls");
-                        this.level.scroller.addChildAt(hSprite4, var369);
-                        this.sprites.push(hSprite4);
+                        rpOwner.level.lDisp.applyLayerConf(hSprite4, "MainBackWalls");
+                        rpOwner.level.scroller.addChildAt(hSprite4, var369);
+                        rpOwner.sprites.push(hSprite4);
                     case "fluid":
-                        var409 = Const.DP_ROOM_MAIN_BACK;
-                        var411 = 0.0;
-                        var413 = 0.0;
+                        var var409: Int = Const.DP_ROOM_MAIN_BACK;
+                        var var411: Null<Float> = 0.0;
+                        var var413: Null<Float> = 0.0;
+                    var __dcNs: Null<Bool> = null;
+                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
                         if (var413 == null) {
                             var413 = 0.0;
                         }
                         if (var411 == null) {
                             var411 = 0.0;
                         }
-                        hSprite5 = new HSprite(this.level.slib, "fluid", 0, null);
+                        var hSprite5: HSprite = new HSprite(rpOwner.level.slib, "fluid", 0, null);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite5);
                         }
-                        pivot6 = hSprite5.pivot;
+                        var pivot6: SpritePivot = hSprite5.pivot;
                         pivot6.centerFactorX = cast(var411, Float);
                         pivot6.centerFactorY = cast(var413, Float);
                         pivot6.usingFactor = true;
@@ -426,24 +349,26 @@ class BeholderPit extends BiomeDisp {
                         hSprite5.y = mcy * 24;
                         (cast hSprite5.addShader(normalShader) : NormalMap);
                         (cast hSprite5.addShader(glowShader) : GlowKey);
-                        this.level.lDisp.applyLayerConf(hSprite5, "MainBackWalls");
-                        this.level.scroller.addChildAt(hSprite5, var409);
-                        this.sprites.push(hSprite5);
+                        rpOwner.level.lDisp.applyLayerConf(hSprite5, "MainBackWalls");
+                        rpOwner.level.scroller.addChildAt(hSprite5, var409);
+                        rpOwner.sprites.push(hSprite5);
                     case "mid":
-                        var449 = Const.DP_ROOM_WALLS;
-                        var451 = 0.0;
-                        var453 = 0.0;
+                        var var449: Int = Const.DP_ROOM_WALLS;
+                        var var451: Null<Float> = 0.0;
+                        var var453: Null<Float> = 0.0;
+                    var __dcNs: Null<Bool> = null;
+                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
                         if (var453 == null) {
                             var453 = 0.0;
                         }
                         if (var451 == null) {
                             var451 = 0.0;
                         }
-                        hSprite6 = new HSprite(this.level.slib, "mid", 0, null);
+                        var hSprite6: HSprite = new HSprite(rpOwner.level.slib, "mid", 0, null);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite6);
                         }
-                        pivot7 = hSprite6.pivot;
+                        var pivot7: SpritePivot = hSprite6.pivot;
                         pivot7.centerFactorX = cast(var451, Float);
                         pivot7.centerFactorY = cast(var453, Float);
                         pivot7.usingFactor = true;
@@ -458,24 +383,26 @@ class BeholderPit extends BiomeDisp {
                         hSprite6.y = mcy * 24;
                         (cast hSprite6.addShader(normalShader) : NormalMap);
                         (cast hSprite6.addShader(glowShader) : GlowKey);
-                        this.level.lDisp.applyLayerConf(hSprite6, "MainBackWalls");
-                        this.level.scroller.addChildAt(hSprite6, var449);
-                        this.sprites.push(hSprite6);
+                        rpOwner.level.lDisp.applyLayerConf(hSprite6, "MainBackWalls");
+                        rpOwner.level.scroller.addChildAt(hSprite6, var449);
+                        rpOwner.sprites.push(hSprite6);
                     case "topLeft":
-                        var489 = Const.DP_ROOM_WALLS;
-                        var491 = 0.0;
-                        var493 = 0.0;
+                        var var489: Int = Const.DP_ROOM_WALLS;
+                        var var491: Null<Float> = 0.0;
+                        var var493: Null<Float> = 0.0;
+                    var __dcNs: Null<Bool> = null;
+                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
                         if (var493 == null) {
                             var493 = 0.0;
                         }
                         if (var491 == null) {
                             var491 = 0.0;
                         }
-                        hSprite7 = new HSprite(this.level.slib, "topLeft", 0, null);
+                        var hSprite7: HSprite = new HSprite(rpOwner.level.slib, "topLeft", 0, null);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite7);
                         }
-                        pivot8 = hSprite7.pivot;
+                        var pivot8: SpritePivot = hSprite7.pivot;
                         pivot8.centerFactorX = cast(var491, Float);
                         pivot8.centerFactorY = cast(var493, Float);
                         pivot8.usingFactor = true;
@@ -490,24 +417,26 @@ class BeholderPit extends BiomeDisp {
                         hSprite7.y = mcy * 24;
                         (cast hSprite7.addShader(normalShader) : NormalMap);
                         (cast hSprite7.addShader(glowShader) : GlowKey);
-                        this.level.lDisp.applyLayerConf(hSprite7, "MainBackWalls");
-                        this.level.scroller.addChildAt(hSprite7, var489);
-                        this.sprites.push(hSprite7);
+                        rpOwner.level.lDisp.applyLayerConf(hSprite7, "MainBackWalls");
+                        rpOwner.level.scroller.addChildAt(hSprite7, var489);
+                        rpOwner.sprites.push(hSprite7);
                     case "topRight":
-                        var530 = Const.DP_ROOM_WALLS;
-                        var532 = 0.0;
-                        var534 = 0.0;
+                        var var530: Int = Const.DP_ROOM_WALLS;
+                        var var532: Null<Float> = 0.0;
+                        var var534: Null<Float> = 0.0;
+                    var __dcNs: Null<Bool> = null;
+                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
                         if (var534 == null) {
                             var534 = 0.0;
                         }
                         if (var532 == null) {
                             var532 = 0.0;
                         }
-                        hSprite8 = new HSprite(this.level.slib, "topRight", 0, null);
+                        var hSprite8: HSprite = new HSprite(rpOwner.level.slib, "topRight", 0, null);
                         if (__dcNp != null) {
                             __dcNp.addChild(hSprite8);
                         }
-                        pivot9 = hSprite8.pivot;
+                        var pivot9: SpritePivot = hSprite8.pivot;
                         pivot9.centerFactorX = cast(var532, Float);
                         pivot9.centerFactorY = cast(var534, Float);
                         pivot9.usingFactor = true;
@@ -522,11 +451,9 @@ class BeholderPit extends BiomeDisp {
                         hSprite8.y = mcy * 24;
                         (cast hSprite8.addShader(normalShader) : NormalMap);
                         (cast hSprite8.addShader(glowShader) : GlowKey);
-                        this.level.lDisp.applyLayerConf(hSprite8, "MainBackWalls");
-                        this.level.scroller.addChildAt(hSprite8, var530);
-                        this.sprites.push(hSprite8);
-                    default:
-                        continue;
+                        rpOwner.level.lDisp.applyLayerConf(hSprite8, "MainBackWalls");
+                        rpOwner.level.scroller.addChildAt(hSprite8, var530);
+                        rpOwner.sprites.push(hSprite8);
                 }
             }
         }

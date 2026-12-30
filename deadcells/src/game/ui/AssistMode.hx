@@ -71,7 +71,8 @@ class AssistMode extends OptionsBase {
         } else {
             var13 = hxd.Window.getInstance().get_width();
         }
-        scrollerFlow2.set_paddingLeft(Std.int(var13 * 0.03));
+        var rpPad = var13 * 0.03;
+        scrollerFlow2.set_paddingLeft(Std.int(rpPad));
         super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_REVEAL_MAP", null), GetText.inlineL113(Lang.t, "U29_REVEAL_MAP_DESC", null), __anon_36486, Main.ME.options.assistMode.revealMap, this.scrollerFlow);
         super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_AUTO_HIT_OPTION", null), GetText.inlineL113(Lang.t, "U29_AUTO_HIT_OPTION_DESC", null), __anon_36487, Main.ME.options.assistMode.modeAuto, this.scrollerFlow);
         super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_AUTO_BREAK_DOORS_OPTION", null), GetText.inlineL113(Lang.t, "U29_AUTO_BREAK_DOORS_OPTION_DESC", null), __anon_36488, Main.ME.options.assistMode.autoBreakDoors, this.scrollerFlow);
@@ -83,23 +84,21 @@ class AssistMode extends OptionsBase {
             isLocked = pr.Game.ME.lockAssistModeValues;
         }
         if (!isLocked) {
-            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_TRAP_DAMAGE", null), (v) -> Main.ME.options.assistMode.trapDamage = v, Main.ME.options.assistMode.trapDamage, 0.2, this.scrollerFlow, true, false, 0.2, cast 1, null);
-            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ENEMY_HEALTH", null), (v) -> Main.ME.options.assistMode.enemyHealth = v, Main.ME.options.assistMode.enemyHealth, 0.025, this.scrollerFlow, true, false, 0.2, cast 1, null);
-            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ENEMY_DAMAGE", null), (v) -> Main.ME.options.assistMode.enemyDamage = v, Main.ME.options.assistMode.enemyDamage, 0.025, this.scrollerFlow, true, false, 0.2, cast 1, null);
+            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_TRAP_DAMAGE", null), function(v: Float): Void { Main.ME.options.assistMode.trapDamage = v; }, Main.ME.options.assistMode.trapDamage, 0.2, this.scrollerFlow, true, 0.2, cast 1, null);
+            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ENEMY_HEALTH", null), function(v: Float): Void { Main.ME.options.assistMode.enemyHealth = v; }, Main.ME.options.assistMode.enemyHealth, this.scrollerFlow, true, 0.2, cast 1, null);
+            super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ENEMY_DAMAGE", null), function(v: Float): Void { Main.ME.options.assistMode.enemyDamage = v; }, Main.ME.options.assistMode.enemyDamage, this.scrollerFlow, true, 0.2, cast 1, null);
         }
         super.addToggleWidget(GetText.inlineL113(Lang.t, "U34_MIMIC_SPAWN", null), GetText.inlineL113(Lang.t, "U34_MIMIC_SPAWN_DESC", null), __anon_36495, Main.ME.options.assistMode.lockMimicSpawn, this.scrollerFlow);
         super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_CONTINUE_ENABLED", null), GetText.inlineL113(Lang.t, "U29_CONTINUE_ENABLED_DESC", null), __anon_36496, Main.ME.options.assistMode.continueEnabled, this.scrollerFlow).needResize = true;
         if (Main.ME.options.assistMode.continueEnabled) {
             var var268: String = GetText.inlineL113(Lang.t, "U29_CONTINUE_COUNT", null);
-            var13 = Main.ME.options.assistMode.gameContinue;
-            var var56: hl.NativeArray<String> = new hl.NativeArray<String>(5);
-            var56[0] = Lang.t.untranslated("0");
-            var56[1] = Lang.t.untranslated("1");
-            var56[2] = Lang.t.untranslated("3");
-            var56[3] = Lang.t.untranslated("7");
-            var langT: GetText = Lang.t;
-            var56[4] = GetText.inlineL113(langT, "U29_INFINITE_CONTINUE", null);
-            super.addListWidget(var268, null, (v) -> Main.ME.options.assistMode.gameContinue = v, var13, 5, cast hl.types.ArrayObj.alloc(var56), 5, this.scrollerFlow);
+            super.addListWidget(var268, null, function(v: Int): Void { Main.ME.options.assistMode.gameContinue = v; }, Main.ME.options.assistMode.gameContinue, 5, [
+                Lang.t.untranslated("0"),
+                Lang.t.untranslated("1"),
+                Lang.t.untranslated("3"),
+                Lang.t.untranslated("7"),
+                GetText.inlineL113(Lang.t, "U29_INFINITE_CONTINUE", null)
+            ], 5, this.scrollerFlow);
         }
         super.addSeparator(null, this.scrollerFlow);
         super.addSimpleWidget(GetText.inlineL113(Lang.t, "U29_ASSIST_MODE_RESET", null), null, this.resetAssistMode, 5, this.scrollerFlow);

@@ -242,622 +242,135 @@ class Tumulus extends BiomeDisp {
 
     public override function decorateLevel(): Void {
         super.decorateLevel();
-        var var2: Int = 0;
-        var startingRectTopOutlineTumulus2: Array<Rectangle> = cast this.startingRectTopOutlineTumulus;
-        var var5: Int;
-        var var13: Int;
-        var var20: Int;
-        var var25: Int;
-        var flipMode: TileFlipMode;
-        while (var2 < startingRectTopOutlineTumulus2.length) {
-            var5 = startingRectTopOutlineTumulus2.length;
-            var start: Rectangle;
-            if ((var2 : UInt) >= (var5 : UInt)) {
-                start = null;
-            } else {
-                var array2: hl.NativeArray<Dynamic> = (@:privateAccess (cast startingRectTopOutlineTumulus2 : hl.types.ArrayObj<Dynamic>).array);
-                start = startingRectTopOutlineTumulus2[var2];
-            }
-            var2++;
-            var endX: Int = start.x;
-            while (true) {
-                var lmap2: LevelMap = this.lmap;
-                var5 = start.y;
-                if (endX >= 0 && endX < lmap2.wid && var5 >= 0 && var5 < lmap2.hei) {
-                    var wid2: Int = lmap2.wid;
-                    var13 = endX + var5 * lmap2.wid;
-                    var13 = lmap2.decoGrid[var13];
-                } else {
-                    var13 = 0;
-                }
-                var13 = var13 & 2;
-                if (var13 != 0) {
-                    break;
-                }
-                endX++;
-            }
-            var integerDeck: Array<Int> = [1, 2, 4, 5, 8];
-            var13 = start.x;
-            var widthToComplete: Int = endX - var13;
-            var13 = 0;
-            var sampleArray: Array<Int> = ([] : Array<Int>);
-            var lastPickedInteger: Int;
-            var var22: Float;
-            while (widthToComplete > 0) {
-                while (integerDeck.length > 0) {
-                    var integerDeckLength: Int = integerDeck.length;
-                    var20 = 1;
-                    var var106: Int = integerDeckLength - var20;
-                    var20 = integerDeck.length;
-                    var var107: Int;
-                    if ((var106 : UInt) >= (var20 : UInt)) {
-                        var107 = 0;
-                    } else {
-                        var20 = 2;
-                        var20 = var106 << 2;
-                        var107 = integerDeck[var106];
-                    }
-                    if (widthToComplete >= var107) {
+        { for(start in this.startingRectTopOutlineTumulus) {
+                var endX: Int = start.x;
+                while (true) {
+                    var lmap2: LevelMap = this.lmap;
+                    var y=start.y;
+                    if (((endX>=0 && endX<lmap2.wid && y>=0 && y<lmap2.hei ? lmap2.decoGrid[endX+y*lmap2.wid] : 0)&2) != 0) {
                         break;
                     }
-                    var integerDeckLength2: Int = integerDeck.length;
-                    integerDeck.resize(integerDeck.length - 1);
+                    endX++;
                 }
-                var rng2: Rand = this.rng;
-                var integerDeckLength3: Int = integerDeck.length;
-                var var114: Int = integerDeck.length - 1;
-                var22 = rng2.seed;
-                var22 = rng2.seed * 16807.0;
-                var22 %= 2147483647.0;
-                rng2.seed = var22;
-                var var115: Int = Std.int(var22);
-                var20 = 1073741823;
-                var var116: Int = var115 & var20;
-                var20 = var114 + 1;
-                var var117: Int = var116 % var20;
-                var20 = integerDeck.length;
-                var var118: Int;
-                if ((var117 : UInt) >= (var20 : UInt)) {
-                    var118 = 0;
-                } else {
-                    var20 = 2;
-                    var20 = var117 << 2;
-                    var118 = integerDeck[var117];
-                }
-                lastPickedInteger = var118;
-                sampleArray.push(lastPickedInteger);
-                widthToComplete -= lastPickedInteger;
-            }
-            var cxOrigin: Int = start.x;
-            var cyOrigin: Int = start.y;
-            var20 = 0;
-            while (true) {
-                var25 = sampleArray.length;
-                if (var20 >= var25) {
-                    break;
-                }
-                var25 = sampleArray.length;
-                var sample: Int;
-                if ((var20 : UInt) >= (var25 : UInt)) {
-                    sample = 0;
-                } else {
-                    var25 = 2;
-                    var25 = var20 << 2;
-                    sample = sampleArray[var20];
-                }
-                var20++;
-                var rng3: Rand = this.rng;
-                var22 = rng3.seed;
-                var22 = rng3.seed * 16807.0;
-                var22 %= 2147483647.0;
-                rng3.seed = var22;
-                var25 = Std.int(var22);
-                var25 = var25 & 1073741823;
-                var25 = var25 % 10007;
-                var var23: Float = var25;
-                var23 /= 10007.0;
-                if (var23 > 0.5) {
-                    flipMode = TileFlipMode.FlipX;
-                } else {
-                    flipMode = TileFlipMode.None;
-                }
-                var groupOutsideBackWalls2: StaticGeometryGroup = this.groupOutsideBackWalls;
-                var25 = sample;
-                var var33: hl.Ref<Int> = new hl.Ref(var25);
-                var var126: hl.Bytes = Native.n6267_itos(var25, var33);
-                var var127: String = "dirtExtTopHorizontal" + (@:privateAccess String.__alloc__(var126, var25));
-                super.addTile(groupOutsideBackWalls2, var127, cxOrigin, cyOrigin, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
-                var25 = cxOrigin + sample;
-                cxOrigin = var25;
-            }
-        }
-        var ncolSelector: Selector = new Selector(512, 2105864, Compare.Equal, 0, null);
-        var rects1: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
-        var rect: Rectangle;
-        var rect: Rectangle;
-        for (rect_it in rects1) {
-            rect = rect_it;
-            this.createRainDropEmitter(rect, true);
-        }
-        ncolSelector = new Selector(65536, 274792456, Compare.Equal, 0, null);
-        var rects2: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
-        var rect: Rectangle;
-        var var4: Int;
-        for (rect_it in rects2) {
-            rect = rect_it;
-            var lmap4: LevelMap;
-            lmap4 = this.lmap;
-            var4 = rect.x;
-            var4 = rect.x + 1;
-            var5 = rect.y;
-            if (var4 >= 0 && var4 < lmap4.wid && var5 >= 0 && var5 < lmap4.hei) {
-                var wid3: Int;
-                wid3 = lmap4.wid;
-                var13 = var4 + var5 * lmap4.wid;
-                var13 = lmap4.decoGrid[var13];
-            } else {
-                var13 = 0;
-            }
-            var13 = var13 & 128;
-            var var53: Bool;
-            if (var13 == 0) {
-                var lmap3: LevelMap;
-                lmap3 = this.lmap;
-                var13 = rect.x;
-                var13 = rect.x - 1;
-                var rectY: Int;
-                rectY = rect.y;
-                var20 = 0;
-                var var165: Int;
-                if (var13 >= var20 && var13 < lmap3.wid && rectY >= 0 && rectY < lmap3.hei) {
-                    var decoGrid2: Array<Int>;
-                    decoGrid2 = lmap3.decoGrid;
-                    var wid4: Int;
-                    wid4 = lmap3.wid;
-                    var20 = rectY * lmap3.wid;
-                    var var164: Int;
-                    var164 = var13 + var20;
-                    var20 = decoGrid2.length;
-                    if ((var164 : UInt) >= (var20 : UInt)) {
-                        var165 = 0;
-                    } else {
-                        var20 = 2;
-                        var20 = var164 << 2;
-                        var165 = decoGrid2[var164];
+                var integerDeck: Array<Int> = [1, 2, 4, 5, 8];
+                var widthToComplete=endX-start.x;
+                var sampleArray: Array<Int> = ([] : Array<Int>);
+                var lastPickedInteger=0;
+                while (widthToComplete > 0) {
+                    while(integerDeck.length > 0 && widthToComplete < integerDeck[integerDeck.length-1]){
+                        integerDeck.resize(integerDeck.length-1);
                     }
-                } else {
-                    var165 = 0;
+                    var rng2=this.rng; var top=integerDeck.length-1; var s=(rng2.seed*16807.0)%2147483647.0; rng2.seed=s; lastPickedInteger=integerDeck[(Std.int(s)&1073741823)%(top+1)];
+                    sampleArray.push(lastPickedInteger);
+                    widthToComplete -= lastPickedInteger;
                 }
-                var20 = 128;
-                var var167: Int;
-                var167 = var165 & var20;
-                var20 = 0;
-                var53 = var167 == var20;
-            } else {
-                var53 = false;
-            }
-            var var54: Bool;
-            if (var53) {
-                var lmap5: LevelMap;
-                lmap5 = this.lmap;
-                var13 = rect.x;
-                var13 = rect.x - 1;
-                var rectY2: Int;
-                rectY2 = rect.y;
-                var20 = 0;
-                var var174: Int;
-                if (var13 >= var20 && var13 < lmap5.wid && rectY2 >= 0 && rectY2 < lmap5.hei) {
-                    var decoGrid3: Array<Int>;
-                    decoGrid3 = lmap5.decoGrid;
-                    var wid5: Int;
-                    wid5 = lmap5.wid;
-                    var20 = rectY2 * lmap5.wid;
-                    var var173: Int;
-                    var173 = var13 + var20;
-                    var20 = decoGrid3.length;
-                    if ((var173 : UInt) >= (var20 : UInt)) {
-                        var174 = 0;
+                var cxOrigin: Int = start.x;
+                var cyOrigin: Int = start.y;
+                for(sample in sampleArray){var rng3=this.rng; var s=(rng3.seed*16807.0)%2147483647.0; rng3.seed=s; var flipMode:TileFlipMode; if(((Std.int(s)&1073741823)%10007)/10007.0>0.5){
+                        flipMode = TileFlipMode.FlipX;
                     } else {
-                        var20 = 2;
-                        var20 = var173 << 2;
-                        var174 = decoGrid3[var173];
+                        flipMode = TileFlipMode.None;
                     }
-                } else {
-                    var174 = 0;
+                    var groupOutsideBackWalls2: StaticGeometryGroup = this.groupOutsideBackWalls;
+                    var var127 = "dirtExtTopHorizontal" + sample;
+                    super.addTile(groupOutsideBackWalls2, var127, cxOrigin, cyOrigin, 0.0, 0.0, 0.0, 0.0, 2, null, null, flipMode, null, null);
+                    cxOrigin+=sample;
                 }
-                var20 = 64;
-                var var176: Int;
-                var176 = var174 & var20;
-                var20 = 0;
-                var54 = var176 == var20;
-            } else {
-                var54 = false;
-            }
-            if (var54) {
-                this.createRainDropEmitter(rect, false);
-            }
-        }
-        ncolSelector = new Selector(8192, 532488, Compare.Equal, 0, null);
-        var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
-        var rect: Rectangle;
-        for (rect_it in rects) {
-            rect = rect_it;
-            this.createRainDropEmitter(rect, true, 0.25);
-            var4 = rect.x;
-            var4 = rect.x - 1;
-            var5 = rect.y;
-            var5 = rect.y + 1;
-            this.createRainDropEmitter(new Rectangle(var4, var5, 1, 1), false, 0.2);
-        }
+            } }
+        {     var ncolSelector: Selector = new Selector(512, 2105864, Compare.Equal, 0, null);
+            var rects1: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
+            for(rect in rects1){
+                this.createRainDropEmitter(rect, true);
+            } }
+        { var ncolSelector = new Selector(65536, 274792456, Compare.Equal, 0, null);
+            var rects2: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
+            for(rect in rects2){
+                var map=this.lmap;var x=rect.x+1;var y=rect.y;
+                var left:Bool;
+                if(((x>=0 && x<map.wid && y>=0 && y<map.hei ? map.decoGrid[x+y*map.wid] : 0)&128)==0) {
+                    var m=this.lmap; var x=rect.x-1; var y=rect.y;
+                    left=((x>=0 && x<m.wid && y>=0 && y<m.hei ? m.decoGrid[x+y*m.wid] : 0)&128)==0;
+                } else left=false;
+                var pass:Bool;
+                if(left){
+                    var m=this.lmap; var x=rect.x-1;var y=rect.y;
+                    pass=((x>=0 && x<m.wid && y>=0 && y<m.hei ? m.decoGrid[x+y*m.wid] : 0)&64)==0;
+                }else pass=false;
+                if(pass){
+                    this.createRainDropEmitter(rect, false);
+                }
+            } }
+        { var ncolSelector = new Selector(8192, 532488, Compare.Equal, 0, null);
+            var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
+            for(rect in rects){
+                this.createRainDropEmitter(rect, true, 0.25);
+                this.createRainDropEmitter(new Rectangle(rect.x-1, rect.y+1, 1,1), false, 0.2);
+            } }
         this.displayLittleTumulus();
-        var var197: Compare = Compare.Equal;
-        var20 = 0;
-        var var198: Null<Int> = var20;
-        var ncolSelector1: Selector = new Selector(512, 2099722, var197, var198, (v) -> (v & 64 == 64) == (v & 128 == 128));
-        rects1 = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
-        var horizontalOffset: Int = 0;
-        flipMode = TileFlipMode.None;
-        var rect: Rectangle;
-        for (rect_it in rects1) {
-            rect = rect_it;
-            var20 = rect.wid;
-            var cutValueInSmallParts2: Array<Int>;
-            cutValueInSmallParts2 = this.cutValueInSmallParts(var20, 3);
-            var grassDistribution: Array<Int>;
-            grassDistribution = cutValueInSmallParts2;
-            var20 = 0;
-            while (true) {
-                var25 = grassDistribution.length;
-                if (var20 >= var25) {
-                    break;
-                }
-                var25 = grassDistribution.length;
-                var value: Int;
-                if ((var20 : UInt) >= (var25 : UInt)) {
-                    value = 0;
-                } else {
-                    var25 = 2;
-                    var25 = var20 << 2;
-                    value = grassDistribution[var20];
-                }
-                var20++;
-                var rng4: Rand;
-                rng4 = this.rng;
-                var seed2: Float;
-                seed2 = rng4.seed;
-                var var214: Float;
-                var214 = (rng4.seed * 16807.0) % 2147483647.0;
-                rng4.seed = var214;
-                var25 = Std.int(var214);
-                var25 = var25 & 1073741823;
-                var25 = var25 % 10007;
-                var var217: Float;
-                var217 = var25;
-                if (var217 / 10007.0 > 0.5) {
-                    flipMode = TileFlipMode.FlipX;
-                } else {
-                    flipMode = TileFlipMode.None;
-                }
-                var groupOutsideBackWalls3: StaticGeometryGroup;
-                groupOutsideBackWalls3 = this.groupOutsideBackWalls;
-                var25 = value;
-                var var222: hl.Ref<Int>;
-                var222 = new hl.Ref(var25);
-                var var223: hl.Bytes;
-                var223 = Native.n6267_itos(var25, var222);
-                var var225: String;
-                var225 = "grass" + (@:privateAccess String.__alloc__(var223, var25));
-                var25 = rect.x;
-                var25 += horizontalOffset;
-                super.addTile(groupOutsideBackWalls3, var225, var25, rect.y, 0.0, 1.0, 0.0, 1.0, 0, 0, null, flipMode, null, null);
-                var25 = horizontalOffset + value;
-                horizontalOffset = var25;
-            }
-            var20 = 0;
-            horizontalOffset = var20;
-        }
-        var var245: Compare = Compare.Equal;
-        var20 = 0;
-        var var246: Null<Int> = var20;
-        var ncolSelector11: Selector = new Selector(4194304, 272650250, var245, var246, (v) -> (v & 64 == 64) == (v & 128 == 128));
-        rects1 = this.lmap.parser.getCoveringRectangles(ncolSelector11, SplitMode.Horizontal);
-        var var6: Array<Rectangle> = ([] : Array<Rectangle>);
-        var var253: Int = 0;
-        while (true) {
-            var20 = rects1.length;
-            if (var253 >= var20) {
-                break;
-            }
-            var20 = rects1.length;
-            var var7: Rectangle;
-            if ((var253 : UInt) >= (var20 : UInt)) {
-                var7 = null;
-            } else {
-                var rects1Array: hl.NativeArray<Dynamic> = (@:privateAccess (cast rects1 : hl.types.ArrayObj<Dynamic>).array);
-                var7 = rects1[var253];
-            }
-            var253++;
-            var wid6: Int;
-            wid6 = var7.wid;
-            var20 = 4;
-            if (var20 < wid6) {
-                var6.push(var7);
-            }
-        }
-        rects = var6;
-        var var258: Int = 0;
-        while (true) {
-            var20 = rects.length;
-            if (var258 >= var20) {
-                break;
-            }
-            var20 = rects.length;
-            if ((var258 : UInt) >= (var20 : UInt)) {
-                rect = null;
-            } else {
-                var rectsArray: hl.NativeArray<Dynamic> = (@:privateAccess (cast rects : hl.types.ArrayObj<Dynamic>).array);
-                rect = rects[var258];
-            }
-            var258++;
-            var lmap6: LevelMap = this.lmap;
-            var rectX: Int = rect.x;
-            var20 = rect.y;
-            var20 -= 2;
-            var25 = 0;
-            var var270: Bool;
-            if (rectX >= var25 && rectX < lmap6.wid && var20 >= 0 && var20 < lmap6.hei) {
-                var collisions2: Array<Int> = lmap6.collisions;
-                var wid7: Int = lmap6.wid;
-                var25 = var20 * lmap6.wid;
-                var var266: Int = rectX + var25;
-                var25 = collisions2.length;
-                var var267: Int;
-                if ((var266 : UInt) >= (var25 : UInt)) {
-                    var267 = 0;
-                } else {
-                    var25 = 2;
-                    var25 = var266 << 2;
-                    var267 = collisions2[var266];
-                }
-                var25 = 1;
-                var var269: Int = var267 & var25;
-                var25 = 0;
-                var270 = var269 != var25;
-            } else {
-                var270 = true;
-            }
-            if (var270) {
-                continue;
-            }
-            this.displayPlatformBottom(rect);
-        }
-        var var273: Compare = Compare.Equal;
-        var20 = 0;
-        var var274: Null<Int> = var20;
-        ncolSelector = new Selector(8, 26, var273, var274, (v) -> (v & 64 == 64) == (v & 128 == 128));
-        rects1 = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
-        var var282: Array<Rectangle> = ([] : Array<Rectangle>);
-        var var283: Int = 0;
-        while (true) {
-            var20 = rects1.length;
-            if (var283 >= var20) {
-                break;
-            }
-            var20 = rects1.length;
-            var var285: Rectangle;
-            if ((var283 : UInt) >= (var20 : UInt)) {
-                var285 = null;
-            } else {
-                var rects1Array2: hl.NativeArray<Dynamic> = (@:privateAccess (cast rects1 : hl.types.ArrayObj<Dynamic>).array);
-                var285 = rects1[var283];
-            }
-            var283++;
-            var wid8: Int;
-            wid8 = var285.wid;
-            var20 = 9;
-            if (var20 < wid8 && var285.hei > 4) {
-                var282.push(var285);
-            }
-        }
-        var bigRects: Array<Rectangle> = var282;
-        var midRects: Array<Rectangle> = ([] : Array<Rectangle>);
-        var var294: Int = 0;
-        while (true) {
-            var20 = rects1.length;
-            if (var294 >= var20) {
-                break;
-            }
-            var20 = rects1.length;
-            var var295: Rectangle;
-            if ((var294 : UInt) >= (var20 : UInt)) {
-                var295 = null;
-            } else {
-                var rects1Array3: hl.NativeArray<Dynamic> = (@:privateAccess (cast rects1 : hl.types.ArrayObj<Dynamic>).array);
-                var295 = rects1[var294];
-            }
-            var294++;
-            var wid9: Int;
-            wid9 = var295.wid;
-            var20 = 4;
-            if (var20 < wid9 && var295.hei > 4) {
-                midRects.push(var295);
-            }
-        }
-        var var63: Array<Rectangle> = ([] : Array<Rectangle>);
-        var var304: Int = 0;
-        while (true) {
-            var20 = midRects.length;
-            if (var304 >= var20) {
-                break;
-            }
-            var20 = midRects.length;
-            var var305: Rectangle;
-            if ((var304 : UInt) >= (var20 : UInt)) {
-                var305 = null;
-            } else {
-                var midRectsArray: hl.NativeArray<Dynamic> = (@:privateAccess (cast midRects : hl.types.ArrayObj<Dynamic>).array);
-                var305 = midRects[var304];
-            }
-            var304++;
-            var wid10: Int;
-            wid10 = var305.wid;
-            var20 = 10;
-            if (wid10 < var20) {
-                var63.push(var305);
-            }
-        }
-        midRects = var63;
-        var smallRects: Array<Rectangle> = ([] : Array<Rectangle>);
-        var var313: Int = 0;
-        while (true) {
-            var20 = rects1.length;
-            if (var313 >= var20) {
-                break;
-            }
-            var20 = rects1.length;
-            var var314: Rectangle;
-            if ((var313 : UInt) >= (var20 : UInt)) {
-                var314 = null;
-            } else {
-                var rects1Array4: hl.NativeArray<Dynamic> = (@:privateAccess (cast rects1 : hl.types.ArrayObj<Dynamic>).array);
-                var314 = rects1[var313];
-            }
-            var313++;
-            var wid11: Int;
-            wid11 = var314.wid;
-            var20 = 2;
-            if (var20 < wid11 && var314.hei > 4) {
-                smallRects.push(var314);
-            }
-        }
-        smallRects = ([] : Array<Rectangle>);
-        var var323: Int = 0;
-        while (true) {
-            var20 = smallRects.length;
-            if (var323 >= var20) {
-                break;
-            }
-            var20 = smallRects.length;
-            var var324: Rectangle;
-            if ((var323 : UInt) >= (var20 : UInt)) {
-                var324 = null;
-            } else {
-                var smallRectsArray: hl.NativeArray<Dynamic> = (@:privateAccess (cast smallRects : hl.types.ArrayObj<Dynamic>).array);
-                var324 = smallRects[var323];
-            }
-            var323++;
-            var wid12: Int;
-            wid12 = var324.wid;
-            var20 = 5;
-            if (wid12 < var20) {
-                smallRects.push(var324);
-            }
-        }
-        this.disposeAlcove(bigRects, "alcove10", 10);
-        this.disposeAlcove(midRects, "alcove5", 5);
-        this.disposeAlcove(smallRects, "alcove3", 3);
-        var var335: Int = 0;
-        var lmapRooms: Array<Room> = cast this.lmap.rooms;
-        while (true) {
-            var20 = lmapRooms.length;
-            if (var335 >= var20) {
-                break;
-            }
-            var20 = lmapRooms.length;
-            var r1001: Room;
-            if ((var335 : UInt) >= (var20 : UInt)) {
-                r1001 = null;
-            } else {
-                var array3: hl.NativeArray<Dynamic> = (@:privateAccess (cast lmapRooms : hl.types.ArrayObj<Dynamic>).array);
-                r1001 = lmapRooms[var335];
-            }
-            var335++;
-            var ms: Array<Marker> = r1001.getMarkersOfType("CustomDeco");
-            for (m in ms) {
-                if (m.customId == "column") {
-                    var r1001X: Int;
-                    r1001X = r1001.x;
-                    var cx: Int;
-                    var25 = m.cx;
-                    var var349: Int;
-                    var349 = r1001X + var25;
-                    cx = var349;
-                    var25 = r1001.y;
-                    var mCy: Int;
-                    var cy: Int;
-                    mCy = m.cy;
-                    var25 += m.cy;
-                    cy = var25;
-                    var25 = m.height;
-                    var25 -= 4;
-                    var var352: Float;
-                    var352 = var25;
-                    var numberOfMid: Int;
-                    numberOfMid = Std.int(var352 / 2.0);
-                    var groupBackWallProps2: StaticGeometryGroup;
-                    groupBackWallProps2 = this.groupBackWallProps;
-                    var var358: Null<Float>;
-                    var358 = 0.0;
-                    var var360: Null<Float>;
-                    var360 = 0.0;
-                    var var362: Null<Float>;
-                    var362 = 0.0;
-                    var var364: Null<Float>;
-                    var364 = 0.0;
-                    var var365: Null<Int>;
-                    var365 = 262144;
-                    var var367: Null<Int>;
-                    var367 = 0;
-                    var var26: TileFlipMode;
-                    var26 = TileFlipMode.None;
-                    super.addTile(groupBackWallProps2, "colonneTop", cx, cy, var358, var360, var362, var364, var365, var367, null, var26, null, null);
-                    var var373: Int;
-                    var373 = numberOfMid;
-                    for (i in 0...numberOfMid) {
-                        var spriteName: String;
-                        spriteName = (i % 2 == 0 && i < numberOfMid - 1 ? "colonneMidSnake" : "colonneMid");
-                        var groupBackWallProps3: StaticGeometryGroup;
-                        groupBackWallProps3 = this.groupBackWallProps;
-                        var var382: Null<Float>;
-                        var382 = 0.0;
-                        var var384: Null<Float>;
-                        var384 = 0.0;
-                        var var386: Null<Float>;
-                        var386 = 0.0;
-                        var var388: Null<Float>;
-                        var388 = 0.0;
-                        var var390: Null<Int>;
-                        var390 = 262144;
-                        var var392: Null<Int>;
-                        var392 = 0;
-                        var var394: TileFlipMode;
-                        var394 = TileFlipMode.None;
-                        super.addTile(groupBackWallProps3, spriteName, cx, cy + (i + 1) * 2, var382, var384, var386, var388, var390, var392, null, var394, null, null);
+        {     var ncolSelector1: Selector = new Selector(512, 2099722, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+            var rects1 = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
+            var horizontalOffset: Int = 0;
+            var flipMode = TileFlipMode.None;
+            for(rect in rects1){var grassDistribution:Array<Int>; grassDistribution=this.cutValueInSmallParts(rect.wid,3); for(value in grassDistribution){
+                    var rng4: Rand = this.rng;
+                    var seed2: Float = rng4.seed;
+                    var var214: Float = (seed2 * 16807.0) % 2147483647.0;
+                    rng4.seed = var214;
+                    if(((Std.int(var214)&1073741823)%10007)/10007.0>0.5){
+                        flipMode = TileFlipMode.FlipX;
+                    } else {
+                        flipMode = TileFlipMode.None;
                     }
-                    var groupBackWallProps4: StaticGeometryGroup;
-                    groupBackWallProps4 = this.groupBackWallProps;
-                    var mHeight: Int;
-                    mHeight = m.height;
-                    var var400: Int;
-                    var400 = cy + m.height;
-                    var var404: Null<Float>;
-                    var404 = 0.0;
-                    var var406: Null<Float>;
-                    var406 = 0.0;
-                    var var408: Null<Float>;
-                    var408 = 0.0;
-                    var var410: Null<Float>;
-                    var410 = 0.0;
-                    var var412: Null<Int>;
-                    var412 = 262144;
-                    var var414: Null<Int>;
-                    var414 = 0;
-                    var var416: TileFlipMode;
-                    var416 = TileFlipMode.None;
-                    super.addTile(groupBackWallProps4, "colonneBot", cx, var400 - 3, var404, var406, var408, var410, var412, var414, null, var416, null, null);
+                    var groupOutsideBackWalls3: StaticGeometryGroup = this.groupOutsideBackWalls;
+                    var var225 = "grass" + value;
+                    super.addTile(groupOutsideBackWalls3, var225, rect.x+horizontalOffset, rect.y, 0.0, 1.0, 0.0, 1.0, 0, 0, null, flipMode, null, null); horizontalOffset+=value;
                 }
-            }
-        }
+                horizontalOffset=0;
+            } }
+        {     var ncolSelector11: Selector = new Selector(4194304, 272650250, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+            var rects1 = this.lmap.parser.getCoveringRectangles(ncolSelector11, SplitMode.Horizontal);
+            var rects=rects1.filter(function(obj) return obj.wid>4);
+            for(rect in rects){
+                var lmap6=this.lmap;var x=rect.x; var y=rect.y-2;
+                var var270:Bool;
+                if(x>=0 && x<lmap6.wid && y>=0 && y<lmap6.hei){
+                    var270=(lmap6.collisions[x+y*lmap6.wid]&1)!=0;
+                } else {
+                    var270 = true;
+                }
+                if (var270) {
+                    continue;
+                }
+                this.displayPlatformBottom(rect);
+            } }
+        { var ncolSelector = new Selector(8, 26, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+            var rects1 = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
+            var bigRects=rects1.filter(function(r) return r.wid>9 && r.hei>4);
+            var midRects=rects1.filter(function(r) return r.wid>4 && r.hei>4);
+            midRects=midRects.filter(function(r) return r.wid<10);
+            var smallRects=rects1.filter(function(r) return r.wid>2 && r.hei>4);
+            var narrow=smallRects.filter(function(r) return r.wid<5);
+            this.disposeAlcove(bigRects, "alcove10", 10);
+            this.disposeAlcove(midRects, "alcove5", 5);
+            this.disposeAlcove(narrow, "alcove3", 3); }
+        { for(r1001 in this.lmap.rooms){
+                var ms: Array<Marker> = r1001.getMarkersOfType("CustomDeco");
+                for (m in ms) {
+                    if (m.customId == "column") {
+                        var cx:Int; cx=r1001.x+m.cx; var cy:Int; cy=r1001.y+m.cy;var numberOfMid=Std.int((m.height-4)/2.0);
+                        var groupBackWallProps2: StaticGeometryGroup = this.groupBackWallProps;
+                        super.addTile(groupBackWallProps2, "colonneTop", cx, cy, 0.0, 0.0, 0.0, 0.0, 262144, 0, null, TileFlipMode.None, null, null);
+                        var var373: Int = numberOfMid;
+                        for (i in 0...numberOfMid) {
+                            var spriteName: String = (i % 2 == 0 && i < numberOfMid - 1 ? "colonneMidSnake" : "colonneMid");
+                            var groupBackWallProps3: StaticGeometryGroup = this.groupBackWallProps;
+                            super.addTile(groupBackWallProps3, spriteName, cx, cy + (i + 1) * 2, 0.0, 0.0, 0.0, 0.0, 262144, 0, null, TileFlipMode.None, null, null);
+                        }
+                        var groupBackWallProps4: StaticGeometryGroup = this.groupBackWallProps;
+                        super.addTile(groupBackWallProps4, "colonneBot", cx, cy+m.height-3, 0.0, 0.0, 0.0, 0.0, 262144, 0, null, TileFlipMode.None, null, null);
+                    }
+                }
+            } }
         var var447: Compare;
         var var448: Null<Int>;
         var var456: Array<Rectangle>;
@@ -900,510 +413,46 @@ class Tumulus extends BiomeDisp {
         var var524: Float;
         var var526: Float;
         var var531: Float;
-        if (this.lmap != null) {
-            var r: Rectangle;
-            if (this.lmap.rooms[0] != null) {
-                if (this.lmap.rooms[0].genData.specificBiome != null) {
-                    if (this.lmap.rooms[0].genData.specificBiome != "TumulusInt") {
-                        var447 = Compare.Equal;
-                        var20 = 0;
-                        var448 = var20;
-                        ncolSelector1 = new Selector(8, 268697626, var447, var448, (v) -> (v & 64 == 64) == (v & 128 == 128));
-                        rects = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
-                        var456 = ([] : Array<Rectangle>);
-                        var457 = 0;
-                        while (true) {
-                            var20 = rects.length;
-                            if (var457 >= var20) {
-                                break;
-                            }
-                            var20 = rects.length;
-                            if ((var457 : UInt) >= (var20 : UInt)) {
-                                var459 = null;
-                            } else {
-                                var459 = rects[var457];
-                            }
-                            var457++;
-                            var462 = var459.hei;
-                            var20 = 3;
-                            if (var20 < var462 && var459.wid > 3) {
-                                var456.push(var459);
-                            }
-                        }
-                        rects = var456;
-                        flipMode = TileFlipMode.None;
-                        var465 = 0;
-                        while (true) {
-                            var20 = rects.length;
-                            if (var465 >= var20) {
-                                break;
-                            }
-                            var20 = rects.length;
-                            if ((var465 : UInt) >= (var20 : UInt)) {
-                                r = null;
-                            } else {
-                                r = rects[var465];
-                            }
-                            var465++;
-                            var468 = this.rng;
-                            var469 = var468.seed;
-                            var471 = var468.seed * 16807.0;
-                            var473 = var471 % 2147483647.0;
-                            var468.seed = var473;
-                            var474 = Std.int(var473);
-                            var20 = 1073741823;
-                            var475 = var474 & var20;
-                            var20 = 4;
-                            var476 = var475 % var20;
-                            var20 = r.wid;
-                            if (var20 > 5 && r.hei > 5) {
-                                var479 = this.groupBackWalls;
-                                var20 = var476;
-                                var481 = new hl.Ref(var20);
-                                var482 = Native.n6267_itos(var20, var481);
-                                var484 = "ouverture" + (@:privateAccess String.__alloc__(var482, var20));
-                                var20 = r.x;
-                                var485 = r.y;
-                                var487 = 0.0;
-                                var489 = 0.0;
-                                var491 = 0.0;
-                                var493 = 0.0;
-                                var25 = 786448;
-                                var494 = var25;
-                                var25 = 262144;
-                                var495 = var25;
-                                var499 = super.addTile(var479, var484, var20, var485, var487, var489, var491, var493, var494, var495, null, flipMode, null, null);
-                                if (var499 != null) {
-                                    var20 = var476;
-                                    var501 = new hl.Ref(var20);
-                                    var502 = Native.n6267_itos(var20, var501);
-                                    var504 = "tmOuvertureGlow" + (@:privateAccess String.__alloc__(var502, var20));
-                                    var20 = r.x;
-                                    var505 = r.y;
-                                    beGlow = super.addFX(var504, var20, var505, 0.0, 0.0);
-                                    var20 = r.x;
-                                    var20 *= 24;
-                                    var509 = var20;
-                                    beGlow.x = var509;
-                                    var20 = r.y;
-                                    var20 *= 24;
-                                    var511 = var20;
-                                    beGlow.y = var511;
-                                    beGlow.a = 0.25;
-                                    var20 = var476;
-                                    var514 = new hl.Ref(var20);
-                                    var515 = Native.n6267_itos(var20, var514);
-                                    var517 = "tmOuvertureRay" + (@:privateAccess String.__alloc__(var515, var20));
-                                    var20 = r.x;
-                                    var518 = r.x;
-                                    beRay = super.addFX(var517, var20, var518, 0.0, 0.0);
-                                    var20 = r.x;
-                                    var20 *= 24;
-                                    var522 = var20;
-                                    beRay.x = var522;
-                                    var20 = r.y;
-                                    var20 *= 24;
-                                    var524 = var20;
-                                    beRay.y = var524;
-                                    beRay.a = 0.15;
-                                    var20 = r.x;
-                                    var526 = var20;
-                                    var20 = r.y;
-                                    var531 = var20;
-                                    super.addDecoLight((var526 + 5.5) * 24.0, (var531 + 5.5) * 24.0, "TumulusCandle");
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    var447 = Compare.Equal;
-                    var20 = 0;
-                    var448 = var20;
-                    ncolSelector1 = new Selector(8, 268697626, var447, var448, (v) -> (v & 64 == 64) == (v & 128 == 128));
-                    rects = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
-                    var456 = ([] : Array<Rectangle>);
-                    var457 = 0;
-                    while (true) {
-                        var20 = rects.length;
-                        if (var457 >= var20) {
-                            break;
-                        }
-                        var20 = rects.length;
-                        if ((var457 : UInt) >= (var20 : UInt)) {
-                            var459 = null;
-                        } else {
-                            var459 = rects[var457];
-                        }
-                        var457++;
-                        var462 = var459.hei;
-                        var20 = 3;
-                        if (var20 < var462 && var459.wid > 3) {
-                            var456.push(var459);
-                        }
-                    }
-                    rects = var456;
-                    flipMode = TileFlipMode.None;
-                    var465 = 0;
-                    while (true) {
-                        var20 = rects.length;
-                        if (var465 >= var20) {
-                            break;
-                        }
-                        var20 = rects.length;
-                        if ((var465 : UInt) >= (var20 : UInt)) {
-                            r = null;
-                        } else {
-                            r = rects[var465];
-                        }
-                        var465++;
-                        var468 = this.rng;
-                        var469 = var468.seed;
-                        var471 = var468.seed * 16807.0;
-                        var473 = var471 % 2147483647.0;
-                        var468.seed = var473;
-                        var474 = Std.int(var473);
-                        var20 = 1073741823;
-                        var475 = var474 & var20;
-                        var20 = 4;
-                        var476 = var475 % var20;
-                        var20 = r.wid;
-                        if (var20 > 5 && r.hei > 5) {
-                            var479 = this.groupBackWalls;
-                            var20 = var476;
-                            var481 = new hl.Ref(var20);
-                            var482 = Native.n6267_itos(var20, var481);
-                            var484 = "ouverture" + (@:privateAccess String.__alloc__(var482, var20));
-                            var20 = r.x;
-                            var485 = r.y;
-                            var487 = 0.0;
-                            var489 = 0.0;
-                            var491 = 0.0;
-                            var493 = 0.0;
-                            var25 = 786448;
-                            var494 = var25;
-                            var25 = 262144;
-                            var495 = var25;
-                            var499 = super.addTile(var479, var484, var20, var485, var487, var489, var491, var493, var494, var495, null, flipMode, null, null);
-                            if (var499 != null) {
-                                var20 = var476;
-                                var501 = new hl.Ref(var20);
-                                var502 = Native.n6267_itos(var20, var501);
-                                var504 = "tmOuvertureGlow" + (@:privateAccess String.__alloc__(var502, var20));
-                                var20 = r.x;
-                                var505 = r.y;
-                                beGlow = super.addFX(var504, var20, var505, 0.0, 0.0);
-                                var20 = r.x;
-                                var20 *= 24;
-                                var509 = var20;
-                                beGlow.x = var509;
-                                var20 = r.y;
-                                var20 *= 24;
-                                var511 = var20;
-                                beGlow.y = var511;
-                                beGlow.a = 0.25;
-                                var20 = var476;
-                                var514 = new hl.Ref(var20);
-                                var515 = Native.n6267_itos(var20, var514);
-                                var517 = "tmOuvertureRay" + (@:privateAccess String.__alloc__(var515, var20));
-                                var20 = r.x;
-                                var518 = r.x;
-                                beRay = super.addFX(var517, var20, var518, 0.0, 0.0);
-                                var20 = r.x;
-                                var20 *= 24;
-                                var522 = var20;
-                                beRay.x = var522;
-                                var20 = r.y;
-                                var20 *= 24;
-                                var524 = var20;
-                                beRay.y = var524;
-                                beRay.a = 0.15;
-                                var20 = r.x;
-                                var526 = var20;
-                                var20 = r.y;
-                                var531 = var20;
-                                super.addDecoLight((var526 + 5.5) * 24.0, (var531 + 5.5) * 24.0, "TumulusCandle");
-                            }
-                        }
-                    }
-                }
-            } else {
-                var447 = Compare.Equal;
-                var20 = 0;
-                var448 = var20;
-                ncolSelector1 = new Selector(8, 268697626, var447, var448, (v) -> (v & 64 == 64) == (v & 128 == 128));
-                rects = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
-                var456 = ([] : Array<Rectangle>);
-                var457 = 0;
-                while (true) {
-                    var20 = rects.length;
-                    if (var457 >= var20) {
-                        break;
-                    }
-                    var20 = rects.length;
-                    if ((var457 : UInt) >= (var20 : UInt)) {
-                        var459 = null;
-                    } else {
-                        var459 = rects[var457];
-                    }
-                    var457++;
-                    var462 = var459.hei;
-                    var20 = 3;
-                    if (var20 < var462 && var459.wid > 3) {
-                        var456.push(var459);
-                    }
-                }
-                rects = var456;
-                flipMode = TileFlipMode.None;
-                var465 = 0;
-                while (true) {
-                    var20 = rects.length;
-                    if (var465 >= var20) {
-                        break;
-                    }
-                    var20 = rects.length;
-                    if ((var465 : UInt) >= (var20 : UInt)) {
-                        r = null;
-                    } else {
-                        r = rects[var465];
-                    }
-                    var465++;
-                    var468 = this.rng;
-                    var469 = var468.seed;
-                    var471 = var468.seed * 16807.0;
-                    var473 = var471 % 2147483647.0;
-                    var468.seed = var473;
-                    var474 = Std.int(var473);
-                    var20 = 1073741823;
-                    var475 = var474 & var20;
-                    var20 = 4;
-                    var476 = var475 % var20;
-                    var20 = r.wid;
-                    if (var20 > 5 && r.hei > 5) {
-                        var479 = this.groupBackWalls;
-                        var20 = var476;
-                        var481 = new hl.Ref(var20);
-                        var482 = Native.n6267_itos(var20, var481);
-                        var484 = "ouverture" + (@:privateAccess String.__alloc__(var482, var20));
-                        var20 = r.x;
-                        var485 = r.y;
-                        var487 = 0.0;
-                        var489 = 0.0;
-                        var491 = 0.0;
-                        var493 = 0.0;
-                        var25 = 786448;
-                        var494 = var25;
-                        var25 = 262144;
-                        var495 = var25;
-                        var499 = super.addTile(var479, var484, var20, var485, var487, var489, var491, var493, var494, var495, null, flipMode, null, null);
+        { var r: Rectangle;
+            if (this.lmap == null || this.lmap.rooms[0] == null || this.lmap.rooms[0].genData.specificBiome == null || this.lmap.rooms[0].genData.specificBiome != "TumulusInt") {
+                var ncolSelector1 = new Selector(8, 268697626, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+                var rects = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
+                rects=rects.filter(function(obj) return obj.hei>3 && obj.wid>3);
+                var flipMode=TileFlipMode.None;
+                for(r in rects){var rng=this.rng;var s=(rng.seed*16807.0)%2147483647.0; rng.seed=s; var var476=(Std.int(s)&1073741823)%4;
+                    if(r.wid>5 && r.hei>5){
+                        var var479 = this.groupBackWalls;
+                        var var484 = "ouverture" + var476;
+                        var var499 = super.addTile(var479, var484, r.x, r.y, 0.0, 0.0, 0.0, 0.0, 786448, 262144, null, flipMode, null, null);
                         if (var499 != null) {
-                            var20 = var476;
-                            var501 = new hl.Ref(var20);
-                            var502 = Native.n6267_itos(var20, var501);
-                            var504 = "tmOuvertureGlow" + (@:privateAccess String.__alloc__(var502, var20));
-                            var20 = r.x;
-                            var505 = r.y;
-                            beGlow = super.addFX(var504, var20, var505, 0.0, 0.0);
-                            var20 = r.x;
-                            var20 *= 24;
-                            var509 = var20;
-                            beGlow.x = var509;
-                            var20 = r.y;
-                            var20 *= 24;
-                            var511 = var20;
-                            beGlow.y = var511;
-                            beGlow.a = 0.25;
-                            var20 = var476;
-                            var514 = new hl.Ref(var20);
-                            var515 = Native.n6267_itos(var20, var514);
-                            var517 = "tmOuvertureRay" + (@:privateAccess String.__alloc__(var515, var20));
-                            var20 = r.x;
-                            var518 = r.x;
-                            beRay = super.addFX(var517, var20, var518, 0.0, 0.0);
-                            var20 = r.x;
-                            var20 *= 24;
-                            var522 = var20;
-                            beRay.x = var522;
-                            var20 = r.y;
-                            var20 *= 24;
-                            var524 = var20;
-                            beRay.y = var524;
-                            beRay.a = 0.15;
-                            var20 = r.x;
-                            var526 = var20;
-                            var20 = r.y;
-                            var531 = var20;
-                            super.addDecoLight((var526 + 5.5) * 24.0, (var531 + 5.5) * 24.0, "TumulusCandle");
+                            var var504 = "tmOuvertureGlow" + var476;
+                            var beGlow=super.addFX(var504,r.x,r.y,0.0,0.0); beGlow.x=r.x*24; beGlow.y=r.y*24; beGlow.a=0.25;
+                            var var517 = "tmOuvertureRay" + var476;
+                            var beRay=super.addFX(var517,r.x,r.x,0.0,0.0); beRay.x=r.x*24; beRay.y=r.y*24; beRay.a=0.15;
+                            super.addDecoLight((r.x+5.5)*24.0,(r.y+5.5)*24.0,"TumulusCandle");
                         }
                     }
                 }
-            }
-        } else {
-            var447 = Compare.Equal;
-            var20 = 0;
-            var448 = var20;
-            ncolSelector1 = new Selector(8, 268697626, var447, var448, (v) -> (v & 64 == 64) == (v & 128 == 128));
-            rects = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
-            var456 = ([] : Array<Rectangle>);
-            var457 = 0;
-            while (true) {
-                var20 = rects.length;
-                if (var457 >= var20) {
-                    break;
-                }
-                var20 = rects.length;
-                if ((var457 : UInt) >= (var20 : UInt)) {
-                    var459 = null;
-                } else {
-                    var rectsArray2: hl.NativeArray<Dynamic>;
-                    rectsArray2 = (@:privateAccess (cast rects : hl.types.ArrayObj<Dynamic>).array);
-                    var459 = rects[var457];
-                }
-                var457++;
-                var462 = var459.hei;
-                var20 = 3;
-                if (var20 < var462 && var459.wid > 3) {
-                    var456.push(var459);
-                }
-            }
-            rects = var456;
-            flipMode = TileFlipMode.None;
-            var465 = 0;
-            while (true) {
-                var20 = rects.length;
-                if (var465 >= var20) {
-                    break;
-                }
-                var20 = rects.length;
-                var r1: Rectangle;
-                if ((var465 : UInt) >= (var20 : UInt)) {
-                    r1 = null;
-                } else {
-                    var rectsArray3: hl.NativeArray<Dynamic>;
-                    rectsArray3 = (@:privateAccess (cast rects : hl.types.ArrayObj<Dynamic>).array);
-                    r1 = rects[var465];
-                }
-                var465++;
-                var468 = this.rng;
-                var469 = var468.seed;
-                var471 = var468.seed * 16807.0;
-                var473 = var471 % 2147483647.0;
-                var468.seed = var473;
-                var474 = Std.int(var473);
-                var20 = 1073741823;
-                var475 = var474 & var20;
-                var20 = 4;
-                var476 = var475 % var20;
-                var20 = r1.wid;
-                if (var20 > 5 && r1.hei > 5) {
-                    var479 = this.groupBackWalls;
-                    var20 = var476;
-                    var481 = new hl.Ref(var20);
-                    var482 = Native.n6267_itos(var20, var481);
-                    var484 = "ouverture" + (@:privateAccess String.__alloc__(var482, var20));
-                    var20 = r1.x;
-                    var485 = r1.y;
-                    var487 = 0.0;
-                    var489 = 0.0;
-                    var491 = 0.0;
-                    var493 = 0.0;
-                    var25 = 786448;
-                    var494 = var25;
-                    var25 = 262144;
-                    var495 = var25;
-                    var499 = super.addTile(var479, var484, var20, var485, var487, var489, var491, var493, var494, var495, null, flipMode, null, null);
-                    if (var499 != null) {
-                        var20 = var476;
-                        var501 = new hl.Ref(var20);
-                        var502 = Native.n6267_itos(var20, var501);
-                        var504 = "tmOuvertureGlow" + (@:privateAccess String.__alloc__(var502, var20));
-                        var20 = r1.x;
-                        var505 = r1.y;
-                        beGlow = super.addFX(var504, var20, var505, 0.0, 0.0);
-                        var20 = r1.x;
-                        var20 *= 24;
-                        var509 = var20;
-                        beGlow.x = var509;
-                        var20 = r1.y;
-                        var20 *= 24;
-                        var511 = var20;
-                        beGlow.y = var511;
-                        beGlow.a = 0.25;
-                        var20 = var476;
-                        var514 = new hl.Ref(var20);
-                        var515 = Native.n6267_itos(var20, var514);
-                        var517 = "tmOuvertureRay" + (@:privateAccess String.__alloc__(var515, var20));
-                        var20 = r1.x;
-                        var518 = r1.x;
-                        beRay = super.addFX(var517, var20, var518, 0.0, 0.0);
-                        var20 = r1.x;
-                        var20 *= 24;
-                        var522 = var20;
-                        beRay.x = var522;
-                        var20 = r1.y;
-                        var20 *= 24;
-                        var524 = var20;
-                        beRay.y = var524;
-                        beRay.a = 0.15;
-                        var20 = r1.x;
-                        var526 = var20;
-                        var20 = r1.y;
-                        var531 = var20;
-                        super.addDecoLight((var526 + 5.5) * 24.0, (var531 + 5.5) * 24.0, "TumulusCandle");
-                    }
-                }
-            }
-        }
-        var var539: Compare = Compare.Equal;
-        var20 = 0;
-        var var540: Null<Int> = var20;
-        ncolSelector1 = new Selector(4194304, 272650250, var539, var540, (v) -> (v & 64 == 64) == (v & 128 == 128));
-        rects = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
-        var var545: Int = 0;
-        while (true) {
-            var20 = rects.length;
-            if (var545 >= var20) {
-                break;
-            }
-            var20 = rects.length;
-            if ((var545 : UInt) >= (var20 : UInt)) {
-                rect = null;
-            } else {
-                var rectsArray4: hl.NativeArray<Dynamic> = (@:privateAccess (cast rects : hl.types.ArrayObj<Dynamic>).array);
-                rect = rects[var545];
-            }
-            var545++;
-            var20 = rect.wid;
-            for (i in 0...var20) {
-                var rng5: Rand;
-                rng5 = this.rng;
-                var seed3: Float;
-                seed3 = rng5.seed;
-                var var554: Float;
-                var554 = (rng5.seed * 16807.0) % 2147483647.0;
+            } }
+        var ncolSelector1 = new Selector(4194304, 272650250, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+        var rects = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
+        for(rect in rects){
+            for (i in 0...rect.wid) {
+                var rng5: Rand = this.rng;
+                var seed3: Float = rng5.seed;
+                var var554: Float = (seed3 * 16807.0) % 2147483647.0;
                 rng5.seed = var554;
-                var25 = Std.int(var554);
-                var25 = var25 & 1073741823;
-                var25 = var25 % 10007;
-                var var557: Float;
-                var557 = var25;
-                if (var557 / 10007.0 > 0.9) {
-                    var25 = rect.y;
-                    var rectX2: Int;
-                    rectX2 = rect.x;
-                    var groundY: Int;
-                    groundY = this.lmap.getGroundY(rect.x + i, var25);
-                    var var565: Int;
-                    var565 = groundY - var25;
+                if(((Std.int(var554)&1073741823)%10007)/10007.0>0.9){
+                    var var25 = rect.y;
+                    var groundY: Int = this.lmap.getGroundY(rect.x + i, var25);
+                    var var565: Int = groundY - var25;
                     if (var565 < 4) {
                         continue;
                     }
-                    var rectX3: Int;
-                    rectX3 = rect.x;
-                    var var568: Int;
-                    var568 = rect.x + i;
-                    var rectY3: Int;
-                    rectY3 = rect.y;
-                    this.addHangedDeadBody(var568, rect.y + 2);
+                    var rectX3: Int = rect.x;
+                    var var568: Int = rectX3 + i;
+                    var rectY3: Int = rect.y;
+                    this.addHangedDeadBody(var568, rectY3 + 2);
                 }
             }
         }
@@ -1942,66 +991,56 @@ class Tumulus extends BiomeDisp {
     public function findDirtExtRectangleCandidate(room: Room, startX: Int, endX: Int): Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }> {
         var type: CornerType;
         var result: Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }> = ([] : Array<{ var cornerType: CornerType; var rectangle: Rectangle; var type: DirtExtRectangleType; }>);
-        var var60: Int = room.hei - 1;
-        for (ry in 1...var60) {
-            var var61: Int;
-            var61 = endX - 1;
-            for (rx in startX + 1...var61) {
-                var cx: Int;
+        var cx:Int; var cy:Int;
+        for (ry in 1...(room.hei - 1)) {
+            for (rx in startX + 1...(endX - 1)) {
                 cx = rx + room.x;
-                var cy: Int;
                 cy = ry + room.y;
-                var lmap2: LevelMap;
-                lmap2 = this.lmap;
+                var lmap2: LevelMap = this.lmap;
                 var var19: Bool = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.collisions[cx + cy * lmap2.wid] & 225 == 1 : true);
                 if (var19) {
                     continue;
                 }
-                var lmap3: LevelMap;
-                lmap3 = this.lmap;
+                var lmap3: LevelMap = this.lmap;
                 var var85: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
                 if (var85 & 8 != 0) {
                     continue;
                 }
-                var lmap4: LevelMap;
-                lmap4 = this.lmap;
-                var var109: Bool = (cx - 1 >= 0 && cx - 1 < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.collisions[cx - 1 + cy * lmap4.wid] & 225 == 1 : true);
+                var lmap4: LevelMap = this.lmap;
+                var rpPos = cx - 1;
+                var var109: Bool = (rpPos >= 0 && rpPos < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.collisions[rpPos + cy * lmap4.wid] & 225 == 1 : true);
                 var var27: Bool;
                 if (!var109) {
-                    var lmap5: LevelMap;
-                    lmap5 = this.lmap;
-                    var var120: Int = (cx - 1 >= 0 && cx - 1 < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[cx - 1 + cy * lmap5.wid] : 0);
+                    var lmap5: LevelMap = this.lmap;
+                    var rpPos = cx - 1;
+                    var var120: Int = (rpPos >= 0 && rpPos < lmap5.wid && cy >= 0 && cy < lmap5.hei ? lmap5.decoGrid[rpPos + cy * lmap5.wid] : 0);
                     var27 = var120 & 131072 != 0;
                 } else {
                     var27 = true;
                 }
                 var var30: Bool;
                 if (!var27) {
-                    var lmap8: LevelMap;
-                    lmap8 = this.lmap;
-                    var var139: Int = (cx - 1 >= 0 && cx - 1 < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[cx - 1 + cy * lmap8.wid] : 0);
+                    var lmap8: LevelMap = this.lmap;
+                    var rpPos = cx - 1;
+                    var var139: Int = (rpPos >= 0 && rpPos < lmap8.wid && cy >= 0 && cy < lmap8.hei ? lmap8.decoGrid[rpPos + cy * lmap8.wid] : 0);
                     var30 = var139 & 256 != 0;
                 } else {
                     var30 = true;
                 }
                 var var31: Bool;
                 if (!var30) {
-                    var lmap9: LevelMap;
-                    lmap9 = this.lmap;
-                    if (cx - 1 >= 0 && cx - 1 < lmap9.wid && cy >= 0 && cy < lmap9.hei) {
-                        var31 = lmap9.collisions[cx - 1 + cy * lmap9.wid] & 64 != 0;
-                    } else {
-                        var31 = false;
-                    }
+                    var lmap9: LevelMap = this.lmap;
+                    var rpPos = cx - 1;
+                    var31 = rpPos >= 0 && rpPos < lmap9.wid && cy >= 0 && cy < lmap9.hei && lmap9.collisions[rpPos + cy * lmap9.wid] & 64 != 0;
                 } else {
                     var31 = true;
                 }
                 var var32: Bool;
                 if (var31) {
-                    var lmap10: LevelMap;
-                    lmap10 = this.lmap;
-                    if (cx >= 0 && cx < lmap10.wid && cy + 1 >= 0 && cy + 1 < lmap10.hei) {
-                        var32 = lmap10.collisions[cx + (cy + 1) * lmap10.wid] & 225 == 1;
+                    var lmap10: LevelMap = this.lmap;
+                    var rpPos = cy + 1;
+                    if (cx >= 0 && cx < lmap10.wid && rpPos >= 0 && rpPos < lmap10.hei) {
+                        var32 = lmap10.collisions[cx + (rpPos) * lmap10.wid] & 225 == 1;
                     } else {
                         var32 = true;
                     }
@@ -2010,27 +1049,14 @@ class Tumulus extends BiomeDisp {
                 }
                 var var228: Bool;
                 if (var32) {
-                    var lmap11: LevelMap;
-                    lmap11 = this.lmap;
-                    var var186: Int;
-                    var186 = cy + 1;
+                    var lmap11: LevelMap = this.lmap;
+                    var var186: Int = cy + 1;
                     var var34: Bool;
-                    if (cx >= 0 && cx < lmap11.wid && cy + 1 >= 0 && cy + 1 < lmap11.hei) {
+                    if (cx >= 0 && cx < lmap11.wid && var186 >= 0 && var186 < lmap11.hei) {
                         if (lmap11.collisions[cx + var186 * lmap11.wid] & 8 != 0) {
-                            var var220: Bool = (cx >= 0 && cx < lmap11.wid && var186 + 1 >= 0 && var186 + 1 < lmap11.hei ? lmap11.collisions[cx + (var186 + 1) * lmap11.wid] & 1 != 0 : true);
-                            if (var220) {
-                                var var222: Int;
-                                var222 = var186 - 1;
-                                if (cx >= 0 && cx < lmap11.wid && var222 >= 0 && var222 < lmap11.hei) {
-                                    var collisions2: Array<Int>;
-                                    collisions2 = lmap11.collisions;
-                                    var var224: Int;
-                                    var224 = cx + var222 * lmap11.wid;
-                                    var var225: Int = ((var224 : UInt) >= (collisions2.length : UInt) ? 0 : collisions2[var224]);
-                                    var34 = var225 & 512 != 0;
-                                } else {
-                                    var34 = false;
-                                }
+                            if (lmap11.hasColl(cx, var186 + 1)) {
+                                var rpAbove = var186 - 1;
+                                var34 = cx >= 0 && cx < lmap11.wid && rpAbove >= 0 && rpAbove < lmap11.hei && lmap11.collisions[cx + rpAbove * lmap11.wid] & 512 != 0;
                             } else {
                                 var34 = true;
                             }
@@ -2044,53 +1070,45 @@ class Tumulus extends BiomeDisp {
                 } else {
                     var228 = false;
                 }
-                var var38: CornerType;
                 var var44: Int;
                 var var33: Int;
                 var var35: Int;
                 if (var228) {
-                    var38 = CornerType.BotLeft;
-                    type = var38;
+                    type = CornerType.BotLeft;
                 } else {
-                    var lmap12: LevelMap;
-                    lmap12 = this.lmap;
-                    var var249: Bool = (cx + 1 >= 0 && cx + 1 < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.collisions[cx + 1 + cy * lmap12.wid] & 225 == 1 : true);
+                    var lmap12: LevelMap = this.lmap;
+                    var rpPos = cx + 1;
+                    var var249: Bool = (rpPos >= 0 && rpPos < lmap12.wid && cy >= 0 && cy < lmap12.hei ? lmap12.collisions[rpPos + cy * lmap12.wid] & 225 == 1 : true);
                     var var267: Bool;
                     if (!var249) {
-                        var lmap6: LevelMap;
-                        lmap6 = this.lmap;
-                        var var260: Int = (cx + 1 >= 0 && cx + 1 < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[cx + 1 + cy * lmap6.wid] : 0);
-                        var267 = var260 & 131072 != 0;
+                        var lmap6: LevelMap = this.lmap;
+                        var rpPos = cx + 1;
+                        var267 = (rpPos >= 0 && rpPos < lmap6.wid && cy >= 0 && cy < lmap6.hei ? lmap6.decoGrid[rpPos + cy * lmap6.wid] : 0) & 131072 != 0;
                     } else {
                         var267 = true;
                     }
                     var var40: Bool;
                     if (!var267) {
-                        var lmap13: LevelMap;
-                        lmap13 = this.lmap;
-                        var var279: Int = (cx + 1 >= 0 && cx + 1 < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[cx + 1 + cy * lmap13.wid] : 0);
-                        var40 = var279 & 256 != 0;
+                        var lmap13: LevelMap = this.lmap;
+                        var rpPos = cx + 1;
+                        var40 = (rpPos >= 0 && rpPos < lmap13.wid && cy >= 0 && cy < lmap13.hei ? lmap13.decoGrid[rpPos + cy * lmap13.wid] : 0) & 256 != 0;
                     } else {
                         var40 = true;
                     }
                     var var41: Bool;
                     if (!var40) {
-                        var lmap14: LevelMap;
-                        lmap14 = this.lmap;
-                        if (cx + 1 >= 0 && cx + 1 < lmap14.wid && cy >= 0 && cy < lmap14.hei) {
-                            var41 = lmap14.collisions[cx + 1 + cy * lmap14.wid] & 64 != 0;
-                        } else {
-                            var41 = false;
-                        }
+                        var lmap14: LevelMap = this.lmap;
+                        var rpPos = cx + 1;
+                        var41 = rpPos >= 0 && rpPos < lmap14.wid && cy >= 0 && cy < lmap14.hei && lmap14.collisions[rpPos + cy * lmap14.wid] & 64 != 0;
                     } else {
                         var41 = true;
                     }
                     var var42: Bool;
                     if (var41) {
-                        var lmap15: LevelMap;
-                        lmap15 = this.lmap;
-                        if (cx >= 0 && cx < lmap15.wid && cy + 1 >= 0 && cy + 1 < lmap15.hei) {
-                            var42 = lmap15.collisions[cx + (cy + 1) * lmap15.wid] & 225 == 1;
+                        var lmap15: LevelMap = this.lmap;
+                        var rpPos = cy + 1;
+                        if (cx >= 0 && cx < lmap15.wid && rpPos >= 0 && rpPos < lmap15.hei) {
+                            var42 = lmap15.collisions[cx + (rpPos) * lmap15.wid] & 225 == 1;
                         } else {
                             var42 = true;
                         }
@@ -2099,45 +1117,14 @@ class Tumulus extends BiomeDisp {
                     }
                     var var351: Bool;
                     if (var42) {
-                        var lmap16: LevelMap;
-                        lmap16 = this.lmap;
-                        var var324: Int;
-                        var324 = cy + 1;
+                        var lmap16: LevelMap = this.lmap;
+                        var var324: Int = cy + 1;
                         var var43: Bool;
-                        if (cx >= 0 && cx < lmap16.wid && cy + 1 >= 0 && cy + 1 < lmap16.hei) {
+                        if (cx >= 0 && cx < lmap16.wid && var324 >= 0 && var324 < lmap16.hei) {
                             if (lmap16.collisions[cx + var324 * lmap16.wid] & 8 != 0) {
-                                var var341: Int;
-                                var341 = var324 + 1;
-                                var var347: Bool;
-                                if (cx >= 0 && cx < lmap16.wid && var341 >= 0 && var341 < lmap16.hei) {
-                                    var collisions3: Array<Int>;
-                                    collisions3 = lmap16.collisions;
-                                    var var343: Int;
-                                    var343 = cx + var341 * lmap16.wid;
-                                    var var344: Int = ((var343 : UInt) >= (collisions3.length : UInt) ? 0 : collisions3[var343]);
-                                    var347 = var344 & 1 != 0;
-                                } else {
-                                    var347 = true;
-                                }
-                                if (var347) {
-                                    var var348: Int;
-                                    var348 = var324 - 1;
-                                    if (cx >= 0 && cx < lmap16.wid && var348 >= 0 && var348 < lmap16.hei) {
-                                        var collisions4: Array<Int>;
-                                        collisions4 = lmap16.collisions;
-                                        var44 = lmap16.wid;
-                                        var33 = cx + var348 * var44;
-                                        var35 = collisions4.length;
-                                        if ((cx + var348 * var44 : UInt) >= (var35 : UInt)) {
-                                            var33 = 0;
-                                        } else {
-                                            var33 = collisions4[var33];
-                                        }
-                                        var33 = var33 & 512;
-                                        var43 = var33 != 0;
-                                    } else {
-                                        var43 = false;
-                                    }
+                                if (lmap16.hasColl(cx, var324 + 1)) {
+                                    var rpAbove = var324 - 1;
+                                    var43 = cx >= 0 && cx < lmap16.wid && rpAbove >= 0 && rpAbove < lmap16.hei && lmap16.collisions[cx + rpAbove * lmap16.wid] & 512 != 0;
                                 } else {
                                     var43 = true;
                                 }
@@ -2151,17 +1138,13 @@ class Tumulus extends BiomeDisp {
                     } else {
                         var351 = false;
                     }
-                    if (!var351) {
-                        continue;
-                    }
-                    var38 = CornerType.BotRight;
-                    type = var38;
+                    if (var351) {
+                        type = CornerType.BotRight;
+                    } else { continue; }
                 }
-                var dx: Int;
-                dx = 0;
-                var dy: Int;
-                dy = 0;
-                switch (var38) {
+                var dx: Int = 0;
+                var dy: Int = 0;
+                switch (type) {
                     case BotRight:
                         dx = -1;
                         dy = -1;
@@ -2170,100 +1153,56 @@ class Tumulus extends BiomeDisp {
                         dy = -1;
                     default:
                 }
-                var currentWidth: Int;
-                currentWidth = 0;
-                var valid: Bool;
-                valid = true;
-                while (valid) {
-                    if (currentWidth >= 7) {
-                        break;
-                    }
+                var currentWidth: Int = 0;
+                var valid: Bool = true;
+                while (valid && currentWidth < 7) {
                     currentWidth++;
-                    var tx: Int;
-                    tx = cx + currentWidth * dx;
-                    var lmap17: LevelMap;
-                    lmap17 = this.lmap;
+                    var tx: Int = cx + currentWidth * dx;
+                    var lmap17: LevelMap = this.lmap;
                     var var361: Bool;
                     if (tx >= 0 && tx < lmap17.wid && cy >= 0 && cy < lmap17.hei) {
-                        var collisions5: Array<Int>;
-                        collisions5 = lmap17.collisions;
-                        var44 = lmap17.wid;
-                        var33 = tx + cy * var44;
-                        var35 = collisions5.length;
-                        if ((tx + cy * var44 : UInt) >= (var35 : UInt)) {
-                            var33 = 0;
-                        } else {
-                            var33 = collisions5[var33];
-                        }
-                        var33 = var33 & 225;
-                        var361 = var33 == 1;
+                        var361 = lmap17.collisions[tx + cy*lmap17.wid] & 225 == 1;
                     } else {
                         var361 = true;
                     }
                     var var365: Bool;
                     if (!var361) {
-                        var lmap18: LevelMap;
-                        lmap18 = this.lmap;
-                        var33 = cy - dy;
+                        var lmap18: LevelMap = this.lmap;
+                        var var33 = cy - dy;
                         if (tx >= 0 && tx < lmap18.wid && var33 >= 0 && var33 < lmap18.hei) {
-                            var35 = tx + var33 * lmap18.wid;
-                            var35 = lmap18.collisions[var35];
-                            var35 = var35 & 225;
-                            var365 = var35 == 1;
+                            var365 = lmap18.collisions[tx + var33*lmap18.wid] & 225 == 1;
                         } else {
                             var365 = true;
                         }
                         valid = var365;
                     } else {
                         var365 = false;
-                        valid = false;
+                        valid = var365;
                     }
                     if (!var365) {
                         currentWidth--;
                     }
                 }
-                var currentHeight: Int;
-                currentHeight = 0;
-                valid = true;
-                while (valid) {
-                    if (currentHeight >= 12) {
-                        break;
-                    }
+                var currentHeight: Int = 0;
+                var valid = true;
+                while (valid && currentHeight < 12) {
                     currentHeight++;
-                    var ty: Int;
-                    ty = cy + currentHeight * dy;
-                    var lmap19: LevelMap;
-                    lmap19 = this.lmap;
+                    var ty: Int = cy + currentHeight * dy;
+                    var lmap19: LevelMap = this.lmap;
                     var var370: Bool;
                     if (cx >= 0 && cx < lmap19.wid && ty >= 0 && ty < lmap19.hei) {
-                        var35 = cx + ty * lmap19.wid;
-                        var35 = lmap19.collisions[var35];
-                        var35 = var35 & 225;
-                        var370 = var35 == 1;
+                        var370 = lmap19.collisions[cx + ty*lmap19.wid] & 225 == 1;
                     } else {
                         var370 = true;
                     }
-                    var var394: Bool;
+                    var var394:Bool;
                     if (var370) {
-                        var lmap20: LevelMap;
-                        lmap20 = this.lmap;
+                        var lmap20: LevelMap = this.lmap;
                         if (cx >= 0 && cx < lmap20.wid && ty >= 0 && ty < lmap20.hei) {
-                            var35 = cx + ty * lmap20.wid;
-                            var35 = lmap20.collisions[var35];
-                            var35 = var35 & 8;
-                            if (var35 != 0) {
-                                var var387: Bool;
-                                if (cx >= 0 && cx < lmap20.wid && ty + 1 >= 0 && ty + 1 < lmap20.hei) {
-                                    var44 = cx + (ty + 1) * lmap20.wid;
-                                    var44 = lmap20.collisions[var44];
-                                    var44 = var44 & 1;
-                                    var387 = var44 != 0;
-                                } else {
-                                    var387 = true;
-                                }
-                                if (var387) {
-                                    var44 = ty - 1;
-                                    var394 = cx >= 0 && cx < lmap20.wid && var44 >= 0 && var44 < lmap20.hei && lmap20.collisions[cx + var44 * lmap20.wid] & 512 != 0;
+                            if (lmap20.collisions[cx + ty * lmap20.wid] & 8 != 0) {
+                                if (lmap20.hasColl(cx, ty + 1)) {
+                                    var rpAbove = ty - 1;
+                                    var394 = cx >= 0 && cx < lmap20.wid && rpAbove >= 0 && rpAbove < lmap20.hei && lmap20.collisions[cx + rpAbove * lmap20.wid] & 512 != 0;
                                 } else {
                                     var394 = true;
                                 }
@@ -2277,41 +1216,33 @@ class Tumulus extends BiomeDisp {
                         var394 = true;
                     }
                     if (var394) {
-                        var lmap21: LevelMap;
-                        lmap21 = this.lmap;
+                        var lmap21: LevelMap = this.lmap;
                         var var408: Bool;
-                        if (cx - dx >= 0 && cx - dx < lmap21.wid && ty >= 0 && ty < lmap21.hei) {
-                            var44 = cx - dx + ty * lmap21.wid;
-                            var44 = lmap21.collisions[var44];
-                            var44 = var44 & 225;
-                            var408 = var44 == 1;
+                        var rpPos = cx - dx;
+                        if (rpPos >= 0 && rpPos < lmap21.wid && ty >= 0 && ty < lmap21.hei) {
+                            var408 = lmap21.collisions[rpPos + ty*lmap21.wid] & 225 == 1;
                         } else {
                             var408 = true;
                         }
                         var var414: Bool;
                         if (!var408) {
-                            var lmap7: LevelMap;
-                            lmap7 = this.lmap;
-                            var44 = cx - dx;
-                            var var411: Int = (var44 >= 0 && var44 < lmap7.wid && ty >= 0 && ty < lmap7.hei ? lmap7.decoGrid[var44 + ty * lmap7.wid] : 0);
-                            var414 = var411 & 131072 != 0;
+                            var lmap7: LevelMap = this.lmap;
+                            var var44 = cx - dx;
+                            var414 = (var44 >= 0 && var44 < lmap7.wid && ty >= 0 && ty < lmap7.hei ? lmap7.decoGrid[var44 + ty * lmap7.wid] : 0) & 131072 != 0;
                         } else {
                             var414 = true;
                         }
                         var var421: Bool;
                         if (!var414) {
-                            var lmap22: LevelMap;
-                            lmap22 = this.lmap;
-                            var44 = cx - dx;
-                            var var418: Int = (var44 >= 0 && var44 < lmap22.wid && ty >= 0 && ty < lmap22.hei ? lmap22.decoGrid[var44 + ty * lmap22.wid] : 0);
-                            var421 = var418 & 256 != 0;
+                            var lmap22: LevelMap = this.lmap;
+                            var var44 = cx - dx;
+                            var421 = (var44 >= 0 && var44 < lmap22.wid && ty >= 0 && ty < lmap22.hei ? lmap22.decoGrid[var44 + ty * lmap22.wid] : 0) & 256 != 0;
                         } else {
                             var421 = true;
                         }
                         if (!var421) {
-                            var lmap23: LevelMap;
-                            lmap23 = this.lmap;
-                            var44 = cx - dx;
+                            var lmap23: LevelMap = this.lmap;
+                            var var44 = cx - dx;
                             valid = var44 >= 0 && var44 < lmap23.wid && ty >= 0 && ty < lmap23.hei && lmap23.collisions[var44 + ty * lmap23.wid] & 64 != 0;
                         } else {
                             valid = true;

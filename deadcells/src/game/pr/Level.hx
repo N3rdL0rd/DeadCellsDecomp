@@ -2232,83 +2232,12 @@ import ui.hud.MiniMap;
     }
 
     public function attachRoomLoots(): Void {
-        var var33: String;
-        var var32: String;
-        var var109: String;
-        var drop: en.inter.ItemDrop;
-        var var218: String;
-        var var26: Int;
-        var iKind2: tool.InventItemKind;
-        var var289: Int;
-        var var21: Array<en.inter.HiddenTrigger>;
-        var ht: en.inter.HiddenTrigger;
-        var roomAt: Room;
-        var marker: Marker;
-        var var321: Int;
-        var markers2: Array<Marker>;
-        var m: Marker;
-        var mCx: Int;
-        var roomAt2: Room;
-        var x2: Int;
-        var mcx: Int;
-        var mCy: Int;
-        var roomAt3: Room;
-        var y2: Int;
-        var mcy: Int;
-        var startsWith2: Bool;
-        var unlockId: String;
-        var storyCounters: haxe.ds.StringMap<Int>;
-        var var347: Array<en.inter.door.LockedDoor>;
-        var var348: Int;
-        var var53: Array<en.inter.door.LockedDoor>;
-        var var65: en.inter.door.LockedDoor;
-        var doors: Array<en.inter.door.LockedDoor>;
-        var var357: Int;
         var door: en.inter.door.LockedDoor;
-        var var364: Int;
-        var var368: Array<en.inter.TreasureChest>;
-        var e: en.inter.TreasureChest;
-        var var374: Int;
-        var var376: LevelMap;
-        var eCx: Int;
-        var eCy: Int;
-        var var387: Int;
-        var var392: Int;
-        var i1: Int;
-        var var399: Int;
-        var var403: Int;
-        var var405: Int;
-        var var409: Array<en.inter.CursedChest>;
-        var e1: en.inter.CursedChest;
-        var var416: Int;
-        var var418: LevelMap;
-        var e1Cx: Int;
-        var e1Cy: Int;
-        var var431: Int;
-        var var437: Int;
-        var item: tool.InventItem;
-        var var442: Int;
-        var var446: Array<en.inter.TwitchChest>;
-        var e2: en.inter.TwitchChest;
-        var var453: Int;
-        var var455: LevelMap;
-        var e2Cx: Int;
-        var e2Cy: Int;
-        var var468: Int;
-        var var473: Int;
-        var var481: Int;
-        var var485: Array<en.inter.CellShrine>;
-        var e3: en.inter.CellShrine;
-        var var492: Int;
-        var var494: LevelMap;
-        var e3Cx: Int;
-        var e3Cy: Int;
-        var var506: Int;
         var quarterUpsBC3: Int = this.map.infos.quarterUpsBC3;
         var var83: Bool;
         if (pr.Game.ME != null) {
             var var79: pr.Game = pr.Game.ME;
-            var83 = var79.bonusQuarterScrollLevels != null && cast(var79.bonusQuarterScrollLevels.get(this.map.infos.id), Bool);
+            var83 = var79.bonusQuarterScrollLevels != null && cast((cast var79.bonusQuarterScrollLevels : haxe.Constraints.IMap<String,Null<Bool>>).get(this.map.infos.id), Bool);
         } else {
             var83 = false;
         }
@@ -2317,106 +2246,58 @@ import ui.hud.MiniMap;
         }
         for (r in this.map.rooms) {
             for (kind in (cast r.loots : Array<RoomLoot>)) {
-                var cy: Int;
-                var cx: Int;
-                var i: tool.InventItem;
-                var cx1: Int;
-                var iKind: tool.InventItemKind;
                 switch ((kind : RoomLoot)) {
                     case GoldNugget(enumParam413, enumParam412, v):
-                        cy = enumParam412;
-                        cx = enumParam413;
                         (new en.inter.GoldNugget(this, enumParam413, enumParam412, v)).init();
-                    case FreeItem(enumParam416, enumParam415, enumParam414, onAltar):
-                        i = enumParam414;
-                        cy = enumParam415;
-                        cx1 = enumParam416;
-                        iKind = i.kind;
+                    case FreeItem(cx1,cy,i,onAltar):
+                        var var32:String;                    var iKind: tool.InventItemKind = i.kind;
                         switch (iKind) {
                             case Weapon(var91):
-                                var33 = var91;
                                 var32 = var91;
                             case Active(var92):
-                                var33 = var92;
                                 var32 = var92;
                             case Talisman(var93):
-                                var33 = var93;
                                 var32 = var93;
                             case BagItem(var94):
-                                var33 = var94;
                                 var32 = var94;
                             case __D_Passive:
                                 var32 = null;
                             case Consumable(var96):
-                                var33 = var96;
                                 var32 = var96;
                             case PreciousLoot(var97):
-                                var33 = var97;
                                 var32 = var97;
                             case Meta(var98):
-                                var33 = var98;
                                 var32 = var98;
                             case Perk(var99):
-                                var33 = var99;
                                 var32 = var99;
                             case Skin(var100):
-                                var33 = var100;
                                 var32 = var100;
                             case Head(var101):
-                                var33 = var101;
                                 var32 = var101;
                             case Aspect(var102):
-                                var33 = var102;
                                 var32 = var102;
                             case BossRushStatueUnlock(var103):
-                                var33 = var103;
                                 var32 = var103;
                         }
                         if (var32 == null) {
-                            var33 = "MultiTreasure";
-                            if (r.rType != "MultiTreasure") {
-                                var33 = "ScoringTreasure";
-                                if (r.rType != "ScoringTreasure") {
-                                    if (this.game.isScoring()) {
-                                        var33 = "Entrance";
-                                        if (r.rType != "Entrance" && !onAltar) {
-                                            var109 = r.rTemplate;
-                                            var33 = "PrisonArmory";
-                                            drop = new en.inter.ItemDrop(this, enumParam416, enumParam415, enumParam414, true, var109 == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory");
-                                            drop.init();
-                                            continue;
-                                        }
-                                    } else {
-                                        if (!onAltar) {
-                                            var109 = r.rTemplate;
-                                            var33 = "PrisonArmory";
-                                            drop = new en.inter.ItemDrop(this, enumParam416, enumParam415, enumParam414, true, var109 == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory");
-                                            drop.init();
-                                            continue;
-                                        }
-                                    }
-                                }
-                            }
-                            (new en.inter.ItemAltar(this, cx1, cy, i)).init();
+                            if (r.rType == "MultiTreasure" || r.rType == "ScoringTreasure" || (this.game.isScoring() && r.rType == "Entrance") || onAltar) {                                 (new en.inter.ItemAltar(this, cx1, cy, i)).init(); } else {                                                 (new en.inter.ItemDrop(this, cx1, cy, i, true, r.rTemplate == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory")).init(); }
                         } else {
                             switch (var32) {
                                 case "AllUp", "BossRushUp":
                                     if (r.rType == "MultiTreasure") {
-                                        (new en.inter.ItemAltar(this, enumParam416, enumParam415, enumParam414)).init();
+                                        (new en.inter.ItemAltar(this, cx1, cy, i)).init();
                                     } else {
-                                        (new en.inter.UpgradeShrine(this, enumParam416, enumParam415, enumParam414)).init();
+                                        (new en.inter.UpgradeShrine(this, cx1, cy, i)).init();
                                     }
                                 case "ComboMultDrop":
-                                    (new en.loot.ComboMultDrop(this, enumParam416, enumParam415)).init();
+                                    (new en.loot.ComboMultDrop(this, cx1, cy)).init();
                                 case "QuarterUp":
-                                    var26 = quarterUpsBC3;
-                                    quarterUpsBC3--;
-                                    (new en.inter.RunicShrine(this, enumParam416, enumParam415, enumParam414, (var26 > 0 ? 3 : 4))).init();
+                                    (new en.inter.RunicShrine(this, cx1, cy, i, (quarterUpsBC3-- > 0 ? 3 : 4))).init();
                                 case "RichterDashKey", "RichterUppercutKey":
-                                    (new en.inter.VaniaAltar(this, enumParam416, enumParam415, enumParam414)).init();
+                                    (new en.inter.VaniaAltar(this, cx1, cy, i)).init();
                                 case "AnyUp", "BSUp", "BTUp", "BrutalityUp", "SurvivalUp", "TSUp", "TacticUp", "TwitchAnyUp", "TwitchBSUp", "TwitchBTUp", "TwitchTSUp":
                                     if (this.game.data._twitchMode && this.game.data.twitchCommunityScroll) {
-                                        iKind2 = i.kind;
+                                        var var33:String;                                    var iKind2: tool.InventItemKind = i.kind;
                                         switch (iKind2) {
                                             case Weapon(enumParam425):
                                                 var33 = enumParam425;
@@ -2445,7 +2326,7 @@ import ui.hud.MiniMap;
                                             case BossRushStatueUnlock(enumParam436):
                                                 var33 = enumParam436;
                                         }
-                                        if (var33 != null) {
+                                        switch(var33) { case null: {} default:
                                             switch (var33) {
                                                 case "AnyUp":
                                                     i = tool.InventItem.fromItem("TwitchAnyUp", null);
@@ -2464,123 +2345,62 @@ import ui.hud.MiniMap;
                                         (new en.inter.UpgradeShrine(this, cx1, cy, i)).init();
                                     }
                                 default:
-                                    var33 = "MultiTreasure";
-                                    if (r.rType != "MultiTreasure") {
-                                        var33 = "ScoringTreasure";
-                                        if (r.rType != "ScoringTreasure") {
-                                            if (this.game.isScoring()) {
-                                                var33 = "Entrance";
-                                                if (r.rType != "Entrance" && !onAltar) {
-                                                    var218 = r.rTemplate;
-                                                    var33 = "PrisonArmory";
-                                                    (new en.inter.ItemDrop(this, enumParam416, enumParam415, enumParam414, true, var218 == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory")).init();
-                                                    continue;
-                                                }
-                                            } else {
-                                                if (!onAltar) {
-                                                    var218 = r.rTemplate;
-                                                    var33 = "PrisonArmory";
-                                                    (new en.inter.ItemDrop(this, enumParam416, enumParam415, enumParam414, true, var218 == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory")).init();
-                                                    continue;
-                                                }
-                                            }
-                                        }
-                                    }
-                                    (new en.inter.ItemAltar(this, cx1, cy, i)).init();
+                                    if (r.rType == "MultiTreasure" || r.rType == "ScoringTreasure" || (this.game.isScoring() && r.rType == "Entrance") || onAltar) {                                 (new en.inter.ItemAltar(this, cx1, cy, i)).init(); } else {                                                 (new en.inter.ItemDrop(this, cx1, cy, i, true, r.rTemplate == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory")).init(); }
                             }
                         }
                     case FreeBlueprint(enumParam418, enumParam417, k, alt):
-                        cy = enumParam417;
-                        cx1 = enumParam418;
                         if (!this.game.user.itemMeta.hasRevealedItem(k) && !this.game.hero.hasBlueprint(k)) {
-                            var32 = k;
                             (new en.loot.Blueprint(this, enumParam418, enumParam417, k)).init();
                         } else {
-                            var32 = r.rType;
-                            var33 = "FlaskRoom";
-                            if (var32 == "FlaskRoom") {
-                                continue;
-                            }
-                            var32 = r.rType;
-                            var33 = "TubeEntrance";
-                            if (var32 != "TubeEntrance") {
+                            if (r.rType != "FlaskRoom" && r.rType != "TubeEntrance") {
                                 if (alt != null) {
                                     (new en.inter.ItemDrop(this, enumParam418, enumParam417, alt, true, false)).init();
-                                    var289 = 0;
-                                    var21 = pr.Level.inlineL41(this.entitiesByClass, 60264);
+                                    var var289: Int = 0;
+                                    var var21: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this.entitiesByClass, 60264);
                                     while (true) {
                                         if (var289 >= var21.length) {
                                             break;
                                         }
-                                        ht = var21[var289];
+                                        var ht: en.inter.HiddenTrigger = var21[var289];
                                         var289++;
-                                        if (enumParam418 * 24 >= ht.r.x && ht.r.x + ht.r.w >= enumParam418 * 24 && enumParam417 * 24 >= ht.r.y && ht.r.y + ht.r.h >= enumParam417 * 24) {
+                                        if (enumParam418 * 24 >= ht.r.x && enumParam418 * 24 <= ht.r.x + ht.r.w && enumParam417 * 24 >= ht.r.y && enumParam417 * 24 <= ht.r.y + ht.r.h) {
                                             ht.used = true;
                                         }
                                     }
                                 }
-                                roomAt = this.map.getRoomAt(cx1, cy);
-                                var32 = "FixedBlueprint";
-                                if (!roomAt.hasMarkerAt("FixedBlueprint", cx1, cy)) {
-                                    continue;
-                                }
-                                marker = null;
-                                var321 = 0;
-                                markers2 = cast this.map.getRoomAt(cx1, cy).markers;
-                                while (true) {
-                                    if (var321 >= markers2.length) {
-                                        break;
-                                    }
-                                    m = markers2[var321];
-                                    var321++;
-                                    mCx = m.cx;
-                                    roomAt2 = this.map.getRoomAt(cx1, cy);
-                                    x2 = roomAt2.x;
-                                    mcx = mCx + roomAt2.x;
-                                    mCy = m.cy;
-                                    roomAt3 = this.map.getRoomAt(cx1, cy);
-                                    y2 = roomAt3.y;
-                                    mcy = mCy + roomAt3.y;
-                                    var32 = m.kind;
-                                    var33 = "FixedBlueprint";
-                                    if (var32 == "FixedBlueprint" && mcx == cx1 && mcy == cy) {
-                                        var32 = m.itemId;
-                                        var33 = k;
-                                        if (var32 == k) {
+                                if (this.map.getRoomAt(enumParam418,enumParam417).hasMarkerAt("FixedBlueprint",enumParam418,enumParam417)) {
+                                    var marker: Marker = null;
+                                    var var321: Int = 0;
+                                    var markers2: Array<Marker> = cast this.map.getRoomAt(enumParam418, enumParam417).markers;
+                                    while (true) {
+                                        if (var321 >= markers2.length) {
+                                            break;
+                                        }
+                                        var m: Marker = markers2[var321];
+                                        var321++;
+                                        var mcx = m.cx+this.map.getRoomAt(enumParam418,enumParam417).x;var mcy = m.cy+this.map.getRoomAt(enumParam418,enumParam417).y;if (m.kind == "FixedBlueprint" && mcx == enumParam418 && mcy == enumParam417 && m.itemId == k) {
                                             marker = m;
                                             break;
                                         }
                                     }
-                                }
-                                if (marker != null) {
-                                    var32 = marker.customId;
-                                    if (var32 == null) {
-                                        continue;
-                                    }
-                                    var32 = marker.customId;
-                                    var33 = "unlockKeyDoors-";
-                                    startsWith2 = StringTools.startsWith(var32, "unlockKeyDoors-");
-                                    if (startsWith2) {
-                                        var32 = marker.customId;
-                                        unlockId = marker.customId.substring("unlockKeyDoors-".length, null);
-                                        storyCounters = this.game.user.story.counters;
-                                        var33 = marker.customId;
-                                        storyCounters.set(var33, 1);
-                                        var347 = ([] : Array<en.inter.door.LockedDoor>);
-                                        var348 = 0;
-                                        var53 = pr.Level.inlineL41(this.entitiesByClass, 13827);
+                                    if (marker != null && marker.customId != null && StringTools.startsWith(marker.customId,"unlockKeyDoors-")) {
+                                        var unlockId: String = marker.customId.substring("unlockKeyDoors-".length, null);
+                                        this.game.user.story.counters.set(marker.customId,1);
+                                        var var347: Array<en.inter.door.LockedDoor> = ([] : Array<en.inter.door.LockedDoor>);
+                                        var var348: Int = 0;
+                                        var var53: Array<en.inter.door.LockedDoor> = pr.Level.inlineL41(this.entitiesByClass, 13827);
                                         while (true) {
                                             if (var348 >= var53.length) {
                                                 break;
                                             }
-                                            var65 = var53[var348];
+                                            var var65: en.inter.door.LockedDoor = var53[var348];
                                             var348++;
                                             if (var65.unlockId == unlockId) {
                                                 var347.push(var65);
                                             }
                                         }
-                                        doors = var347;
-                                        var357 = 0;
+                                        var doors: Array<en.inter.door.LockedDoor> = var347;
+                                        var var357: Int = 0;
                                         while (true) {
                                             if (var357 >= doors.length) {
                                                 break;
@@ -2589,35 +2409,29 @@ import ui.hud.MiniMap;
                                             var357++;
                                             door.open(-1, null, null);
                                         }
-                                    } else {
-                                        continue;
-                                    }
-                                } else {
-                                    continue;
-                                }
-                            } else {
-                                continue;
-                            }
-                        }
+                                    }}}}
                     case Chest(items, trapped):
-                        var364 = 0;
-                        var368 = pr.Level.inlineL41(this.entitiesByClass, 5789);
+                        var var364: Int = 0;
+                        var var368: Array<en.inter.TreasureChest> = pr.Level.inlineL41(this.entitiesByClass, 5789);
                         while (true) {
                             if (var364 >= var368.length) {
                                 break;
                             }
-                            e = var368[var364];
+                            var e: en.inter.TreasureChest = var368[var364];
                             var364++;
+                            var var374: Int;
                             if (e._level == null) {
                                 var374 = -1;
                             } else {
+                                var var376: LevelMap;
                                 if (e._level == null) {
                                     var376 = null;
                                 } else {
                                     var376 = e._level.map;
                                 }
-                                eCx = e.cx;
-                                eCy = e.cy;
+                                var eCx: Int = e.cx;
+                                var eCy: Int = e.cy;
+                                var var387: Int;
                                 if (eCx >= 0 && eCx < var376.wid && eCy >= 0 && eCy < var376.hei) {
                                     var387 = var376.cellToRoom[eCx + eCy * var376.wid];
                                 } else {
@@ -2626,51 +2440,54 @@ import ui.hud.MiniMap;
                                 var374 = var387;
                             }
                             if (var374 == r.id) {
-                                var392 = 0;
+                                var var392: Int = 0;
                                 while (true) {
                                     if (var392 >= items.length) {
                                         break;
                                     }
-                                    i = items[var392];
+                                    var i = items[var392];
                                     var392++;
                                     e.addContent(i);
                                 }
                                 if (trapped) {
                                     e.isTrapped = true;
-                                    i1 = 0;
-                                    var399 = Std.int(cast 5);
+                                    var i1: Int = 0;
+                                    var var399: Int = Std.int(cast 5);
                                     while (i1 < var399) {
                                         i1++;
                                         e.addMobContent("Zombie");
                                     }
-                                    i1 = 0;
-                                    var403 = Std.int(cast 12);
-                                    while (i1 < var403) {
-                                        i1++;
+                                    var i2 = 0;
+                                    var var403: Int = Std.int(cast 12);
+                                    while (i2 < var403) {
+                                        i2++;
                                         e.addMobContent("S_Fly");
                                     }
                                 }
                                 break;
                             }
                         }
-                        var405 = 0;
-                        var409 = pr.Level.inlineL41(this.entitiesByClass, 9101);
+                        var var405: Int = 0;
+                        var var409: Array<en.inter.CursedChest> = pr.Level.inlineL41(this.entitiesByClass, 9101);
                         while (true) {
                             if (var405 >= var409.length) {
                                 break;
                             }
-                            e1 = var409[var405];
+                            var e1: en.inter.CursedChest = var409[var405];
                             var405++;
+                            var var416: Int;
                             if (e1._level == null) {
                                 var416 = -1;
                             } else {
+                                var var418: LevelMap;
                                 if (e1._level == null) {
                                     var418 = null;
                                 } else {
                                     var418 = e1._level.map;
                                 }
-                                e1Cx = e1.cx;
-                                e1Cy = e1.cy;
+                                var e1Cx: Int = e1.cx;
+                                var e1Cy: Int = e1.cy;
+                                var var431: Int;
                                 if (e1Cx >= 0 && e1Cx < var418.wid && e1Cy >= 0 && e1Cy < var418.hei) {
                                     var431 = var418.cellToRoom[e1Cx + e1Cy * var418.wid];
                                 } else {
@@ -2679,36 +2496,39 @@ import ui.hud.MiniMap;
                                 var416 = var431;
                             }
                             if (var416 == r.id && !e1.isFullOfContent()) {
-                                var437 = 0;
+                                var var437: Int = 0;
                                 while (true) {
                                     if (var437 >= items.length) {
                                         break;
                                     }
-                                    item = items[var437];
+                                    var item: tool.InventItem = items[var437];
                                     var437++;
                                     e1.addContent(item);
                                 }
                                 break;
                             }
                         }
-                        var442 = 0;
-                        var446 = pr.Level.inlineL41(this.entitiesByClass, 34542);
+                        var var442: Int = 0;
+                        var var446: Array<en.inter.TwitchChest> = pr.Level.inlineL41(this.entitiesByClass, 34542);
                         while (true) {
                             if (var442 >= var446.length) {
                                 break;
                             }
-                            e2 = var446[var442];
+                            var e2: en.inter.TwitchChest = var446[var442];
                             var442++;
+                            var var453: Int;
                             if (e2._level == null) {
                                 var453 = -1;
                             } else {
+                                var var455: LevelMap;
                                 if (e2._level == null) {
                                     var455 = null;
                                 } else {
                                     var455 = e2._level.map;
                                 }
-                                e2Cx = e2.cx;
-                                e2Cy = e2.cy;
+                                var e2Cx: Int = e2.cx;
+                                var e2Cy: Int = e2.cy;
+                                var var468: Int;
                                 if (e2Cx >= 0 && e2Cx < var455.wid && e2Cy >= 0 && e2Cy < var455.hei) {
                                     var468 = var455.cellToRoom[e2Cx + e2Cy * var455.wid];
                                 } else {
@@ -2717,12 +2537,12 @@ import ui.hud.MiniMap;
                                 var453 = var468;
                             }
                             if (var453 == r.id) {
-                                var473 = 0;
+                                var var473: Int = 0;
                                 while (true) {
                                     if (var473 >= items.length) {
                                         break;
                                     }
-                                    i = items[var473];
+                                    var i = items[var473];
                                     var473++;
                                     e2.addContent(i);
                                 }
@@ -2732,33 +2552,33 @@ import ui.hud.MiniMap;
                     case LoreEventGlobalDrop(_):
                     case LoreEventExaminableDrop(_, _):
                     case HiddenBlock(enumParam421, enumParam420, dir, enumParam419):
-                        i = enumParam419;
-                        cy = enumParam420;
-                        cx = enumParam421;
                         if (dir == 0) {
                             (new en.inter.HiddenGroundBlock(this, enumParam421, enumParam420, enumParam419)).init();
                         } else {
                             (new en.inter.HiddenBlock(this, enumParam421, enumParam420, dir, enumParam419)).init();
                         }
                     case Cells(n):
-                        var481 = 0;
-                        var485 = pr.Level.inlineL41(this.entitiesByClass, 27191);
+                        var var481: Int = 0;
+                        var var485: Array<en.inter.CellShrine> = pr.Level.inlineL41(this.entitiesByClass, 27191);
                         while (true) {
                             if (var481 >= var485.length) {
                                 break;
                             }
-                            e3 = var485[var481];
+                            var e3: en.inter.CellShrine = var485[var481];
                             var481++;
+                            var var492: Int;
                             if (e3._level == null) {
                                 var492 = -1;
                             } else {
+                                var var494: LevelMap;
                                 if (e3._level == null) {
                                     var494 = null;
                                 } else {
                                     var494 = e3._level.map;
                                 }
-                                e3Cx = e3.cx;
-                                e3Cy = e3.cy;
+                                var e3Cx: Int = e3.cx;
+                                var e3Cy: Int = e3.cy;
+                                var var506: Int;
                                 if (e3Cx >= 0 && e3Cx < var494.wid && e3Cy >= 0 && e3Cy < var494.hei) {
                                     var506 = var494.cellToRoom[e3Cx + e3Cy * var494.wid];
                                 } else {
@@ -2772,9 +2592,6 @@ import ui.hud.MiniMap;
                             }
                         }
                     case LegendaryAltar(enumParam424, enumParam423, enumParam422):
-                        cy = enumParam422;
-                        cx1 = enumParam423;
-                        i = enumParam424;
                         (new en.inter.LegendaryAltar(this, enumParam423, enumParam422, enumParam424)).init();
                         this.map.addPlatformOccupation(enumParam423, enumParam422, 2);
                 }
@@ -2783,399 +2600,196 @@ import ui.hud.MiniMap;
     }
 
     public function attachMerchants(): Void {
-        var var10: Dynamic;
-        var mdat: MerchantData;
-        var m: Marker;
-        var dx: Int;
-        var nitems: Int;
-        var ox: Int;
-        var item: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
-        var cx: Int;
-        var var35: Int;
-        var cy: Int;
-        var var126: Null<Int>;
-        var mapSeed: Int;
-        var var130: Int;
-        var rng: Rand;
-        var enter: RoomLink;
-        var dir: Int;
-        var mCx: Int;
-        var var142: Int;
-        var mWidth: Int;
-        var var146: Int;
-        var mCy: Int;
-        var var149: Int;
-        var mHeight: Int;
-        var var152: Int;
-        var shopStall: en.deco.ShopStall;
-        var mWidth2: Int;
-        var offX: Int;
-        var mCx2: Int;
-        var mCy2: Int;
-        var baseX: Int;
-        var hasReroll: Bool;
-        var hasShopCat: Bool;
-        var mdatItems: Array<{ @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; }>;
-        var var202: Int;
-        var groups: Array<Int>;
-        var var207: hl.Bytes;
-        var var209: Int;
-        var var215: hl.Bytes;
-        var var217: Int;
-        var var222: Int;
-        var group: Int;
-        var oldShopCategory: en.inter.OldShopCategory;
-        var var39: Int;
-        var gid: String;
-        var shopCategory: en.inter.ShopCategory;
-        var shopCategory2: en.inter.ShopCategory;
-        var shopCategory3: en.inter.ShopCategory;
-        var shopReroll: en.inter.ShopReroll;
-        var n: Int;
-        var mi: { @:optional var cat: String; @:optional var i: tool.InventItem; @:optional var oldCat: Null<Int>; var p: Int; };
-        var var36: Int;
-        var cy1: Int;
-        var miI: tool.InventItem;
-        var var59: Int;
-        var shopBooth: en.inter.ShopBooth;
-        var var249: Int;
-        var merchant2: en.inter.Merchant;
-        var var251: Int;
-        var var258: Float;
-        var var65: Float;
-        var var66: Float;
-        var var67: Float;
-        var bounds: h2d.col.Bounds;
-        var nsigns: Int;
-        var var70: Float;
-        var xmid: Float;
-        var var73: Float;
-        var var74: Float;
-        var var72: Float;
-        var var75: Float;
-        var var76: Float;
-        var points: Array<h2d.col.Point>;
-        var voronoi: h2d.col.Voronoi;
-        var diag: h2d.col.Voronoi.Diagram = cast null;
-        var relax2: h2d.col.Voronoi.Diagram = cast null;
-        var signDeck: RandDeck = cast null;
-        var groups1: haxe.ds.StringMap<LibGroup>;
-        var k: { function hasNext(): Bool; function next(): String; } = null;
-        var k1: String;
-        var frames: Array<FrameData>;
-        var assetsCommon: SpriteLib = cast null;
-        var c: h2d.col.Voronoi.Cell = cast null;
-        var p: h2d.col.Point = cast null;
-        var t: h2d.Tile = cast null;
-        var lDispGroupBackWallProps: StaticGeometryGroup = cast null;
-        var var90: Int;
-        var var100: Int;
-        var var102: Float;
-        var var103: Float;
-        var l: PointLight = cast null;
         var ishop: Int = -1;
         for (r in this.map.rooms) {
             if (r.merchant == null) {
                 continue;
             }
-            var isMimic: Bool;
-            isMimic = r.merchant.isMimic;
-            var type: MerchantType;
-            type = r.merchant.type;
-            var var17: Main;
-            var17 = Main.ME;
-            var options2: Options;
-            options2 = var17.options;
+            var isMimic: Bool = r.merchant.isMimic;
+            var type: MerchantType = r.merchant.type;
+            var var17: Main = Main.ME;
             var debugOptions: { @:optional var autoLoad: Null<Bool>; @:optional var forceLoad: Null<Bool>; @:optional var forceShopType: String; @:optional var gotoTitleScreen: Null<Bool>; @:optional var hideCineBars: Null<Bool>; @:optional var isInCustomMode: Null<Bool>; @:optional var isInTwitchMode: Null<Bool>; @:optional var isLevelCursed: Null<Bool>; @:optional var level: String; @:optional var levelHistory: Array<DynElem>; @:optional var neverLoadGame: Null<Bool>; @:optional var resetUser: Null<Bool>; @:optional var seed: Null<Int>; @:optional var speedDeco: Null<Bool>; };
             debugOptions = var17.options.debug;
             if (debugOptions != null && debugOptions.forceShopType != null && Type.getEnumConstructs(MerchantType).indexOf(debugOptions.forceShopType, null) >= 0) {
-                var10 = Type.createEnum(MerchantType, debugOptions.forceShopType, null);
-                type = var10;
+                type = Type.createEnum(MerchantType,debugOptions.forceShopType,null);
             }
             switch (type) {
                 case Mini:
-                    mdat = r.merchant;
-                    m = r.getMarker("SpecialEquipment", null);
-                    dx = 4;
-                    nitems = mdat.items.length;
-                    ox = r.x + m.cx + (m.width - ((nitems - 1) * dx + 1) >> 1);
+                    var mdat = r.merchant;
+                    var m = r.getMarker("SpecialEquipment", null);
+                    var dx: Int = 4;
+                    var nitems = mdat.items.length;
+                    var ox: Int = r.x + m.cx + (m.width - ((nitems - 1) * dx + 1) >> 1);
                     for (i in 0...nitems) {
-                        item = mdat.items[i];
-                        cx = ox + i * dx;
-                        var35 = r.y;
-                        cy = this.map.getGroundY(cx, r.y + m.cy);
+                        var item = mdat.items[i];
+                        var cx = ox + i * dx;
+                        var cy = this.map.getGroundY(cx, r.y + m.cy);
                         (new en.inter.ShopBooth(this, cx, cy, item.i, item.p)).init();
                     }
                     (new en.inter.npc.InternMerchant(this, r)).init();
                 case Actives, Heals, Weapons, Talismans:
                     ishop++;
-                    var126 = ishop;
+                    var var126: Null<Int> = ishop;
                     if (var126 == null) {
                         var126 = 0;
                     }
-                    mapSeed = this.map.seed;
-                    var130 = cast(var126, Int);
-                    rng = new Rand(mapSeed + var130);
-                    mdat = r.merchant;
-                    m = r.getMarker("SpecialEquipment", null);
-                    enter = r.getEnter();
-                    dir = (enter != null && m.cx + (m.width >> 1) < enter.cx ? 1 : -1);
-                    mCx = m.cx;
-                    var142 = r.x + m.cx;
-                    mWidth = m.width;
-                    var146 = var142 + (m.width >> 1);
-                    mCy = m.cy;
-                    var149 = r.y + m.cy;
-                    mHeight = m.height;
-                    var152 = m.height - 1;
-                    shopStall = new en.deco.ShopStall(this, var146, var149 + var152, dir, type);
+                    var rng = new Rand(this.map.seed+cast(var126,Int));
+                    var mdat = r.merchant;
+                    var m = r.getMarker("SpecialEquipment", null);
+                    var enter: RoomLink = r.getEnter();
+                    var dir: Int = (enter != null && enter.cx > m.cx + (m.width >> 1) ? 1 : -1);
+                    var shopStall = new en.deco.ShopStall(this,r.x+m.cx+(m.width>>1),r.y+m.cy+(m.height-1),dir,type);
                     shopStall.init();
-                    nitems = Std.int(cast 3);
-                    mWidth2 = m.width;
-                    offX = m.width - (3 * (nitems - 1) + 1 + 6) >> 1;
-                    mCx2 = m.cx;
-                    cx = r.x + m.cx + offX + (dir == 1 ? 0 : 6);
-                    mCy2 = m.cy;
-                    cy = this.map.getGroundY(cx, r.y + m.cy);
-                    baseX = cx;
-                    hasReroll = type != MerchantType.Heals && this.game.user.itemMeta.hasUnlockedItem("ShopRerolls") && (this.game.data.cgData == null || !this.game.data.cgData.itemIsLocked("ShopRerolls"));
-                    hasShopCat = type != MerchantType.Heals && this.game.user.itemMeta.hasUnlockedItem("ShopCategories") && (this.game.data.cgData == null || !this.game.data.cgData.itemIsLocked("ShopCategories")) && !this.game.isBossRush();
-                    mdatItems = cast mdat.items;
+                    var nitems = Std.int(cast 3);
+                    var shopWidth = 3 * (nitems - 1) + 1 + 6;
+                    var offX: Int = m.width - shopWidth >> 1;
+                    var cx = r.x + m.cx + offX + (dir == 1 ? 0 : 6);
+                    var cy = this.map.getGroundY(cx, r.y + m.cy);
+                    var baseX: Int = cx;
+                    var hasReroll: Bool = type != MerchantType.Heals && this.game.user.itemMeta.hasUnlockedItem("ShopRerolls") && (this.game.data.cgData == null || !this.game.data.cgData.itemIsLocked("ShopRerolls"));
+                    var hasShopCat: Bool = type != MerchantType.Heals && this.game.user.itemMeta.hasUnlockedItem("ShopCategories") && (this.game.data.cgData == null || !this.game.data.cgData.itemIsLocked("ShopCategories")) && !this.game.isBossRush();
+                    var groups: Array<Int>;
                     if (mdat.items.length > 0) {
                         if (hasShopCat) {
                             if (this.game.data.cgData != null && this.game.data.cgData.oldShopCategories) {
-                                var202 = Type.enumIndex(mdat.type);
-                                switch (var202) {
+                                switch(Type.enumIndex(mdat.type)) {
                                     case 1:
-                                        var207 = new hl.Bytes(12);
-                                        var207.setI32(0 << 2, 0);
-                                        var209 = 0 + 1;
-                                        var207.setI32(var209 << 2, 1);
-                                        var207.setI32(var209 + 1 << 2, 3);
-                                        groups = cast hl.types.ArrayBase.allocI32(var207, 3);
+                                        groups = [0,1,3];
                                     case 3:
-                                        var215 = new hl.Bytes(12);
-                                        var215.setI32(0 << 2, 4);
-                                        var217 = 0 + 1;
-                                        var215.setI32(var217 << 2, 5);
-                                        var215.setI32(var217 + 1 << 2, 6);
-                                        groups = cast hl.types.ArrayBase.allocI32(var215, 3);
+                                        groups = [4,5,6];
                                     default:
                                         groups = ([] : Array<Int>);
                                 }
-                                var222 = 0;
+                                var var222: Int = 0;
                                 while (true) {
                                     if (var222 >= groups.length) {
                                         break;
                                     }
-                                    group = groups[var222];
+                                    var group: Int = groups[var222];
                                     var222++;
-                                    oldShopCategory = new en.inter.OldShopCategory(this, cx, cy, group);
+                                    var oldShopCategory: en.inter.OldShopCategory = new en.inter.OldShopCategory(this, cx, cy, group);
                                     oldShopCategory.init();
-                                    var39 = Std.int(cast 3);
-                                    cx += var39;
+                                    cx += Std.int(cast 3);
                                 }
                                 (new en.inter.OldShopCategory(this, cx, cy, null)).init();
                             } else {
-                                gid = "Brutality";
-                                shopCategory = new en.inter.ShopCategory(this, cx, cy, gid);
+                                var gid: String = "Brutality";
+                                var shopCategory: en.inter.ShopCategory = new en.inter.ShopCategory(this, cx, cy, gid);
                                 shopCategory.init();
                                 cx += Std.int(cast 3);
                                 gid = "Tactic";
-                                shopCategory2 = new en.inter.ShopCategory(this, cx, cy, gid);
+                                var shopCategory2: en.inter.ShopCategory = new en.inter.ShopCategory(this, cx, cy, gid);
                                 shopCategory2.init();
                                 cx += Std.int(cast 3);
                                 gid = "Survival";
-                                shopCategory3 = new en.inter.ShopCategory(this, cx, cy, gid);
+                                var shopCategory3: en.inter.ShopCategory = new en.inter.ShopCategory(this, cx, cy, gid);
                                 shopCategory3.init();
                                 cx += Std.int(cast 3);
                                 (new en.inter.ShopCategory(this, cx, cy, null)).init();
                             }
                             if (hasReroll) {
-                                var35 = Std.int(cast 3);
-                                var35 *= Std.int(cast 3);
-                                shopReroll = new en.inter.ShopReroll(this, baseX + var35, cy, baseX);
+                                var shopReroll = new en.inter.ShopReroll(this,baseX+Std.int(cast 3)*Std.int(cast 3),cy,baseX);
                                 shopReroll.init();
                                 shopReroll.visible = false;
                             }
                         } else {
-                            n = Std.int(cast 3);
-                            while (n > 0) {
-                                if (mdat.items.length <= 0) {
-                                    break;
-                                }
-                                var10 = mdat.items.shift();
-                                mi = var10;
-                                var36 = r.y;
-                                cy1 = this.map.getGroundY(cx, r.y + m.cy);
-                                miI = mi.i;
-                                if (this.game.isBossRush()) {
-                                    var59 = Std.int(cast 1750);
-                                } else {
-                                    var59 = mi.p;
-                                }
-                                shopBooth = new en.inter.ShopBooth(this, cx, cy1, miI, var59);
+                            var n: Int = Std.int(cast 3);
+                            while(n > 0 && mdat.items.length > 0) { var mi = mdat.items.shift();
+                                var cy1: Int = this.map.getGroundY(cx, r.y + m.cy);
+                                var shopBooth = new en.inter.ShopBooth(this,cx,cy1,mi.i,this.game.isBossRush()? Std.int(cast 1750):mi.p);
                                 shopBooth.init();
-                                var39 = Std.int(cast 3);
-                                cx += var39;
+                                cx += Std.int(cast 3);
                                 n--;
                             }
                             if (hasReroll) {
-                                var36 = Std.int(cast 3);
-                                var36 *= Std.int(cast 3);
-                                (new en.inter.ShopReroll(this, baseX + var36, cy, baseX)).init();
+                                (new en.inter.ShopReroll(this,baseX+Std.int(cast 3)*Std.int(cast 3),cy,baseX)).init();
                             }
                         }
                     }
-                    if (dir == 1) {
-                        var35 = 1;
-                        var249 = cx + 1 + (!hasReroll && !hasShopCat ? 0 : 3);
-                    } else {
-                        var249 = baseX - 4;
-                    }
-                    var35 = m.cy;
-                    var35 = m.cy + r.y;
-                    var36 = m.height;
-                    var35 += var36;
-                    var35 -= 1;
-                    merchant2 = new en.inter.Merchant(this, var249, var35, dir, type);
+                    var merchant2 = new en.inter.Merchant(this,dir == 1 ? cx+1+(hasReroll || hasShopCat ? 3:0):baseX-4,m.cy+r.y+m.height-1,dir,type);
                     merchant2.init();
                     if (isMimic) {
-                        var251 = m.cx + r.x;
-                        var35 = m.cy;
-                        (new en.ShopMimicManager(this, var251, m.cy + r.y, this.game.hero, type)).init();
+                        (new en.ShopMimicManager(this,m.cx+r.x,m.cy+r.y,this.game.hero,type)).init();
                     }
-                    if (type == MerchantType.Heals) {
-                        continue;
-                    }
-                    var258 = (r.x + m.cx + 1) * 24;
-                    var65 = (r.y + m.cy + 1) * 24;
-                    var66 = (m.width - 2) * 24;
-                    var67 = (m.height >> 1) * 24;
-                    bounds = new h2d.col.Bounds();
-                    bounds.xMin = var258;
-                    bounds.yMin = var65;
-                    bounds.xMax = var258 + var66;
-                    bounds.yMax = var65 + var67;
-                    nsigns = 8;
-                    var70 = bounds.xMax;
-                    xmid = (bounds.xMin + var70) * 0.5;
-                    var70 = Const.VORONOI_EPSILON;
-                    var73 = bounds.yMax;
-                    var74 = bounds.yMin;
-                    var73 -= var74;
-                    var73 *= 0.5;
-                    var72 = xmid - var73;
-                    var73 = bounds.yMin;
-                    var73 = bounds.yMin + 24.0;
-                    var75 = bounds.yMax;
-                    var76 = bounds.yMin;
-                    var75 -= var76;
-                    var75 *= 0.5;
-                    var74 = xmid + var75;
-                    var75 = bounds.yMax;
-                    var75 = bounds.yMax - 24.0;
-                    points = tool.VoronoiExt.genPoints(rng, var70, var72, var73, var74, var75, nsigns);
-                    voronoi = new h2d.col.Voronoi(Const.VORONOI_EPSILON);
-                    try {
-                        diag = voronoi.compute(points, bounds);
-                        diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
-                        diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
-                        diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
-                        diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
-                        diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
-                        diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
-                        diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
-                        diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
-                        diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
-                        diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
-                        diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
-                        relax2 = tool.VoronoiExt.relax(voronoi, diag, bounds);
-                        diag = relax2;
-                        signDeck = new RandDeck(rng.random);
-                        groups1 = Assets.common.groups;
-                        k = groups1.keys();
-                        while (k.hasNext()) {
-                            k1 = k.next();
-                            var10 = groups1.get(k1);
-                            frames = cast (var10 : LibGroup).frames;
-                            if (k1.indexOf("billboard", null) == 0) {
-                                var36 = frames.length;
-                                for (i in 0...var36) {
-                                    if (frames[i] != null) {
-                                        assetsCommon = Assets.common;
-                                        var59 = i;
-                                        signDeck.push(assetsCommon.getTile(k1, i, 0.5, 0.5, null));
-                                        continue;
+                    if (type != MerchantType.Heals) {
+                        var var258: Float = (r.x + m.cx + 1) * 24;
+                        var var65: Float = (r.y + m.cy + 1) * 24;
+                        var var66: Float = (m.width - 2) * 24;
+                        var var67: Float = (m.height >> 1) * 24;
+                        var bounds: h2d.col.Bounds = new h2d.col.Bounds();
+                        bounds.xMin = var258;
+                        bounds.yMin = var65;
+                        bounds.xMax = var258 + var66;
+                        bounds.yMax = var65 + var67;
+                        var nsigns: Int = 8;
+                        var xmid = (bounds.xMin+bounds.xMax)*0.5;var points = tool.VoronoiExt.genPoints(rng,Const.VORONOI_EPSILON,xmid-(bounds.yMax-bounds.yMin)*0.5,bounds.yMin+24.0,xmid+(bounds.yMax-bounds.yMin)*0.5,bounds.yMax-24.0,nsigns);
+                        var voronoi: h2d.col.Voronoi = new h2d.col.Voronoi(Const.VORONOI_EPSILON);
+                        try {
+                            var diag = voronoi.compute(points, bounds);
+                            diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
+                            diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
+                            diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
+                            diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
+                            diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
+                            diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
+                            diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
+                            diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
+                            diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
+                            diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
+                            diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
+                            diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
+                            var signDeck = new RandDeck(rng.random);
+                            var groups1: haxe.ds.StringMap<LibGroup> = Assets.common.groups;
+                            var k = groups1.keys();
+                            while (k.hasNext()) {
+                                var k1: String = k.next();
+                                var frames = groups1.get(k1).frames;
+                                if (k1.indexOf("billboard", null) == 0) {
+                                    for (i in 0...frames.length) {
+                                        if (frames[i] != null) {
+                                            signDeck.push(Assets.common.getTile(k1,i,0.5,0.5,null));
+                                        }
                                     }
                                 }
                             }
-                        }
-                        signDeck.shuffle();
-                        for (i in 0...nsigns) {
-                            c = diag.cells[i];
-                            p = tool.VoronoiExt.cellCentroid(c);
-                            var10 = signDeck.pop();
-                            t = var10;
-                            lDispGroupBackWallProps = this.lDisp.groupBackWallProps;
-                            var74 = p.x;
-                            var90 = Std.int(var74);
-                            var75 = p.y;
-                            var100 = Std.int(var75);
-                            lDispGroupBackWallProps.add(var90, var100, t);
-                            var76 = p.x;
-                            var76 = p.x + 12.0;
-                            var102 = p.y;
-                            var102 = p.y + 12.0;
-                            var100 = t.width;
-                            var103 = var100;
-                            var103 *= 0.75;
-                            var103 /= 24.0;
-                            l = this.lDisp.addLight(var76, var102, 16777215, var103, 0.75, null, null);
-                            l.depth = 0.76;
-                            continue;
-                        }
-                        continue;
-                    } catch (var10:Dynamic) {
-                    }
+                            signDeck.shuffle();
+                            for (i in 0...nsigns) {
+                                var c = diag.cells[i];
+                                var p = tool.VoronoiExt.cellCentroid(c);
+                                var t:h2d.Tile = signDeck.pop(); this.lDisp.groupBackWallProps.add(Std.int(p.x),Std.int(p.y),t);var l = this.lDisp.addLight(p.x+12.0,p.y+12.0,16777215,t.width*0.75/24.0,0.75,null,null);
+                                l.depth = 0.76;
+                            }
+                        } catch (var10:Dynamic) {
+                        }}
             }
         }
     }
 
     public function generateSecretExit(rseed: Rand): Void {
+        var rpOwner = this;
         for (r in this.map.rooms) {
             for (item in (cast r.secretLevels : Array<tool.InventItem>)) {
-                var pfs: Array<Platform>;
-                pfs = this.map.getRoomPlatforms(r.id, false);
+                var pfs: Array<Platform> = this.map.getRoomPlatforms(r.id, false);
                 var pts: Array<{ var cx: Int; var cy: Int; var pf: Platform; }>;
                 pts = ([] : Array<{ var cx: Int; var cy: Int; var pf: Platform; }>);
-                var pf: Platform = null;
-                for (pf_it in pfs) {
-                    pf = pf_it;
-                    var pfLeft: Int;
-                    pfLeft = pf.left;
-                    var rX: Int;
-                    rX = r.x;
+                for (pf in pfs) {
+                    var pfLeft: Int = pf.left;
+                    var rX: Int = r.x;
                     var var23: Int = (rX < pfLeft ? pfLeft : rX);
-                    var var80: Int;
-                    var80 = pf.left + pf.wid - 1;
-                    var var82: Int;
-                    var82 = r.x + r.wid;
+                    var var80: Int = pf.left + pf.wid - 1;
+                    var var82: Int = r.x + r.wid;
                     var var83: Int = (var80 < var82 ? var80 : var82);
-                    for (cx in var23...var83) {
+                while (var23 < var83) { var cx = var23++;
                         var var145: Bool;
-                        if (pf.occupations != null && pf.occupations.exists(cx - pf.left) || cx - pf.left < 1 || pf.left + pf.wid - 1 - cx < 1) {
-                            var145 = false;
-                        } else {
-                            var map3: LevelMap;
-                            map3 = this.map;
-                            var pfCollY: Int;
-                            pfCollY = pf.collY;
+                        if (!(pf.occupations != null && pf.occupations.exists(cx - pf.left) || cx - pf.left < 1 || pf.left + pf.wid - 1 - cx < 1)) {
+                            var map3: LevelMap = this.map;
+                            var pfCollY: Int = pf.collY;
                             var var37: Bool;
                             if (cx >= 0 && cx < map3.wid && pfCollY >= 0 && pfCollY < map3.hei) {
                                 if (map3.collisions[cx + pfCollY * map3.wid] & 8 != 0) {
                                     if (map3.hasColl(cx, pfCollY + 1)) {
-                                        var37 = cx >= 0 && cx < map3.wid && pfCollY - 1 >= 0 && pfCollY - 1 < map3.hei && map3.collisions[cx + (pfCollY - 1) * map3.wid] & 512 != 0;
+                                        var rpAbove = pfCollY - 1;
+                                        var37 = cx >= 0 && cx < map3.wid && rpAbove >= 0 && rpAbove < map3.hei && map3.collisions[cx + rpAbove * map3.wid] & 512 != 0;
                                     } else {
                                         var37 = true;
                                     }
@@ -3186,20 +2800,17 @@ import ui.hud.MiniMap;
                                 var37 = false;
                             }
                             var145 = !var37;
-                        }
+                    } else { var145 = false; }
                         var var165: Bool;
                         if (var145) {
-                            var map4: LevelMap;
-                            map4 = this.map;
-                            var var152: Int;
-                            var152 = cx + pf.walkY * map4.wid;
+                            var map4: LevelMap = this.map;
+                                var spotK10: Int = 25;
+                            var var152: Int = cx + pf.walkY * map4.wid;
                             var var154: Bool;
                             if (var152 >= map4.fastSpots.length) {
                                 var154 = false;
                             } else {
-                                var var40: SpotFlags;
-                                var40 = map4.fastSpots[var152];
-                                var spotK10: Int = 25;
+                                var var40: SpotFlags = map4.fastSpots[var152];
                                 if (var40 != null && (spotK10 > 31 ? var40.high : var40.low) & 1 << spotK10 != 0) { var154 = true; } else { var154 = false; }
                             }
                             var165 = !var154;
@@ -3213,20 +2824,15 @@ import ui.hud.MiniMap;
                 }
                 var var44: Array<{ var cx: Int; var cy: Int; var pf: Platform; }>;
                 var44 = pts;
-                var dh: tool.DecisionHelper<Dynamic>;
-                dh = new tool.DecisionHelper(var44);
-                var dhElementsCount: Int;
-                dhElementsCount = dh.elementsCount;
-                for (var171 in 0...dhElementsCount) {
+                var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper(var44);
+                for (var171 in 0...dh.elementsCount) {
                     if (!dh.all[var171].out) {
                         if ((cast dh.all[var171].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid <= 1) {
                             dh.all[var171].out = true;
                         }
                     }
                 }
-                var dhElementsCount2: Int;
-                dhElementsCount2 = dh.elementsCount;
-                for (var194 in 0...dhElementsCount2) {
+                for (var194 in 0...dh.elementsCount) {
                     var var216: Bool;
                     if (!dh.all[var194].out) {
                         var item2: { var cx: Int; var cy: Int; var pf: Platform; };
@@ -3239,126 +2845,90 @@ import ui.hud.MiniMap;
                         dh.all[var194].out = true;
                     }
                 }
-                var dhElementsCount3: Int;
-                dhElementsCount3 = dh.elementsCount;
-                for (var225 in 0...dhElementsCount3) {
+                for (var225 in 0...dh.elementsCount) {
                     if (!dh.all[var225].out) {
-                        var var234: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var234 = dh.all[var225];
+                        var var234: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var225];
                         var234.score += ((cast dh.all[var225].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.occupiedCount == 0 ? 5.0 : 0.0);
                     }
                 }
-                var dhElementsCount4: Int;
-                dhElementsCount4 = dh.elementsCount;
-                for (var249 in 0...dhElementsCount4) {
+                for (var249 in 0...dh.elementsCount) {
                     if (!dh.all[var249].out) {
-                        var var258: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var258 = dh.all[var249];
+                        var var258: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var249];
                         var258.score += ((cast dh.all[var249].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid <= 2 ? -10.0 : 0.0);
                     }
                 }
-                var dhElementsCount5: Int;
-                dhElementsCount5 = dh.elementsCount;
-                for (var276 in 0...dhElementsCount5) {
+                for (var276 in 0...dh.elementsCount) {
                     if (!dh.all[var276].out) {
-                        var var285: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var285 = dh.all[var276];
+                        var var285: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var276];
                         var285.score += ((cast dh.all[var276].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid == 3 ? 10.0 : 0.0);
                     }
                 }
-                var dhElementsCount6: Int;
-                dhElementsCount6 = dh.elementsCount;
-                for (var303 in 0...dhElementsCount6) {
+                for (var303 in 0...dh.elementsCount) {
                     if (!dh.all[var303].out) {
-                        var var312: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var312 = dh.all[var303];
+                        var var312: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var303];
                         var312.score += ((cast dh.all[var303].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid <= 4 ? 2.0 : 0.0);
                     }
                 }
-                var dhElementsCount7: Int;
-                dhElementsCount7 = dh.elementsCount;
-                for (var330 in 0...dhElementsCount7) {
+                for (var330 in 0...dh.elementsCount) {
                     if (!dh.all[var330].out) {
-                        var var339: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var339 = dh.all[var330];
+                        var var339: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var330];
                         var339.score += ((cast dh.all[var330].item : { var cx: Int; var cy: Int; var pf: Platform; }).pf.wid <= 6 ? 1.0 : 0.0);
                     }
                 }
-                var dhElementsCount8: Int;
-                dhElementsCount8 = dh.elementsCount;
-                for (var357 in 0...dhElementsCount8) {
+                for (var357 in 0...dh.elementsCount) {
                     if (!dh.all[var357].out) {
-                        var var366: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var366 = dh.all[var357];
-                        dh.all[var357].item;
-                        var var380: Float;
-                        var380 = (rseed.seed * 16807.0) % 2147483647.0;
+                        var var366: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var357];
+                        var rpItem: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[var357].item;
+                        var var380: Float = (rseed.seed * 16807.0) % 2147483647.0;
                         rseed.seed = var380;
                         var366.score += ((Std.int(var380) & 1073741823) : Int) % 10007 / 10007.0 * 3.0;
                     }
                 }
-                var best: Dynamic;
-                best = dh.getBest();
+                var best: Dynamic = dh.getBest();
                 var pt: { var cx: Int; var cy: Int; var pf: Platform; };
                 pt = best;
                 if (pt == null) {
                     continue;
                 }
-                var lcx: Int;
-                lcx = pt.cx;
-                var lcy: Int;
-                lcy = pt.cy;
-                var lpf: Platform;
-                lpf = pt.pf;
+                var lcx: Int = pt.cx;
+                var lcy: Int = pt.cy;
+                var lpf: Platform = pt.pf;
                 pts = ([] : Array<{ var cx: Int; var cy: Int; var pf: Platform; }>);
                 for (pf in pfs) {
-                    var pfLeft2: Int;
-                    pfLeft2 = pf.left;
-                    var rX2: Int;
-                    rX2 = r.x;
+                    var pfLeft2: Int = pf.left;
+                    var rX2: Int = r.x;
                     var var402: Int = (rX2 < pfLeft2 ? pfLeft2 : rX2);
-                    var var406: Int;
-                    var406 = pf.left + pf.wid - 1;
-                    var var409: Int;
-                    var409 = r.x + r.wid;
+                    var var406: Int = pf.left + pf.wid - 1;
+                    var var409: Int = r.x + r.wid;
                     var var410: Int = (var406 < var409 ? var406 : var409);
-                    for (cx in var402...var410) {
+                while (var402 < var410) { var cx = var402++;
                         var var446: Bool;
-                        if (pf.occupations != null && pf.occupations.exists(cx - pf.left) || cx - pf.left < 2 || pf.left + pf.wid - 1 - cx < 2) {
-                            var446 = false;
-                        } else {
-                            var map5: LevelMap;
-                            map5 = this.map;
-                            var var431: Int;
-                            var431 = cx + pf.walkY * map5.wid;
+                        if (!(pf.occupations != null && pf.occupations.exists(cx - pf.left) || cx - pf.left < 2 || pf.left + pf.wid - 1 - cx < 2)) {
+                            var map5: LevelMap = this.map;
+                                var spotK11: Int = 25;
+                            var var431: Int = cx + pf.walkY * map5.wid;
                             var var433: Bool;
                             if (var431 >= map5.fastSpots.length) {
                                 var433 = false;
                             } else {
-                                var var436: SpotFlags;
-                                var436 = map5.fastSpots[var431];
-                                var spotK11: Int = 25;
+                                var var436: SpotFlags = map5.fastSpots[var431];
                                 if (var436 != null && (spotK11 > 31 ? var436.high : var436.low) & 1 << spotK11 != 0) { var433 = true; } else { var433 = false; }
                             }
                             var446 = !var433;
-                        }
+                    } else { var446 = false; }
                         if (var446) {
                             pts.push({ cx: cx, cy: pf.walkY, pf: pf });
                         }
                     }
                 }
                 dh = new tool.DecisionHelper((cast pts : Array<Dynamic>));
-                var dhElementsCount9: Int;
-                dhElementsCount9 = dh.elementsCount;
-                for (var453 in 0...dhElementsCount9) {
+                for (var453 in 0...dh.elementsCount) {
                     var var481: Bool;
                     if (!dh.all[var453].out) {
                         var item3: { var cx: Int; var cy: Int; var pf: Platform; };
                         item3 = dh.all[var453].item;
-                        var cx2: Float;
-                        cx2 = item3.cx;
-                        var cy2: Float;
-                        cy2 = item3.cy;
+                        var cx2: Float = item3.cx;
+                        var cy2: Float = item3.cy;
                         var481 = (cx2 - lcx) * (cx2 - lcx) + (cy2 - lcy) * (cy2 - lcy) <= 25.0;
                     } else {
                         var481 = false;
@@ -3367,38 +2937,30 @@ import ui.hud.MiniMap;
                         dh.all[var453].out = true;
                     }
                 }
-                var dhElementsCount10: Int;
-                dhElementsCount10 = dh.elementsCount;
-                for (var490 in 0...dhElementsCount10) {
+                for (var490 in 0...dh.elementsCount) {
                     var var534: Bool;
                     if (!dh.all[var490].out) {
                         var item4: { var cx: Int; var cy: Int; var pf: Platform; };
                         item4 = dh.all[var490].item;
-                        var map6: LevelMap;
-                        map6 = this.map;
-                        var var510: Int;
-                        var510 = item4.cx + item4.cy * map6.wid;
+                        var map6: LevelMap = rpOwner.map;
+                            var spotK12: Int = 0;
+                        var var510: Int = item4.cx + item4.cy * map6.wid;
                         var var513: Bool;
                         if (var510 >= map6.fastSpots.length) {
                             var513 = false;
                         } else {
-                            var var516: SpotFlags;
-                            var516 = map6.fastSpots[var510];
-                            var spotK12: Int = 0;
+                            var var516: SpotFlags = map6.fastSpots[var510];
                             if (var516 != null && (spotK12 > 31 ? var516.high : var516.low) & 1 << spotK12 != 0) { var513 = true; } else { var513 = false; }
                         }
                         if (!var513) {
-                            var map2: LevelMap;
-                            map2 = this.map;
-                            var var530: Int;
-                            var530 = item4.cx + item4.cy * map2.wid;
+                            var map2: LevelMap = rpOwner.map;
+                                var spotK13: Int = 1;
+                            var var530: Int = item4.cx + item4.cy * map2.wid;
                             if (var530 >= map2.fastSpots.length) {
                                 var534 = false;
                             } else {
-                                var var537: SpotFlags;
-                                var537 = map2.fastSpots[var530];
+                                var var537: SpotFlags = map2.fastSpots[var530];
                                 var var546: Bool;
-                                var spotK13: Int = 1;
                                 if (var537 != null && (spotK13 > 31 ? var537.high : var537.low) & 1 << spotK13 != 0) { var546 = true; } else { var546 = false; }
                                 var534 = var546;
                             }
@@ -3412,58 +2974,42 @@ import ui.hud.MiniMap;
                         dh.all[var490].out = true;
                     }
                 }
-                var dhElementsCount11: Int;
-                dhElementsCount11 = dh.elementsCount;
-                for (var557 in 0...dhElementsCount11) {
+                for (var557 in 0...dh.elementsCount) {
                     if (!dh.all[var557].out) {
                         var item5: { var cx: Int; var cy: Int; var pf: Platform; };
                         item5 = dh.all[var557].item;
-                        var cx3: Float;
-                        cx3 = item5.cx;
-                        var cy3: Float;
-                        cy3 = item5.cy;
-                        var var577: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var577 = dh.all[var557];
+                        var cx3: Float = item5.cx;
+                        var cy3: Float = item5.cy;
+                        var var577: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var557];
                         var577.score += -Math.sqrt((cx3 - lcx) * (cx3 - lcx) + (cy3 - lcy) * (cy3 - lcy));
                     }
                 }
-                var dhElementsCount12: Int;
-                dhElementsCount12 = dh.elementsCount;
-                for (var596 in 0...dhElementsCount12) {
+                for (var596 in 0...dh.elementsCount) {
                     if (!dh.all[var596].out) {
-                        var var605: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var605 = dh.all[var596];
-                        dh.all[var596].item;
-                        var var619: Float;
-                        var619 = (rseed.seed * 16807.0) % 2147483647.0;
+                        var var605: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var596];
+                        var rpItem: { var cx: Int; var cy: Int; var pf: Platform; } = dh.all[var596].item;
+                        var var619: Float = (rseed.seed * 16807.0) % 2147483647.0;
                         rseed.seed = var619;
                         var605.score += ((Std.int(var619) & 1073741823) : Int) % 10007 / 10007.0 * 3.0;
                     }
                 }
-                var dhElementsCount13: Int;
-                dhElementsCount13 = dh.elementsCount;
-                for (var634 in 0...dhElementsCount13) {
+                for (var634 in 0...dh.elementsCount) {
                     if (!dh.all[var634].out) {
                         var item6: { var cx: Int; var cy: Int; var pf: Platform; };
                         item6 = dh.all[var634].item;
-                        var pf2: Platform;
-                        pf2 = item6.pf;
-                        var cx4: Int;
-                        cx4 = item6.cx;
-                        var var59: Null<Int> = (cx4 - pf2.left >= 0 && cx4 - pf2.left < pf2.heights.length ? pf2.heights[cx4 - pf2.left] : null);
+                        var pf2: Platform = item6.pf;
+                        var cx4: Int = item6.cx;
+                        var var59: Null<Int> = (cx4 - pf2.left < 0 || cx4 - pf2.left >= pf2.heights.length ? null : pf2.heights[cx4 - pf2.left]);
                         var var667: Float;
                         if (cast(var59, Int) <= 3) {
                             var667 = -10.0;
                         } else {
-                            var pf3: Platform;
-                            pf3 = item6.pf;
-                            var cx5: Int;
-                            cx5 = item6.cx;
-                            var var676: Null<Int> = (cx5 - pf3.left >= 0 && cx5 - pf3.left < pf3.heights.length ? pf3.heights[cx5 - pf3.left] : null);
+                            var pf3: Platform = item6.pf;
+                            var cx5: Int = item6.cx;
+                            var var676: Null<Int> = (cx5 - pf3.left < 0 || cx5 - pf3.left >= pf3.heights.length ? null : pf3.heights[cx5 - pf3.left]);
                             var667 = (cast(var676, Int) <= 4 ? -3.0 : 0.0);
                         }
-                        var var690: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var690 = dh.all[var634];
+                        var var690: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var634];
                         var690.score += var667;
                     }
                 }
@@ -3471,18 +3017,13 @@ import ui.hud.MiniMap;
                 if (pt == null) {
                     continue;
                 }
-                var pcx: Int;
-                pcx = pt.cx;
-                var pcy: Int;
-                pcy = pt.cy;
-                var map7: LevelMap;
-                map7 = this.map;
-                var ppf: Platform;
-                ppf = map7.platformGrid[pcx + pcy * map7.wid];
+                var pcx: Int = pt.cx;
+                var pcy: Int = pt.cy;
+                var map7: LevelMap = this.map;
+                var ppf: Platform = map7.platformGrid[pcx + pcy * map7.wid];
                 lpf.addOccupation(lcx, null);
                 ppf.addOccupation(pcx, null);
-                var portal: en.inter.Portal;
-                portal = new en.inter.Portal(this, pcx, pcy, this.game.genSecretLevel(this, item), false);
+                var portal: en.inter.Portal = new en.inter.Portal(this, pcx, pcy, this.game.genSecretLevel(this, item), false);
                 portal.init();
                 (new en.inter.SecretLever(this, lcx, lcy, portal)).init();
             }
@@ -3988,8 +3529,7 @@ import ui.hud.MiniMap;
             var13 = (var148 < var145 ? var148 + 1 : var148);
         } else {
             if (var145 < 0.0) {
-                var var153: Int;
-                var153 = Std.int(var145 - 0.5);
+                var var153: Int = Std.int(var145 - 0.5);
                 var13 = (var153 < var145 ? var153 + 1 : var153);
             } else {
                 var13 = 0;
@@ -4004,8 +3544,7 @@ import ui.hud.MiniMap;
             var174 = (var172 < var169 ? var172 + 1 : var172);
         } else {
             if (var169 < 0.0) {
-                var var178: Int;
-                var178 = Std.int(var169 - 0.5);
+                var var178: Int = Std.int(var169 - 0.5);
                 var174 = (var178 < var169 ? var178 + 1 : var178);
             } else {
                 var174 = 0;
@@ -4019,8 +3558,7 @@ import ui.hud.MiniMap;
             var196 = (var194 < var191 ? var194 + 1 : var194);
         } else {
             if (var191 < 0.0) {
-                var var200: Int;
-                var200 = Std.int(var191 - 0.5);
+                var var200: Int = Std.int(var191 - 0.5);
                 var196 = (var200 < var191 ? var200 + 1 : var200);
             } else {
                 var196 = 0;
@@ -4031,1842 +3569,441 @@ import ui.hud.MiniMap;
         var var215: Int;
         if (var209 > 0.0) {
             var var212: Int = Std.int(var209 + 0.5);
-            var var214: Int;
-            if (var212 < var209) {
-                var26 = 1;
-                var214 = var212 + var26;
-            } else {
-                var214 = var212;
-            }
-            var215 = var214;
+            var215=(var212 < var209 ? var212 + 1 : var212);
         } else {
             if (var209 < 0.0) {
-                var var219: Int;
-                var219 = Std.int(var209 - 0.5);
-                var var221: Int;
-                if (var219 < var209) {
-                    var26 = 1;
-                    var221 = var219 + var26;
-                } else {
-                    var221 = var219;
-                }
-                var215 = var221;
+                var var219: Int = Std.int(var209 - 0.5);
+                var215=(var219 < var209 ? var219 + 1 : var219);
             } else {
                 var215 = 0;
             }
         }
         qTree2.query(new tool.quadTree.QtRectangle(var161, var186, var196, var215), cast this.listCurrentQuadElements);
-        var var225: Int = 0;
-        var critters2: Array<Critter> = cast this.critters;
-        var e: Critter;
-        while (true) {
-            var26 = critters2.length;
-            if (var225 >= var26) {
-                break;
-            }
-            e = critters2[var225];
-            var225++;
-            if (e.active) {
-                e.preUpdate();
-            }
-        }
-        var var228: Int = 0;
-        var qTreeEntities2: Array<Entity> = cast this.qTreeEntities;
-        var e11: Entity;
-        while (true) {
-            var26 = qTreeEntities2.length;
-            if (var228 >= var26) {
-                break;
-            }
-            e11 = qTreeEntities2[var228];
-            var228++;
-            e11.updateCulling();
-        }
-        var var232: Int = 0;
-        var listCurrentQuadElements2: Array<Entity> = cast this.listCurrentQuadElements;
-        var element: Entity;
-        while (true) {
-            var26 = listCurrentQuadElements2.length;
-            if (var232 >= var26) {
-                break;
-            }
-            element = listCurrentQuadElements2[var232];
-            var232++;
-            if (!element.destroyed) {
-                element.preUpdate();
-            }
-        }
-        var var237: Int = 0;
-        var entities2: Array<Entity> = cast this.entities;
-        while (true) {
-            var26 = entities2.length;
-            if (var237 >= var26) {
-                break;
-            }
-            e11 = entities2[var237];
-            var237++;
-            if (!e11.destroyed) {
-                e11.preUpdate();
-            }
-        }
-        var var242: Int = 0;
-        var loreManagers2: Array<LoreManager> = cast this.loreManagers;
-        var e2: LoreManager;
-        while (true) {
-            var26 = loreManagers2.length;
-            if (var242 >= var26) {
-                break;
-            }
-            e2 = loreManagers2[var242];
-            var242++;
-            e2.preUpdate(this.tmod);
-        }
+        {    var var225: Int = 0;
+            var critters2: Array<Critter> = cast this.critters;
+            while (var225 < critters2.length) {
+                var e = critters2[var225];
+                var225++;
+                if (e.active) {
+                    e.preUpdate();
+                }
+            }}
+        {    var var228: Int = 0;
+            var qTreeEntities2: Array<Entity> = cast this.qTreeEntities;
+            while (var228 < qTreeEntities2.length) {
+                var e11 = qTreeEntities2[var228];
+                var228++;
+                e11.updateCulling();
+            }}
+        {    var var232: Int = 0;
+            var listCurrentQuadElements2: Array<Entity> = cast this.listCurrentQuadElements;
+            while (var232 < listCurrentQuadElements2.length) {
+                var element = listCurrentQuadElements2[var232];
+                var232++;
+                if (!element.destroyed) {
+                    element.preUpdate();
+                }
+            }}
+        {    var var237: Int = 0;
+            var entities2: Array<Entity> = cast this.entities;
+            while (var237 < entities2.length) {
+                var e11 = entities2[var237];
+                var237++;
+                if (!e11.destroyed) {
+                    e11.preUpdate();
+                }
+            }}
+        {    var var242: Int = 0;
+            var loreManagers2: Array<LoreManager> = cast this.loreManagers;
+            while (var242 < loreManagers2.length) {
+                var e2 = loreManagers2[var242];
+                var242++;
+                e2.preUpdate(this.tmod);
+            }}
         this.accu += this.tmod;
         while (this.accu >= 2.0) {
             this.resolveCircularCollisions();
-            var var252: Int = 0;
-            var entities3: Array<Entity> = cast this.entities;
-            while (true) {
-                var26 = entities3.length;
-                if (var252 >= var26) {
-                    break;
-                }
-                e11 = entities3[var252];
-                var252++;
-                if (!e11.destroyed && e11.canUpdate()) {
-                    e11.fixedUpdate();
-                }
-            }
-            var var258: Int = 0;
-            var listCurrentQuadElements3: Array<Entity> = cast this.listCurrentQuadElements;
-            while (true) {
-                var26 = listCurrentQuadElements3.length;
-                if (var258 >= var26) {
-                    break;
-                }
-                element = listCurrentQuadElements3[var258];
-                var258++;
-                if (!element.destroyed) {
-                    element.fixedUpdate();
-                }
-            }
-            var var263: Int = 0;
-            var entitiesByClass2: haxe.ds.IntMap<Dynamic> = this.entitiesByClass;
-            var var265: Dynamic = pr.Level.inlineL41(this.entitiesByClass, 63654);
-            var var266: Array<en.inter.Elevator> = var265;
-            while (true) {
-                var26 = var266.length;
-                if (var263 >= var26) {
-                    break;
-                }
-                var e1: en.inter.Elevator;
-                e1 = var266[var263];
-                var263++;
-                if (!e1.destroyed && e1.canUpdate()) {
-                    e1.afterFixedUpdate();
-                }
-            }
-            var var271: Int = 0;
-            var critters3: Array<Critter> = cast this.critters;
-            while (true) {
-                var26 = critters3.length;
-                if (var271 >= var26) {
-                    break;
-                }
-                e = critters3[var271];
-                var271++;
-                if (e.active) {
-                    e.fixedUpdate();
-                } else {
-                    e.inactiveFixedUpdate();
-                }
-            }
-            var var276: Int = 0;
-            var splatters2: Array<Splatter> = cast this.splatters;
-            while (true) {
-                var26 = splatters2.length;
-                if (var276 >= var26) {
-                    break;
-                }
-                var e3: Splatter = splatters2[var276];
-                var276++;
-                e3.fixedUpdate();
-            }
-            var var280: Int = 0;
-            var loreManagers3: Array<LoreManager> = cast this.loreManagers;
-            while (true) {
-                var26 = loreManagers3.length;
-                if (var280 >= var26) {
-                    break;
-                }
-                e2 = loreManagers3[var280];
-                var280++;
-                e2.fixedUpdate();
-            }
-            var accu2: Float = this.accu;
+            {        var var252: Int = 0;
+                var entities3: Array<Entity> = cast this.entities;
+                while (var252 < entities3.length) {
+                    var e11 = entities3[var252];
+                    var252++;
+                    if (!e11.destroyed && e11.canUpdate()) {
+                        e11.fixedUpdate();
+                    }
+                }}
+            {        var var258: Int = 0;
+                var listCurrentQuadElements3: Array<Entity> = cast this.listCurrentQuadElements;
+                while (var258 < listCurrentQuadElements3.length) {
+                    var element = listCurrentQuadElements3[var258];
+                    var258++;
+                    if (!element.destroyed) {
+                        element.fixedUpdate();
+                    }
+                }}
+            {        var var263: Int = 0;
+                var var265: Dynamic = pr.Level.inlineL41(this.entitiesByClass, 63654);
+                var var266: Array<en.inter.Elevator> = var265;
+                while (var263 < var266.length) {
+                    var e1: en.inter.Elevator = var266[var263];
+                    var263++;
+                    if (!e1.destroyed && e1.canUpdate()) {
+                        e1.afterFixedUpdate();
+                    }
+                }}
+            {        var var271: Int = 0;
+                var critters3: Array<Critter> = cast this.critters;
+                while (var271 < critters3.length) {
+                    var e = critters3[var271];
+                    var271++;
+                    if (e.active) {
+                        e.fixedUpdate();
+                    } else {
+                        e.inactiveFixedUpdate();
+                    }
+                }}
+            {        var var276: Int = 0;
+                var splatters2: Array<Splatter> = cast this.splatters;
+                while (var276 < splatters2.length) {
+                    var e3: Splatter = splatters2[var276];
+                    var276++;
+                    e3.fixedUpdate();
+                }}
+            {        var var280: Int = 0;
+                var loreManagers3: Array<LoreManager> = cast this.loreManagers;
+                while (var280 < loreManagers3.length) {
+                    var e2 = loreManagers3[var280];
+                    var280++;
+                    e2.fixedUpdate();
+                }}
             this.accu -= 2.0;
         }
-        var var287: Int = 0;
-        var areaAffects2: Array<tool.LevelAreaAffect> = cast this.areaAffects;
-        var var61: Int;
-        while (true) {
-            var26 = areaAffects2.length;
-            if (var287 >= var26) {
-                break;
-            }
-            var26 = areaAffects2.length;
-            var e4: tool.LevelAreaAffect;
-            e4 = areaAffects2[var287];
-            var287++;
-            var tmod2: Float = this.tmod;
-            if (e4.frames > 0.0) {
-                var e4A: Int = e4.a;
-                var e4Level: pr.Level;
-                var levelCd: Cooldown;
-                var var28: Int;
-                var e4Level6: pr.Level;
-                var var43: Int;
-                var var296: Int;
-                var e4Level7: pr.Level;
-                var levelCd2: Cooldown;
-                var baseFps2: Float;
-                var var300: Float;
-                var fastCheck2: haxe.ds.IntMap<Dynamic>;
-                var exists2: Bool;
-                var var46: Bool;
-                var var57: Int;
-                var e4Level16: pr.Level;
-                var levelCd5: Cooldown;
-                var e4Level17: pr.Level;
-                var var434: Int;
-                var e4Level18: pr.Level;
-                var levelCd6: Cooldown;
-                var baseFps4: Float;
-                var var439: Float;
-                var fastCheck5: haxe.ds.IntMap<Dynamic>;
-                var exists4: Bool;
-                var var442: Bool;
-                var e4Level20: pr.Level;
-                var levelCd7: Cooldown;
-                var e4Level21: pr.Level;
-                var var562: Int;
-                var e4Level22: pr.Level;
-                var levelCd8: Cooldown;
-                var baseFps5: Float;
-                var var567: Float;
-                var fastCheck7: haxe.ds.IntMap<Dynamic>;
-                var exists5: Bool;
-                var var570: Bool;
-                var e4Level24: pr.Level;
-                var levelCd9: Cooldown;
-                var e4Level25: pr.Level;
-                var var625: Int;
-                var e4Level26: pr.Level;
-                var levelCd10: Cooldown;
-                var baseFps6: Float;
-                var var630: Float;
-                var fastCheck9: haxe.ds.IntMap<Dynamic>;
-                var exists6: Bool;
-                var var633: Bool;
-                var e4Level29: pr.Level;
-                var levelCd11: Cooldown;
-                var e4Level30: pr.Level;
-                var var699: Int;
-                var e4Level31: pr.Level;
-                var levelCd12: Cooldown;
-                var baseFps7: Float;
-                var var704: Float;
-                var fastCheck11: haxe.ds.IntMap<Dynamic>;
-                var exists7: Bool;
-                var var707: Bool;
-                var e4Level34: pr.Level;
-                var levelCd13: Cooldown;
-                var e4Level35: pr.Level;
-                var var779: Int;
-                var e4Level36: pr.Level;
-                var levelCd14: Cooldown;
-                var baseFps8: Float;
-                var var784: Float;
-                var fastCheck13: haxe.ds.IntMap<Dynamic>;
-                var exists8: Bool;
-                var var787: Bool;
-                var e4Level42: pr.Level;
-                var levelCd15: Cooldown;
-                var e4Level43: pr.Level;
-                var var932: Int;
-                var e4Level44: pr.Level;
-                var levelCd16: Cooldown;
-                var baseFps9: Float;
-                var var937: Float;
-                var fastCheck15: haxe.ds.IntMap<Dynamic>;
-                var exists9: Bool;
-                var var940: Bool;
-                switch (e4A) {
-                    case 88:
-                        e4Level = e4.level;
-                        levelCd = e4.level.cd;
-                        var26 = e4.cx;
-                        var28 = e4.cy;
-                        e4Level6 = e4.level;
-                        var43 = e4.level.map.wid;
-                        var28 *= var43;
-                        var26 += var28;
-                        var26 = var26 & 4194303;
-                        var296 = 754974720 | var26;
-                        e4Level7 = e4.level;
-                        levelCd2 = e4.level.cd;
-                        baseFps2 = levelCd2.baseFps;
-                        var300 = 0.09 * levelCd2.baseFps;
-                        fastCheck2 = levelCd.fastCheck;
-                        exists2 = levelCd.fastCheck.exists(var296);
-                        if (exists2) {
-                            var46 = true;
-                        } else {
-                            var var303: Float;
-                            var303 = Math.ffloor(var300 * 1000.0);
-                            var var305: Float;
-                            var305 = var303 / 1000.0;
-                            var var50: CdInst;
-                            var50 = levelCd._getCdObject(var296);
-                            if (var50 != null && var305 < var50.frames && false) {
+        {    var var287: Int = 0;
+            var areaAffects2: Array<tool.LevelAreaAffect> = cast this.areaAffects;
+            var var61: Int;
+            while (var287 < areaAffects2.length) {
+                var e4: tool.LevelAreaAffect = areaAffects2[var287];
+                var287++;
+                var tmod2: Float = this.tmod;
+                if (e4.frames > 0.0) {
+                    var var28: Int;
+                    var var43: Int;
+                    var var57: Int;
+                    switch (e4.a) {
+                        case 88:
+                            var levelCd: Cooldown = e4.level.cd;
+                            var var296: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
+                            var var300: Float = 0.09 * e4.level.cd.baseFps;
+                            var exists2: Bool = levelCd.fastCheck.exists(var296);
+                            var var46: Bool;
+                            if (exists2) {
+                                var46 = true;
                             } else {
-                                if (var305 <= 0.0) {
-                                    if (var50 != null) {
-                                        var cdList2: Array<CdInst>;
-                                        cdList2 = cast levelCd.cdList;
-                                        levelCd.cdList.remove(var50);
-                                        var50.frames = 0.0;
-                                        var50.cb = null;
-                                        var fastCheck3: haxe.ds.IntMap<Dynamic>;
-                                        fastCheck3 = levelCd.fastCheck;
-                                        var26 = var50.k;
-                                        fastCheck3.remove(var26);
-                                    }
-                                } else {
-                                    levelCd.fastCheck.set(var296, true);
-                                    if (var50 != null) {
-                                        var50.frames = var305;
+                                levelCd._setCd(var296, var300, false, null);
+                                var46 = false;
+                            }
+                            if (!var46) {
+                                var levelMap2: LevelMap = e4.level.map;
+                                var bit=5; var index=e4.cx+e4.cy*levelMap2.wid; var var59:Bool; if(index>=levelMap2.fastSpots.length){var59=false;}else{ var spot=levelMap2.fastSpots[index]; if(spot!=null){if(((bit>31?spot.high:spot.low)&(1<<bit))==0) var59=false;else var59=true;
                                     } else {
-                                        var26 = levelCd.cdList.push(new CdInst(var296, var305));
+                                        var59 = false;
                                     }
                                 }
-                                if (null != null) {
-                                    if (var305 <= 0.0) {
-                                        (null : () -> Dynamic)();
-                                    } else {
-                                        var var319: CdInst;
-                                        var319 = levelCd._getCdObject(var296);
-                                        if (var319 == null) {
-                                            var26 = var296;
-                                            var var54: hl.Ref<Int>;
-                                            var54 = new hl.Ref(var26);
-                                            var var55: hl.Bytes;
-                                            var55 = Native.n6267_itos(var26, var54);
-                                            var var320: String;
-                                            var320 = "cannot bind onComplete(" + (@:privateAccess String.__alloc__(var55, var26));
-                                            var var322: String;
-                                            var322 = var320 + "): cooldown ";
-                                            var26 = var296;
-                                            var var323: hl.Ref<Int>;
-                                            var323 = new hl.Ref(var26);
-                                            var var324: hl.Bytes;
-                                            var324 = Native.n6267_itos(var26, var323);
-                                            throw var322 + (@:privateAccess String.__alloc__(var324, var26)) + " isn't running";
-                                        }
-                                        var319.cb = null;
-                                    }
+                                var levelFx: Fx = e4.level.fx;
+                                levelFx.aoeFire((e4.cx+0.5)*24.0,((e4.cy+1)*24:Float)-(var59?16.799999999999997:0.0),e4.prevAffect==94);
+                                var exists3:Bool = e4.level.cd.fastCheck.exists(759169024 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303));
+                                if (!exists3) {
+                                    var levelCd4: Cooldown = e4.level.cd;
+                                    {var key:Int=759169024 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);var cd3=e4.level.cd;levelCd4._setCd(key,(0.2 + Math.random() * 0.2) * cd3.baseFps, false, null);}
+                                    var e4Level15: pr.Level = e4.level;
+                                    FlashLight.create(e4Level15, (e4.cx+0.5)*24.0, (e4.cy+0.5)*24.0 - Math.random()*20.0, e4.prevAffect==94?7809494:14823709, 70.0+Math.random()*30.0,1.5+Math.random()*0.5,0.6+Math.random()*0.4,null);
                                 }
                             }
-                            var46 = false;
-                        }
-                        if (!var46) {
-                            var e4Level8: pr.Level;
-                            e4Level8 = e4.level;
-                            var levelMap2: LevelMap;
-                            levelMap2 = e4.level.map;
-                            var26 = 5;
-                            var28 = e4.cx;
-                            var43 = e4.cy;
-                            var57 = levelMap2.wid;
-                            var43 *= var57;
-                            var28 += var43;
-                            var fastSpots2: Array<SpotFlags>;
-                            fastSpots2 = cast levelMap2.fastSpots;
-                            var57 = levelMap2.fastSpots.length;
-                            var var59: Bool;
-                            if (var28 >= var57) {
-                                var59 = false;
+                        case 90:
+                            var levelCd5: Cooldown = e4.level.cd;
+                            var var434: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
+                            var var439: Float = 0.09 * e4.level.cd.baseFps;
+                            var exists4: Bool = levelCd5.fastCheck.exists(var434);
+                            var var442: Bool;
+                            if (exists4) {
+                                var442 = true;
                             } else {
-                                var fastSpots3: Array<SpotFlags>;
-                                fastSpots3 = cast levelMap2.fastSpots;
-                                var57 = fastSpots3.length;
-                                var var60: SpotFlags;
-                                var60 = fastSpots3[var28];
-                                if (var60 != null) {
-                                    var57 = 31;
-                                    if (var57 < var26) {
-                                        var43 = var60.high;
-                                    } else {
-                                        var43 = var60.low;
-                                    }
-                                    var57 = 1;
-                                    var57 = var57 << var26;
-                                    var43 = var43 & var57;
-                                    var57 = 0;
-                                    var59 = var43 != var57;
-                                } else {
-                                    var59 = false;
-                                }
+                                levelCd5._setCd(var434, var439, false, null);
+                                var442 = false;
                             }
-                            var e4Level9: pr.Level;
-                            e4Level9 = e4.level;
-                            var levelFx: Fx;
-                            levelFx = e4.level.fx;
-                            var43 = e4.cx;
-                            var var336: Float;
-                            var336 = var43;
-                            var43 = e4.cy;
-                            var57 = 1;
-                            var43 += var57;
-                            var57 = 24;
-                            var43 *= var57;
-                            var var341: Float;
-                            var341 = var43;
-                            var var342: Float;
-                            var342 = (var59 ? 16.799999999999997 : 0.0);
-                            var e4PrevAffect: Null<Int>;
-                            e4PrevAffect = e4.prevAffect;
-                            var43 = 94;
-                            var var64: Null<Int>;
-                            var64 = var43;
-                            levelFx.aoeFire((var336 + 0.5) * 24.0, var341 - var342, e4PrevAffect == var64);
-                            var e4Level10: pr.Level;
-                            e4Level10 = e4.level;
-                            var cdFastCheck: haxe.ds.IntMap<Dynamic>;
-                            cdFastCheck = e4.level.cd.fastCheck;
-                            var43 = 759169024;
-                            var57 = e4.cx;
-                            var61 = e4.cy;
-                            var e4Level11: pr.Level;
-                            e4Level11 = e4.level;
-                            var levelMap: LevelMap;
-                            levelMap = e4.level.map;
-                            var wid2: Int;
-                            wid2 = levelMap.wid;
-                            var61 *= levelMap.wid;
-                            var57 += var61;
-                            var61 = 4194303;
-                            var57 = var57 & var61;
-                            var43 = var43 | var57;
-                            var exists3: Bool;
-                            exists3 = cdFastCheck.exists(var43);
-                            if (!exists3) {
-                                var e4Level12: pr.Level;
-                                e4Level12 = e4.level;
-                                var levelCd4: Cooldown;
-                                levelCd4 = e4.level.cd;
-                                var43 = 759169024;
-                                var57 = e4.cx;
-                                var61 = e4.cy;
-                                var e4Level13: pr.Level;
-                                e4Level13 = e4.level;
-                                var levelMap3: LevelMap;
-                                levelMap3 = e4.level.map;
-                                var wid3: Int;
-                                wid3 = levelMap3.wid;
-                                var61 *= levelMap3.wid;
-                                var57 += var61;
-                                var61 = 4194303;
-                                var57 = var57 & var61;
-                                var43 = var43 | var57;
-                                var e4Level14: pr.Level;
-                                e4Level14 = e4.level;
-                                var levelCd3: Cooldown;
-                                levelCd3 = e4.level.cd;
-                                var random2: Float;
-                                random2 = Math.random();
-                                var var360: Float;
-                                var360 = 0.2 + random2 * 0.2;
-                                var baseFps3: Float;
-                                baseFps3 = levelCd3.baseFps;
-                                var var366: Float;
-                                var366 = Math.ffloor(var360 * levelCd3.baseFps * 1000.0);
-                                var var368: Float;
-                                var368 = var366 / 1000.0;
-                                var var370: CdInst;
-                                var370 = levelCd4._getCdObject(var43);
-                                if (var370 != null && var368 < var370.frames && false) {
-                                } else {
-                                    if (var368 <= 0.0) {
-                                        if (var370 != null) {
-                                            var cdList3: Array<CdInst>;
-                                            cdList3 = cast levelCd4.cdList;
-                                            levelCd4.cdList.remove(var370);
-                                            var370.frames = 0.0;
-                                            var370.cb = null;
-                                            var fastCheck4: haxe.ds.IntMap<Dynamic>;
-                                            fastCheck4 = levelCd4.fastCheck;
-                                            var57 = var370.k;
-                                            fastCheck4.remove(var57);
-                                        }
-                                    } else {
-                                        levelCd4.fastCheck.set(var43, true);
-                                        if (var370 != null) {
-                                            var370.frames = var368;
-                                        } else {
-                                            var cdList4: Array<CdInst>;
-                                            cdList4 = cast levelCd4.cdList;
-                                            var cdInst: CdInst;
-                                            cdInst = new CdInst(var43, var368);
-                                            var57 = cdList4.push(cdInst);
-                                        }
-                                    }
-                                    if (null != null) {
-                                        if (var368 <= 0.0) {
-                                            (null : () -> Dynamic)();
-                                        } else {
-                                            var var386: CdInst;
-                                            var386 = levelCd4._getCdObject(var43);
-                                            if (var386 == null) {
-                                                var57 = var43;
-                                                var var388: hl.Ref<Int>;
-                                                var388 = new hl.Ref(var57);
-                                                var var389: hl.Bytes;
-                                                var389 = Native.n6267_itos(var57, var388);
-                                                var var391: String;
-                                                var391 = "cannot bind onComplete(" + (@:privateAccess String.__alloc__(var389, var57));
-                                                var var393: String;
-                                                var393 = var391 + "): cooldown ";
-                                                var57 = var43;
-                                                var var394: hl.Ref<Int>;
-                                                var394 = new hl.Ref(var57);
-                                                var var395: hl.Bytes;
-                                                var395 = Native.n6267_itos(var57, var394);
-                                                throw var393 + (@:privateAccess String.__alloc__(var395, var57)) + " isn't running";
-                                            }
-                                            var386.cb = null;
-                                        }
-                                    }
-                                }
-                                var e4Level15: pr.Level;
-                                e4Level15 = e4.level;
-                                var43 = e4.cx;
-                                var var401: Float;
-                                var401 = var43;
-                                var43 = e4.cy;
-                                var var406: Float;
-                                var406 = var43;
-                                var var410: Float;
-                                var410 = (var406 + 0.5) * 24.0;
-                                var random3: Float;
-                                random3 = Math.random();
-                                var var413: Float;
-                                var413 = var410 - random3 * 20.0;
-                                var e4PrevAffect2: Null<Int>;
-                                e4PrevAffect2 = e4.prevAffect;
-                                var43 = 94;
-                                var var415: Null<Int>;
-                                var415 = var43;
-                                var43 = (e4PrevAffect2 == var415 ? 7809494 : 14823709);
-                                var random4: Float;
-                                random4 = Math.random();
-                                var random5: Float;
-                                random5 = Math.random();
-                                var var71: Null<Float>;
-                                var71 = 1.5 + random5 * 0.5;
-                                var random6: Float;
-                                random6 = Math.random();
-                                FlashLight.create(e4Level15, (var401 + 0.5) * 24.0, var413, var43, 70.0 + random4 * 30.0, var71, 0.6 + random6 * 0.4, null);
+                            if (!var442) {
+                                var var482: Float = e4.frames / 60.0;
+                                var var39:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx-1; var ay=e4.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var var75:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx+1; var ay=e4.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var var79:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx; var ay=e4.cy-1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var var84:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx; var ay=e4.cy+1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};
+                                var levelFx2: Fx = e4.level.fx;
+                                levelFx2.aoePoisonOptimized((e4.cx + 0.5) * 24.0, (e4.cy + 0.5) * 24.0, (var482 < 0.3 ? 0.3 : (var482 > 1.0 ? 1.0 : var482)), (var39 != null && var39.a == 90 ? 1 : 0) + (var75 != null && var75.a == 90 ? 1 : 0) + (var79 != null && var79.a == 90 ? 1 : 0) + (var84 != null && var84.a == 90 ? 1 : 0));
                             }
-                        }
-                    case 90:
-                        e4Level16 = e4.level;
-                        levelCd5 = e4.level.cd;
-                        var26 = e4.cx;
-                        var28 = e4.cy;
-                        e4Level17 = e4.level;
-                        var43 = e4.level.map.wid;
-                        var28 *= var43;
-                        var26 += var28;
-                        var26 = var26 & 4194303;
-                        var434 = 754974720 | var26;
-                        e4Level18 = e4.level;
-                        levelCd6 = e4.level.cd;
-                        baseFps4 = levelCd6.baseFps;
-                        var439 = 0.09 * levelCd6.baseFps;
-                        fastCheck5 = levelCd5.fastCheck;
-                        exists4 = levelCd5.fastCheck.exists(var434);
-                        if (exists4) {
-                            var442 = true;
-                        } else {
-                            var var446: Float;
-                            var446 = Math.ffloor(var439 * 1000.0);
-                            var var448: Float;
-                            var448 = var446 / 1000.0;
-                            var var450: CdInst;
-                            var450 = levelCd5._getCdObject(var434);
-                            if (var450 != null && var448 < var450.frames && false) {
+                        case 92:
+                            var levelCd7: Cooldown = e4.level.cd;
+                            var var562: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
+                            var var567: Float = 0.09 * e4.level.cd.baseFps;
+                            var exists5: Bool = levelCd7.fastCheck.exists(var562);
+                            var var570: Bool;
+                            if (exists5) {
+                                var570 = true;
                             } else {
-                                if (var448 <= 0.0) {
-                                    if (var450 != null) {
-                                        var cdList5: Array<CdInst>;
-                                        cdList5 = cast levelCd5.cdList;
-                                        levelCd5.cdList.remove(var450);
-                                        var450.frames = 0.0;
-                                        var450.cb = null;
-                                        var fastCheck6: haxe.ds.IntMap<Dynamic>;
-                                        fastCheck6 = levelCd5.fastCheck;
-                                        var26 = var450.k;
-                                        fastCheck6.remove(var26);
-                                    }
-                                } else {
-                                    levelCd5.fastCheck.set(var434, true);
-                                    if (var450 != null) {
-                                        var450.frames = var448;
-                                    } else {
-                                        var26 = levelCd5.cdList.push(new CdInst(var434, var448));
-                                    }
-                                }
-                                if (null != null) {
-                                    if (var448 <= 0.0) {
-                                        (null : () -> Dynamic)();
-                                    } else {
-                                        var var466: CdInst;
-                                        var466 = levelCd5._getCdObject(var434);
-                                        if (var466 == null) {
-                                            var26 = var434;
-                                            var var468: hl.Ref<Int>;
-                                            var468 = new hl.Ref(var26);
-                                            var var469: hl.Bytes;
-                                            var469 = Native.n6267_itos(var26, var468);
-                                            var var471: String;
-                                            var471 = "cannot bind onComplete(" + (@:privateAccess String.__alloc__(var469, var26));
-                                            var var473: String;
-                                            var473 = var471 + "): cooldown ";
-                                            var26 = var434;
-                                            var var474: hl.Ref<Int>;
-                                            var474 = new hl.Ref(var26);
-                                            var var475: hl.Bytes;
-                                            var475 = Native.n6267_itos(var26, var474);
-                                            throw var473 + (@:privateAccess String.__alloc__(var475, var26)) + " isn't running";
-                                        }
-                                        var466.cb = null;
-                                    }
-                                }
+                                levelCd7._setCd(var562, var567, false, null);
+                                var570 = false;
                             }
-                            var442 = false;
-                        }
-                        if (!var442) {
-                            var e4Frames: Float;
-                            e4Frames = e4.frames;
-                            var var482: Float;
-                            var482 = e4.frames / 60.0;
-                            var e4Level19: pr.Level;
-                            e4Level19 = e4.level;
-                            var26 = e4.cx;
-                            var26 -= 1;
-                            var28 = e4.cy;
-                            var map5: LevelMap;
-                            map5 = e4Level19.map;
-                            var57 = 0;
-                            var var39: tool.LevelAreaAffect;
-                            if (var26 >= var57 && var26 < map5.wid && var28 >= 0 && var28 < map5.hei) {
-                                var fastAoeAccess2: Array<tool.LevelAreaAffect>;
-                                fastAoeAccess2 = cast e4Level19.fastAoeAccess;
-                                var map6: LevelMap;
-                                map6 = e4Level19.map;
-                                var61 = e4Level19.map.wid;
-                                var57 = var28 * var61;
-                                var43 = var26 + var57;
-                                var39 = fastAoeAccess2[var43];
+                            if (!var570) {
+                                var levelFx3: Fx = e4.level.fx;
+                                levelFx3.aoeIce((e4.cx+0.5)*24.0,(e4.cy+0.5)*24.0);
+                            }
+                        case 93:
+                            var levelCd9: Cooldown = e4.level.cd;
+                            var var625: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
+                            var var630: Float = 0.09 * e4.level.cd.baseFps;
+                            var exists6: Bool = levelCd9.fastCheck.exists(var625);
+                            var var633: Bool;
+                            if (exists6) {
+                                var633 = true;
                             } else {
-                                var39 = null;
+                                levelCd9._setCd(var625, var630, false, null);
+                                var633 = false;
                             }
-                            var e4Level2: pr.Level;
-                            e4Level2 = e4.level;
-                            var43 = e4.cx;
-                            var57 = 1;
-                            var43 += var57;
-                            var57 = e4.cy;
-                            var var75: tool.LevelAreaAffect;
-                            if (var43 >= 0 && var43 < e4Level2.map.wid && var57 >= 0 && var57 < e4Level2.map.hei) {
-                                var fastAoeAccess3: Array<tool.LevelAreaAffect>;
-                                fastAoeAccess3 = cast e4Level2.fastAoeAccess;
-                                var map2: LevelMap;
-                                map2 = e4Level2.map;
-                                var var495: Int;
-                                var495 = var57 * e4Level2.map.wid;
-                                var61 = var43 + var495;
-                                var75 = fastAoeAccess3[var61];
-                            } else {
-                                var75 = null;
-                            }
-                            var e4Level3: pr.Level;
-                            e4Level3 = e4.level;
-                            var61 = e4.cx;
-                            var e4Cy: Int;
-                            e4Cy = e4.cy;
-                            var var501: Int;
-                            var501 = e4.cy - 1;
-                            var var79: tool.LevelAreaAffect;
-                            if (var61 >= 0 && var61 < e4Level3.map.wid && var501 >= 0 && var501 < e4Level3.map.hei) {
-                                var fastAoeAccess4: Array<tool.LevelAreaAffect>;
-                                fastAoeAccess4 = cast e4Level3.fastAoeAccess;
-                                var map3: LevelMap;
-                                map3 = e4Level3.map;
-                                var var508: Int;
-                                var508 = var61 + var501 * e4Level3.map.wid;
-                                var79 = fastAoeAccess4[var508];
-                            } else {
-                                var79 = null;
-                            }
-                            var e4Level4: pr.Level;
-                            e4Level4 = e4.level;
-                            var e4Cx: Int;
-                            e4Cx = e4.cx;
-                            var e4Cy2: Int;
-                            e4Cy2 = e4.cy;
-                            var var515: Int;
-                            var515 = e4.cy + 1;
-                            var var84: tool.LevelAreaAffect;
-                            if (e4Cx >= 0 && e4Cx < e4Level4.map.wid && var515 >= 0 && var515 < e4Level4.map.hei) {
-                                var map4: LevelMap;
-                                map4 = e4Level4.map;
-                                var84 = e4Level4.fastAoeAccess[e4Cx + var515 * e4Level4.map.wid];
-                            } else {
-                                var84 = null;
-                            }
-                            var e4Level5: pr.Level;
-                            e4Level5 = e4.level;
-                            var levelFx2: Fx;
-                            levelFx2 = e4.level.fx;
-                            var e4Cx2: Int;
-                            e4Cx2 = e4.cx;
-                            var e4Cx3: Float;
-                            e4Cx3 = e4.cx;
-                            var e4Cy3: Int;
-                            e4Cy3 = e4.cy;
-                            levelFx2.aoePoisonOptimized((e4Cx3 + 0.5) * 24.0, (e4.cy + 0.5) * 24.0, (var482 < 0.3 ? 0.3 : (var482 > 1.0 ? 1.0 : var482)), (var39 != null && var39.a == 90 ? 1 : 0) + (var75 != null && var75.a == 90 ? 1 : 0) + (var79 != null && var79.a == 90 ? 1 : 0) + (var84 != null && var84.a == 90 ? 1 : 0));
-                        }
-                    case 92:
-                        e4Level20 = e4.level;
-                        levelCd7 = e4.level.cd;
-                        var26 = e4.cx;
-                        var28 = e4.cy;
-                        e4Level21 = e4.level;
-                        var43 = e4.level.map.wid;
-                        var28 *= var43;
-                        var26 += var28;
-                        var26 = var26 & 4194303;
-                        var562 = 754974720 | var26;
-                        e4Level22 = e4.level;
-                        levelCd8 = e4.level.cd;
-                        baseFps5 = levelCd8.baseFps;
-                        var567 = 0.09 * levelCd8.baseFps;
-                        fastCheck7 = levelCd7.fastCheck;
-                        exists5 = levelCd7.fastCheck.exists(var562);
-                        if (exists5) {
-                            var570 = true;
-                        } else {
-                            var var574: Float;
-                            var574 = Math.ffloor(var567 * 1000.0);
-                            var var576: Float;
-                            var576 = var574 / 1000.0;
-                            var var578: CdInst;
-                            var578 = levelCd7._getCdObject(var562);
-                            if (var578 != null && var576 < var578.frames && false) {
-                            } else {
-                                if (var576 <= 0.0) {
-                                    if (var578 != null) {
-                                        var cdList6: Array<CdInst>;
-                                        cdList6 = cast levelCd7.cdList;
-                                        levelCd7.cdList.remove(var578);
-                                        var578.frames = 0.0;
-                                        var578.cb = null;
-                                        var fastCheck8: haxe.ds.IntMap<Dynamic>;
-                                        fastCheck8 = levelCd7.fastCheck;
-                                        var26 = var578.k;
-                                        fastCheck8.remove(var26);
-                                    }
-                                } else {
-                                    levelCd7.fastCheck.set(var562, true);
-                                    if (var578 != null) {
-                                        var578.frames = var576;
-                                    } else {
-                                        var26 = levelCd7.cdList.push(new CdInst(var562, var576));
-                                    }
-                                }
-                                if (null != null) {
-                                    if (var576 <= 0.0) {
-                                        (null : () -> Dynamic)();
-                                    } else {
-                                        var var594: CdInst;
-                                        var594 = levelCd7._getCdObject(var562);
-                                        if (var594 == null) {
-                                            var26 = var562;
-                                            var var596: hl.Ref<Int>;
-                                            var596 = new hl.Ref(var26);
-                                            var var597: hl.Bytes;
-                                            var597 = Native.n6267_itos(var26, var596);
-                                            var var599: String;
-                                            var599 = "cannot bind onComplete(" + (@:privateAccess String.__alloc__(var597, var26));
-                                            var var601: String;
-                                            var601 = var599 + "): cooldown ";
-                                            var26 = var562;
-                                            var var602: hl.Ref<Int>;
-                                            var602 = new hl.Ref(var26);
-                                            var var603: hl.Bytes;
-                                            var603 = Native.n6267_itos(var26, var602);
-                                            throw var601 + (@:privateAccess String.__alloc__(var603, var26)) + " isn't running";
-                                        }
-                                        var594.cb = null;
-                                    }
+                            if (!var633) {
+                                var levelFx4: Fx = e4.level.fx;
+                                levelFx4.aoeElectricity((e4.cx+0.5)*24.0,(e4.cy+0.5)*24.0);
+                                if(e4.prevAffect==137) {
+                                    var levelFx5: Fx = e4.level.fx;
+                                    levelFx5.aoeOil((e4.cx+0.5)*24.0,(e4.cy+1)*24,52977,24045);
                                 }
                             }
-                            var570 = false;
-                        }
-                        if (!var570) {
-                            var e4Level23: pr.Level;
-                            e4Level23 = e4.level;
-                            var levelFx3: Fx;
-                            levelFx3 = e4.level.fx;
-                            var26 = e4.cx;
-                            var var610: Float;
-                            var610 = var26;
-                            var26 = e4.cy;
-                            var var615: Float;
-                            var615 = var26;
-                            levelFx3.aoeIce((var610 + 0.5) * 24.0, (var615 + 0.5) * 24.0);
-                        }
-                    case 93:
-                        e4Level24 = e4.level;
-                        levelCd9 = e4.level.cd;
-                        var26 = e4.cx;
-                        var28 = e4.cy;
-                        e4Level25 = e4.level;
-                        var43 = e4.level.map.wid;
-                        var28 *= var43;
-                        var26 += var28;
-                        var26 = var26 & 4194303;
-                        var625 = 754974720 | var26;
-                        e4Level26 = e4.level;
-                        levelCd10 = e4.level.cd;
-                        baseFps6 = levelCd10.baseFps;
-                        var630 = 0.09 * levelCd10.baseFps;
-                        fastCheck9 = levelCd9.fastCheck;
-                        exists6 = levelCd9.fastCheck.exists(var625);
-                        if (exists6) {
-                            var633 = true;
-                        } else {
-                            var var637: Float;
-                            var637 = Math.ffloor(var630 * 1000.0);
-                            var var639: Float;
-                            var639 = var637 / 1000.0;
-                            var var641: CdInst;
-                            var641 = levelCd9._getCdObject(var625);
-                            if (var641 != null && var639 < var641.frames && false) {
+                        case 94:
+                            var levelCd11: Cooldown = e4.level.cd;
+                            var var699: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
+                            var var704: Float = 0.09 * e4.level.cd.baseFps;
+                            var exists7: Bool = levelCd11.fastCheck.exists(var699);
+                            var var707: Bool;
+                            if (exists7) {
+                                var707 = true;
                             } else {
-                                if (var639 <= 0.0) {
-                                    if (var641 != null) {
-                                        var cdList7: Array<CdInst>;
-                                        cdList7 = cast levelCd9.cdList;
-                                        levelCd9.cdList.remove(var641);
-                                        var641.frames = 0.0;
-                                        var641.cb = null;
-                                        var fastCheck10: haxe.ds.IntMap<Dynamic>;
-                                        fastCheck10 = levelCd9.fastCheck;
-                                        var26 = var641.k;
-                                        fastCheck10.remove(var26);
-                                    }
-                                } else {
-                                    levelCd9.fastCheck.set(var625, true);
-                                    if (var641 != null) {
-                                        var641.frames = var639;
-                                    } else {
-                                        var26 = levelCd9.cdList.push(new CdInst(var625, var639));
-                                    }
-                                }
-                                if (null != null) {
-                                    if (var639 <= 0.0) {
-                                        (null : () -> Dynamic)();
-                                    } else {
-                                        var var657: CdInst;
-                                        var657 = levelCd9._getCdObject(var625);
-                                        if (var657 == null) {
-                                            var26 = var625;
-                                            var var659: hl.Ref<Int>;
-                                            var659 = new hl.Ref(var26);
-                                            var var660: hl.Bytes;
-                                            var660 = Native.n6267_itos(var26, var659);
-                                            var var662: String;
-                                            var662 = "cannot bind onComplete(" + (@:privateAccess String.__alloc__(var660, var26));
-                                            var var664: String;
-                                            var664 = var662 + "): cooldown ";
-                                            var26 = var625;
-                                            var var665: hl.Ref<Int>;
-                                            var665 = new hl.Ref(var26);
-                                            var var666: hl.Bytes;
-                                            var666 = Native.n6267_itos(var26, var665);
-                                            throw var664 + (@:privateAccess String.__alloc__(var666, var26)) + " isn't running";
-                                        }
-                                        var657.cb = null;
-                                    }
-                                }
+                                levelCd11._setCd(var699, var704, false, null);
+                                var707 = false;
                             }
-                            var633 = false;
-                        }
-                        if (!var633) {
-                            var e4Level27: pr.Level;
-                            e4Level27 = e4.level;
-                            var levelFx4: Fx;
-                            levelFx4 = e4.level.fx;
-                            var26 = e4.cx;
-                            var var673: Float;
-                            var673 = var26;
-                            var26 = e4.cy;
-                            var var678: Float;
-                            var678 = var26;
-                            levelFx4.aoeElectricity((var673 + 0.5) * 24.0, (var678 + 0.5) * 24.0);
-                            var e4PrevAffect3: Null<Int>;
-                            e4PrevAffect3 = e4.prevAffect;
-                            var26 = 137;
-                            var var684: Null<Int>;
-                            var684 = var26;
-                            if (e4PrevAffect3 == var684) {
-                                var e4Level28: pr.Level;
-                                e4Level28 = e4.level;
-                                var levelFx5: Fx;
-                                levelFx5 = e4.level.fx;
-                                var26 = e4.cx;
-                                var var687: Float;
-                                var687 = var26;
-                                var26 = e4.cy;
-                                var26 += 1;
-                                var26 *= 24;
-                                var var692: Float;
-                                var692 = var26;
-                                var26 = 52977;
-                                levelFx5.aoeOil((var687 + 0.5) * 24.0, var692, var26, 24045);
+                            if (!var707) {
+                                var levelMap4:LevelMap=e4.level.map;var bit2=5;var index2=e4.cx+e4.cy*levelMap4.wid;var var750:Bool;if(index2>=levelMap4.fastSpots.length){var750=false;}else{var spot2=levelMap4.fastSpots[index2];if(spot2!=null){if(((bit2>31?spot2.high:spot2.low)&(1<<bit2))==0) var750=false;else var750=true;}else var750=false;}
+                                var levelFx6: Fx = e4.level.fx;
+                                levelFx6.aoeOil((e4.cx+0.5)*24.0,((e4.cy+1)*24:Float)-(var750?19.200000000000003:0.0));
                             }
-                        }
-                    case 94:
-                        e4Level29 = e4.level;
-                        levelCd11 = e4.level.cd;
-                        var43 = e4.cx;
-                        var57 = e4.cy;
-                        e4Level30 = e4.level;
-                        var61 = e4.level.map.wid;
-                        var57 *= var61;
-                        var43 += var57;
-                        var57 = 4194303;
-                        var43 = var43 & var57;
-                        var699 = 754974720 | var43;
-                        e4Level31 = e4.level;
-                        levelCd12 = e4.level.cd;
-                        baseFps7 = levelCd12.baseFps;
-                        var704 = 0.09 * levelCd12.baseFps;
-                        fastCheck11 = levelCd11.fastCheck;
-                        exists7 = levelCd11.fastCheck.exists(var699);
-                        if (exists7) {
-                            var707 = true;
-                        } else {
-                            var var711: Float;
-                            var711 = Math.ffloor(var704 * 1000.0);
-                            var var713: Float;
-                            var713 = var711 / 1000.0;
-                            var var715: CdInst;
-                            var715 = levelCd11._getCdObject(var699);
-                            if (var715 != null && var713 < var715.frames && false) {
+                        case 119:
+                            var levelCd13: Cooldown = e4.level.cd;
+                            var var779: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
+                            var var784: Float = 0.4 * e4.level.cd.baseFps;
+                            var exists8: Bool = levelCd13.fastCheck.exists(var779);
+                            var var787: Bool;
+                            if (exists8) {
+                                var787 = true;
                             } else {
-                                if (var713 <= 0.0) {
-                                    if (var715 != null) {
-                                        var cdList8: Array<CdInst>;
-                                        cdList8 = cast levelCd11.cdList;
-                                        levelCd11.cdList.remove(var715);
-                                        var715.frames = 0.0;
-                                        var715.cb = null;
-                                        var fastCheck12: haxe.ds.IntMap<Dynamic>;
-                                        fastCheck12 = levelCd11.fastCheck;
-                                        var43 = var715.k;
-                                        fastCheck12.remove(var43);
-                                    }
-                                } else {
-                                    levelCd11.fastCheck.set(var699, true);
-                                    if (var715 != null) {
-                                        var715.frames = var713;
-                                    } else {
-                                        var43 = levelCd11.cdList.push(new CdInst(var699, var713));
-                                    }
-                                }
-                                if (null != null) {
-                                    if (var713 <= 0.0) {
-                                        (null : () -> Dynamic)();
-                                    } else {
-                                        var var731: CdInst;
-                                        var731 = levelCd11._getCdObject(var699);
-                                        if (var731 == null) {
-                                            var43 = var699;
-                                            var var733: hl.Ref<Int>;
-                                            var733 = new hl.Ref(var43);
-                                            var var734: hl.Bytes;
-                                            var734 = Native.n6267_itos(var43, var733);
-                                            var var736: String;
-                                            var736 = "cannot bind onComplete(" + (@:privateAccess String.__alloc__(var734, var43));
-                                            var var738: String;
-                                            var738 = var736 + "): cooldown ";
-                                            var43 = var699;
-                                            var var739: hl.Ref<Int>;
-                                            var739 = new hl.Ref(var43);
-                                            var var740: hl.Bytes;
-                                            var740 = Native.n6267_itos(var43, var739);
-                                            throw var738 + (@:privateAccess String.__alloc__(var740, var43)) + " isn't running";
-                                        }
-                                        var731.cb = null;
-                                    }
-                                }
+                                levelCd13._setCd(var779, var784, false, null);
+                                var787 = false;
                             }
-                            var707 = false;
-                        }
-                        if (!var707) {
-                            var e4Level32: pr.Level;
-                            e4Level32 = e4.level;
-                            var levelMap4: LevelMap;
-                            levelMap4 = e4.level.map;
-                            var43 = 5;
-                            var57 = e4.cx;
-                            var61 = e4.cy;
-                            var wid4: Int;
-                            wid4 = levelMap4.wid;
-                            var61 *= levelMap4.wid;
-                            var57 += var61;
-                            var var750: Bool;
-                            if (var57 >= levelMap4.fastSpots.length) {
-                                var750 = false;
+                            if (!var787) {
+                                var var827: Float = e4.frames / 60.0;
+                                var var839:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx-1; var ay=e4.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var var856:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx+1; var ay=e4.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var var875:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx; var ay=e4.cy-1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var var892:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx; var ay=e4.cy+1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};
+                                var levelFx7: Fx = e4.level.fx;
+                                levelFx7.aoeBleedOptimized((e4.cx + 0.5) * 24.0, (e4.cy + 0.5) * 24.0, (var827 < 0.4 ? 0.4 : (var827 > 1.2 ? 1.2 : var827)), (var839 != null && var839.a == 90 ? 1 : 0) + (var856 != null && var856.a == 90 ? 1 : 0) + (var875 != null && var875.a == 90 ? 1 : 0) + (var892 != null && var892.a == 90 ? 1 : 0));
+                            }
+                        case 137:
+                            var levelCd15: Cooldown = e4.level.cd;
+                            var var932: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
+                            var var937: Float = 0.09 * e4.level.cd.baseFps;
+                            var exists9: Bool = levelCd15.fastCheck.exists(var932);
+                            var var940: Bool;
+                            if (exists9) {
+                                var940 = true;
                             } else {
-                                var fastSpots4: Array<SpotFlags>;
-                                fastSpots4 = cast levelMap4.fastSpots;
-                                var var753: SpotFlags;
-                                var753 = levelMap4.fastSpots[var57];
-                                if (var753 != null) {
-                                    if (var43 > 31) {
-                                        var61 = var753.high;
-                                    } else {
-                                        var61 = var753.low;
-                                    }
-                                    var var758: Int;
-                                    var758 = 1 << var43;
-                                    var61 = var61 & var758;
-                                    var750 = var61 != 0;
-                                } else {
-                                    var750 = false;
-                                }
+                                levelCd15._setCd(var932, var937, false, null);
+                                var940 = false;
                             }
-                            var e4Level33: pr.Level;
-                            e4Level33 = e4.level;
-                            var levelFx6: Fx;
-                            levelFx6 = e4.level.fx;
-                            var61 = e4.cx;
-                            var var762: Float;
-                            var762 = var61;
-                            var61 = e4.cy;
-                            var61 += 1;
-                            var61 *= 24;
-                            var var769: Float;
-                            var769 = var61;
-                            levelFx6.aoeOil((var762 + 0.5) * 24.0, var769 - (var750 ? 19.200000000000003 : 0.0));
-                        }
-                    case 119:
-                        e4Level34 = e4.level;
-                        levelCd13 = e4.level.cd;
-                        var43 = e4.cx;
-                        var57 = e4.cy;
-                        e4Level35 = e4.level;
-                        var61 = e4.level.map.wid;
-                        var57 *= var61;
-                        var43 += var57;
-                        var57 = 4194303;
-                        var43 = var43 & var57;
-                        var779 = 754974720 | var43;
-                        e4Level36 = e4.level;
-                        levelCd14 = e4.level.cd;
-                        baseFps8 = levelCd14.baseFps;
-                        var784 = 0.4 * levelCd14.baseFps;
-                        fastCheck13 = levelCd13.fastCheck;
-                        exists8 = levelCd13.fastCheck.exists(var779);
-                        if (exists8) {
-                            var787 = true;
-                        } else {
-                            var var791: Float;
-                            var791 = Math.ffloor(var784 * 1000.0);
-                            var var793: Float;
-                            var793 = var791 / 1000.0;
-                            var var795: CdInst;
-                            var795 = levelCd13._getCdObject(var779);
-                            if (var795 != null && var793 < var795.frames && false) {
-                            } else {
-                                if (var793 <= 0.0) {
-                                    if (var795 != null) {
-                                        var cdList9: Array<CdInst>;
-                                        cdList9 = cast levelCd13.cdList;
-                                        levelCd13.cdList.remove(var795);
-                                        var795.frames = 0.0;
-                                        var795.cb = null;
-                                        var fastCheck14: haxe.ds.IntMap<Dynamic>;
-                                        fastCheck14 = levelCd13.fastCheck;
-                                        var43 = var795.k;
-                                        fastCheck14.remove(var43);
-                                    }
-                                } else {
-                                    levelCd13.fastCheck.set(var779, true);
-                                    if (var795 != null) {
-                                        var795.frames = var793;
-                                    } else {
-                                        var43 = levelCd13.cdList.push(new CdInst(var779, var793));
-                                    }
-                                }
-                                if (null != null) {
-                                    if (var793 <= 0.0) {
-                                        (null : () -> Dynamic)();
-                                    } else {
-                                        var var811: CdInst;
-                                        var811 = levelCd13._getCdObject(var779);
-                                        if (var811 == null) {
-                                            var43 = var779;
-                                            var var813: hl.Ref<Int>;
-                                            var813 = new hl.Ref(var43);
-                                            var var814: hl.Bytes;
-                                            var814 = Native.n6267_itos(var43, var813);
-                                            var var816: String;
-                                            var816 = "cannot bind onComplete(" + (@:privateAccess String.__alloc__(var814, var43));
-                                            var var818: String;
-                                            var818 = var816 + "): cooldown ";
-                                            var43 = var779;
-                                            var var819: hl.Ref<Int>;
-                                            var819 = new hl.Ref(var43);
-                                            var var820: hl.Bytes;
-                                            var820 = Native.n6267_itos(var43, var819);
-                                            throw var818 + (@:privateAccess String.__alloc__(var820, var43)) + " isn't running";
-                                        }
-                                        var811.cb = null;
-                                    }
-                                }
+                            if (!var940) {
+                                var levelFx8: Fx = e4.level.fx;
+                                levelFx8.aoeOil((e4.cx+0.5)*24.0,(e4.cy+1)*24,52977,24045);
                             }
-                            var787 = false;
-                        }
-                        if (!var787) {
-                            var e4Frames2: Float;
-                            e4Frames2 = e4.frames;
-                            var var827: Float;
-                            var827 = e4.frames / 60.0;
-                            var e4Level37: pr.Level;
-                            e4Level37 = e4.level;
-                            var43 = e4.cx;
-                            var57 = 1;
-                            var43 -= var57;
-                            var57 = e4.cy;
-                            var var839: tool.LevelAreaAffect;
-                            if (var43 >= 0 && var43 < e4Level37.map.wid && var57 >= 0 && var57 < e4Level37.map.hei) {
-                                var fastAoeAccess5: Array<tool.LevelAreaAffect>;
-                                fastAoeAccess5 = cast e4Level37.fastAoeAccess;
-                                var map7: LevelMap;
-                                map7 = e4Level37.map;
-                                var var837: Int;
-                                var837 = var57 * e4Level37.map.wid;
-                                var61 = var43 + var837;
-                                var839 = fastAoeAccess5[var61];
-                            } else {
-                                var839 = null;
-                            }
-                            var e4Level38: pr.Level;
-                            e4Level38 = e4.level;
-                            var61 = e4.cx;
-                            var61 += 1;
-                            var e4Cy4: Int;
-                            e4Cy4 = e4.cy;
-                            var var856: tool.LevelAreaAffect;
-                            if (var61 >= 0 && var61 < e4Level38.map.wid && e4Cy4 >= 0 && e4Cy4 < e4Level38.map.hei) {
-                                var fastAoeAccess6: Array<tool.LevelAreaAffect>;
-                                fastAoeAccess6 = cast e4Level38.fastAoeAccess;
-                                var map8: LevelMap;
-                                map8 = e4Level38.map;
-                                var var854: Int;
-                                var854 = var61 + e4Cy4 * e4Level38.map.wid;
-                                var856 = fastAoeAccess6[var854];
-                            } else {
-                                var856 = null;
-                            }
-                            var e4Level39: pr.Level;
-                            e4Level39 = e4.level;
-                            var e4Cx4: Int;
-                            e4Cx4 = e4.cx;
-                            var e4Cy5: Int;
-                            e4Cy5 = e4.cy;
-                            var var863: Int;
-                            var863 = e4.cy - 1;
-                            var var875: tool.LevelAreaAffect;
-                            if (e4Cx4 >= 0 && e4Cx4 < e4Level39.map.wid && var863 >= 0 && var863 < e4Level39.map.hei) {
-                                var map9: LevelMap;
-                                map9 = e4Level39.map;
-                                var875 = e4Level39.fastAoeAccess[e4Cx4 + var863 * e4Level39.map.wid];
-                            } else {
-                                var875 = null;
-                            }
-                            var e4Level40: pr.Level;
-                            e4Level40 = e4.level;
-                            var e4Cx5: Int;
-                            e4Cx5 = e4.cx;
-                            var e4Cy6: Int;
-                            e4Cy6 = e4.cy;
-                            var var882: Int;
-                            var882 = e4.cy + 1;
-                            var var892: tool.LevelAreaAffect;
-                            if (e4Cx5 >= 0 && e4Cx5 < e4Level40.map.wid && var882 >= 0 && var882 < e4Level40.map.hei) {
-                                var map10: LevelMap;
-                                map10 = e4Level40.map;
-                                var892 = e4Level40.fastAoeAccess[e4Cx5 + var882 * e4Level40.map.wid];
-                            } else {
-                                var892 = null;
-                            }
-                            var e4Level41: pr.Level;
-                            e4Level41 = e4.level;
-                            var levelFx7: Fx;
-                            levelFx7 = e4.level.fx;
-                            var e4Cx6: Int;
-                            e4Cx6 = e4.cx;
-                            var e4Cx7: Float;
-                            e4Cx7 = e4.cx;
-                            var e4Cy7: Int;
-                            e4Cy7 = e4.cy;
-                            levelFx7.aoeBleedOptimized((e4Cx7 + 0.5) * 24.0, (e4.cy + 0.5) * 24.0, (var827 < 0.4 ? 0.4 : (var827 > 1.2 ? 1.2 : var827)), (var839 != null && var839.a == 90 ? 1 : 0) + (var856 != null && var856.a == 90 ? 1 : 0) + (var875 != null && var875.a == 90 ? 1 : 0) + (var892 != null && var892.a == 90 ? 1 : 0));
-                        }
-                    case 137:
-                        e4Level42 = e4.level;
-                        levelCd15 = e4.level.cd;
-                        var43 = e4.cx;
-                        var57 = e4.cy;
-                        e4Level43 = e4.level;
-                        var61 = e4.level.map.wid;
-                        var57 *= var61;
-                        var43 += var57;
-                        var57 = 4194303;
-                        var43 = var43 & var57;
-                        var932 = 754974720 | var43;
-                        e4Level44 = e4.level;
-                        levelCd16 = e4.level.cd;
-                        baseFps9 = levelCd16.baseFps;
-                        var937 = 0.09 * levelCd16.baseFps;
-                        fastCheck15 = levelCd15.fastCheck;
-                        exists9 = levelCd15.fastCheck.exists(var932);
-                        if (exists9) {
-                            var940 = true;
-                        } else {
-                            var var944: Float;
-                            var944 = Math.ffloor(var937 * 1000.0);
-                            var var946: Float;
-                            var946 = var944 / 1000.0;
-                            var var948: CdInst;
-                            var948 = levelCd15._getCdObject(var932);
-                            if (var948 != null && var946 < var948.frames && false) {
-                            } else {
-                                if (var946 <= 0.0) {
-                                    if (var948 != null) {
-                                        var cdList10: Array<CdInst>;
-                                        cdList10 = cast levelCd15.cdList;
-                                        levelCd15.cdList.remove(var948);
-                                        var948.frames = 0.0;
-                                        var948.cb = null;
-                                        var fastCheck16: haxe.ds.IntMap<Dynamic>;
-                                        fastCheck16 = levelCd15.fastCheck;
-                                        var43 = var948.k;
-                                        fastCheck16.remove(var43);
-                                    }
-                                } else {
-                                    levelCd15.fastCheck.set(var932, true);
-                                    if (var948 != null) {
-                                        var948.frames = var946;
-                                    } else {
-                                        var43 = levelCd15.cdList.push(new CdInst(var932, var946));
-                                    }
-                                }
-                                if (null != null) {
-                                    if (var946 <= 0.0) {
-                                        (null : () -> Dynamic)();
-                                    } else {
-                                        var var964: CdInst;
-                                        var964 = levelCd15._getCdObject(var932);
-                                        if (var964 == null) {
-                                            var43 = var932;
-                                            var var966: hl.Ref<Int>;
-                                            var966 = new hl.Ref(var43);
-                                            var var967: hl.Bytes;
-                                            var967 = Native.n6267_itos(var43, var966);
-                                            var var969: String;
-                                            var969 = "cannot bind onComplete(" + (@:privateAccess String.__alloc__(var967, var43));
-                                            var var971: String;
-                                            var971 = var969 + "): cooldown ";
-                                            var43 = var932;
-                                            var var972: hl.Ref<Int>;
-                                            var972 = new hl.Ref(var43);
-                                            var var973: hl.Bytes;
-                                            var973 = Native.n6267_itos(var43, var972);
-                                            throw var971 + (@:privateAccess String.__alloc__(var973, var43)) + " isn't running";
-                                        }
-                                        var964.cb = null;
-                                    }
-                                }
-                            }
-                            var940 = false;
-                        }
-                        if (!var940) {
-                            var e4Level45: pr.Level;
-                            e4Level45 = e4.level;
-                            var levelFx8: Fx;
-                            levelFx8 = e4.level.fx;
-                            var43 = e4.cx;
-                            var var980: Float;
-                            var980 = var43;
-                            var43 = e4.cy;
-                            var57 = 1;
-                            var43 += var57;
-                            var57 = 24;
-                            var43 *= var57;
-                            var var985: Float;
-                            var985 = var43;
-                            var43 = 52977;
-                            var57 = 24045;
-                            levelFx8.aoeOil((var980 + 0.5) * 24.0, var985, var43, var57);
-                        }
-                }
-                var e4A2: Int = e4.a;
-                var61 = 88;
-                var var1045: Bool;
-                if (e4A2 == var61) {
-                    var e4Level46: pr.Level;
-                    e4Level46 = e4.level;
-                    var levelCd17: Cooldown;
-                    levelCd17 = e4.level.cd;
-                    var61 = e4.cx;
-                    var e4Level47: pr.Level;
-                    e4Level47 = e4.level;
-                    var levelMap5: LevelMap;
-                    levelMap5 = e4.level.map;
-                    var wid5: Int;
-                    wid5 = levelMap5.wid;
-                    var61 += e4.cy * levelMap5.wid;
-                    var61 = var61 & 4194303;
-                    var var998: Int;
-                    var998 = 0 | var61;
-                    var e4Level48: pr.Level;
-                    e4Level48 = e4.level;
-                    var levelCd18: Cooldown;
-                    levelCd18 = e4.level.cd;
-                    var baseFps10: Float;
-                    baseFps10 = levelCd18.baseFps;
-                    var var1003: Float;
-                    var1003 = 0.15 * levelCd18.baseFps;
-                    var fastCheck17: haxe.ds.IntMap<Dynamic>;
-                    fastCheck17 = levelCd17.fastCheck;
-                    var exists10: Bool;
-                    exists10 = levelCd17.fastCheck.exists(var998);
-                    var var1006: Bool;
-                    if (exists10) {
-                        var1006 = true;
-                    } else {
-                        var var1010: Float;
-                        var1010 = Math.ffloor(var1003 * 1000.0);
-                        var var1012: Float;
-                        var1012 = var1010 / 1000.0;
-                        var var1014: CdInst;
-                        var1014 = levelCd17._getCdObject(var998);
-                        if (var1014 != null && var1012 < var1014.frames && false) {
-                        } else {
-                            if (var1012 <= 0.0) {
-                                if (var1014 != null) {
-                                    var cdList11: Array<CdInst>;
-                                    cdList11 = cast levelCd17.cdList;
-                                    levelCd17.cdList.remove(var1014);
-                                    var1014.frames = 0.0;
-                                    var1014.cb = null;
-                                    var fastCheck18: haxe.ds.IntMap<Dynamic>;
-                                    fastCheck18 = levelCd17.fastCheck;
-                                    var61 = var1014.k;
-                                    fastCheck18.remove(var61);
-                                }
-                            } else {
-                                levelCd17.fastCheck.set(var998, true);
-                                if (var1014 != null) {
-                                    var1014.frames = var1012;
-                                } else {
-                                    var61 = levelCd17.cdList.push(new CdInst(var998, var1012));
-                                }
-                            }
-                            if (null != null) {
-                                if (var1012 <= 0.0) {
-                                    (null : () -> Dynamic)();
-                                } else {
-                                    var var1030: CdInst;
-                                    var1030 = levelCd17._getCdObject(var998);
-                                    if (var1030 == null) {
-                                        var61 = var998;
-                                        var var1032: hl.Ref<Int>;
-                                        var1032 = new hl.Ref(var61);
-                                        var var1033: hl.Bytes;
-                                        var1033 = Native.n6267_itos(var61, var1032);
-                                        var var1035: String;
-                                        var1035 = "cannot bind onComplete(" + (@:privateAccess String.__alloc__(var1033, var61));
-                                        var var1037: String;
-                                        var1037 = var1035 + "): cooldown ";
-                                        var61 = var998;
-                                        var var1038: hl.Ref<Int>;
-                                        var1038 = new hl.Ref(var61);
-                                        var var1039: hl.Bytes;
-                                        var1039 = Native.n6267_itos(var61, var1038);
-                                        throw var1037 + (@:privateAccess String.__alloc__(var1039, var61)) + " isn't running";
-                                    }
-                                    var1030.cb = null;
-                                }
-                            }
-                        }
-                        var1006 = false;
                     }
-                    var1045 = !var1006;
-                } else {
-                    var1045 = false;
+                    var var1045: Bool;
+                    if(e4.a==88){
+                        var levelCd17: Cooldown = e4.level.cd;
+                        var var998: Int = 0 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
+                        var var1003: Float = 0.15 * e4.level.cd.baseFps;
+                        var exists10: Bool = levelCd17.fastCheck.exists(var998);
+                        var var1006: Bool;
+                        if (exists10) {
+                            var1006 = true;
+                        } else {
+                            levelCd17._setCd(var998, var1003, false, null);
+                            var1006 = false;
+                        }
+                        var1045 = !var1006;
+                    } else {
+                        var1045 = false;
+                    }
+                    if (var1045) {
+                        e4.level.addTickAreaAffectS(e4.cx-1,e4.cy+-2,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx+1,e4.cy+-2,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx-1,e4.cy+-1,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx+1,e4.cy+-1,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx-1,e4.cy,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx+1,e4.cy,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx-1,e4.cy+1,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx+1,e4.cy+1,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx-1,e4.cy+2,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx+1,e4.cy+2,e4.a,e4.aDurationS,e4.aValue);
+                    }
+                    e4.frames -= tmod2;
+                    if (e4.frames <= 0.0 && e4.cx + e4.cy * e4.level.map.wid < e4.level.fastAoeAccess.length) {
+                        e4.level.fastAoeAccess[e4.cx+e4.cy*e4.level.map.wid]=null;
+                    }
                 }
-                if (var1045) {
-                    var e4Level49: pr.Level;
-                    e4Level49 = e4.level;
-                    var e4Cx8: Int;
-                    e4Cx8 = e4.cx;
-                    var61 = 1;
-                    var var1049: Int;
-                    var1049 = e4Cx8 - var61;
-                    var61 = e4.cy;
-                    var61 += -2;
-                    var e4AValue: Float;
-                    e4AValue = e4.aValue;
-                    e4Level49.addTickAreaAffectS(var1049, var61, e4.a, e4.aDurationS, e4.aValue);
-                    var e4Level50: pr.Level;
-                    e4Level50 = e4.level;
-                    var e4Cx9: Int;
-                    e4Cx9 = e4.cx;
-                    var61 = 1;
-                    var var1056: Int;
-                    var1056 = e4Cx9 + var61;
-                    var61 = e4.cy;
-                    var61 += -2;
-                    var e4AValue2: Float;
-                    e4AValue2 = e4.aValue;
-                    e4Level50.addTickAreaAffectS(var1056, var61, e4.a, e4.aDurationS, e4.aValue);
-                    var e4Level51: pr.Level;
-                    e4Level51 = e4.level;
-                    var e4Cx10: Int;
-                    e4Cx10 = e4.cx;
-                    var61 = 1;
-                    var var1063: Int;
-                    var1063 = e4Cx10 - var61;
-                    var61 = e4.cy;
-                    var61 += -1;
-                    var e4AValue3: Float;
-                    e4AValue3 = e4.aValue;
-                    e4Level51.addTickAreaAffectS(var1063, var61, e4.a, e4.aDurationS, e4.aValue);
-                    var e4Level52: pr.Level;
-                    e4Level52 = e4.level;
-                    var e4Cx11: Int;
-                    e4Cx11 = e4.cx;
-                    var61 = 1;
-                    var var1070: Int;
-                    var1070 = e4Cx11 + var61;
-                    var61 = e4.cy;
-                    var61 += -1;
-                    var e4AValue4: Float;
-                    e4AValue4 = e4.aValue;
-                    e4Level52.addTickAreaAffectS(var1070, var61, e4.a, e4.aDurationS, e4.aValue);
-                    var e4Level53: pr.Level;
-                    e4Level53 = e4.level;
-                    var e4Cx12: Int;
-                    e4Cx12 = e4.cx;
-                    var61 = 1;
-                    var var1077: Int;
-                    var1077 = e4Cx12 - var61;
-                    var61 = e4.cy;
-                    var e4AValue5: Float;
-                    e4AValue5 = e4.aValue;
-                    e4Level53.addTickAreaAffectS(var1077, var61, e4.a, e4.aDurationS, e4.aValue);
-                    var e4Level54: pr.Level;
-                    e4Level54 = e4.level;
-                    var e4Cx13: Int;
-                    e4Cx13 = e4.cx;
-                    var61 = 1;
-                    var var1083: Int;
-                    var1083 = e4Cx13 + var61;
-                    var61 = e4.cy;
-                    var e4AValue6: Float;
-                    e4AValue6 = e4.aValue;
-                    e4Level54.addTickAreaAffectS(var1083, var61, e4.a, e4.aDurationS, e4.aValue);
-                    var e4Level55: pr.Level;
-                    e4Level55 = e4.level;
-                    var e4Cx14: Int;
-                    e4Cx14 = e4.cx;
-                    var61 = 1;
-                    var var1089: Int;
-                    var1089 = e4Cx14 - var61;
-                    var61 = e4.cy;
-                    var61 += 1;
-                    var e4AValue7: Float;
-                    e4AValue7 = e4.aValue;
-                    e4Level55.addTickAreaAffectS(var1089, var61, e4.a, e4.aDurationS, e4.aValue);
-                    var e4Level56: pr.Level;
-                    e4Level56 = e4.level;
-                    var e4Cx15: Int;
-                    e4Cx15 = e4.cx;
-                    var61 = 1;
-                    var var1096: Int;
-                    var1096 = e4Cx15 + var61;
-                    var61 = e4.cy;
-                    var61 += 1;
-                    var e4AValue8: Float;
-                    e4AValue8 = e4.aValue;
-                    e4Level56.addTickAreaAffectS(var1096, var61, e4.a, e4.aDurationS, e4.aValue);
-                    var e4Level57: pr.Level;
-                    e4Level57 = e4.level;
-                    var e4Cx16: Int;
-                    e4Cx16 = e4.cx;
-                    var61 = 1;
-                    var var1103: Int;
-                    var1103 = e4Cx16 - var61;
-                    var61 = e4.cy;
-                    var61 += 2;
-                    var e4AValue9: Float;
-                    e4AValue9 = e4.aValue;
-                    e4Level57.addTickAreaAffectS(var1103, var61, e4.a, e4.aDurationS, e4.aValue);
-                    var e4Level58: pr.Level;
-                    e4Level58 = e4.level;
-                    var e4Cx17: Int;
-                    e4Cx17 = e4.cx;
-                    var61 = 1;
-                    var var1110: Int;
-                    var1110 = e4Cx17 + var61;
-                    var61 = e4.cy;
-                    var61 += 2;
-                    e4Level58.addTickAreaAffectS(var1110, var61, e4.a, e4.aDurationS, e4.aValue);
+            }}
+        {    var var1135: Int = 0;
+            var loreManagers4: Array<LoreManager> = cast this.loreManagers;
+            while (var1135 < loreManagers4.length) {
+                var e2 = loreManagers4[var1135];
+                var1135++;
+                var e2Viewport: Viewport = e2.get_viewport();
+                var left:Float = e2.r.x*24; var top:Float=e2.r.y*24;var pad:Int=100;  var visible:Bool;  if(e2Viewport.x+(e2Viewport.wid>>1)+pad<left || e2Viewport.x-(e2Viewport.wid>>1)-pad>left+e2.r.wid*24) visible=false;else if(e2Viewport.y+(e2Viewport.hei>>1)+pad<top || e2Viewport.y-(e2Viewport.hei>>1)-pad>top+e2.r.hei*24)visible=false;else visible=true;  e2.set_visible(visible);
+                if (e2.visible) {
+                    e2.postUpdate(this.tmod);
                 }
-                var e4Frames3: Float = e4.frames;
-                e4.frames -= tmod2;
-                if (e4.frames <= 0.0 && e4.cx + e4.cy * e4.level.map.wid < e4.level.fastAoeAccess.length) {
-                    var e4Level59: pr.Level;
-                    e4Level59 = e4.level;
-                    var levelFastAoeAccess: Array<tool.LevelAreaAffect>;
-                    levelFastAoeAccess = cast e4.level.fastAoeAccess;
-                    var e4Cx18: Int;
-                    e4Cx18 = e4.cx;
-                    var61 = e4.cy;
-                    var e4Level60: pr.Level;
-                    e4Level60 = e4.level;
-                    var levelMap6: LevelMap;
-                    levelMap6 = e4.level.map;
-                    var wid6: Int;
-                    wid6 = levelMap6.wid;
-                    var61 *= levelMap6.wid;
-                    var var1132: Int;
-                    var1132 = e4Cx18 + var61;
-                    var61 = levelFastAoeAccess.length;
-                    levelFastAoeAccess[var1132] = null;
-                }
-            }
-        }
-        var var1135: Int = 0;
-        var loreManagers4: Array<LoreManager> = cast this.loreManagers;
-        while (true) {
-            var61 = loreManagers4.length;
-            if (var1135 >= var61) {
-                break;
-            }
-            var61 = loreManagers4.length;
-            if ((var1135 : UInt) >= (var61 : UInt)) {
-                e2 = null;
-            } else {
-                var array2: hl.NativeArray<Dynamic> = (@:privateAccess (cast loreManagers4 : hl.types.ArrayObj<Dynamic>).array);
-                e2 = loreManagers4[var1135];
-            }
-            var1135++;
-            var e2Level: pr.Level = e2.level;
-            var e2Viewport: Viewport = e2.get_viewport();
-            var e2R: Room = e2.r;
-            var rX: Int = e2.r.x;
-            var61 = 24;
-            var var1142: Int = rX * var61;
-            var var1143: Float = var1142;
-            var e2R2: Room = e2.r;
-            var rY: Int = e2.r.y;
-            var61 = 24;
-            var var1146: Int = rY * var61;
-            var var1147: Float = var1146;
-            var x2: Float = e2Viewport.x;
-            var61 = e2Viewport.wid;
-            var61 = var61 >> 1;
-            var var1151: Float = var61;
-            var var1152: Float = x2 + var1151;
-            var var1153: Float = cast 100;
-            var var1165: Bool;
-            if (!(var1152 + var1153 < var1143) && !(var1143 + e2.r.wid * 24 < e2Viewport.x - (e2Viewport.wid >> 1) - (cast 100))) {
-                var y2: Float = e2Viewport.y;
-                var61 = e2Viewport.hei;
-                var61 = var61 >> 1;
-                var var1168: Float = var61;
-                var1165 = !(y2 + var1168 + (cast 100) < var1147) && !(var1147 + e2.r.hei * 24 < e2Viewport.y - (e2Viewport.hei >> 1) - (cast 100));
-            } else {
-                var1165 = false;
-            }
-            e2.set_visible(var1165);
-            if (e2.visible) {
-                e2.postUpdate(this.tmod);
-            }
-        }
+            }}
         this.powersLocked = true;
-        var var1186: Int = 0;
-        var powers2: Array<Power> = cast this.powers;
-        while (true) {
-            var61 = powers2.length;
-            if (var1186 >= var61) {
-                break;
-            }
-            var61 = powers2.length;
-            var p: Power;
-            if ((var1186 : UInt) >= (var61 : UInt)) {
-                p = null;
-            } else {
-                var array3: hl.NativeArray<Dynamic> = (@:privateAccess (cast powers2 : hl.types.ArrayObj<Dynamic>).array);
-                p = powers2[var1186];
-            }
-            var1186++;
-            if (!p.destroyed) {
-                p.preUpdate();
-            }
-            if (!p.destroyed) {
-                p.update();
-            }
-        }
+        {    var var1186: Int = 0;
+            var powers2: Array<Power> = cast this.powers;
+            while (var1186 < powers2.length) {
+                var p: Power = powers2[var1186];
+                var1186++;
+                if (!p.destroyed) {
+                    p.preUpdate();
+                }
+                if (!p.destroyed) {
+                    p.update();
+                }
+            }}
         this.powersLocked = false;
-        var var1193: Int = 0;
-        var flashLights2: Array<FlashLight> = cast this.flashLights;
-        while (true) {
-            var61 = flashLights2.length;
-            if (var1193 >= var61) {
-                break;
-            }
-            var61 = flashLights2.length;
-            var e5: FlashLight;
-            if ((var1193 : UInt) >= (var61 : UInt)) {
-                e5 = null;
-            } else {
-                var array4: hl.NativeArray<Dynamic> = (@:privateAccess (cast flashLights2 : hl.types.ArrayObj<Dynamic>).array);
-                e5 = flashLights2[var1193];
-            }
-            var1193++;
-            e5.update();
-        }
+        {    var var1193: Int = 0;
+            var flashLights2: Array<FlashLight> = cast this.flashLights;
+            while (var1193 < flashLights2.length) {
+                var e5: FlashLight = flashLights2[var1193];
+                var1193++;
+                e5.update();
+            }}
         this.newViewportRect.xMin = 0;
         this.newViewportRect.yMin = 0;
         this.newViewportRect.xMax = 99999;
         this.newViewportRect.yMax = 99999;
-        var var1204: Int = 0;
-        var localViewportLimits2: Array<tool.CRect> = cast this.localViewportLimits;
-        while (true) {
-            var61 = localViewportLimits2.length;
-            if (var1204 >= var61) {
-                break;
-            }
-            var61 = localViewportLimits2.length;
-            var limit: tool.CRect;
-            if ((var1204 : UInt) >= (var61 : UInt)) {
-                limit = null;
-            } else {
-                var array5: hl.NativeArray<Dynamic> = (@:privateAccess (cast localViewportLimits2 : hl.types.ArrayObj<Dynamic>).array);
-                limit = localViewportLimits2[var1204];
-            }
-            var1204++;
-            var viewport10: Viewport = this.viewport;
-            var hei2: Int = viewport10.hei;
-            var viewportTop: Float = viewport10.realY - viewport10.hei * 0.5;
-            var limitCy: Int = limit.cy;
-            var61 = limit.hei;
-            var var1215: Int = limitCy + var61;
-            var61 = 1;
-            var var1216: Int = var1215 - var61;
-            var61 = 24;
-            var bottomP: Int = var1216 * var61;
-            var viewport2: Viewport = this.viewport;
-            var realY2: Float = viewport2.realY;
-            var61 = viewport2.hei;
-            var var1218: Float = var61;
-            var viewportBottom: Float = realY2 + var1218 * 0.5;
-            var61 = limit.cy;
-            var topP: Int = var61 * 24;
-            var viewport3: Viewport = this.viewport;
-            var hei3: Int = viewport3.hei;
-            var var1227: Float = viewport3.realY - viewport3.hei * 0.5;
-            var limitHei: Int = limit.hei;
-            var topIsInside: Bool;
-            if ((limit.cy + limit.hei - 1) * 24 >= var1227) {
-                var viewport4: Viewport = this.viewport;
-                var hei4: Int = viewport4.hei;
-                var hei5: Float = viewport4.hei;
-                var limitCy2: Int = limit.cy;
-                topIsInside = viewport4.realY - hei5 * 0.5 >= limit.cy * 24;
-            } else {
-                topIsInside = false;
-            }
-            var viewport11: Viewport = this.viewport;
-            var hei6: Int = viewport11.hei;
-            var var1254: Float = viewport11.realY + viewport11.hei * 0.5;
-            var limitHei2: Int = limit.hei;
-            var botIsInside: Bool;
-            if ((limit.cy + limit.hei - 1) * 24 >= var1254) {
-                var viewport5: Viewport = this.viewport;
-                var hei7: Int = viewport5.hei;
-                var hei8: Float = viewport5.hei;
-                var limitCy3: Int = limit.cy;
-                botIsInside = viewport5.realY + hei8 * 0.5 >= limit.cy * 24;
-            } else {
-                botIsInside = false;
-            }
-            var limitCy4: Int = limit.cy;
-            var limitCy5: Float = limit.cy;
-            var limitHei3: Int = limit.hei;
-            var var1282: Int = Std.int(limitCy5 + limit.hei * 0.5);
-            var viewport12: Viewport = this.viewport;
-            var var1286: Float = var1282 * 24;
-            var hei9: Int = viewport12.hei;
-            var topBotEncapsulated: Bool;
-            if (var1286 >= viewport12.realY - viewport12.hei * 0.5) {
-                var limitCy6: Int = limit.cy;
-                var limitCy7: Float = limit.cy;
-                var limitHei4: Int = limit.hei;
-                var var1300: Int = Std.int(limitCy7 + limit.hei * 0.5);
-                var viewport6: Viewport = this.viewport;
-                var hei10: Int = viewport6.hei;
-                topBotEncapsulated = var1300 * 24 <= viewport6.realY + viewport6.hei * 0.5;
-            } else {
-                topBotEncapsulated = false;
-            }
-            if (topIsInside || botIsInside || topBotEncapsulated) {
-                var viewport13: Viewport = this.viewport;
-                var wid7: Int = viewport13.wid;
-                var var1317: Float = viewport13.oldRealX - viewport13.wid * 0.5;
-                var limitWid: Int = limit.wid;
-                if (var1317 >= (limit.cx + limit.wid - 1) * 24) {
-                    var viewport7: Viewport;
-                    viewport7 = this.viewport;
-                    var wid8: Int;
-                    wid8 = viewport7.wid;
-                    var var1331: Float;
-                    var1331 = viewport7.realX - viewport7.wid * 0.5;
-                    var limitWid2: Int;
-                    limitWid2 = limit.wid;
-                    if ((limit.cx + limit.wid - 1) * 24 + 24 >= var1331 && this.newViewportRect.xMin < limit.cx + limit.wid - 1) {
-                        var newViewportRect2: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-                        newViewportRect2 = this.newViewportRect;
-                        var limitWid3: Int;
-                        limitWid3 = limit.wid;
-                        newViewportRect2.xMin = limit.cx + limit.wid - 1;
-                    }
+        {    var var1204: Int = 0;
+            var localViewportLimits2: Array<tool.CRect> = cast this.localViewportLimits;
+            while (var1204 < localViewportLimits2.length) {
+                var limit: tool.CRect = localViewportLimits2[var1204];
+                var1204++;
+                var viewport10: Viewport = this.viewport;
+                var viewportTop: Float = viewport10.realY - viewport10.hei * 0.5;
+                var bottomP=(limit.cy+limit.hei-1)*24;
+                var viewport2: Viewport = this.viewport;
+                var realY2: Float = viewport2.realY;
+                var var1218:Float=viewport2.hei;
+                var viewportBottom: Float = realY2 + var1218 * 0.5;
+                var topP:Int=limit.cy*24;
+                var viewport3: Viewport = this.viewport;
+                var var1227: Float = viewport3.realY - viewport3.hei * 0.5;
+                var topIsInside: Bool;
+                if ((limit.cy + limit.hei - 1) * 24 >= var1227) {
+                    var viewport4: Viewport = this.viewport;
+                    topIsInside = viewport4.realY - viewport4.hei * 0.5 >= limit.cy * 24;
                 } else {
-                    var viewport14: Viewport;
-                    viewport14 = this.viewport;
-                    var wid9: Int;
-                    wid9 = viewport14.wid;
-                    var var1361: Float;
-                    var1361 = viewport14.oldRealX + viewport14.wid * 0.5;
-                    var limitCx: Int;
-                    limitCx = limit.cx;
-                    if (limit.cx * 24 >= var1361 && this.viewport.realX + this.viewport.wid * 0.5 >= limit.cx * 24 - 24 && limit.cx < this.newViewportRect.xMax) {
-                        this.newViewportRect.xMax = limit.cx;
+                    topIsInside = false;
+                }
+                var viewport11: Viewport = this.viewport;
+                var var1254: Float = viewport11.realY + viewport11.hei * 0.5;
+                var botIsInside: Bool;
+                if ((limit.cy + limit.hei - 1) * 24 >= var1254) {
+                    var viewport5: Viewport = this.viewport;
+                    botIsInside = viewport5.realY + viewport5.hei * 0.5 >= limit.cy * 24;
+                } else {
+                    botIsInside = false;
+                }
+                var limitCy5: Float = limit.cy;
+                var var1282: Int = Std.int(limitCy5 + limit.hei * 0.5);
+                var var1286: Int = var1282 * 24;
+                var viewport12: Viewport = this.viewport;
+                var topBotEncapsulated: Bool;
+                if (var1286 >= viewport12.realY - viewport12.hei * 0.5) {
+                    var limitCy7: Float = limit.cy;
+                    var var1300: Int = Std.int(limitCy7 + limit.hei * 0.5);
+                    var bound1227:Int = var1300*24;            var viewport6: Viewport = this.viewport;
+                    topBotEncapsulated = bound1227 <= viewport6.realY + viewport6.hei * 0.5;
+                } else {
+                    topBotEncapsulated = false;
+                }
+                if (topIsInside || botIsInside || topBotEncapsulated) {
+                    var viewport13: Viewport = this.viewport;
+                    var var1317: Float = viewport13.oldRealX - viewport13.wid * 0.5;
+                    if (var1317 >= (limit.cx + limit.wid - 1) * 24) {
+                        var viewport7: Viewport = this.viewport;
+                        var var1331: Float = viewport7.realX - viewport7.wid * 0.5;
+                        if ((limit.cx + limit.wid - 1) * 24 + 24 >= var1331 && this.newViewportRect.xMin < limit.cx + limit.wid - 1) {
+                            var newViewportRect2: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
+                            newViewportRect2 = this.newViewportRect;
+                            newViewportRect2.xMin = limit.cx + limit.wid - 1;
+                        }
+                    } else {
+                        var viewport14: Viewport = this.viewport;
+                        var var1361: Float = viewport14.oldRealX + viewport14.wid * 0.5;
+                        if (limit.cx * 24 >= var1361) {var vp=this.viewport;if(vp.realX + vp.wid * 0.5 >= limit.cx * 24 - 24 && this.newViewportRect.xMax > limit.cx) {
+                                this.newViewportRect.xMax = limit.cx;
+                            }}
                     }
                 }
-            }
-            var viewport15: Viewport = this.viewport;
-            var wid10: Int = viewport15.wid;
-            var var1389: Float = viewport15.realX + viewport15.wid * 0.5;
-            var limitCx2: Int = limit.cx;
-            var rightIsInside: Bool;
-            if (var1389 >= limit.cx * 24) {
-                var viewport16: Viewport = this.viewport;
-                var wid11: Int = viewport16.wid;
-                var wid12: Float = viewport16.wid;
-                var limitWid4: Int = limit.wid;
-                rightIsInside = viewport16.realX + wid12 * 0.5 <= (limit.cx + limit.wid - 1) * 24;
-            } else {
-                rightIsInside = false;
-            }
-            var viewport17: Viewport = this.viewport;
-            var wid13: Int = viewport17.wid;
-            var var1416: Float = viewport17.realX - viewport17.wid * 0.5;
-            var limitCx3: Int = limit.cx;
-            var leftIsInside: Bool;
-            if (var1416 >= limit.cx * 24) {
-                var viewport18: Viewport = this.viewport;
-                var wid14: Int = viewport18.wid;
-                var wid15: Float = viewport18.wid;
-                var limitWid5: Int = limit.wid;
-                leftIsInside = viewport18.realX - wid15 * 0.5 <= (limit.cx + limit.wid - 1) * 24;
-            } else {
-                leftIsInside = false;
-            }
-            var limitCx4: Int = limit.cx;
-            var limitCx5: Float = limit.cx;
-            var limitWid6: Int = limit.wid;
-            var var1444: Int = Std.int(limitCx5 + limit.wid * 0.5);
-            var viewport19: Viewport = this.viewport;
-            var var1448: Float = var1444 * 24;
-            var wid16: Int = viewport19.wid;
-            var sidesEncapsulated: Bool;
-            if (var1448 >= viewport19.realX - viewport19.wid * 0.5) {
-                var limitCx6: Int = limit.cx;
-                var limitCx7: Float = limit.cx;
-                var limitWid7: Int = limit.wid;
-                var var1462: Int = Std.int(limitCx7 + limit.wid * 0.5);
-                var viewport8: Viewport = this.viewport;
-                var wid17: Int = viewport8.wid;
-                sidesEncapsulated = var1462 * 24 <= viewport8.realX + viewport8.wid * 0.5;
-            } else {
-                sidesEncapsulated = false;
-            }
-            if (!rightIsInside && !leftIsInside && !sidesEncapsulated) {
-                continue;
-            }
-            var viewport20: Viewport = this.viewport;
-            var hei11: Int = viewport20.hei;
-            var var1478: Float;
-            var1478 = viewport20.oldRealY - viewport20.hei * 0.5;
-            var limitHei5: Int = limit.hei;
-            if (var1478 >= (limit.cy + limit.hei - 1) * 24) {
-                var viewport9: Viewport = this.viewport;
-                var hei12: Int = viewport9.hei;
-                var var1492: Float = viewport9.realY - viewport9.hei * 0.5;
-                var limitHei6: Int = limit.hei;
-                if ((limit.cy + limit.hei - 1) * 24 + 24 >= var1492 && this.newViewportRect.yMin < limit.cy + limit.hei - 1) {
-                    var newViewportRect3: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
-                    newViewportRect3 = this.newViewportRect;
-                    var limitHei7: Int;
-                    limitHei7 = limit.hei;
-                    newViewportRect3.yMin = limit.cy + limit.hei - 1;
+                var viewport15: Viewport = this.viewport;
+                var var1389: Float = viewport15.realX + viewport15.wid * 0.5;
+                var rightIsInside: Bool;
+                if (var1389 >= limit.cx * 24) {
+                    var viewport16: Viewport = this.viewport;
+                    rightIsInside = viewport16.realX + viewport16.wid * 0.5 <= (limit.cx + limit.wid - 1) * 24;
+                } else {
+                    rightIsInside = false;
                 }
-            } else {
-                var viewport21: Viewport = this.viewport;
-                var hei13: Int = viewport21.hei;
-                var var1522: Float = viewport21.oldRealY + viewport21.hei * 0.5;
-                var limitCy8: Int = limit.cy;
-                if (limit.cy * 24 >= var1522 && this.viewport.realY + this.viewport.hei * 0.5 >= limit.cy * 24 - 24 && limit.cy < this.newViewportRect.yMax) {
-                    this.newViewportRect.yMax = limit.cy;
+                var viewport17: Viewport = this.viewport;
+                var var1416: Float = viewport17.realX - viewport17.wid * 0.5;
+                var leftIsInside: Bool;
+                if (var1416 >= limit.cx * 24) {
+                    var viewport18: Viewport = this.viewport;
+                    leftIsInside = viewport18.realX - viewport18.wid * 0.5 <= (limit.cx + limit.wid - 1) * 24;
+                } else {
+                    leftIsInside = false;
                 }
-            }
-        }
+                var limitCx5: Float = limit.cx;
+                var var1444: Int = Std.int(limitCx5 + limit.wid * 0.5);
+                var var1448: Int = var1444 * 24;
+                var viewport19: Viewport = this.viewport;
+                var sidesEncapsulated: Bool;
+                if (var1448 >= viewport19.realX - viewport19.wid * 0.5) {
+                    var limitCx7: Float = limit.cx;
+                    var var1462: Int = Std.int(limitCx7 + limit.wid * 0.5);
+                    var bound1279:Int = var1462*24;            var viewport8: Viewport = this.viewport;
+                    sidesEncapsulated = bound1279 <= viewport8.realX + viewport8.wid * 0.5;
+                } else {
+                    sidesEncapsulated = false;
+                }
+                if(rightIsInside || leftIsInside || sidesEncapsulated){
+                    var viewport20: Viewport = this.viewport;
+                    var var1478: Float = viewport20.oldRealY - viewport20.hei * 0.5;
+                    if (var1478 >= (limit.cy + limit.hei - 1) * 24) {
+                        var viewport9: Viewport = this.viewport;
+                        var var1492: Float = viewport9.realY - viewport9.hei * 0.5;
+                        if ((limit.cy + limit.hei - 1) * 24 + 24 >= var1492 && this.newViewportRect.yMin < limit.cy + limit.hei - 1) {
+                            var newViewportRect3: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
+                            newViewportRect3 = this.newViewportRect;
+                            newViewportRect3.yMin = limit.cy + limit.hei - 1;
+                        }
+                    } else {
+                        var viewport21: Viewport = this.viewport;
+                        var var1522: Float = viewport21.oldRealY + viewport21.hei * 0.5;
+                        if (limit.cy * 24 >= var1522) {var vp=this.viewport;if(vp.realY + vp.hei * 0.5 >= limit.cy * 24 - 24 && this.newViewportRect.yMax > limit.cy) {
+                                this.newViewportRect.yMax = limit.cy;
+                            }}
+                    }
+                }}}
         this.map.dynamicViewportRect = this.newViewportRect;
         if (Main.ME.options.debug != null) {
-            if (!this.controller.manualLock && !this.controller.parent.isLocked && (this.controller.parent.exclusiveId == null || this.controller.parent.exclusiveId == this.controller.id) && !(Sys.time() < this.controller.parent.suspendTimer) && this.controller.parent.gc != null && this.controller.parent.gc.isPressed(12)) {
-                var viewportDebug2: Bool;
-                viewportDebug2 = this.viewportDebug;
+            var input1307=this.controller;        if (!input1307.isInputLocked() && input1307.parent.gc != null && input1307.parent.gc.isPressed(12)) {
+                var viewportDebug2: Bool = this.viewportDebug;
                 this.viewportDebug = !viewportDebug2;
                 if (this.viewportDebug) {
                     this.viewport.stopTracking();
@@ -5879,274 +4016,15 @@ import ui.hud.MiniMap;
                 }
             }
             if (this.viewportDebug) {
-                var boost: Int;
-                boost = 1;
-                var offsetX: Float;
-                offsetX = 0.0;
-                var offsetY: Float;
-                offsetY = 0.0;
-                var controller3: tool.Controller.ControllerAccess;
-                controller3 = this.controller;
-                var var1583: Int;
-                var1583 = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks: Array<Int>;
-                cameraSticks = controller3.getCameraSticks(null);
-                var61 = 30;
-                var rightDeadZone2: Null<Float>;
-                rightDeadZone2 = controller3.rightDeadZone;
-                var offsetX1: Float;
-                if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                    var parent3: tool.Controller;
-                    parent3 = controller3.parent;
-                    var var1601: Int;
-                    var1601 = parent3.get_bindings().primary[var61];
-                    var var1610: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1601 >= 0 ? hxd.Key.isDown(var1601) : false);
-                    var var1624: Bool;
-                    if (!var1610) {
-                        var var1614: Int;
-                        var1614 = parent3.get_bindings().secondary[var61];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1614 >= 0) {
-                            var1624 = hxd.Key.isDown(var1614);
-                        } else {
-                            var1624 = false;
-                        }
-                    } else {
-                        var1624 = true;
-                    }
-                    var var1638: Bool;
-                    if (!var1624) {
-                        var var1628: Int;
-                        var1628 = parent3.get_bindings().third[var61];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var1628 >= 0) {
-                            var1638 = hxd.Key.isDown(var1628);
-                        } else {
-                            var1638 = false;
-                        }
-                    } else {
-                        var1638 = true;
-                    }
-                    if (!var1638) {
-                        var var1642: Int;
-                        var1642 = parent3.get_bindings().padA[var61];
-                        var padIsDown2: Bool;
-                        padIsDown2 = parent3.padIsDown(var1642);
-                        if (!padIsDown2) {
-                            var var1650: Int;
-                            var1650 = parent3.get_bindings().padB[var61];
-                            var padIsDown3: Bool;
-                            padIsDown3 = parent3.padIsDown(var1650);
-                            if (!padIsDown3) {
-                                var var1658: Int;
-                                var1658 = parent3.get_bindings().padC[var61];
-                                var padIsDown4: Bool;
-                                padIsDown4 = parent3.padIsDown(var1658);
-                                if (padIsDown4) {
-                                    offsetX1 = -1.0 * var1583;
-                                } else {
-                                    var parent2: tool.Controller;
-                                    parent2 = controller3.parent;
-                                    var var1669: Int;
-                                    var1669 = parent2.get_bindings().primary[32];
-                                    var var1679: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1669 >= 0 ? hxd.Key.isDown(var1669) : false);
-                                    var var1693: Bool;
-                                    if (!var1679) {
-                                        var var1683: Int;
-                                        var1683 = parent2.get_bindings().secondary[32];
-                                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1683 >= 0) {
-                                            var1693 = hxd.Key.isDown(var1683);
-                                        } else {
-                                            var1693 = false;
-                                        }
-                                    } else {
-                                        var1693 = true;
-                                    }
-                                    var var1707: Bool;
-                                    if (!var1693) {
-                                        var var1697: Int;
-                                        var1697 = parent2.get_bindings().third[32];
-                                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1697 >= 0) {
-                                            var1707 = hxd.Key.isDown(var1697);
-                                        } else {
-                                            var1707 = false;
-                                        }
-                                    } else {
-                                        var1707 = true;
-                                    }
-                                    if (!(!var1707 && !parent2.padIsDown(parent2.get_bindings().padA[32]) && !parent2.padIsDown(parent2.get_bindings().padB[32])) || parent2.padIsDown(parent2.get_bindings().padC[32])) {
-                                        offsetX1 = 1.0 * var1583;
-                                    } else {
-                                        if (controller3.parent.gc == null) {
-                                            offsetX1 = 0.0;
-                                        } else {
-                                            var var1737: Float;
-                                            var1737 = 0.0;
-                                            for (var1741 in cameraSticks) {
-                                                var parent4: tool.Controller;
-                                                parent4 = controller3.parent;
-                                                var parentGc: GamePad;
-                                                parentGc = controller3.parent.gc;
-                                                var var1748: Float;
-                                                if (rightDeadZone2 == null) {
-                                                    var1748 = -1.0;
-                                                } else {
-                                                    var var1749: Float;
-                                                    var1749 = cast(rightDeadZone2, Float);
-                                                    var1748 = (var1749 < 0.0 ? 0.0 : (var1749 > 1.0 ? 1.0 : var1749));
-                                                }
-                                                var var1772: Float;
-                                                if (parentGc.device != null) {
-                                                    var var1755: Int;
-                                                    var1755 = GamePad.MAPPING[var1741];
-                                                    var var1765: Float;
-                                                    if (var1755 > -1 && var1755 < parentGc.device.values.length) {
-                                                        var device2: hxd.Pad;
-                                                        device2 = parentGc.device;
-                                                        var1765 = parentGc.device.values[var1755];
-                                                    } else {
-                                                        var1765 = 0.0;
-                                                    }
-                                                    var var1770: Float = (var1748 < 0.0 ? parentGc.deadZone : var1748);
-                                                    var1772 = (-var1770 < var1765 && var1765 < var1770 ? 0.0 : var1765);
-                                                } else {
-                                                    var1772 = 0.0;
-                                                }
-                                                var1737 += var1772;
-                                            }
-                                            offsetX1 = var1737 * var1583;
-                                        }
-                                    }
-                                }
-                            } else {
-                                offsetX1 = -1.0 * var1583;
-                            }
-                        } else {
-                            offsetX1 = -1.0 * var1583;
-                        }
-                    } else {
-                        offsetX1 = -1.0 * var1583;
-                    }
-                } else {
-                    offsetX1 = 0.0;
-                }
-                var controller2: tool.Controller.ControllerAccess;
-                controller2 = this.controller;
-                var var1781: Int;
-                var1781 = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks2: Array<Int>;
-                cameraSticks2 = controller2.getCameraSticks(true);
-                var rightDeadZone3: Null<Float>;
-                rightDeadZone3 = controller2.rightDeadZone;
-                var offsetY1: Float;
-                if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                    var parent5: tool.Controller;
-                    parent5 = controller2.parent;
-                    var var1803: Int;
-                    var1803 = parent5.get_bindings().primary[31];
-                    var var1813: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var1803 >= 0 ? hxd.Key.isDown(var1803) : false);
-                    var var1827: Bool;
-                    if (!var1813) {
-                        var var1817: Int;
-                        var1817 = parent5.get_bindings().secondary[31];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var1817 >= 0) {
-                            var1827 = hxd.Key.isDown(var1817);
-                        } else {
-                            var1827 = false;
-                        }
-                    } else {
-                        var1827 = true;
-                    }
-                    var var1841: Bool;
-                    if (!var1827) {
-                        var var1831: Int;
-                        var1831 = parent5.get_bindings().third[31];
-                        if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var1831 >= 0) {
-                            var1841 = hxd.Key.isDown(var1831);
-                        } else {
-                            var1841 = false;
-                        }
-                    } else {
-                        var1841 = true;
-                    }
-                    if (!(!var1841 && !parent5.padIsDown(parent5.get_bindings().padA[31]) && !parent5.padIsDown(parent5.get_bindings().padB[31])) || parent5.padIsDown(parent5.get_bindings().padC[31])) {
-                        offsetY1 = -1.0 * var1781;
-                    } else {
-                        var parent6: tool.Controller;
-                        parent6 = controller2.parent;
-                        var var1873: Int;
-                        var1873 = parent6.get_bindings().primary[29];
-                        var var1883: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var1873 >= 0 ? hxd.Key.isDown(var1873) : false);
-                        var var1896: Bool;
-                        if (!var1883) {
-                            var var1887: Int;
-                            var1887 = parent6.get_bindings().secondary[29];
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var1887 >= 0) {
-                                var1896 = hxd.Key.isDown(var1887);
-                            } else {
-                                var1896 = false;
-                            }
-                        } else {
-                            var1896 = true;
-                        }
-                        var var1910: Bool;
-                        if (!var1896) {
-                            var var1900: Int;
-                            var1900 = parent6.get_bindings().third[29];
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var1900 >= 0) {
-                                var1910 = hxd.Key.isDown(var1900);
-                            } else {
-                                var1910 = false;
-                            }
-                        } else {
-                            var1910 = true;
-                        }
-                        if (!(!var1910 && !parent6.padIsDown(parent6.get_bindings().padA[29]) && !parent6.padIsDown(parent6.get_bindings().padB[29])) || parent6.padIsDown(parent6.get_bindings().padC[29])) {
-                            offsetY1 = 1.0 * var1781;
-                        } else {
-                            if (controller2.parent.gc == null) {
-                                offsetY1 = 0.0;
-                            } else {
-                                var var1941: Float;
-                                var1941 = 0.0;
-                                for (var1945 in cameraSticks2) {
-                                    var parent7: tool.Controller;
-                                    parent7 = controller2.parent;
-                                    var parentGc2: GamePad;
-                                    parentGc2 = controller2.parent.gc;
-                                    var var1952: Float;
-                                    if (rightDeadZone3 == null) {
-                                        var1952 = -1.0;
-                                    } else {
-                                        var var1953: Float;
-                                        var1953 = cast(rightDeadZone3, Float);
-                                        var1952 = (var1953 < 0.0 ? 0.0 : (var1953 > 1.0 ? 1.0 : var1953));
-                                    }
-                                    var var1977: Float;
-                                    if (parentGc2.device != null) {
-                                        var var1960: Int;
-                                        var1960 = GamePad.MAPPING[var1945];
-                                        var var1970: Float;
-                                        if (var1960 > -1 && var1960 < parentGc2.device.values.length) {
-                                            var device3: hxd.Pad;
-                                            device3 = parentGc2.device;
-                                            var1970 = parentGc2.device.values[var1960];
-                                        } else {
-                                            var1970 = 0.0;
-                                        }
-                                        var var1975: Float = (var1952 < 0.0 ? parentGc2.deadZone : var1952);
-                                        var1977 = (-var1975 < var1970 && var1970 < var1975 ? 0.0 : var1970);
-                                    } else {
-                                        var1977 = 0.0;
-                                    }
-                                    var1941 += var1977;
-                                }
-                                offsetY1 = var1941 * var1781;
-                            }
-                        }
-                    }
-                } else {
-                    offsetY1 = 0.0;
-                }
-                if (!this.controller.manualLock && !this.controller.parent.isLocked && (this.controller.parent.exclusiveId == null || this.controller.parent.exclusiveId == this.controller.id) && !(Sys.time() < this.controller.parent.suspendTimer) && this.controller.parent.gc != null && this.controller.parent.gc.isPressed(13) && this.game.hero != null && this.game.hero._level == this) {
+                var inputSpeed:Int=1;var baseX:Float=0.0;var baseY:Float=0.0;            var controller3: tool.Controller.ControllerAccess = this.controller;
+                var var1583: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks: Array<Int> = controller3.getCameraSticks(null);
+                var offsetX1:Float;{var back:Int=30;var forward:Int=32;var deadZone:Null<Float>=controller3.rightDeadZone; if(controller3.isInputLocked()) {var f:Float=0.0;offsetX1=f;} else if(controller3.parent.isHeld(back)){var f:Float=-1.0*var1583;offsetX1=f;}else if(controller3.parent.isHeld(forward)) {var f:Float=1.0*var1583;offsetX1=f;}else if(controller3.parent.gc==null){var f:Float=0.0;offsetX1=f;}else {var total:Float=0.0;for(stick in cameraSticks)total+=controller3.parent.gc.stickValue(stick,deadZone);{var f:Float=total*var1583;offsetX1=f;}}}
+                var controller2: tool.Controller.ControllerAccess = this.controller;
+                var var1781: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks2: Array<Int> = controller2.getCameraSticks(true);
+                var offsetY1:Float;{var back:Int=31;var forward:Int=29;var deadZone:Null<Float>=controller2.rightDeadZone; if(controller2.isInputLocked()) {var f:Float=0.0;offsetY1=f;} else if(controller2.parent.isHeld(back)){var f:Float=-1.0*var1781;offsetY1=f;}else if(controller2.parent.isHeld(forward)) {var f:Float=1.0*var1781;offsetY1=f;}else if(controller2.parent.gc==null){var f:Float=0.0;offsetY1=f;}else {var total:Float=0.0;for(stick in cameraSticks2)total+=controller2.parent.gc.stickValue(stick,deadZone);{var f:Float=total*var1781;offsetY1=f;}}}
+                var input1540=this.controller;            if (!input1540.isInputLocked() && input1540.parent.gc != null && input1540.parent.gc.isPressed(13) && this.game.hero != null && this.game.hero._level == this) {
                     this.game.hero.setPosCase(Std.int(this.viewport.tx / 24.0), Std.int(this.viewport.ty / 24.0), null, null);
                 }
             }
@@ -6962,460 +4840,113 @@ import ui.hud.MiniMap;
     public function spawnEntitiesFromMarkers(r: Room, rseed: Rand, trapSpots: Array<{ var m: Marker; var r: Room; }>): Int {
         var randomWeaponSpawnersCount: Int = 0;
         for (m in r.markers) {
-            var rX: Int;
-            var x: Int;
-            rX = r.x;
-            var cx: Int;
-            cx = m.cx + r.x;
-            var rY: Int;
-            var y: Int;
-            rY = r.y;
-            var cy: Int;
-            cy = m.cy + r.y;
-            var mKind: String;
-            mKind = m.kind;
-            var mKind2: String;
-            var map2: LevelMap;
-            var mCustomId: String;
-            var mCustomId2: String;
-            var load2: hxd.res.Any;
-            var sound: hxd.res.Sound;
-            var volume: Int;
-            var var23: Float;
-            var var33: Float;
-            var pt: tool.CPoint;
-            var ptCx: Int;
-            var ptCy: Int;
-            var mCustomId3: String;
-            var rGenData: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-            var genDataSubTeleportTo: Int;
-            var mCustomId4: String;
-            var e: en.inter.BankSubTeleporter;
-            var barrel: en.inter.ExplosiveBarrel;
-            var var50: Bool;
-            var mCustomId5: String;
-            var args: Array<String>;
-            var cooldown: Float;
-            var lifeSpan: Float;
-            var delay: Float;
-            var mWidth3: Int;
-            var var731: Int;
-            var mHeight5: Int;
-            var var737: Int;
-            var mDir: Int;
-            var mCustomId6: String;
-            var d: en.inter.door.BossDoor;
-            var map4: LevelMap;
-            var var8: Room;
-            var parent2: Room;
-            var var761: Int;
-            var mCustomId7: String;
-            var ptCx2: Int;
-            var ptCy2: Int;
-            var mCustomId8: String;
-            var mWidth8: Int;
-            var var786: Int;
-            var mWidth9: Int;
-            var mWidth10: Int;
-            var mHeight9: Int;
-            var breakableWall: en.inter.BreakableWall;
-            var var801: String;
-            var mCustomId9: String;
-            var map5: LevelMap;
-            var var82: Null<Int>;
-            var infos2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-            var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-            var mCustomId10: String;
-            var radius: Float;
-            var var90: Null<Bool>;
-            var mCx: Int;
-            var var852: Int;
-            var mWidth11: Int;
-            var var856: Int;
-            var mCy: Int;
-            var var859: Int;
-            var mHeight10: Int;
-            var mCustomId11: String;
-            var var868: Null<Int>;
-            var var870: Null<Float>;
-            var dookuBreakableFloor: en.inter.DookuBreakableFloor;
-            var map6: LevelMap;
-            var mCx2: Int;
-            var var897: Int;
-            var mWidth14: Int;
-            var var901: Int;
-            var mCy2: Int;
-            var var904: Int;
-            var mHeight13: Int;
-            var var906: Int;
-            var mWidth15: Int;
-            var var915: Int;
-            var e1: en.inter.door.ElevatorDoor;
-            var mCustomId13: String;
-            var e2: en.inter.Examinable;
-            var var924: Null<Float>;
-            var mCustomId14: String;
-            var isBlue: Bool;
-            var mWidth16: Int;
-            var mWidth17: Int;
-            var mCustomId15: String;
-            var map7: LevelMap;
-            var mWidth18: Int;
-            var mHeight14: Int;
-            var e3: en.inter.HiddenTrigger;
-            var mCustomId18: String;
-            var map9: LevelMap;
-            var e3Cx: Int;
-            var e3Cy: Int;
-            var mWidth19: Int;
-            var var964: Int;
-            var mWidth20: Int;
-            var mHeight15: Int;
-            var map10: LevelMap;
-            var e3Cx2: Int;
-            var e3Cy2: Int;
-            var mWidth21: Int;
-            var var983: Int;
-            var mWidth22: Int;
-            var var1018: String;
-            var mCustomId19: String;
-            var mWidth23: Int;
-            var mHeight17: Int;
-            var mWidth24: Int;
-            var mHeight18: Int;
-            var mCx3: Int;
-            var var1026: Int;
-            var mWidth25: Int;
-            var mCy3: Int;
-            var var1032: Int;
-            var mHeight19: Int;
-            var teleport: en.inter.Teleport;
-            var mCustomId20: String;
-            var lightningWall: en.ltrap.LightningWall;
-            var mCustomId21: String;
-            var mPlayMode: String;
-            var var115: Bool;
-            var lightningWallChallenge: en.ltrap.LightningWallChallenge;
-            var mWidth26: Int;
-            var var1055: Int;
-            var mHeight20: Int;
-            var rX4: Int;
-            var var1062: Int;
-            var rY4: Int;
-            var var1065: Int;
-            var mWidth27: Int;
-            var mHeight21: Int;
-            var mCustomId22: String;
-            var var119: Bool;
-            var multiFloorElevator: en.inter.elevator.MultiFloorElevator;
-            var map12: LevelMap;
-            var mCx4: Int;
-            var var1075: Int;
-            var mWidth28: Int;
-            var var1079: Int;
-            var mCy4: Int;
-            var var1082: Int;
-            var mHeight22: Int;
-            var var1084: Int;
-            var mWidth29: Int;
-            var var1096: Int;
-            var e4: en.inter.PressurePlate;
-            var pullBomb: en.ltrap.PullBomb;
-            var map13: LevelMap;
-            var map14: LevelMap;
-            var dir: Int;
-            var rFlags: hxbit.EnumFlagsProxy.EnumFlagsData;
-            var map15: LevelMap;
-            var groundY: Int;
-            var var1135: Null<Int>;
-            var trap: en.ltrap.Pulley;
-            var map16: LevelMap;
-            var groundY2: Int;
-            var trapAttach: en.inter.PulleyAttachPoint;
-            var mCustomId23: String;
-            var map17: LevelMap;
-            var mapSeed: Int;
-            var spawner: en.inter.RandomActivableSpawner;
-            var var1154: Null<Float>;
-            var mCustomId24: String;
-            var map18: LevelMap;
-            var mapSeed2: Int;
-            var spawner1: en.inter.RandomBowSpawner;
-            var var1159: Null<Float>;
-            var mCustomId25: String;
-            var map19: LevelMap;
-            var mapSeed3: Int;
-            var spawner2: en.inter.RandomCCSpawner;
-            var var1164: Null<Float>;
-            var mCustomId26: String;
-            var map20: LevelMap;
-            var mapSeed4: Int;
-            var spawner3: en.inter.RandomShieldSpawner;
-            var var1170: Null<Float>;
-            var map21: LevelMap;
-            var e5: en.inter.RedTeleporter;
-            var mCustomId27: String;
-            var mPlayMode2: String;
-            var var124: Bool;
-            var lightningWallChallenge2: en.ltrap.LightningWallChallenge;
-            var shouldContinue: Bool;
-            var var1223: Int;
-            var var1235: Null<Int>;
-            var rotatingAxes: en.ltrap.RotatingAxes;
-            var var1243: Int;
-            var var1255: Null<Float>;
-            var rotatingBall: en.ltrap.RotatingBall;
-            var var1263: Int;
-            var var1276: Null<Float>;
-            var var1282: Null<Float>;
-            var mDir2: Int;
-            var mDir3: Null<Int>;
-            var mPlayMode3: String;
-            var var135: Bool;
-            var rotatingBallChallenge: en.ltrap.RotatingBallChallenge;
-            var mWidth32: Int;
-            var mHeight25: Int;
-            var split: Array<String>;
-            var rGenData2: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-            var genDataSubTeleportTo2: Int;
-            var mCustomId32: String;
-            var e6: en.inter.SubTeleporter;
-            var rGenData3: { @:optional var altarItemGroup: Null<Int>; @:optional var brLegendaryMultiTreasure: Null<Bool>; @:optional var broken: Null<Bool>; @:optional var cells: Null<Int>; @:optional var doorCost: Null<Int>; @:optional var doorCurse: Null<Int>; @:optional var flaskRefill: Null<Bool>; @:optional var forcePauseTimer: Null<Bool>; @:optional var forcedMerchantType: MerchantType; @:optional var isCliffPath: Null<Bool>; @:optional var itemInWall: String; @:optional var itemLevelBonus: Null<Int>; @:optional var killsMultiTreasure: Null<Bool>; @:optional var locked: Null<Bool>; @:optional var maxPerks: Null<Int>; @:optional var mins: Null<Float>; @:optional var noHealingShop: Null<Bool>; @:optional var shouldBeFlipped: Null<Bool>; @:optional var specificBiome: String; @:optional var subTeleportTo: Null<Int>; @:optional var timedMultiTreasure: Null<Bool>; @:optional var zDoorLock: Null<Bool>; @:optional var zDoorType: ZDoorType; };
-            var map22: LevelMap;
-            var mapMobDmgTier: Int;
-            var map23: LevelMap;
-            var rFlags4: hxbit.EnumFlagsProxy.EnumFlagsData;
-            var flagsValue: Int;
-            var var1408: Null<Int>;
-            var triggerTrap: en.ltrap.TriggerTrap;
-            var map24: LevelMap;
-            var shouldBeOpened: Bool;
-            var customId: String;
-            var door: en.inter.door.TriggeredDoor;
-            var mWidth33: Int;
-            var mWidth35: Int;
-            var mWidth36: Int;
-            var e7: en.inter.VineLadder;
+            var cx: Int = m.cx + r.x;
+            var cy: Int = m.cy + r.y;
+            var mKind: String = m.kind;
             switch (mKind) {
                 case "ATDoorOrange":
-                    mKind2 = m.kind;
                     (new en.inter.door.ATDoor(this, cx, cy, m.kind == "ATDoorBlue", m.xr)).init();
                 case "ATMDoor":
                     (new en.inter.door.BankMoneyCheckDoor(this, cx, cy)).init();
                 case "ATMMachine":
-                    map2 = this.map;
                     if (this.map.id != "Bank") {
                         break;
                     }
-                    mCustomId = m.customId;
                     (new en.inter.BankATMButton(this, cx, cy, m.customId == "1")).init();
                 case "ATSwitch":
                     (new en.inter.button.ATSwitch(this, cx, cy)).init();
                 case "AmbientAudio":
-                    mCustomId2 = m.customId;
-                    load2 = hxd.Res.load(m.customId);
-                    sound = load2.toSound();
-                    volume = 1;
+                    var load2: hxd.res.Any = hxd.Res.load(m.customId);
+                    var sound: hxd.res.Sound = load2.toSound();
+                    var volume: Int = 1;
                     if (m.width > 1 && m.height > 1) {
-                        var23 = cx;
-                        var33 = cy;
-                        var mWidth: Int;
-                        mWidth = m.width;
-                        var var34: Float;
-                        var34 = cx + m.width;
-                        var mHeight3: Int;
-                        mHeight3 = m.height;
-                        this.lAudio.addAmbientZone(sound, var23, var33, var34, cy + m.height, (volume : Float));
+                        this.lAudio.addAmbientZone(sound,cx,cy,cx+m.width,cy+m.height,volume);
                     } else {
                         if (m.width > 1) {
-                            var23 = cy;
-                            var33 = volume;
-                            var var666: Null<Float>;
-                            var666 = var33;
-                            var33 = cx * 24;
-                            var var38: Null<Float>;
-                            var38 = var33;
-                            var mWidth2: Int;
-                            mWidth2 = m.width;
-                            var33 = (cx + m.width) * 24;
-                            this.lAudio.addAmbientSegment(sound, false, var23, var666, var38, var33);
+                            this.lAudio.addAmbientSegment(sound,false,cy,(volume:Float),(cx*24:Float),((cx+m.width)*24:Float));
                         } else {
                             if (m.height > 1) {
-                                var23 = cx;
-                                var33 = volume;
-                                var var677: Null<Float>;
-                                var677 = var33;
-                                var33 = cy * 24;
-                                var var680: Null<Float>;
-                                var680 = var33;
-                                var mHeight4: Int;
-                                mHeight4 = m.height;
-                                var33 = (cy + m.height) * 24;
-                                this.lAudio.addAmbientSegment(sound, true, var23, var677, var680, var33);
+                                this.lAudio.addAmbientSegment(sound,true,cx,(volume:Float),(cy*24:Float),((cy+m.height)*24:Float));
                             } else {
                                 this.lAudio.addAmbientPoint(sound, cx * 24, cy * 24, (volume : Float));
                             }
                         }
                     }
                 case "BankEntrance":
-                    pt = r.getMarkerCenterByType("BankEntrance", null);
-                    ptCx = pt.cx;
-                    ptCy = pt.cy;
-                    (new en.inter.BankEntrance(this, ptCx, pt.cy)).init();
+                    var pt = r.getMarkerCenterByType("BankEntrance", null);
+                    (new en.inter.BankEntrance(this, (pt.cx), pt.cy)).init();
                 case "BankNpcDoor":
-                    mCustomId3 = m.customId;
                     (new en.inter.door.BankNpcDoor(this, cx, cy, m.customId == "main")).init();
                 case "BankSubTeleport":
-                    rGenData = r.genData;
-                    genDataSubTeleportTo = cast(r.genData.subTeleportTo, Int);
-                    mCustomId4 = m.customId;
-                    e = new en.inter.BankSubTeleporter(this, cx, cy, genDataSubTeleportTo, m.customId);
+                    var e=new en.inter.BankSubTeleporter(this,cx,cy,cast(r.genData.subTeleportTo,Int),m.customId);
                     e.init();
                 case "Barrel":
-                    barrel = new en.inter.ExplosiveBarrel(this, cx, cy, false, false);
+                    var barrel: en.inter.ExplosiveBarrel = new en.inter.ExplosiveBarrel(this, cx, cy, false, false);
                     barrel.init();
-                    var23 = cx;
-                    var23 += 0.5;
-                    var23 *= 24.0;
-                    var33 = cy;
-                    var33 += 0.5;
-                    var33 *= 24.0;
-                    barrel.setPosPixel(var23, var33);
+                    barrel.setPosPixel((cx+0.5)*24.0,(cy+0.5)*24.0);
                     barrel.duration = 99999.0;
-                    var50 = true;
                     barrel.durationOverriden = true;
                     barrel.activate();
                 case "BarrelSpawner":
-                    mCustomId5 = m.customId;
-                    args = m.customId.split(",");
-                    cooldown = Std.parseFloat(args[0]);
-                    if (args.length < 2) {
-                        lifeSpan = -1.0;
-                    } else {
-                        lifeSpan = Std.parseFloat(args[1]);
-                    }
-                    if (args.length < 3) {
-                        delay = -1.0;
-                    } else {
-                        delay = Std.parseFloat(args[2]);
-                    }
-                    mWidth3 = m.width;
-                    var731 = Std.int(cx + m.width * 0.5);
-                    mHeight5 = m.height;
-                    var737 = Std.int(cy + m.height * 0.5);
-                    mDir = m.dir;
-                    (new en.BarrelSpawner(this, var731, var737, m.dir, cooldown, lifeSpan, delay)).init();
+                    var args: Array<String> = m.customId.split(",");
+                    var cooldown = Std.parseFloat(args[0]);
+                    var lifeSpan=args.length<2?-1.0:Std.parseFloat(args[1]);
+                    var delay=args.length<3?-1.0:Std.parseFloat(args[2]);
+                    (new en.BarrelSpawner(this,Std.int(cx+m.width*0.5),Std.int(cy+m.height*0.5),m.dir,cooldown,lifeSpan,delay)).init();
                 case "BossDoor":
-                    mCustomId6 = m.customId;
-                    var50 = m.customId == "main";
-                    d = new en.inter.door.BossDoor(this, cx, cy, var50);
+                    var d=new en.inter.door.BossDoor(this,cx,cy,m.customId=="main");
                     d.init();
-                    map4 = this.map;
-                    if (this.map.infos.id != "Swamp") {
-                        continue;
-                    }
-                    if (d._level == null) {
-                        var8 = null;
-                    } else {
-                        var var744: LevelMap = (d._level == null ? null : d._level.map);
-                        var8 = var744.getRoomAt(d.cx, d.cy);
-                    }
-                    parent2 = var8.parent;
-                    if (var8.parent.rGroup == 71) {
-                        var var752: Room;
+                    if(this.map.infos.id=="Swamp"){
+                        var var8: Room;
                         if (d._level == null) {
-                            var752 = null;
+                            var8 = null;
                         } else {
-                            var var754: LevelMap = (d._level == null ? null : d._level.map);
-                            var752 = var754.getRoomAt(d.cx, d.cy);
+                            var8 = ((d._level == null ? null : d._level.map)).getRoomAt(d.cx, d.cy);
                         }
-                        var parent3: Room;
-                        parent3 = var752.parent;
-                        var761 = (var752.parent.rType == "Combat" ? 1 : -1);
-                    } else {
-                        var761 = -1;
-                    }
-                    d.openAndUnlock(var761);
-                case "BossRushDoor":
-                    mCustomId7 = m.customId;
-                    pt = r.getMarkerCenterByType("BossRushDoor", m.customId);
-                    ptCx2 = pt.cx;
-                    ptCy2 = pt.cy;
-                    mCustomId8 = m.customId;
-                    (new en.inter.door.BossRushDoor(this, ptCx2, ptCy2, m.customId)).init();
-                case "BossSpot", "MoneyDoor":
+                        d.openAndUnlock(var8.parent.rGroup==71 && (d._level==null?null:(d._level==null?null:d._level.map).getRoomAt(d.cx,d.cy)).parent.rType=="Combat"?1:-1);
+                    }            case "BossRushDoor":
+                    var pt = r.getMarkerCenterByType("BossRushDoor", m.customId);
+                    (new en.inter.door.BossRushDoor(this, (pt.cx), (pt.cy), m.customId)).init();
+                case "BossSpot":
                     continue;
                 case "BreakableGround":
                     if (m.customId == "triggered") {
-                        var mWidth4: Int;
-                        mWidth4 = m.width;
-                        var mHeight: Int;
-                        mHeight = m.height;
-                        (new en.inter.BreakableGroundTriggered(this, cx, cy, mWidth4, m.height)).init();
+                        (new en.inter.BreakableGroundTriggered(this, cx, cy, (m.width), m.height)).init();
                     } else {
-                        var mWidth5: Int;
-                        mWidth5 = m.width;
-                        var mHeight6: Int;
-                        mHeight6 = m.height;
-                        (new en.inter.BreakableGround(this, cx, cy, mWidth5, m.height)).init();
+                        (new en.inter.BreakableGround(this, cx, cy, (m.width), m.height)).init();
                     }
                     this.reparsePlatformPointsNeeded = null;
                 case "BreakableGroundConditional":
                     if (m.customId == "triggered") {
-                        var mWidth6: Int;
-                        mWidth6 = m.width;
-                        var mHeight7: Int;
-                        mHeight7 = m.height;
-                        (new en.inter.BreakableGroundTriggered(this, cx, cy, mWidth6, m.height)).init();
+                        (new en.inter.BreakableGroundTriggered(this, cx, cy, (m.width), m.height)).init();
                     } else {
-                        var mWidth7: Int;
-                        mWidth7 = m.width;
-                        var mHeight8: Int;
-                        mHeight8 = m.height;
-                        var var780: String = (m.itemId == null ? "GenericKey" : m.itemId);
-                        var var782: String = (m.customId == null ? "minimapBreakableGround" : m.customId);
-                        (new en.inter.BreakableGroundConditional(this, cx, cy, mWidth7, mHeight8, var780, var782)).init();
+                        (new en.inter.BreakableGroundConditional(this, cx, cy, (m.width), (m.height), ((m.itemId == null ? "GenericKey" : m.itemId)), ((m.customId == null ? "minimapBreakableGround" : m.customId)))).init();
                     }
                     this.reparsePlatformPointsNeeded = null;
                 case "BreakableOneWay":
-                    mWidth8 = m.width;
-                    var786 = m.width + cx;
-                    for (i in cx...var786) {
+                    for (i in cx...(m.width + cx)) {
                         (new en.inter.BreakableOneWay(this, i, cy, 1, m.height, m.customId == null || m.customId == "")).init();
                     }
                 case "BreakableTile":
-                    mWidth9 = m.width;
-                    for (i in 0...mWidth9) {
-                        var mHeight2: Int;
-                        mHeight2 = m.height;
-                        for (j in 0...mHeight2) {
-                            var horizontal: Bool;
-                            horizontal = false;
-                            if (m.height < m.width) {
+                    for (i in 0...(m.width)) {
+                        for (j in 0...(m.height)) {
+                            var horizontal: Bool = false;
+                            if (m.width > m.height) {
                                 horizontal = true;
                             }
-                            var bTile: en.inter.BreakableTile;
-                            bTile = new en.inter.BreakableTile(this, cx + i, cy + j, 1, 1, horizontal);
+                            var bTile: en.inter.BreakableTile = new en.inter.BreakableTile(this, cx + i, cy + j, 1, 1, horizontal);
                             bTile.init();
                         }
                     }
                     this.reparsePlatformPointsNeeded = null;
                 case "BreakableWall":
-                    mWidth10 = m.width;
-                    mHeight9 = m.height;
-                    breakableWall = new en.inter.BreakableWall(this, cx, cy, mWidth10, m.height);
+                    var breakableWall: en.inter.BreakableWall = new en.inter.BreakableWall(this, cx, cy, (m.width), m.height);
                     breakableWall.init();
                     this.reparsePlatformPointsNeeded = null;
                 case "BulletBomb":
                     (new en.ltrap.BulletBomb(this, cx, cy)).init();
                 case "CardLockedDoor":
-                    if (m.itemId == null) {
-                        var801 = "GenericKey";
-                    } else {
-                        var801 = m.itemId;
-                    }
-                    mCustomId9 = m.customId;
-                    (new en.inter.door.CardLockedDoor(this, cx, cy, var801, m.customId)).init();
+                    (new en.inter.door.CardLockedDoor(this, cx, cy, m.itemId==null?"GenericKey":m.itemId, m.customId)).init();
                 case "CarnivorousPlant":
                     (new en.ltrap.CarnivorousPlant(this, cx, cy, null)).init();
                 case "CellShrine":
@@ -7423,187 +4954,88 @@ import ui.hud.MiniMap;
                 case "CustomEntity":
                     this.spawnCustomEntity(r, m, cx, cy);
                 case "DarknessRemover":
-                    map5 = this.map;
-                    var82 = 3;
-                    infos2 = (cast map5.infos);
-                    infosFlagsProps = map5.infos.flagsProps;
-                    if (null != null) {
-                        var50 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            var50 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            if (var82 != null) {
-                                var50 = infosFlagsProps.gameplayFlags & 1 << cast(var82, Int) != 0;
-                            } else {
-                                if (null != null) {
-                                    var50 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                                } else {
-                                    var50 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                                }
-                            }
+                    var map5: LevelMap = this.map;
+                    var gen:Null<Int>=null;var loot:Null<Int>=null;var gameplay:Null<Int>=3;var meta:Null<Int>=null;var visual:Null<Int>=null;
+                    var fp=map5.infos.flagsProps;
+                    if ((if(gen!=null)fp.genFlags & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags & 1 << cast(visual,Int)!=0 else true) || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && map5.infos.group != 3 && map5.infos.group != 1) {
+                        var radius: Float = Std.parseFloat(m.customId);
+                        if (Math.isNaN(radius) || radius == 0.0) {
+                            radius = cast 8;
                         }
-                    }
-                    if (!var50 && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || map5.infos.group == 3 || map5.infos.group == 1)) {
-                        continue;
-                    }
-                    mCustomId10 = m.customId;
-                    radius = Std.parseFloat(m.customId);
-                    var50 = Math.isNaN(radius);
-                    if (var50 || radius == 0.0) {
-                        radius = cast 8;
-                    }
-                    var50 = radius < 0.0;
-                    var90 = radius < 0.0;
-                    if (var90 == null) {
-                        var50 = false;
-                        var90 = false;
-                    }
-                    mCx = m.cx;
-                    var852 = r.x + m.cx;
-                    mWidth11 = m.width;
-                    var856 = var852 + (m.width >> 1);
-                    mCy = m.cy;
-                    var859 = r.y + m.cy;
-                    mHeight10 = m.height;
-                    (new en.inter.DarknessRemover(this, var856, var859 + (m.height >> 1), (radius < 0.0 ? -radius : radius), var90)).init();
+                        var var90: Null<Bool> = radius < 0.0;
+                        if (var90 == null) {
+                            var90 = false;
+                        }
+                        (new en.inter.DarknessRemover(this, ((r.x + m.cx) + (m.width >> 1)), (r.y + m.cy) + (m.height >> 1), ((radius < 0.0 ? -radius : radius):Float), var90)).init();}
                 case "DookuBreakableFloor":
-                    mCustomId11 = m.customId;
-                    var868 = 0;
-                    var23 = cast 0;
-                    var870 = var23;
-                    dookuBreakableFloor = new en.inter.DookuBreakableFloor(this, cx, cy, mCustomId11, var868, var870);
+                    var dookuBreakableFloor: en.inter.DookuBreakableFloor = new en.inter.DookuBreakableFloor(this, cx, cy, (m.customId), (0), (cast 0:Float));
                     dookuBreakableFloor.init();
                     this.reparsePlatformPointsNeeded = null;
                 case "Door":
                     (new en.inter.door.BasicDoor(this, cx, cy, m.xr)).init();
                 case "Elevator":
                     if (m.customId == "purpleElevator") {
-                        var rX2: Int;
-                        rX2 = r.x;
-                        var var876: Int;
-                        var876 = m.cx + r.x;
-                        var rY2: Int;
-                        rY2 = r.y;
-                        var var879: Int;
-                        var879 = m.cy + r.y;
-                        var mWidth12: Int;
-                        mWidth12 = m.width;
-                        var mHeight11: Int;
-                        mHeight11 = m.height;
-                        var50 = false;
-                        (new en.inter.elevator.PurpleElevator(this, var876, var879, mWidth12, mHeight11, false)).init();
+                        (new en.inter.elevator.PurpleElevator(this, (m.cx + r.x), (m.cy + r.y), (m.width), (m.height), false)).init();
                     } else {
-                        var rX3: Int;
-                        rX3 = r.x;
-                        var var884: Int;
-                        var884 = m.cx + r.x;
-                        var rY3: Int;
-                        rY3 = r.y;
-                        var var887: Int;
-                        var887 = m.cy + r.y;
-                        var mWidth13: Int;
-                        mWidth13 = m.width;
-                        var mHeight12: Int;
-                        mHeight12 = m.height;
-                        var mCustomId12: String;
-                        mCustomId12 = m.customId;
-                        (new SimpleElevator(this, var884, var887, mWidth13, mHeight12, m.customId == "top" || m.customId == "up")).init();
+                        (new SimpleElevator(this, (m.cx + r.x), (m.cy + r.y), (m.width), (m.height), m.customId == "top" || m.customId == "up")).init();
                     }
-                    map6 = this.map;
-                    mCx2 = m.cx;
-                    var897 = r.x + m.cx;
-                    mWidth14 = m.width;
-                    var901 = var897 + (m.width >> 1);
-                    mCy2 = m.cy;
-                    var904 = r.y + m.cy;
-                    mHeight13 = m.height;
-                    var906 = var904 + m.height;
-                    mWidth15 = m.width;
-                    var23 = m.width;
-                    var33 = 0.5;
-                    var23 *= 0.5;
+                    var map6: LevelMap = this.map;
+                    var var901: Int = (r.x + m.cx) + (m.width >> 1);
+                    var var906: Int = (r.y + m.cy) + m.height-1;
+                    var var23 = m.width * 0.5;
+                    var var915: Int;
                     if (var23 > 0.0) {
-                        var var912: Int;
-                        var912 = Std.int(var23 + 0.5);
+                        var var912: Int = Std.int(var23 + 0.5);
                         var915 = (var912 < var23 ? var912 + 1 : var912);
                     } else {
                         if (var23 < 0.0) {
-                            var var918: Int;
-                            var918 = Std.int(var23 - 0.5);
+                            var var918: Int = Std.int(var23 - 0.5);
                             var915 = (var918 < var23 ? var918 + 1 : var918);
                         } else {
                             var915 = 0;
                         }
                     }
-                    map6.addPlatformOccupation(var901, var906 - 1, var915);
+                    map6.addPlatformOccupation(var901, var906, var915);
                 case "ElevatorDoor":
-                    e1 = new en.inter.door.ElevatorDoor(this, cx, cy);
+                    var e1: en.inter.door.ElevatorDoor = new en.inter.door.ElevatorDoor(this, cx, cy);
                     e1.init();
                 case "Examinable":
-                    mCustomId13 = m.customId;
-                    e2 = new en.inter.Examinable(this, cx, cy, m.customId);
+                    var e2: en.inter.Examinable = new en.inter.Examinable(this, cx, cy, m.customId);
                     e2.init();
-                    var23 = m.xr;
-                    var924 = var23;
-                    var23 = m.yr;
-                    var33 = 1.0;
-                    var23 += 1.0;
-                    e2.setPosCase(cx, cy, var924, var23);
-                case "ExplosiveBarrel":
-                    var50 = false;
+                    e2.setPosCase(cx,cy,m.xr,m.yr+1.0);            case "ExplosiveBarrel":
                     (new en.inter.ExplosiveBarrel(this, cx, cy, false, false)).init();
                 case "FireAreaEmitter":
-                    mCustomId14 = m.customId;
-                    isBlue = m.customId == "blue";
-                    mWidth16 = m.width;
+                    var isBlue: Bool = m.customId == "blue";
                     (new en.deco.FireAreaEmitter(this, cx, cy, m.width, isBlue)).init();
                 case "FlipPF":
-                    mWidth17 = m.width;
                     (new en.ltrap.FlipPF(this, cx, cy, m.width)).init();
                 case "FocusCamera":
-                    mCustomId15 = m.customId;
                     (new en.FocusEntity(this, cx, cy, m.customId == "noSightCheck")).init();
                 case "ForceField":
-                    map7 = this.map;
                     if (this.map.infos.id == "SwampHeart") {
                         (new en.mob.boss.mamaTick.TickWall(this, cx, cy, false)).init();
                     } else {
-                        var map8: LevelMap;
-                        map8 = this.map;
                         if (this.map.infos.id == "DeathArena") {
-                            var mCustomId16: String;
-                            mCustomId16 = m.customId;
                             (new en.mob.boss.death.DeathArenaWall(this, cx, cy, m.customId == "close" || m.customId == "closed")).init();
                         } else {
-                            var mCustomId17: String;
-                            mCustomId17 = m.customId;
                             (new en.inter.ForceField(this, cx, cy, m.customId == "close" || m.customId == "closed")).init();
                         }
                     }
                 case "GenericEventTrigger":
-                    var23 = cx;
-                    mWidth18 = m.width;
-                    mHeight14 = m.height;
-                    e3 = new en.inter.HiddenTrigger(this, var23, cy, mWidth18, m.height);
+                    var e3 = new en.inter.HiddenTrigger(this, cx, cy, (m.width), m.height);
                     e3.init();
-                    mCustomId18 = m.customId;
                     e3.genericEventId = m.customId;
-                    map9 = this.map;
-                    e3Cx = e3.cx;
-                    e3Cy = e3.cy;
-                    mWidth19 = m.width;
-                    var23 = m.width;
-                    var33 = 0.5;
-                    var23 *= 0.5;
+                    var map9: LevelMap = this.map;
+                    var e3Cx: Int = e3.cx;
+                    var e3Cy: Int = e3.cy;
+                    var var23 = m.width * 0.5;
+                    var var964: Int;
                     if (var23 > 0.0) {
-                        var var961: Int;
-                        var961 = Std.int(var23 + 0.5);
+                        var var961: Int = Std.int(var23 + 0.5);
                         var964 = (var961 < var23 ? var961 + 1 : var961);
                     } else {
                         if (var23 < 0.0) {
-                            var var967: Int;
-                            var967 = Std.int(var23 - 0.5);
+                            var var967: Int = Std.int(var23 - 0.5);
                             var964 = (var967 < var23 ? var967 + 1 : var967);
                         } else {
                             var964 = 0;
@@ -7611,26 +5043,19 @@ import ui.hud.MiniMap;
                     }
                     map9.addPlatformOccupation(e3Cx, e3Cy, var964);
                 case "HiddenTrigger":
-                    var23 = cx;
-                    mWidth20 = m.width;
-                    mHeight15 = m.height;
-                    e3 = new en.inter.HiddenTrigger(this, var23, cy, mWidth20, m.height);
+                    var e3 = new en.inter.HiddenTrigger(this, cx, cy, (m.width), m.height);
                     e3.init();
-                    map10 = this.map;
-                    e3Cx2 = e3.cx;
-                    e3Cy2 = e3.cy;
-                    mWidth21 = m.width;
-                    var23 = m.width;
-                    var33 = 0.5;
-                    var23 *= 0.5;
+                    var map10: LevelMap = this.map;
+                    var e3Cx2: Int = e3.cx;
+                    var e3Cy2: Int = e3.cy;
+                    var var23 = m.width * 0.5;
+                    var var983: Int;
                     if (var23 > 0.0) {
-                        var var980: Int;
-                        var980 = Std.int(var23 + 0.5);
+                        var var980: Int = Std.int(var23 + 0.5);
                         var983 = (var980 < var23 ? var980 + 1 : var980);
                     } else {
                         if (var23 < 0.0) {
-                            var var986: Int;
-                            var986 = Std.int(var23 - 0.5);
+                            var var986: Int = Std.int(var23 - 0.5);
                             var983 = (var986 < var23 ? var986 + 1 : var986);
                         } else {
                             var983 = 0;
@@ -7638,355 +5063,181 @@ import ui.hud.MiniMap;
                     }
                     map10.addPlatformOccupation(e3Cx2, e3Cy2, var983);
                 case "Invisible":
-                    mWidth22 = m.width;
-                    for (i in 0...mWidth22) {
-                        var mHeight16: Int;
-                        mHeight16 = m.height;
-                        for (j in 0...mHeight16) {
-                            var map11: LevelMap;
-                            map11 = this.map;
-                            var wid2: Int;
-                            wid2 = map11.wid;
-                            var colData: Int;
-                            colData = map11.collisions[cx + i + (cy + j) * map11.wid];
+                    for (i in 0...(m.width)) {
+                        for (j in 0...(m.height)) {
+                            var map11: LevelMap = this.map;
+                            var colData: Int = map11.collisions[cx + i + (cy + j) * map11.wid];
                             colData = colData | 32;
-                            var map3: LevelMap;
-                            map3 = this.map;
-                            var collisions2: Array<Int>;
-                            collisions2 = map3.collisions;
-                            var wid3: Int;
-                            wid3 = map3.wid;
+                            var map3: LevelMap = this.map;
+                            var collisions2: Array<Int> = map3.collisions;
                             collisions2[cx + i + (cy + j) * map3.wid] = colData;
                         }
                     }
                 case "KeyLockedDoor":
-                    if (m.itemId == null) {
-                        var1018 = "GenericKey";
-                    } else {
-                        var1018 = m.itemId;
-                    }
-                    mCustomId19 = m.customId;
-                    (new en.inter.door.LockedDoor(this, cx, cy, var1018, m.customId)).init();
+                    (new en.inter.door.LockedDoor(this, cx, cy, m.itemId==null?"GenericKey":m.itemId, m.customId)).init();
                 case "Lava":
-                    mWidth23 = m.width;
-                    mHeight17 = m.height;
-                    (new en.ltrap.Lava(this, cx, cy, mWidth23, m.height)).init();
+                    (new en.ltrap.Lava(this, cx, cy, (m.width), m.height)).init();
                 case "LavaGiant":
-                    mWidth24 = m.width;
-                    mHeight18 = m.height;
-                    (new en.ltrap.LavaGiant(this, cx, cy, mWidth24, m.height)).init();
+                    (new en.ltrap.LavaGiant(this, cx, cy, (m.width), m.height)).init();
                 case "LevelTeleport":
-                    mCx3 = m.cx;
-                    var1026 = r.x + m.cx;
-                    mWidth25 = m.width;
-                    x = var1026 + (m.width >> 1);
-                    mCy3 = m.cy;
-                    var1032 = r.y + m.cy;
-                    mHeight19 = m.height;
-                    y = var1032 + m.height - 1;
-                    teleport = new en.inter.Teleport(this, x, y);
+                    var x = (r.x + m.cx) + (m.width >> 1);
+                    var y = (r.y + m.cy) + m.height - 1;
+                    var teleport: en.inter.Teleport = new en.inter.Teleport(this, x, y);
                     teleport.init();
                     this.map.addPlatformOccupation(x, y, 3);
                 case "LightningWall":
-                    mCustomId20 = m.customId;
-                    lightningWall = new en.ltrap.LightningWall(this, cx, cy, m.customId);
+                    var lightningWall: en.ltrap.LightningWall = new en.ltrap.LightningWall(this, cx, cy, m.customId);
                     lightningWall.init();
                     this.map.addPlatformOccupation(cx, cy, 2);
                 case "LightningWallChallenge":
-                    mCustomId21 = m.customId;
-                    var23 = cast 0;
-                    mPlayMode = m.playMode;
-                    var115 = m.playMode != "OutOfChallenge";
-                    lightningWallChallenge = new en.ltrap.LightningWallChallenge(this, cx, cy, mCustomId21, false, var23, var115);
+                    var lightningWallChallenge: en.ltrap.LightningWallChallenge = new en.ltrap.LightningWallChallenge(this, cx, cy, (m.customId), false, (cast 0:Float), (m.playMode != "OutOfChallenge"));
                     lightningWallChallenge.init();
                     this.map.addPlatformOccupation(cx, cy, 2);
                 case "LocalViewportLimit":
-                    mWidth26 = m.width;
-                    var1055 = m.width + 1;
-                    mHeight20 = m.height;
-                    this.localViewportLimits.push(new tool.CRect(cx, cy, var1055, m.height + 1));
-                case "MultiFloorElevator":
-                    rX4 = r.x;
-                    var1062 = m.cx + r.x;
-                    rY4 = r.y;
-                    var1065 = m.cy + r.y;
-                    mWidth27 = m.width;
-                    mHeight21 = m.height;
-                    mCustomId22 = m.customId;
-                    var119 = m.customId == "top" || m.customId == "up";
-                    multiFloorElevator = new en.inter.elevator.MultiFloorElevator(this, var1062, var1065, mWidth27, mHeight21, var119);
+                    this.localViewportLimits.push(new tool.CRect(cx, cy, (m.width + 1), m.height + 1));
+                case "MoneyDoor":            case "MultiFloorElevator":
+                    var multiFloorElevator: en.inter.elevator.MultiFloorElevator = new en.inter.elevator.MultiFloorElevator(this, (m.cx + r.x), (m.cy + r.y), (m.width), (m.height), m.customId=="top" || m.customId=="up");
                     multiFloorElevator.init();
-                    map12 = this.map;
-                    mCx4 = m.cx;
-                    var1075 = r.x + m.cx;
-                    mWidth28 = m.width;
-                    var1079 = var1075 + (m.width >> 1);
-                    mCy4 = m.cy;
-                    var1082 = r.y + m.cy;
-                    mHeight22 = m.height;
-                    var1084 = var1082 + m.height;
-                    mWidth29 = m.width;
-                    var33 = m.width;
-                    var33 *= 0.5;
+                    var map12: LevelMap = this.map;
+                    var var1079: Int = (r.x + m.cx) + (m.width >> 1);
+                    var var1084: Int = (r.y + m.cy) + m.height-1;
+                    var var33 = m.width * 0.5;
+                    var var1096: Int;
                     if (var33 > 0.0) {
-                        var var1092: Int;
-                        var1092 = Std.int(var33 + 0.5);
+                        var var1092: Int = Std.int(var33 + 0.5);
                         var1096 = (var1092 < var33 ? var1092 + 1 : var1092);
                     } else {
                         if (var33 < 0.0) {
-                            var var1100: Int;
-                            var1100 = Std.int(var33 - 0.5);
+                            var var1100: Int = Std.int(var33 - 0.5);
                             var1096 = (var1100 < var33 ? var1100 + 1 : var1100);
                         } else {
                             var1096 = 0;
                         }
                     }
-                    map12.addPlatformOccupation(var1079, var1084 - 1, var1096);
+                    map12.addPlatformOccupation(var1079, var1084, var1096);
                 case "MultiPressurePlate":
-                    e4 = new en.inter.PressurePlate(this, cx, cy);
+                    var e4 = new en.inter.PressurePlate(this, cx, cy);
                     e4.init();
                     e4.multiUse = true;
-                    if (m.customId == null || m.customId == "") {
-                        continue;
-                    }
-                    e4.triggerId = m.customId;
+                    if (m.customId != null && m.customId != "") {                e4.triggerId = m.customId;}
                 case "Npc":
                     this.spawnNpc(r, m, cx, cy);
                 case "PullBomb":
-                    pullBomb = new en.ltrap.PullBomb(this, cx, cy);
+                    var pullBomb: en.ltrap.PullBomb = new en.ltrap.PullBomb(this, cx, cy);
                     pullBomb.init();
-                    map13 = this.map;
-                    if (this.map.getGroundY(cx, cy) - cy > 5) {
-                        continue;
-                    }
-                    map14 = this.map;
-                    this.map.addPlatformOccupation(cx, this.map.getGroundY(cx, cy), 3);
+                    if (this.map.getGroundY(cx, cy) - cy <= 5) {                this.map.addPlatformOccupation(cx, this.map.getGroundY(cx, cy), 3);}
                 case "Pulley":
-                    dir = (m.customId == "left" ? -1 : 1);
-                    rFlags = r.flags;
-                    var119 = r.flags.value & 4 != 0;
-                    map15 = this.map;
-                    groundY = this.map.getGroundY(cx + -(2 * dir), cy + 1);
-                    var33 = groundY - cy;
-                    var1135 = Std.int(var33);
+                    var dir = (m.customId == "left" ? -1 : 1);
+                    var var119 = r.flags.value & 4 != 0;
+                    var groundY: Int = this.map.getGroundY(cx + -(2 * dir), cy + 1);
+                    var var1135: Null<Int> = Std.int((groundY - cy:Float));
                     if (var1135 == null) {
                         var1135 = 4;
                     }
-                    trap = new en.ltrap.Pulley(this, cx, cy, var119, dir, var1135);
+                    var trap: en.ltrap.Pulley = new en.ltrap.Pulley(this, cx, cy, var119, dir, var1135);
                     trap.init();
                     this.map.addPlatformOccupation(cx, cy, 2);
-                    map16 = this.map;
-                    groundY2 = this.map.getGroundY(cx - 2 * dir, cy + 1);
-                    trapAttach = new en.inter.PulleyAttachPoint(this, cx - 2 * dir, groundY2, trap);
+                    var trapAttach: en.inter.PulleyAttachPoint = new en.inter.PulleyAttachPoint(this, cx - 2 * dir, this.map.getGroundY(cx-2*dir,cy+1), trap);
                     trapAttach.init();
                     trap.triggerPlate = trapAttach;
                 case "RandomActivableSpawner":
-                    mCustomId23 = m.customId;
-                    map17 = this.map;
-                    mapSeed = this.map.seed;
-                    spawner = new en.inter.RandomActivableSpawner(this, cx, cy, mCustomId23, mapSeed, randomWeaponSpawnersCount);
+                    var spawner: en.inter.RandomActivableSpawner = new en.inter.RandomActivableSpawner(this, cx, cy, (m.customId), this.map.seed, randomWeaponSpawnersCount);
                     spawner.init();
-                    var33 = m.xr;
-                    var1154 = var33;
-                    var33 = m.yr;
-                    spawner.setPosCase(cx, cy, var1154, var33);
+                    spawner.setPosCase(cx, cy, m.xr, m.yr);
                     randomWeaponSpawnersCount++;
                 case "RandomBowSpawner":
-                    mCustomId24 = m.customId;
-                    map18 = this.map;
-                    mapSeed2 = this.map.seed;
-                    spawner1 = new en.inter.RandomBowSpawner(this, cx, cy, mCustomId24, mapSeed2, randomWeaponSpawnersCount);
+                    var spawner1: en.inter.RandomBowSpawner = new en.inter.RandomBowSpawner(this, cx, cy, (m.customId), this.map.seed, randomWeaponSpawnersCount);
                     spawner1.init();
-                    var33 = m.xr;
-                    var1159 = var33;
-                    var33 = m.yr;
-                    spawner1.setPosCase(cx, cy, var1159, var33);
+                    spawner1.setPosCase(cx, cy, m.xr, m.yr);
                     randomWeaponSpawnersCount++;
                 case "RandomCCSpawner":
-                    mCustomId25 = m.customId;
-                    map19 = this.map;
-                    mapSeed3 = this.map.seed;
-                    spawner2 = new en.inter.RandomCCSpawner(this, cx, cy, mCustomId25, mapSeed3, randomWeaponSpawnersCount);
+                    var spawner2: en.inter.RandomCCSpawner = new en.inter.RandomCCSpawner(this, cx, cy, (m.customId), this.map.seed, randomWeaponSpawnersCount);
                     spawner2.init();
-                    var33 = m.xr;
-                    var1164 = var33;
-                    var33 = m.yr;
-                    spawner2.setPosCase(cx, cy, var1164, var33);
+                    spawner2.setPosCase(cx, cy, m.xr, m.yr);
                     randomWeaponSpawnersCount++;
                 case "RandomLevelSpecificTrap":
                     trapSpots.push({ r: r, m: m });
                 case "RandomShieldSpawner":
-                    mCustomId26 = m.customId;
-                    map20 = this.map;
-                    mapSeed4 = this.map.seed;
-                    spawner3 = new en.inter.RandomShieldSpawner(this, cx, cy, mCustomId26, mapSeed4, randomWeaponSpawnersCount);
+                    var spawner3: en.inter.RandomShieldSpawner = new en.inter.RandomShieldSpawner(this, cx, cy, (m.customId), this.map.seed, randomWeaponSpawnersCount);
                     spawner3.init();
-                    var33 = m.xr;
-                    var1170 = var33;
-                    var33 = m.yr;
-                    spawner3.setPosCase(cx, cy, var1170, var33);
+                    spawner3.setPosCase(cx, cy, m.xr, m.yr);
                     randomWeaponSpawnersCount++;
                 case "RedTeleporter":
-                    map21 = this.map;
+                    var e5: en.inter.RedTeleporter;
                     if (this.map.id == "T_Castle") {
-                        var game2: pr.Game;
-                        game2 = this.game;
-                        if (cast(this.game.user.story.getNpcProgress(NpcId.Fisherfish), Int) < 3) {
-                            continue;
-                        }
-                        var mCx5: Int;
-                        mCx5 = m.cx;
-                        var var1181: Int;
-                        var1181 = r.x + m.cx;
-                        var mWidth30: Int;
-                        mWidth30 = m.width;
-                        var var1185: Int;
-                        var1185 = var1181 + (m.width >> 1);
-                        var mCy5: Int;
-                        mCy5 = m.cy;
-                        var var1188: Int;
-                        var1188 = r.y + m.cy;
-                        var mHeight23: Int;
-                        mHeight23 = m.height;
-                        var var1190: Int;
-                        var1190 = var1188 + m.height;
-                        e5 = new en.inter.RedTeleporter(this, var1185, var1190 - 1);
-                        e5.init();
+                        if (cast(this.game.user.story.getNpcProgress(NpcId.Fisherfish), Int) >= 3) {
+                            e5 = new en.inter.RedTeleporter(this, ((r.x + m.cx) + (m.width >> 1)), ((r.y + m.cy) + m.height) - 1);
+                            e5.init();}
                     } else {
-                        var mCx6: Int;
-                        mCx6 = m.cx;
-                        var var1195: Int;
-                        var1195 = r.x + m.cx;
-                        var mWidth31: Int;
-                        mWidth31 = m.width;
-                        var var1199: Int;
-                        var1199 = var1195 + (m.width >> 1);
-                        var mCy6: Int;
-                        mCy6 = m.cy;
-                        var var1202: Int;
-                        var1202 = r.y + m.cy;
-                        var mHeight24: Int;
-                        mHeight24 = m.height;
-                        var var1204: Int;
-                        var1204 = var1202 + m.height;
-                        e5 = new en.inter.RedTeleporter(this, var1199, var1204 - 1);
+                        e5 = new en.inter.RedTeleporter(this, ((r.x + m.cx) + (m.width >> 1)), ((r.y + m.cy) + m.height) - 1);
                         e5.init();
                     }
                 case "RetractableLightningWallChallenge":
-                    mCustomId27 = m.customId;
-                    if (m.offset == null) {
-                        var33 = 0.0;
-                    } else {
-                        var33 = Std.parseFloat(m.offset);
-                    }
-                    mPlayMode2 = m.playMode;
-                    var124 = m.playMode != "OutOfChallenge";
-                    lightningWallChallenge2 = new en.ltrap.LightningWallChallenge(this, cx, cy, mCustomId27, true, var33, var124);
+                    var lightningWallChallenge2: en.ltrap.LightningWallChallenge = new en.ltrap.LightningWallChallenge(this, cx, cy, (m.customId), true, m.offset==null?0.0:Std.parseFloat(m.offset), (m.playMode != "OutOfChallenge"));
                     lightningWallChallenge2.init();
                     this.map.addPlatformOccupation(cx, cy, 2);
                 case "AutoRetractableSpikes", "RetractableSpikes", "RetractableSpikesChallenge", "Spikes", "TriggeredSpikes":
-                    shouldContinue = this.spawnSpikes(m, cx, cy);
+                    var shouldContinue: Bool = this.spawnSpikes(m, cx, cy);
                     if (shouldContinue) {
                         continue;
                     }
                     continue;
                 case "RotatingAxes":
+                    var var1223: Int;
                     if (m.customId != null) {
-                        var mCustomId28: String;
-                        mCustomId28 = m.customId;
                         var1223 = cast(Std.parseInt(m.customId), Int);
                     } else {
-                        var rseedSeed: Float;
-                        rseedSeed = rseed.seed;
-                        var var1228: Float;
-                        var1228 = (rseed.seed * 16807.0) % 2147483647.0;
+                        var var1228: Float = (rseed.seed * 16807.0) % 2147483647.0;
                         rseed.seed = var1228;
                         var1223 = ((Std.int(var1228) & 1073741823) : Int) % 4;
                     }
-                    var1235 = 4;
-                    rotatingAxes = new en.ltrap.RotatingAxes(this, cx, cy, var1223, var1235);
+                    var rotatingAxes: en.ltrap.RotatingAxes = new en.ltrap.RotatingAxes(this, cx, cy, var1223, (4));
                     rotatingAxes.init();
                     this.map.addPlatformOccupation(cx, cy, 2);
                 case "RotatingBall":
+                    var var1243: Int;
                     if (m.customId != null) {
-                        var mCustomId29: String;
-                        mCustomId29 = m.customId;
                         var1243 = cast(Std.parseInt(m.customId), Int);
                     } else {
-                        var rseedSeed2: Float;
-                        rseedSeed2 = rseed.seed;
-                        var var1248: Float;
-                        var1248 = (rseed.seed * 16807.0) % 2147483647.0;
+                        var var1248: Float = (rseed.seed * 16807.0) % 2147483647.0;
                         rseed.seed = var1248;
                         var1243 = ((Std.int(var1248) & 1073741823) : Int) % 4;
                     }
-                    var1255 = 3.5;
-                    rotatingBall = new en.ltrap.RotatingBall(this, cx, cy, var1243, var1255);
+                    var rotatingBall: en.ltrap.RotatingBall = new en.ltrap.RotatingBall(this, cx, cy, var1243, (3.5));
                     rotatingBall.init();
                     this.map.addPlatformOccupation(cx, cy, 2);
                 case "RotatingBallChallenge":
+                    var var1263: Int;
                     if (m.customId != null) {
-                        var mCustomId30: String;
-                        mCustomId30 = m.customId;
                         var1263 = cast(Std.parseInt(m.customId), Int);
                     } else {
-                        var rseedSeed3: Float;
-                        rseedSeed3 = rseed.seed;
-                        var var1268: Float;
-                        var1268 = (rseed.seed * 16807.0) % 2147483647.0;
+                        var var1268: Float = (rseed.seed * 16807.0) % 2147483647.0;
                         rseed.seed = var1268;
                         var1263 = ((Std.int(var1268) & 1073741823) : Int) % 4;
                     }
-                    if (m.offset == null) {
-                        var1276 = 3.5;
-                    } else {
-                        var mOffset: String;
-                        mOffset = m.offset;
-                        var1276 = Std.parseFloat(m.offset);
-                    }
-                    if (m.playSpeed == null) {
-                        var1282 = cast 1;
-                    } else {
-                        var mPlaySpeed: String;
-                        mPlaySpeed = m.playSpeed;
-                        var1282 = Std.parseFloat(m.playSpeed);
-                    }
+                    var var1276:Null<Float>=m.offset==null?3.5:Std.parseFloat(m.offset);var var1282:Null<Float>=m.playSpeed==null?(cast 1:Float):Std.parseFloat(m.playSpeed);
                     if (var1282 == null) {
                         var1282 = cast 1;
                     }
                     if (var1276 == null) {
                         var1276 = 3.5;
                     }
-                    mDir2 = m.dir;
-                    mDir3 = m.dir;
-                    mPlayMode3 = m.playMode;
-                    var135 = m.playMode != "OutOfChallenge";
-                    rotatingBallChallenge = new en.ltrap.RotatingBallChallenge(this, cx, cy, var1263, var1276, var1282, mDir3, var135);
+                    var rotatingBallChallenge: en.ltrap.RotatingBallChallenge = new en.ltrap.RotatingBallChallenge(this, cx, cy, var1263, var1276, var1282, (m.dir), (m.playMode != "OutOfChallenge"));
                     rotatingBallChallenge.init();
                     this.map.addPlatformOccupation(cx, cy, 2);
                 case "SecretArea":
-                    mWidth32 = m.width;
-                    mHeight25 = m.height;
-                    e3 = new en.inter.HiddenTrigger(this, cx, cy, mWidth32, m.height);
+                    var e3 = new en.inter.HiddenTrigger(this, cx, cy, (m.width), m.height);
                     e3.init();
                     e3.genericEventId = "secret";
                 case "Shooter":
                     if (m.customId != null) {
-                        var mCustomId31: String;
-                        mCustomId31 = m.customId;
-                        split = m.customId.split("_");
-                        var var1307: String;
-                        var1307 = split[0];
+                        var split = m.customId.split("_");
                         var ang: Float;
-                        var rFlags2: hxbit.EnumFlagsProxy.EnumFlagsData;
-                        var var1343: Float;
-                        var rFlags3: hxbit.EnumFlagsProxy.EnumFlagsData;
-                        var var1351: Float;
-                        switch (var1307) {
+                        switch ((split[0])) {
                             case "down":
                                 ang = Math.PI * 0.5;
                             case "left":
-                                rFlags2 = r.flags;
+                                var var1343: Float;
                                 if (r.flags.value & 4 != 0) {
                                     var1343 = 0.0;
                                 } else {
@@ -7994,7 +5245,7 @@ import ui.hud.MiniMap;
                                 }
                                 ang = var1343;
                             case "right":
-                                rFlags3 = r.flags;
+                                var var1351: Float;
                                 if (r.flags.value & 4 != 0) {
                                     var1351 = Math.PI;
                                 } else {
@@ -8006,104 +5257,61 @@ import ui.hud.MiniMap;
                             default:
                                 throw "this pattern for shooter is not recognizable or missing!";
                         }
-                        cooldown = Std.parseFloat(split[1]);
-                        var var136: Bool;
-                        var136 = Math.isNaN(cooldown);
-                        var var1362: Null<Float> = (var136 ? null : cooldown);
-                        (new en.ltrap.Shooter(this, cx, cy, ang, var1362)).init();
+                        var cooldown = Std.parseFloat(split[1]);
+                        (new en.ltrap.Shooter(this, cx, cy, ang, (((Math.isNaN(cooldown)) ? null : cooldown)))).init();
                     } else {
-                        var rRTemplate: String;
-                        rRTemplate = r.rTemplate;
-                        var var1365: String;
-                        var1365 = "Shooter marke with invalid customId in room: \"" + r.rTemplate;
-                        var var1367: String;
-                        var1367 = var1365 + "\", in room group :\"";
-                        var var1368: Array<Dynamic>;
-                        var1368 = Data.Room_group.NAMES;
-                        var rRGroup: Int;
-                        rRGroup = r.rGroup;
-                        var var1374: String;
-                        var1374 = var1367 + var1368[r.rGroup];
-                        var errorMsg: String;
-                        errorMsg = var1374 + "\"";
+                        var errorMsg: String = ((("Shooter marke with invalid customId in room: \"" + r.rTemplate) + "\", in room group :\"") + (Data.Room_group.NAMES)[r.rGroup]) + "\"";
                         throw errorMsg;
                     }
                 case "SinglePressurePlate":
-                    e4 = new en.inter.PressurePlate(this, cx, cy);
+                    var e4 = new en.inter.PressurePlate(this, cx, cy);
                     e4.init();
                     e4.multiUse = false;
-                    if (m.customId == null || m.customId == "") {
-                        continue;
-                    }
-                    e4.triggerId = m.customId;
+                    if (m.customId != null && m.customId != "") {                e4.triggerId = m.customId;}
                 case "SubTeleport":
-                    rGenData2 = r.genData;
-                    genDataSubTeleportTo2 = cast(r.genData.subTeleportTo, Int);
-                    mCustomId32 = m.customId;
-                    e6 = new en.inter.SubTeleporter(this, cx, cy, genDataSubTeleportTo2, m.customId);
+                    var e6: en.inter.SubTeleporter = new en.inter.SubTeleporter(this, cx, cy, cast(r.genData.subTeleportTo,Int), m.customId);
                     e6.init();
                 case "TimedDoor":
                     if (r.genData.mins == null) {
                         throw "missing genData for TimedDoor in " + Std.string(r);
                     }
-                    rGenData3 = r.genData;
                     (new en.inter.door.TimedDoor(this, cx, cy, cast(r.genData.mins, Float) * 60.0)).init();
                 case "TimedShooter":
                     this.attachTimedShooter(r, m);
                 case "TrainingBossDoor":
                     this.spawnTrainingBossDoor(m, cx, cy);
                 case "TrainingScarecrow":
-                    map22 = this.map;
-                    mapMobDmgTier = this.map.mobDmgTier;
-                    map23 = this.map;
-                    (new en.mob.Scarecrow(this, cx, cy, mapMobDmgTier, this.map.mobLifeTier)).init();
+                    (new en.mob.Scarecrow(this, cx, cy, this.map.mobDmgTier, this.map.mobLifeTier)).init();
                 case "TriggerTrap":
-                    dir = (m.customId == "right" ? 1 : -1);
-                    rFlags4 = r.flags;
-                    flagsValue = r.flags.value;
-                    var1408 = 4;
-                    triggerTrap = new en.ltrap.TriggerTrap(this, cx, cy, flagsValue & 4 != 0, dir, var1408);
+                    var dir = (m.customId == "right" ? 1 : -1);
+                    var triggerTrap: en.ltrap.TriggerTrap = new en.ltrap.TriggerTrap(this, cx, cy, r.flags.value & 4 != 0, dir, (4));
                     triggerTrap.init();
                     this.map.addPlatformOccupation(cx, cy, 2);
-                    map24 = this.map;
                     (new en.inter.TriggerTrapPressurePlate(this, cx, this.map.getGroundY(cx, cy + 1), triggerTrap)).init();
                 case "TriggeredDoor":
-                    shouldBeOpened = false;
-                    customId = m.customId;
+                    var shouldBeOpened = false;
+                    var customId = m.customId;
                     if (customId != null && StringTools.startsWith(customId, "open")) {
-                        var substr2: String;
-                        substr2 = customId.substr(4, null);
-                        customId = substr2;
+                        customId=customId.substr(4,null);
                         shouldBeOpened = true;
                     }
-                    door = new en.inter.door.TriggeredDoor(this, cx, cy, customId, shouldBeOpened);
+                    var door = new en.inter.door.TriggeredDoor(this, cx, cy, customId, shouldBeOpened);
                     door.init();
-                    if (customId == null || customId == "") {
-                        continue;
-                    }
-                    door.triggerId = customId;
+                    if (customId != null && customId != "") {                door.triggerId = customId;}
                 case "TriggeredPF":
-                    mWidth33 = m.width;
-                    for (i in 0...mWidth33) {
-                        shouldBeOpened = false;
-                        customId = m.customId;
+                    for (i in 0...(m.width)) {
+                        var shouldBeOpened = false;
+                        var customId = m.customId;
                         if (customId != null && StringTools.startsWith(customId, "open")) {
-                            var substr3: String;
-                            substr3 = customId.substr(4, null);
-                            customId = substr3;
+                            customId=customId.substr(4,null);
                             shouldBeOpened = true;
                         }
                         var var1450: Bool;
                         if (i == 0) {
-                            var map25: LevelMap;
-                            map25 = this.map;
-                            var var1432: Int;
-                            var1432 = cx - 1;
+                            var map25: LevelMap = this.map;
                             var var151: Bool;
-                            if (cx - 1 >= 0 && cx - 1 < map25.wid && cy >= 0 && cy < map25.hei) {
-                                var wid4: Int;
-                                wid4 = map25.wid;
-                                var151 = map25.collisions[var1432 + cy * map25.wid] & 1 != 0;
+                            var edge=cx - 1;                        if (edge >= 0 && edge < map25.wid && cy >= 0 && cy < map25.hei) {
+                                var151 = map25.collisions[edge + cy * map25.wid] & 1 != 0;
                             } else {
                                 var151 = true;
                             }
@@ -8111,19 +5319,12 @@ import ui.hud.MiniMap;
                         } else {
                             var1450 = false;
                         }
-                        var mWidth34: Int;
-                        mWidth34 = m.width;
                         var var1476: Bool;
                         if (i == (m.width : Int) - 1) {
-                            var map26: LevelMap;
-                            map26 = this.map;
-                            var var1458: Int;
-                            var1458 = cx + i + 1;
+                            var map26: LevelMap = this.map;
                             var var152: Bool;
-                            if (cx + i + 1 >= 0 && cx + i + 1 < map26.wid && cy >= 0 && cy < map26.hei) {
-                                var wid5: Int;
-                                wid5 = map26.wid;
-                                var152 = map26.collisions[var1458 + cy * map26.wid] & 1 != 0;
+                            var edge=cx + i + 1;                        if (edge >= 0 && edge < map26.wid && cy >= 0 && cy < map26.hei) {
+                                var152 = map26.collisions[edge + cy * map26.wid] & 1 != 0;
                             } else {
                                 var152 = true;
                             }
@@ -8131,13 +5332,11 @@ import ui.hud.MiniMap;
                         } else {
                             var1476 = false;
                         }
-                        var var1478: Null<Bool>;
-                        var1478 = shouldBeOpened;
+                        var var1478: Null<Bool> = shouldBeOpened;
                         if (var1478 == null) {
                             var1478 = false;
                         }
-                        var triggeredPF: en.ltrap.TriggeredPF;
-                        triggeredPF = new en.ltrap.TriggeredPF(this, cx + i, cy, var1450, var1476, var1478);
+                        var triggeredPF: en.ltrap.TriggeredPF = new en.ltrap.TriggeredPF(this, cx + i, cy, var1450, var1476, var1478);
                         triggeredPF.init();
                         if (customId != null && customId != "") {
                             triggeredPF.triggerId = customId;
@@ -8148,22 +5347,15 @@ import ui.hud.MiniMap;
                 case "TwitchDoor":
                     (new en.inter.door.TwitchDoor(this, cx, cy)).init();
                 case "UnstableGround":
-                    mWidth35 = m.width;
                     (new en.ltrap.UnstableGround(this, cx, cy, m.width)).init();
                 case "UnstablePF":
-                    mWidth36 = m.width;
-                    for (i in 0...mWidth36) {
+                    for (i in 0...(m.width)) {
                         var var1508: Bool;
                         if (i == 0) {
-                            var map27: LevelMap;
-                            map27 = this.map;
-                            var var1489: Int;
-                            var1489 = cx - 1;
+                            var map27: LevelMap = this.map;
                             var var1506: Bool;
-                            if (cx - 1 >= 0 && cx - 1 < map27.wid && cy >= 0 && cy < map27.hei) {
-                                var wid6: Int;
-                                wid6 = map27.wid;
-                                var1506 = map27.collisions[var1489 + cy * map27.wid] & 1 != 0;
+                            var edge=cx - 1;                        if (edge >= 0 && edge < map27.wid && cy >= 0 && cy < map27.hei) {
+                                var1506 = map27.collisions[edge + cy * map27.wid] & 1 != 0;
                             } else {
                                 var1506 = true;
                             }
@@ -8171,19 +5363,12 @@ import ui.hud.MiniMap;
                         } else {
                             var1508 = false;
                         }
-                        var mWidth37: Int;
-                        mWidth37 = m.width;
                         var var1535: Bool;
                         if (i == (m.width : Int) - 1) {
-                            var map28: LevelMap;
-                            map28 = this.map;
-                            var var1516: Int;
-                            var1516 = cx + i + 1;
+                            var map28: LevelMap = this.map;
                             var var1533: Bool;
-                            if (cx + i + 1 >= 0 && cx + i + 1 < map28.wid && cy >= 0 && cy < map28.hei) {
-                                var wid7: Int;
-                                wid7 = map28.wid;
-                                var1533 = map28.collisions[var1516 + cy * map28.wid] & 1 != 0;
+                            var edge=cx + i + 1;                        if (edge >= 0 && edge < map28.wid && cy >= 0 && cy < map28.hei) {
+                                var1533 = map28.collisions[edge + cy * map28.wid] & 1 != 0;
                             } else {
                                 var1533 = true;
                             }
@@ -8191,16 +5376,15 @@ import ui.hud.MiniMap;
                         } else {
                             var1535 = false;
                         }
-                        var unstablePF: en.ltrap.UnstablePF;
-                        unstablePF = new en.ltrap.UnstablePF(this, cx + i, cy, var1508, var1535);
+                        var unstablePF: en.ltrap.UnstablePF = new en.ltrap.UnstablePF(this, cx + i, cy, var1508, var1535);
                         unstablePF.init();
                         this.map.addPlatformOccupation(cx + i, cy, null);
                     }
                 case "VineLadderDown":
-                    e7 = new en.inter.VineLadder(this, cx, cy, false);
+                    var e7 = new en.inter.VineLadder(this, cx, cy, false);
                     e7.init();
                 case "VineLadderUp":
-                    e7 = new en.inter.VineLadder(this, cx, cy, true);
+                    var e7 = new en.inter.VineLadder(this, cx, cy, true);
                     e7.init();
                 default:
                     continue;
@@ -8210,353 +5394,208 @@ import ui.hud.MiniMap;
     }
 
     public function attachZDoors(r: Room, rseed: Rand): Void {
-        if (r.zLinks != null && r.zLinks.length != 0) {
-            var l: { var contentClue: ZDoorContentClue; var doorId: String; var id: Int; var map: LevelMap; };
-            var markers: Array<Marker>;
-            var p: tool.CPoint;
-            if (r.rTemplate != "PrisonMonsterDoor" && r.rTemplate != "GiantEscaped" && r.rTemplate != "GiantEscapedEmpty") {
-                var m: Marker;
-                if (r.genData != null && r.genData.zDoorType != null) {
-                    var genDataZDoorType: ZDoorType;
-                    genDataZDoorType = r.genData.zDoorType;
-                    var var148: Int;
-                    var markersOfType: Array<Marker>;
-                    var pt: tool.CPoint;
-                    var var231: Int;
-                    var markersOfType2: Array<Marker>;
-                    var var256: Int;
-                    var markersOfType3: Array<Marker>;
-                    var var283: Int;
-                    var markersOfType4: Array<Marker>;
-                    var var310: Int;
-                    var markersOfType5: Array<Marker>;
-                    var runes: Array<en.inter.zdoor.CliffRuneCombo>;
-                    var var352: Int;
-                    var markersOfType7: Array<Marker>;
-                    var var375: Int;
-                    var markersOfType8: Array<Marker>;
-                    var var391: Int;
-                    var markersOfType9: Array<Marker>;
-                    var var407: Int;
-                    var markersOfType10: Array<Marker>;
-                    switch (genDataZDoorType) {
-                        case BossRune(req):
-                            var148 = 0;
-                            markersOfType = r.getMarkersOfType("ZDoor");
-                            while (true) {
-                                if (var148 >= markersOfType.length) {
-                                    break;
-                                }
-                                m = markersOfType[var148];
-                                var148++;
-                                l = r.zLinks[0];
-                                pt = r.getMarkerCenter(m);
-                                var ptCx: Int;
-                                ptCx = pt.cx;
-                                var ptCy: Int;
-                                ptCy = pt.cy;
-                                var lMap: LevelMap;
-                                lMap = l.map;
-                                var lId: Int;
-                                lId = l.id;
-                                var runicZDoor: en.inter.zdoor.RunicZDoor;
-                                runicZDoor = new en.inter.zdoor.RunicZDoor(this, ptCx, ptCy, lMap, l.id, this != this.game.subLevels[0], req);
-                                runicZDoor.init();
-                                var map3: LevelMap;
-                                map3 = this.map;
-                                var var172: Null<Int>;
-                                var172 = 3;
-                                var infos2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
-                                infos2 = (cast map3.infos);
-                                var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                                infosFlagsProps2 = map3.infos.flagsProps;
-                                var var183: Bool;
-                                if (null != null) {
-                                    var183 = infosFlagsProps2.genFlags & 1 << cast(null, Int) != 0;
-                                } else {
-                                    if (null != null) {
-                                        var183 = infosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
-                                    } else {
-                                        if (var172 != null) {
-                                            var183 = infosFlagsProps2.gameplayFlags & 1 << cast(var172, Int) != 0;
-                                        } else {
-                                            if (null != null) {
-                                                var183 = infosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
-                                            } else {
-                                                var183 = null == null || infosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
-                                            }
-                                        }
-                                    }
-                                }
-                                if (!var183 && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || map3.infos.group == 3 || map3.infos.group == 1)) {
-                                    continue;
-                                }
-                                var var221: Null<Bool>;
-                                var221 = true;
-                                if (var221 == null) {
-                                    var221 = false;
-                                }
-                                var ptCx2: Int;
-                                ptCx2 = pt.cx;
-                                var var227: Int;
-                                var227 = pt.cx - 2;
-                                var ptCy2: Int;
-                                ptCy2 = pt.cy;
-                                (new en.inter.DarknessRemover(this, var227, pt.cy, null, var221)).init();
-                            }
-                        case PerfectKills(_):
-                            var231 = 0;
-                            markersOfType2 = r.getMarkersOfType("ZDoor");
-                            while (true) {
-                                if (var231 >= markersOfType2.length) {
-                                    break;
-                                }
-                                m = markersOfType2[var231];
-                                var231++;
-                                l = r.zLinks[0];
-                                pt = r.getMarkerCenter(m);
-                                (new en.inter.zdoor.ChallengeZDoor(this, pt.cx, pt.cy, l.map, l.id, this != this.game.subLevels[0], r.genData.zDoorType)).init();
-                            }
-                        case Timed(_):
-                            var256 = 0;
-                            markersOfType3 = r.getMarkersOfType("ZDoor");
-                            while (true) {
-                                if (var256 >= markersOfType3.length) {
-                                    break;
-                                }
-                                m = markersOfType3[var256];
-                                var256++;
-                                l = r.zLinks[0];
-                                pt = r.getMarkerCenter(m);
-                                (new en.inter.zdoor.ChallengeZDoor(this, pt.cx, pt.cy, l.map, l.id, this != this.game.subLevels[0], r.genData.zDoorType)).init();
-                            }
-                        case Conditional:
-                            var283 = 0;
-                            markersOfType4 = r.getMarkersOfType("ZDoor");
-                            while (true) {
-                                if (var283 >= markersOfType4.length) {
-                                    break;
-                                }
-                                m = markersOfType4[var283];
-                                var283++;
-                                l = r.zLinks[0];
-                                pt = r.getMarkerCenter(m);
-                                var willOpen: Bool;
-                                willOpen = r.rTemplate == "PrisonFlaskRoom" && this.game.user.itemMeta.canUseSkinRoom();
-                                (new en.inter.zdoor.ConditionalZDoor(this, pt.cx, pt.cy, l.map, l.id, this != this.game.subLevels[0], willOpen)).init();
-                            }
-                        case TumulusAntichamber:
-                            var310 = 0;
-                            markersOfType5 = r.getMarkersOfType("ZDoor");
-                            while (true) {
-                                if (var310 >= markersOfType5.length) {
-                                    break;
-                                }
-                                m = markersOfType5[var310];
-                                var310++;
-                                l = r.zLinks[0];
-                                pt = r.getMarkerCenter(m);
-                                var axeStatueNb: Int;
-                                axeStatueNb = 0;
-                                var var322: Int;
-                                var322 = 0;
-                                var markersOfType6: Array<Marker>;
-                                markersOfType6 = r.getMarkersOfType("ForcedMob");
-                                while (true) {
-                                    if (var322 >= markersOfType6.length) {
-                                        break;
-                                    }
-                                    m = markersOfType6[var322];
-                                    var322++;
-                                    if (m.mobId == "AxeStatue") {
-                                        axeStatueNb++;
-                                    }
-                                }
-                                (new en.inter.zdoor.TumulusAntichamberZDoor(this, pt.cx, pt.cy, l.map, l.id, this != this.game.subLevels[0], r.genData.zDoorType, axeStatueNb)).init();
-                            }
-                        case CliffEnigma:
-                            runes = [en.inter.zdoor.CliffRuneCombo.AB, en.inter.zdoor.CliffRuneCombo.BC, en.inter.zdoor.CliffRuneCombo.AC];
-                            var352 = 0;
-                            markersOfType7 = r.getMarkersOfType("ZDoor");
-                            while (true) {
-                                if (var352 >= markersOfType7.length) {
-                                    break;
-                                }
-                                m = markersOfType7[var352];
-                                var352++;
-                                l = r.zLinks[0];
-                                pt = r.getMarkerCenter(m);
-                                var rune: en.inter.zdoor.CliffRuneCombo;
-                                rune = rseed.arraySplice((cast runes : Array<Dynamic>));
-                                if (rune == null) {
-                                    break;
-                                }
-                                var linkId: Int = (rune == this.getCliffEnigmaAnswer() ? l.id : -1);
-                                (new en.inter.zdoor.CliffEnigmaZDoor(this, pt.cx, pt.cy, l.map, linkId, this != this.game.subLevels[0], rune)).init();
-                            }
-                        case TrainingArena:
-                            var375 = 0;
-                            markersOfType8 = r.getMarkersOfType("ZDoor");
-                            while (true) {
-                                if (var375 >= markersOfType8.length) {
-                                    break;
-                                }
-                                m = markersOfType8[var375];
-                                var375++;
-                                l = r.zLinks[0];
-                                pt = r.getMarkerCenter(m);
-                                var ptCx3: Int;
-                                ptCx3 = pt.cx;
-                                var ptCy3: Int;
-                                ptCy3 = pt.cy;
-                                (new en.inter.zdoor.TrainingArenaZDoor(this, ptCx3, pt.cy, l.map, l.id)).init();
-                            }
-                        case PurpleTeleport:
-                            var391 = 0;
-                            markersOfType9 = r.getMarkersOfType("ZDoor");
-                            while (true) {
-                                if (var391 >= markersOfType9.length) {
-                                    break;
-                                }
-                                m = markersOfType9[var391];
-                                var391++;
-                                l = r.zLinks[0];
-                                pt = r.getMarkerCenter(m);
-                                var ptCx4: Int;
-                                ptCx4 = pt.cx;
-                                var ptCy4: Int;
-                                ptCy4 = pt.cy;
-                                (new en.inter.zdoor.PurpleTeleportZDoor(this, ptCx4, pt.cy, l.map, l.id)).init();
-                            }
-                        case BossRushTeleport:
-                            var407 = 0;
-                            markersOfType10 = r.getMarkersOfType("ZDoor");
-                            while (true) {
-                                if (var407 >= markersOfType10.length) {
-                                    break;
-                                }
-                                m = markersOfType10[var407];
-                                var407++;
-                                l = r.zLinks[0];
-                                pt = r.getMarkerCenter(m);
-                                var ptCx5: Int;
-                                ptCx5 = pt.cx;
-                                var ptCy5: Int;
-                                ptCy5 = pt.cy;
-                                (new en.inter.zdoor.TeleportZDoor(this, ptCx5, pt.cy, l.map, l.id, false)).init();
-                            }
-                    }
-                    return;
-                }
-                markers = r.getMarkersOfType("ZDoor");
-                for (link in r.zLinks) {
-                    if (link.doorId != null) {
-                        continue;
-                    }
-                    m = markers.shift();
-                    if (m == null) {
-                        continue;
-                    }
-                    p = r.getMarkerCenter(m);
-                    (new en.inter.ZDoor(this, p.cx, p.cy, link.map, link.id, false)).init();
-                    var map2: LevelMap;
-                    map2 = this.map;
-                    var var28: Null<Int>;
-                    var28 = 3;
-                    var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                    infosFlagsProps = map2.infos.flagsProps;
-                    var var33: Bool;
-                    if (null != null) {
-                        var33 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            var33 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            if (var28 != null) {
-                                var33 = infosFlagsProps.gameplayFlags & 1 << cast(var28, Int) != 0;
-                            } else {
-                                if (null != null) {
-                                    var33 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                                } else {
-                                    var33 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                                }
-                            }
-                        }
-                    }
-                    if (!var33 && (pr.Game.ME == null || !pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) || map2.infos.group == 3 || map2.infos.group == 1)) {
-                        continue;
-                    }
-                    var var37: Null<Bool>;
-                    var37 = true;
-                    if (var37 == null) {
-                        var37 = false;
-                    }
-                    (new en.inter.DarknessRemover(this, p.cx - 2, p.cy, null, var37)).init();
-                }
-                return;
-            }
+        if (r.zLinks == null || r.zLinks.length == 0) return;
+        if (r.rTemplate == "PrisonMonsterDoor" || r.rTemplate == "GiantEscaped" || r.rTemplate == "GiantEscapedEmpty") {
             if (r.zLinks.length != 1) {
                 throw "It must be only on ZDoor link in PrisonMonsterRoom";
             }
-            markers = r.getMarkersOfType("ZDoor");
-            p = r.getMarkerCenter(markers[0]);
-            l = r.zLinks[0];
+            var markers = r.getMarkersOfType("ZDoor");
+            var p = r.getMarkerCenter(markers[0]);
+            var l = r.zLinks[0];
             (new en.inter.MonsterDoor(this, p.cx, p.cy, l.map, l.id, r.rTemplate == "GiantEscaped" || r.rTemplate == "GiantEscapedEmpty")).init();
             return;
+        }
+        var m:Marker;
+        if (r.genData == null || r.genData.zDoorType == null) {
+            var markers = r.getMarkersOfType("ZDoor");
+            for (link in r.zLinks) {
+                if (link.doorId != null) {
+                    continue;
+                }
+                m = markers.shift();
+                if (m == null) {
+                    continue;
+                }
+                var p = r.getMarkerCenter(m);
+                (new en.inter.ZDoor(this, p.cx, p.cy, link.map, link.id, false)).init();
+                var darkMap = this.map;
+                var gen:Null<Int> = null; var loot:Null<Int> = null;var gameFlag:Null<Int> = 3;var meta:Null<Int> = null;var vis:Null<Int> = null;
+                var flags=darkMap.infos.flagsProps;
+                if((gen!=null ? flags.genFlags & 1<<cast(gen,Int)!=0 : loot!=null ? flags.lootFlags & 1<<cast(loot,Int)!=0 : gameFlag!=null ? flags.gameplayFlags & 1<<cast(gameFlag,Int)!=0 : meta!=null ? flags.metaFlags & 1<<cast(meta,Int)!=0 : vis!=null ? flags.visualFlags & 1<<cast(vis,Int)!=0 : true) || (pr.Game.ME!=null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && darkMap.infos.group != 3 && darkMap.infos.group != 1)) {
+                    var force:Null<Bool> = true;
+                    if(force==null)force=false;
+                    (new en.inter.DarknessRemover(this,p.cx-2,p.cy,null,force)).init();
+                }
+            }
+            return;
+        }
+        var genDataZDoorType: ZDoorType = r.genData.zDoorType;
+        switch (genDataZDoorType) {
+            case BossRune(req):
+                var var148: Int = 0;
+                var markersOfType: Array<Marker> = r.getMarkersOfType("ZDoor");
+                while (true) {
+                    if (var148 >= markersOfType.length) {
+                        break;
+                    }
+                    var m = markersOfType[var148];
+                    var148++;
+                    var l = r.zLinks[0];
+                    var pt = r.getMarkerCenter(m);
+                    var runicZDoor: en.inter.zdoor.RunicZDoor = new en.inter.zdoor.RunicZDoor(this, pt.cx, pt.cy, l.map, l.id, this != this.game.subLevels[0], req);
+                    runicZDoor.init();
+                    var darkMap = this.map;
+                    var gen:Null<Int> = null; var loot:Null<Int> = null;var gameFlag:Null<Int> = 3;var meta:Null<Int> = null;var vis:Null<Int> = null;
+                    var flags=darkMap.infos.flagsProps;
+                    if((gen!=null ? flags.genFlags & 1<<cast(gen,Int)!=0 : loot!=null ? flags.lootFlags & 1<<cast(loot,Int)!=0 : gameFlag!=null ? flags.gameplayFlags & 1<<cast(gameFlag,Int)!=0 : meta!=null ? flags.metaFlags & 1<<cast(meta,Int)!=0 : vis!=null ? flags.visualFlags & 1<<cast(vis,Int)!=0 : true) || (pr.Game.ME!=null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && darkMap.infos.group != 3 && darkMap.infos.group != 1)) {
+                        var force:Null<Bool> = true;
+                        if(force==null)force=false;
+                        (new en.inter.DarknessRemover(this,pt.cx-2,pt.cy,null,force)).init();
+                    }
+                }
+            case PerfectKills(_):
+                var var231: Int = 0;
+                var markersOfType2: Array<Marker> = r.getMarkersOfType("ZDoor");
+                while (true) {
+                    if (var231 >= markersOfType2.length) {
+                        break;
+                    }
+                    var m = markersOfType2[var231];
+                    var231++;
+                    var l = r.zLinks[0];
+                    var pt = r.getMarkerCenter(m);
+                    (new en.inter.zdoor.ChallengeZDoor(this, pt.cx, pt.cy, l.map, l.id, this != this.game.subLevels[0], r.genData.zDoorType)).init();
+                }
+            case Timed(_):
+                var var256: Int = 0;
+                var markersOfType3: Array<Marker> = r.getMarkersOfType("ZDoor");
+                while (true) {
+                    if (var256 >= markersOfType3.length) {
+                        break;
+                    }
+                    var m = markersOfType3[var256];
+                    var256++;
+                    var l = r.zLinks[0];
+                    var pt = r.getMarkerCenter(m);
+                    (new en.inter.zdoor.ChallengeZDoor(this, pt.cx, pt.cy, l.map, l.id, this != this.game.subLevels[0], r.genData.zDoorType)).init();
+                }
+            case Conditional:
+                var var283: Int = 0;
+                var markersOfType4: Array<Marker> = r.getMarkersOfType("ZDoor");
+                while (true) {
+                    if (var283 >= markersOfType4.length) {
+                        break;
+                    }
+                    var m = markersOfType4[var283];
+                    var283++;
+                    var l = r.zLinks[0];
+                    var pt = r.getMarkerCenter(m);
+                    var willOpen: Bool = r.rTemplate == "PrisonFlaskRoom" && this.game.user.itemMeta.canUseSkinRoom();
+                    (new en.inter.zdoor.ConditionalZDoor(this, pt.cx, pt.cy, l.map, l.id, this != this.game.subLevels[0], willOpen)).init();
+                }
+            case TumulusAntichamber:
+                var var310: Int = 0;
+                var markersOfType5: Array<Marker> = r.getMarkersOfType("ZDoor");
+                while (true) {
+                    if (var310 >= markersOfType5.length) {
+                        break;
+                    }
+                    var m = markersOfType5[var310];
+                    var310++;
+                    var l = r.zLinks[0];
+                    var pt = r.getMarkerCenter(m);
+                    var axeStatueNb: Int = 0;
+                    var var322: Int = 0;
+                    var markersOfType6: Array<Marker> = r.getMarkersOfType("ForcedMob");
+                    while (true) {
+                        if (var322 >= markersOfType6.length) {
+                            break;
+                        }
+                        var m = markersOfType6[var322];
+                        var322++;
+                        if (m.mobId == "AxeStatue") {
+                            axeStatueNb++;
+                        }
+                    }
+                    (new en.inter.zdoor.TumulusAntichamberZDoor(this, pt.cx, pt.cy, l.map, l.id, this != this.game.subLevels[0], r.genData.zDoorType, axeStatueNb)).init();
+                }
+            case CliffEnigma:
+                var runes: Array<en.inter.zdoor.CliffRuneCombo> = [en.inter.zdoor.CliffRuneCombo.AB, en.inter.zdoor.CliffRuneCombo.BC, en.inter.zdoor.CliffRuneCombo.AC];
+                var var352: Int = 0;
+                var markersOfType7: Array<Marker> = r.getMarkersOfType("ZDoor");
+                while (true) {
+                    if (var352 >= markersOfType7.length) {
+                        break;
+                    }
+                    var m = markersOfType7[var352];
+                    var352++;
+                    var l = r.zLinks[0];
+                    var pt = r.getMarkerCenter(m);
+                    var rune: en.inter.zdoor.CliffRuneCombo = rseed.arraySplice((cast runes : Array<Dynamic>));
+                    if (rune == null) {
+                        break;
+                    }
+                    var linkId: Int = (rune == this.getCliffEnigmaAnswer() ? l.id : -1);
+                    (new en.inter.zdoor.CliffEnigmaZDoor(this, pt.cx, pt.cy, l.map, linkId, this != this.game.subLevels[0], rune)).init();
+                }
+            case TrainingArena:
+                var var375: Int = 0;
+                var markersOfType8: Array<Marker> = r.getMarkersOfType("ZDoor");
+                while (true) {
+                    if (var375 >= markersOfType8.length) {
+                        break;
+                    }
+                    var m = markersOfType8[var375];
+                    var375++;
+                    var l = r.zLinks[0];
+                    var pt = r.getMarkerCenter(m);
+                    (new en.inter.zdoor.TrainingArenaZDoor(this, pt.cx, pt.cy, l.map, l.id)).init();
+                }
+            case PurpleTeleport:
+                var var391: Int = 0;
+                var markersOfType9: Array<Marker> = r.getMarkersOfType("ZDoor");
+                while (true) {
+                    if (var391 >= markersOfType9.length) {
+                        break;
+                    }
+                    var m = markersOfType9[var391];
+                    var391++;
+                    var l = r.zLinks[0];
+                    var pt = r.getMarkerCenter(m);
+                    (new en.inter.zdoor.PurpleTeleportZDoor(this, pt.cx, pt.cy, l.map, l.id)).init();
+                }
+            case BossRushTeleport:
+                var var407: Int = 0;
+                var markersOfType10: Array<Marker> = r.getMarkersOfType("ZDoor");
+                while (true) {
+                    if (var407 >= markersOfType10.length) {
+                        break;
+                    }
+                    var m = markersOfType10[var407];
+                    var407++;
+                    var l = r.zLinks[0];
+                    var pt = r.getMarkerCenter(m);
+                    (new en.inter.zdoor.TeleportZDoor(this, pt.cx, pt.cy, l.map, l.id, false)).init();
+                }
         }
     }
 
     public function attachSpecialEquipments(r: Room, rseed: Rand, cineTrans: cine.LevelTransition): Void {
         var rRType: String = r.rType;
-        var pt: tool.CPoint;
-        var var7: Int;
-        var var15: Int;
-        var m: Marker;
-        var p1: en.inter.Portal;
-        var e: en.inter.Exit;
-        var var45: Bool;
-        var var1009: Bool;
-        var p2: Marker;
-        var var67: Bool;
-        var x: Int;
-        var y: Int;
-        var dir: Int;
         switch (rRType) {
-            case "ATInterRoom", "AncientTempleCells", "AncientTempleSwitch", "BasicKeyDoor", "BuyableCellBonus", "BuyableTreasure", "CellTreasure", "Combat", "Corridor", "EliteJail", "GenericZDoor", "HealPotion", "ImmortalityShrine", "BlueGate", "BreakableGroundGate", "LadderGate", "TeleportGate", "WallJumpGate", "MetaBreakableGroundKey", "MetaLadderKey", "MetaTeleportKey", "MetaWallJumpKey", "ScoreDoor", "ScoringTreasure", "Shop", "ShopMimic", "Blacksmith", "SmallBlacksmith", "Special", "NoScrollsParent", "SpecialPauseGameTime", "SubTeleport", "TimedDoor", "TimedTreasure", "Trap_1", "Trap_2", "Trap_3", "Trap_Chall", "TwitchDoor":
+            case "ATInterRoom": case "AncientTempleCells": case "AncientTempleSwitch":
             case "BankEntrance":
-                pt = r.getMarkerCenterByType("SpecialEquipment", null);
+                var pt = r.getMarkerCenterByType("SpecialEquipment", null);
                 (new en.inter.BankEntrance(this, pt.cx, pt.cy)).init();
                 this.map.addPlatformOccupation(pt.cx, pt.cy, 3);
-            case "Boss":
+            case "BasicKeyDoor":        case "Boss":
                 if (this.game.isScoring()) {
-                    var c: Room;
-                    c = r;
-                    var p: Room;
-                    p = r.parent;
+                    var c: Room = r;
+                    var p: Room = r.parent;
                     while (p != null) {
-                        var pChildren: Array<Dynamic>;
-                        pChildren = p.children;
-                        var7 = p.children.length;
-                        if (var7 > 1) {
-                            var7 = 0;
-                            var pLinks: Array<RoomLink>;
-                            pLinks = cast p.links;
-                            while (true) {
-                                if (var7 >= pLinks.length) {
-                                    break;
-                                }
-                                var15 = pLinks.length;
-                                var l: RoomLink;
-                                l = pLinks[var7];
-                                var7++;
+                        if(p.children.length>1){for(l in p.links){
                                 if (l.peer == c) {
-                                    var var358: Int;
-                                    var358 = p.x + l.cx;
-                                    var15 = p.y;
-                                    var15 = p.y + l.cy;
-                                    var lDir: Direction;
-                                    lDir = l.dir;
-                                    (new en.deco.BossSign(this, var358, var15, l.dir)).init();
+                                    new en.deco.BossSign(this,p.x+l.cx,p.y+l.cy,l.dir).init();
                                     break;
                                 }
                             }
@@ -8567,25 +5606,22 @@ import ui.hud.MiniMap;
                 }
             case "BossRushTreasure":
                 if (this.game.isBossRush() && !this.game.bossRush.get_isCustomRoute()) {
-                    pt = r.getMarkerCenterByType("SpecialEquipment", null);
+                    var pt = r.getMarkerCenterByType("SpecialEquipment", null);
                     (new en.inter.BossRushChest(this, pt.cx, pt.cy)).init();
                     this.map.addPlatformOccupation(pt.cx, pt.cy, 3);
                 }
-            case "Collector":
+            case "BuyableCellBonus","BuyableTreasure": case "CellTreasure":        case "Collector":
                 if (this.game.user.br_numActivated() != 5) {
-                    pt = r.getMarkerCenterByType("SpecialEquipment", null);
+                    var pt = r.getMarkerCenterByType("SpecialEquipment", null);
                     (new en.deco.GodRay(this, pt.cx, pt.cy, 0.5, 0.2, 0.03, en.deco.Dust.Collector, 6962688)).init();
                 }
-            case "CursedTreasure":
-                pt = r.getMarkerCenterByType("SpecialEquipment", null);
+            case "Combat": case "Corridor":        case "CursedTreasure":
+                var pt = r.getMarkerCenterByType("SpecialEquipment", null);
                 (new en.inter.CursedChest(this, pt.cx, pt.cy, null)).init();
                 this.map.addPlatformOccupation(pt.cx, pt.cy, 3);
-            case "Entrance":
-                m = r.getMarker("SpecialEquipment", null);
-                var7 = r.x + m.cx;
-                var15 = 1;
-                var7 += m.width >> 1;
-                this.lastHeroCX = var7;
+            case "EliteJail":        case "Entrance":
+                var m = r.getMarker("SpecialEquipment", null);
+                this.lastHeroCX = r.x+m.cx+(m.width>>1);
                 this.lastHeroCY = r.y + m.cy + m.height - 1;
                 if (this.game.isScoring()) {
                     (new en.inter.ScoringDoor(this, this.lastHeroCX, this.lastHeroCY)).init();
@@ -8594,160 +5630,116 @@ import ui.hud.MiniMap;
                         (new en.inter.TrainingDoor(this, this.lastHeroCX, this.lastHeroCY)).init();
                     } else {
                         if (this.isSecret) {
-                            p1 = new en.inter.Portal(this, this.lastHeroCX, this.lastHeroCY, this.from.map, true);
+                            var p1 = new en.inter.Portal(this, this.lastHeroCX, this.lastHeroCY, this.from.map, true);
                             p1.init();
                             p1.visible = true;
                         } else {
-                            e = null;
-                            var7 = m.dir;
-                            var wx: Int;
-                            if (var7 > 0) {
-                                var7 = this.map.viewportRect.xMin - 2;
-                                wx = (var7 < 0 ? 0 : var7);
-                            } else {
-                                var7 = this.map.viewportRect.xMax + 2;
-                                var15 = this.map.wid - 1;
-                                var var27: Int = (var15 < var7 ? var15 : var7);
-                                wx = var27;
-                            }
-                            var mCustomId: String;
-                            mCustomId = m.customId;
+                            var e:en.inter.Exit = null;
+                            var wx=if(m.dir>0){
+                                var u=this.map.viewportRect.xMin-2;u<0?0:u;
+                            } else {var u=this.map.viewportRect.xMax+2;var w=this.map.wid-1;w<u?w:u;};
+                            var mCustomId: String = m.customId;
                             if (mCustomId == null) {
-                                var mapId: String;
-                                mapId = this.map.id;
-                                var45 = mapId == "Greenhouse";
-                                var var50: Null<Bool>;
-                                var50 = mapId == "Greenhouse";
+                                var mapId: String = this.map.id;
+                                var var50: Null<Bool> = mapId == "Greenhouse";
                                 if (var50 == null) {
                                     var50 = false;
                                 }
-                                var bgDoor: en.inter.exit.BgDoor;
-                                bgDoor = new en.inter.exit.BgDoor(this, this.lastHeroCX, this.lastHeroCY, null, null, null, var50);
+                                var bgDoor: en.inter.exit.BgDoor = new en.inter.exit.BgDoor(this, this.lastHeroCX, this.lastHeroCY, null, null, null, var50);
                                 bgDoor.init();
                                 e = bgDoor;
-                                bgDoor.close(1200, 400);
+                                e.close(1200,400);
                             } else {
-                                var mapId2: String;
-                                var var434: Null<Bool>;
-                                var bgDoor2: en.inter.exit.BgDoor;
-                                var billboard2: en.inter.exit.Billboard;
-                                var bossRushDookuBeast: Bool;
-                                var trainingDookuBeast: Bool;
-                                var jumpDoor2: en.inter.exit.JumpDoor;
-                                var var465: Null<Bool>;
-                                var lighthouseExitDoor2: en.inter.exit.LighthouseExitDoor;
-                                var mapId3: String;
-                                var var476: Null<Bool>;
-                                var bgDoor3: en.inter.exit.BgDoor;
-                                var var488: Null<Bool>;
-                                var var489: Null<Bool>;
-                                var rockDoor2: en.inter.exit.RockDoor;
-                                var sideDoor2: en.inter.exit.SideDoor;
                                 switch (mCustomId) {
                                     case "billboard":
-                                        billboard2 = new en.inter.exit.Billboard(this, this.lastHeroCX, this.lastHeroCY, null, m.dir);
+                                        var billboard2: en.inter.exit.Billboard = new en.inter.exit.Billboard(this, this.lastHeroCX, this.lastHeroCY, null, m.dir);
                                         billboard2.init();
                                         e = billboard2;
                                         if (cineTrans != null) {
                                             cineTrans.entranceWalk(wx, this.lastHeroCX, null);
                                         }
                                     case "deathArena":
-                                        this.delayer.addF(null, () -> new EnterDeathArena(this.game.hero), 0.1);
+                                        this.delayer.addF(null, function():Void {new EnterDeathArena(this.game.hero);}, 0.1);
                                     case "dooku":
-                                        bossRushDookuBeast = this.game.isBossRush() && (this.game.bossRush.currentBossRushData.bossData : Data.BossRush_bosses).boss.id == "DookuBeast";
-                                        trainingDookuBeast = this.game.isTraining() && this.game.training.curBossKind == "DookuBeast";
-                                        if (!bossRushDookuBeast && !trainingDookuBeast) {
-                                            if (cineTrans != null) {
-                                                cineTrans.entranceWalk(this.lastHeroCX, r.x + m.cx, null);
-                                            }
-                                        } else {
+                                        var bossRushDookuBeast: Bool = this.game.isBossRush() && (this.game.bossRush.currentBossRushData.bossData : Data.BossRush_bosses).boss.id == "DookuBeast";
+                                        var trainingDookuBeast: Bool = this.game.isTraining() && this.game.training.curBossKind == "DookuBeast";
+                                        if(bossRushDookuBeast||trainingDookuBeast){
                                             this.delayer.addF(null, function() {
-        var dookuManagerCd: tool.Cooldown;
-        var var22: Float;
-        var fastCheck2: haxe.ds.IntMap<Dynamic>;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
-        for (dookuManager in (cast pr.Level.inlineL41(this.entitiesByClass, 23126) : Array<en.DookuManager>)) {
-            dookuManagerCd = dookuManager.cd;
-            var22 = Math.ffloor(0.0 * 1000.0) / 1000.0;
-            fastCheck2 = dookuManagerCd.fastCheck;
-            get2 = dookuManagerCd.fastCheck.get(799014912);
-            if (get2 != null && var22 < get2.frames && false) {
-                continue;
-            }
-            if (var22 <= 0.0 && get2 != null) {
-                if (get2 != null) {
-                    dookuManagerCd.cdList.remove(get2);
-                    get2.frames = 0.0;
-                    dookuManagerCd.fastCheck.remove(get2.k);
-                }
-            } else {
-                if (get2 != null) {
-                    get2.frames = var22;
-                } else {
-                    cdInst = new tool.Cooldown.CdInst(799014912, var22);
-                    dookuManagerCd.fastCheck.set(799014912, cdInst);
-                    dookuManagerCd.cdList.push(cdInst);
-                }
-            }
-        }
-    }, 1.0);
-                                        }
+                                                for (dookuManager in (cast pr.Level.inlineL41(this.entitiesByClass, 23126) : Array<en.DookuManager>)) {
+                                                    var dookuManagerCd: tool.Cooldown = dookuManager.cd;
+                                                    var cdTime:Float=0.0;        var var22: Float = Math.ffloor(cdTime * 1000.0) / 1000.0;
+                                                    var get2: tool.Cooldown.CdInst = dookuManagerCd.fastCheck.get(799014912);
+                                                    if (!(get2 != null && var22 < get2.frames && false)) {
+                                                        if (var22 <= 0.0 && get2 != null) {
+                                                            if (get2 != null) {
+                                                                dookuManagerCd.cdList.remove(get2);
+                                                                get2.frames = 0.0;
+                                                                dookuManagerCd.fastCheck.remove(get2.k);
+                                                            }
+                                                        } else {
+                                                            if (get2 != null) {
+                                                                get2.frames = var22;
+                                                            } else {
+                                                                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(799014912, var22);
+                                                                dookuManagerCd.fastCheck.set(799014912, cdInst);
+                                                                dookuManagerCd.cdList.push(cdInst);
+                                                            }
+                                                        }
+                                                    }}
+                                            }, 1.0);
+                                        }else{                                        if (cineTrans != null) {                                            cineTrans.entranceWalk(this.lastHeroCX, r.x + m.cx, null);                                        }}
                                     case "fall":
                                         this.delayer.addF(null, function() {
-        var diveAttackData: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; } = this.getDiveAttackData();
-        var diveSkill: tool.mainSkills.ForcedDiveAttack = new tool.mainSkills.ForcedDiveAttack(this.game.hero, this.game, diveAttackData);
-        diveSkill.prepare();
-    }, 1.0);
+                                            var diveAttackData: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; } = this.getDiveAttackData();
+                                            var diveSkill: tool.mainSkills.ForcedDiveAttack = new tool.mainSkills.ForcedDiveAttack(this.game.hero, this.game, diveAttackData);
+                                            diveSkill.prepare();
+                                        }, 1.0);
                                     case "jumpDoor":
-                                        jumpDoor2 = new en.inter.exit.JumpDoor(this, this.lastHeroCX, this.lastHeroCY, null);
+                                        var jumpDoor2: en.inter.exit.JumpDoor = new en.inter.exit.JumpDoor(this, this.lastHeroCX, this.lastHeroCY, null);
                                         jumpDoor2.init();
                                         e = jumpDoor2;
                                         if (cineTrans != null) {
                                             cineTrans.entranceJump(jumpDoor2.cx, jumpDoor2.cy, jumpDoor2);
                                         }
                                     case "lighthouseExitDoor":
-                                        var45 = false;
-                                        var465 = false;
+                                        var var465: Null<Bool> = false;
                                         if (var465 == null) {
                                             var465 = false;
                                         }
-                                        lighthouseExitDoor2 = new en.inter.exit.LighthouseExitDoor(this, this.lastHeroCX, this.lastHeroCY, null, null, null, var465);
+                                        var lighthouseExitDoor2: en.inter.exit.LighthouseExitDoor = new en.inter.exit.LighthouseExitDoor(this, this.lastHeroCX, this.lastHeroCY, null, null, null, var465);
                                         lighthouseExitDoor2.init();
                                         e = lighthouseExitDoor2;
-                                        lighthouseExitDoor2.close(1200, 400);
+                                        e.close(1200,400);
                                     case "nothing":
                                         if (cineTrans != null) {
                                             cineTrans.entranceWalk(wx, this.lastHeroCX, null);
                                         }
                                     case "richterMode":
-                                        mapId3 = this.map.id;
-                                        var45 = mapId3 == "Greenhouse";
-                                        var476 = mapId3 == "Greenhouse";
+                                        var mapId3: String = this.map.id;
+                                        var var476: Null<Bool> = mapId3 == "Greenhouse";
                                         if (var476 == null) {
                                             var476 = false;
                                         }
-                                        bgDoor3 = new en.inter.exit.BgDoor(this, this.lastHeroCX, this.lastHeroCY, null, null, null, var476);
+                                        var bgDoor3: en.inter.exit.BgDoor = new en.inter.exit.BgDoor(this, this.lastHeroCX, this.lastHeroCY, null, null, null, var476);
                                         bgDoor3.init();
                                         e = bgDoor3;
-                                        bgDoor3.close(1200, 400);
-                                        this.delayer.addF(null, () -> new EnterRichterCastle(this.game.hero), 0.1);
+                                        e.close(1200,400);
+                                        this.delayer.addF(null, function():Void {new EnterRichterCastle(this.game.hero);}, 0.1);
                                     case "rockDoor":
-                                        var488 = false;
-                                        var45 = false;
-                                        var489 = false;
+                                        var var488: Null<Bool> = false;
+                                        var var489: Null<Bool> = false;
                                         if (var489 == null) {
                                             var489 = true;
                                         }
                                         if (var488 == null) {
                                             var488 = false;
                                         }
-                                        rockDoor2 = new en.inter.exit.RockDoor(this, this.lastHeroCX, this.lastHeroCY, null, null, null, var488, var489);
+                                        var rockDoor2: en.inter.exit.RockDoor = new en.inter.exit.RockDoor(this, this.lastHeroCX, this.lastHeroCY, null, null, null, var488, var489);
                                         rockDoor2.init();
                                         e = rockDoor2;
-                                        rockDoor2.close(1200, 400);
+                                        e.close(1200,400);
                                     case "sideDoor":
-                                        sideDoor2 = new en.inter.exit.SideDoor(this, this.lastHeroCX, this.lastHeroCY, null);
+                                        var sideDoor2: en.inter.exit.SideDoor = new en.inter.exit.SideDoor(this, this.lastHeroCX, this.lastHeroCY, null);
                                         sideDoor2.init();
                                         e = sideDoor2;
                                         if (cineTrans != null) {
@@ -8758,21 +5750,19 @@ import ui.hud.MiniMap;
                                             cineTrans.entranceWalk(r.x + m.cx, this.lastHeroCX, null);
                                         }
                                     default:
-                                        mapId2 = this.map.id;
-                                        var45 = mapId2 == "Greenhouse";
-                                        var434 = mapId2 == "Greenhouse";
+                                        var mapId2: String = this.map.id;
+                                        var var434: Null<Bool> = mapId2 == "Greenhouse";
                                         if (var434 == null) {
                                             var434 = false;
                                         }
-                                        bgDoor2 = new en.inter.exit.BgDoor(this, this.lastHeroCX, this.lastHeroCY, null, null, null, var434);
+                                        var bgDoor2: en.inter.exit.BgDoor = new en.inter.exit.BgDoor(this, this.lastHeroCX, this.lastHeroCY, null, null, null, var434);
                                         bgDoor2.init();
                                         e = bgDoor2;
-                                        bgDoor2.close(1200, 400);
+                                        e.close(1200,400);
                                 }
                             }
                             if (e != null) {
-                                var var509: Int;
-                                var509 = (m.dir >= 0 ? 1 : -1);
+                                var var509: Int = (m.dir >= 0 ? 1 : -1);
                                 if (e.onDirChange != null && e.dir != var509) {
                                     e.onDirChange(var509);
                                 }
@@ -8782,54 +5772,33 @@ import ui.hud.MiniMap;
                     }
                 }
                 var map2: LevelMap = this.map;
-                var var81: Null<Int> = 3;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = map2.infos.flagsProps;
-                if (null != null) {
-                    var45 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var45 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (var81 != null) {
-                            var45 = infosFlagsProps.gameplayFlags & 1 << cast(var81, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                var45 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
-                            } else {
-                                var45 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
-                            }
-                        }
-                    }
-                }
-                if ((var45 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && map2.infos.group != 3 && map2.infos.group != 1) && this.map.id != "Crypt") {
-                    var var556: Null<Bool>;
-                    var556 = true;
+                var gen:Null<Int>=null;var loot:Null<Int>=null;var gameplay:Null<Int>=3;var meta:Null<Int>=null;var visual:Null<Int>=null;
+                var fp=map2.infos.flagsProps;
+                if (((if(gen!=null)fp.genFlags & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags & 1 << cast(visual,Int)!=0 else true) || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && map2.infos.group != 3 && map2.infos.group != 1) && this.map.id != "Crypt") {
+                    var var556: Null<Bool> = true;
                     if (var556 == null) {
                         var556 = false;
                     }
                     (new en.inter.DarknessRemover(this, this.lastHeroCX + 3, this.lastHeroCY, cast 5, var556)).init();
                 }
             case "EntranceTeleport":
-                pt = r.getMarkerCenterByType("SpecialEquipment", null);
+                var pt = r.getMarkerCenterByType("SpecialEquipment", null);
                 (new en.inter.EntranceTeleporter(this, pt.cx, pt.cy)).init();
             case "Exit":
                 var el: String = r.exitLevel;
-                m = r.getMarker("SpecialEquipment", null);
+                var m = r.getMarker("SpecialEquipment", null);
                 if (!this.game.isScoring()) {
                     if (this.isSecret) {
-                        p1 = new en.inter.Portal(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, this.from.map, true);
+                        var p1 = new en.inter.Portal(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, this.from.map, true);
                         p1.init();
                         p1.visible = true;
                     } else {
-                        e = null;
-                        var canFlip: Bool;
-                        canFlip = true;
-                        var mCustomId2: String;
-                        mCustomId2 = m.customId;
+                        var e:en.inter.Exit = null;
+                        var canFlip: Bool = true;
+                        var mCustomId2: String = m.customId;
                         if (mCustomId2 == null) {
                             if (el != null) {
-                                var bgDoor4: en.inter.exit.BgDoor;
-                                bgDoor4 = new en.inter.exit.BgDoor(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, r.exitName, r.exitColor, false);
+                                var bgDoor4: en.inter.exit.BgDoor = new en.inter.exit.BgDoor(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, r.exitName, r.exitColor, false);
                                 bgDoor4.init();
                                 e = bgDoor4;
                                 canFlip = false;
@@ -8837,25 +5806,13 @@ import ui.hud.MiniMap;
                                 tool.log.LogUtils.logError("Trying to spawn BgDoor with no destLevel from room " + r.name, cast { fileName: "src/pr/Level.hx", lineNumber: 3937, className: "pr.Level", methodName: "attachSpecialEquipments" });
                             }
                         } else {
-                            var dookuCastleExit: en.inter.exit.DookuCastleExit;
-                            var billboard3: en.inter.exit.Billboard;
-                            var fisherBarqueExit2: en.inter.exit.FisherBarqueExit;
-                            var jumpDoor3: en.inter.exit.JumpDoor;
-                            var var827: Null<Bool>;
-                            var lighthouseExitDoor3: en.inter.exit.LighthouseExitDoor;
-                            var richterCastleExit2: en.inter.exit.RichterCastleExit;
-                            var var863: Null<Bool>;
-                            var rockDoor3: en.inter.exit.RockDoor;
-                            var rockDoorWithCultistStatues: en.inter.exit.RockDoorWithCultistStatues;
-                            var sideDoor3: en.inter.exit.SideDoor;
-                            var teleportExit: en.inter.exit.TeleportExit;
                             switch (mCustomId2) {
                                 case "DookuCastleExit":
-                                    dookuCastleExit = new en.inter.exit.DookuCastleExit(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el);
+                                    var dookuCastleExit: en.inter.exit.DookuCastleExit = new en.inter.exit.DookuCastleExit(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el);
                                     dookuCastleExit.init();
                                     e = dookuCastleExit;
                                 case "billboard":
-                                    billboard3 = new en.inter.exit.Billboard(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, m.dir);
+                                    var billboard3: en.inter.exit.Billboard = new en.inter.exit.Billboard(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, m.dir);
                                     billboard3.init();
                                     e = billboard3;
                                 case "exitToDeath":
@@ -8870,49 +5827,48 @@ import ui.hud.MiniMap;
                                     }
                                     (new en.inter.FallToLevelTrigger(this, r.x + m.cx, r.y + m.cy, m.width, m.height, m.levelId)).init();
                                 case "fisherBarqueExit":
-                                    fisherBarqueExit2 = new en.inter.exit.FisherBarqueExit(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el);
+                                    var fisherBarqueExit2: en.inter.exit.FisherBarqueExit = new en.inter.exit.FisherBarqueExit(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el);
                                     fisherBarqueExit2.init();
                                     e = fisherBarqueExit2;
                                 case "jumpDoor":
-                                    jumpDoor3 = new en.inter.exit.JumpDoor(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el);
+                                    var jumpDoor3: en.inter.exit.JumpDoor = new en.inter.exit.JumpDoor(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el);
                                     jumpDoor3.init();
                                     e = jumpDoor3;
                                 case "lighthouseExitDoor":
-                                    var827 = true;
+                                    var var827: Null<Bool> = true;
                                     if (var827 == null) {
                                         var827 = false;
                                     }
-                                    lighthouseExitDoor3 = new en.inter.exit.LighthouseExitDoor(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, r.exitName, r.exitColor, var827);
+                                    var lighthouseExitDoor3: en.inter.exit.LighthouseExitDoor = new en.inter.exit.LighthouseExitDoor(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, r.exitName, r.exitColor, var827);
                                     lighthouseExitDoor3.init();
                                     e = lighthouseExitDoor3;
                                 case "richterCastleExit":
-                                    richterCastleExit2 = new en.inter.exit.RichterCastleExit(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, r.exitName, r.exitColor, false);
+                                    var richterCastleExit2: en.inter.exit.RichterCastleExit = new en.inter.exit.RichterCastleExit(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, r.exitName, r.exitColor, false);
                                     richterCastleExit2.init();
                                     e = richterCastleExit2;
                                 case "rockDoor":
-                                    var863 = true;
+                                    var var863: Null<Bool> = true;
                                     if (var863 == null) {
                                         var863 = false;
                                     }
-                                    rockDoor3 = new en.inter.exit.RockDoor(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, r.exitName, r.exitColor, var863, true);
+                                    var rockDoor3: en.inter.exit.RockDoor = new en.inter.exit.RockDoor(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, r.exitName, r.exitColor, var863, true);
                                     rockDoor3.init();
                                     e = rockDoor3;
                                 case "rockDoorCultist":
-                                    rockDoorWithCultistStatues = new en.inter.exit.RockDoorWithCultistStatues(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, r.exitName, r.exitColor, false);
+                                    var rockDoorWithCultistStatues: en.inter.exit.RockDoorWithCultistStatues = new en.inter.exit.RockDoorWithCultistStatues(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, r.exitName, r.exitColor, false);
                                     rockDoorWithCultistStatues.init();
                                     e = rockDoorWithCultistStatues;
                                 case "sideDoor":
-                                    sideDoor3 = new en.inter.exit.SideDoor(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el);
+                                    var sideDoor3: en.inter.exit.SideDoor = new en.inter.exit.SideDoor(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el);
                                     sideDoor3.init();
                                     e = sideDoor3;
                                 case "tpStone":
-                                    teleportExit = new en.inter.exit.TeleportExit(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, null, null);
+                                    var teleportExit: en.inter.exit.TeleportExit = new en.inter.exit.TeleportExit(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, null, null);
                                     teleportExit.init();
                                     e = teleportExit;
                                 default:
                                     if (el != null) {
-                                        var bgDoor5: en.inter.exit.BgDoor;
-                                        bgDoor5 = new en.inter.exit.BgDoor(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, r.exitName, r.exitColor, false);
+                                        var bgDoor5: en.inter.exit.BgDoor = new en.inter.exit.BgDoor(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, el, r.exitName, r.exitColor, false);
                                         bgDoor5.init();
                                         e = bgDoor5;
                                         canFlip = false;
@@ -8926,8 +5882,7 @@ import ui.hud.MiniMap;
                                 e.lock();
                             }
                             if (canFlip) {
-                                var var934: Int;
-                                var934 = (m.dir >= 0 ? 1 : -1);
+                                var var934: Int = (m.dir >= 0 ? 1 : -1);
                                 if (e.onDirChange != null && e.dir != var934) {
                                     e.onDirChange(var934);
                                 }
@@ -8938,140 +5893,51 @@ import ui.hud.MiniMap;
                     }
                 }
             case "FlaskRoom":
-                m = r.getMarker("FlaskAlcove", null, false);
+                var m = r.getMarker("FlaskAlcove", null, false);
                 if (m != null && (this.game.data.cgData == null || this.game.data.cgData.numBossCells == -1)) {
                     (new en.inter.SwitchBossRune(this, r.x + m.cx, r.y + m.cy)).init();
                 }
-                if (m != null) {
-                    var map3: LevelMap;
-                    map3 = this.map;
-                    var var962: Null<Int>;
-                    var962 = 3;
-                    var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                    infosFlagsProps2 = map3.infos.flagsProps;
-                    var var109: Bool;
-                    if (null != null) {
-                        var109 = infosFlagsProps2.genFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            var109 = infosFlagsProps2.lootFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            if (var962 != null) {
-                                var109 = infosFlagsProps2.gameplayFlags & 1 << cast(var962, Int) != 0;
-                            } else {
-                                if (null != null) {
-                                    var109 = infosFlagsProps2.metaFlags & 1 << cast(null, Int) != 0;
-                                } else {
-                                    var109 = null == null || infosFlagsProps2.visualFlags & 1 << cast(null, Int) != 0;
-                                }
-                            }
-                        }
-                    }
-                    var1009 = var109 || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && map3.infos.group != 3 && map3.infos.group != 1;
-                } else {
-                    var1009 = false;
-                }
-                if (var1009) {
-                    var var1011: Null<Bool>;
-                    var1011 = true;
+                if(m!=null && {                var map3: LevelMap = this.map;var gen:Null<Int>=null;var loot:Null<Int>=null;var gameplay:Null<Int>=3;var meta:Null<Int>=null;var visual:Null<Int>=null; var fp=map3.infos.flagsProps;                (if(gen!=null)fp.genFlags & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags & 1 << cast(visual,Int)!=0 else true) || pr.Game.ME != null && pr.Game.ME.hasGameplayMod(GameplayMod.ForcedDarkness) && map3.infos.group != 3 && map3.infos.group != 1;}){
+                    var var1011: Null<Bool> = true;
                     if (var1011 == null) {
                         var1011 = false;
                     }
                     (new en.inter.DarknessRemover(this, r.x + m.cx - 13, r.y + m.cy, cast 20, var1011)).init();
-                    var var1027: Null<Bool>;
-                    var1027 = true;
+                    var var1027: Null<Bool> = true;
                     if (var1027 == null) {
                         var1027 = false;
                     }
                     (new en.inter.DarknessRemover(this, r.x + m.cx + 13, r.y + m.cy, cast 20, var1027)).init();
                 }
-            case "Healing":
-                p2 = r.getMarker("SpecialEquipment", null);
+            case "GenericZDoor": case "HealPotion":        case "Healing":
+                var p2 = r.getMarker("SpecialEquipment", null);
                 (new en.inter.Fountain(this, r.x + p2.cx + (p2.width >> 1), r.y + p2.cy + p2.height - 1, r.genData.broken != null && cast(r.genData.broken, Bool))).init();
-            case "Lore":
+            case "ImmortalityShrine": case "BlueGate","BreakableGroundGate","LadderGate","TeleportGate","WallJumpGate":        case "Lore":
                 this.configureLoreRoomSpecialEquipment(r);
-            case "MultiTreasure":
+            case "MetaBreakableGroundKey","MetaLadderKey","MetaTeleportKey","MetaWallJumpKey":        case "MultiTreasure":
                 var rect: tool.CRect = r.getMarkerRect("SpecialEquipment", null);
                 this.map.addPlatformOccupation(Std.int(rect.cx + rect.wid * 0.5), rect.cy + rect.hei - 1, 7);
-            case "SubLevelTreasure":
-                var var1082: Int = 0;
-                var markersOfType: Array<Marker> = r.getMarkersOfType("SpecialEquipment");
-                while (true) {
-                    if (var1082 >= markersOfType.length) {
-                        break;
-                    }
-                    m = markersOfType[var1082];
-                    var1082++;
+            case "ScoreDoor": case "ScoringTreasure": case "Shop": case "ShopMimic": case "Blacksmith","SmallBlacksmith": case "Special": case "NoScrollsParent","SpecialPauseGameTime":        case "SubLevelTreasure":
+                for(m in r.getMarkersOfType("SpecialEquipment")) {
                     if (m.customId == "treasure") {
-                        var mCx: Int;
-                        mCx = m.cx;
-                        var var1093: Int;
-                        var1093 = r.x + m.cx;
-                        var mWidth: Int;
-                        mWidth = m.width;
-                        var var1097: Int;
-                        var1097 = var1093 + (m.width >> 1);
-                        var mCy: Int;
-                        mCy = m.cy;
-                        var var1100: Int;
-                        var1100 = r.y + m.cy;
-                        var mHeight: Int;
-                        mHeight = m.height;
-                        (new en.inter.TreasureChest(this, var1097, var1100 + m.height - 1, null)).init();
+                        new en.inter.TreasureChest(this,r.x+m.cx+(m.width>>1),r.y+m.cy+m.height-1,null).init();
                     }
                 }
-            case "Teleport":
+            case "SubTeleport":        case "Teleport":
                 var markers: Array<Marker> = r.getMarkersOfType("SpecialEquipment");
-                var var1107: Null<Int> = 10;
-                var infosFlagsProps3: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.map.infos.flagsProps;
-                if (var1107 != null) {
-                    var67 = infosFlagsProps3.genFlags & 1 << cast(var1107, Int) != 0;
-                } else {
-                    if (null != null) {
-                        var67 = infosFlagsProps3.lootFlags & 1 << cast(null, Int) != 0;
-                    } else {
-                        if (null != null) {
-                            var67 = infosFlagsProps3.gameplayFlags & 1 << cast(null, Int) != 0;
-                        } else {
-                            if (null != null) {
-                                var67 = infosFlagsProps3.metaFlags & 1 << cast(null, Int) != 0;
-                            } else {
-                                var67 = null == null || infosFlagsProps3.visualFlags & 1 << cast(null, Int) != 0;
-                            }
-                        }
-                    }
-                }
+                var gen:Null<Int>=10;var loot:Null<Int>=null;var gameplay:Null<Int>=null;var meta:Null<Int>=null;var visual:Null<Int>=null;
+                var fp=this.map.infos.flagsProps;
+                var var67=if(gen!=null)fp.genFlags & 1 << cast(gen,Int)!=0 else if(loot!=null)fp.lootFlags & 1 << cast(loot,Int)!=0 else if(gameplay!=null)fp.gameplayFlags & 1 << cast(gameplay,Int)!=0 else if(meta!=null)fp.metaFlags & 1 << cast(meta,Int)!=0 else if(visual!=null)fp.visualFlags & 1 << cast(visual,Int)!=0 else true;
                 if (!var67) {
                     markers = [rseed.arrayPick((cast markers : Array<Dynamic>))];
                 }
-                var var1150: Int = 0;
-                while (true) {
-                    if (var1150 >= markers.length) {
-                        break;
-                    }
-                    m = markers[var1150];
-                    var1150++;
-                    var mCx2: Int;
-                    mCx2 = m.cx;
-                    var var1157: Int;
-                    var1157 = r.x + m.cx;
-                    var mWidth2: Int;
-                    mWidth2 = m.width;
-                    x = var1157 + (m.width >> 1);
-                    var mCy2: Int;
-                    mCy2 = m.cy;
-                    var var1163: Int;
-                    var1163 = r.y + m.cy;
-                    var mHeight2: Int;
-                    mHeight2 = m.height;
-                    y = var1163 + m.height - 1;
-                    var teleport: en.inter.Teleport;
-                    teleport = new en.inter.Teleport(this, x, y);
+                for(m in markers){var x=r.x+m.cx+(m.width>>1);var y=r.y+m.cy+m.height-1;
+                    var teleport: en.inter.Teleport = new en.inter.Teleport(this, x, y);
                     teleport.init();
                     this.map.addPlatformOccupation(x, y, 3);
                 }
-            case "Treasure":
-                p2 = r.getMarker("SpecialEquipment", null);
+            case "TimedDoor": case "TimedTreasure": case "Trap_1","Trap_2","Trap_3","Trap_Chall":        case "Treasure":
+                var p2 = r.getMarker("SpecialEquipment", null);
                 var var1177: Int = r.x + p2.cx + (p2.width >> 1);
                 var var1184: Int = r.y + p2.cy + p2.height - 1;
                 if (this.game.data._twitchMode && this.game.data.twitchChest && !p2.ignoreTwitch) {
@@ -9081,63 +5947,48 @@ import ui.hud.MiniMap;
                 }
                 this.map.addPlatformOccupation(var1177, var1184, 3);
                 if (this.isSecret) {
-                    var enter: RoomLink;
-                    enter = r.getEnter();
-                    dir = (p2.cx + (p2.width >> 1) < enter.cx ? -1 : 1);
-                    var portal: en.inter.Portal;
-                    portal = new en.inter.Portal(this, var1177 + 10 * dir, var1184, this.from.map, true);
+                    var dir = r.getEnter().cx > p2.cx+(p2.width>>1)?-1:1;
+                    var portal: en.inter.Portal = new en.inter.Portal(this, var1177 + 10 * dir, var1184, this.from.map, true);
                     portal.init();
                     portal.visible = true;
                 }
             case "TubeEntrance":
-                m = r.getMarker("TubeSpawn", null);
+                var m = r.getMarker("TubeSpawn", null);
                 if (!this.game.hero.awake) {
-                    var bm: Marker;
-                    bm = r.getMarker("UsableBody", "main");
-                    var mainBody: en.UsableBody;
-                    mainBody = new en.UsableBody(this, r.x + bm.cx, r.y + bm.cy, 1, this.game.user.heroSkin);
+                    var bm: Marker = r.getMarker("UsableBody", "main");
+                    var mainBody: en.UsableBody = new en.UsableBody(this, r.x + bm.cx, r.y + bm.cy, 1, this.game.user.heroSkin);
                     mainBody.init();
-                    var flush: en.deco.HomunculusFlush;
-                    flush = new en.deco.HomunculusFlush(this, r.x + m.cx, this.map.getCeilY(r.x + m.cx, r.y + m.cy, null, null) - 1);
+                    var flush: en.deco.HomunculusFlush = new en.deco.HomunculusFlush(this, r.x + m.cx, this.map.getCeilY(r.x + m.cx, r.y + m.cy, null, null) - 1);
                     flush.init();
-                    var game2: pr.Game;
-                    game2 = this.game;
-                    var var1241: Null<Int>;
-                    var1241 = 0;
+                    var game2: pr.Game = this.game;
+                    var var1241: Null<Int> = 0;
                     if (var1241 == null) {
                         var1241 = 16711680;
                     }
                     if (ui.Console.ME.flags.exists("noVignette")) {
-                        var outlineColor2: h3d.Vector;
-                        outlineColor2 = game2.outlineColor;
-                        var var1248: Null<Float>;
-                        var1248 = cast 0;
+                        var outlineColor2: h3d.Vector = game2.outlineColor;
+                        var var1248: Null<Float> = cast 0;
                         if (var1248 == null) {
                             var1248 = 1.0;
                         }
-                        var var1257: Int;
-                        var1257 = Std.int(cast(var1248, Float) * 255.0) << 24 | 0;
+                        var var1257: Int = Std.int(cast(var1248, Float) * 255.0) << 24 | 0;
                         outlineColor2.x = (var1257 >> 16 & 255) / 255.0;
                         outlineColor2.y = (var1257 >> 8 & 255) / 255.0;
                         outlineColor2.z = (var1257 & 255) / 255.0;
                         outlineColor2.w = (var1257 >>> 24) / 255.0;
                     } else {
-                        var outlineColor3: h3d.Vector;
-                        outlineColor3 = game2.outlineColor;
-                        var var1284: Null<Float>;
-                        var1284 = 0.85;
+                        var outlineColor3: h3d.Vector = game2.outlineColor;
+                        var var1284: Null<Float> = 0.85;
                         if (var1284 == null) {
                             var1284 = 1.0;
                         }
-                        var var1294: Int;
-                        var1294 = Std.int(cast(var1284, Float) * 255.0) << 24 | cast(var1241, Int);
+                        var var1294: Int = Std.int(cast(var1284, Float) * 255.0) << 24 | cast(var1241, Int);
                         outlineColor3.x = (var1294 >> 16 & 255) / 255.0;
                         outlineColor3.y = (var1294 >> 8 & 255) / 255.0;
                         outlineColor3.z = (var1294 & 255) / 255.0;
                         outlineColor3.w = (var1294 >>> 24) / 255.0;
                     }
-                    var hom: en.Homunculus;
-                    hom = new en.Homunculus(this, r.x + m.cx, this.map.getCeilY(r.x + m.cx, r.y + m.cy, null, null), true, false, null);
+                    var hom: en.Homunculus = new en.Homunculus(this, r.x + m.cx, this.map.getCeilY(r.x + m.cx, r.y + m.cy, null, null), true, false, null);
                     hom.init();
                     new HomunculusAnal(hom, mainBody, false, this.game.user.heroSkin);
                     m = r.getMarker("PreviousMoney", null);
@@ -9148,7 +5999,7 @@ import ui.hud.MiniMap;
                         (new en.inter.ItemDrop(this, r.x + m.cx + 2, r.y + m.cy, tool.InventItem.fromItem("DeathCells", null), true, false)).init();
                     }
                 }
-        }
+            case "TwitchDoor":    }
     }
 
     public function attachNpcs(r: Room): Void {

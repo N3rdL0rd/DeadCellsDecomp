@@ -554,11 +554,13 @@ class Docks extends BiomeDisp {
         (cast p1.addShader(new LScatContrib(0.25)) : LScatContrib);
         var l: ParallaxLayer = p1.createLayer(1, 0.05, 1.0);
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
-        if (0 < 0 || !atlas.groups.exists("cloudTile") || (atlas.groups.get("cloudTile") : LibGroup).frames.length <= 0) {
-            throw "Unknown group " + "cloudTile";
-        }
-        var framesLength: Int = (atlas.groups.get("cloudTile") : LibGroup).frames.length;
-        for (i in 0...framesLength) {
+        for (i in 0...({
+            var rtFrame: Int = 0;
+            if (rtFrame < 0 || !atlas.groups.exists("cloudTile") || (atlas.groups.get("cloudTile") : LibGroup).frames.length <= rtFrame) {
+                throw "Unknown group " + "cloudTile";
+            }
+            (atlas.groups.get("cloudTile") : LibGroup).frames.length;
+        })) {
             tiles.push(atlas.getTile("cloudTile", i, 0.0, 1.0, null));
         }
         l.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
@@ -570,59 +572,26 @@ class Docks extends BiomeDisp {
         (cast p1.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
         p1.blendMode = h2d.BlendMode.None;
         super.applyLayerConf(p1, "BackgroundFar");
-        var x: Array<Float> = [0.5, 0.35, 0.65];
-        var var189: hl.Bytes = new hl.Bytes(24);
-        var189.setF64(0 << 3, 0.45);
-        var var30: Int = 0 + 1;
-        var189.setF64(var30 << 3, 0.52);
-        var30++;
-        var189.setF64(var30 << 3, 0.59);
-        var scrollX: Array<Float> = cast hl.types.ArrayBase.allocF64(var189, 3);
-        var y: Array<Int> = [1, 2, 3];
-        var n: Int = 3;
         var e: ParallaxElement;
-        for (f in 0...n) {
-            l = p1.createLayer(1, scrollX[f], 1.0);
-            e = l.alloc(atlas.getTile("boat", f, 0.45, 1.0, null));
-            var var71: Float;
-            var71 = vpX;
-            var var72: Float;
-            var72 = vpW;
-            var72 *= x[f];
-            var71 += var72;
-            var72 = this.horizonY;
-            e.setPosition(var71, this.horizonY + y[f]);
-            var boats2: Array<{ var e: ParallaxElement; var r: Float; var s: Float; }>;
-            boats2 = cast this.boats;
-            var rng3: Rand;
-            rng3 = this.rng;
-            var71 = rng3.seed;
-            var71 = rng3.seed * 16807.0;
-            var71 %= 2147483647.0;
-            rng3.seed = var71;
-            var var66: Int;
-            var66 = Std.int(var71);
-            var66 = var66 & 1073741823;
-            var66 = var66 % 10007;
-            var72 = var66;
-            var72 /= 10007.0;
-            var72 *= 15.0;
-            var rng2: Rand;
-            rng2 = this.rng;
-            var var73: Float;
-            var73 = rng2.seed;
-            var73 = rng2.seed * 16807.0;
-            var73 %= 2147483647.0;
-            rng2.seed = var73;
-            var var76: { var e: ParallaxElement; var r: Float; var s: Float; };
-            var76 = cast {};
-            var76.e = e;
-            var76.s = var72;
-            var66 = Std.int(var73);
-            var66 = var66 & 1073741823;
-            var66 = var66 % 10007;
-            var76.r = 0.004 + var66 / 10007.0 * 0.002;
-            boats2.push(var76);
+        {
+            var x: Array<Float> = [0.5, 0.35, 0.65];
+            var scrollX: Array<Float> = [0.45, 0.52, 0.59];
+            var y: Array<Int> = [1, 2, 3];
+            var n: Int = 3;
+            for (f in 0...n) {
+                l = p1.createLayer(1, scrollX[f], 1.0);
+                e = l.alloc(atlas.getTile("boat", f, 0.45, 1.0, null));
+                e.setPosition(vpX + vpW * x[f], this.horizonY + y[f]);
+                var boats2 = this.boats;
+                var rngA = this.rng;
+                var rtA = (rngA.seed * 16807.0) % 2147483647.0;
+                rngA.seed = rtA;
+                var rtS = ((Std.int(rtA) & 1073741823) : Int) % 10007 / 10007.0 * 15.0;
+                var rngB = this.rng;
+                var rtB = (rngB.seed * 16807.0) % 2147483647.0;
+                rngB.seed = rtB;
+                boats2.push({e: e, s: rtS, r: 0.004 + ((Std.int(rtB) & 1073741823) : Int) % 10007 / 10007.0 * 0.002});
+            }
         }
         l = p1.createLayer(1, 0.8, 1.0);
         e = l.alloc(atlas.getTile("arc", 0, cast 0, 1.0, null));

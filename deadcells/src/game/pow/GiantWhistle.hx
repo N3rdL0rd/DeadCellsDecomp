@@ -530,7 +530,6 @@ class GiantWhistle extends Power {
         var owner2: Entity = this.owner;
         var item3: tool.InventItem = this.item;
         var var6: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var var13: String;
         if (this.item == null) {
             var6 = null;
         } else {
@@ -540,6 +539,7 @@ class GiantWhistle extends Power {
                 dataItem = Data.item;
                 var kind2: tool.InventItemKind;
                 kind2 = item4.kind;
+                var var13: String;
                 switch (kind2) {
                     case Weapon(enumParam881):
                         var13 = enumParam881;
@@ -575,64 +575,54 @@ class GiantWhistle extends Power {
         var propsPower: Dynamic = var6.props.power;
         var var20: Float;
         var var34: Float;
+        var trR0_var2: libs.Rand = null;
+        var trR0_var3: Bool = false;
         if (propsPower == null) {
             var20 = 0.0;
         } else {
-            var typeof2: Type.ValueType = Type.typeof(propsPower);
-            switch (typeof2) {
+            var trR0_typeof2: Type.ValueType = Type.typeof(propsPower);
+            switch (trR0_typeof2) {
                 case TInt, TFloat:
                     var20 = cast(propsPower, Float);
                 case TBool:
                     var20 = (cast(propsPower, Bool) == true ? 1.0 : 0.0);
-                case TClass(var26):
-                    if (var26 != hl.types.ArrayBase) {
-                        if (var26 != String) {
-                            var20 = 0.0;
+                case TClass(Array):
+                    var trR0_var15: Array<Float>;
+                    trR0_var15 = propsPower;
+                    if (trR0_var15.length == 1) {
+                        if (trR0_var3 || Cdb.NO_RANDOM) {
+                            var20 = trR0_var15[0];
                         } else {
-                            var var221: String = (propsPower == null ? null : Std.string(propsPower));
-                            var13 = var221.substr(1, 999);
-                            var20 = cast(Std.parseInt("0x" + var13), Int);
+                            var trR0_var41: Float = trR0_var15[0];
+                            var trR0_var19: Float;
+                            if (trR0_var2 == null) {
+                                trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
+                            } else {
+                                var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
+                                trR0_var2.seed = trR0_var51;
+                                trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                            }
+                            var trR0_var63: Float = trR0_var41 * trR0_var19;
+                            var20 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
                         }
                     } else {
-                        var var29: Array<Float>;
-                        var29 = propsPower;
-                        if (var29.length == 1) {
-                            if (!false && !Cdb.NO_RANDOM) {
-                                var var131: Float;
-                                var131 = var29[0];
-                                if (null == null) {
-                                    var34 = 0.9 + Math.random() * 0.20000000000000007;
-                                } else {
-                                    var var141: Float;
-                                    var141 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var141;
-                                    var34 = 0.9 + ((Std.int(var141) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                }
-                                var var153: Float;
-                                var153 = var131 * var34;
-                                var var166: Float = (Type.typeof(var29[0]) == Type.ValueType.TInt ? Std.int((var153 > 0.0 ? var153 + 0.5 : (var153 < 0.0 ? var153 - 0.5 : 0.0))) : var153);
-                                var20 = var166;
-                            } else {
-                                var20 = var29[0];
-                            }
+                        if (trR0_var3) {
+                            var20 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
                         } else {
-                            if (false) {
-                                var20 = (var29[0] + var29[1]) * 0.5;
+                            if (trR0_var2 == null) {
+                                var trR0_var94: Float = trR0_var15[0];
+                                var trR0_var100: Float = trR0_var15[1];
+                                var20 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
                             } else {
-                                if (null == null) {
-                                    var var182: Float;
-                                    var182 = var29[0];
-                                    var20 = var182 + Math.random() * (var29[1] - var182);
-                                } else {
-                                    var var197: Float;
-                                    var197 = var29[0];
-                                    var34 = (null.seed * 16807.0) % 2147483647.0;
-                                    null.seed = var34;
-                                    var20 = var197 + ((Std.int(var34) & 1073741823) : Int) % 10007 / 10007.0 * (var29[1] - var197);
-                                }
+                                var trR0_var110: Float = trR0_var15[0];
+                                var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
+                                trR0_var2.seed = trR0_var118;
+                                var20 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
                             }
                         }
                     }
+                case TClass(String):
+                    var20 = cast(Std.parseInt("0x" + (propsPower == null ? null : Std.string(propsPower)).substr(1, 999)), Int);
                 default:
                     var20 = 0.0;
             }
@@ -644,58 +634,7 @@ class GiantWhistle extends Power {
         var isSuccess2: Bool = a.isSuccess();
         if (isSuccess2) {
             var var285: Bool;
-            if (e._level != null) {
-                var var45: LevelMap = (e._level == null ? null : e._level.map);
-                if (var45 != null) {
-                    var var235: LevelMap = (e._level == null ? null : e._level.map);
-                    var eCx: Int;
-                    eCx = e.cx;
-                    var var239: Int;
-                    var239 = e.cy + 1;
-                    var var267: LevelMap;
-                    var var269: Int;
-                    var var270: Int;
-                    if (var235.hasColl(eCx, var239)) {
-                        var eYr: Float;
-                        eYr = e.yr;
-                        var var48: LevelMap = (e._level == null ? null : e._level.map);
-                        var34 = var48.getGroundYr(e.cx, e.cy, e.xr, e.yr);
-                        if (eYr >= var34 && e.dy == 0.0) {
-                            var285 = true;
-                        } else {
-                            if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                                if (e._level == null) {
-                                    var267 = null;
-                                } else {
-                                    var267 = e._level.map;
-                                }
-                                var269 = e.cx;
-                                var270 = e.cy;
-                                var285 = var269 >= 0 && var269 < var267.wid && var270 >= 0 && var270 < var267.hei && var267.collisions[var269 + var270 * var267.wid] & 512 != 0;
-                            } else {
-                                var285 = false;
-                            }
-                        }
-                    } else {
-                        if (!e.ignoreSlopes && Math.abs(e.dy) < 0.1) {
-                            if (e._level == null) {
-                                var267 = null;
-                            } else {
-                                var267 = e._level.map;
-                            }
-                            var269 = e.cx;
-                            var270 = e.cy;
-                            var285 = var269 >= 0 && var269 < var267.wid && var270 >= 0 && var270 < var267.hei && var267.collisions[var269 + var270 * var267.wid] & 512 != 0;
-                        } else {
-                            var285 = false;
-                        }
-                    }
-                } else {
-                    var285 = false;
-                }
-            } else {
-                var285 = false;
-            }
+            var285 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var var345: Bool;
             if (var285) {
                 var map2: LevelMap;
@@ -708,7 +647,8 @@ class GiantWhistle extends Power {
                 if (eCx2 >= 0 && eCx2 < map2.wid && var291 >= 0 && var291 < map2.hei) {
                     if (map2.collisions[eCx2 + var291 * map2.wid] & 8 != 0) {
                         if (map2.hasColl(eCx2, var291 + 1)) {
-                            var55 = eCx2 >= 0 && eCx2 < map2.wid && var291 - 1 >= 0 && var291 - 1 < map2.hei && map2.collisions[eCx2 + (var291 - 1) * map2.wid] & 512 != 0;
+                            var rpAbove = var291 - 1;
+                            var55 = eCx2 >= 0 && eCx2 < map2.wid && rpAbove >= 0 && rpAbove < map2.hei && map2.collisions[eCx2 + rpAbove * map2.wid] & 512 != 0;
                         } else {
                             var55 = true;
                         }
@@ -742,6 +682,7 @@ class GiantWhistle extends Power {
                     dataItem2 = Data.item;
                     var kind3: tool.InventItemKind;
                     kind3 = item5.kind;
+                    var var13: String;
                     switch (kind3) {
                         case Weapon(enumParam893):
                             var13 = enumParam893;
@@ -786,6 +727,7 @@ class GiantWhistle extends Power {
                     dataItem3 = Data.item;
                     var kind4: tool.InventItemKind;
                     kind4 = item6.kind;
+                    var var13: String;
                     switch (kind4) {
                         case Weapon(enumParam905):
                             var13 = enumParam905;
@@ -849,10 +791,11 @@ class GiantWhistle extends Power {
                     if (e == null) {
                         var475 = 99999.0;
                     } else {
+                        var rpHalf = 0.020833333333333332;
                         var var483: Float;
                         var483 = oth1.cx + oth1.xr - (e.cx + e.xr);
                         var var496: Float;
-                        var496 = oth1.cy + oth1.yr - 0.020833333333333332 * oth1.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
+                        var496 = oth1.cy + oth1.yr - rpHalf * oth1.hei - (e.cy + e.yr - rpHalf * e.hei);
                         var475 = var483 * var483 + var496 * var496;
                     }
                     var473 = Math.sqrt(var475);
@@ -868,6 +811,7 @@ class GiantWhistle extends Power {
                         dataItem4 = Data.item;
                         var kind5: tool.InventItemKind;
                         kind5 = item7.kind;
+                        var var13: String;
                         switch (kind5) {
                             case Weapon(enumParam917):
                                 var13 = enumParam917;
@@ -912,6 +856,7 @@ class GiantWhistle extends Power {
                             dataItem5 = Data.item;
                             var kind6: tool.InventItemKind;
                             kind6 = item8.kind;
+                            var var13: String;
                             switch (kind6) {
                                 case Weapon(enumParam929):
                                     var13 = enumParam929;
@@ -960,6 +905,7 @@ class GiantWhistle extends Power {
                             dataItem6 = Data.item;
                             var kind7: tool.InventItemKind;
                             kind7 = item9.kind;
+                            var var13: String;
                             switch (kind7) {
                                 case Weapon(enumParam941):
                                     var13 = enumParam941;
@@ -998,23 +944,29 @@ class GiantWhistle extends Power {
             }
             var var625: Bool;
             if (this.owner._level != null) {
-                var var91: Null<Int>;
-                var91 = 5;
-                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                infosFlagsProps = this.owner._level.map.infos.flagsProps;
-                if (null != null) {
-                    var625 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                var rpGen: Null<Int> = null;
+                var rpLoot: Null<Int> = null;
+                var var91: Null<Int> = 5;
+                var rpMeta: Null<Int> = null;
+                var rpVisual: Null<Int> = null;
+                var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.owner._level.map.infos.flagsProps;
+                if (rpGen != null) {
+                    var625 = infosFlagsProps.genFlags & 1 << cast(rpGen, Int) != 0;
                 } else {
-                    if (null != null) {
-                        var625 = infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0;
+                    if (rpLoot != null) {
+                        var625 = infosFlagsProps.lootFlags & 1 << cast(rpLoot, Int) != 0;
                     } else {
                         if (var91 != null) {
                             var625 = infosFlagsProps.gameplayFlags & 1 << cast(var91, Int) != 0;
                         } else {
-                            if (null != null) {
-                                var625 = infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0;
+                            if (rpMeta != null) {
+                                var625 = infosFlagsProps.metaFlags & 1 << cast(rpMeta, Int) != 0;
                             } else {
-                                var625 = null == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0;
+                                if (rpVisual != null) {
+                                    var625 = infosFlagsProps.visualFlags & 1 << cast(rpVisual, Int) != 0;
+                                } else {
+                                    var625 = true;
+                                }
                             }
                         }
                     }
@@ -1032,10 +984,11 @@ class GiantWhistle extends Power {
                         if (entity == null) {
                             var659 = 99999.0;
                         } else {
+                            var rpHalf = 0.020833333333333332;
                             var var669: Float;
                             var669 = e.cx + e.xr - (entity.cx + entity.xr);
                             var var684: Float;
-                            var684 = e.cy + e.yr - 0.020833333333333332 * e.hei - (entity.cy + entity.yr - 0.020833333333333332 * entity.hei);
+                            var684 = e.cy + e.yr - rpHalf * e.hei - (entity.cy + entity.yr - rpHalf * entity.hei);
                             var659 = var669 * var669 + var684 * var684;
                         }
                         var657 = Math.sqrt(var659);
@@ -1051,6 +1004,7 @@ class GiantWhistle extends Power {
                             dataItem7 = Data.item;
                             var kind8: tool.InventItemKind;
                             kind8 = item10.kind;
+                            var var13: String;
                             switch (kind8) {
                                 case Weapon(enumParam953):
                                     var13 = enumParam953;
@@ -1099,6 +1053,7 @@ class GiantWhistle extends Power {
                                 dataItem8 = Data.item;
                                 var kind9: tool.InventItemKind;
                                 kind9 = item12.kind;
+                                var var13: String;
                                 switch (kind9) {
                                     case Weapon(enumParam965):
                                         var13 = enumParam965;
@@ -1134,66 +1089,54 @@ class GiantWhistle extends Power {
                         var propsPower2: Dynamic;
                         propsPower2 = var717.props.power;
                         var var744: Float;
+                        var trR1_var2: libs.Rand = null;
+                        var trR1_var3: Bool = false;
                         if (propsPower2 == null) {
                             var744 = 0.0;
                         } else {
-                            var typeof3: Type.ValueType;
-                            typeof3 = Type.typeof(propsPower2);
-                            switch (typeof3) {
+                            var trR1_typeof2: Type.ValueType = Type.typeof(propsPower2);
+                            switch (trR1_typeof2) {
                                 case TInt, TFloat:
                                     var744 = cast(propsPower2, Float);
                                 case TBool:
                                     var744 = (cast(propsPower2, Bool) == true ? 1.0 : 0.0);
-                                case TClass(var750):
-                                    if (var750 != hl.types.ArrayBase) {
-                                        if (var750 != String) {
-                                            var744 = 0.0;
+                                case TClass(Array):
+                                    var trR1_var15: Array<Float>;
+                                    trR1_var15 = propsPower2;
+                                    if (trR1_var15.length == 1) {
+                                        if (trR1_var3 || Cdb.NO_RANDOM) {
+                                            var744 = trR1_var15[0];
                                         } else {
-                                            var var870: String = (propsPower2 == null ? null : Std.string(propsPower2));
-                                            var744 = cast(Std.parseInt("0x" + var870.substr(1, 999)), Int);
+                                            var trR1_var41: Float = trR1_var15[0];
+                                            var trR1_var19: Float;
+                                            if (trR1_var2 == null) {
+                                                trR1_var19 = 0.9 + Math.random() * 0.20000000000000007;
+                                            } else {
+                                                var trR1_var51: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
+                                                trR1_var2.seed = trR1_var51;
+                                                trR1_var19 = 0.9 + ((Std.int(trR1_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                            }
+                                            var trR1_var63: Float = trR1_var41 * trR1_var19;
+                                            var744 = (Type.typeof(trR1_var15[0]) == Type.ValueType.TInt ? Std.int((trR1_var63 > 0.0 ? trR1_var63 + 0.5 : (trR1_var63 < 0.0 ? trR1_var63 - 0.5 : 0.0))) : trR1_var63);
                                         }
                                     } else {
-                                        var var754: Array<Float>;
-                                        var754 = propsPower2;
-                                        if (var754.length == 1) {
-                                            if (!false && !Cdb.NO_RANDOM) {
-                                                var var767: Float;
-                                                var767 = var754[0];
-                                                var var776: Float;
-                                                if (null == null) {
-                                                    var776 = 0.9 + Math.random() * 0.20000000000000007;
-                                                } else {
-                                                    var var781: Float;
-                                                    var781 = (null.seed * 16807.0) % 2147483647.0;
-                                                    null.seed = var781;
-                                                    var776 = 0.9 + ((Std.int(var781) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                                }
-                                                var var794: Float;
-                                                var794 = var767 * var776;
-                                                var var809: Float = (Type.typeof(var754[0]) == Type.ValueType.TInt ? Std.int((var794 > 0.0 ? var794 + 0.5 : (var794 < 0.0 ? var794 - 0.5 : 0.0))) : var794);
-                                                var744 = var809;
-                                            } else {
-                                                var744 = var754[0];
-                                            }
+                                        if (trR1_var3) {
+                                            var744 = (trR1_var15[0] + trR1_var15[1]) * 0.5;
                                         } else {
-                                            if (false) {
-                                                var744 = (var754[0] + var754[1]) * 0.5;
+                                            if (trR1_var2 == null) {
+                                                var trR1_var94: Float = trR1_var15[0];
+                                                var trR1_var100: Float = trR1_var15[1];
+                                                var744 = trR1_var94 + Math.random() * (trR1_var100 - trR1_var94);
                                             } else {
-                                                if (null == null) {
-                                                    var var827: Float;
-                                                    var827 = var754[0];
-                                                    var744 = var827 + Math.random() * (var754[1] - var827);
-                                                } else {
-                                                    var var843: Float;
-                                                    var843 = var754[0];
-                                                    var var851: Float;
-                                                    var851 = (null.seed * 16807.0) % 2147483647.0;
-                                                    null.seed = var851;
-                                                    var744 = var843 + ((Std.int(var851) & 1073741823) : Int) % 10007 / 10007.0 * (var754[1] - var843);
-                                                }
+                                                var trR1_var110: Float = trR1_var15[0];
+                                                var trR1_var118: Float = (trR1_var2.seed * 16807.0) % 2147483647.0;
+                                                trR1_var2.seed = trR1_var118;
+                                                var744 = trR1_var110 + ((Std.int(trR1_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR1_var15[1] - trR1_var110);
                                             }
                                         }
                                     }
+                                case TClass(String):
+                                    var744 = cast(Std.parseInt("0x" + (propsPower2 == null ? null : Std.string(propsPower2)).substr(1, 999)), Int);
                                 default:
                                     var744 = 0.0;
                             }

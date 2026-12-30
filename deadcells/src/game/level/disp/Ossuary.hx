@@ -115,46 +115,45 @@ class Ossuary extends BiomeDisp {
             var var93: Float = (rng2.seed * 16807.0) % 2147483647.0;
             rng2.seed = var93;
             var leftFirst: Bool = ((Std.int(var93) & 1073741823) : Int) % 10007 / 10007.0 > 0.5;
-            var t: h2d.Tile;
+
             if (leftFirst) {
-                var min2: Int;
+                {
+                    var min2: Int;
                 min2 = Std.int(Math.min(remainingWid, 3.0));
                 var var22: Bool;
                 if (min2 >= 2) {
                     var lmap2: LevelMap;
-                    lmap2 = this.lmap;
+                    lmap2 = (cast this : Ossuary).lmap;
                     var zXmin: Int;
                     zXmin = z.xmin;
                     var var106: Int;
                     var106 = z.ymax - thei;
-                    var var112: Int = (zXmin >= 0 && zXmin < lmap2.wid && var106 >= 0 && var106 < lmap2.hei ? lmap2.decoGrid[zXmin + var106 * lmap2.wid] : 0);
-                    var22 = var112 & 65536 != 0;
+                    var22 = (zXmin >= 0 && zXmin < lmap2.wid && var106 >= 0 && var106 < lmap2.hei ? lmap2.decoGrid[zXmin + var106 * lmap2.wid] : 0) & 65536 != 0;
                 } else {
                     var22 = false;
                 }
                 var var27: Bool;
                 if (var22) {
                     var lmap3: LevelMap;
-                    lmap3 = this.lmap;
+                    lmap3 = (cast this : Ossuary).lmap;
                     var zXmin2: Int;
                     zXmin2 = z.xmin;
                     var var122: Int;
                     var122 = z.ymax - 1;
-                    var var132: Int = (zXmin2 >= 0 && zXmin2 < lmap3.wid && var122 >= 0 && var122 < lmap3.hei ? lmap3.decoGrid[zXmin2 + var122 * lmap3.wid] : 0);
-                    var27 = var132 & 65536 != 0;
+                    var27 = (zXmin2 >= 0 && zXmin2 < lmap3.wid && var122 >= 0 && var122 < lmap3.hei ? lmap3.decoGrid[zXmin2 + var122 * lmap3.wid] : 0) & 65536 != 0;
                 } else {
                     var27 = false;
                 }
                 if (var27) {
                     var addTile2: h2d.Tile;
-                    addTile2 = super.addTile(this.groupBackProps, "bodyStackLeft" + (min2 > 2 ? "Big" : "Medium"), z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
+                    addTile2 = super.addTile((cast this : Ossuary).groupBackProps, "bodyStackLeft" + (min2 > 2 ? "Big" : "Medium"), z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmin + 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     xmin += min2;
                     remainingWid -= min2 + 1;
                     var assetsFx: SpriteLib;
                     assetsFx = Assets.fx;
                     var sbAddProps2: HSpriteBatch;
-                    sbAddProps2 = this.sbAddProps;
+                    sbAddProps2 = (cast this : Ossuary).sbAddProps;
                     var var167: Null<Int>;
                     var167 = 0;
                     var var169: Null<Float>;
@@ -190,7 +189,7 @@ class Ossuary extends BiomeDisp {
                     var assetsCommon: SpriteLib;
                     assetsCommon = Assets.common;
                     var sbBodySmoke2: HSpriteBatch;
-                    sbBodySmoke2 = this.sbBodySmoke;
+                    sbBodySmoke2 = (cast this : Ossuary).sbBodySmoke;
                     var var208: Null<Float>;
                     var208 = 0.0;
                     var var210: Null<Float>;
@@ -218,44 +217,43 @@ class Ossuary extends BiomeDisp {
                     hSpriteBE2.scaleX = addTile2.width / hSpriteBE2.t.width;
                     hSpriteBE2.scaleY = addTile2.height / hSpriteBE2.t.height;
                 }
+                }
                 var min3: Int;
                 min3 = Std.int(Math.min(remainingWid, 3.0));
                 var var280: Bool;
                 if (min3 >= 2) {
                     var lmap4: LevelMap;
-                    lmap4 = this.lmap;
+                    lmap4 = (cast this : Ossuary).lmap;
                     var var263: Int;
                     var263 = z.xmax - 1;
                     var var265: Int;
                     var265 = z.ymax - thei;
-                    var var273: Int = (var263 >= 0 && var263 < lmap4.wid && var265 >= 0 && var265 < lmap4.hei ? lmap4.decoGrid[var263 + var265 * lmap4.wid] : 0);
-                    var280 = var273 & 65536 != 0;
+                    var280 = (var263 >= 0 && var263 < lmap4.wid && var265 >= 0 && var265 < lmap4.hei ? lmap4.decoGrid[var263 + var265 * lmap4.wid] : 0) & 65536 != 0;
                 } else {
                     var280 = false;
                 }
                 var var304: Bool;
                 if (var280) {
                     var lmap5: LevelMap;
-                    lmap5 = this.lmap;
+                    lmap5 = (cast this : Ossuary).lmap;
                     var var284: Int;
                     var284 = z.xmax - 1;
                     var var287: Int;
                     var287 = z.ymax - 1;
-                    var var297: Int = (var284 >= 0 && var284 < lmap5.wid && var287 >= 0 && var287 < lmap5.hei ? lmap5.decoGrid[var284 + var287 * lmap5.wid] : 0);
-                    var304 = var297 & 65536 != 0;
+                    var304 = (var284 >= 0 && var284 < lmap5.wid && var287 >= 0 && var287 < lmap5.hei ? lmap5.decoGrid[var284 + var287 * lmap5.wid] : 0) & 65536 != 0;
                 } else {
                     var304 = false;
                 }
                 if (var304) {
                     var addTile3: h2d.Tile;
-                    addTile3 = super.addTile(this.groupBackProps, "bodyStackRight" + (min3 > 2 ? "Big" : "Medium"), z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
+                    addTile3 = super.addTile((cast this : Ossuary).groupBackProps, "bodyStackRight" + (min3 > 2 ? "Big" : "Medium"), z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmax - 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     xmax -= min3;
                     remainingWid -= min3 + 1;
                     var assetsFx2: SpriteLib;
                     assetsFx2 = Assets.fx;
                     var sbAddProps3: HSpriteBatch;
-                    sbAddProps3 = this.sbAddProps;
+                    sbAddProps3 = (cast this : Ossuary).sbAddProps;
                     var var354: Null<Int>;
                     var354 = 0;
                     var var356: Null<Float>;
@@ -291,7 +289,7 @@ class Ossuary extends BiomeDisp {
                     var assetsCommon2: SpriteLib;
                     assetsCommon2 = Assets.common;
                     var sbBodySmoke3: HSpriteBatch;
-                    sbBodySmoke3 = this.sbBodySmoke;
+                    sbBodySmoke3 = (cast this : Ossuary).sbBodySmoke;
                     var var406: Null<Float>;
                     var406 = 1.0;
                     var var408: Null<Float>;
@@ -320,44 +318,43 @@ class Ossuary extends BiomeDisp {
                     hSpriteBE4.scaleY = addTile3.height / hSpriteBE4.t.height;
                 }
             } else {
-                var min4: Int;
+                {
+                    var min4: Int;
                 min4 = Std.int(Math.min(remainingWid, 3.0));
                 var var480: Bool;
                 if (min4 >= 2) {
                     var lmap6: LevelMap;
-                    lmap6 = this.lmap;
+                    lmap6 = (cast this : Ossuary).lmap;
                     var var463: Int;
                     var463 = z.xmax - 1;
                     var var465: Int;
                     var465 = z.ymax - thei;
-                    var var473: Int = (var463 >= 0 && var463 < lmap6.wid && var465 >= 0 && var465 < lmap6.hei ? lmap6.decoGrid[var463 + var465 * lmap6.wid] : 0);
-                    var480 = var473 & 65536 != 0;
+                    var480 = (var463 >= 0 && var463 < lmap6.wid && var465 >= 0 && var465 < lmap6.hei ? lmap6.decoGrid[var463 + var465 * lmap6.wid] : 0) & 65536 != 0;
                 } else {
                     var480 = false;
                 }
                 var var504: Bool;
                 if (var480) {
                     var lmap7: LevelMap;
-                    lmap7 = this.lmap;
+                    lmap7 = (cast this : Ossuary).lmap;
                     var var484: Int;
                     var484 = z.xmax - 1;
                     var var487: Int;
                     var487 = z.ymax - 1;
-                    var var497: Int = (var484 >= 0 && var484 < lmap7.wid && var487 >= 0 && var487 < lmap7.hei ? lmap7.decoGrid[var484 + var487 * lmap7.wid] : 0);
-                    var504 = var497 & 65536 != 0;
+                    var504 = (var484 >= 0 && var484 < lmap7.wid && var487 >= 0 && var487 < lmap7.hei ? lmap7.decoGrid[var484 + var487 * lmap7.wid] : 0) & 65536 != 0;
                 } else {
                     var504 = false;
                 }
                 if (var504) {
                     var addTile4: h2d.Tile;
-                    addTile4 = super.addTile(this.groupBackProps, "bodyStackRight" + (min4 > 2 ? "Big" : "Medium"), z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
+                    addTile4 = super.addTile((cast this : Ossuary).groupBackProps, "bodyStackRight" + (min4 > 2 ? "Big" : "Medium"), z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmax - 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     xmax -= min4;
                     remainingWid -= min4 + 1;
                     var assetsFx3: SpriteLib;
                     assetsFx3 = Assets.fx;
                     var sbAddProps4: HSpriteBatch;
-                    sbAddProps4 = this.sbAddProps;
+                    sbAddProps4 = (cast this : Ossuary).sbAddProps;
                     var var554: Null<Int>;
                     var554 = 0;
                     var var556: Null<Float>;
@@ -393,7 +390,7 @@ class Ossuary extends BiomeDisp {
                     var assetsCommon3: SpriteLib;
                     assetsCommon3 = Assets.common;
                     var sbBodySmoke4: HSpriteBatch;
-                    sbBodySmoke4 = this.sbBodySmoke;
+                    sbBodySmoke4 = (cast this : Ossuary).sbBodySmoke;
                     var var606: Null<Float>;
                     var606 = 1.0;
                     var var608: Null<Float>;
@@ -421,44 +418,43 @@ class Ossuary extends BiomeDisp {
                     hSpriteBE6.scaleX = addTile4.width / hSpriteBE6.t.width;
                     hSpriteBE6.scaleY = addTile4.height / hSpriteBE6.t.height;
                 }
+                }
                 var min5: Int;
                 min5 = Std.int(Math.min(remainingWid, 3.0));
                 var var678: Bool;
                 if (min5 >= 2) {
                     var lmap8: LevelMap;
-                    lmap8 = this.lmap;
+                    lmap8 = (cast this : Ossuary).lmap;
                     var zXmin3: Int;
                     zXmin3 = z.xmin;
                     var var663: Int;
                     var663 = z.ymax - thei;
-                    var var671: Int = (zXmin3 >= 0 && zXmin3 < lmap8.wid && var663 >= 0 && var663 < lmap8.hei ? lmap8.decoGrid[zXmin3 + var663 * lmap8.wid] : 0);
-                    var678 = var671 & 65536 != 0;
+                    var678 = (zXmin3 >= 0 && zXmin3 < lmap8.wid && var663 >= 0 && var663 < lmap8.hei ? lmap8.decoGrid[zXmin3 + var663 * lmap8.wid] : 0) & 65536 != 0;
                 } else {
                     var678 = false;
                 }
                 var var700: Bool;
                 if (var678) {
                     var lmap9: LevelMap;
-                    lmap9 = this.lmap;
+                    lmap9 = (cast this : Ossuary).lmap;
                     var zXmin4: Int;
                     zXmin4 = z.xmin;
                     var var683: Int;
                     var683 = z.ymax - 1;
-                    var var693: Int = (zXmin4 >= 0 && zXmin4 < lmap9.wid && var683 >= 0 && var683 < lmap9.hei ? lmap9.decoGrid[zXmin4 + var683 * lmap9.wid] : 0);
-                    var700 = var693 & 65536 != 0;
+                    var700 = (zXmin4 >= 0 && zXmin4 < lmap9.wid && var683 >= 0 && var683 < lmap9.hei ? lmap9.decoGrid[zXmin4 + var683 * lmap9.wid] : 0) & 65536 != 0;
                 } else {
                     var700 = false;
                 }
                 if (var700) {
                     var addTile5: h2d.Tile;
-                    addTile5 = super.addTile(this.groupBackProps, "bodyStackLeft" + (min5 > 2 ? "Big" : "Medium"), z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
+                    addTile5 = super.addTile((cast this : Ossuary).groupBackProps, "bodyStackLeft" + (min5 > 2 ? "Big" : "Medium"), z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmin + 1) * 24, (z.ymax - 1) * 24, "BodyStack");
                     xmin += min5;
                     remainingWid -= min5 + 1;
                     var assetsFx4: SpriteLib;
                     assetsFx4 = Assets.fx;
                     var sbAddProps5: HSpriteBatch;
-                    sbAddProps5 = this.sbAddProps;
+                    sbAddProps5 = (cast this : Ossuary).sbAddProps;
                     var var748: Null<Int>;
                     var748 = 0;
                     var var750: Null<Float>;
@@ -494,7 +490,7 @@ class Ossuary extends BiomeDisp {
                     var assetsCommon4: SpriteLib;
                     assetsCommon4 = Assets.common;
                     var sbBodySmoke5: HSpriteBatch;
-                    sbBodySmoke5 = this.sbBodySmoke;
+                    sbBodySmoke5 = (cast this : Ossuary).sbBodySmoke;
                     var var800: Null<Float>;
                     var800 = 0.0;
                     var var802: Null<Float>;
@@ -574,7 +570,7 @@ class Ossuary extends BiomeDisp {
                     cx = xmin + ((Std.int(var898) & 1073741823) : Int) % ((xmax - twid - xmin + 1) : Int);
                     var cy: Int;
                     cy = z.ymax - 1;
-                    t = super.addTile(this.groupBackProps, var3110, cx, cy, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
+                    var t = super.addTile(this.groupBackProps, var3110, cx, cy, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight(cx * 24 + (t.width >> 1), cy * 24, "BodyStack");
                     var assetsFx5: SpriteLib;
                     assetsFx5 = Assets.fx;
@@ -731,122 +727,74 @@ class Ossuary extends BiomeDisp {
 
     public override function decorateLevel(): Void {
         super.decorateLevel();
-        var dp: DecoPlatform = null;
         var cy: Int;
         var cx: Int;
         var hei: Int;
         var var43: Float;
-        for (dp_it in this.lmap.listDecoPlatforms(4, 4194304, 4096)) {
-            dp = dp_it;
-            cy = dp.cy;
-            var var13: Int;
-            var13 = dp.cx;
-            var13 = dp.cx + 1;
-            var var18: Int;
-            var18 = dp.cx;
-            var18 = dp.cx + dp.wid;
-            for (cx in var13...var18) {
-                var px: Int;
-                px = cx * 24;
-                var py: Int;
-                py = cy * 24;
-                var cMaxHei: Int;
-                cMaxHei = this.lmap.getGroundY(cx, cy) - dp.cy;
-                var pMaxHei: Int;
-                pMaxHei = cMaxHei * 24;
-                var lmap3: LevelMap;
-                lmap3 = this.lmap;
-                var var91: Int;
-                var91 = cy + (cMaxHei >> 1);
-                var var99: Int = (cx >= 0 && cx < lmap3.wid && cy + (cMaxHei >> 1) >= 0 && cy + (cMaxHei >> 1) < lmap3.hei ? lmap3.decoGrid[cx + var91 * lmap3.wid] : 0);
-                if (var99 & 2 != 0 || cMaxHei < 5) {
+        for (dp in this.lmap.listDecoPlatforms(4, 4194304, 4096)) {
+            var cy = dp.cy;
+            for (cx in dp.cx + 1...dp.cx + dp.wid) {
+                var px: Int = cx * 24;
+                var py: Int = cy * 24;
+                var cMaxHei: Int = this.lmap.getGroundY(cx, cy) - dp.cy;
+                var pMaxHei: Int = cMaxHei * 24;
+                var lmap3: LevelMap = this.lmap;
+                var var91: Int = cy + (cMaxHei >> 1);
+                var var99: Int = (cx >= 0 && cx < lmap3.wid && var91 >= 0 && var91 < lmap3.hei ? lmap3.decoGrid[cx + var91 * lmap3.wid] : 0);
+                if (var99 & 2 != 0) continue;
+                if (cMaxHei < 5) {
                     continue;
                 }
-                var rng2: Rand;
-                rng2 = this.rng;
-                var var33: Float;
-                var33 = rng2.seed;
-                var33 = rng2.seed * 16807.0;
+                var rng2: Rand = this.rng;
+                var var33: Float = rng2.seed * 16807.0;
                 var33 %= 2147483647.0;
                 rng2.seed = var33;
-                var var35: Float;
-                var35 = ((Std.int(var33) & 1073741823) : Int) % 10007;
+                var var35: Float = ((Std.int(var33) & 1073741823) : Int) % 10007;
                 var35 /= 10007.0;
                 if (var35 < 0.75) {
                     continue;
                 }
-                var rng3: Rand;
-                rng3 = this.rng;
-                var35 = pMaxHei;
-                var35 *= 0.25;
-                var var36: Float;
-                var36 = rng3.seed;
-                var36 = rng3.seed * 16807.0;
-                var36 %= 2147483647.0;
+                var rng3: Rand = this.rng;
+                var rpMin = pMaxHei * 0.25;
+                var var36 = (rng3.seed * 16807.0) % 2147483647.0;
                 rng3.seed = var36;
-                hei = Std.int(var35 + ((Std.int(var36) & 1073741823) : Int) % 10007 / 10007.0 * (pMaxHei * 0.75 - var35));
-                var rng4: Rand;
-                rng4 = this.rng;
-                var seed2: Float;
-                seed2 = rng4.seed;
-                var var127: Float;
-                var127 = (rng4.seed * 16807.0) % 2147483647.0;
+                var hei = Std.int(rpMin + ((Std.int(var36) & 1073741823) : Int) % 10007 / 10007.0 * (pMaxHei * 0.75 - rpMin));
+                var rng4: Rand = this.rng;
+                var seed2: Float = rng4.seed;
+                var var127: Float = (seed2 * 16807.0) % 2147483647.0;
                 rng4.seed = var127;
-                var level2: pr.Level;
-                level2 = this.level;
-                var var128: Float;
-                var128 = px;
-                var43 = ((Std.int(var127) & 1073741823) : Int) % 10007;
-                var43 /= 10007.0;
-                var43 *= 24.0;
-                (new en.deco.DeadCorpse(level2, var128 + (-12.0 + var43), py + hei)).init();
+                (new en.deco.DeadCorpse(this.level, px + (-12.0 + ((Std.int(var127) & 1073741823) : Int) % 10007 / 10007.0 * 24.0), py + hei)).init();
             }
         }
-        var dp: DecoPlatform = null;
-        for (dp_it in this.lmap.listDecoPlatforms(4, 512, 2263042)) {
-            dp = dp_it;
+        for (dp in this.lmap.listDecoPlatforms(4, 512, 2263042)) {
             super.hfill(this.groupBackProps, this.spikeDeck, dp.cx, dp.cy, dp.wid, 0.3);
             super.hfill(this.groupBackProps, this.backBodyDeck, dp.cx, dp.cy, dp.wid, 0.5);
             super.hfill(this.groupFrontWalls, this.frontBodyDeck, dp.cx, dp.cy, dp.wid, 0.7);
         }
         var roomsWithBigArch: Array<Room> = ([] : Array<Room>);
         for (dp in this.lmap.listDecoPlatforms(11, 512, 2230274)) {
-            var ceilY: Int;
-            ceilY = 0;
-            var var174: Int;
-            var174 = dp.cx + dp.wid;
-            for (cx in dp.cx...var174) {
-                var tmp: Int;
-                tmp = this.lmap.getCeilY(cx, dp.cy, true, null);
+            var ceilY: Int = 0;
+            for (cx in dp.cx...dp.cx + dp.wid) {
+                var tmp: Int = this.lmap.getCeilY(cx, dp.cy, true, null);
                 if (ceilY < tmp) {
                     ceilY = tmp;
                 }
             }
-            var can: Bool;
-            can = true;
-            var r: Room;
-            r = this.lmap.getRoomAt(dp.cx, dp.cy);
+            var can: Bool = true;
+            var r: Room = this.lmap.getRoomAt(dp.cx, dp.cy);
             for (rba in roomsWithBigArch) {
                 if (rba == r) {
                     can = false;
                 }
             }
             if (dp.cy - ceilY >= 11 && can) {
-                var rng5: Rand;
-                rng5 = this.rng;
-                var dpCx: Float;
-                dpCx = dp.cx;
-                var var196: Float;
-                var196 = dp.cx + dp.wid - 11;
-                var seed3: Float;
-                seed3 = rng5.seed;
-                var var201: Float;
-                var201 = (rng5.seed * 16807.0) % 2147483647.0;
+                var rng5: Rand = this.rng;
+                var dpCx: Float = dp.cx;
+                var var196: Float = dp.cx + dp.wid - 11;
+                var seed3: Float = rng5.seed;
+                var var201: Float = (seed3 * 16807.0) % 2147483647.0;
                 rng5.seed = var201;
-                var43 = ((Std.int(var201) & 1073741823) : Int) % 10007;
-                var43 /= 10007.0;
-                var43 *= var196 - dpCx;
-                cx = Std.int(dpCx + var43);
+                var cx = Std.int(dpCx + ((Std.int(var201) & 1073741823) : Int) % 10007 / 10007.0 * (var196 - dpCx));
                 super.addTile(this.groupBackWallProps, "arche", cx, dp.cy, 0.0, 1.0, 0.0, 1.0, 262160, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float) {
         var bg2: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/archeBigBg2.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.4, null, true, null, null);
         var fo2: h2d.Bitmap = this.addBgScroller(xmin, xmax, ymin, ymax, (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/ossuary/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.45, null, true, null, null);
@@ -869,87 +817,75 @@ class Ossuary extends BiomeDisp {
         var scale: Float = 0.8;
         var threshold: Float = 0.66;
         var flags: Int = 16777216;
-        var var217: Int = this.lmap.hei >> 1;
-        for (y in 0...var217) {
-            var var222: Int;
-            var222 = this.lmap.wid >> 1;
-            for (x in 0...var222) {
-                cx = x << 1;
-                cy = y << 1;
-                var v: Float;
-                v = 1.0 - Math.pow((this.lmap.blurredCols[cx + cy * this.lmap.wid] - 0.5) * 2.0, 1.5);
+        for (y in 0...this.lmap.hei >> 1) {
+            for (x in 0...this.lmap.wid >> 1) {
+                var cx = x << 1;
+                var cy = y << 1;
+                var v: Float = 1.0 - Math.pow((this.lmap.blurredCols[cx + cy * this.lmap.wid] - 0.5) * 2.0, 1.5);
                 if (v <= 0.1) {
                     continue;
                 }
-                var lmap4: LevelMap;
-                lmap4 = this.lmap;
+                var lmap4: LevelMap = this.lmap;
                 var var271: Bool;
-                if (cx < 0 || cx >= lmap4.wid || cy < 0 || cy >= lmap4.hei || lmap4.collisions[cx + cy * lmap4.wid] & 225 == 1) {
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
+                if (lmap4.hasCollEq(cx, cy, 225, 1)) {
+                    var lmap2: LevelMap = this.lmap;
                     var271 = !(cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei && lmap2.collisions[cx + cy * lmap2.wid] & 64 != 0);
                 } else {
                     var271 = false;
                 }
                 var var72: Bool;
                 if (var271) {
-                    var lmap5: LevelMap;
-                    lmap5 = this.lmap;
-                    var72 = cx + 1 < 0 || cx + 1 >= lmap5.wid || cy < 0 || cy >= lmap5.hei || lmap5.collisions[cx + 1 + cy * lmap5.wid] & 225 == 1;
+                    var lmap5: LevelMap = this.lmap;
+                    var72 = lmap5.hasCollEq(cx + 1, cy, 225, 1);
                 } else {
                     var72 = false;
                 }
                 var var309: Bool;
                 if (var72) {
-                    var lmap6: LevelMap;
-                    lmap6 = this.lmap;
-                    var309 = !(cx + 1 >= 0 && cx + 1 < lmap6.wid && cy >= 0 && cy < lmap6.hei && lmap6.collisions[cx + 1 + cy * lmap6.wid] & 64 != 0);
+                    var lmap6: LevelMap = this.lmap;
+                    var rpNext = cx + 1;
+                    var309 = !(rpNext >= 0 && rpNext < lmap6.wid && cy >= 0 && cy < lmap6.hei && lmap6.collisions[rpNext + cy * lmap6.wid] & 64 != 0);
                 } else {
                     var309 = false;
                 }
                 var var75: Bool;
                 if (var309) {
-                    var lmap7: LevelMap;
-                    lmap7 = this.lmap;
-                    var75 = cx < 0 || cx >= lmap7.wid || cy + 1 < 0 || cy + 1 >= lmap7.hei || lmap7.collisions[cx + (cy + 1) * lmap7.wid] & 225 == 1;
+                    var lmap7: LevelMap = this.lmap;
+                    var75 = lmap7.hasCollEq(cx, cy + 1, 225, 1);
                 } else {
                     var75 = false;
                 }
                 var var348: Bool;
                 if (var75) {
-                    var lmap8: LevelMap;
-                    lmap8 = this.lmap;
-                    var348 = !(cx >= 0 && cx < lmap8.wid && cy + 1 >= 0 && cy + 1 < lmap8.hei && lmap8.collisions[cx + (cy + 1) * lmap8.wid] & 64 != 0);
+                    var lmap8: LevelMap = this.lmap;
+                    var rpNext = cy + 1;
+                    var348 = !(cx >= 0 && cx < lmap8.wid && rpNext >= 0 && rpNext < lmap8.hei && lmap8.collisions[cx + rpNext * lmap8.wid] & 64 != 0);
                 } else {
                     var348 = false;
                 }
                 var var77: Bool;
                 if (var348) {
-                    var lmap9: LevelMap;
-                    lmap9 = this.lmap;
-                    var var351: Int;
-                    var351 = cx + 1;
-                    var77 = var351 < 0 || var351 >= lmap9.wid || cy + 1 < 0 || cy + 1 >= lmap9.hei || lmap9.collisions[var351 + (cy + 1) * lmap9.wid] & 225 == 1;
+                    var lmap9: LevelMap = this.lmap;
+                    var var351: Int = cx + 1;
+                    var77 = lmap9.hasCollEq(var351, cy + 1, 225, 1);
                 } else {
                     var77 = false;
                 }
                 var var390: Bool;
                 if (var77) {
-                    var lmap10: LevelMap;
-                    lmap10 = this.lmap;
-                    var var371: Int;
-                    var371 = cx + 1;
-                    var390 = !(var371 >= 0 && var371 < lmap10.wid && cy + 1 >= 0 && cy + 1 < lmap10.hei && lmap10.collisions[var371 + (cy + 1) * lmap10.wid] & 64 != 0);
+                    var lmap10: LevelMap = this.lmap;
+                    var var371: Int = cx + 1;
+                    var rpNext = cy + 1;
+                    var390 = !(var371 >= 0 && var371 < lmap10.wid && rpNext >= 0 && rpNext < lmap10.hei && lmap10.collisions[var371 + rpNext * lmap10.wid] & 64 != 0);
                 } else {
                     var390 = false;
                 }
-                if (var390 && threshold < (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5) {
-                    var t: h2d.Tile;
-                    t = this.level.slib.getTileRandom("stampPipe", cast 0, cast 0, this.rng.random, null);
-                    var rng6: Rand;
-                    rng6 = this.rng;
-                    var var411: Float;
-                    var411 = (rng6.seed * 16807.0) % 2147483647.0;
+                if (var390) {
+                    var rpPerlin = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5;
+                    if (threshold < rpPerlin) {
+                    var t: h2d.Tile = this.level.slib.getTileRandom("stampPipe", cast 0, cast 0, this.rng.random, null);
+                    var rng6: Rand = this.rng;
+                    var var411: Float = (rng6.seed * 16807.0) % 2147483647.0;
                     rng6.seed = var411;
                     if (((Std.int(var411) & 1073741823) : Int) % 2 == 0) {
                         t.flipX();
@@ -957,6 +893,7 @@ class Ossuary extends BiomeDisp {
                         t.dy = -Std.int(0.0 * t.height);
                     }
                     super.addPixelTile(this.groupFrontWallProps, t, cx * 24, cy * 24, flags, flags, null, null, null, null);
+                    }
                 }
             }
         }

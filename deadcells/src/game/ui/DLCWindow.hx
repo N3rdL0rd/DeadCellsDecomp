@@ -23,16 +23,18 @@ class DLCWindow extends h2d.Layers {
         this.hei = hei;
         var inter: h2d.Interactive = new h2d.Interactive(wid, hei, null, null);
         super.addChild(inter);
+        {
         var screenCd: Cooldown = screen.cd;
         var var8: Int = 281018368 | (Type.enumIndex(dlcId) & 4194303);
+        var rtCd = 1.0;
         var var16: (Void -> Void) = function() {
         inter.onMove = __anon_37689;
         inter.onClick = __anon_37690;
     };
-        var var11: Float = Math.ffloor(1.0 * 1000.0);
+        var var11: Float = Math.ffloor(rtCd * 1000.0);
         var11 /= 1000.0;
         var var18: CdInst = screenCd._getCdObject(var8);
-        if (var18 == null || !(var11 < var18.frames) || !false) {
+        if (!(var18 != null && var11 < var18.frames && false)) {
             if (var11 <= 0.0) {
                 if (var18 != null) {
                     screenCd.cdList.remove(var18);
@@ -62,6 +64,7 @@ class DLCWindow extends h2d.Layers {
                 }
             }
         }
+        }
         var box: UIBox = UIBox.drawBoxMain(wid, hei, 0, 0, 0, null);
         box.alpha = 0.05;
         super.addChild(box);
@@ -74,7 +77,7 @@ class DLCWindow extends h2d.Layers {
         var dlcInfo: { var desc: String; var img: String; var kind: String; } = tool.DLC.getDLCInfo(dlcId);
         var var39: Bool = tool.DLC.installMaskCacheDirty;
         if (var39) {
-            var8 = 0;
+            var var8 = 0;
             var var14: Int = 1;
             for (var7 in Type.allEnums(tool.DLCId)) {
                 if (Api.isDlcInstalled(tool.DLC.getSteamId(var7))) {
@@ -84,7 +87,7 @@ class DLCWindow extends h2d.Layers {
             }
             tool.DLC.installMask = var8;
             var39 = false;
-            tool.DLC.installMaskCacheDirty = false;
+            tool.DLC.installMaskCacheDirty = var39;
         }
         switch (dlcId) {
             case RiseOfTheGiant:
@@ -103,21 +106,23 @@ class DLCWindow extends h2d.Layers {
         tSlot.maxWidthWanted = wid;
         tSlot.onResize();
         tSlot.set_textAlign(h2d.Align.Center);
-        var8 = pixel(3.0);
+        var rtY:Float = pixel(3.0);
         tSlot.posChanged = true;
-        tSlot.y = var8;
-        var line: HSprite = new HSprite(Assets.ui, "walterWhite");
+        tSlot.y = rtY;
+        var zzSmooth0: Null<Bool> = null;
+        var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         super.addChild(line);
         var linePivot: SpritePivot = line.pivot;
         linePivot.centerFactorX = 0.0;
         linePivot.centerFactorY = 0.0;
         linePivot.usingFactor = true;
         linePivot.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             line.smooth = zzSmooth0;
         }
+        {
         var var159: Int = wid - pixel(6.0);
+        var var11: Float;
         var var17: Float;
         var var64: h2d.col.IPoint;
         if (!line.destroyed && line.lib != null && line.groupName != null && line.frameData != null) {
@@ -129,11 +134,13 @@ class DLCWindow extends h2d.Layers {
             var realWid2: Float = lineFrameData.realWid;
             var realHei2: Float = lineFrameData.realHei;
             var64 = new h2d.col.IPoint();
-            if (!line.pivot.isUndefined && !line.pivot.usingFactor) {
+            var rtP = line.pivot;
+            if (!rtP.isUndefined && !rtP.usingFactor) {
                 var64.x = -Std.int(line.pivot.coordX + var11);
                 var64.y = -Std.int(line.pivot.coordY + var17);
             } else {
-                if (!line.pivot.isUndefined && line.pivot.usingFactor) {
+                var rtP = line.pivot;
+                if (!rtP.isUndefined && rtP.usingFactor) {
                     var64.x = -Std.int(realWid2 * line.pivot.centerFactorX + var11);
                     var64.y = -Std.int(realHei2 * line.pivot.centerFactorY + var17);
                 }
@@ -142,11 +149,13 @@ class DLCWindow extends h2d.Layers {
             var11 = line.rawTile.width;
             var17 = line.rawTile.height;
             var64 = new h2d.col.IPoint();
-            if (!line.pivot.isUndefined && !line.pivot.usingFactor) {
+            var rtP = line.pivot;
+            if (!rtP.isUndefined && !rtP.usingFactor) {
                 var64.x = -Std.int(line.pivot.coordX);
                 var64.y = -Std.int(line.pivot.coordY);
             } else {
-                if (!line.pivot.isUndefined && line.pivot.usingFactor) {
+                var rtP = line.pivot;
+                if (!rtP.isUndefined && rtP.usingFactor) {
                     var64.x = -Std.int(var11 * line.pivot.centerFactorX);
                     var64.y = -Std.int(var17 * line.pivot.centerFactorY);
                 }
@@ -165,13 +174,14 @@ class DLCWindow extends h2d.Layers {
         line.x = var11;
         line.posChanged = true;
         line.y = var215;
+        }
         var imageSlot: h2d.Flow = new h2d.Flow(this);
         imageSlot.set_overflow(true);
         imageSlot.set_maxHeight(hei >> 1);
         imageSlot.set_maxWidth(wid - pixel(4.0));
         imageSlot.set_verticalAlign(h2d.FlowAlign.Bottom);
         imageSlot.set_padding(pixel(5.0));
-        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.lib.get("atlas/titleScreen.atlas").getTile(dlcInfo.img), imageSlot);
+        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.lib.get("atlas/titleScreen.atlas").getTile(dlcInfo.img, 0, 0.0, 0.0, null), imageSlot);
         bmp.alpha = 0.3;
         imageSlot.onAfterReflow = () -> {
         bmp.tile.scaleToSize(imageSlot.get_innerWidth(), imageSlot.get_innerHeight());
@@ -189,7 +199,8 @@ class DLCWindow extends h2d.Layers {
     };
         imageSlot.reflow();
         var tDesc: Text = Assets.makeText(dlcInfo.desc, null, false, this);
-        tDesc.maxWidthWanted = wid - pixel(12.0);
+        var rtMax: Float = wid - pixel(12.0);
+        tDesc.maxWidthWanted = rtMax;
         tDesc.onResize();
         tDesc.set_textAlign(h2d.Align.Center);
         var var246: Float = pixel(6.0);

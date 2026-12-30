@@ -772,14 +772,10 @@ class AncientTemple extends BiomeDisp {
             scrollerShadowColor2.w = 1.0;
         }
         var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("perlinNoise.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-        var var22: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var22[0] = cast { inner: glowColor, animationTextureMask: glowAnimationMask };
-        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var22);
+        var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: glowColor, animationTextureMask: glowAnimationMask }];
         this.glowShader.setGlowDatas(colorsData);
         this.glowShader.setGlowDatas(colorsData);
-        var var81: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-        var81[0] = cast { inner: glowColor, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
-        colorsData = cast hl.types.ArrayObj.alloc(var81);
+        colorsData = [{ inner: glowColor, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];
         this.bgGlowShader.setGlowDatas(colorsData);
         this.bgGlowShader.setGlowDatas(colorsData);
         var camFogShaderTopColor__: h3d.Vector = this.camFogShader.topColor__;
@@ -807,15 +803,64 @@ class AncientTemple extends BiomeDisp {
         this.camFogShader.botColor__.w = botAlpha;
         var tgSmokeColor: h3d.Vector = this.tgSmoke.color;
         var var153: Int = -16777216 | groundSmoke;
-        tgSmokeColor.x = ((-16777216 | groundSmoke) >> 16 & 255) / 255.0;
+        tgSmokeColor.x = (var153 >> 16 & 255) / 255.0;
         tgSmokeColor.y = (var153 >> 8 & 255) / 255.0;
         tgSmokeColor.z = (var153 & 255) / 255.0;
         tgSmokeColor.w = (var153 >>> 24) / 255.0;
         for (fx in this.lightFxs) {
-            var assetsFx: SpriteLib;
-            assetsFx = Assets.fx;
-            fx.set(assetsFx, lightFxTile);
+            var assetsFx: SpriteLib = Assets.fx;
+            var rpFrame = 0;
+            var changed: Bool = false;
+            if (assetsFx != null && fx.lib != assetsFx) {
+                changed = true;
+                if (lightFxTile == null) {
+                    fx.groupName = null;
+                    fx.group = null;
+                    fx.frameData = null;
+                }
+                if (fx.allocated && fx.lib != null) {
+                    fx.lib.removeChild(fx);
+                }
+                fx.lib = assetsFx;
+                if (fx.allocated) {
+                    fx.lib.addChild(fx);
+                }
+                if (fx.pivot.isUndefined) {
+                    var pivot2: libs.heaps.slib.SpritePivot;
+                    pivot2 = fx.pivot;
+                    pivot2.centerFactorX = fx.lib.defaultCenterX;
+                    pivot2.centerFactorY = fx.lib.defaultCenterY;
+                    pivot2.usingFactor = true;
+                    pivot2.isUndefined = false;
+                    fx.updateTile();
+                }
+            }
+            if (lightFxTile != null && lightFxTile != fx.groupName) {
+                changed = true;
+                fx.groupName = lightFxTile;
+            }
+            if (rpFrame != fx.frame) {
+                changed = true;
+                fx.frame = rpFrame;
+            }
+            if (!fx.destroyed && fx.groupName != null && changed) {
 
+                var lib3: libs.heaps.slib.AnimManager.SpriteLib = fx.lib;
+                var groupName2: String = fx.groupName;
+                var var61: libs.heaps.slib.SpriteLib.LibGroup = (groupName2 == null ? lib3.currentGroup : lib3.groups.get(groupName2));
+                fx.group = var61;
+                var lib2: libs.heaps.slib.AnimManager.SpriteLib = fx.lib;
+                var groupName3: String = fx.groupName;
+                var var63: libs.heaps.slib.SpriteLib.LibGroup = (groupName3 == null ? lib2.currentGroup : lib2.groups.get(groupName3));
+                fx.frameData = (var63 == null ? null : var63.frames[rpFrame]);
+                if (fx.frameData == null) {
+                    throw 'Unknown frame: ${fx.groupName}($rpFrame)';
+                }
+                fx.updateTile();
+                if (fx.onFrameChange != null) {
+                    fx.onFrameChange();
+                }
+            }
         }
         for (l in this.torchLights) {
             l.setColor(lightColor);

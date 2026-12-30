@@ -457,10 +457,9 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (gameHero2 == null) {
                 var145 = 99999.0;
             } else {
-                var var152: Float;
-                var152 = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
-                var var165: Float;
-                var165 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero2.cy + gameHero2.yr - 0.020833333333333332 * gameHero2.hei);
+                var rpHalf = 0.020833333333333332;
+                var var152: Float = this.cx + this.xr - (gameHero2.cx + gameHero2.xr);
+                var var165: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero2.cy + gameHero2.yr - rpHalf * gameHero2.hei);
                 var145 = var152 * var152 + var165 * var165;
             }
             var143 = Math.sqrt(var145);
@@ -468,26 +467,30 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var143 <= 5.0) {
             var gameHero: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
-            var var177: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-            var var194: Float = Math.random() * 0.19999999999999996;
-            gameHero3.bump(var177 * (1.0 + var194), -(0.2 + Math.random() * 0.3), null);
+            gameHero3.bump((gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1)) * (1.0 + Math.random() * 0.19999999999999996), -(0.2 + Math.random() * 0.3), null);
         }
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> Audio.ME.stopMusic(1.5), 0, null);
-        gc.cm.__add(() -> this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_dracula_death.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null), 0, null);
-        gc.cm.__add(() -> __anon_29174(__ClosureCtx_14596.Ctx(this, gc)), 0, null);
+        gc.cm.__add(function(): Void { Audio.ME.stopMusic(1.5); }, 0, null);
+        gc.cm.__add(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/cine/rtc_dracula_death.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 0, null);
+        gc.cm.__add(function(): Void {
+            this.spr.get_anim().play("death", null, null).stopOnLastFrame().onEnd(() -> gc.cm.signal("next1"));
+        }, 0, null);
         gc.cm.__add(__anon_29176, 0, "next1");
-        gc.cm.__add(() -> FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 432.0, cast 4, cast 1, null), 0, null);
-        gc.cm.__add(() -> this._level.fx.playDookuAnim(this.sbDookuFx, "fxDookuDeath", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 400.79999999999995, this.dir, false, 1.0, cast 1), 0, null);
-        gc.cm.__add(() -> __anon_29179(__ClosureCtx_14596.Ctx(this, gc)), 0, null);
+        gc.cm.__add(function(): Void { FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 432.0, cast 4, cast 1, null); }, 0, null);
+        gc.cm.__add(function(): Void { this._level.fx.playDookuAnim(this.sbDookuFx, "fxDookuDeath", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 400.79999999999995, this.dir, false, 1.0, cast 1); }, 0, null);
+        gc.cm.__add(function(): Void {
+            var tw2: Tweenie = this.tw;
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.spr.alpha; }, function(rpValue: Dynamic): Void { this.spr.alpha = cast(rpValue, Float); }, cast 1, 0.0, null, 800.0);
+            _tween.end(() -> gc.cm.signal("next2"));
+        }, 0, null);
         gc.cm.__add(__anon_29183, 0, "next2");
-        gc.cm.__add(() -> this.spr.alpha = 0.0, 0, null);
-        gc.cm.__add(() -> this.spr.set_visible(false), 0, null);
-        gc.cm.__add(() -> this.visible = false, 0, null);
+        gc.cm.__add(function(): Void { this.spr.alpha = 0.0; }, 0, null);
+        gc.cm.__add(function(): Void { this.spr.set_visible(false); }, 0, null);
+        gc.cm.__add(function(): Void { this.visible = false; }, 0, null);
         gc.cm.__add(__anon_29187, 1000, null);
-        gc.cm.__add(() -> this.kill(), 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function(): Void { this.kill(); }, 0, null);
+        gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
         super.notifyHeroOfDeath();
         return true;
     }
@@ -718,117 +721,206 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
-        var var15: Int;
-        atk.playChargeSfx(null, null);
-        this.spr.get_anim().play("atkCoatLoad", null, null).stopOnLastFrame();
-        var aTarget2: Entity = this.aTarget;
-        if (aTarget2 == null) {
-            var15 = this.dir;
-        } else {
-            var var30: Float = this.cx + this.xr;
-            var15 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var30 * 24.0 ? -1 : 1);
-        }
-        var var38: Int = (var15 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var38) {
-            this.onDirChange(var38);
-        }
-        this.dir = var38;
-        this.lockedDir = this.dir;
-        this.sayCombatTaunt();
-        return;
-    };
-        atk.dynOnExecute = function(__lam0: Float): Void { __anon_29193(__ClosureCtx_14610.Ctx(inf, atk, this), __lam0); };
+            var var15: Int;
+            atk.playChargeSfx(null, null);
+            this.spr.get_anim().play("atkCoatLoad", null, null).stopOnLastFrame();
+            var aTarget2: Entity = this.aTarget;
+            if (aTarget2 == null) {
+                var15 = this.dir;
+            } else {
+                var var30: Float = this.cx + this.xr;
+                var15 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var30 * 24.0 ? -1 : 1);
+            }
+            var var38: Int = (var15 >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var38) {
+                this.onDirChange(var38);
+            }
+            this.dir = var38;
+            this.lockedDir = this.dir;
+            this.sayCombatTaunt();
+            return;
+        };
+        atk.dynOnExecute = function(rtLiftedArg0: Float): Void {
+            var var39: Int = (this.lockedDir >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var39) {
+                this.onDirChange(var39);
+            }
+            this.dir = var39;
+            this.spr.get_anim().play("atkCoatLoop", null, null).loop(null);
+            var dir2: Int = this.dir;
+            var shootAng: Float = (dir2 == -1 ? Math.PI : 0.0);
+            var speed: Null<Float> = inf.props.speed;
+            var spawnSpeed: Null<Float> = inf.props.delay;
+            var delayQ: Null<Float> = spawnSpeed;
+            var maxDelay: Float = 0.0;
+            for (sx in 0...this.shootGridWid) {
+                var anyBullet: Bool = false;
+                for (sy in 0...this.shootGridHei) {
+                    if((cast this.shootGrid:Array<Bool>)[sx+sy*this.shootGridWid]){
+                        anyBullet = true;
+                        break;
+                    }
+                }
+                if (!anyBullet) {
+                    continue;
+                }
+                var var63: en.mob.boss.Dooku = this;
+                var shootGridWid4: Int = var63.shootGridWid;
+                var delay:Float = (shootGridWid4 - 1 - sx) * cast(delayQ, Float);
+                if (maxDelay < delay) {
+                    maxDelay = delay;
+                }
+                this.delayer.addS("shootBall", function(): Void {
+                    var var46: Int = (this.lockedDir >= 0 ? 1 : -1);
+                    if (this.onDirChange != null && this.dir != var46) {
+                        this.onDirChange(var46);
+                    }
+                    this.dir = var46;
+                    atk.playReleaseSfx(null, null);
+                    for(sy in 0...this.shootGridHei){ if((cast this.shootGrid:Array<Bool>)[sx+sy*this.shootGridWid]){
+                            var gameController: tool.Controller.ControllerAccess;
+                            gameController = this._level.game.controller;
+                            if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
+                                gameController.parent.gc.rumble(0.1, 0.1);
+                            }
+                            var a: tool.atk.AttackData;
+                            a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
+                            this.addBossRushProjectileAttackTags(a);
+                            var color: Int;
+                            color = (this.bossRushModifiers.enabled ? 4482815 : 16737860);
+                            var b: en.bu.DookuFireBall;
+                            b = new en.bu.DookuFireBall(this, a, shootAng, cast(speed, Float), color, this.bossRushModifiers.enabled);
+                            b.init();
+                            b.dx = this.dir * (cast(speed, Float) / 30.0);
+                            b.dy = 0.0;
+                            b.initOrigin((this.cx + this.xr) * 24.0 + this.dir * cast(inf.props.x, Float), (this.cy - this.shootGridHei + sy + 1.3) * 24.0);
+                            this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+                            b.maxDist = 840.0;
+                            b.tail = en.BulletTail.Line(color, 1.0, null);
+                            var bSpr: HSprite;
+                            bSpr = b.spr;
+                            bSpr.posChanged = true;
+                            bSpr.scaleX = 1.0;
+                            bSpr.posChanged = true;
+                            bSpr.scaleY = 1.0;
+                            b.ignoreWalls = true;
+                        }
+                    }
+                }, delay);
+            }
+            this.delayer.addS("shootBall", function(){
+                var var10: Float;
+                this.lockAiS(inf.lockAiAfter);
+                this.spr.get_anim().play("atkCoatEnd", null, null);
+                this.resetAndWait(inf.lockAiAfter*(this.bossLevel>=3 ? this.speedMultiplier : 1.0));
+            }, maxDelay + (this.bossRushModifiers.enabled ? this.bossRushModifiers.fireBallAdditionalDelay : 0.0));
+        };
         atk.dynOnInterrupt = function(_arg): Void { this.delayer.cancelById("shootBall"); };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("magmaBall");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontCircle(inf1.radius, null, null);
         atk1.dynOnChargeStart = () -> {
-        var var15: Int;
-        atk1.playChargeSfx(null, null);
-        this.spr.get_anim().play("atkCoatLoad", null, null).stopOnLastFrame();
-        var aTarget2: Entity = this.aTarget;
-        if (aTarget2 == null) {
-            var15 = this.dir;
-        } else {
-            var var30: Float = this.cx + this.xr;
-            var15 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var30 * 24.0 ? -1 : 1);
-        }
-        var var38: Int = (var15 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var38) {
-            this.onDirChange(var38);
-        }
-        this.dir = var38;
-        this.lockedDir = this.dir;
-        this.sayCombatTaunt();
-        return;
-    };
+            var var15: Int;
+            atk1.playChargeSfx(null, null);
+            this.spr.get_anim().play("atkCoatLoad", null, null).stopOnLastFrame();
+            var aTarget2: Entity = this.aTarget;
+            if (aTarget2 == null) {
+                var15 = this.dir;
+            } else {
+                var var30: Float = this.cx + this.xr;
+                var15 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var30 * 24.0 ? -1 : 1);
+            }
+            var var38: Int = (var15 >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var38) {
+                this.onDirChange(var38);
+            }
+            this.dir = var38;
+            this.lockedDir = this.dir;
+            this.sayCombatTaunt();
+            return;
+        };
         atk1.dynOnExecute = (inf) -> {
-        var shootAng: Float;
-        var spawnSpeed: Null<Float>;
-        var anyBullet: Bool;
-        var magmaBallHei2: Int;
-        var magmaBall2: Array<Dynamic>;
-        var var65: en.mob.boss.Dooku;
-        var magmaBallWid2: Int;
-        var var68: en.mob.boss.Dooku;
-        var magmaBallWid4: Int;
-        var delay: Float;
-        this.spr.get_anim().play("atkCoatLoop", null, null).loop(null);
-        var var45: Int = (this.lockedDir >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var45) {
-            this.onDirChange(var45);
-        }
-        this.dir = var45;
-        var dir2: Int = this.dir;
-        if (dir2 == -1) {
-            shootAng = Math.PI;
-        } else {
-            shootAng = 0.0;
-        }
-        var speed: Null<Float> = inf1.props.speed;
-        var bossRushModifiers2: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = this.bossRushModifiers;
-        if (bossRushModifiers2.enabled) {
-            spawnSpeed = this.bossRushModifiers.magmaBallDelay;
-        } else {
-            spawnSpeed = inf1.props.delay;
-        }
-        var delayQ: Null<Float> = spawnSpeed;
-        var maxDelay: Float = 0.0;
-        var magmaBallWid3: Int = this.magmaBallWid;
-        for (sx in 0...magmaBallWid3) {
-            anyBullet = false;
-            magmaBallHei2 = this.magmaBallHei;
-            for (sy in 0...magmaBallHei2) {
-                magmaBall2 = this.magmaBall;
-                var65 = this;
-                magmaBallWid2 = var65.magmaBallWid;
-                if (magmaBall2[sx + sy * var65.magmaBallWid]) {
-                    anyBullet = true;
-                    break;
+            this.spr.get_anim().play("atkCoatLoop", null, null).loop(null);
+            var var45: Int = (this.lockedDir >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var45) {
+                this.onDirChange(var45);
+            }
+            this.dir = var45;
+            var dir2: Int = this.dir;
+            var shootAng:Float = dir2 == -1 ? Math.PI : 0.0;
+            var speed: Null<Float> = inf1.props.speed;
+            var bossRushModifiers2: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = this.bossRushModifiers;
+            var spawnSpeed:Null<Float> = bossRushModifiers2.enabled?this.bossRushModifiers.magmaBallDelay:inf1.props.delay;
+            var delayQ:Null<Float> = spawnSpeed;
+            var maxDelay: Float = 0.0;
+            for (sx in 0...this.magmaBallWid) {
+                var anyBullet:Bool=false;
+                for(sy in 0...this.magmaBallHei){ if((cast this.magmaBall:Array<Bool>)[sx+sy*this.magmaBallWid]){
+                        anyBullet = true;
+                        break;
+                    }
+                }
+                if (!anyBullet) {
+                    continue;
+                }
+                var var68: en.mob.boss.Dooku = this;
+                var magmaBallWid4: Int = var68.magmaBallWid;
+                var delay:Float = (magmaBallWid4 - 1 - sx) * cast(delayQ, Float);
+                if (maxDelay < delay) {
+                    maxDelay = delay;
+                }
+                this.delayer.addS("shootMagmaBall", function(): Void {
+                    var var54: Int = (this.lockedDir >= 0 ? 1 : -1);
+                    if (this.onDirChange != null && this.dir != var54) {
+                        this.onDirChange(var54);
+                    }
+                    this.dir = var54;
+                    atk1.playReleaseSfx(null, null);
+                    for (sy in 0...this.magmaBallHei) {
+                        if((cast this.magmaBall:Array<Bool>)[sx+sy*this.magmaBallWid]){
+                            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
+                            a.addTag(9);
+                            this.addBossRushProjectileAttackTags(a);
+                            var b: en.bu.DookuMagmaBall = new en.bu.DookuMagmaBall(this, a, shootAng, cast(speed, Float), 14880512);
+                            b.init();
+                            var bossRushModifiers2: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; };
+                            bossRushModifiers2 = this.bossRushModifiers;
+                            if (bossRushModifiers2.enabled) {
+                                b.spr.adjustColor(cast { hue: (-1.7:Null<Float>) });
+                            }
+                            b.dx = this.dir * (cast(speed, Float) / 30.0);
+                            b.dy = 0.0;
+                            b.initOrigin((this.cx + this.xr) * 24.0 + this.dir * cast(inf1.props.x, Float), (this.cy - this.magmaBallHei + sy + 0.8) * 24.0);
+                            this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+                            b.maxDist = 840.0;
+                            b.tail = en.BulletTail.Line(16737860, 1.0, null);
+                            var gameController: tool.Controller.ControllerAccess = this._level.game.controller;
+                            if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
+                                gameController.parent.gc.rumble(0.2, 0.2);
+                            }
+                            b.ignoreWalls = true;
+                            var baseDx: Float = b.dx;
+                            var _tween:Tween=this.tw.create_(function():Dynamic{return b.dx;}, function(_setV:Dynamic):Void{b.dx=cast(_setV,Float);},baseDx,cast(this.bossRushModifiers.enabled ? this.bossRushModifiers.magmaBallSpeed : ((inf1.props.max:Null<Float>)),Float)*(baseDx>0?1:baseDx<0?-1:0),null,cast(inf1.props.duration,Float)*1000.0);
+                            b.speedTween = _tween;
+                        }
+                    }
+                }, delay);
+            }
+            var waitTime: Float = inf1.lockAiAfter;
+            var bossRushModifiers3: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = this.bossRushModifiers;
+            if (bossRushModifiers3.enabled) {
+                var bossRushModifiersMagmaBallCd: Float = this.bossRushModifiers.magmaBallCd;
+                if (bossRushModifiersMagmaBallCd > 0.0) {
+                    waitTime = this.bossRushModifiers.magmaBallCd;
                 }
             }
-            if (!anyBullet) {
-                continue;
-            }
-            var68 = this;
-            magmaBallWid4 = var68.magmaBallWid;
-            delay = (var68.magmaBallWid - 1 - sx) * cast(spawnSpeed, Float);
-            if (maxDelay < delay) {
-                maxDelay = delay;
-            }
-            this.delayer.addS("shootMagmaBall", () -> __anon_29199(__ClosureCtx_14616.Ctx(this, inf1, atk1, shootAng, speed, sx)), delay);
-        }
-        var waitTime: Float = inf1.lockAiAfter;
-        var bossRushModifiers3: { var batSpeedMul: Float; var enabled: Bool; var fireBallAdditionalDelay: Float; var lockMul: Float; var magmaBallCd: Float; var magmaBallDelay: Float; var magmaBallSpeed: Float; var projectileTags: Array<Int>; } = this.bossRushModifiers;
-        if (bossRushModifiers3.enabled) {
-            var bossRushModifiersMagmaBallCd: Float = this.bossRushModifiers.magmaBallCd;
-            if (bossRushModifiersMagmaBallCd > 0.0) {
-                waitTime = this.bossRushModifiers.magmaBallCd;
-            }
-        }
-        this.delayer.addS("shootMagmaBall", () -> __anon_29202(__ClosureCtx_14619.Ctx(this, waitTime)), maxDelay);
-        return;
-    };
+            this.delayer.addS("shootMagmaBall", function(): Void {
+                this.lockAiS(waitTime);
+                this.spr.get_anim().play("atkCoatEnd", null, null);
+                this.resetAndWait(waitTime*(this.bossLevel>=3 ? this.speedMultiplier : 1.0));
+            }, maxDelay);
+            return;
+        };
         atk1.dynOnInterrupt = function(_arg): Void { this.delayer.cancelById("shootMagmaBall"); };
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("batVolley");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
@@ -839,20 +931,69 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var27[propsCount2 - 1] = cast(null, Int);
         }
         var spawnOrder: Array<Int> = var27;
-        var propsCount3: Null<Int> = inf2.props.count;
-        for (i in 0...cast(propsCount3, Int)) {
-            spawnOrder[i] = i;
+        var i:Int=0; var propsCount=inf2.props.count;
+        while(i<cast(propsCount,Int)){var j=i++;
+            spawnOrder[j]=j;
         }
         atk2.dynOnChargeStart = () -> {
-        atk2.playChargeSfx(null, null);
-        this.spr.get_anim().play("atkBatVolleyLoad", null, null).play("atkBatVolleyLoop", 99999, true);
-        if (this.onDirChange != null && this.dir != 1) {
-            this.onDirChange(1);
-        }
-        this.dir = 1;
-        return;
-    };
-        atk2.dynOnExecute = function(__lam0: Float): Void { __anon_29205(__ClosureCtx_14625.Ctx(this, inf2, atk2, spawnOrder), __lam0); };
+            atk2.playChargeSfx(null, null);
+            this.spr.get_anim().play("atkBatVolleyLoad", null, null).play("atkBatVolleyLoop", 99999, true);
+            if (this.onDirChange != null && this.dir != 1) {
+                this.onDirChange(1);
+            }
+            this.dir = 1;
+            return;
+        };
+        atk2.dynOnExecute = function(inf: Float): Void {
+            var positive:Int=1;if(this.onDirChange!=null && this.dir!=positive) this.onDirChange(positive);this.dir=positive;
+            Lib.shuffleVector((cast (spawnOrder) : Array<Dynamic>), Std.random);
+            var spawnSpeed: Null<Float> = inf2.props.delay;
+            var delayQ: Null<Float> = spawnSpeed;
+            var maxDelay: Float = 0.0;
+            var waveFrequencyTween: Null<Float> = inf2.props.width;
+            var yOffset: Float = 14.399999999999999;
+            for (sx in 0...Std.int(cast(inf2.props.count, Int))) {
+                var var42: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                var42 = inf2;
+                var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                props2 = var42.props;
+                var speed: Null<Float> = props2.speed;
+                var var44: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                var44 = inf2;
+                var props3: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                props3 = var44.props;
+                var delay:Float = ((Std.int(cast(props3.count, Int)) : Int) - 1 - sx) * cast(spawnSpeed, Float);
+                if (maxDelay < delay) {
+                    maxDelay = delay;
+                }
+                this.delayer.addS("shootBat", () -> {
+                    if (this.onDirChange != null && this.dir != 1) {
+                        this.onDirChange(1);
+                    }
+                    this.dir = 1;
+                    atk2.playReleaseSfx(null, null);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
+                    var b: en.bu.DookuBatBullet = this.manager.dookuBatManager.createBat(this, a, 0.0, cast(speed, Float), 1, inf2.props.height, inf2.props.width);
+                    var bBack: en.bu.DookuBatBullet = this.manager.dookuBatManager.createBat(this, a, Math.PI, cast(speed, Float), -1, inf2.props.height, inf2.props.width);
+                    var diffHeight: Float = (cast(inf2.props.range, Int) - spawnOrder[sx] * (cast(inf2.props.range, Int) / cast(inf2.props.count, Int)) - cast(inf2.props.y, Float)) * 24.0;
+                    bBack.sprite.scaleX = -1.0 * cast(inf2.props.distance, Float);
+                    bBack.sprite.scaleY = cast(inf2.props.distance, Float);
+                    b.sprite.scaleX = cast(inf2.props.distance, Float);
+                    b.sprite.scaleY = cast(inf2.props.distance, Float);
+                    var var124: Float = 24.0 * cast(inf2.props.x, Float);
+                    b.setPosPixel((b.cx + b.xr) * 24.0 + 12.0 + Std.random(Std.int(var124)), (b.cy + b.yr) * 24.0 - b.hei * 0.5 + diffHeight + yOffset);
+                    var var153: Float = 24.0 * cast(inf2.props.x, Float);
+                    bBack.setPosPixel((bBack.cx + bBack.xr) * 24.0 + (cast -48) + Std.random(Std.int(var153)), (bBack.cy + bBack.yr) * 24.0 - bBack.hei * 0.5 + diffHeight + yOffset);
+                    return;
+                }, delay);
+            }
+            this.delayer.addS("shootBat", function() {
+                var var10: Float;
+                this.lockAiS(inf2.lockAiAfter);
+                this.spr.get_anim().play("atkBatVolleyEnd", null, null);
+                this.resetAndWait(inf2.lockAiAfter*(this.bossLevel>=3 ? this.speedMultiplier : 1.0));
+            }, maxDelay);
+        };
         atk2.dynOnInterrupt = function(_arg): Void { this.delayer.cancelById("shootBat"); };
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shadowStep");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
@@ -861,114 +1002,194 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.bossLevel >= 3) {
             atk3.chargeMul = this.speedMultiplier;
         }
-        atk3.dynOnChargeStart = function(): Void { __anon_29211(__ClosureCtx_14621.Ctx(this, inf3, atk3)); };
-        atk3.dynOnExecute = function(__lam0: Float): Void { __anon_29214(__ClosureCtx_14621.Ctx(this, inf3, atk3), __lam0); };
+        atk3.dynOnChargeStart = function(): Void {
+            atk3.playChargeSfx(null, null);
+            var tw2: Tweenie = this.tw;
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.spr.alpha; }, function(inf: Dynamic): Void { this.spr.alpha = cast(inf, Float); }, cast 1, 0.0, null, inf3.charge * atk3.chargeMul * 1000.0);
+            this.setAffectS(5, inf3.charge * atk3.chargeMul + 1.0);
+            var play2: AnimManager = this.spr.get_anim().play("atkSoulDrainLoad", null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
+            }
+            this.bump(cast(inf3.props.bump, Float) * this.dir, 0.0, true);
+        };
+        atk3.dynOnExecute = function(inf: Float): Void {
+            var tw2: Tweenie = this.tw;
+            var var5: (Void -> Dynamic) = function(): Dynamic { return this.spr.alpha; };
+            var var6: (Void -> Float) = var5;
+            var _tween: Tween = Tweenie.inlineL357(tw2, var6, function(inf: Dynamic): Void { this.spr.alpha = cast(inf, Float); }, cast 0, 1.0, cast(inf3.props.duration, Float) * atk3.chargeMul * 1000.0);
+            this.spr.get_anim().stopWithStateAnims();
+            this.setPosCase(this.tcx, this.tcy, null, null);
+            atk3.playReleaseSfx(null, null);
+            this.resetAction();
+            var aTarget2: Entity = this.aTarget;
+            var var48 = aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1);
+            var var64: Int = (var48 >= 0 ? 1 : -1);
+            if (this.onDirChange != null && this.dir != var64) {
+                this.onDirChange(var64);
+            }
+            this.dir = var64;
+            this.removeAllAffects(5);
+            this.setAffectS(5, cast(inf3.props.duration, Float) * atk3.chargeMul * 0.4);
+        };
         atk3.dynOnInterrupt = function(_arg: Float) {
-        this.removeAllAffects(5);
-        if (this.curAction != en.mob.boss.DookuAction.Idle) {
-            this.resetAndWait(cast 1);
-        }
-    };
+            this.removeAllAffects(5);
+            if (this.curAction != en.mob.boss.DookuAction.Idle) {
+                this.resetAndWait(cast 1);
+            }
+        };
         var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.addSurroundingCircle(inf4.radius);
         atk4.canUse = () -> this.cd.fastCheck.exists(39845888);
-        atk4.dynOnChargeStart = function(): Void { __anon_29219(__ClosureCtx_14621.Ctx(this, inf4, atk4)); };
+        atk4.dynOnChargeStart = function(): Void {
+            atk4.playChargeSfx(null, null);
+            this.spr.get_anim().play("tpLoad", null, null).play("tpLoop", 1, true);
+            FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 432.0, cast 4, inf4.charge, null);
+            var tw2: Tweenie = this.tw;
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.spr.alpha; }, function(inf: Dynamic): Void { this.spr.alpha = cast(inf, Float); }, cast 1, 0.0, null, inf4.charge * 1000.0);
+            this._level.fx.playDookuAnim(this.sbDookuFx, "fxDookuTp", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, atk4.getCastSpeed());
+        };
         atk4.dynOnExecute = (inf) -> {
-        var var40: Int;
-        var var4: Float;
-        this.spr.alpha = 1.0;
-        this.setPosCase(this.tcx, this.tcy, null, null);
-        atk4.playReleaseSfx(null, null);
-        var nextAnticipatedAttack2: en.mob.boss.DookuAction = this.nextAnticipatedAttack;
-        if (nextAnticipatedAttack2 == en.mob.boss.DookuAction.BatVolley) {
-            if (this.onDirChange != null && this.dir != 1) {
-                this.onDirChange(1);
-            }
-            this.dir = 1;
-        } else {
-            var aTarget2: Entity = this.aTarget;
-            if (aTarget2 == null) {
-                var40 = this.dir;
+            this.spr.alpha = 1.0;
+            this.setPosCase(this.tcx, this.tcy, null, null);
+            atk4.playReleaseSfx(null, null);
+            if(this.nextAnticipatedAttack == en.mob.boss.DookuAction.BatVolley){
+                var positive:Int=1;if(this.onDirChange!=null && this.dir!=positive) this.onDirChange(positive);this.dir=positive;
             } else {
-                var4 = this.cx;
-                var4 += this.xr;
-                var4 *= 24.0;
-                var40 = ((aTarget2.cx + aTarget2.xr) * 24.0 < var4 ? -1 : 1);
+                var aTarget2:Entity=this.aTarget; var var51:Int=((aTarget2==null ? this.dir:((this.cx+this.xr)*24.0>(aTarget2.cx+aTarget2.xr)*24.0?-1:1))>=0 ? 1:-1);
+                if (this.onDirChange != null && this.dir != var51) {
+                    this.onDirChange(var51);
+                }
+                this.dir = var51;
             }
-            var var51: Int = (var40 >= 0 ? 1 : -1);
-            if (this.onDirChange != null && this.dir != var51) {
-                this.onDirChange(var51);
-            }
-            this.dir = var51;
-        }
-        this.spr.get_anim().play("tpEnd", null, null);
-        this.resetAndWait(inf4.lockAiAfter);
-        return;
-    };
+            this.spr.get_anim().play("tpEnd", null, null);
+            this.resetAndWait(inf4.lockAiAfter);
+            return;
+        };
         atk4.dynOnInterrupt = function(_arg: Float) {
-        if (this.curAction != en.mob.boss.DookuAction.Idle) {
-            this.resetAndWait(cast 1);
-        }
-    };
+            if (this.curAction != en.mob.boss.DookuAction.Idle) {
+                this.resetAndWait(cast 1);
+            }
+        };
         this.shootAngInf = super.getOldSkillInfos("shoot");
         var atk5: tool.skill.OldMobSkill = super.createOldMobSkill(this.shootAngInf);
         atk5.addFrontCircle(this.shootAngInf.radius, false, null);
         atk5.dynOnChargeStart = function(): Void { this.sayCombatTaunt(); };
         atk5.dynOnCharging = (r) -> {};
         atk5.dynOnAttackAnim = () -> {};
-        atk5.dynOnExecute = function(__lam0: Float): Void { __anon_29227(__ClosureCtx_14614.Ctx(this, atk5), __lam0); };
+        atk5.dynOnExecute = function(atk: Float): Void {
+            var play2: AnimManager = this.spr.get_anim().play("atkFireRays", null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(this.shootAngInf.execAnimSpd, Float);
+            }
+            atk5.playReleaseSfx(null, null);
+            for (i in 0...cast(this.shootAngInf.props.count, Int)) {
+                this.delayer.addS("shootExploBall"+i, function(){
+                    var shootAng: Float;
+                    var gameController: tool.Controller.ControllerAccess = this._level.game.controller;
+                    if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
+                        gameController.parent.gc.rumble(0.05, 0.05);
+                    }
+                    var bulletAng: Float = i / cast(this.shootAngInf.props.count, Int) * (cast(this.shootAngInf.props.ang, Float) * 0.01745329238);
+                    var dir2: Int = this.dir;
+                    if (dir2 == -1) {
+                        shootAng = 3.0 * Math.PI / 4.0 + bulletAng;
+                    } else {
+                        shootAng = Math.PI / 4.0 - bulletAng;
+                    }
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.shootAngInf.power, null);
+                    var b: en.bu.DookuExplosiveFireBall = new en.bu.DookuExplosiveFireBall(this, a, shootAng, cast(this.shootAngInf.props.speed, Float), cast(this.shootAngInf.props.duration, Float), 10027008, cast(this.shootAngInf.props.width, Float));
+                    b.init();
+                    b.initOrigin((this.cx + this.xr) * 24.0 + this.dir * cast(this.shootAngInf.props.x, Float), (this.cy - 2) * 24);
+                    var shootFx: HParticle = this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+                    var var144: Float = 16777215 >>> 16;
+                    var var151: Float = var144 + ((16711680 >>> 16) - var144) * 1.0;
+                    shootFx.r = Std.int((var151 > 0.0 ? var151 + 0.5 : (var151 < 0.0 ? var151 - 0.5 : 0.0))) / 255.0;
+                    var var165: Float = 16777215 >>> 8 & 255;
+                    var var173: Float = var165 + ((16711680 >>> 8 & 255) - var165) * 1.0;
+                    shootFx.g = Std.int((var173 > 0.0 ? var173 + 0.5 : (var173 < 0.0 ? var173 - 0.5 : 0.0))) / 255.0;
+                    var var185: Float = 16777215 & 255;
+                    var var191: Float = var185 + ((16711680 & 255) - var185) * 1.0;
+                    shootFx.b = Std.int((var191 > 0.0 ? var191 + 0.5 : (var191 < 0.0 ? var191 - 0.5 : 0.0))) / 255.0;
+                    b.maxDist = 840.0;
+                    b.tail = en.BulletTail.Line(16737860, 1.0, null);
+                    var bSpr: HSprite = b.spr;
+                    bSpr.posChanged = true;
+                    bSpr.scaleX = 1.0;
+                    bSpr.posChanged = true;
+                    bSpr.scaleY = 1.0;
+                    b.ignoreWalls = true;
+                    return;
+                }, cast(this.shootAngInf.props.delay, Float)*(i+1));
+            }
+            this.delayer.addS("shootExploBall", function() {
+                this.resetAndWait(this.shootAngInf.lockAiAfter*(this.bossLevel>=3 ? this.speedMultiplier : 1.0));
+            }, cast(this.shootAngInf.props.delay, Float) * (cast(this.shootAngInf.props.count, Int) + 3));
+        };
         atk5.dynOnInterrupt = function(r: Float) {
-        var propsCount: Null<Int> = this.shootAngInf.props.count;
-        for (i in 0...cast(propsCount, Int)) {
-            this.delayer.cancelById("shootExploBall" + i);
-        }
-    };
-        inf = super.getOldSkillInfos("pillar");
+            var propsCount: Null<Int> = this.shootAngInf.props.count;
+            for (i in 0...cast(propsCount, Int)) {
+                this.delayer.cancelById("shootExploBall" + i);
+            }
+        };
+        var inf = super.getOldSkillInfos("pillar");
         var atk6: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk6.addFrontCircle(inf.radius, false, null);
         atk6.dynOnChargeStart = function(): Void { this.sayCombatTaunt(); };
         atk6.dynOnCharging = (r) -> {};
         atk6.dynOnAttackAnim = () -> {};
-        atk6.dynOnExecute = function(__lam0: Float): Void { __anon_29234(__ClosureCtx_14621.Ctx(this, inf, atk6), __lam0); };
+        atk6.dynOnExecute = function(rtLiftedArg0: Float): Void {
+            this.sayCombatTaunt();
+            var play2: AnimManager = this.spr.get_anim().play("hitGround", null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+            }
+            var baseWidPos: Float = 0.0;
+            while(baseWidPos < this.battleZoneWid){
+                var var44: Int;
+                var var20: Float;
+                if (this.battleZoneLeftX != null) {
+                    var20 = cast(this.battleZoneLeftX, Float);
+                    var20 += baseWidPos;
+                    var44 = Std.int(var20);
+                } else {
+                    var20 = cast(this.battleZoneLeftX, Float);
+                    var20 += this.cx;
+                    var44 = Std.int(var20);
+                }
+                var var55: Int = (this.battleZoneGroundY != null ? Std.int(cast(this.battleZoneGroundY, Float)) : this.cy);
+                (new en.DookuGroundPillar(this, "pillar", var44, var55, cast(inf.props.height, Float), cast(inf.props.width, Float), cast(inf.props.delay, Float))).init();
+                baseWidPos += cast(inf.props.distance, Float);
+            }
+            this.delayer.addS("shake", function() {
+                this._level.viewport.shakeS(1.0, 1.0, 0.5);
+                atk6.playReleaseSfx(null, null);
+            }, cast(inf.props.delay, Float));
+            this.resetAndWait(inf.lockAiAfter);
+        };
         atk6.dynOnInterrupt = (r) -> {};
         var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("grab");
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(inf5);
         atk7.addFrontCircle(inf5.radius, false, cast(inf5.props.distance, Float) * this.dir);
         atk7.canUseOn = (e) -> Std.is(e, en.Hero);
         atk7.dynOnChargeStart = () -> {
-        var var41: Float;
-        var play2: AnimManager = this.spr.get_anim().play("atkSoulDrainCharge", null, null);
-        if (!play2.destroyed && play2.stack.length > 0) {
-            var var14: AnimInstance = play2.stack[play2.stack.length - 1];
-            var chargeAnimSpd2: Float = cast(inf5.chargeAnimSpd, Float);
-            var bossLevel2: Int = this.bossLevel;
-            if (bossLevel2 >= 3) {
-                var41 = 1.0 + (1.0 - this.speedMultiplier);
-            } else {
-                var41 = 1.0;
+            var play2: AnimManager = this.spr.get_anim().play("atkSoulDrainCharge", null, null);
+            if (!play2.destroyed && play2.stack.length > 0) {
+                play2.stack[play2.stack.length-1].speed = cast(inf5.chargeAnimSpd, Float)*(this.bossLevel>=3 ? 1.0+(1.0-this.speedMultiplier):1.0);
             }
-            var14.speed = chargeAnimSpd2 * var41;
-        }
-        play2.stopOnLastFrame();
-        this.setAffectS(5, inf5.charge * 1.2);
-        this.setAffectS(80, inf5.charge * 1.2);
-        var cd2: tool.Cooldown = this.cd;
-        cd2._setF(1669332992, inf5.charge * 1.5 * this.cd.baseFps, false);
-        return;
-    };
+            play2.stopOnLastFrame();
+            this.setAffectS(5, inf5.charge * 1.2);
+            this.setAffectS(80, inf5.charge * 1.2);
+            var cd2: tool.Cooldown = this.cd;
+            cd2._setF(1669332992, inf5.charge * 1.5 * this.cd.baseFps, false);
+            return;
+        };
         atk7.dynOnExecute = (inf) -> {
-        var hero: en.Hero;
-        var grabbedHero2: en.Hero;
-        var grabbedHero3: en.Hero;
-        var var114: Int;
-        var var117: Float;
-        var var18: Float;
-        var var124: Int;
-        var lockTime: Float;
-        var var86: Float;
-        atk7.playReleaseSfx(null, null);
-        if (this.nemesisTarget != null && Std.is(this.nemesisTarget, en.Hero)) {
+            var var18: Float;
+            var var124: Int;
+            atk7.playReleaseSfx(null, null);
+            if(this.nemesisTarget==null || !Std.is(this.nemesisTarget,en.Hero))return;
             this._level.viewport.shakeS(0.3, 1.0, 0.5);
             var gameController: tool.Controller.ControllerAccess = this._level.game.controller;
             if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
@@ -980,201 +1201,154 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (areaTouch) {
                 tool.atk.AttackUtils.hit(attackData, this.nemesisTarget);
             }
-            if (areaTouch && attackData.hitResult != HitResult.Miss) {
-                this.spr.get_anim().play("atkSoulDrainGrab", null, null).play("atkSoulDrainGrabLoop", 99999, true);
-                atk7.playHitSfx(null, null);
-                hero = (cast this.nemesisTarget : en.Hero);
-                this.grabbedHero = hero;
-                grabbedHero2 = this.grabbedHero;
-                grabbedHero3 = this.grabbedHero;
-                if (this == null) {
-                    var114 = grabbedHero3.dir;
-                } else {
-                    var117 = grabbedHero3.cx + grabbedHero3.xr;
-                    var18 = this.cx;
-                    var18 += this.xr;
-                    var18 *= 24.0;
-                    var114 = (var18 < var117 * 24.0 ? -1 : 1);
-                }
-                var124 = (var114 >= 0 ? 1 : -1);
-                if (grabbedHero2.onDirChange != null && grabbedHero2.dir != var124) {
-                    grabbedHero2.onDirChange(var124);
-                }
-                grabbedHero2.dir = var124;
-                this.grabbedHero.spr.get_anim().play("Choke", null, null).loop(null);
-                lockTime = this.getOldSkillInfos("soulEater").charge + inf5.lockAiAfter + 0.1;
-                this.grabbedHero.lockControlsS(lockTime);
-                this.grabbedHero.setAffectS(80, lockTime);
-                this.setDepth(Const.DP_ROOM_MAIN);
-                this.forcedNextAttack = en.mob.boss.DookuAction.SoulEater;
-                this.resetAndWait(inf5.lockAiAfter);
-                return;
+            if(!areaTouch || attackData.hitResult==HitResult.Miss){        this.spr.get_anim().play("atkSoulDrainMissed", null, null).play("idle", 99999, true); this.resetAndWait(inf5.lockAiAfter*(this.bossLevel>=3?this.speedMultiplier:1.0));return;}
+            this.spr.get_anim().play("atkSoulDrainGrab", null, null).play("atkSoulDrainGrabLoop", 99999, true);
+            atk7.playHitSfx(null, null);
+            var hero: en.Hero = (cast this.nemesisTarget : en.Hero);
+            this.grabbedHero = hero;
+            var grabbedHero2: en.Hero = this.grabbedHero;
+            var grabbedHero3: en.Hero = this.grabbedHero;
+            var var114 = this==null?grabbedHero3.dir: ((grabbedHero3.cx+grabbedHero3.xr)*24.0 > (this.cx+this.xr)*24.0?-1:1);
+            var124 = (var114 >= 0 ? 1 : -1);
+            if (grabbedHero2.onDirChange != null && grabbedHero2.dir != var124) {
+                grabbedHero2.onDirChange(var124);
             }
-            this.spr.get_anim().play("atkSoulDrainMissed", null, null).play("idle", 99999, true);
-            var var82: en.mob.boss.Dooku = this;
-            var var16: Float = inf5.lockAiAfter;
-            var bossLevel2: Int = this.bossLevel;
-            if (bossLevel2 >= 3) {
-                var86 = this.speedMultiplier;
-            } else {
-                var86 = 1.0;
-            }
-            var16 *= var86;
-            var82.resetAndWait(var16);
+            grabbedHero2.dir = var124;
+            this.grabbedHero.spr.get_anim().play("Choke", null, null).loop(null);
+            var lockTime: Float = this.getOldSkillInfos("soulEater").charge + inf5.lockAiAfter + 0.1;
+            this.grabbedHero.lockControlsS(lockTime);
+            this.grabbedHero.setAffectS(80, lockTime);
+            this.setDepth(Const.DP_ROOM_MAIN);
+            this.forcedNextAttack = en.mob.boss.DookuAction.SoulEater;
+            this.resetAndWait(inf5.lockAiAfter);
             return;
-        }
-        return;
-    };
+        };
         atk7.dynOnInterrupt = (inf) -> {
-        var var12: Float;
-        if (this.grabbedHero != null) {
-            this.grabbedHero.removeAllAffects(80);
-            this.grabbedHero.unlockControls();
-            this.forcedNextAttack = null;
-            this.grabbedHero.spr.get_anim().stopWithStateAnims();
-            this.grabbedHero.setDepth(Const.DP_ROOM_MAIN_HERO);
-            this.grabbedHero = null;
-            var var29: en.mob.boss.Dooku = this;
-            var var10: Float = inf5.lockAiAfter;
-            var bossLevel2: Int = this.bossLevel;
-            if (bossLevel2 >= 3) {
-                var12 = this.speedMultiplier;
-            } else {
-                var12 = 1.0;
+            var var12: Float;
+            if (this.grabbedHero != null) {
+                this.grabbedHero.removeAllAffects(80);
+                this.grabbedHero.unlockControls();
+                this.forcedNextAttack = null;
+                this.grabbedHero.spr.get_anim().stopWithStateAnims();
+                this.grabbedHero.setDepth(Const.DP_ROOM_MAIN_HERO);
+                this.grabbedHero = null;
+                this.resetAndWait(inf5.lockAiAfter*(this.bossLevel>=3 ? this.speedMultiplier : 1.0));
             }
-            var10 *= var12;
-            var29.resetAndWait(var10);
-        }
-        return;
-    };
+            return;
+        };
         var inf6: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("soulEater");
         var atk8: tool.skill.OldMobSkill = super.createOldMobSkill(inf6);
-        var ticksDone: Array<Int> = [0];
-        var var44: (Void -> Int) = () -> __anon_29241(__ClosureCtx_14637.Ctx(this, atk8, ticksDone));
-        var var197: (Void -> Void);
-        var197 = var44;
-        atk8.dynOnChargeStart = var197;
+        var ticksDone:Int=0;
+        atk8.dynOnChargeStart=function():Int{
+            atk8.playChargeSfx(null, null);
+            atk8.playHitSfx(null, null);
+            var fx2: Fx = this._level.fx;
+            var sbDookuFx2: HSpriteBatch = this.sbDookuFx;
+            var var45: Float = this.cx + this.xr;
+            var var52: Float = this.cy + this.yr;
+            var dir2: Int = this.dir;
+            var castSpeed: Float = atk8.getCastSpeed();
+            this.grabAtkFx = fx2.playDookuAnim(sbDookuFx2, "fxAtkSoulDrain", var45 * 24.0, var52 * 24.0, dir2, true, 1000, 1.0, castSpeed);
+            var tw2: Tweenie = this.tw;
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.grabAtkFx.a; }, function(atk: Dynamic): Void { this.grabAtkFx.a = cast(atk, Float); }, cast 0, 1.0, null, 500.0);
+            this.grabFxAlpha = _tween;
+            ticksDone = 0;
+            return 0;
+        };
         atk8.dynOnCharging = (inf) -> {
-        var dmg: Float;
-        var var39: String;
-        var var28: Array<Float>;
-        var var84: Float;
-        var var31: Float;
-        var var94: Float;
-        var var106: Float;
-        var var119: Float;
-        var var137: Float;
-        var var153: Float;
-        var var161: Float;
-        if (this.grabbedHero == null) {
-            atk8.interrupt();
-            return;
-        }
-        this.sayCombatTaunt();
-        this.grabbedHero.dx = 0.0;
-        this.grabbedHero.dy = 0.0;
-        this.grabbedHero.bdx = 0.0;
-        this.grabbedHero.bdy = 0.0;
-        var tickToDo: Int = Math.ceil(inf * cast(inf6.props.tick, Float));
-        while (true) {
-            var var55: Int = ticksDone[0];
-            if (var55 >= tickToDo) {
-                break;
+            var var39: String;
+            var var31: Float;
+            var var153: Float;
+            if (this.grabbedHero == null) {
+                atk8.interrupt();
+                return;
             }
-            var var66: Int = Std.int(this.maxLife * cast(inf6.props.life, Float));
-            this.heal(var66);
-            var power2: Dynamic = inf6.power;
-            if (power2 == null) {
-                dmg = 0.0;
-            } else {
-                var typeof2: Type.ValueType = Type.typeof(power2);
-                switch (typeof2) {
-                    case TInt, TFloat:
-                        dmg = cast(power2, Float);
-                    case TBool:
-                        dmg = (cast(power2, Bool) == true ? 1.0 : 0.0);
-                    case TClass(var25):
-                        if (var25 != hl.types.ArrayBase) {
-                            if (var25 != String) {
-                                dmg = 0.0;
-                            } else {
-                                if (power2 == null) {
-                                    var39 = null;
-                                } else {
-                                    var39 = Std.string(power2);
-                                }
-                                dmg = cast(Std.parseInt("0x" + var39.substr(1, 999)), Int);
+            this.sayCombatTaunt();
+            this.grabbedHero.dx = 0.0;
+            this.grabbedHero.dy = 0.0;
+            this.grabbedHero.bdx = 0.0;
+            this.grabbedHero.bdy = 0.0;
+            var tickToDo: Int = Math.ceil(inf * cast(inf6.props.tick, Float));
+            while(ticksDone < tickToDo){
+                var var66: Int = Std.int(this.maxLife * cast(inf6.props.life, Float));
+                this.heal(var66);
+                var power2: Dynamic = inf6.power;
+                var dmg:Float;
+                {
+                    var rng:libs.Rand = null;
+                    var fixed:Bool = false;
+                    if(power2==null) dmg=0.0; else switch(Type.typeof(power2)){
+                        case TInt,TFloat:dmg=cast(power2,Float);
+                        case TBool:dmg=cast(power2,Bool)==true ? 1.0 : 0.0;
+                        case TClass(cl):
+                            switch(cl){
+                                case Array:
+                                    var a:Array<Float> = power2;
+                                    if(a.length==1){
+                                        if(fixed || Cdb.NO_RANDOM)dmg=a[0];else {
+                                            var base=a[0];
+                                            var mult:Float;
+                                            if(rng==null) mult=0.9+Math.random()*0.20000000000000007;
+                                            else {
+                                                var u=(rng.seed * 16807.0) % 2147483647.0;
+                                                rng.seed=u;
+                                                mult=0.9 + ((Std.int(u) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                            }
+                                            var value = base*mult;
+                                            var result:Float = Type.typeof(a[0])==Type.ValueType.TInt ? (Std.int(value>0 ? value+0.5 : value<0 ? value-0.5 : 0.0):Float) : value;
+                                            dmg=result;
+                                        }
+                                    }else if(fixed)dmg=(a[0]+a[1])*0.5;else if(rng==null){
+                                        var lo=a[0];var hi=a[1]; dmg=lo + Math.random()*(hi-lo);
+                                    }else{
+                                        var lo=a[0];
+                                        var seed=(rng.seed*16807.0)%2147483647.0;
+                                        rng.seed=seed;
+                                        dmg=lo+((Std.int(seed)&1073741823):Int)%10007/10007.0*(a[1]-lo);
+                                    }
+                                case String: dmg=cast(Std.parseInt("0x"+(power2==null?null:Std.string(power2)).substr(1,999)),Int);
+                                default:dmg=0.0;
                             }
-                        } else {
-                            var28 = power2;
-                            if (var28.length == 1) {
-                                if (!false && !Cdb.NO_RANDOM) {
-                                    var84 = var28[0];
-                                    if (null == null) {
-                                        var31 = 0.9 + Math.random() * 0.20000000000000007;
-                                    } else {
-                                        var94 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var94;
-                                        var31 = 0.9 + ((Std.int(var94) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                    }
-                                    var106 = var84 * var31;
-                                    if (Type.typeof(var28[0]) == Type.ValueType.TInt) {
-                                        var119 = Std.int((var106 > 0.0 ? var106 + 0.5 : (var106 < 0.0 ? var106 - 0.5 : 0.0)));
-                                    } else {
-                                        var119 = var106;
-                                    }
-                                    dmg = var119;
-                                } else {
-                                    dmg = var28[0];
-                                }
-                            } else {
-                                if (false) {
-                                    dmg = (var28[0] + var28[1]) * 0.5;
-                                } else {
-                                    if (null == null) {
-                                        var137 = var28[0];
-                                        dmg = var137 + Math.random() * (var28[1] - var137);
-                                    } else {
-                                        var153 = var28[0];
-                                        var161 = (null.seed * 16807.0) % 2147483647.0;
-                                        null.seed = var161;
-                                        dmg = var153 + ((Std.int(var161) & 1073741823) : Int) % 10007 / 10007.0 * (var28[1] - var153);
-                                    }
-                                }
-                            }
-                        }
-                    default:
-                        dmg = 0.0;
+                        default:dmg=0.0;
+                    }
                 }
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, dmg, null);
+                a.addTag(7);
+                tool.atk.AttackUtils.hit(a, this.grabbedHero);
+                ticksDone++;
             }
-            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, dmg, null);
-            a.addTag(7);
-            tool.atk.AttackUtils.hit(a, this.grabbedHero);
-            var var192: Array<Int> = ticksDone;
-            var192[0]++;
-        }
-        return;
-    };
+            return;
+        };
         atk8.dynOnAttackAnim = () -> {};
-        atk8.dynOnChargeComplete = function(): Void { __anon_29246(__ClosureCtx_14621.Ctx(this, inf6, atk8)); };
-        var var46: ((Float) -> Int) = (this_) -> {
-        var var3: en.mob.boss.Dooku = this;
-        var var4: Float = inf6.lockAiAfter;
-        var bossLevel2: Int = this.bossLevel;
-        var var6: Float = (bossLevel2 >= 3 ? this.speedMultiplier : 1.0);
-        var4 *= var6;
-        var3.resetAndWait(var4);
-        if (this.grabbedHero != null) {
+        atk8.dynOnChargeComplete = function(): Void {
+            if (this.grabbedHero == null) {
+                atk8.interrupt();
+                return;
+            }
+            var tw2: Tweenie = this.tw;
+            var _tween: Tween = tw2.create_(function(): Dynamic { return this.grabAtkFx.a; }, function(inf: Dynamic): Void { this.grabAtkFx.a = cast(inf, Float); }, cast 1, 0.0, null, 300.0);
+            this.grabFxAlpha = _tween;
+            this.grabFxAlpha.onEnd = function(): Void { this.grabAtkFx.kill(); };
+            atk8.playReleaseSfx(null, null);
             this.grabbedHero.unlockControls();
+            this.spr.get_anim().play("atkSoulDrainEnd", null, null).play("idle", 99999, true);
             this.grabbedHero.spr.get_anim().stopWithStateAnims();
-            this.grabbedHero.removeAllAffects(80);
             this.grabbedHero.setDepth(Const.DP_ROOM_MAIN_HERO);
-        }
-        this.grabbedHero = null;
-        var var16: Array<Int> = ticksDone;
-        var16[0] = 1000;
-        return 1000;
-    };
+            this.grabbedHero.removeAllAffects(80);
+            this.grabbedHero = null;
+            this.resetAndWait(inf6.lockAiAfter*(this.bossLevel>=3 ? this.speedMultiplier : 1.0));
+        };
+        var var46: ((Float) -> Int) = (this_) -> {
+            this.resetAndWait(inf6.lockAiAfter*(this.bossLevel>=3 ? this.speedMultiplier : 1.0));
+            if (this.grabbedHero != null) {
+                this.grabbedHero.unlockControls();
+                this.grabbedHero.spr.get_anim().stopWithStateAnims();
+                this.grabbedHero.removeAllAffects(80);
+                this.grabbedHero.setDepth(Const.DP_ROOM_MAIN_HERO);
+            }
+            this.grabbedHero = null;
+            return ticksDone=1000;
+        };
         var var203: ((Float) -> Void);
         var203 = var46;
         atk8.dynOnInterrupt = var203;
@@ -1667,8 +1841,9 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (var156 && this.aTarget != null && !super.moveBlocked() && !this._level.game.hasCinematic()) {
                     var teleportDist: en.mob.boss.TeleportDistance = en.mob.boss.TeleportDistance.FarFromTarget;
                     var avoidDirToBorder: Bool = true;
-                    if (this.nextAnticipatedAttack != null) {
-                        switch (this.nextAnticipatedAttack) {
+                    var nextAnticipatedAttack2: en.mob.boss.DookuAction = this.nextAnticipatedAttack;
+                    if (nextAnticipatedAttack2 != null) {
+                        switch (nextAnticipatedAttack2) {
                             case BatVolley:
                                 if (this.roomMiddle != null) {
                                     this.shadowStepTo(this.roomMiddle.cx, this.roomMiddle.cy);
@@ -1707,264 +1882,145 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function pickBestTeleportPoint(teleportDistance: en.mob.boss.TeleportDistance, avoidDirToBorder: Bool = true, addRandom: Bool = true): { var x: Int; var y: Int; } {
-        if (teleportDistance == null) {
-            teleportDistance = en.mob.boss.TeleportDistance.MidDistance;
-        }
+    public function pickBestTeleportPoint(teleportDistance: en.mob.boss.TeleportDistance = en.mob.boss.TeleportDistance.MidDistance, avoidDirToBorder: Bool = true, addRandom: Bool = true): { var x: Int; var y: Int; } {
         var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
-        var h: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius)) : Array<Dynamic>));
-        for (var54 in 0...(h.elementsCount)) {
-            var var96: Bool;
-            if (!h.all[var54].out) {
-                var item2: h2d.col.IPoint;
-                item2 = h.all[var54].item;
-                var var26: LevelMap;
+        var h: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius)) : Array<h2d.col.IPoint>));
+        h.remove(function(element1) {
+            var var26: LevelMap;
+            if (this._level == null) {
+                var26 = null;
+            } else {
+                var26 = this._level.map;
+            }
+            var x2: Int;
+            x2 = element1.x;
+            var y2: Int;
+            y2 = element1.y;
+            return !(var26.hasColl(x2, y2)) ? {
+                var var30: LevelMap;
                 if (this._level == null) {
-                    var26 = null;
+                    var30 = null;
                 } else {
-                    var26 = this._level.map;
+                    var30 = this._level.map;
                 }
-                var x2: Int;
-                x2 = item2.x;
-                var y2: Int;
-                y2 = item2.y;
-                if (!(var26.hasColl(x2, y2))) {
-                    var var30: LevelMap;
-                    if (this._level == null) {
-                        var30 = null;
-                    } else {
-                        var30 = this._level.map;
-                    }
-                    var x3: Int;
-                    x3 = item2.x;
-                    var var81: Int;
-                    var81 = item2.y + 1;
-                    var96 = !(var30.hasColl(x3, var81));
-                } else {
-                    var96 = true;
-                }
+                var x3: Int;
+                x3 = element1.x;
+                var var81: Int;
+                var81 = element1.y + 1;
+                !(var30.hasColl(x3, var81));
+            } : true;
+        });
+        h.remove(function(element2) {
+            var var120: LevelMap;
+            if (this._level == null) {
+                var120 = null;
             } else {
-                var96 = false;
+                var120 = this._level.map;
             }
-            if (var96) {
-                h.all[var54].out = true;
-            }
-        }
-        for (var105 in 0...(h.elementsCount)) {
-            var var128: Bool;
-            if (!h.all[var105].out) {
-                var item3: h2d.col.IPoint;
-                item3 = h.all[var105].item;
-                var var120: LevelMap;
-                if (this._level == null) {
-                    var120 = null;
-                } else {
-                    var120 = this._level.map;
-                }
-                var roomAt: Room;
-                roomAt = var120.getRoomAt(item3.x, item3.y);
-                var128 = roomAt == null || !roomAt.hasMarkerAt("CustomSpot", item3.x, item3.y);
-            } else {
-                var128 = false;
-            }
-            if (var128) {
-                h.all[var105].out = true;
-            }
-        }
-        for (var137 in 0...(h.elementsCount)) {
-            var var173: Bool;
-            if (!h.all[var137].out) {
-                var item4: h2d.col.IPoint;
-                item4 = h.all[var137].item;
-                var var152: Float;
-                var152 = this.cx + this.xr;
-                var var158: Float;
-                var158 = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                var var162: Float;
-                var162 = item4.x + 0.5;
-                var var165: Float;
-                var165 = item4.y + 0.5;
-                var173 = Math.sqrt((var152 - var162) * (var152 - var162) + (var158 - var165) * (var158 - var165)) < 3.0;
-            } else {
-                var173 = false;
-            }
-            if (var173) {
-                h.all[var137].out = true;
-            }
-        }
+            var roomAt: Room;
+            roomAt = var120.getRoomAt(element2.x, element2.y);
+            return roomAt != null ? !roomAt.hasMarkerAt("CustomSpot", element2.x, element2.y) : true;
+        });
+        h.remove(function(element3) {
+            var var152: Float;
+            var152 = this.cx + this.xr;
+            var var158: Float;
+            var158 = this.cy + this.yr - 0.020833333333333332 * this.hei;
+            var var162: Float;
+            var162 = element3.x + 0.5;
+            var var165: Float;
+            var165 = element3.y + 0.5;
+            return Math.sqrt((var152 - var162) * (var152 - var162) + (var158 - var165) * (var158 - var165)) < 3.0;
+        });
         if (addRandom) {
-            for (var182 in 0...(h.elementsCount)) {
-                if (!h.all[var182].out) {
-                    h.all[var182].item;
-                    var var198: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var198 = h.all[var182];
-                    var198.score += Std.random(11);
-                }
-            }
+            h.score(function(element4) {
+                element4;
+                return Std.random(11);
+            });
         }
         if (this.battleZoneLeftX != null) {
             if (avoidDirToBorder) {
-                var hElementsCount5: Int;
-                hElementsCount5 = h.elementsCount;
-                for (var208 in 0...hElementsCount5) {
-                    var var239: Bool;
-                    if (!h.all[var208].out) {
-                        var item5: h2d.col.IPoint;
-                        item5 = h.all[var208].item;
-                        if (Math.abs(cast(this.battleZoneLeftX, Float) - item5.x) < 7.0) {
-                            var aTarget2: Entity;
-                            aTarget2 = this.aTarget;
-                            var239 = ((aTarget2.cx + aTarget2.xr) * 24.0 < item5.x ? 1 : -1) == -1;
-                        } else {
-                            var239 = false;
-                        }
-                    } else {
-                        var239 = false;
-                    }
-                    if (var239) {
-                        h.all[var208].out = true;
-                    }
-                }
-                var hElementsCount6: Int;
-                hElementsCount6 = h.elementsCount;
-                for (var248 in 0...hElementsCount6) {
-                    var var283: Bool;
-                    if (!h.all[var248].out) {
-                        var item6: h2d.col.IPoint;
-                        item6 = h.all[var248].item;
-                        if (Math.abs(cast(this.battleZoneLeftX, Float) + this.battleZoneWid - item6.x) < 7.0) {
-                            var aTarget3: Entity;
-                            aTarget3 = this.aTarget;
-                            var283 = ((aTarget3.cx + aTarget3.xr) * 24.0 < item6.x ? 1 : -1) == 1;
-                        } else {
-                            var283 = false;
-                        }
-                    } else {
-                        var283 = false;
-                    }
-                    if (var283) {
-                        h.all[var248].out = true;
-                    }
-                }
+                h.remove(function(element5) {
+                    return Math.abs(cast(this.battleZoneLeftX, Float) - element5.x) < 7.0 ? {
+                        var aTarget2: Entity;
+                        aTarget2 = this.aTarget;
+                        (element5.x > (aTarget2.cx + aTarget2.xr) * 24.0 ? 1 : -1) == -1;
+                    } : false;
+                });
+                h.remove(function(element6) {
+                    return Math.abs(cast(this.battleZoneLeftX, Float) + this.battleZoneWid - element6.x) < 7.0 ? {
+                        var aTarget3: Entity;
+                        aTarget3 = this.aTarget;
+                        (element6.x > (aTarget3.cx + aTarget3.xr) * 24.0 ? 1 : -1) == 1;
+                    } : false;
+                });
             }
             if (teleportDistance == en.mob.boss.TeleportDistance.FarFromTarget) {
-                var hElementsCount7: Int;
-                hElementsCount7 = h.elementsCount;
-                for (var292 in 0...hElementsCount7) {
-                    var var324: Bool;
-                    if (!h.all[var292].out) {
-                        var item7: h2d.col.IPoint;
-                        item7 = h.all[var292].item;
-                        if (Math.abs(cast(this.battleZoneLeftX, Float) - item7.x) < 8.0) {
-                            var aTarget4: Entity;
-                            aTarget4 = this.aTarget;
-                            var324 = ((aTarget4.cx + aTarget4.xr) * 24.0 < item7.x ? 1 : -1) == -1;
-                        } else {
-                            var324 = false;
-                        }
-                    } else {
-                        var324 = false;
-                    }
-                    if (var324) {
-                        h.all[var292].out = true;
-                    }
-                }
-                var hElementsCount8: Int;
-                hElementsCount8 = h.elementsCount;
-                for (var333 in 0...hElementsCount8) {
-                    var var368: Bool;
-                    if (!h.all[var333].out) {
-                        var item8: h2d.col.IPoint;
-                        item8 = h.all[var333].item;
-                        if (Math.abs(cast(this.battleZoneLeftX, Float) + this.battleZoneWid - item8.x) < 8.0) {
-                            var aTarget5: Entity;
-                            aTarget5 = this.aTarget;
-                            var368 = ((aTarget5.cx + aTarget5.xr) * 24.0 < item8.x ? 1 : -1) == 1;
-                        } else {
-                            var368 = false;
-                        }
-                    } else {
-                        var368 = false;
-                    }
-                    if (var368) {
-                        h.all[var333].out = true;
-                    }
-                }
+                h.remove(function(element7) {
+                    return Math.abs(cast(this.battleZoneLeftX, Float) - element7.x) < 8.0 ? {
+                        var aTarget4: Entity;
+                        aTarget4 = this.aTarget;
+                        (element7.x > (aTarget4.cx + aTarget4.xr) * 24.0 ? 1 : -1) == -1;
+                    } : false;
+                });
+                h.remove(function(element8) {
+                    return Math.abs(cast(this.battleZoneLeftX, Float) + this.battleZoneWid - element8.x) < 8.0 ? {
+                        var aTarget5: Entity;
+                        aTarget5 = this.aTarget;
+                        (element8.x > (aTarget5.cx + aTarget5.xr) * 24.0 ? 1 : -1) == 1;
+                    } : false;
+                });
             }
         }
         switch (teleportDistance) {
             case CloseToTarget:
-                for (var378 in 0...(h.elementsCount)) {
-                    if (!h.all[var378].out) {
-                        var var387: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var387 = h.all[var378];
-                        var score2: Float;
-                        score2 = var387.score;
-                        var item9: h2d.col.IPoint;
-                        item9 = h.all[var378].item;
-                        var x4: Float;
-                        x4 = item9.x;
-                        var y3: Float;
-                        y3 = item9.y;
-                        var aTargetCx: Float;
-                        aTargetCx = this.aTarget.cx;
-                        var aTargetCy: Float;
-                        aTargetCy = this.aTarget.cy;
-                        var var413: Float;
-                        var413 = Math.sqrt((x4 - aTargetCx) * (x4 - aTargetCx) + (y3 - aTargetCy) * (y3 - aTargetCy));
-                        var var415: Float;
-                        var415 = (var413 < 0.0 ? -var413 : var413);
-                        var387.score = score2 + -(var415 < 0.0 ? 0.0 : (var415 > 15.0 ? 15.0 : var415)) * 5.0;
-                    }
-                }
+                h.score(function(element9) {
+                    var x4: Float;
+                    x4 = element9.x;
+                    var y3: Float;
+                    y3 = element9.y;
+                    var aTargetCx: Float;
+                    aTargetCx = this.aTarget.cx;
+                    var aTargetCy: Float;
+                    aTargetCy = this.aTarget.cy;
+                    var var413: Float;
+                    var413 = Math.sqrt((x4 - aTargetCx) * (x4 - aTargetCx) + (y3 - aTargetCy) * (y3 - aTargetCy));
+                    var var415: Float;
+                    var415 = (var413 < 0.0 ? -var413 : var413);
+                    return -(var415 < 0.0 ? 0.0 : (var415 > 15.0 ? 15.0 : var415)) * 5.0;
+                });
             case FarFromTarget:
-                for (var423 in 0...(h.elementsCount)) {
-                    if (!h.all[var423].out) {
-                        var var432: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var432 = h.all[var423];
-                        var score3: Float;
-                        score3 = var432.score;
-                        var item10: h2d.col.IPoint;
-                        item10 = h.all[var423].item;
-                        var x5: Float;
-                        x5 = item10.x;
-                        var y4: Float;
-                        y4 = item10.y;
-                        var aTargetCx2: Float;
-                        aTargetCx2 = this.aTarget.cx;
-                        var aTargetCy2: Float;
-                        aTargetCy2 = this.aTarget.cy;
-                        var var460: Float;
-                        var460 = Math.sqrt((x5 - aTargetCx2) * (x5 - aTargetCx2) + (y4 - aTargetCy2) * (y4 - aTargetCy2));
-                        var var462: Float;
-                        var462 = (var460 < 0.0 ? -var460 : var460);
-                        var432.score = score3 + (var462 < 0.0 ? 0.0 : (var462 > 13.0 ? 13.0 : var462)) * 0.7;
-                    }
-                }
+                h.score(function(element10) {
+                    var x5: Float;
+                    x5 = element10.x;
+                    var y4: Float;
+                    y4 = element10.y;
+                    var aTargetCx2: Float;
+                    aTargetCx2 = this.aTarget.cx;
+                    var aTargetCy2: Float;
+                    aTargetCy2 = this.aTarget.cy;
+                    var var460: Float;
+                    var460 = Math.sqrt((x5 - aTargetCx2) * (x5 - aTargetCx2) + (y4 - aTargetCy2) * (y4 - aTargetCy2));
+                    var var462: Float;
+                    var462 = (var460 < 0.0 ? -var460 : var460);
+                    return (var462 < 0.0 ? 0.0 : (var462 > 13.0 ? 13.0 : var462)) * 0.7;
+                });
             case MidDistance:
-                for (var471 in 0...(h.elementsCount)) {
-                    if (!h.all[var471].out) {
-                        var var480: tool.DecisionHelper.DecisionElement<Dynamic>;
-                        var480 = h.all[var471];
-                        var score4: Float;
-                        score4 = var480.score;
-                        var item11: h2d.col.IPoint;
-                        item11 = h.all[var471].item;
-                        var x6: Float;
-                        x6 = item11.x;
-                        var y5: Float;
-                        y5 = item11.y;
-                        var aTargetCx3: Float;
-                        aTargetCx3 = this.aTarget.cx;
-                        var aTargetCy3: Float;
-                        aTargetCy3 = this.aTarget.cy;
-                        var var508: Float;
-                        var508 = Math.sqrt((x6 - aTargetCx3) * (x6 - aTargetCx3) + (y5 - aTargetCy3) * (y5 - aTargetCy3));
-                        var var510: Float;
-                        var510 = (var508 < 0.0 ? -var508 : var508);
-                        var480.score = score4 + (var510 < 0.0 ? 0.0 : (var510 > 12.0 ? 12.0 : var510)) * 0.1;
-                    }
-                }
+                h.score(function(element11) {
+                    var x6: Float;
+                    x6 = element11.x;
+                    var y5: Float;
+                    y5 = element11.y;
+                    var aTargetCx3: Float;
+                    aTargetCx3 = this.aTarget.cx;
+                    var aTargetCy3: Float;
+                    aTargetCy3 = this.aTarget.cy;
+                    var var508: Float;
+                    var508 = Math.sqrt((x6 - aTargetCx3) * (x6 - aTargetCx3) + (y5 - aTargetCy3) * (y5 - aTargetCy3));
+                    var var510: Float;
+                    var510 = (var508 < 0.0 ? -var508 : var508);
+                    return (var510 < 0.0 ? 0.0 : (var510 > 12.0 ? 12.0 : var510)) * 0.1;
+                });
         }
         return cast h.getBest();
     }

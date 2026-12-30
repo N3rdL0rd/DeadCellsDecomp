@@ -386,7 +386,8 @@ class Medusa extends en.mob.Boss {
             } else {
                 var28 = sprLib.groups.get(group2);
             }
-            play2.stack[play2.stack.length - 1].speed = var28.anim.length * (1.0 / var15 / 30.0);
+            var rpSpeed = var28.anim.length * (1.0 / var15 / 30.0);
+            play2.stack[play2.stack.length - 1].speed = rpSpeed;
         }
         this.sightCone = new h2d.Graphics(null);
         this.sightCone.blendMode = h2d.BlendMode.Add;
@@ -404,7 +405,6 @@ class Medusa extends en.mob.Boss {
         return;
     };
         atk.dynOnCharging = (this_) -> {
-        var var16: Float;
         var var2: Float = this_ * 0.4;
         this.lookDarkness.alpha = (var2 < 0.05 ? 0.05 : (var2 > 0.3 ? 0.3 : var2));
         var var21: Float = this_ * 0.9;
@@ -414,20 +414,28 @@ class Medusa extends en.mob.Boss {
         var var36: Float = cast(inf.props.height, Float) * this_ * 1.2;
         var propsHeight: Float = cast(inf.props.height, Float);
         var var41: en.mob.Medusa = this;
-        if (var36 < 0.0) {
-            var16 = 0.0;
-        } else {
-            if (propsHeight < var36) {
-                var16 = propsHeight;
-            } else {
-                var16 = var36;
-            }
-        }
-        var41.sightConeHeight = var16;
+        var41.sightConeHeight = var36 < 0.0 ? 0.0 : (propsHeight < var36 ? propsHeight : var36);
         this.updateSightCone();
         return;
     };
-        atk.dynOnAttackAnim = function(): Void { __anon_28247(__ClosureCtx_13432.Ctx(inf, atk, this)); };
+        atk.dynOnAttackAnim = function(): Void {
+                atk.playReleaseSfx(null, null);
+                var execAnim: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
+                if (!execAnim.destroyed && execAnim.stack.length > 0) {
+                    execAnim.stack[execAnim.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+                }
+                execAnim.onEnd(function() {
+                if (this.cd.fastCheck.exists(1694498816)) {
+                    this.lookAtkFx = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, "fxPetrificationLoop", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, true, 90, 1.0, 1.0);
+                }
+            });
+                execAnim.play("PetrificationAtkLoop", 99999, true);
+                if (!execAnim.destroyed && execAnim.stack.length > 0) {
+                    execAnim.stack[execAnim.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
+                }
+                this.lookAtkFx = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
+                this._level.fx.medusaGorgonLook(this.get_headX(), this.get_headY(), 240.0, 0.5, 12231073);
+        };
         atk.dynOnExecute = (this_) -> {
         this._level.lDisp.tgSmoke.alpha = 1.0;
         FlashLight.create(this._level, this.get_headX(), this.get_headY(), 16714250, 240.0, 5.0, 0.5, null);
@@ -459,30 +467,25 @@ class Medusa extends en.mob.Boss {
         atk1.addFrontRect(cast(inf1.props.width, Float), cast(inf1.props.height, Float), inf1.props.x, inf1.props.y, null);
         atk1.dynOnChargeStart = () -> {
         var var41: Int;
-        var var32: LibGroup;
         this.frenzyFollowUpAnimId = 0;
         this.frenzyMissed = 0;
         var gameHero: en.Hero = this._level.game.hero;
         var var40: en.mob.Medusa = this;
-        if (gameHero == null) {
-            var41 = this.dir;
-        } else {
-            var var45: Float = this.cx + this.xr;
-            var41 = ((gameHero.cx + gameHero.xr) * 24.0 < var45 * 24.0 ? -1 : 1);
-        }
-        var40.frenzyDirToHero = var41;
+        var40.frenzyDirToHero = gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
         atk1.playChargeSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null);
         var var62: Float = inf1.charge - inf1.hitFrame / 60.0;
         if (!play2.destroyed && play2.stack.length > 0) {
             var sprLib: SpriteLib = play2.spr.lib;
             var group2: String = play2.stack[0].group;
+            var var32: LibGroup;
             if (group2 == null) {
                 var32 = sprLib.currentGroup;
             } else {
                 var32 = sprLib.groups.get(group2);
             }
-            play2.stack[play2.stack.length - 1].speed = var32.anim.length * (1.0 / var62 / 30.0);
+            var rpSpeed = var32.anim.length * (1.0 / var62 / 30.0);
+            play2.stack[play2.stack.length - 1].speed = rpSpeed;
         }
         return;
     };
@@ -493,7 +496,7 @@ class Medusa extends en.mob.Boss {
             play2.stack[play2.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf1.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, atk1.getCastSpeed());
+        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf1.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk1.getCastSpeed());
         return;
     };
         atk1.dynOnExecute = (inf) -> {
@@ -518,7 +521,7 @@ class Medusa extends en.mob.Boss {
                     var50 = pf.left + pf.wid - 1 + 1;
                 }
                 var58 = var47 - var50;
-                var41 = (var58 < 0.0 ? -var58 : var58);
+                var41 = {var rpTmp: Float = var58; rpTmp < 0.0 ? -rpTmp : rpTmp;};
             }
             if (var38 < var41) {
                 this.bump(var24, 0.0, true);
@@ -529,7 +532,14 @@ class Medusa extends en.mob.Boss {
     };
         atk1.dynOnTouchEntity = (inf) -> {
         var atkData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
-        atkData.onHit = (__lam0: Entity, __lam1: Entity) -> __anon_28255(__ClosureCtx_13441.Ctx(this, inf1, atkData), __lam0, __lam1);
+        atkData.onHit = function(inf: Entity, rtLiftedArg1: Entity): Void {
+            if (!atkData.isSuccess()) {
+                return;
+            }
+            rtLiftedArg1.bump(this.dir * cast(inf1.props.bump, Float) / 2.0, 0.0, null);
+            this.queueAttack(this.frenzyFollowUpAtk, false, null);
+            this.delayer.cancelById("stopFrenzyAtkAnim");
+        };
         tool.atk.AttackUtils.hit(atkData, inf);
         return;
     };
@@ -538,23 +548,16 @@ class Medusa extends en.mob.Boss {
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast(inf2.props.width, Float), cast(inf2.props.height, Float), inf2.props.x, inf2.props.y, null);
         atk2.dynOnChargeStart = () -> {
-        var var7: Int;
-        var var33: LibGroup;
         this.lookAt(this._level.game.hero);
         var gameHero: en.Hero = this._level.game.hero;
         var var42: en.mob.Medusa = this;
-        if (gameHero == null) {
-            var7 = this.dir;
-        } else {
-            var var47: Float = this.cx + this.xr;
-            var7 = ((gameHero.cx + gameHero.xr) * 24.0 < var47 * 24.0 ? -1 : 1);
-        }
-        var42.frenzyDirToHero = var7;
+        var42.frenzyDirToHero = gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
+
         this.frenzyFollowUpCurSuffix = this.frenzyFollowUpAnimSuffixes[this.frenzyFollowUpAnimId];
         var var59: en.mob.Medusa = this;
         var59.frenzyFollowUpAnimId++;
         var frenzyFollowUpAnimId2: Int = this.frenzyFollowUpAnimId;
-        var frenzyFollowUpAnimSuffixes2: Array<Dynamic> = this.frenzyFollowUpAnimSuffixes;
+        var frenzyFollowUpAnimSuffixes2 = this.frenzyFollowUpAnimSuffixes;
         if (frenzyFollowUpAnimId2 >= frenzyFollowUpAnimSuffixes2.length) {
             this.frenzyFollowUpAnimId = 0;
         }
@@ -564,12 +567,14 @@ class Medusa extends en.mob.Boss {
         if (!play2.destroyed && play2.stack.length > 0) {
             var sprLib: SpriteLib = play2.spr.lib;
             var group2: String = play2.stack[0].group;
+            var var33: LibGroup;
             if (group2 == null) {
                 var33 = sprLib.currentGroup;
             } else {
                 var33 = sprLib.groups.get(group2);
             }
-            play2.stack[play2.stack.length - 1].speed = var33.anim.length * (1.0 / var81 / 30.0);
+            var rpSpeed = var33.anim.length * (1.0 / var81 / 30.0);
+            play2.stack[play2.stack.length - 1].speed = rpSpeed;
         }
         return;
     };
@@ -580,7 +585,7 @@ class Medusa extends en.mob.Boss {
             play2.stack[play2.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
         play2.stopOnLastFrame();
-        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf2.fxId + this.frenzyFollowUpCurSuffix, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, atk2.getCastSpeed());
+        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf2.fxId + this.frenzyFollowUpCurSuffix, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk2.getCastSpeed());
         return;
     };
         atk2.dynOnExecute = (inf) -> {
@@ -605,7 +610,7 @@ class Medusa extends en.mob.Boss {
                     var50 = pf.left + pf.wid - 1 + 1;
                 }
                 var58 = var47 - var50;
-                var41 = (var58 < 0.0 ? -var58 : var58);
+                var41 = {var rpTmp: Float = var58; rpTmp < 0.0 ? -rpTmp : rpTmp;};
             }
             if (var38 < var41) {
                 this.bump(var24, 0.0, true);
@@ -616,7 +621,14 @@ class Medusa extends en.mob.Boss {
     };
         atk2.dynOnTouchEntity = (inf) -> {
         var atkData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
-        atkData.onHit = (__lam0: Entity, __lam1: Entity) -> __anon_28260(__ClosureCtx_13441.Ctx(this, inf2, atkData), __lam0, __lam1);
+        atkData.onHit = function(inf: Entity, rtLiftedArg1: Entity): Void {
+            if (!atkData.isSuccess()) {
+                return;
+            }
+            rtLiftedArg1.bump(this.dir * cast(inf2.props.bump, Float) / 2.0, 0.0, null);
+            this.queueAttack(this.frenzyFollowUpAtk, false, null);
+            this.delayer.cancelById("stopFrenzyAtkAnim");
+        };
         tool.atk.AttackUtils.hit(atkData, inf);
         return;
     };
@@ -638,7 +650,8 @@ class Medusa extends en.mob.Boss {
             } else {
                 var28 = sprLib.groups.get(group2);
             }
-            play2.stack[play2.stack.length - 1].speed = var28.anim.length * (1.0 / var37 / 30.0);
+            var rpSpeed = var28.anim.length * (1.0 / var37 / 30.0);
+            play2.stack[play2.stack.length - 1].speed = rpSpeed;
         }
         return;
     };
@@ -648,7 +661,7 @@ class Medusa extends en.mob.Boss {
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
         }
-        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf3.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 90, 1.0, atk3.getCastSpeed());
+        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf3.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk3.getCastSpeed());
         return;
     };
         atk3.dynOnTouchEntity = function(inf): Void {
@@ -951,11 +964,6 @@ class Medusa extends en.mob.Boss {
     }
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
-        var var82: Float;
-        var var84: Float;
-        var var91: Float;
-        var var104: Float;
-        var var116: Int;
         super.tryToPreventDeath(a, prevLife);
         this.life = 1;
         this._level.viewport.track(this, null);
@@ -975,14 +983,17 @@ class Medusa extends en.mob.Boss {
         }
         Boot.ME.slowMo(1.5, 0.3, true, false);
         var gameHero: en.Hero = this._level.game.hero;
+        var var82: Float;
         if (gameHero == null) {
             var82 = 99999.0;
         } else {
+            var var84: Float;
             if (gameHero == null) {
                 var84 = 99999.0;
             } else {
-                var91 = this.cx + this.xr - (gameHero.cx + gameHero.xr);
-                var104 = this.cy + this.yr - 0.020833333333333332 * this.hei - (gameHero.cy + gameHero.yr - 0.020833333333333332 * gameHero.hei);
+                var rpHalf = 0.020833333333333332;
+                var var91: Float = this.cx + this.xr - (gameHero.cx + gameHero.xr);
+                var var104: Float = this.cy + this.yr - rpHalf * this.hei - (gameHero.cy + gameHero.yr - rpHalf * gameHero.hei);
                 var84 = var91 * var91 + var104 * var104;
             }
             var82 = Math.sqrt(var84);
@@ -990,26 +1001,26 @@ class Medusa extends en.mob.Boss {
         if (var82 <= 5.0) {
             var gameHero2: Entity = this._level.game.hero;
             var gameHero3: en.Hero = this._level.game.hero;
-            if (gameHero2 == null) {
-                var116 = this.dir;
-            } else {
-                var116 = ((gameHero2.cx + gameHero2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
-            }
-            var var133: Float = Math.random() * 0.19999999999999996;
-            gameHero3.bump(var116 * (1.0 + var133), -(0.2 + Math.random() * 0.3), null);
+            gameHero3.bump((gameHero2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero2.cx + gameHero2.xr) * 24.0 ? -1 : 1)) * (1.0 + Math.random() * 0.19999999999999996), -(0.2 + Math.random() * 0.3), null);
         }
         this.isPlayingDeathAnim = true;
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
-        gc.cm.__add(() -> __anon_28271(__ClosureCtx_13447.Ctx(gc, this)), 0, null);
-        gc.cm.__add(() -> this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_medusa_die.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null), 0, null);
-        gc.cm.__add(() -> __anon_28274(__ClosureCtx_13447.Ctx(gc, this)), 0, null);
-        gc.cm.__add(() -> __anon_28276(__ClosureCtx_13447.Ctx(gc, this)), 0, null);
+        gc.cm.__add(function(): Void {
+            this.spr.get_anim().play("medusaDeath", null, null).stopOnLastFrame().onEnd(() -> gc.cm.persistantSignal("anim"));
+        }, 0, null);
+        gc.cm.__add(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_medusa_die.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 0, null);
+        gc.cm.__add(function(): Void {
+            gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
+        }, 0, null);
+        gc.cm.__add(function(): Void {
+            gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
+        }, 0, null);
         gc.cm.__add(__anon_28278, 0, "anim");
         gc.cm.__add(__anon_28279, 500, null);
-        gc.cm.__add(() -> this.isPlayingDeathAnim = false, 0, null);
-        gc.cm.__add(() -> this.kill(), 0, null);
-        gc.cm.__add(() -> gc.destroyed = true, 0, null);
+        gc.cm.__add(function(): Void { this.isPlayingDeathAnim = false; }, 0, null);
+        gc.cm.__add(function(): Void { this.kill(); }, 0, null);
+        gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
         return true;
     }
 

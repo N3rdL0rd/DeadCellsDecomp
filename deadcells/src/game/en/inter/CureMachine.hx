@@ -60,16 +60,8 @@ class CureMachine extends en.Interactive {
 
     public override function initGfx(): Void {
         var c: UpgradeCell;
-        var maxCells3: Int;
-        var var114: Float;
-        var var118: Float;
         var cells2: Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }>;
         var var35: { var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; };
-        var cCellScale: Float;
-        var cY: Float;
-        var var251: Float;
-        var var264: Float;
-        var var313: Null<Int>;
         super.initGfx();
         var var4: Null<Int> = 0;
         var var6: Null<Float> = 0.5;
@@ -83,41 +75,33 @@ class CureMachine extends en.Interactive {
         if (var4 == null) {
             var4 = 0;
         }
+        var rpSmooth6: Null<Bool> = null;
+        var rpParent6: h2d.Object<Dynamic> = null;
         var hSprite: HSprite = new HSprite(this._level.slib, "cureMachineBack", var4);
-        if (null != null) {
-            null.addChild(hSprite);
+        if (rpParent6 != null) {
+            rpParent6.addChild(hSprite);
         }
         var pivot2: SpritePivot = hSprite.pivot;
         pivot2.centerFactorX = cast(var6, Float);
         pivot2.centerFactorY = cast(var7, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        if (null != null) {
-            hSprite.smooth = null;
+        if (rpSmooth6 != null) {
+            hSprite.smooth = rpSmooth6;
         }
         this.back = hSprite;
         this._level.scroller.addChildAt(this.back, Const.DP_ROOM_BACK);
         this.cellsContainer = new h2d.Mask(112, 398, null);
         this._level.scroller.addChildAt(this.cellsContainer, Const.DP_ROOM_BACK);
-        var maxCells2: Int = this.maxCells;
-        for (i in 0...maxCells2) {
+        for (i in 0...this.maxCells) {
             c = new UpgradeCell(this._level, null, 0.75 + Math.random() * 0.25, null);
             this.cellsContainer.addChild(c);
-            maxCells3 = this.maxCells;
-            var114 = 1.0 / (this.maxCells - 1);
-            var118 = -0.25 + Math.random() * 0.5;
+
+            var var114: Float = 1.0 / (this.maxCells - 1);
+            var var118: Float = -0.25 + Math.random() * 0.5;
             c.posChanged = true;
             c.y = var114 * (i + var118) * 398.0;
-            cells2 = cast this.cells;
-            var35 = cast {};
-            var35.c = c;
-            cCellScale = c.cellScale;
-            var35.scale = c.cellScale;
-            cY = c.y;
-            var35.baseY = c.y;
-            var35.speedX = 10.0 + Math.random() * 10.0;
-            var35.rangeX = 0.25 + Math.random() * 0.25;
-            cells2.push(var35);
+            this.cells.push({c:c, scale:c.cellScale, baseY:c.y, speedX:10.0 + Math.random() * 10.0, rangeX:0.25 + Math.random() * 0.25});
         }
         var var136: Null<Int> = 0;
         var var138: Null<Float> = 0.5;
@@ -131,17 +115,19 @@ class CureMachine extends en.Interactive {
         if (var136 == null) {
             var136 = 0;
         }
+        var rpSmooth5: Null<Bool> = null;
+        var rpParent5: h2d.Object<Dynamic> = null;
         var hSprite2: HSprite = new HSprite(this._level.slib, "cureMachinePotion", var136);
-        if (null != null) {
-            null.addChild(hSprite2);
+        if (rpParent5 != null) {
+            rpParent5.addChild(hSprite2);
         }
         var pivot3: SpritePivot = hSprite2.pivot;
         pivot3.centerFactorX = cast(var138, Float);
         pivot3.centerFactorY = cast(var36, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        if (null != null) {
-            hSprite2.smooth = null;
+        if (rpSmooth5 != null) {
+            hSprite2.smooth = rpSmooth5;
         }
         this.potion = hSprite2;
         this._level.scroller.addChildAt(this.potion, Const.DP_ROOM_MAIN_BACK);
@@ -158,17 +144,19 @@ class CureMachine extends en.Interactive {
         if (var159 == null) {
             var159 = 0;
         }
+        var rpSmooth4: Null<Bool> = null;
+        var rpParent4: h2d.Object<Dynamic> = null;
         var hSprite3: HSprite = new HSprite(this._level.slib, "cureMachineWater", var159);
-        if (null != null) {
-            null.addChild(hSprite3);
+        if (rpParent4 != null) {
+            rpParent4.addChild(hSprite3);
         }
         var pivot4: SpritePivot = hSprite3.pivot;
         pivot4.centerFactorX = cast(var161, Float);
         pivot4.centerFactorY = cast(var42, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        if (null != null) {
-            hSprite3.smooth = null;
+        if (rpSmooth4 != null) {
+            hSprite3.smooth = rpSmooth4;
         }
         this.smallTankFill = hSprite3;
         this._level.scroller.addChildAt(this.smallTankFill, Const.DP_ROOM_MAIN_BACK);
@@ -187,17 +175,19 @@ class CureMachine extends en.Interactive {
         if (var191 == null) {
             var191 = 0;
         }
+        var rpSmooth3: Null<Bool> = null;
+        var rpParent3: h2d.Object<Dynamic> = null;
         var hSprite4: HSprite = new HSprite(this._level.slib, "cureMachine", var191);
-        if (null != null) {
-            null.addChild(hSprite4);
+        if (rpParent3 != null) {
+            rpParent3.addChild(hSprite4);
         }
         var pivot5: SpritePivot = hSprite4.pivot;
         pivot5.centerFactorX = cast(var193, Float);
         pivot5.centerFactorY = cast(var195, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        if (null != null) {
-            hSprite4.smooth = null;
+        if (rpSmooth3 != null) {
+            hSprite4.smooth = rpSmooth3;
         }
         this.frontSmallBlue = hSprite4;
         this.frontSmallBlue.alpha = 0.0;
@@ -214,17 +204,19 @@ class CureMachine extends en.Interactive {
         if (var215 == null) {
             var215 = 0;
         }
+        var rpSmooth2: Null<Bool> = null;
+        var rpParent2: h2d.Object<Dynamic> = null;
         var hSprite5: HSprite = new HSprite(this._level.slib, "cureMachine", var215);
-        if (null != null) {
-            null.addChild(hSprite5);
+        if (rpParent2 != null) {
+            rpParent2.addChild(hSprite5);
         }
         var pivot6: SpritePivot = hSprite5.pivot;
         pivot6.centerFactorX = cast(var217, Float);
         pivot6.centerFactorY = cast(var55, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        if (null != null) {
-            hSprite5.smooth = null;
+        if (rpSmooth2 != null) {
+            hSprite5.smooth = rpSmooth2;
         }
         this.frontBlue = hSprite5;
         this._level.scroller.addChildAt(this.frontBlue, Const.DP_ROOM_MAIN_BACK);
@@ -240,21 +232,24 @@ class CureMachine extends en.Interactive {
         if (var234 == null) {
             var234 = 0;
         }
+        var rpSmooth: Null<Bool> = null;
+        var rpParent: h2d.Object<Dynamic> = null;
         var hSprite6: HSprite = new HSprite(this._level.slib, "cureMachineHole", var234);
-        if (null != null) {
-            null.addChild(hSprite6);
+        if (rpParent != null) {
+            rpParent.addChild(hSprite6);
         }
         var pivot7: SpritePivot = hSprite6.pivot;
         pivot7.centerFactorX = cast(var236, Float);
         pivot7.centerFactorY = cast(var61, Float);
         pivot7.usingFactor = true;
         pivot7.isUndefined = false;
-        if (null != null) {
-            hSprite6.smooth = null;
+        if (rpSmooth != null) {
+            hSprite6.smooth = rpSmooth;
         }
         this.hole = hSprite6;
         var hole2: HSprite = this.hole;
         hole2.posChanged = true;
+        var var251: Float;
         if (this.spr != null) {
             var251 = this.spr.x;
         } else {
@@ -262,6 +257,7 @@ class CureMachine extends en.Interactive {
         }
         hole2.x = var251 + 85.0 - (this.wid >> 1);
         hole2.posChanged = true;
+        var var264: Float;
         if (this.spr != null) {
             var264 = this.spr.y;
         } else {
@@ -274,11 +270,12 @@ class CureMachine extends en.Interactive {
         audioRecv2.playEventOn((cast loader2.loadCache("sfx/cine/rtc_collector_machine_loop1.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, (null : Null<(hxd.snd.Channel) -> Void>));
         var audioRecv1 = this._level.lAudio;
         var loader1: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv1.playEventOn((cast loader1.loadCache("sfx/cine/rtc_collector_machine_loop2.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, (chan) -> chan.set_volume(chan.volume + ((this.state != en.inter.CMState.ShakeSteam && this.state != en.inter.CMState.EmptyBigTank && this.state != en.inter.CMState.EmptyLittleTank ? 0 : 1) - chan.volume) * 0.1));
+        audioRecv1.playEventOn((cast loader1.loadCache("sfx/cine/rtc_collector_machine_loop2.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, function(chan:hxd.snd.Channel): Void { chan.set_volume(chan.volume + ((this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.EmptyLittleTank ? 1 : 0) - chan.volume) * 0.1); });
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
-        audioRecv.playEventOn((cast loader.loadCache("sfx/cine/rtc_collector_machine_loop3.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, (chan) -> chan.set_volume(chan.volume + ((this.state != en.inter.CMState.ShakeSteam && this.state != en.inter.CMState.EmptyBigTank && this.state != en.inter.CMState.Wait1 ? 0 : 1) - chan.volume) * 0.1));
+        audioRecv.playEventOn((cast loader.loadCache("sfx/cine/rtc_collector_machine_loop3.wav", hxd.res.Sound) : hxd.res.Sound), this, null, null, null).holdWhile(this.isAlive, true, function(chan:hxd.snd.Channel): Void { chan.set_volume(chan.volume + ((this.state == en.inter.CMState.ShakeSteam || this.state == en.inter.CMState.EmptyBigTank || this.state == en.inter.CMState.Wait1 ? 1 : 0) - chan.volume) * 0.1); });
         var userStory: tool.StoryManager = this._level.game.user.story;
+        var var313: Null<Int>;
         if (userStory.counters.exists("collectorMet")) {
             var313 = userStory.counters.get("collectorMet");
         } else {

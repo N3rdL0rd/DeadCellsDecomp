@@ -13,72 +13,52 @@ class LevelAreaAffect implements hxbit.Serializable {
             return false;
         }
         var level_Map2: LevelMap = level_.map;
+        var rpBitvar49: Int = 5;
         var var44: Int = cx + cy * level_Map2.wid;
         var var16: Bool;
         if (var44 >= level_Map2.fastSpots.length) {
             var16 = false;
         } else {
             var var17: SpotFlags = level_Map2.fastSpots[var44];
-            if (var17 != null) {
-                var var49: Int = (31 < 5 ? var17.high : var17.low);
-                var16 = var49 & 1 << 5 != 0;
-            } else {
-                var16 = false;
-            }
+            var16 = var17 != null && (31 < rpBitvar49 ? var17.high : var17.low) & 1 << rpBitvar49 != 0;
         }
         var isWaterSurface: Bool;
         if (var16) {
             var level_Map3: LevelMap = level_.map;
+            var rpBitvar66: Int = 5;
             var var57: Int = cx + (cy - 1) * level_Map3.wid;
             var var22: Bool;
             if (var57 >= level_Map3.fastSpots.length) {
                 var22 = false;
             } else {
-                var var62: SpotFlags;
-                var62 = level_Map3.fastSpots[var57];
-                if (var62 != null) {
-                    var var66: Int = (31 < 5 ? var62.high : var62.low);
-                    var22 = var66 & 1 << 5 != 0;
-                } else {
-                    var22 = false;
-                }
+                var var62: SpotFlags = level_Map3.fastSpots[var57];
+                var22 = var62 != null && (31 < rpBitvar66 ? var62.high : var62.low) & 1 << rpBitvar66 != 0;
             }
             isWaterSurface = !var22;
         } else {
             isWaterSurface = false;
         }
-        var areaAffect: tool.LevelAreaAffect;
-        var var121: Bool;
-        var var136: Bool;
-        var var191: Bool;
-        var var236: Bool;
-        var var279: Bool;
-        var var289: Bool;
         switch (a) {
             case 88:
-                if (cx >= 0 && cx < level_.map.wid && cy >= 0 && cy < level_.map.hei) {
+                var areaAffect: tool.LevelAreaAffect;
+                var rpMap = level_.map;
+                if (cx >= 0 && cx < rpMap.wid && cy >= 0 && cy < rpMap.hei) {
                     areaAffect = level_.fastAoeAccess[cx + cy * level_.map.wid];
                 } else {
                     areaAffect = null;
                 }
                 var level_Map5: LevelMap = level_.map;
-                if (cx < 0 || cx >= level_Map5.wid || cy + 1 < 0 || cy + 1 >= level_Map5.hei || level_Map5.collisions[cx + (cy + 1) * level_Map5.wid] & 1 != 0) {
-                    var level_Map4: LevelMap;
-                    level_Map4 = level_.map;
-                    var var106: Int;
-                    var106 = cx + cy * level_Map4.wid;
+                var var121: Bool;
+                if (level_Map5.hasColl(cx, cy + 1)) {
+                    var level_Map4: LevelMap = level_.map;
+                    var rpBitvar116: Int = 5;
+                    var var106: Int = cx + cy * level_Map4.wid;
                     var var109: Bool;
                     if (var106 >= level_Map4.fastSpots.length) {
                         var109 = false;
                     } else {
-                        var var112: SpotFlags;
-                        var112 = level_Map4.fastSpots[var106];
-                        if (var112 != null) {
-                            var var116: Int = (31 < 5 ? var112.high : var112.low);
-                            var109 = var116 & 1 << 5 != 0;
-                        } else {
-                            var109 = false;
-                        }
+                        var var112: SpotFlags = level_Map4.fastSpots[var106];
+                        var109 = var112 != null && (31 < rpBitvar116 ? var112.high : var112.low) & 1 << rpBitvar116 != 0;
                     }
                     var121 = !var109;
                 } else {
@@ -89,41 +69,31 @@ class LevelAreaAffect implements hxbit.Serializable {
                 }
             case 90:
                 var level_Map6: LevelMap = level_.map;
+                var rpBitvar143: Int = 5;
                 var var133: Int = cx + cy * level_Map6.wid;
+                var var136: Bool;
                 if (var133 >= level_Map6.fastSpots.length) {
                     var136 = false;
                 } else {
-                    var var139: SpotFlags;
-                    var139 = level_Map6.fastSpots[var133];
-                    if (var139 != null) {
-                        var var143: Int = (31 < 5 ? var139.high : var139.low);
-                        var136 = var143 & 1 << 5 != 0;
-                    } else {
-                        var136 = false;
-                    }
+                    var var139: SpotFlags = level_Map6.fastSpots[var133];
+                    var136 = var139 != null && (31 < rpBitvar143 ? var139.high : var139.low) & 1 << rpBitvar143 != 0;
                 }
                 if (var136) {
                     return false;
                 }
             case 92:
                 var level_Map7: LevelMap = level_.map;
-                if (!(cx < 0 || cx >= level_Map7.wid || cy + 1 < 0 || cy + 1 >= level_Map7.hei || level_Map7.collisions[cx + (cy + 1) * level_Map7.wid] & 1 != 0)) {
-                    var level_Map8: LevelMap;
-                    level_Map8 = level_.map;
-                    var var175: Int;
-                    var175 = cx + (cy + 1) * level_Map8.wid;
+                var var191: Bool;
+                if (!(level_Map7.hasColl(cx, cy + 1))) {
+                    var level_Map8: LevelMap = level_.map;
+                    var rpBitvar185: Int = 5;
+                    var var175: Int = cx + (cy + 1) * level_Map8.wid;
                     var var178: Bool;
                     if (var175 >= level_Map8.fastSpots.length) {
                         var178 = false;
                     } else {
-                        var var181: SpotFlags;
-                        var181 = level_Map8.fastSpots[var175];
-                        if (var181 != null) {
-                            var var185: Int = (31 < 5 ? var181.high : var181.low);
-                            var178 = var185 & 1 << 5 != 0;
-                        } else {
-                            var178 = false;
-                        }
+                        var var181: SpotFlags = level_Map8.fastSpots[var175];
+                        var178 = var181 != null && (31 < rpBitvar185 ? var181.high : var181.low) & 1 << rpBitvar185 != 0;
                     }
                     var191 = !var178;
                 } else {
@@ -134,23 +104,17 @@ class LevelAreaAffect implements hxbit.Serializable {
                 }
             case 93:
                 var level_Map9: LevelMap = level_.map;
-                if (!(cx < 0 || cx >= level_Map9.wid || cy + 1 < 0 || cy + 1 >= level_Map9.hei || level_Map9.collisions[cx + (cy + 1) * level_Map9.wid] & 1 != 0)) {
-                    var level_Map10: LevelMap;
-                    level_Map10 = level_.map;
-                    var var220: Int;
-                    var220 = cx + (cy + 1) * level_Map10.wid;
+                var var236: Bool;
+                if (!(level_Map9.hasColl(cx, cy + 1))) {
+                    var level_Map10: LevelMap = level_.map;
+                    var rpBitvar230: Int = 5;
+                    var var220: Int = cx + (cy + 1) * level_Map10.wid;
                     var var223: Bool;
                     if (var220 >= level_Map10.fastSpots.length) {
                         var223 = false;
                     } else {
-                        var var226: SpotFlags;
-                        var226 = level_Map10.fastSpots[var220];
-                        if (var226 != null) {
-                            var var230: Int = (31 < 5 ? var226.high : var226.low);
-                            var223 = var230 & 1 << 5 != 0;
-                        } else {
-                            var223 = false;
-                        }
+                        var var226: SpotFlags = level_Map10.fastSpots[var220];
+                        var223 = var226 != null && (31 < rpBitvar230 ? var226.high : var226.low) & 1 << rpBitvar230 != 0;
                     }
                     var236 = !var223;
                 } else {
@@ -161,23 +125,17 @@ class LevelAreaAffect implements hxbit.Serializable {
                 }
             case 94:
                 var level_Map11: LevelMap = level_.map;
-                if (cx < 0 || cx >= level_Map11.wid || cy + 1 < 0 || cy + 1 >= level_Map11.hei || level_Map11.collisions[cx + (cy + 1) * level_Map11.wid] & 1 != 0) {
-                    var level_Map12: LevelMap;
-                    level_Map12 = level_.map;
-                    var var263: Int;
-                    var263 = cx + cy * level_Map12.wid;
+                var var279: Bool;
+                if (level_Map11.hasColl(cx, cy + 1)) {
+                    var level_Map12: LevelMap = level_.map;
+                    var rpBitvar273: Int = 5;
+                    var var263: Int = cx + cy * level_Map12.wid;
                     var var266: Bool;
                     if (var263 >= level_Map12.fastSpots.length) {
                         var266 = false;
                     } else {
-                        var var269: SpotFlags;
-                        var269 = level_Map12.fastSpots[var263];
-                        if (var269 != null) {
-                            var var273: Int = (31 < 5 ? var269.high : var269.low);
-                            var266 = var273 & 1 << 5 != 0;
-                        } else {
-                            var266 = false;
-                        }
+                        var var269: SpotFlags = level_Map12.fastSpots[var263];
+                        var266 = var269 != null && (31 < rpBitvar273 ? var269.high : var269.low) & 1 << rpBitvar273 != 0;
                     }
                     var279 = !var266;
                 } else {
@@ -188,18 +146,14 @@ class LevelAreaAffect implements hxbit.Serializable {
                 }
             case 119:
                 var level_Map13: LevelMap = level_.map;
+                var rpBitvar296: Int = 5;
                 var var286: Int = cx + cy * level_Map13.wid;
+                var var289: Bool;
                 if (var286 >= level_Map13.fastSpots.length) {
                     var289 = false;
                 } else {
-                    var var292: SpotFlags;
-                    var292 = level_Map13.fastSpots[var286];
-                    if (var292 != null) {
-                        var var296: Int = (31 < 5 ? var292.high : var292.low);
-                        var289 = var296 & 1 << 5 != 0;
-                    } else {
-                        var289 = false;
-                    }
+                    var var292: SpotFlags = level_Map13.fastSpots[var286];
+                    var289 = var292 != null && (31 < rpBitvar296 ? var292.high : var292.low) & 1 << rpBitvar296 != 0;
                 }
                 if (var289) {
                     return false;

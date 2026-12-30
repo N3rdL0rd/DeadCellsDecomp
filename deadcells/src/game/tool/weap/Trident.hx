@@ -229,14 +229,12 @@ class Trident extends tool.Cooldown.Weapon {
                 a = this.owner.spr.get_anim().play(inf.animId, null, null).loop(null);
                 var var112: Float;
                 if (inf.animSpd != null) {
-                    var infAnimSpd: Float;
-                    infAnimSpd = cast(inf.animSpd, Float);
+                    var infAnimSpd: Float = cast(inf.animSpd, Float);
                     var112 = (infAnimSpd < 0.0 ? -infAnimSpd : infAnimSpd);
                 } else {
                     var112 = 1.0;
                 }
-                var var115: Float;
-                var115 = var112 * super.get_curSkill().getCastSpeed();
+                var var115: Float = var112 * super.get_curSkill().getCastSpeed();
                 if (!a.destroyed && a.stack.length > 0) {
                     a.stack[a.stack.length - 1].speed = var115;
                 }
@@ -245,76 +243,17 @@ class Trident extends tool.Cooldown.Weapon {
         var var13: LevelMap;
         var var46: LevelMap;
         var cx2: Int;
-        var e1Cd: Int;
         var yr2: Float;
         var var17: LevelMap;
         var groundYr: Float;
-        var var27: Bool;
         var var72: LevelMap;
         var var74: Int;
         var var75: Int;
-        var var90: Bool;
         var sprGroupName: String = this.owner.spr.groupName;
+        var var90: Bool;
         if (sprGroupName == inf.animId && (this_ == 3 || this_ == 11)) {
             var owner3: en.Hero = this.owner;
-            if (owner3._level != null) {
-                if (owner3._level == null) {
-                    var13 = null;
-                } else {
-                    var13 = owner3._level.map;
-                }
-                if (var13 != null) {
-                    if (owner3._level == null) {
-                        var46 = null;
-                    } else {
-                        var46 = owner3._level.map;
-                    }
-                    cx2 = owner3.cx;
-                    e1Cd = owner3.cy + 1;
-                    if (var46.hasColl(cx2, e1Cd)) {
-                        yr2 = owner3.yr;
-                        if (owner3._level == null) {
-                            var17 = null;
-                        } else {
-                            var17 = owner3._level.map;
-                        }
-                        groundYr = var17.getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr);
-                        if (yr2 >= groundYr && owner3.dy == 0.0) {
-                            var27 = true;
-                        } else {
-                            if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                                if (owner3._level == null) {
-                                    var72 = null;
-                                } else {
-                                    var72 = owner3._level.map;
-                                }
-                                var74 = owner3.cx;
-                                var75 = owner3.cy;
-                                var27 = var74 >= 0 && var74 < var72.wid && var75 >= 0 && var75 < var72.hei && var72.collisions[var74 + var75 * var72.wid] & 512 != 0;
-                            } else {
-                                var27 = false;
-                            }
-                        }
-                    } else {
-                        if (!owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1) {
-                            if (owner3._level == null) {
-                                var72 = null;
-                            } else {
-                                var72 = owner3._level.map;
-                            }
-                            var74 = owner3.cx;
-                            var75 = owner3.cy;
-                            var27 = var74 >= 0 && var74 < var72.wid && var75 >= 0 && var75 < var72.hei && var72.collisions[var74 + var75 * var72.wid] & 512 != 0;
-                        } else {
-                            var27 = false;
-                        }
-                    }
-                } else {
-                    var27 = false;
-                }
-            } else {
-                var27 = false;
-            }
+            var var27: Bool = owner3._level != null && (owner3._level == null ? null : owner3._level.map) != null && ((owner3._level == null ? null : owner3._level.map).hasColl(owner3.cx, owner3.cy + 1) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0 || !owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1 && ({ var slopeMap: LevelMap = (owner3._level == null ? null : owner3._level.map); var slopeX: Int = owner3.cx; var slopeY: Int = owner3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             var90 = !var27;
         } else {
             var90 = false;
@@ -338,15 +277,16 @@ class Trident extends tool.Cooldown.Weapon {
         if (this.stabbedEntity != null) {
             var var32: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
             var stabbedEntity2: Entity = this.stabbedEntity;
-            if (stabbedEntity2.life > 0 && !stabbedEntity2.destroyed) {
+            if (stabbedEntity2.life <= 0 || stabbedEntity2.destroyed) {
+                var137 = false;
+            } else {
                 if (stabbedEntity2.useRectHitbox) {
                     if (var32.isCircle) {
                         var var140: Float;
                         if (var32.relativeTo == null) {
                             var140 = var32.x;
                         } else {
-                            var relativeTo2: Entity;
-                            relativeTo2 = var32.relativeTo;
+                            var relativeTo2: Entity = var32.relativeTo;
                             var140 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + var32.x * var32.relativeTo.dir;
                         }
                         var var36: Bool;
@@ -355,8 +295,7 @@ class Trident extends tool.Cooldown.Weapon {
                             if (var32.relativeTo == null) {
                                 var171 = var32.x;
                             } else {
-                                var relativeTo3: Entity;
-                                relativeTo3 = var32.relativeTo;
+                                var relativeTo3: Entity = var32.relativeTo;
                                 var171 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + var32.x * var32.relativeTo.dir;
                             }
                             var36 = var171 < (stabbedEntity2.cx + stabbedEntity2.xr) * 24.0 + stabbedEntity2.radius + var32.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -370,12 +309,10 @@ class Trident extends tool.Cooldown.Weapon {
                                 var202 = var32.y;
                             } else {
                                 if (var32.relativeTo.affects[0].length > 0) {
-                                    var relativeTo4: Entity;
-                                    relativeTo4 = var32.relativeTo;
+                                    var relativeTo4: Entity = var32.relativeTo;
                                     var202 = (relativeTo4.cy + relativeTo4.yr) * 24.0 - var32.relativeTo.hei * 0.5 + var32.y;
                                 } else {
-                                    var relativeTo5: Entity;
-                                    relativeTo5 = var32.relativeTo;
+                                    var relativeTo5: Entity = var32.relativeTo;
                                     var202 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + var32.y;
                                 }
                             }
@@ -389,12 +326,10 @@ class Trident extends tool.Cooldown.Weapon {
                                 var262 = var32.y;
                             } else {
                                 if (var32.relativeTo.affects[0].length > 0) {
-                                    var relativeTo6: Entity;
-                                    relativeTo6 = var32.relativeTo;
+                                    var relativeTo6: Entity = var32.relativeTo;
                                     var262 = (relativeTo6.cy + relativeTo6.yr) * 24.0 - var32.relativeTo.hei * 0.5 + var32.y;
                                 } else {
-                                    var relativeTo7: Entity;
-                                    relativeTo7 = var32.relativeTo;
+                                    var relativeTo7: Entity = var32.relativeTo;
                                     var262 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + var32.y;
                                 }
                             }
@@ -407,8 +342,7 @@ class Trident extends tool.Cooldown.Weapon {
                         if (var32.relativeTo == null) {
                             var324 = var32.x;
                         } else {
-                            var relativeTo8: Entity;
-                            relativeTo8 = var32.relativeTo;
+                            var relativeTo8: Entity = var32.relativeTo;
                             var324 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + var32.x * var32.relativeTo.dir;
                         }
                         var var375: Bool;
@@ -417,8 +351,7 @@ class Trident extends tool.Cooldown.Weapon {
                             if (var32.relativeTo == null) {
                                 var350 = var32.x;
                             } else {
-                                var relativeTo9: Entity;
-                                relativeTo9 = var32.relativeTo;
+                                var relativeTo9: Entity = var32.relativeTo;
                                 var350 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + var32.x * var32.relativeTo.dir;
                             }
                             var375 = var350 < (stabbedEntity2.cx + stabbedEntity2.xr) * 24.0 + stabbedEntity2.radius + var32.widPx * 0.5;
@@ -432,12 +365,10 @@ class Trident extends tool.Cooldown.Weapon {
                                 var377 = var32.y;
                             } else {
                                 if (var32.relativeTo.affects[0].length > 0) {
-                                    var relativeTo10: Entity;
-                                    relativeTo10 = var32.relativeTo;
+                                    var relativeTo10: Entity = var32.relativeTo;
                                     var377 = (relativeTo10.cy + relativeTo10.yr) * 24.0 - var32.relativeTo.hei * 0.5 + var32.y;
                                 } else {
-                                    var relativeTo11: Entity;
-                                    relativeTo11 = var32.relativeTo;
+                                    var relativeTo11: Entity = var32.relativeTo;
                                     var377 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + var32.y;
                                 }
                             }
@@ -451,12 +382,10 @@ class Trident extends tool.Cooldown.Weapon {
                                 var432 = var32.y;
                             } else {
                                 if (var32.relativeTo.affects[0].length > 0) {
-                                    var relativeTo12: Entity;
-                                    relativeTo12 = var32.relativeTo;
+                                    var relativeTo12: Entity = var32.relativeTo;
                                     var432 = (relativeTo12.cy + relativeTo12.yr) * 24.0 - var32.relativeTo.hei * 0.5 + var32.y;
                                 } else {
-                                    var relativeTo13: Entity;
-                                    relativeTo13 = var32.relativeTo;
+                                    var relativeTo13: Entity = var32.relativeTo;
                                     var432 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + var32.y;
                                 }
                             }
@@ -471,8 +400,7 @@ class Trident extends tool.Cooldown.Weapon {
                         if (var32.relativeTo == null) {
                             var490 = var32.x;
                         } else {
-                            var relativeTo14: Entity;
-                            relativeTo14 = var32.relativeTo;
+                            var relativeTo14: Entity = var32.relativeTo;
                             var490 = (relativeTo14.cx + relativeTo14.xr) * 24.0 + var32.x * var32.relativeTo.dir;
                         }
                         var var506: Float;
@@ -480,27 +408,22 @@ class Trident extends tool.Cooldown.Weapon {
                             var506 = var32.y;
                         } else {
                             if (var32.relativeTo.affects[0].length > 0) {
-                                var relativeTo15: Entity;
-                                relativeTo15 = var32.relativeTo;
+                                var relativeTo15: Entity = var32.relativeTo;
                                 var506 = (relativeTo15.cy + relativeTo15.yr) * 24.0 - var32.relativeTo.hei * 0.5 + var32.y;
                             } else {
-                                var relativeTo16: Entity;
-                                relativeTo16 = var32.relativeTo;
+                                var relativeTo16: Entity = var32.relativeTo;
                                 var506 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + var32.y;
                             }
                         }
-                        var var548: Float;
-                        var548 = (stabbedEntity2.cx + stabbedEntity2.xr) * 24.0;
-                        var var558: Float;
-                        var558 = (stabbedEntity2.cy + stabbedEntity2.yr) * 24.0 - stabbedEntity2.hei * 0.5;
+                        var var548: Float = (stabbedEntity2.cx + stabbedEntity2.xr) * 24.0;
+                        var var558: Float = (stabbedEntity2.cy + stabbedEntity2.yr) * 24.0 - stabbedEntity2.hei * 0.5;
                         var137 = (var490 - var548) * (var490 - var548) + (var506 - var558) * (var506 - var558) <= (var32.widPx / 24.0 * 24.0 * 0.5 + stabbedEntity2.radius) * (var32.widPx / 24.0 * 24.0 * 0.5 + stabbedEntity2.radius);
                     } else {
                         var var586: Float;
                         if (var32.relativeTo == null) {
                             var586 = var32.x;
                         } else {
-                            var relativeTo17: Entity;
-                            relativeTo17 = var32.relativeTo;
+                            var relativeTo17: Entity = var32.relativeTo;
                             var586 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + var32.x * var32.relativeTo.dir;
                         }
                         var var644: Bool;
@@ -509,8 +432,7 @@ class Trident extends tool.Cooldown.Weapon {
                             if (var32.relativeTo == null) {
                                 var616 = var32.x;
                             } else {
-                                var relativeTo18: Entity;
-                                relativeTo18 = var32.relativeTo;
+                                var relativeTo18: Entity = var32.relativeTo;
                                 var616 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + var32.x * var32.relativeTo.dir;
                             }
                             var644 = (stabbedEntity2.cx + stabbedEntity2.xr) * 24.0 < var616 + var32.widPx * 0.5 + stabbedEntity2.radius * 0.75;
@@ -524,12 +446,10 @@ class Trident extends tool.Cooldown.Weapon {
                                 var647 = var32.y;
                             } else {
                                 if (var32.relativeTo.affects[0].length > 0) {
-                                    var relativeTo19: Entity;
-                                    relativeTo19 = var32.relativeTo;
+                                    var relativeTo19: Entity = var32.relativeTo;
                                     var647 = (relativeTo19.cy + relativeTo19.yr) * 24.0 - var32.relativeTo.hei * 0.5 + var32.y;
                                 } else {
-                                    var relativeTo20: Entity;
-                                    relativeTo20 = var32.relativeTo;
+                                    var relativeTo20: Entity = var32.relativeTo;
                                     var647 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + var32.y;
                                 }
                             }
@@ -543,12 +463,10 @@ class Trident extends tool.Cooldown.Weapon {
                                 var705 = var32.y;
                             } else {
                                 if (var32.relativeTo.affects[0].length > 0) {
-                                    var relativeTo21: Entity;
-                                    relativeTo21 = var32.relativeTo;
+                                    var relativeTo21: Entity = var32.relativeTo;
                                     var705 = (relativeTo21.cy + relativeTo21.yr) * 24.0 - var32.relativeTo.hei * 0.5 + var32.y;
                                 } else {
-                                    var relativeTo22: Entity;
-                                    relativeTo22 = var32.relativeTo;
+                                    var relativeTo22: Entity = var32.relativeTo;
                                     var705 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + var32.y;
                                 }
                             }
@@ -558,8 +476,7 @@ class Trident extends tool.Cooldown.Weapon {
                         }
                     }
                 }
-            } else {
-                var137 = false;
+
             }
         } else {
             var137 = false;
@@ -568,11 +485,12 @@ class Trident extends tool.Cooldown.Weapon {
             var stabbedEntitySpeed: Float = this.stabbedEntity.bdx + this.stabbedEntity.dx;
             var owner5: en.Hero = this.owner;
             var var772: Float = cast(inf.props.speed, Float) * 1.3;
+            var rpFactor2 = 1.0;
             var speedComboRun2: Float = owner5.speedComboRun;
             var spdComboKills2: Float = owner5.spdComboKills;
             var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = owner5.get_infos().props;
             var var778: Float = (spdComboKills2 >= props2.speedComboMaxMobs ? 1.0 : (owner5.spdComboKills >= owner5.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
-            var var787: Float = 1.0 + speedComboRun2 * var778;
+            var var787: Float = rpFactor2 + speedComboRun2 * var778;
             var var797: Float = (owner5.affects[116].length > 0 ? owner5.getHighestAffectValue(116) : 0.0);
             var var798: Float = var787 + var797;
             var var807: Float = (owner5.affects[72].length > 0 ? owner5.runSpeedOnTrap : 0.0);
@@ -585,11 +503,12 @@ class Trident extends tool.Cooldown.Weapon {
         } else {
             var var852: Float = this.owner.dir * cast(inf.props.speed, Float);
             var owner6: en.Hero = this.owner;
+            var rpFactor3 = 1.0;
             var speedComboRun3: Float = owner6.speedComboRun;
             var spdComboKills3: Float = owner6.spdComboKills;
             var props3: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = owner6.get_infos().props;
             var var861: Float = (spdComboKills3 >= props3.speedComboMaxMobs ? 1.0 : (owner6.spdComboKills >= owner6.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
-            var var870: Float = 1.0 + speedComboRun3 * var861;
+            var var870: Float = rpFactor3 + speedComboRun3 * var861;
             var var880: Float = (owner6.affects[116].length > 0 ? owner6.getHighestAffectValue(116) : 0.0);
             var var881: Float = var870 + var880;
             var var890: Float = (owner6.affects[72].length > 0 ? owner6.runSpeedOnTrap : 0.0);
@@ -606,18 +525,18 @@ class Trident extends tool.Cooldown.Weapon {
             e = var929.opponentsIterator.reset(var929);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e1: Entity = e.next();
             var var966: Bool;
             if (super.canHit(e1, null)) {
+                var e1Cd: Int;
                 var e1Cd: tool.Cooldown = e1.cd;
                 var infProps: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = inf.props;
-                var propsTick: Float = cast(inf.props.tick, Float);
+                var propsTick: Float = cast(infProps.tick, Float);
                 var e1Cd2: tool.Cooldown = e1.cd;
-                var var939: Float = propsTick * e1.cd.baseFps;
+                var var939: Float = propsTick * e1Cd2.baseFps;
                 var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst> = e1Cd.fastCheck;
                 var var942: Bool;
-                if (e1Cd.fastCheck.exists(1415577600)) {
+                if (fastCheck2.exists(1415577600)) {
                     var942 = true;
                 } else {
                     e1Cd._setF(1415577600, var939, false);
@@ -630,128 +549,87 @@ class Trident extends tool.Cooldown.Weapon {
             if (var966) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 var infPower: Dynamic = inf.power;
+                var trR0_var2: libs.Rand = null;
+                var trR0_var3: Bool = false;
                 var var972: Float;
                 if (infPower == null) {
                     var972 = 0.0;
                 } else {
-                    var typeof2: Type.ValueType;
-                    typeof2 = Type.typeof(infPower);
-                    switch (typeof2) {
+                    var trR0_typeof2: Type.ValueType = Type.typeof(infPower);
+                    switch (trR0_typeof2) {
                         case TInt, TFloat:
                             var972 = cast(infPower, Float);
                         case TBool:
                             var972 = (cast(infPower, Bool) == true ? 1.0 : 0.0);
-                        case TClass(var60):
-                            if (var60 != hl.types.ArrayBase) {
-                                if (var60 != String) {
-                                    var972 = 0.0;
+                        case TClass(Array):
+                            var trR0_var15: Array<Float> = infPower;
+                            if (trR0_var15.length == 1) {
+                                if (trR0_var3 || Cdb.NO_RANDOM) {
+                                    var972 = trR0_var15[0];
                                 } else {
-                                    var var67: String = (infPower == null ? null : Std.string(infPower));
-                                    var972 = cast(Std.parseInt("0x" + var67.substr(1, 999)), Int);
+                                    var trR0_var41: Float = trR0_var15[0];
+                                    var trR0_var19: Float;
+                                    if (trR0_var2 == null) {
+                                        trR0_var19 = 0.9 + Math.random() * 0.20000000000000007;
+                                    } else {
+                                        var trR0_var51: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
+                                        trR0_var2.seed = trR0_var51;
+                                        trR0_var19 = 0.9 + ((Std.int(trR0_var51) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
+                                    }
+                                    var trR0_var63: Float = trR0_var41 * trR0_var19;
+                                    var972 = (Type.typeof(trR0_var15[0]) == Type.ValueType.TInt ? Std.int((trR0_var63 > 0.0 ? trR0_var63 + 0.5 : (trR0_var63 < 0.0 ? trR0_var63 - 0.5 : 0.0))) : trR0_var63);
                                 }
                             } else {
-                                var var63: Array<Float>;
-                                var63 = infPower;
-                                if (var63.length == 1) {
-                                    if (!false && !Cdb.NO_RANDOM) {
-                                        var var989: Float;
-                                        var989 = var63[0];
-                                        var var998: Float;
-                                        if (null == null) {
-                                            var998 = 0.9 + Math.random() * 0.20000000000000007;
-                                        } else {
-                                            var seed2: Float;
-                                            seed2 = null.seed;
-                                            var var1003: Float;
-                                            var1003 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var1003;
-                                            var998 = 0.9 + ((Std.int(var1003) & 1073741823) : Int) % 10007 / 10007.0 * 0.20000000000000007;
-                                        }
-                                        var var1016: Float;
-                                        var1016 = var989 * var998;
-                                        var var1029: Float = (Type.typeof(var63[0]) == Type.ValueType.TInt ? Std.int((var1016 > 0.0 ? var1016 + 0.5 : (var1016 < 0.0 ? var1016 - 0.5 : 0.0))) : var1016);
-                                        var972 = var1029;
-                                    } else {
-                                        var972 = var63[0];
-                                    }
+                                if (trR0_var3) {
+                                    var972 = (trR0_var15[0] + trR0_var15[1]) * 0.5;
                                 } else {
-                                    if (false) {
-                                        var972 = (var63[0] + var63[1]) * 0.5;
+                                    if (trR0_var2 == null) {
+                                        var trR0_var94: Float = trR0_var15[0];
+                                        var trR0_var100: Float = trR0_var15[1];
+                                        var972 = trR0_var94 + Math.random() * (trR0_var100 - trR0_var94);
                                     } else {
-                                        if (null == null) {
-                                            var var1047: Float;
-                                            var1047 = var63[0];
-                                            var972 = var1047 + Math.random() * (var63[1] - var1047);
-                                        } else {
-                                            var var1063: Float;
-                                            var1063 = var63[0];
-                                            var seed3: Float;
-                                            seed3 = null.seed;
-                                            var var1071: Float;
-                                            var1071 = (null.seed * 16807.0) % 2147483647.0;
-                                            null.seed = var1071;
-                                            var972 = var1063 + ((Std.int(var1071) & 1073741823) : Int) % 10007 / 10007.0 * (var63[1] - var1063);
-                                        }
+                                        var trR0_var110: Float = trR0_var15[0];
+                                        var trR0_var118: Float = (trR0_var2.seed * 16807.0) % 2147483647.0;
+                                        trR0_var2.seed = trR0_var118;
+                                        var972 = trR0_var110 + ((Std.int(trR0_var118) & 1073741823) : Int) % 10007 / 10007.0 * (trR0_var15[1] - trR0_var110);
                                     }
                                 }
                             }
+                        case TClass(String):
+                            var972 = cast(Std.parseInt("0x" + (infPower == null ? null : Std.string(infPower)).substr(1, 999)), Int);
                         default:
                             var972 = 0.0;
                     }
                 }
-                var infCharge: Float = inf.charge;
-                var var1099: Float = var972 / inf.charge;
-                var infProps2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = inf.props;
-                atk.overrideBaseDamage(var1099 * cast(inf.props.tick, Float));
+                atk.overrideBaseDamage(var972 / inf.charge * cast(inf.props.tick, Float));
                 if (this.isCrit) {
                     atk.setTag(2, true);
                 }
                 tool.atk.AttackUtils.hit(atk, e1);
                 if (atk.isSuccess()) {
-                    var infProps3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-                    infProps3 = inf.props;
-                    var propsBump: Float;
-                    propsBump = cast(inf.props.bump, Float);
-                    var owner8: en.Hero;
-                    owner8 = this.owner;
-                    e1.bump(propsBump * this.owner.dir, 0.0, null);
-                    var infProps4: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
-                    infProps4 = inf.props;
+                    e1.bump(cast(inf.props.bump, Float) * this.owner.dir, 0.0, null);
                     e1.setAffectS(9, cast(inf.props.tick, Float));
-                    var e1Dx: Float;
-                    e1Dx = e1.dx;
-                    var var1129: Float;
-                    var1129 = Math.abs(e1.bdx + e1.dx) * 0.9;
-                    var owner9: en.Hero;
-                    owner9 = this.owner;
-                    var ownerDx: Float;
-                    ownerDx = this.owner.dx;
-                    var owner10: en.Hero;
-                    owner10 = this.owner;
-                    var var1135: Float;
-                    var1135 = Math.abs(ownerDx + this.owner.bdx);
+                    var var1129: Float = Math.abs(e1.bdx + e1.dx) * 0.9;
+                    var owner9: en.Hero = this.owner;
+                    var ownerDx: Float = owner9.dx;
+                    var owner10: en.Hero = this.owner;
+                    var var1135: Float = Math.abs(ownerDx + owner10.bdx);
                     if (var1129 < var1135) {
                         this.stabbedEntity = e1;
-                        var e1Dx2: Float;
-                        e1Dx2 = e1.dx;
-                        this.owner.dx = e1.bdx + e1.dx;
+                        var rpKnockback = e1.bdx + e1.dx;
+                        this.owner.dx = rpKnockback;
                     }
                     var var1178: Bool;
                     if (this.isCrit) {
-                        var cd2: tool.Cooldown;
-                        cd2 = this.cd;
+                        var cd2: tool.Cooldown = this.cd;
                         var infProps5: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; };
                         infProps5 = inf.props;
-                        var var1146: Float;
-                        var1146 = cast(inf.props.tick, Float) * 2.0;
-                        var cd3: tool.Cooldown;
-                        cd3 = this.cd;
-                        var var1149: Float;
-                        var1149 = var1146 * this.cd.baseFps;
-                        var fastCheck5: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-                        fastCheck5 = cd2.fastCheck;
+                        var var1146: Float = cast(infProps5.tick, Float) * 2.0;
+                        var cd3: tool.Cooldown = this.cd;
+                        var var1149: Float = var1146 * cd3.baseFps;
+                        var fastCheck5: haxe.ds.IntMap<tool.Cooldown.CdInst> = cd2.fastCheck;
                         var var1153: Bool;
-                        if (cd2.fastCheck.exists(1417674752)) {
+                        if (fastCheck5.exists(1417674752)) {
                             var1153 = true;
                         } else {
                             cd2._setF(1417674752, var1149, false);
@@ -762,9 +640,8 @@ class Trident extends tool.Cooldown.Weapon {
                         var1178 = false;
                     }
                     if (var1178) {
-                        var owner11: en.Hero;
-                        owner11 = this.owner;
-                        this.owner._level.fx.playWeaponFx(this.owner, "fxTridentAtkC", 1.0, null, null, null);
+                        var owner11: en.Hero = this.owner;
+                        owner11._level.fx.playWeaponFx(this.owner, "fxTridentAtkC", (null : Array<Int>), null, null);
                     }
                 }
             }

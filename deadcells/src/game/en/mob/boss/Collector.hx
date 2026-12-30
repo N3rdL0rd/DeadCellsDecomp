@@ -3433,21 +3433,8 @@ class Collector extends en.mob.Boss {
 
     public function spawnMob(): Void {
         this.cameraTrackingDisabled = true;
-        var rseed2: Rand = this.rseed;
-        var var6: Array<Dynamic>;
-        if (this.stepPhase2 == 1) {
-            var6 = this.arMobLevel1;
-        } else {
-            if (this.stepPhase2 == 2) {
-                var6 = this.arMobLevel2;
-            } else {
-                var6 = this.arMobLevel3;
-            }
-        }
-        var arrayPick2: Dynamic = rseed2.arrayPick((cast var6 : Array<Dynamic>));
-        var mobs: Array<Dynamic> = arrayPick2;
+        var mobs: Array<String> = this.rseed.arrayPick((cast (this.stepPhase2 == 1 ? this.arMobLevel1 : this.stepPhase2 == 2 ? this.arMobLevel2 : this.arMobLevel3) : Array<Dynamic>));
         Lib.shuffleArray((cast mobs : Array<Dynamic>), this.rseed.random);
-        var lSpot: Marker;
         if (mobs[0] != null) {
             var var15: Room;
             if (this._level == null) {
@@ -3456,7 +3443,7 @@ class Collector extends en.mob.Boss {
                 var var17: LevelMap = (this._level == null ? null : this._level.map);
                 var15 = var17.getRoomAt(this.cx, this.cy);
             }
-            lSpot = var15.getMarker("CustomSpot", "spawnMobLeft");
+            var lSpot = var15.getMarker("CustomSpot", "spawnMobLeft");
             for (cad in (cast pr.Level.inlineL41(this._level.entitiesByClass, 33199) : Array<en.deco.CollectorAddDoor>)) {
                 var cadCx: Int;
                 cadCx = cad.cx;
@@ -3478,41 +3465,21 @@ class Collector extends en.mob.Boss {
                         var58 = var60.getRoomAt(this.cx, this.cy);
                     }
                     if (cadCy == var58.y + lSpot.cy) {
-                        cad.open(() -> {
-        var var15: User;
-        var var25: (Void -> Float);
-        var var27: ((Float) -> Void);
-        var rseed2: String = mobs[0];
-        var var8: pr.Level = this._level;
-        var cx2: Int = cad.cx;
-        var cy2: Int = cad.cy;
-        var var13: LevelMap = (this._level == null ? null : this._level.map);
-        var id2: String = var13.id;
-        if (this._level == null) {
-            var15 = null;
-        } else {
-            var15 = this._level.game.user;
-        }
-        var m: en.Mob = en.Mob.create(rseed2, var8, cx2, cy2, Cdb.getMobTier(id2, var15.br_numActivated()));
-        m.spr.alpha = m.set_sprAlpha(0.0);
-        m.lockAiS(1.0);
-        var tw2: Tweenie = this.tw;
-        var var24: (Void -> Dynamic) = () -> m.sprAlpha;
-        if (var24 == null) {
-            var25 = null;
-        } else {
-            var25 = (__anon_6276).bind(var24);
-        }
-        var var26: ((Dynamic) -> Void) = (_setV) -> m.set_sprAlpha(cast(_setV, Float));
-        if (var26 == null) {
-            var27 = null;
-        } else {
-            var27 = (__anon_6278).bind(var26, _);
-        }
-        var _tween: Tween = Tweenie.inlineL357(tw2, var25, var27, cast 0, 1.0, 250.0);
-        this.unlockAi();
-        return;
-    });
+                        cad.open(function(): Void {
+                            var var5: String = mobs[0];
+                            var var8: pr.Level = this._level;
+                            var cx2: Int = cad.cx;
+                            var cy2: Int = cad.cy;
+                            var var13: LevelMap = (this._level == null ? null : this._level.map);
+                            var id2: String = var13.id;
+                            var var15: User = (this._level == null ? null : this._level.game.user);
+                            var m: en.Mob = en.Mob.create(var5, var8, cx2, cy2, Cdb.getMobTier(id2, var15.br_numActivated()));
+                            m.spr.alpha = m.set_sprAlpha(0.0);
+                            m.lockAiS(1.0);
+                            var tw2: Tweenie = this.tw;
+                            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return m.sprAlpha; }, function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
+                            this.unlockAi();
+                        });
                         break;
                     }
                 }
@@ -3526,21 +3493,8 @@ class Collector extends en.mob.Boss {
                 var var75: LevelMap = (this._level == null ? null : this._level.map);
                 var73 = var75.getRoomAt(this.cx, this.cy);
             }
-            lSpot = var73.getMarker("CustomSpot", "spawnMobMiddle");
-            var var82: Int = 0;
-            var var87: Array<Dynamic> = pr.Level.inlineL41(this._level.entitiesByClass, 33199);
-            while (var82 < var87.length) {
-                var var22: en.deco.CollectorAddDoor;
-                if ((var82 : UInt) >= (var87.length : UInt)) {
-                    var cad1: en.deco.CollectorAddDoor;
-                    cad1 = null;
-                    var22 = null;
-                } else {
-                    var cad2: en.deco.CollectorAddDoor;
-                    cad2 = var87[var82];
-                    var22 = cad2;
-                }
-                var82++;
+            var lSpot = var73.getMarker("CustomSpot", "spawnMobMiddle");
+            for (var22 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 33199) : Array<en.deco.CollectorAddDoor>)) {
                 var cx3: Int;
                 cx3 = var22.cx;
                 var var94: Room;
@@ -3561,7 +3515,21 @@ class Collector extends en.mob.Boss {
                         var105 = var107.getRoomAt(this.cx, this.cy);
                     }
                     if (cy3 == var105.y + lSpot.cy) {
-                        var22.open(() -> __anon_29153(__ClosureCtx_14574.Ctx(mobs, this, var22)));
+                        var22.open(function(): Void {
+                            var var5: String = mobs[1];
+                            var var8: pr.Level = this._level;
+                            var cx2: Int = var22.cx;
+                            var cy2: Int = var22.cy;
+                            var var13: LevelMap = (this._level == null ? null : this._level.map);
+                            var id2: String = var13.id;
+                            var var15: User = (this._level == null ? null : this._level.game.user);
+                            var m: en.Mob = en.Mob.create(var5, var8, cx2, cy2, Cdb.getMobTier(id2, var15.br_numActivated()));
+                            m.spr.alpha = m.set_sprAlpha(0.0);
+                            m.lockAiS(1.0);
+                            var tw2: Tweenie = this.tw;
+                            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return m.sprAlpha; }, function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
+                            this.unlockAi();
+                        });
                         break;
                     }
                 }
@@ -3575,21 +3543,8 @@ class Collector extends en.mob.Boss {
                 var var123: LevelMap = (this._level == null ? null : this._level.map);
                 var121 = var123.getRoomAt(this.cx, this.cy);
             }
-            lSpot = var121.getMarker("CustomSpot", "spawnMobRight");
-            var var130: Int = 0;
-            var var135: Array<Dynamic> = pr.Level.inlineL41(this._level.entitiesByClass, 33199);
-            while (var130 < var135.length) {
-                var var221: en.deco.CollectorAddDoor;
-                if ((var130 : UInt) >= (var135.length : UInt)) {
-                    var cad3: en.deco.CollectorAddDoor;
-                    cad3 = null;
-                    var221 = null;
-                } else {
-                    var cad4: en.deco.CollectorAddDoor;
-                    cad4 = var135[var130];
-                    var221 = cad4;
-                }
-                var130++;
+            var lSpot = var121.getMarker("CustomSpot", "spawnMobRight");
+            for (var221 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 33199) : Array<en.deco.CollectorAddDoor>)) {
                 var cx4: Int;
                 cx4 = var221.cx;
                 var var142: Room;
@@ -3610,7 +3565,21 @@ class Collector extends en.mob.Boss {
                         var153 = var155.getRoomAt(this.cx, this.cy);
                     }
                     if (cy4 == var153.y + lSpot.cy) {
-                        var221.open(() -> __anon_29156(__ClosureCtx_14574.Ctx(mobs, this, var221)));
+                        var221.open(function(): Void {
+                            var var5: String = mobs[2];
+                            var var8: pr.Level = this._level;
+                            var cx2: Int = var221.cx;
+                            var cy2: Int = var221.cy;
+                            var var13: LevelMap = (this._level == null ? null : this._level.map);
+                            var id2: String = var13.id;
+                            var var15: User = (this._level == null ? null : this._level.game.user);
+                            var m: en.Mob = en.Mob.create(var5, var8, cx2, cy2, Cdb.getMobTier(id2, var15.br_numActivated()));
+                            m.spr.alpha = m.set_sprAlpha(0.0);
+                            m.lockAiS(1.0);
+                            var tw2: Tweenie = this.tw;
+                            var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return m.sprAlpha; }, function(_setV: Dynamic): Void { m.set_sprAlpha(cast(_setV, Float)); }, cast 0, 1.0, 250.0);
+                            this.unlockAi();
+                        });
                         break;
                     }
                 }

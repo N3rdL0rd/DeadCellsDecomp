@@ -72,8 +72,8 @@ class LogManager extends Process {
         var var163: (Void -> Float);
         var var164: ((Dynamic) -> Void);
         var var165: ((Float) -> Void);
-        
-        
+
+
         var timeDisplay: Float = cast(durationMul, Float) * (1.5 + str.length * 0.09);
         if (this.content.length > 0) {
             var lastText: h2d.Object<Dynamic> = this.content[0].e.getObjectByName("text");
@@ -81,15 +81,7 @@ class LogManager extends Process {
                 if (Std.downcast(lastText, Text).text == str) {
                     this.content[0].t = super.secToFrames(timeDisplay);
                     tw2 = this.tw;
-                    var25 = () -> this.content[0].e.alpha;
-                    if (var25 == null) {
-                        var26 = null;
-                    } else {
-                        var26 = () -> cast(var25(), Float);
-                    }
-                    var27 = (_setV) -> this.content[0].e.alpha = cast(_setV, Float);
-                    var28 = var27;
-                    _tween = tw2.create_(var26, var28, 0.2, 1.0, TType.TEaseOut, 200.0);
+                    _tween = tw2.create_(function(): Dynamic { return this.content[0].e.alpha; }, function(rtV: Dynamic): Void { this.content[0].e.alpha = cast(rtV, Float); }, 0.2, 1.0, TType.TEaseOut, 200.0);
                     return;
                 }
             }
@@ -102,6 +94,7 @@ class LogManager extends Process {
         var var35: Null<Int> = 0;
         var var85: Null<Float> = 0.5;
         var var87: Null<Float> = 0.5;
+        var zzSmooth0: Null<Bool> = null;
         if (var87 == null) {
             var87 = 0.0;
         }
@@ -120,7 +113,6 @@ class LogManager extends Process {
         boxPivot.centerFactorY = cast(var87, Float);
         boxPivot.usingFactor = true;
         boxPivot.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             box.smooth = zzSmooth0;
         }
@@ -172,75 +164,24 @@ class LogManager extends Process {
         var var213: SpritePivot;
         var var227: SpritePivot;
         var var8: Int = fb.get_outerWidth() + Std.int(this.get_pixelScale() * 40.0);
-        if (!box.destroyed) {
-            if (box.lib != null) {
-                if (box.groupName != null) {
-                    if (box.frameData != null) {
-                        frameData2 = box.frameData;
-                        box.rawTile.setPosition(frameData2.x, frameData2.y);
-                        box.rawTile.setSize(frameData2.wid, frameData2.hei);
-                        realX2 = frameData2.realX;
-                        realY2 = frameData2.realY;
-                        realWid2 = frameData2.realWid;
-                        realHei2 = frameData2.realHei;
-                        var20 = new h2d.col.IPoint();
-                        pivot2 = box.pivot;
-                        if (!pivot2.isUndefined && !pivot2.usingFactor) {
-                            var20.x = -Std.int(box.pivot.coordX + realX2);
-                            var20.y = -Std.int(box.pivot.coordY + realY2);
-                        } else {
-                            pivot3 = box.pivot;
-                            if (!pivot3.isUndefined && pivot3.usingFactor) {
-                                var20.x = -Std.int(realWid2 * box.pivot.centerFactorX + realX2);
-                                var20.y = -Std.int(realHei2 * box.pivot.centerFactorY + realY2);
-                            }
-                        }
-                    } else {
-                        var78 = box.rawTile.width;
-                        var82 = box.rawTile.height;
-                        var20 = new h2d.col.IPoint();
-                        var86 = box.pivot;
-                        if (!var86.isUndefined && !var86.usingFactor) {
-                            var20.x = -Std.int(box.pivot.coordX);
-                            var20.y = -Std.int(box.pivot.coordY);
-                        } else {
-                            var100 = box.pivot;
-                            if (!var100.isUndefined && var100.usingFactor) {
-                                var20.x = -Std.int(var78 * box.pivot.centerFactorX);
-                                var20.y = -Std.int(var82 * box.pivot.centerFactorY);
-                            }
-                        }
-                    }
-                } else {
-                    var78 = box.rawTile.width;
-                    var82 = box.rawTile.height;
-                    var20 = new h2d.col.IPoint();
-                    var86 = box.pivot;
-                    if (!var86.isUndefined && !var86.usingFactor) {
-                        var20.x = -Std.int(box.pivot.coordX);
-                        var20.y = -Std.int(box.pivot.coordY);
-                    } else {
-                        var100 = box.pivot;
-                        if (!var100.isUndefined && var100.usingFactor) {
-                            var20.x = -Std.int(var78 * box.pivot.centerFactorX);
-                            var20.y = -Std.int(var82 * box.pivot.centerFactorY);
-                        }
-                    }
-                }
+        if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
+            frameData2 = box.frameData;
+            box.rawTile.setPosition(frameData2.x, frameData2.y);
+            box.rawTile.setSize(frameData2.wid, frameData2.hei);
+            realX2 = frameData2.realX;
+            realY2 = frameData2.realY;
+            realWid2 = frameData2.realWid;
+            realHei2 = frameData2.realHei;
+            var20 = new h2d.col.IPoint();
+            pivot2 = box.pivot;
+            if (!pivot2.isUndefined && !pivot2.usingFactor) {
+                var20.x = -Std.int(box.pivot.coordX + realX2);
+                var20.y = -Std.int(box.pivot.coordY + realY2);
             } else {
-                var78 = box.rawTile.width;
-                var82 = box.rawTile.height;
-                var20 = new h2d.col.IPoint();
-                var86 = box.pivot;
-                if (!var86.isUndefined && !var86.usingFactor) {
-                    var20.x = -Std.int(box.pivot.coordX);
-                    var20.y = -Std.int(box.pivot.coordY);
-                } else {
-                    var100 = box.pivot;
-                    if (!var100.isUndefined && var100.usingFactor) {
-                        var20.x = -Std.int(var78 * box.pivot.centerFactorX);
-                        var20.y = -Std.int(var82 * box.pivot.centerFactorY);
-                    }
+                pivot3 = box.pivot;
+                if (!pivot3.isUndefined && pivot3.usingFactor) {
+                    var20.x = -Std.int(realWid2 * box.pivot.centerFactorX + realX2);
+                    var20.y = -Std.int(realHei2 * box.pivot.centerFactorY + realY2);
                 }
             }
         } else {
@@ -266,75 +207,24 @@ class LogManager extends Process {
         box.posChanged = true;
         box.scaleX = var126;
         var tw4: Int = fb.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
-        if (!box.destroyed) {
-            if (box.lib != null) {
-                if (box.groupName != null) {
-                    if (box.frameData != null) {
-                        frameData3 = box.frameData;
-                        box.rawTile.setPosition(frameData3.x, frameData3.y);
-                        box.rawTile.setSize(frameData3.wid, frameData3.hei);
-                        realX3 = frameData3.realX;
-                        realY3 = frameData3.realY;
-                        realWid3 = frameData3.realWid;
-                        realHei3 = frameData3.realHei;
-                        var165 = new h2d.col.IPoint();
-                        pivot4 = box.pivot;
-                        if (!pivot4.isUndefined && !pivot4.usingFactor) {
-                            var165.x = -Std.int(box.pivot.coordX + realX3);
-                            var165.y = -Std.int(box.pivot.coordY + realY3);
-                        } else {
-                            pivot5 = box.pivot;
-                            if (!pivot5.isUndefined && pivot5.usingFactor) {
-                                var165.x = -Std.int(realWid3 * box.pivot.centerFactorX + realX3);
-                                var165.y = -Std.int(realHei3 * box.pivot.centerFactorY + realY3);
-                            }
-                        }
-                    } else {
-                        var205 = box.rawTile.width;
-                        var209 = box.rawTile.height;
-                        var165 = new h2d.col.IPoint();
-                        var213 = box.pivot;
-                        if (!var213.isUndefined && !var213.usingFactor) {
-                            var165.x = -Std.int(box.pivot.coordX);
-                            var165.y = -Std.int(box.pivot.coordY);
-                        } else {
-                            var227 = box.pivot;
-                            if (!var227.isUndefined && var227.usingFactor) {
-                                var165.x = -Std.int(var205 * box.pivot.centerFactorX);
-                                var165.y = -Std.int(var209 * box.pivot.centerFactorY);
-                            }
-                        }
-                    }
-                } else {
-                    var205 = box.rawTile.width;
-                    var209 = box.rawTile.height;
-                    var165 = new h2d.col.IPoint();
-                    var213 = box.pivot;
-                    if (!var213.isUndefined && !var213.usingFactor) {
-                        var165.x = -Std.int(box.pivot.coordX);
-                        var165.y = -Std.int(box.pivot.coordY);
-                    } else {
-                        var227 = box.pivot;
-                        if (!var227.isUndefined && var227.usingFactor) {
-                            var165.x = -Std.int(var205 * box.pivot.centerFactorX);
-                            var165.y = -Std.int(var209 * box.pivot.centerFactorY);
-                        }
-                    }
-                }
+        if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
+            frameData3 = box.frameData;
+            box.rawTile.setPosition(frameData3.x, frameData3.y);
+            box.rawTile.setSize(frameData3.wid, frameData3.hei);
+            realX3 = frameData3.realX;
+            realY3 = frameData3.realY;
+            realWid3 = frameData3.realWid;
+            realHei3 = frameData3.realHei;
+            var165 = new h2d.col.IPoint();
+            pivot4 = box.pivot;
+            if (!pivot4.isUndefined && !pivot4.usingFactor) {
+                var165.x = -Std.int(box.pivot.coordX + realX3);
+                var165.y = -Std.int(box.pivot.coordY + realY3);
             } else {
-                var205 = box.rawTile.width;
-                var209 = box.rawTile.height;
-                var165 = new h2d.col.IPoint();
-                var213 = box.pivot;
-                if (!var213.isUndefined && !var213.usingFactor) {
-                    var165.x = -Std.int(box.pivot.coordX);
-                    var165.y = -Std.int(box.pivot.coordY);
-                } else {
-                    var227 = box.pivot;
-                    if (!var227.isUndefined && var227.usingFactor) {
-                        var165.x = -Std.int(var205 * box.pivot.centerFactorX);
-                        var165.y = -Std.int(var209 * box.pivot.centerFactorY);
-                    }
+                pivot5 = box.pivot;
+                if (!pivot5.isUndefined && pivot5.usingFactor) {
+                    var165.x = -Std.int(realWid3 * box.pivot.centerFactorX + realX3);
+                    var165.y = -Std.int(realHei3 * box.pivot.centerFactorY + realY3);
                 }
             }
         } else {
@@ -368,9 +258,10 @@ class LogManager extends Process {
         box.y = var265 + var271;
         return;
     };
-        var outerWidth: Int = fb.get_outerWidth();
+        var rtFlow = fb;
+        var rtX: Float = -fb.get_outerWidth();
         fb.posChanged = true;
-        fb.x = -outerWidth;
+        fb.x = rtX;
         var content2: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.content;
         var secToFrames2: Float = super.secToFrames(timeDisplay);
         content2.unshift({ e: fb, t: secToFrames2 });
@@ -386,15 +277,7 @@ class LogManager extends Process {
                 var126 = var111 - (var114.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 var111 = var126;
                 tw3 = this.tw;
-                var128 = () -> var114.e.y;
-                if (var128 == null) {
-                    var129 = null;
-                } else {
-                    var129 = () -> cast(var128(), Float);
-                }
-                var130 = (__anon_37025).bind(var114, _);
-                var131 = var130;
-                tw3.create_(var129, var131, null, Std.int(var126), TType.TEaseIn, 300.0);
+                tw3.create_(function(): Dynamic { return var114.e.y; }, function(rtV: Dynamic): Void { var rtTile = var114.e; rtTile.posChanged = true; rtTile.y = cast(rtV, Float); }, null, Std.int(var126), TType.TEaseIn, 300.0);
             }
             tw4 = this.tw;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -403,34 +286,19 @@ class LogManager extends Process {
                 var142 = hxd.Window.getInstance().get_width();
             }
             var146 = var142 - var114.e.get_outerWidth();
-            var147 = () -> var114.e.x;
-            if (var147 == null) {
-                var148 = null;
-            } else {
-                var148 = () -> cast(var147(), Float);
-            }
-            var149 = (__anon_37027).bind(var114, _);
-            var150 = var149;
-            tw4.create_(var148, var150, null, Std.int(var146) >> 1, TType.TEaseOut, 400.0);
+            tw4.create_(function(): Dynamic { return var114.e.x; }, function(rtV: Dynamic): Void { var rtTile = var114.e; rtTile.posChanged = true; rtTile.x = cast(rtV, Float); }, null, Std.int(var146) >> 1, TType.TEaseOut, 400.0);
             tw5 = this.tw;
-            var162 = () -> var114.e.alpha;
-            if (var162 == null) {
-                var163 = null;
-            } else {
-                var163 = () -> cast(var162(), Float);
-            }
-            var164 = (var1) -> var114.e.alpha = cast(var1, Float);
-            var165 = var164;
-            tw5.create_(var163, var165, null, (var112 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
+            tw5.create_(function(): Dynamic { return var114.e.alpha; }, function(rtV: Dynamic): Void { var114.e.alpha = cast(rtV, Float); }, null, (var112 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             var112++;
         }
         var tw6: Tweenie = this.tw;
-        
-        
-        
+
+
+
 
         tw6.create_(function(): Dynamic { return fb.alpha; }, function(var1: Dynamic): Void { fb.alpha = cast(var1, Float); }, cast 0, 1.0, TType.TEaseOut, 200.0);
-        fb.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+        var rtHide = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
+        rtFlow.set_visible(!rtHide);
     }
 
     public function titleWithIconList(title: String, iconList: Array<h2d.Tile>, c: Null<Int> = 16760576, icon: h2d.Tile): Void {
@@ -1230,6 +1098,8 @@ class LogManager extends Process {
         var var11: Null<Int> = 0;
         var var13: Null<Float> = 0.5;
         var var14: Null<Float> = 0.5;
+        var zzSmooth5: Null<Bool> = null;
+        var zzSmooth4: Null<Bool> = null;
         if (var14 == null) {
             var14 = 0.0;
         }
@@ -1248,7 +1118,6 @@ class LogManager extends Process {
         boxPivot.centerFactorY = cast(var14, Float);
         boxPivot.usingFactor = true;
         boxPivot.isUndefined = false;
-        var zzSmooth4: Null<Bool> = null;
         if (zzSmooth4 != null) {
             box.smooth = zzSmooth4;
         }
@@ -1263,7 +1132,6 @@ class LogManager extends Process {
         outlinePivot.centerFactorY = 0.0;
         outlinePivot.usingFactor = true;
         outlinePivot.isUndefined = false;
-        var zzSmooth5: Null<Bool> = null;
         if (zzSmooth5 != null) {
             outline.smooth = zzSmooth5;
         }
@@ -1338,75 +1206,24 @@ class LogManager extends Process {
         var var212: SpritePivot;
         var var226: SpritePivot;
         var var8: Int = fb.get_outerWidth() + Std.int(this.get_pixelScale() * 40.0);
-        if (!box.destroyed) {
-            if (box.lib != null) {
-                if (box.groupName != null) {
-                    if (box.frameData != null) {
-                        frameData2 = box.frameData;
-                        box.rawTile.setPosition(frameData2.x, frameData2.y);
-                        box.rawTile.setSize(frameData2.wid, frameData2.hei);
-                        realX2 = frameData2.realX;
-                        realY2 = frameData2.realY;
-                        realWid2 = frameData2.realWid;
-                        realHei2 = frameData2.realHei;
-                        var20 = new h2d.col.IPoint();
-                        pivot2 = box.pivot;
-                        if (!pivot2.isUndefined && !pivot2.usingFactor) {
-                            var20.x = -Std.int(box.pivot.coordX + realX2);
-                            var20.y = -Std.int(box.pivot.coordY + realY2);
-                        } else {
-                            pivot3 = box.pivot;
-                            if (!pivot3.isUndefined && pivot3.usingFactor) {
-                                var20.x = -Std.int(realWid2 * box.pivot.centerFactorX + realX2);
-                                var20.y = -Std.int(realHei2 * box.pivot.centerFactorY + realY2);
-                            }
-                        }
-                    } else {
-                        var77 = box.rawTile.width;
-                        var81 = box.rawTile.height;
-                        var20 = new h2d.col.IPoint();
-                        var85 = box.pivot;
-                        if (!var85.isUndefined && !var85.usingFactor) {
-                            var20.x = -Std.int(box.pivot.coordX);
-                            var20.y = -Std.int(box.pivot.coordY);
-                        } else {
-                            var99 = box.pivot;
-                            if (!var99.isUndefined && var99.usingFactor) {
-                                var20.x = -Std.int(var77 * box.pivot.centerFactorX);
-                                var20.y = -Std.int(var81 * box.pivot.centerFactorY);
-                            }
-                        }
-                    }
-                } else {
-                    var77 = box.rawTile.width;
-                    var81 = box.rawTile.height;
-                    var20 = new h2d.col.IPoint();
-                    var85 = box.pivot;
-                    if (!var85.isUndefined && !var85.usingFactor) {
-                        var20.x = -Std.int(box.pivot.coordX);
-                        var20.y = -Std.int(box.pivot.coordY);
-                    } else {
-                        var99 = box.pivot;
-                        if (!var99.isUndefined && var99.usingFactor) {
-                            var20.x = -Std.int(var77 * box.pivot.centerFactorX);
-                            var20.y = -Std.int(var81 * box.pivot.centerFactorY);
-                        }
-                    }
-                }
+        if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
+            frameData2 = box.frameData;
+            box.rawTile.setPosition(frameData2.x, frameData2.y);
+            box.rawTile.setSize(frameData2.wid, frameData2.hei);
+            realX2 = frameData2.realX;
+            realY2 = frameData2.realY;
+            realWid2 = frameData2.realWid;
+            realHei2 = frameData2.realHei;
+            var20 = new h2d.col.IPoint();
+            pivot2 = box.pivot;
+            if (!pivot2.isUndefined && !pivot2.usingFactor) {
+                var20.x = -Std.int(box.pivot.coordX + realX2);
+                var20.y = -Std.int(box.pivot.coordY + realY2);
             } else {
-                var77 = box.rawTile.width;
-                var81 = box.rawTile.height;
-                var20 = new h2d.col.IPoint();
-                var85 = box.pivot;
-                if (!var85.isUndefined && !var85.usingFactor) {
-                    var20.x = -Std.int(box.pivot.coordX);
-                    var20.y = -Std.int(box.pivot.coordY);
-                } else {
-                    var99 = box.pivot;
-                    if (!var99.isUndefined && var99.usingFactor) {
-                        var20.x = -Std.int(var77 * box.pivot.centerFactorX);
-                        var20.y = -Std.int(var81 * box.pivot.centerFactorY);
-                    }
+                pivot3 = box.pivot;
+                if (!pivot3.isUndefined && pivot3.usingFactor) {
+                    var20.x = -Std.int(realWid2 * box.pivot.centerFactorX + realX2);
+                    var20.y = -Std.int(realHei2 * box.pivot.centerFactorY + realY2);
                 }
             }
         } else {
@@ -1432,75 +1249,24 @@ class LogManager extends Process {
         box.posChanged = true;
         box.scaleX = var125;
         var var137: Int = fb.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
-        if (!box.destroyed) {
-            if (box.lib != null) {
-                if (box.groupName != null) {
-                    if (box.frameData != null) {
-                        frameData3 = box.frameData;
-                        box.rawTile.setPosition(frameData3.x, frameData3.y);
-                        box.rawTile.setSize(frameData3.wid, frameData3.hei);
-                        realX3 = frameData3.realX;
-                        realY3 = frameData3.realY;
-                        realWid3 = frameData3.realWid;
-                        realHei3 = frameData3.realHei;
-                        var164 = new h2d.col.IPoint();
-                        pivot4 = box.pivot;
-                        if (!pivot4.isUndefined && !pivot4.usingFactor) {
-                            var164.x = -Std.int(box.pivot.coordX + realX3);
-                            var164.y = -Std.int(box.pivot.coordY + realY3);
-                        } else {
-                            pivot5 = box.pivot;
-                            if (!pivot5.isUndefined && pivot5.usingFactor) {
-                                var164.x = -Std.int(realWid3 * box.pivot.centerFactorX + realX3);
-                                var164.y = -Std.int(realHei3 * box.pivot.centerFactorY + realY3);
-                            }
-                        }
-                    } else {
-                        var204 = box.rawTile.width;
-                        var208 = box.rawTile.height;
-                        var164 = new h2d.col.IPoint();
-                        var212 = box.pivot;
-                        if (!var212.isUndefined && !var212.usingFactor) {
-                            var164.x = -Std.int(box.pivot.coordX);
-                            var164.y = -Std.int(box.pivot.coordY);
-                        } else {
-                            var226 = box.pivot;
-                            if (!var226.isUndefined && var226.usingFactor) {
-                                var164.x = -Std.int(var204 * box.pivot.centerFactorX);
-                                var164.y = -Std.int(var208 * box.pivot.centerFactorY);
-                            }
-                        }
-                    }
-                } else {
-                    var204 = box.rawTile.width;
-                    var208 = box.rawTile.height;
-                    var164 = new h2d.col.IPoint();
-                    var212 = box.pivot;
-                    if (!var212.isUndefined && !var212.usingFactor) {
-                        var164.x = -Std.int(box.pivot.coordX);
-                        var164.y = -Std.int(box.pivot.coordY);
-                    } else {
-                        var226 = box.pivot;
-                        if (!var226.isUndefined && var226.usingFactor) {
-                            var164.x = -Std.int(var204 * box.pivot.centerFactorX);
-                            var164.y = -Std.int(var208 * box.pivot.centerFactorY);
-                        }
-                    }
-                }
+        if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
+            frameData3 = box.frameData;
+            box.rawTile.setPosition(frameData3.x, frameData3.y);
+            box.rawTile.setSize(frameData3.wid, frameData3.hei);
+            realX3 = frameData3.realX;
+            realY3 = frameData3.realY;
+            realWid3 = frameData3.realWid;
+            realHei3 = frameData3.realHei;
+            var164 = new h2d.col.IPoint();
+            pivot4 = box.pivot;
+            if (!pivot4.isUndefined && !pivot4.usingFactor) {
+                var164.x = -Std.int(box.pivot.coordX + realX3);
+                var164.y = -Std.int(box.pivot.coordY + realY3);
             } else {
-                var204 = box.rawTile.width;
-                var208 = box.rawTile.height;
-                var164 = new h2d.col.IPoint();
-                var212 = box.pivot;
-                if (!var212.isUndefined && !var212.usingFactor) {
-                    var164.x = -Std.int(box.pivot.coordX);
-                    var164.y = -Std.int(box.pivot.coordY);
-                } else {
-                    var226 = box.pivot;
-                    if (!var226.isUndefined && var226.usingFactor) {
-                        var164.x = -Std.int(var204 * box.pivot.centerFactorX);
-                        var164.y = -Std.int(var208 * box.pivot.centerFactorY);
-                    }
+                pivot5 = box.pivot;
+                if (!pivot5.isUndefined && pivot5.usingFactor) {
+                    var164.x = -Std.int(realWid3 * box.pivot.centerFactorX + realX3);
+                    var164.y = -Std.int(realHei3 * box.pivot.centerFactorY + realY3);
                 }
             }
         } else {
@@ -1559,11 +1325,12 @@ class LogManager extends Process {
         var var106: (Void -> Float);
         var var108: ((Float) -> Void);
         var var1: h2d.Flow = fb;
+        var rtFlow = fb;
         var var40: Float = 1.0 + desc.length * 0.09;
-        var outerWidth: Int = var1.get_outerWidth();
+        var rtX: Float = -var1.get_outerWidth();
         var1.posChanged = true;
-        var1.x = -outerWidth;
-        var content2: Array<Dynamic> = this.content;
+        var1.x = rtX;
+        var content2: Array<{var e: h2d.Flow; var t: Float;}> = cast this.content;
         var secToFrames2: Float = this.secToFrames(var40);
         content2.unshift({ e: var1, t: secToFrames2 });
         var var46: Float = 0.0;
@@ -1578,19 +1345,7 @@ class LogManager extends Process {
                 var59 = var46 - (var50.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 var46 = var59;
                 tw2 = this.tw;
-                var26 = () -> var50.e.y;
-                if (var26 == null) {
-                    var61 = null;
-                } else {
-                    var61 = (__anon_6276).bind(var26);
-                }
-                var27 = (__anon_37073).bind(var50, _);
-                if (var27 == null) {
-                    var28 = null;
-                } else {
-                    var28 = (__anon_6278).bind(var27, _);
-                }
-                tw2.create_(var61, var28, null, Std.int(var59), TType.TEaseIn, 300.0);
+                tw2.create_(function(): Dynamic { return var50.e.y; }, function(rtV: Dynamic): Void { var rtTile = var50.e; rtTile.posChanged = true; rtTile.y = cast(rtV, Float); }, null, Std.int(var59), TType.TEaseIn, 300.0);
             }
             tw3 = this.tw;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -1599,56 +1354,21 @@ class LogManager extends Process {
                 var70 = hxd.Window.getInstance().get_width();
             }
             var74 = var70 - var50.e.get_outerWidth();
-            var75 = () -> var50.e.x;
-            if (var75 == null) {
-                var76 = null;
-            } else {
-                var76 = (__anon_6276).bind(var75);
-            }
-            var77 = (__anon_37075).bind(var50, _);
-            if (var77 == null) {
-                var78 = null;
-            } else {
-                var78 = (__anon_6278).bind(var77, _);
-            }
-            tw3.create_(var76, var78, null, Std.int(var74) >> 1, TType.TEaseOut, 400.0);
+            tw3.create_(function(): Dynamic { return var50.e.x; }, function(rtV: Dynamic): Void { var rtTile = var50.e; rtTile.posChanged = true; rtTile.x = cast(rtV, Float); }, null, Std.int(var74) >> 1, TType.TEaseOut, 400.0);
             tw4 = this.tw;
-            var91 = () -> var50.e.alpha;
-            if (var91 == null) {
-                var92 = null;
-            } else {
-                var92 = (__anon_6276).bind(var91);
-            }
-            var93 = (var1) -> var50.e.alpha = cast(var1, Float);
-            if (var93 == null) {
-                var94 = null;
-            } else {
-                var94 = (__anon_6278).bind(var93, _);
-            }
-            tw4.create_(var92, var94, null, (var47 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
+            tw4.create_(function(): Dynamic { return var50.e.alpha; }, function(rtV: Dynamic): Void { var50.e.alpha = cast(rtV, Float); }, null, (var47 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             var47++;
         }
         var tw5: Tweenie = this.tw;
-        var var105: (Void -> Dynamic) = () -> var1.alpha;
-        if (var105 == null) {
-            var106 = null;
-        } else {
-            var106 = (__anon_6276).bind(var105);
-        }
-        var var107: ((Dynamic) -> Void) = (__anon_37079).bind(var1, _);
-        if (var107 == null) {
-            var108 = null;
-        } else {
-            var108 = (__anon_6278).bind(var107, _);
-        }
-        tw5.create_(var106, var108, cast 0, 1.0, TType.TEaseOut, 200.0);
-        var1.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+        tw5.create_(function(): Dynamic { return var1.alpha; }, function(rtV: Dynamic): Void { var1.alpha = cast(rtV, Float); }, cast 0, 1.0, TType.TEaseOut, 200.0);
+        var rtHide = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
+        var1.set_visible(!rtHide);
         return;
     });
     }
 
     public function head(headKind: String): Void {
-        var var41: String = "";
+        var var41: String;
         var e2: h2d.Flow;
         var var62: Float;
         var var158: Float;
@@ -1677,6 +1397,7 @@ class LogManager extends Process {
         var var9: Null<Int> = 0;
         var var11: Null<Float> = 0.5;
         var var12: Null<Float> = 0.5;
+        var zzSmooth6: Null<Bool> = null;
         if (var12 == null) {
             var12 = 0.0;
         }
@@ -1695,7 +1416,6 @@ class LogManager extends Process {
         boxPivot.centerFactorY = cast(var12, Float);
         boxPivot.usingFactor = true;
         boxPivot.isUndefined = false;
-        var zzSmooth6: Null<Bool> = null;
         if (zzSmooth6 != null) {
             box.smooth = zzSmooth6;
         }
@@ -1828,75 +1548,24 @@ class LogManager extends Process {
         var var213: SpritePivot;
         var var227: SpritePivot;
         var var8: Int = fb.get_outerWidth() + Std.int(this.get_pixelScale() * 40.0);
-        if (!box.destroyed) {
-            if (box.lib != null) {
-                if (box.groupName != null) {
-                    if (box.frameData != null) {
-                        frameData2 = box.frameData;
-                        box.rawTile.setPosition(frameData2.x, frameData2.y);
-                        box.rawTile.setSize(frameData2.wid, frameData2.hei);
-                        realX2 = frameData2.realX;
-                        realY2 = frameData2.realY;
-                        realWid2 = frameData2.realWid;
-                        realHei2 = frameData2.realHei;
-                        var20 = new h2d.col.IPoint();
-                        pivot2 = box.pivot;
-                        if (!pivot2.isUndefined && !pivot2.usingFactor) {
-                            var20.x = -Std.int(box.pivot.coordX + realX2);
-                            var20.y = -Std.int(box.pivot.coordY + realY2);
-                        } else {
-                            pivot3 = box.pivot;
-                            if (!pivot3.isUndefined && pivot3.usingFactor) {
-                                var20.x = -Std.int(realWid2 * box.pivot.centerFactorX + realX2);
-                                var20.y = -Std.int(realHei2 * box.pivot.centerFactorY + realY2);
-                            }
-                        }
-                    } else {
-                        var78 = box.rawTile.width;
-                        var82 = box.rawTile.height;
-                        var20 = new h2d.col.IPoint();
-                        var86 = box.pivot;
-                        if (!var86.isUndefined && !var86.usingFactor) {
-                            var20.x = -Std.int(box.pivot.coordX);
-                            var20.y = -Std.int(box.pivot.coordY);
-                        } else {
-                            var100 = box.pivot;
-                            if (!var100.isUndefined && var100.usingFactor) {
-                                var20.x = -Std.int(var78 * box.pivot.centerFactorX);
-                                var20.y = -Std.int(var82 * box.pivot.centerFactorY);
-                            }
-                        }
-                    }
-                } else {
-                    var78 = box.rawTile.width;
-                    var82 = box.rawTile.height;
-                    var20 = new h2d.col.IPoint();
-                    var86 = box.pivot;
-                    if (!var86.isUndefined && !var86.usingFactor) {
-                        var20.x = -Std.int(box.pivot.coordX);
-                        var20.y = -Std.int(box.pivot.coordY);
-                    } else {
-                        var100 = box.pivot;
-                        if (!var100.isUndefined && var100.usingFactor) {
-                            var20.x = -Std.int(var78 * box.pivot.centerFactorX);
-                            var20.y = -Std.int(var82 * box.pivot.centerFactorY);
-                        }
-                    }
-                }
+        if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
+            frameData2 = box.frameData;
+            box.rawTile.setPosition(frameData2.x, frameData2.y);
+            box.rawTile.setSize(frameData2.wid, frameData2.hei);
+            realX2 = frameData2.realX;
+            realY2 = frameData2.realY;
+            realWid2 = frameData2.realWid;
+            realHei2 = frameData2.realHei;
+            var20 = new h2d.col.IPoint();
+            pivot2 = box.pivot;
+            if (!pivot2.isUndefined && !pivot2.usingFactor) {
+                var20.x = -Std.int(box.pivot.coordX + realX2);
+                var20.y = -Std.int(box.pivot.coordY + realY2);
             } else {
-                var78 = box.rawTile.width;
-                var82 = box.rawTile.height;
-                var20 = new h2d.col.IPoint();
-                var86 = box.pivot;
-                if (!var86.isUndefined && !var86.usingFactor) {
-                    var20.x = -Std.int(box.pivot.coordX);
-                    var20.y = -Std.int(box.pivot.coordY);
-                } else {
-                    var100 = box.pivot;
-                    if (!var100.isUndefined && var100.usingFactor) {
-                        var20.x = -Std.int(var78 * box.pivot.centerFactorX);
-                        var20.y = -Std.int(var82 * box.pivot.centerFactorY);
-                    }
+                pivot3 = box.pivot;
+                if (!pivot3.isUndefined && pivot3.usingFactor) {
+                    var20.x = -Std.int(realWid2 * box.pivot.centerFactorX + realX2);
+                    var20.y = -Std.int(realHei2 * box.pivot.centerFactorY + realY2);
                 }
             }
         } else {
@@ -1922,75 +1591,24 @@ class LogManager extends Process {
         box.posChanged = true;
         box.scaleX = var126;
         var var138: Int = fb.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
-        if (!box.destroyed) {
-            if (box.lib != null) {
-                if (box.groupName != null) {
-                    if (box.frameData != null) {
-                        frameData3 = box.frameData;
-                        box.rawTile.setPosition(frameData3.x, frameData3.y);
-                        box.rawTile.setSize(frameData3.wid, frameData3.hei);
-                        realX3 = frameData3.realX;
-                        realY3 = frameData3.realY;
-                        realWid3 = frameData3.realWid;
-                        realHei3 = frameData3.realHei;
-                        var165 = new h2d.col.IPoint();
-                        pivot4 = box.pivot;
-                        if (!pivot4.isUndefined && !pivot4.usingFactor) {
-                            var165.x = -Std.int(box.pivot.coordX + realX3);
-                            var165.y = -Std.int(box.pivot.coordY + realY3);
-                        } else {
-                            pivot5 = box.pivot;
-                            if (!pivot5.isUndefined && pivot5.usingFactor) {
-                                var165.x = -Std.int(realWid3 * box.pivot.centerFactorX + realX3);
-                                var165.y = -Std.int(realHei3 * box.pivot.centerFactorY + realY3);
-                            }
-                        }
-                    } else {
-                        var205 = box.rawTile.width;
-                        var209 = box.rawTile.height;
-                        var165 = new h2d.col.IPoint();
-                        var213 = box.pivot;
-                        if (!var213.isUndefined && !var213.usingFactor) {
-                            var165.x = -Std.int(box.pivot.coordX);
-                            var165.y = -Std.int(box.pivot.coordY);
-                        } else {
-                            var227 = box.pivot;
-                            if (!var227.isUndefined && var227.usingFactor) {
-                                var165.x = -Std.int(var205 * box.pivot.centerFactorX);
-                                var165.y = -Std.int(var209 * box.pivot.centerFactorY);
-                            }
-                        }
-                    }
-                } else {
-                    var205 = box.rawTile.width;
-                    var209 = box.rawTile.height;
-                    var165 = new h2d.col.IPoint();
-                    var213 = box.pivot;
-                    if (!var213.isUndefined && !var213.usingFactor) {
-                        var165.x = -Std.int(box.pivot.coordX);
-                        var165.y = -Std.int(box.pivot.coordY);
-                    } else {
-                        var227 = box.pivot;
-                        if (!var227.isUndefined && var227.usingFactor) {
-                            var165.x = -Std.int(var205 * box.pivot.centerFactorX);
-                            var165.y = -Std.int(var209 * box.pivot.centerFactorY);
-                        }
-                    }
-                }
+        if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
+            frameData3 = box.frameData;
+            box.rawTile.setPosition(frameData3.x, frameData3.y);
+            box.rawTile.setSize(frameData3.wid, frameData3.hei);
+            realX3 = frameData3.realX;
+            realY3 = frameData3.realY;
+            realWid3 = frameData3.realWid;
+            realHei3 = frameData3.realHei;
+            var165 = new h2d.col.IPoint();
+            pivot4 = box.pivot;
+            if (!pivot4.isUndefined && !pivot4.usingFactor) {
+                var165.x = -Std.int(box.pivot.coordX + realX3);
+                var165.y = -Std.int(box.pivot.coordY + realY3);
             } else {
-                var205 = box.rawTile.width;
-                var209 = box.rawTile.height;
-                var165 = new h2d.col.IPoint();
-                var213 = box.pivot;
-                if (!var213.isUndefined && !var213.usingFactor) {
-                    var165.x = -Std.int(box.pivot.coordX);
-                    var165.y = -Std.int(box.pivot.coordY);
-                } else {
-                    var227 = box.pivot;
-                    if (!var227.isUndefined && var227.usingFactor) {
-                        var165.x = -Std.int(var205 * box.pivot.centerFactorX);
-                        var165.y = -Std.int(var209 * box.pivot.centerFactorY);
-                    }
+                pivot5 = box.pivot;
+                if (!pivot5.isUndefined && pivot5.usingFactor) {
+                    var165.x = -Std.int(realWid3 * box.pivot.centerFactorX + realX3);
+                    var165.y = -Std.int(realHei3 * box.pivot.centerFactorY + realY3);
                 }
             }
         } else {
@@ -2024,9 +1642,10 @@ class LogManager extends Process {
         box.y = var265 + var271;
         return;
     };
-        var outerWidth: Int = fb.get_outerWidth();
+        var rtFlow = fb;
+        var rtX: Float = -fb.get_outerWidth();
         fb.posChanged = true;
-        fb.x = -outerWidth;
+        fb.x = rtX;
         var content2: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.content;
         var secToFrames2: Float = super.secToFrames(5.0);
         content2.unshift({ e: fb, t: secToFrames2 });
@@ -2042,15 +1661,7 @@ class LogManager extends Process {
                 var158 = var54 - (var149.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 var54 = var158;
                 tw2 = this.tw;
-                var69 = () -> var149.e.y;
-                if (var69 == null) {
-                    var159 = null;
-                } else {
-                    var159 = () -> cast(var69(), Float);
-                }
-                var70 = (__anon_37085).bind(var149, _);
-                var71 = var70;
-                tw2.create_(var159, var71, null, Std.int(var158), TType.TEaseIn, 300.0);
+                tw2.create_(function(): Dynamic { return var149.e.y; }, function(rtV: Dynamic): Void { var rtTile = var149.e; rtTile.posChanged = true; rtTile.y = cast(rtV, Float); }, null, Std.int(var158), TType.TEaseIn, 300.0);
             }
             tw3 = this.tw;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -2059,34 +1670,17 @@ class LogManager extends Process {
                 var168 = hxd.Window.getInstance().get_width();
             }
             var172 = var168 - var149.e.get_outerWidth();
-            var173 = () -> var149.e.x;
-            if (var173 == null) {
-                var174 = null;
-            } else {
-                var174 = () -> cast(var173(), Float);
-            }
-            var175 = (__anon_37087).bind(var149, _);
-            var176 = var175;
-            tw3.create_(var174, var176, null, Std.int(var172) >> 1, TType.TEaseOut, 400.0);
+            tw3.create_(function(): Dynamic { return var149.e.x; }, function(rtV: Dynamic): Void { var rtTile = var149.e; rtTile.posChanged = true; rtTile.x = cast(rtV, Float); }, null, Std.int(var172) >> 1, TType.TEaseOut, 400.0);
             tw4 = this.tw;
-            var188 = () -> var149.e.alpha;
-            if (var188 == null) {
-                var189 = null;
-            } else {
-                var189 = () -> cast(var188(), Float);
-            }
-            var190 = (var1) -> var149.e.alpha = cast(var1, Float);
-            var191 = var190;
-            tw4.create_(var189, var191, null, (var147 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
+            tw4.create_(function(): Dynamic { return var149.e.alpha; }, function(rtV: Dynamic): Void { var149.e.alpha = cast(rtV, Float); }, null, (var147 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             var147++;
         }
         var tw5: Tweenie = this.tw;
-        
-        
-        var var203: ((Dynamic) -> Void) = (var1) -> fb.alpha = cast(var1, Float);
-        var204 = var203;
-        tw5.create_(function(): Dynamic { return fb.alpha; }, var204, cast 0, 1.0, TType.TEaseOut, 200.0);
-        fb.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
+
+
+        tw5.create_(function(): Dynamic { return fb.alpha; }, function(rtV: Dynamic): Void { fb.alpha = cast(rtV, Float); }, cast 0, 1.0, TType.TEaseOut, 200.0);
+        var rtHide = ui.Console.ME.flags.exists(ui.Console.HIDE_UI);
+        rtFlow.set_visible(!rtHide);
     }
 
     public function blueprint(k: String, baseRarity: String, isRevealed: Bool, isScoring: Bool): Void {

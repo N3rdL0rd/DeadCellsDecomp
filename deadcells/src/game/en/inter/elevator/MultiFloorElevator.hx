@@ -402,11 +402,11 @@ class MultiFloorElevator extends en.inter.Elevator {
         super.onActivate(by, lp);
         var previousFloor: Int = this.currentFloor;
         var downButtonArea2: tool.Area = this.downButtonArea;
-        var var10: Bool;
         var var49: Bool;
-        if (by.life > 0 && !by.destroyed) {
-            var10 = by.useRectHitbox;
-            if (var10) {
+        if (by.life <= 0 || by.destroyed) {
+            var49 = false;
+        } else {
+            if (by.useRectHitbox) {
                 if (downButtonArea2.isCircle) {
                     var var14: Float;
                     if (downButtonArea2.relativeTo == null) {
@@ -533,8 +533,7 @@ class MultiFloorElevator extends en.inter.Elevator {
                     }
                 }
             } else {
-                var10 = downButtonArea2.isCircle;
-                if (var10) {
+                if (downButtonArea2.isCircle) {
                     var var13: Float;
                     if (downButtonArea2.relativeTo == null) {
                         var13 = downButtonArea2.x;
@@ -561,8 +560,7 @@ class MultiFloorElevator extends en.inter.Elevator {
                     var449 = (by.cx + by.xr) * 24.0;
                     var var459: Float;
                     var459 = (by.cy + by.yr) * 24.0 - by.hei * 0.5;
-                    var10 = (var13 - var449) * (var13 - var449) + (var407 - var459) * (var407 - var459) <= (downButtonArea2.widPx / 24.0 * 24.0 * 0.5 + by.radius) * (downButtonArea2.widPx / 24.0 * 24.0 * 0.5 + by.radius);
-                    var49 = var10;
+                    var49 = (var13 - var449) * (var13 - var449) + (var407 - var459) * (var407 - var459) <= (downButtonArea2.widPx / 24.0 * 24.0 * 0.5 + by.radius) * (downButtonArea2.widPx / 24.0 * 24.0 * 0.5 + by.radius);
                 } else {
                     var var486: Float;
                     if (downButtonArea2.relativeTo == null) {
@@ -627,31 +625,33 @@ class MultiFloorElevator extends en.inter.Elevator {
                     }
                 }
             }
-        } else {
-            var49 = false;
         }
         if (var49) {
-            if (this.currentFloor <= 0) {
+            if (this.currentFloor > 0) {
+                this.currentFloor--;
+                var var27: Null<Float> = 0.8;
+                if (var27 == null) {
+                    var27 = 1.0;
+                }
+                var activeButtonGlowColor: h3d.Vector = this.activeButtonGlow.color;
+                var var668: Null<Float> = var27;
+                if (var27 == null) {
+                    var668 = 1.0;
+                }
+                var var677: Int = Std.int(cast(var668, Float) * 255.0) << 24 | 15232317;
+                activeButtonGlowColor.x = (var677 >> 16 & 255) / 255.0;
+                activeButtonGlowColor.y = (var677 >> 8 & 255) / 255.0;
+                activeButtonGlowColor.z = (var677 & 255) / 255.0;
+                activeButtonGlowColor.w = (var677 >>> 24) / 255.0;
+            } else {
                 return;
             }
-            this.currentFloor--;
-            var var27: Null<Float> = 0.8;
-            if (var27 == null) {
-                var27 = 1.0;
-            }
-            var activeButtonGlowColor: h3d.Vector = this.activeButtonGlow.color;
-            var var668: Null<Float> = var27;
-            if (var27 == null) {
-                var668 = 1.0;
-            }
-            var var677: Int = Std.int(cast(var668, Float) * 255.0) << 24 | 15232317;
-            activeButtonGlowColor.x = (var677 >> 16 & 255) / 255.0;
-            activeButtonGlowColor.y = (var677 >> 8 & 255) / 255.0;
-            activeButtonGlowColor.z = (var677 & 255) / 255.0;
-            activeButtonGlowColor.w = (var677 >>> 24) / 255.0;
         } else {
+            var var10: Bool;
             var upButtonArea2: tool.Area = this.upButtonArea;
-            if (by.life > 0 && !by.destroyed) {
+            if (by.life <= 0 || by.destroyed) {
+                var10 = false;
+            } else {
                 if (by.useRectHitbox) {
                     if (upButtonArea2.isCircle) {
                         var var707: Float;
@@ -871,32 +871,30 @@ class MultiFloorElevator extends en.inter.Elevator {
                         }
                     }
                 }
-            } else {
-                var10 = false;
             }
-            if (!var10) {
-                return;
-            }
-            var var1340: Null<Float>;
-            if (this.currentFloor + 1 < this.elevatorDoors.length) {
-                var1340 = 0.7;
-                if (var1340 == null) {
-                    var1340 = 1.0;
+            if (var10) {
+                if (this.currentFloor + 1 < this.elevatorDoors.length) {
+                    var var1340: Null<Float> = 0.7;
+                    if (var1340 == null) {
+                        var1340 = 1.0;
+                    }
+                    var activeButtonGlowColor2: h3d.Vector = this.activeButtonGlow.color;
+                    var var1345: Null<Float> = var1340;
+                    if (var1340 == null) {
+                        var1345 = 1.0;
+                    }
+                    var var1355: Int = Std.int(cast(var1345, Float) * 255.0) << 24 | 3652155;
+                    activeButtonGlowColor2.x = (var1355 >> 16 & 255) / 255.0;
+                    activeButtonGlowColor2.y = (var1355 >> 8 & 255) / 255.0;
+                    activeButtonGlowColor2.z = (var1355 & 255) / 255.0;
+                    activeButtonGlowColor2.w = (var1355 >>> 24) / 255.0;
+                    this.currentFloor++;
+                } else {
+                    return;
                 }
             } else {
                 return;
             }
-            var activeButtonGlowColor2: h3d.Vector = this.activeButtonGlow.color;
-            var var1345: Null<Float> = var1340;
-            if (var1340 == null) {
-                var1345 = 1.0;
-            }
-            var var1355: Int = Std.int(cast(var1345, Float) * 255.0) << 24 | 3652155;
-            activeButtonGlowColor2.x = (var1355 >> 16 & 255) / 255.0;
-            activeButtonGlowColor2.y = (var1355 >> 8 & 255) / 255.0;
-            activeButtonGlowColor2.z = (var1355 & 255) / 255.0;
-            activeButtonGlowColor2.w = (var1355 >>> 24) / 255.0;
-            this.currentFloor++;
         }
         this.activeButtonGlow.set_visible(true);
         this._level.game.hero._level.viewport.shakeS(0.4, 0.4, 0.25);
@@ -910,7 +908,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         }
         this._level.fx.customMask(15979416, cast(var1388, Float), 0.04, cast(var1390, Float), cast(var1390, Float) * 1.5, null);
         this.ty = (this.elevatorDoors[this.currentFloor].cy + 1) * 24;
-        this.moveDir = ((this.cy + this.yr) * 24.0 < this.ty ? 1 : -1);
+        this.moveDir = (this.ty > (this.cy + this.yr) * 24.0 ? 1 : -1);
         if ((this.cy + this.yr) * 24.0 != this.ty) {
             this._level.lAudio.playEventAt(this.sfxElevatorStart, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             var playEventOn2: Event = this._level.lAudio.playEventOn(this.sfxElevatorLoop, this, null, null, null);
@@ -1096,37 +1094,17 @@ class MultiFloorElevator extends en.inter.Elevator {
             var a: Float = Math.log(11.0) / (maxDist - minDist);
             var b: Float = Math.log(1.1) - maxDist * a;
             var expRatio: Float = Math.exp(-a * dist + b) - 0.1;
-            var doorOpenReducer: Int = ((this.cy + this.yr) * 24.0 == this.ty && !this.isInElevator(this._level.game.hero) && this.elevatorDoors.length > 0 ? (this.elevatorDoors[this.currentFloor]._closed ? 3 : 1) : 1);
+            var doorOpenReducer: Int = ((this.cy + this.yr) * 24.0 == this.ty && !this.isInElevator(this._level.game.hero) && this.elevatorDoors.length > 0 && this.elevatorDoors[this.currentFloor]._closed ? 3 : 1);
             var options3: Options = Main.ME.options;
             var var135: Float = (options3.mute ? 0.0 : options3.musicVolume);
             var var137: Audio = Audio.ME;
-            var var138: Float;
-            if (expRatio < 0.0) {
-                var138 = 0.0;
-            } else {
-                if (var135 < expRatio) {
-                    var138 = var135;
-                } else {
-                    var138 = expRatio;
-                }
-            }
-            var137.fadeMainMusicToVolume(var138, null, null);
+            var137.fadeMainMusicToVolume((expRatio < 0.0 ? 0.0 : (var135 < expRatio ? var135 : expRatio)), null, null);
             var var141: Audio = Audio.ME;
             var var156: Float = (1.0 - dist / ((this.cy + this.yr) * 24.0 != this.ty && !this.isInElevator(this._level.game.hero) ? 25 : 17)) / doorOpenReducer;
             var options2: Options = Main.ME.options;
             var var159: Float = (options2.mute ? 0.0 : options2.musicVolume);
             var var161: Float = var159 / doorOpenReducer;
-            var var163: Float;
-            if (var156 < 0.0) {
-                var163 = 0.0;
-            } else {
-                if (var161 < var156) {
-                    var163 = var161;
-                } else {
-                    var163 = var156;
-                }
-            }
-            var141.fadeOverrideMusicToVolume(var163, null, null);
+            var141.fadeOverrideMusicToVolume((var156 < 0.0 ? 0.0 : (var161 < var156 ? var161 : var156)), null, null);
         } else {
             if (this.musicSet) {
                 this.musicSet = false;
@@ -1135,19 +1113,22 @@ class MultiFloorElevator extends en.inter.Elevator {
             }
         }
         if (this.lastMusicPos > 0.0 && this.musicSet == false) {
-            this.lastMusicPos += this._level.game.data.gameTimeS - this.oldTime;
+            var rtElapsed = this._level.game.data.gameTimeS - this.oldTime;
+            this.lastMusicPos += rtElapsed;
         }
         this.oldTime = this._level.game.data.gameTimeS;
-        var var14: Bool = this.focused;
-        if (var14) {
+        if (this.focused) {
             if ((this.cy + this.yr) * 24.0 != this.ty) {
                 this.focusDown = false;
                 this.focusUp = false;
             } else {
                 hero = this._level.game.hero;
+                var var14: Bool;
                 var downButtonArea2: tool.Area;
                 downButtonArea2 = this.downButtonArea;
-                if (hero.life > 0 && !hero.destroyed) {
+                if (hero.life <= 0 || hero.destroyed) {
+                    var14 = false;
+                } else {
                     if (hero.useRectHitbox) {
                         if (downButtonArea2.isCircle) {
                             var var198: Float;
@@ -1367,8 +1348,6 @@ class MultiFloorElevator extends en.inter.Elevator {
                             }
                         }
                     }
-                } else {
-                    var14 = false;
                 }
                 var e: LightTip;
                 if (var14) {
@@ -1383,7 +1362,9 @@ class MultiFloorElevator extends en.inter.Elevator {
                     var upButtonArea2: tool.Area;
                     upButtonArea2 = this.upButtonArea;
                     var var832: Bool;
-                    if (hero.life > 0 && !hero.destroyed) {
+                    if (hero.life <= 0 || hero.destroyed) {
+                        var832 = false;
+                    } else {
                         if (hero.useRectHitbox) {
                             if (upButtonArea2.isCircle) {
                                 var var834: Float;
@@ -1603,8 +1584,6 @@ class MultiFloorElevator extends en.inter.Elevator {
                                 }
                             }
                         }
-                    } else {
-                        var832 = false;
                     }
                     if (var832) {
                         if (!this.focusUp && this.currentFloor + 1 < this.elevatorDoors.length) {

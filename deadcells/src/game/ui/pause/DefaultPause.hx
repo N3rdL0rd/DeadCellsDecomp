@@ -85,338 +85,6 @@ class DefaultPause extends Pause {
     public var shouldClose: Bool;
 
     public function new() {
-        var var124: String;
-        var var123: String;
-        var isAffectedByTier2: Bool;
-        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind2: tool.InventItemKind;
-        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind3: tool.InventItemKind;
-        var langT: GetText;
-        var itemKind4: tool.InventItemKind;
-        var onlyName: String;
-        var var854: String;
-        var onlyName2: String;
-        var var862: String;
-        var onlyName3: String;
-        var var871: String;
-        var onlyName4: String;
-        var var880: String;
-        var onlyName5: String;
-        var var890: String;
-        var onlyName6: String;
-        var var899: String;
-        var onlyName7: String;
-        var var908: String;
-        var onlyName8: String;
-        var var917: String;
-        var onlyName9: String;
-        var var926: String;
-        var onlyName10: String;
-        var var935: String;
-        var onlyName11: String;
-        var var944: String;
-        var onlyName12: String;
-        var var953: String;
-        var var844: String;
-        var langT2: GetText;
-        var itemKind5: tool.InventItemKind;
-        var onlyName13: String;
-        var var972: String;
-        var var127: String;
-        var onlyName14: String;
-        var var980: String;
-        var onlyName15: String;
-        var var989: String;
-        var onlyName16: String;
-        var var998: String;
-        var onlyName17: String;
-        var var1008: String;
-        var onlyName18: String;
-        var var1017: String;
-        var onlyName19: String;
-        var var1026: String;
-        var onlyName20: String;
-        var var1035: String;
-        var onlyName21: String;
-        var var1044: String;
-        var onlyName22: String;
-        var var1053: String;
-        var onlyName23: String;
-        var var1062: String;
-        var onlyName24: String;
-        var var1071: String;
-        var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind6: tool.InventItemKind;
-        var var155: Bool;
-        var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind7: tool.InventItemKind;
-        var tier12: String;
-        var langT3: GetText;
-        var itemKind8: tool.InventItemKind;
-        var onlyName25: String;
-        var var1136: String;
-        var var128: String;
-        var onlyName26: String;
-        var var1144: String;
-        var onlyName27: String;
-        var var1153: String;
-        var onlyName28: String;
-        var var1162: String;
-        var onlyName29: String;
-        var var1172: String;
-        var onlyName30: String;
-        var var1181: String;
-        var onlyName31: String;
-        var var1190: String;
-        var onlyName32: String;
-        var var1199: String;
-        var onlyName33: String;
-        var var1208: String;
-        var onlyName34: String;
-        var var1217: String;
-        var onlyName35: String;
-        var var1226: String;
-        var onlyName36: String;
-        var var1235: String;
-        var langT4: GetText;
-        var itemKind9: tool.InventItemKind;
-        var onlyName37: String;
-        var var1254: String;
-        var onlyName38: String;
-        var var1263: String;
-        var onlyName39: String;
-        var var1272: String;
-        var onlyName40: String;
-        var var1281: String;
-        var onlyName41: String;
-        var var1291: String;
-        var onlyName42: String;
-        var var1300: String;
-        var onlyName43: String;
-        var var1309: String;
-        var onlyName44: String;
-        var var1318: String;
-        var onlyName45: String;
-        var var1327: String;
-        var onlyName46: String;
-        var var1336: String;
-        var onlyName47: String;
-        var var1345: String;
-        var onlyName48: String;
-        var var1354: String;
-        var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind10: tool.InventItemKind;
-        var var182: Bool;
-        var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
-        var itemKind11: tool.InventItemKind;
-        var langT5: GetText;
-        var itemKind12: tool.InventItemKind;
-        var onlyName49: String;
-        var var1421: String;
-        var onlyName50: String;
-        var var1430: String;
-        var onlyName51: String;
-        var var1439: String;
-        var onlyName52: String;
-        var var1448: String;
-        var onlyName53: String;
-        var var1458: String;
-        var onlyName54: String;
-        var var1467: String;
-        var onlyName55: String;
-        var var1476: String;
-        var onlyName56: String;
-        var var1485: String;
-        var onlyName57: String;
-        var var1494: String;
-        var onlyName58: String;
-        var var1503: String;
-        var onlyName59: String;
-        var var1512: String;
-        var onlyName60: String;
-        var var1521: String;
-        var langT6: GetText;
-        var itemKind13: tool.InventItemKind;
-        var onlyName61: String;
-        var var1540: String;
-        var onlyName62: String;
-        var var1549: String;
-        var onlyName63: String;
-        var var1558: String;
-        var onlyName64: String;
-        var var1567: String;
-        var onlyName65: String;
-        var var1577: String;
-        var onlyName66: String;
-        var var1586: String;
-        var onlyName67: String;
-        var var1595: String;
-        var onlyName68: String;
-        var var1604: String;
-        var onlyName69: String;
-        var var1613: String;
-        var onlyName70: String;
-        var var1622: String;
-        var onlyName71: String;
-        var var1631: String;
-        var onlyName72: String;
-        var var1640: String;
-        var langT7: GetText;
-        var itemKind14: tool.InventItemKind;
-        var onlyName73: String;
-        var var1659: String;
-        var onlyName74: String;
-        var var1668: String;
-        var onlyName75: String;
-        var var1677: String;
-        var onlyName76: String;
-        var var1686: String;
-        var onlyName77: String;
-        var var1696: String;
-        var onlyName78: String;
-        var var1705: String;
-        var onlyName79: String;
-        var var1714: String;
-        var onlyName80: String;
-        var var1723: String;
-        var onlyName81: String;
-        var var1732: String;
-        var onlyName82: String;
-        var var1741: String;
-        var onlyName83: String;
-        var var1750: String;
-        var onlyName84: String;
-        var var1759: String;
-        var itemKind15: tool.InventItemKind;
-        var onlyName85: String;
-        var var1775: String;
-        var onlyName86: String;
-        var var1784: String;
-        var onlyName87: String;
-        var var1793: String;
-        var onlyName88: String;
-        var var1802: String;
-        var onlyName89: String;
-        var var1812: String;
-        var onlyName90: String;
-        var var1821: String;
-        var onlyName91: String;
-        var var1830: String;
-        var onlyName92: String;
-        var var1839: String;
-        var onlyName93: String;
-        var var1848: String;
-        var onlyName94: String;
-        var var1857: String;
-        var onlyName95: String;
-        var var1866: String;
-        var onlyName96: String;
-        var var1875: String;
-        var langT8: GetText;
-        var itemKind16: tool.InventItemKind;
-        var onlyName97: String;
-        var var1889: String;
-        var onlyName98: String;
-        var var1898: String;
-        var onlyName99: String;
-        var var1907: String;
-        var onlyName100: String;
-        var var1916: String;
-        var onlyName101: String;
-        var var1926: String;
-        var onlyName102: String;
-        var var1935: String;
-        var onlyName103: String;
-        var var1944: String;
-        var onlyName104: String;
-        var var1953: String;
-        var onlyName105: String;
-        var var1962: String;
-        var onlyName106: String;
-        var var1971: String;
-        var onlyName107: String;
-        var var1980: String;
-        var onlyName108: String;
-        var var1989: String;
-        var langT9: GetText;
-        var itemKind17: tool.InventItemKind;
-        var onlyName109: String;
-        var var2008: String;
-        var onlyName110: String;
-        var var2017: String;
-        var onlyName111: String;
-        var var2026: String;
-        var onlyName112: String;
-        var var2035: String;
-        var onlyName113: String;
-        var var2045: String;
-        var onlyName114: String;
-        var var2054: String;
-        var onlyName115: String;
-        var var2063: String;
-        var onlyName116: String;
-        var var2072: String;
-        var onlyName117: String;
-        var var2081: String;
-        var onlyName118: String;
-        var var2090: String;
-        var onlyName119: String;
-        var var2099: String;
-        var onlyName120: String;
-        var var2108: String;
-        var langT10: GetText;
-        var itemKind18: tool.InventItemKind;
-        var onlyName121: String;
-        var var2127: String;
-        var onlyName122: String;
-        var var2136: String;
-        var onlyName123: String;
-        var var2145: String;
-        var onlyName124: String;
-        var var2154: String;
-        var onlyName125: String;
-        var var2164: String;
-        var onlyName126: String;
-        var var2173: String;
-        var onlyName127: String;
-        var var2182: String;
-        var onlyName128: String;
-        var var2191: String;
-        var onlyName129: String;
-        var var2200: String;
-        var onlyName130: String;
-        var var2209: String;
-        var onlyName131: String;
-        var var2218: String;
-        var onlyName132: String;
-        var var2227: String;
-        var itemKind19: tool.InventItemKind;
-        var onlyName133: String;
-        var var2243: String;
-        var onlyName134: String;
-        var var2252: String;
-        var onlyName135: String;
-        var var2261: String;
-        var onlyName136: String;
-        var var2270: String;
-        var onlyName137: String;
-        var var2280: String;
-        var onlyName138: String;
-        var var2289: String;
-        var onlyName139: String;
-        var var2298: String;
-        var onlyName140: String;
-        var var2307: String;
-        var onlyName141: String;
-        var var2316: String;
-        var onlyName142: String;
-        var var2325: String;
-        var onlyName143: String;
-        var var2334: String;
-        var onlyName144: String;
-        var var2343: String;
-        
         var var293: ((Float) -> Void);
         this.shouldClose = false;
         this.showHUDonClose = true;
@@ -455,385 +123,294 @@ class DefaultPause extends Pause {
         makeText5.set_textAlign(h2d.Align.Center);
         var interactive: h2d.Interactive = new h2d.Interactive(makeText5.get_textWidth(), makeText5.get_textHeight(), makeText5, null);
         var var54: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
-        var controller2: (Void -> Float);
-        var var16: ((Float) -> Void);
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-        var arg0Tw: Tweenie = this.tw;
-        var var13: (Void -> Dynamic) = () -> this.root.alpha;
-        if (var13 == null) {
-            controller2 = null;
-        } else {
-            controller2 = () -> cast(var13(), Float);
-        }
-        var var15: ((Dynamic) -> Void) = (var1) -> this.root.alpha = cast(var1, Float);
-        var16 = var15;
-        arg0Tw.create_(controller2, var16, cast 1, 0.0, null, 100.0).onEnd = () -> this.destroyed = true;
-        if (this.controller != null) {
-            this.controller.dispose();
-        }
-        this.controller = null;
-        if (Options.ME == null && pr.Game.ME != null && !Main.ME.isLoading) {
-            pr.Game.ME.resume();
-            pr.Game.ME.hud.refresh();
-        }
-    } };
+                var controller2: (Void -> Float);
+                var var16: ((Float) -> Void);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                var arg0Tw: Tweenie = this.tw;
+                arg0Tw.create_(function(): Dynamic { return this.root.alpha; }, function(var1: Dynamic): Void { this.root.alpha = cast(var1, Float); }, cast 1, 0.0, null, 100.0).onEnd = function(): Void { this.destroyed = true; };
+                if (this.controller != null) {
+                    this.controller.dispose();
+                }
+                this.controller = null;
+                if (Options.ME == null && pr.Game.ME != null && !Main.ME.isLoading) {
+                    pr.Game.ME.resume();
+                    pr.Game.ME.hud.refresh();
+                }
+            } };
         this.options.push(var54);
         interactive.onClick = function(var1: hxd.Event) {
-        if (this.locked) {
-            return;
-        }
-        if (!this.locked) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-            this.options[this.curOptionId].cb();
-        }
-    };
+            if (this.locked) {
+                return;
+            }
+            if (!this.locked) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                this.options[this.curOptionId].cb();
+            }
+        };
+        var var127: String;
         interactive.onOver = (op) -> {
-        var selectionColor: h3d.Vector;
-        var var119: Null<Float>;
-        var var127: Int;
-        var var175: h3d.Vector;
-        var var177: Null<Float>;
-        var var187: Int;
-        if (this.locked) {
-            return;
-        }
-        var var6: Int = this.options.indexOf(var54, null);
-        var options2: Array<Dynamic> = this.options;
-        if (var6 == options2.length) {
-            var6 = 0;
-        }
-        if (var6 < 0) {
-            var6 = this.options.length - 1;
-        }
-        if (this.curOptionId != var6) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        this.curOptionId = var6;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        if (Main.ME.options.assistMode.enabled) {
-            var tText: String = this.options[this.curOptionId].t.text;
-            if (tText == Lang.t.get("U29_ASSIST_MODE", null)) {
-                selectionColor = this.selection.color;
-                var119 = 1.0;
-                if (var119 == null) {
-                    var119 = 1.0;
+            if (this.locked) {
+                return;
+            }
+            var var6: Int = this.options.indexOf(var54, null);
+            var options2 = this.options;
+            if (var6 == options2.length) {
+                var6 = 0;
+            }
+            if (var6 < 0) {
+                var6 = this.options.length - 1;
+            }
+            if (this.curOptionId != var6) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            }
+            this.curOptionId = var6;
+            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                var selectionColor: h3d.Vector = this.selection.color;
+                var var371: Null<Float> = 1.0;
+                if (var371 == null) {
+                    var371 = 1.0;
                 }
-                var127 = Std.int(cast(var119, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var127 >> 16 & 255) / 255.0;
-                selectionColor.y = (var127 >> 8 & 255) / 255.0;
-                selectionColor.z = (var127 & 255) / 255.0;
-                selectionColor.w = (var127 >>> 24) / 255.0;
+                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                selectionColor.z = (var379 & 255) / 255.0;
+                selectionColor.w = (var379 >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var175 = this.selection.color;
-                var177 = 1.0;
-                if (var177 == null) {
-                    var177 = 1.0;
+                var var423: h3d.Vector = this.selection.color;
+                var var425: Null<Float> = 1.0;
+                if (var425 == null) {
+                    var425 = 1.0;
                 }
-                var187 = Std.int(cast(var177, Float) * 255.0) << 24 | 16777215;
-                var175.x = (var187 >> 16 & 255) / 255.0;
-                var175.y = (var187 >> 8 & 255) / 255.0;
-                var175.z = (var187 & 255) / 255.0;
-                var175.w = (var187 >>> 24) / 255.0;
+                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                var423.x = (var435 >> 16 & 255) / 255.0;
+                var423.y = (var435 >> 8 & 255) / 255.0;
+                var423.z = (var435 & 255) / 255.0;
+                var423.w = (var435 >>> 24) / 255.0;
             }
-        } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
-            var175 = this.selection.color;
-            var177 = 1.0;
-            if (var177 == null) {
-                var177 = 1.0;
-            }
-            var187 = Std.int(cast(var177, Float) * 255.0) << 24 | 16777215;
-            var175.x = (var187 >> 16 & 255) / 255.0;
-            var175.y = (var187 >> 8 & 255) / 255.0;
-            var175.z = (var187 & 255) / 255.0;
-            var175.w = (var187 >>> 24) / 255.0;
-        }
-        var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
-        selection2.x = var79;
-        var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
-        selection3.y = var102;
-        return;
-    };
+            var selection2: HSprite = this.selection;
+            selection2.posChanged = true;
+            selection2.x = var79;
+            var selection3: HSprite = this.selection;
+            selection3.posChanged = true;
+            selection3.y = var102;
+            return;
+        };
         this.btnBack = makeText5;
         var makeText2: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Infos", null), null, true, this.botMenu);
         makeText2.set_textAlign(h2d.Align.Center);
         var interactive2: h2d.Interactive = new h2d.Interactive(makeText2.get_textWidth(), makeText2.get_textHeight(), makeText2, null);
         var var56: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText2, inter: interactive2, cb: function() {
-        this.root.set_visible(false);
-        new GameInfos(this);
-    } };
+                this.root.set_visible(false);
+                new GameInfos(this);
+            } };
         this.options.push(var56);
         interactive2.onClick = function(var1: hxd.Event) {
-        if (this.locked) {
-            return;
-        }
-        if (!this.locked) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-            this.options[this.curOptionId].cb();
-        }
-    };
+            if (this.locked) {
+                return;
+            }
+            if (!this.locked) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                this.options[this.curOptionId].cb();
+            }
+        };
         interactive2.onOver = (op) -> {
-        var selectionColor: h3d.Vector;
-        var var119: Null<Float>;
-        var var127: Int;
-        var var175: h3d.Vector;
-        var var177: Null<Float>;
-        var var187: Int;
-        if (this.locked) {
-            return;
-        }
-        var var6: Int = this.options.indexOf(var56, null);
-        var options2: Array<Dynamic> = this.options;
-        if (var6 == options2.length) {
-            var6 = 0;
-        }
-        if (var6 < 0) {
-            var6 = this.options.length - 1;
-        }
-        if (this.curOptionId != var6) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        this.curOptionId = var6;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        if (Main.ME.options.assistMode.enabled) {
-            var tText: String = this.options[this.curOptionId].t.text;
-            if (tText == Lang.t.get("U29_ASSIST_MODE", null)) {
-                selectionColor = this.selection.color;
-                var119 = 1.0;
-                if (var119 == null) {
-                    var119 = 1.0;
+            if (this.locked) {
+                return;
+            }
+            var var6: Int = this.options.indexOf(var56, null);
+            var options2 = this.options;
+            if (var6 == options2.length) {
+                var6 = 0;
+            }
+            if (var6 < 0) {
+                var6 = this.options.length - 1;
+            }
+            if (this.curOptionId != var6) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            }
+            this.curOptionId = var6;
+            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                var selectionColor: h3d.Vector = this.selection.color;
+                var var371: Null<Float> = 1.0;
+                if (var371 == null) {
+                    var371 = 1.0;
                 }
-                var127 = Std.int(cast(var119, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var127 >> 16 & 255) / 255.0;
-                selectionColor.y = (var127 >> 8 & 255) / 255.0;
-                selectionColor.z = (var127 & 255) / 255.0;
-                selectionColor.w = (var127 >>> 24) / 255.0;
+                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                selectionColor.z = (var379 & 255) / 255.0;
+                selectionColor.w = (var379 >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var175 = this.selection.color;
-                var177 = 1.0;
-                if (var177 == null) {
-                    var177 = 1.0;
+                var var423: h3d.Vector = this.selection.color;
+                var var425: Null<Float> = 1.0;
+                if (var425 == null) {
+                    var425 = 1.0;
                 }
-                var187 = Std.int(cast(var177, Float) * 255.0) << 24 | 16777215;
-                var175.x = (var187 >> 16 & 255) / 255.0;
-                var175.y = (var187 >> 8 & 255) / 255.0;
-                var175.z = (var187 & 255) / 255.0;
-                var175.w = (var187 >>> 24) / 255.0;
+                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                var423.x = (var435 >> 16 & 255) / 255.0;
+                var423.y = (var435 >> 8 & 255) / 255.0;
+                var423.z = (var435 & 255) / 255.0;
+                var423.w = (var435 >>> 24) / 255.0;
             }
-        } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
-            var175 = this.selection.color;
-            var177 = 1.0;
-            if (var177 == null) {
-                var177 = 1.0;
-            }
-            var187 = Std.int(cast(var177, Float) * 255.0) << 24 | 16777215;
-            var175.x = (var187 >> 16 & 255) / 255.0;
-            var175.y = (var187 >> 8 & 255) / 255.0;
-            var175.z = (var187 & 255) / 255.0;
-            var175.w = (var187 >>> 24) / 255.0;
-        }
-        var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
-        selection2.x = var79;
-        var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
-        selection3.y = var102;
-        return;
-    };
+            var selection2: HSprite = this.selection;
+            selection2.posChanged = true;
+            selection2.x = var79;
+            var selection3: HSprite = this.selection;
+            selection3.posChanged = true;
+            selection3.y = var102;
+            return;
+        };
         this.btnInfos = makeText2;
         var makeText3: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Options", null), null, true, this.botMenu);
         makeText3.set_textAlign(h2d.Align.Center);
         var interactive3: h2d.Interactive = new h2d.Interactive(makeText3.get_textWidth(), makeText3.get_textHeight(), makeText3, null);
         var var61: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText3, inter: interactive3, cb: function() {
-        this.root.set_visible(false);
-        new Options(this, null, null);
-    } };
+                this.root.set_visible(false);
+                new Options(this, null, null);
+            } };
         this.options.push(var61);
         interactive3.onClick = function(var1: hxd.Event) {
-        if (this.locked) {
-            return;
-        }
-        if (!this.locked) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-            this.options[this.curOptionId].cb();
-        }
-    };
+            if (this.locked) {
+                return;
+            }
+            if (!this.locked) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                this.options[this.curOptionId].cb();
+            }
+        };
         interactive3.onOver = (op) -> {
-        var selectionColor: h3d.Vector;
-        var var119: Null<Float>;
-        var var127: Int;
-        var var175: h3d.Vector;
-        var var177: Null<Float>;
-        var var187: Int;
-        if (this.locked) {
-            return;
-        }
-        var var6: Int = this.options.indexOf(var61, null);
-        var options2: Array<Dynamic> = this.options;
-        if (var6 == options2.length) {
-            var6 = 0;
-        }
-        if (var6 < 0) {
-            var6 = this.options.length - 1;
-        }
-        if (this.curOptionId != var6) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        this.curOptionId = var6;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        if (Main.ME.options.assistMode.enabled) {
-            var tText: String = this.options[this.curOptionId].t.text;
-            if (tText == Lang.t.get("U29_ASSIST_MODE", null)) {
-                selectionColor = this.selection.color;
-                var119 = 1.0;
-                if (var119 == null) {
-                    var119 = 1.0;
+            if (this.locked) {
+                return;
+            }
+            var var6: Int = this.options.indexOf(var61, null);
+            var options2 = this.options;
+            if (var6 == options2.length) {
+                var6 = 0;
+            }
+            if (var6 < 0) {
+                var6 = this.options.length - 1;
+            }
+            if (this.curOptionId != var6) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            }
+            this.curOptionId = var6;
+            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                var selectionColor: h3d.Vector = this.selection.color;
+                var var371: Null<Float> = 1.0;
+                if (var371 == null) {
+                    var371 = 1.0;
                 }
-                var127 = Std.int(cast(var119, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var127 >> 16 & 255) / 255.0;
-                selectionColor.y = (var127 >> 8 & 255) / 255.0;
-                selectionColor.z = (var127 & 255) / 255.0;
-                selectionColor.w = (var127 >>> 24) / 255.0;
+                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                selectionColor.z = (var379 & 255) / 255.0;
+                selectionColor.w = (var379 >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var175 = this.selection.color;
-                var177 = 1.0;
-                if (var177 == null) {
-                    var177 = 1.0;
+                var var423: h3d.Vector = this.selection.color;
+                var var425: Null<Float> = 1.0;
+                if (var425 == null) {
+                    var425 = 1.0;
                 }
-                var187 = Std.int(cast(var177, Float) * 255.0) << 24 | 16777215;
-                var175.x = (var187 >> 16 & 255) / 255.0;
-                var175.y = (var187 >> 8 & 255) / 255.0;
-                var175.z = (var187 & 255) / 255.0;
-                var175.w = (var187 >>> 24) / 255.0;
+                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                var423.x = (var435 >> 16 & 255) / 255.0;
+                var423.y = (var435 >> 8 & 255) / 255.0;
+                var423.z = (var435 & 255) / 255.0;
+                var423.w = (var435 >>> 24) / 255.0;
             }
-        } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
-            var175 = this.selection.color;
-            var177 = 1.0;
-            if (var177 == null) {
-                var177 = 1.0;
-            }
-            var187 = Std.int(cast(var177, Float) * 255.0) << 24 | 16777215;
-            var175.x = (var187 >> 16 & 255) / 255.0;
-            var175.y = (var187 >> 8 & 255) / 255.0;
-            var175.z = (var187 & 255) / 255.0;
-            var175.w = (var187 >>> 24) / 255.0;
-        }
-        var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
-        selection2.x = var79;
-        var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
-        selection3.y = var102;
-        return;
-    };
+            var selection2: HSprite = this.selection;
+            selection2.posChanged = true;
+            selection2.x = var79;
+            var selection3: HSprite = this.selection;
+            selection3.posChanged = true;
+            selection3.y = var102;
+            return;
+        };
         this.btnOptions = makeText3;
         if (!pr.Game.ME.isScoring() || pr.Game.ME.scoring == null || pr.Game.ME.scoring.startedWithAssistMode != false) {
             var makeText4: Text = Assets.makeText(GetText.inlineL113(Lang.t, "U29_ASSIST_MODE", null), null, true, this.botMenu);
             makeText4.set_textAlign(h2d.Align.Center);
             var interactive4: h2d.Interactive = new h2d.Interactive(makeText4.get_textWidth(), makeText4.get_textHeight(), makeText4, null);
             var var64: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText4, inter: interactive4, cb: function() {
-        this.root.set_visible(false);
-        new AssistMode(this);
-    } };
+                    this.root.set_visible(false);
+                    new AssistMode(this);
+                } };
             this.options.push(var64);
             interactive4.onClick = function(var1: hxd.Event) {
-        if (this.locked) {
-            return;
-        }
-        if (!this.locked) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-            this.options[this.curOptionId].cb();
-        }
-    };
+                if (this.locked) {
+                    return;
+                }
+                if (!this.locked) {
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                    this.options[this.curOptionId].cb();
+                }
+            };
             interactive4.onOver = (op) -> {
-        var selectionColor: h3d.Vector;
-        var var119: Null<Float>;
-        var var127: Int;
-        var var175: h3d.Vector;
-        var var177: Null<Float>;
-        var var187: Int;
-        if (this.locked) {
-            return;
-        }
-        var var6: Int = this.options.indexOf(var64, null);
-        var options2: Array<Dynamic> = this.options;
-        if (var6 == options2.length) {
-            var6 = 0;
-        }
-        if (var6 < 0) {
-            var6 = this.options.length - 1;
-        }
-        if (this.curOptionId != var6) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        this.curOptionId = var6;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        if (Main.ME.options.assistMode.enabled) {
-            var tText: String = this.options[this.curOptionId].t.text;
-            if (tText == Lang.t.get("U29_ASSIST_MODE", null)) {
-                selectionColor = this.selection.color;
-                var119 = 1.0;
-                if (var119 == null) {
-                    var119 = 1.0;
+                if (this.locked) {
+                    return;
                 }
-                var127 = Std.int(cast(var119, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var127 >> 16 & 255) / 255.0;
-                selectionColor.y = (var127 >> 8 & 255) / 255.0;
-                selectionColor.z = (var127 & 255) / 255.0;
-                selectionColor.w = (var127 >>> 24) / 255.0;
-                this.options[this.curOptionId].t.set_textColor(10060031);
-            } else {
-                this.options[this.curOptionId].t.set_textColor(16777215);
-                var175 = this.selection.color;
-                var177 = 1.0;
-                if (var177 == null) {
-                    var177 = 1.0;
+                var var6: Int = this.options.indexOf(var64, null);
+                var options2 = this.options;
+                if (var6 == options2.length) {
+                    var6 = 0;
                 }
-                var187 = Std.int(cast(var177, Float) * 255.0) << 24 | 16777215;
-                var175.x = (var187 >> 16 & 255) / 255.0;
-                var175.y = (var187 >> 8 & 255) / 255.0;
-                var175.z = (var187 & 255) / 255.0;
-                var175.w = (var187 >>> 24) / 255.0;
-            }
-        } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
-            var175 = this.selection.color;
-            var177 = 1.0;
-            if (var177 == null) {
-                var177 = 1.0;
-            }
-            var187 = Std.int(cast(var177, Float) * 255.0) << 24 | 16777215;
-            var175.x = (var187 >> 16 & 255) / 255.0;
-            var175.y = (var187 >> 8 & 255) / 255.0;
-            var175.z = (var187 & 255) / 255.0;
-            var175.w = (var187 >>> 24) / 255.0;
-        }
-        var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
-        selection2.x = var79;
-        var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
-        selection3.y = var102;
-        return;
-    };
+                if (var6 < 0) {
+                    var6 = this.options.length - 1;
+                }
+                if (this.curOptionId != var6) {
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                }
+                this.curOptionId = var6;
+                var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+                var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+                var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+                if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                    var selectionColor: h3d.Vector = this.selection.color;
+                    var var371: Null<Float> = 1.0;
+                    if (var371 == null) {
+                        var371 = 1.0;
+                    }
+                    var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                    selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                    selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                    selectionColor.z = (var379 & 255) / 255.0;
+                    selectionColor.w = (var379 >>> 24) / 255.0;
+                    this.options[this.curOptionId].t.set_textColor(10060031);
+                } else {
+                    this.options[this.curOptionId].t.set_textColor(16777215);
+                    var var423: h3d.Vector = this.selection.color;
+                    var var425: Null<Float> = 1.0;
+                    if (var425 == null) {
+                        var425 = 1.0;
+                    }
+                    var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                    var423.x = (var435 >> 16 & 255) / 255.0;
+                    var423.y = (var435 >> 8 & 255) / 255.0;
+                    var423.z = (var435 & 255) / 255.0;
+                    var423.w = (var435 >>> 24) / 255.0;
+                }
+                var selection2: HSprite = this.selection;
+                selection2.posChanged = true;
+                selection2.x = var79;
+                var selection3: HSprite = this.selection;
+                selection3.posChanged = true;
+                selection3.y = var102;
+                return;
+            };
             this.btnAssist = makeText4;
             if (Main.ME.options.assistMode.enabled) {
                 this.btnAssist.set_textColor(10060031);
@@ -843,218 +420,172 @@ class DefaultPause extends Pause {
         makeText6.set_textAlign(h2d.Align.Center);
         var interactive6: h2d.Interactive = new h2d.Interactive(makeText6.get_textWidth(), makeText6.get_textHeight(), makeText6, null);
         var var467: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText6, inter: interactive6, cb: function() {
-        var isScoring: Bool = pr.Game.ME != null && pr.Game.ME.isScoring();
-        var confirmText: String = GetText.inlineL113(Lang.t, "Abandonner la partie en cours ?", null);
-        if (!isScoring) {
-            confirmText = (confirmText : LocaleString).add((Lang.t.untranslated("\n\n") : LocaleString).add(GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null)));
-        }
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        new Confirmation(this, confirmText, () -> {
-        var cd2: LaunchMode;
-        if (isScoring) {
-            var ef: Int = 0 | 2;
-            tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, __anon_37781);
-        }
-        this.destroyed = true;
-        Audio.ME.stopMusic(0.3);
-        Main.ME.writeSave();
-        var var33: Main = Main.ME;
-        if (isScoring) {
-            cd2 = LaunchMode.NewScoringGame;
-        } else {
-            cd2 = LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode);
-        }
-        var33.launchGame(cd2, null, null);
-        return;
-        }, () -> this.locked = false, null, null, loadCache2);
-        this.locked = true;
-    } };
+                var isScoring: Bool = pr.Game.ME != null && pr.Game.ME.isScoring();
+                var confirmText: String = GetText.inlineL113(Lang.t, "Abandonner la partie en cours ?", null);
+                if (!isScoring) {
+                    confirmText = (confirmText : LocaleString).add((Lang.t.untranslated("\n\n") : LocaleString).add(GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null)));
+                }
+                var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                new Confirmation(this, confirmText, () -> {
+                    var cd2: LaunchMode;
+                    if (isScoring) {
+                        var baseFlags = 0; var ef = baseFlags | 2;
+                        tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, __anon_37781);
+                    }
+                    this.destroyed = true;
+                    Audio.ME.stopMusic(0.3);
+                    Main.ME.writeSave();
+                    Main.ME.launchGame(isScoring ? LaunchMode.NewScoringGame : LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode),null,null);
+                    return;
+                }, function():Void { this.locked = false; }, null, null, loadCache2);
+                this.locked = true;
+            } };
         this.options.push(var467);
         interactive6.onClick = function(var1: hxd.Event) {
-        if (this.locked) {
-            return;
-        }
-        if (!this.locked) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-            this.options[this.curOptionId].cb();
-        }
-    };
+            if (this.locked) {
+                return;
+            }
+            if (!this.locked) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                this.options[this.curOptionId].cb();
+            }
+        };
         interactive6.onOver = (op) -> {
-        var selectionColor: h3d.Vector;
-        var var119: Null<Float>;
-        var var127: Int;
-        var var175: h3d.Vector;
-        var var177: Null<Float>;
-        var var187: Int;
-        if (this.locked) {
-            return;
-        }
-        var var6: Int = this.options.indexOf(var467, null);
-        var options2: Array<Dynamic> = this.options;
-        if (var6 == options2.length) {
-            var6 = 0;
-        }
-        if (var6 < 0) {
-            var6 = this.options.length - 1;
-        }
-        if (this.curOptionId != var6) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        this.curOptionId = var6;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        if (Main.ME.options.assistMode.enabled) {
-            var tText: String = this.options[this.curOptionId].t.text;
-            if (tText == Lang.t.get("U29_ASSIST_MODE", null)) {
-                selectionColor = this.selection.color;
-                var119 = 1.0;
-                if (var119 == null) {
-                    var119 = 1.0;
+            if (this.locked) {
+                return;
+            }
+            var var6: Int = this.options.indexOf(var467, null);
+            var options2 = this.options;
+            if (var6 == options2.length) {
+                var6 = 0;
+            }
+            if (var6 < 0) {
+                var6 = this.options.length - 1;
+            }
+            if (this.curOptionId != var6) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            }
+            this.curOptionId = var6;
+            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                var selectionColor: h3d.Vector = this.selection.color;
+                var var371: Null<Float> = 1.0;
+                if (var371 == null) {
+                    var371 = 1.0;
                 }
-                var127 = Std.int(cast(var119, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var127 >> 16 & 255) / 255.0;
-                selectionColor.y = (var127 >> 8 & 255) / 255.0;
-                selectionColor.z = (var127 & 255) / 255.0;
-                selectionColor.w = (var127 >>> 24) / 255.0;
+                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                selectionColor.z = (var379 & 255) / 255.0;
+                selectionColor.w = (var379 >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var175 = this.selection.color;
-                var177 = 1.0;
-                if (var177 == null) {
-                    var177 = 1.0;
+                var var423: h3d.Vector = this.selection.color;
+                var var425: Null<Float> = 1.0;
+                if (var425 == null) {
+                    var425 = 1.0;
                 }
-                var187 = Std.int(cast(var177, Float) * 255.0) << 24 | 16777215;
-                var175.x = (var187 >> 16 & 255) / 255.0;
-                var175.y = (var187 >> 8 & 255) / 255.0;
-                var175.z = (var187 & 255) / 255.0;
-                var175.w = (var187 >>> 24) / 255.0;
+                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                var423.x = (var435 >> 16 & 255) / 255.0;
+                var423.y = (var435 >> 8 & 255) / 255.0;
+                var423.z = (var435 & 255) / 255.0;
+                var423.w = (var435 >>> 24) / 255.0;
             }
-        } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
-            var175 = this.selection.color;
-            var177 = 1.0;
-            if (var177 == null) {
-                var177 = 1.0;
-            }
-            var187 = Std.int(cast(var177, Float) * 255.0) << 24 | 16777215;
-            var175.x = (var187 >> 16 & 255) / 255.0;
-            var175.y = (var187 >> 8 & 255) / 255.0;
-            var175.z = (var187 & 255) / 255.0;
-            var175.w = (var187 >>> 24) / 255.0;
-        }
-        var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
-        selection2.x = var79;
-        var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
-        selection3.y = var102;
-        return;
-    };
+            var selection2: HSprite = this.selection;
+            selection2.posChanged = true;
+            selection2.x = var79;
+            var selection3: HSprite = this.selection;
+            selection3.posChanged = true;
+            selection3.y = var102;
+            return;
+        };
         this.btnRetry = makeText6;
         var makeText7: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Quitter", null), null, true, this.botMenu);
         makeText7.set_textAlign(h2d.Align.Center);
         var interactive5: h2d.Interactive = new h2d.Interactive(makeText7.get_textWidth(), makeText7.get_textHeight(), makeText7, null);
         var var69: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText7, inter: interactive5, cb: function() {
-        new Confirmation(this, GetText.inlineL113(Lang.t, "Voulez vous retourner à l'écran titre ?", null), function() {
-        Main.ME.writeSave();
-        if (pr.Game.ME.isScoring()) {
-            var ef: Int = 0 | 2;
-            tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, __anon_37787);
-        }
-        this.destroyed = true;
-        Main.ME.transition(null, () -> new TitleScreen(null), true, null, null);
-        }, () -> this.locked = false, null, null, null);
-        this.locked = true;
-    } };
+                new Confirmation(this, GetText.inlineL113(Lang.t, "Voulez vous retourner à l'écran titre ?", null), function() {
+                    Main.ME.writeSave();
+                    if (pr.Game.ME.isScoring()) {
+                        var baseFlags = 0; var ef = baseFlags | 2;
+                        tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, __anon_37787);
+                    }
+                    this.destroyed = true;
+                    Main.ME.transition(null, () -> new TitleScreen(null), (null:Null<Float>), null);
+                }, function():Void { this.locked = false; }, null, null, null);
+                this.locked = true;
+            } };
         this.options.push(var69);
         interactive5.onClick = function(var1: hxd.Event) {
-        if (this.locked) {
-            return;
-        }
-        if (!this.locked) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-            this.options[this.curOptionId].cb();
-        }
-    };
+            if (this.locked) {
+                return;
+            }
+            if (!this.locked) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                this.options[this.curOptionId].cb();
+            }
+        };
         interactive5.onOver = (op) -> {
-        var selectionColor: h3d.Vector;
-        var var119: Null<Float>;
-        var var127: Int;
-        var var175: h3d.Vector;
-        var var177: Null<Float>;
-        var var187: Int;
-        if (this.locked) {
-            return;
-        }
-        var var6: Int = this.options.indexOf(var69, null);
-        var options2: Array<Dynamic> = this.options;
-        if (var6 == options2.length) {
-            var6 = 0;
-        }
-        if (var6 < 0) {
-            var6 = this.options.length - 1;
-        }
-        if (this.curOptionId != var6) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        this.curOptionId = var6;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        if (Main.ME.options.assistMode.enabled) {
-            var tText: String = this.options[this.curOptionId].t.text;
-            if (tText == Lang.t.get("U29_ASSIST_MODE", null)) {
-                selectionColor = this.selection.color;
-                var119 = 1.0;
-                if (var119 == null) {
-                    var119 = 1.0;
+            if (this.locked) {
+                return;
+            }
+            var var6: Int = this.options.indexOf(var69, null);
+            var options2 = this.options;
+            if (var6 == options2.length) {
+                var6 = 0;
+            }
+            if (var6 < 0) {
+                var6 = this.options.length - 1;
+            }
+            if (this.curOptionId != var6) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            }
+            this.curOptionId = var6;
+            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var var79: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var var102: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                var selectionColor: h3d.Vector = this.selection.color;
+                var var371: Null<Float> = 1.0;
+                if (var371 == null) {
+                    var371 = 1.0;
                 }
-                var127 = Std.int(cast(var119, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var127 >> 16 & 255) / 255.0;
-                selectionColor.y = (var127 >> 8 & 255) / 255.0;
-                selectionColor.z = (var127 & 255) / 255.0;
-                selectionColor.w = (var127 >>> 24) / 255.0;
+                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                selectionColor.z = (var379 & 255) / 255.0;
+                selectionColor.w = (var379 >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var175 = this.selection.color;
-                var177 = 1.0;
-                if (var177 == null) {
-                    var177 = 1.0;
+                var var423: h3d.Vector = this.selection.color;
+                var var425: Null<Float> = 1.0;
+                if (var425 == null) {
+                    var425 = 1.0;
                 }
-                var187 = Std.int(cast(var177, Float) * 255.0) << 24 | 16777215;
-                var175.x = (var187 >> 16 & 255) / 255.0;
-                var175.y = (var187 >> 8 & 255) / 255.0;
-                var175.z = (var187 & 255) / 255.0;
-                var175.w = (var187 >>> 24) / 255.0;
+                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                var423.x = (var435 >> 16 & 255) / 255.0;
+                var423.y = (var435 >> 8 & 255) / 255.0;
+                var423.z = (var435 & 255) / 255.0;
+                var423.w = (var435 >>> 24) / 255.0;
             }
-        } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
-            var175 = this.selection.color;
-            var177 = 1.0;
-            if (var177 == null) {
-                var177 = 1.0;
-            }
-            var187 = Std.int(cast(var177, Float) * 255.0) << 24 | 16777215;
-            var175.x = (var187 >> 16 & 255) / 255.0;
-            var175.y = (var187 >> 8 & 255) / 255.0;
-            var175.z = (var187 & 255) / 255.0;
-            var175.w = (var187 >>> 24) / 255.0;
-        }
-        var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
-        selection2.x = var79;
-        var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
-        selection3.y = var102;
-        return;
-    };
+            var selection2: HSprite = this.selection;
+            selection2.posChanged = true;
+            selection2.x = var79;
+            var selection3: HSprite = this.selection;
+            selection3.posChanged = true;
+            selection3.y = var102;
+            return;
+        };
         this.btnQuit = makeText7;
         var var493: Null<Int> = 0;
         var var74: Null<Float> = 0.5;
         var var75: Null<Float> = 0.5;
+        var zzSmooth0: Null<Bool> = null;
+        var zzParent0: h2d.Object<Dynamic> = null;
         if (var75 == null) {
             var75 = 0.0;
         }
@@ -1065,7 +596,6 @@ class DefaultPause extends Pause {
             var493 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "selectMid", var493);
-        var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
         }
@@ -1074,7 +604,6 @@ class DefaultPause extends Pause {
         pivot2.centerFactorY = cast(var75, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -1087,7 +616,8 @@ class DefaultPause extends Pause {
         var var518: Null<Int> = 0;
         var var520: Null<Float> = cast 0;
         var var522: Null<Float> = cast 0;
-        var flowMiddleWea2: h2d.Flow = this.flowMiddleWea;
+        var zzSmooth1: Null<Bool> = null;
+        var flowMiddleWea2: h2d.Object<Dynamic> = this.flowMiddleWea;
         if (var522 == null) {
             var522 = 0.0;
         }
@@ -1106,7 +636,6 @@ class DefaultPause extends Pause {
         pivot3.centerFactorY = cast(var522, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite4.smooth = zzSmooth1;
         }
@@ -1116,7 +645,8 @@ class DefaultPause extends Pause {
         var var547: Null<Int> = 0;
         var var549: Null<Float> = cast 0;
         var var551: Null<Float> = cast 0;
-        var flowMiddleWea3: h2d.Flow = this.flowMiddleWea;
+        var zzSmooth2: Null<Bool> = null;
+        var flowMiddleWea3: h2d.Object<Dynamic> = this.flowMiddleWea;
         if (var551 == null) {
             var551 = 0.0;
         }
@@ -1135,7 +665,6 @@ class DefaultPause extends Pause {
         pivot4.centerFactorY = cast(var551, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
         if (zzSmooth2 != null) {
             hSprite5.smooth = zzSmooth2;
         }
@@ -1147,7 +676,8 @@ class DefaultPause extends Pause {
         var var576: Null<Int> = 0;
         var var578: Null<Float> = cast 0;
         var var94: Null<Float> = cast 0;
-        var flowMiddleSki2: h2d.Flow = this.flowMiddleSki;
+        var zzSmooth3: Null<Bool> = null;
+        var flowMiddleSki2: h2d.Object<Dynamic> = this.flowMiddleSki;
         if (var94 == null) {
             var94 = 0.0;
         }
@@ -1166,7 +696,6 @@ class DefaultPause extends Pause {
         pivot5.centerFactorY = cast(var94, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        var zzSmooth3: Null<Bool> = null;
         if (zzSmooth3 != null) {
             hSprite2.smooth = zzSmooth3;
         }
@@ -1176,7 +705,8 @@ class DefaultPause extends Pause {
         var var601: Null<Int> = 0;
         var var603: Null<Float> = cast 0;
         var var605: Null<Float> = cast 0;
-        var flowMiddleSki3: h2d.Flow = this.flowMiddleSki;
+        var zzSmooth4: Null<Bool> = null;
+        var flowMiddleSki3: h2d.Object<Dynamic> = this.flowMiddleSki;
         if (var605 == null) {
             var605 = 0.0;
         }
@@ -1195,7 +725,6 @@ class DefaultPause extends Pause {
         pivot6.centerFactorY = cast(var605, Float);
         pivot6.usingFactor = true;
         pivot6.isUndefined = false;
-        var zzSmooth4: Null<Bool> = null;
         if (zzSmooth4 != null) {
             hSprite3.smooth = zzSmooth4;
         }
@@ -1204,15 +733,15 @@ class DefaultPause extends Pause {
         this.iiWRight = pr.Game.ME.hero.inventory.getEquippedWeaponOn(1);
         this.iiSLeft = pr.Game.ME.hero.inventory.getActiveOn(1);
         this.iiSRight = pr.Game.ME.hero.inventory.getActiveOn(0);
-        this.weaLeft = new NewItemDesc(this, this.iiWLeft, -1.0, null);
+        this.weaLeft = new NewItemDesc(this, this.iiWLeft, (null:h2d.Object<Dynamic>));
         this.root.addChildAt(this.weaLeft, 2);
-        this.weaRight = new NewItemDesc(this, this.iiWRight, -1.0, null);
+        this.weaRight = new NewItemDesc(this, this.iiWRight, (null:h2d.Object<Dynamic>));
         this.root.addChildAt(this.weaRight, 2);
-        this.skillLeft = new NewItemDesc(this, this.iiSLeft, -1.0, null);
+        this.skillLeft = new NewItemDesc(this, this.iiSLeft, (null:h2d.Object<Dynamic>));
         this.root.addChildAt(this.skillLeft, 2);
-        this.skillRight = new NewItemDesc(this, this.iiSRight, -1.0, null);
+        this.skillRight = new NewItemDesc(this, this.iiSRight, (null:h2d.Object<Dynamic>));
         this.root.addChildAt(this.skillRight, 2);
-        this.amulet = new NewItemDesc(this, pr.Game.ME.hero.inventory.getTalisman(), -1.0, null);
+        this.amulet = new NewItemDesc(this, pr.Game.ME.hero.inventory.getTalisman(), (null:h2d.Object<Dynamic>));
         this.root.addChildAt(this.amulet, 2);
         this.hasBackpack = pr.Game.ME.hero.inventory.hasBackpackSlot();
         if (this.hasBackpack) {
@@ -1238,14 +767,13 @@ class DefaultPause extends Pause {
             this.backpackTextFlow.set_borderHeight(Std.int(this.get_pixelScale() * 5.0));
             this.backpackName = new Text(this.backpackTextFlow, true, null);
             var mainTier: String = null;
+            var var124: String;
             if (item != null) {
-                var hero2: en.Hero;
-                hero2 = pr.Game.ME.hero;
+                var hero2: en.Hero = pr.Game.ME.hero;
+                var var123: String;
                 if (item._itemData == null) {
-                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
-                    dataItem = Data.item;
-                    var itemKind: tool.InventItemKind;
-                    itemKind = item.kind;
+                    var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                    var itemKind: tool.InventItemKind = item.kind;
                     switch (itemKind) {
                         case Weapon(var778):
                             var124 = var778;
@@ -1288,11 +816,11 @@ class DefaultPause extends Pause {
                     }
                     item._itemData = dataItem.byId.get(var123);
                 }
-                isAffectedByTier2 = item.isAffectedByTier(hero2, item._itemData.tier1);
+                var isAffectedByTier2: Bool = item.isAffectedByTier(hero2, item._itemData.tier1);
                 if (isAffectedByTier2) {
                     if (item._itemData == null) {
-                        dataItem2 = Data.item;
-                        itemKind2 = item.kind;
+                        var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var itemKind2: tool.InventItemKind = item.kind;
                         switch (itemKind2) {
                             case Weapon(var801):
                                 var124 = var801;
@@ -1338,8 +866,8 @@ class DefaultPause extends Pause {
                     mainTier = item._itemData.tier1;
                 } else {
                     if (item._itemData == null) {
-                        dataItem3 = Data.item;
-                        itemKind3 = item.kind;
+                        var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                        var itemKind3: tool.InventItemKind = item.kind;
                         switch (itemKind3) {
                             case Weapon(var824):
                                 var124 = var824;
@@ -1386,21 +914,24 @@ class DefaultPause extends Pause {
                 }
             }
             var backpackName2: Text = this.backpackName;
+            var var844: String;
             if (item != null) {
+                var rpShortName:Bool = false;
                 if (item.hasAffix("Legendary")) {
-                    langT = Lang.t;
-                    itemKind4 = item.kind;
+                    var langT: GetText = Lang.t;
+                    var itemKind4: tool.InventItemKind = item.kind;
                     switch (itemKind4) {
                         case Weapon(_):
-                            onlyName = item.getOnlyName(false);
+                            var onlyName: String = item.getOnlyName(rpShortName);
                             if (item.hasLevels()) {
-                                var854 = (" " : LocaleString).add(item.getNameSuffix());
+                                var124 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
-                                var854 = "";
+                                var124 = "";
                             }
-                            var124 = (onlyName : LocaleString).add(var854);
+                            var124 = (onlyName : LocaleString).add(var124);
                         case Active(_):
-                            onlyName2 = item.getOnlyName(false);
+                            var onlyName2: String = item.getOnlyName(rpShortName);
+                            var var862: String;
                             if (item.hasLevels()) {
                                 var862 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
@@ -1408,7 +939,8 @@ class DefaultPause extends Pause {
                             }
                             var124 = (onlyName2 : LocaleString).add(var862);
                         case Talisman(_):
-                            onlyName3 = item.getOnlyName(false);
+                            var onlyName3: String = item.getOnlyName(rpShortName);
+                            var var871: String;
                             if (item.hasLevels()) {
                                 var871 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
@@ -1416,7 +948,8 @@ class DefaultPause extends Pause {
                             }
                             var124 = (onlyName3 : LocaleString).add(var871);
                         case BagItem(_):
-                            onlyName4 = item.getOnlyName(false);
+                            var onlyName4: String = item.getOnlyName(rpShortName);
+                            var var880: String;
                             if (item.hasLevels()) {
                                 var880 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
@@ -1426,7 +959,8 @@ class DefaultPause extends Pause {
                         case __D_Passive:
                             var124 = "";
                         case Consumable(_):
-                            onlyName5 = item.getOnlyName(false);
+                            var onlyName5: String = item.getOnlyName(rpShortName);
+                            var var890: String;
                             if (item.hasLevels()) {
                                 var890 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
@@ -1434,7 +968,8 @@ class DefaultPause extends Pause {
                             }
                             var124 = (onlyName5 : LocaleString).add(var890);
                         case PreciousLoot(_):
-                            onlyName6 = item.getOnlyName(false);
+                            var onlyName6: String = item.getOnlyName(rpShortName);
+                            var var899: String;
                             if (item.hasLevels()) {
                                 var899 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
@@ -1442,7 +977,8 @@ class DefaultPause extends Pause {
                             }
                             var124 = (onlyName6 : LocaleString).add(var899);
                         case Meta(_):
-                            onlyName7 = item.getOnlyName(false);
+                            var onlyName7: String = item.getOnlyName(rpShortName);
+                            var var908: String;
                             if (item.hasLevels()) {
                                 var908 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
@@ -1450,7 +986,8 @@ class DefaultPause extends Pause {
                             }
                             var124 = (onlyName7 : LocaleString).add(var908);
                         case Perk(_):
-                            onlyName8 = item.getOnlyName(false);
+                            var onlyName8: String = item.getOnlyName(rpShortName);
+                            var var917: String;
                             if (item.hasLevels()) {
                                 var917 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
@@ -1458,7 +995,8 @@ class DefaultPause extends Pause {
                             }
                             var124 = (onlyName8 : LocaleString).add(var917);
                         case Skin(_):
-                            onlyName9 = item.getOnlyName(false);
+                            var onlyName9: String = item.getOnlyName(rpShortName);
+                            var var926: String;
                             if (item.hasLevels()) {
                                 var926 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
@@ -1466,7 +1004,8 @@ class DefaultPause extends Pause {
                             }
                             var124 = (onlyName9 : LocaleString).add(var926);
                         case Head(_):
-                            onlyName10 = item.getOnlyName(false);
+                            var onlyName10: String = item.getOnlyName(rpShortName);
+                            var var935: String;
                             if (item.hasLevels()) {
                                 var935 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
@@ -1474,7 +1013,8 @@ class DefaultPause extends Pause {
                             }
                             var124 = (onlyName10 : LocaleString).add(var935);
                         case Aspect(_):
-                            onlyName11 = item.getOnlyName(false);
+                            var onlyName11: String = item.getOnlyName(rpShortName);
+                            var var944: String;
                             if (item.hasLevels()) {
                                 var944 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
@@ -1482,7 +1022,8 @@ class DefaultPause extends Pause {
                             }
                             var124 = (onlyName11 : LocaleString).add(var944);
                         case BossRushStatueUnlock(_):
-                            onlyName12 = item.getOnlyName(false);
+                            var onlyName12: String = item.getOnlyName(rpShortName);
+                            var var953: String;
                             if (item.hasLevels()) {
                                 var953 = (" " : LocaleString).add(item.getNameSuffix());
                             } else {
@@ -1493,19 +1034,20 @@ class DefaultPause extends Pause {
                     var844 = langT.untranslated("{" + var124 + "@LE}");
                 } else {
                     if (item.hasAffix("Colorless")) {
-                        langT2 = Lang.t;
-                        itemKind5 = item.kind;
+                        var langT2: GetText = Lang.t;
+                        var itemKind5: tool.InventItemKind = item.kind;
                         switch (itemKind5) {
                             case Weapon(_):
-                                onlyName13 = item.getOnlyName(false);
+                                var onlyName13: String = item.getOnlyName(rpShortName);
                                 if (item.hasLevels()) {
-                                    var972 = (" " : LocaleString).add(item.getNameSuffix());
+                                    var127 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
-                                    var972 = "";
+                                    var127 = "";
                                 }
-                                var127 = (onlyName13 : LocaleString).add(var972);
+                                var127 = (onlyName13 : LocaleString).add(var127);
                             case Active(_):
-                                onlyName14 = item.getOnlyName(false);
+                                var onlyName14: String = item.getOnlyName(rpShortName);
+                                var var980: String;
                                 if (item.hasLevels()) {
                                     var980 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
@@ -1513,7 +1055,8 @@ class DefaultPause extends Pause {
                                 }
                                 var127 = (onlyName14 : LocaleString).add(var980);
                             case Talisman(_):
-                                onlyName15 = item.getOnlyName(false);
+                                var onlyName15: String = item.getOnlyName(rpShortName);
+                                var var989: String;
                                 if (item.hasLevels()) {
                                     var989 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
@@ -1521,7 +1064,8 @@ class DefaultPause extends Pause {
                                 }
                                 var127 = (onlyName15 : LocaleString).add(var989);
                             case BagItem(_):
-                                onlyName16 = item.getOnlyName(false);
+                                var onlyName16: String = item.getOnlyName(rpShortName);
+                                var var998: String;
                                 if (item.hasLevels()) {
                                     var998 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
@@ -1531,7 +1075,8 @@ class DefaultPause extends Pause {
                             case __D_Passive:
                                 var127 = "";
                             case Consumable(_):
-                                onlyName17 = item.getOnlyName(false);
+                                var onlyName17: String = item.getOnlyName(rpShortName);
+                                var var1008: String;
                                 if (item.hasLevels()) {
                                     var1008 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
@@ -1539,7 +1084,8 @@ class DefaultPause extends Pause {
                                 }
                                 var127 = (onlyName17 : LocaleString).add(var1008);
                             case PreciousLoot(_):
-                                onlyName18 = item.getOnlyName(false);
+                                var onlyName18: String = item.getOnlyName(rpShortName);
+                                var var1017: String;
                                 if (item.hasLevels()) {
                                     var1017 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
@@ -1547,7 +1093,8 @@ class DefaultPause extends Pause {
                                 }
                                 var127 = (onlyName18 : LocaleString).add(var1017);
                             case Meta(_):
-                                onlyName19 = item.getOnlyName(false);
+                                var onlyName19: String = item.getOnlyName(rpShortName);
+                                var var1026: String;
                                 if (item.hasLevels()) {
                                     var1026 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
@@ -1555,7 +1102,8 @@ class DefaultPause extends Pause {
                                 }
                                 var127 = (onlyName19 : LocaleString).add(var1026);
                             case Perk(_):
-                                onlyName20 = item.getOnlyName(false);
+                                var onlyName20: String = item.getOnlyName(rpShortName);
+                                var var1035: String;
                                 if (item.hasLevels()) {
                                     var1035 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
@@ -1563,7 +1111,8 @@ class DefaultPause extends Pause {
                                 }
                                 var127 = (onlyName20 : LocaleString).add(var1035);
                             case Skin(_):
-                                onlyName21 = item.getOnlyName(false);
+                                var onlyName21: String = item.getOnlyName(rpShortName);
+                                var var1044: String;
                                 if (item.hasLevels()) {
                                     var1044 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
@@ -1571,7 +1120,8 @@ class DefaultPause extends Pause {
                                 }
                                 var127 = (onlyName21 : LocaleString).add(var1044);
                             case Head(_):
-                                onlyName22 = item.getOnlyName(false);
+                                var onlyName22: String = item.getOnlyName(rpShortName);
+                                var var1053: String;
                                 if (item.hasLevels()) {
                                     var1053 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
@@ -1579,7 +1129,8 @@ class DefaultPause extends Pause {
                                 }
                                 var127 = (onlyName22 : LocaleString).add(var1053);
                             case Aspect(_):
-                                onlyName23 = item.getOnlyName(false);
+                                var onlyName23: String = item.getOnlyName(rpShortName);
+                                var var1062: String;
                                 if (item.hasLevels()) {
                                     var1062 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
@@ -1587,7 +1138,8 @@ class DefaultPause extends Pause {
                                 }
                                 var127 = (onlyName23 : LocaleString).add(var1062);
                             case BossRushStatueUnlock(_):
-                                onlyName24 = item.getOnlyName(false);
+                                var onlyName24: String = item.getOnlyName(rpShortName);
+                                var var1071: String;
                                 if (item.hasLevels()) {
                                     var1071 = (" " : LocaleString).add(item.getNameSuffix());
                                 } else {
@@ -1597,10 +1149,11 @@ class DefaultPause extends Pause {
                         }
                         var844 = langT2.untranslated("{" + var127 + "@CL}");
                     } else {
+                        var var155: Bool;
                         if (mainTier == null) {
                             if (item._itemData == null) {
-                                dataItem4 = Data.item;
-                                itemKind6 = item.kind;
+                                var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                var itemKind6: tool.InventItemKind = item.kind;
                                 switch (itemKind6) {
                                     case Weapon(var1084):
                                         var127 = var1084;
@@ -1643,14 +1196,14 @@ class DefaultPause extends Pause {
                                 }
                                 item._itemData = dataItem4.byId.get(var124);
                             }
-                            var155 = item._itemData.tier1 != null;
+                            var155 = item._itemData.tier1 != (var124 = null);
                         } else {
                             var155 = false;
                         }
                         if (var155) {
                             if (item._itemData == null) {
-                                dataItem5 = Data.item;
-                                itemKind7 = item.kind;
+                                var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                var itemKind7: tool.InventItemKind = item.kind;
                                 switch (itemKind7) {
                                     case Weapon(var1107):
                                         var127 = var1107;
@@ -1693,21 +1246,24 @@ class DefaultPause extends Pause {
                                 }
                                 item._itemData = dataItem5.byId.get(var124);
                             }
-                            tier12 = item._itemData.tier1;
+                            var tier12: String = item._itemData.tier1;
+                            var nestedShort = false;
+                            var var128: String;
                             if (item.hasAffix("Legendary")) {
-                                langT3 = Lang.t;
-                                itemKind8 = item.kind;
+                                var langT3: GetText = Lang.t;
+                                var itemKind8: tool.InventItemKind = item.kind;
                                 switch (itemKind8) {
                                     case Weapon(_):
-                                        onlyName25 = item.getOnlyName(false);
+                                        var onlyName25: String = item.getOnlyName(nestedShort);
                                         if (item.hasLevels()) {
-                                            var1136 = (" " : LocaleString).add(item.getNameSuffix());
+                                            var128 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1136 = "";
+                                            var128 = "";
                                         }
-                                        var128 = (onlyName25 : LocaleString).add(var1136);
+                                        var128 = (onlyName25 : LocaleString).add(var128);
                                     case Active(_):
-                                        onlyName26 = item.getOnlyName(false);
+                                        var onlyName26: String = item.getOnlyName(nestedShort);
+                                        var var1144: String;
                                         if (item.hasLevels()) {
                                             var1144 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -1715,7 +1271,8 @@ class DefaultPause extends Pause {
                                         }
                                         var128 = (onlyName26 : LocaleString).add(var1144);
                                     case Talisman(_):
-                                        onlyName27 = item.getOnlyName(false);
+                                        var onlyName27: String = item.getOnlyName(nestedShort);
+                                        var var1153: String;
                                         if (item.hasLevels()) {
                                             var1153 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -1723,7 +1280,8 @@ class DefaultPause extends Pause {
                                         }
                                         var128 = (onlyName27 : LocaleString).add(var1153);
                                     case BagItem(_):
-                                        onlyName28 = item.getOnlyName(false);
+                                        var onlyName28: String = item.getOnlyName(nestedShort);
+                                        var var1162: String;
                                         if (item.hasLevels()) {
                                             var1162 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -1733,7 +1291,8 @@ class DefaultPause extends Pause {
                                     case __D_Passive:
                                         var128 = "";
                                     case Consumable(_):
-                                        onlyName29 = item.getOnlyName(false);
+                                        var onlyName29: String = item.getOnlyName(nestedShort);
+                                        var var1172: String;
                                         if (item.hasLevels()) {
                                             var1172 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -1741,7 +1300,8 @@ class DefaultPause extends Pause {
                                         }
                                         var128 = (onlyName29 : LocaleString).add(var1172);
                                     case PreciousLoot(_):
-                                        onlyName30 = item.getOnlyName(false);
+                                        var onlyName30: String = item.getOnlyName(nestedShort);
+                                        var var1181: String;
                                         if (item.hasLevels()) {
                                             var1181 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -1749,7 +1309,8 @@ class DefaultPause extends Pause {
                                         }
                                         var128 = (onlyName30 : LocaleString).add(var1181);
                                     case Meta(_):
-                                        onlyName31 = item.getOnlyName(false);
+                                        var onlyName31: String = item.getOnlyName(nestedShort);
+                                        var var1190: String;
                                         if (item.hasLevels()) {
                                             var1190 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -1757,7 +1318,8 @@ class DefaultPause extends Pause {
                                         }
                                         var128 = (onlyName31 : LocaleString).add(var1190);
                                     case Perk(_):
-                                        onlyName32 = item.getOnlyName(false);
+                                        var onlyName32: String = item.getOnlyName(nestedShort);
+                                        var var1199: String;
                                         if (item.hasLevels()) {
                                             var1199 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -1765,7 +1327,8 @@ class DefaultPause extends Pause {
                                         }
                                         var128 = (onlyName32 : LocaleString).add(var1199);
                                     case Skin(_):
-                                        onlyName33 = item.getOnlyName(false);
+                                        var onlyName33: String = item.getOnlyName(nestedShort);
+                                        var var1208: String;
                                         if (item.hasLevels()) {
                                             var1208 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -1773,7 +1336,8 @@ class DefaultPause extends Pause {
                                         }
                                         var128 = (onlyName33 : LocaleString).add(var1208);
                                     case Head(_):
-                                        onlyName34 = item.getOnlyName(false);
+                                        var onlyName34: String = item.getOnlyName(nestedShort);
+                                        var var1217: String;
                                         if (item.hasLevels()) {
                                             var1217 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -1781,7 +1345,8 @@ class DefaultPause extends Pause {
                                         }
                                         var128 = (onlyName34 : LocaleString).add(var1217);
                                     case Aspect(_):
-                                        onlyName35 = item.getOnlyName(false);
+                                        var onlyName35: String = item.getOnlyName(nestedShort);
+                                        var var1226: String;
                                         if (item.hasLevels()) {
                                             var1226 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -1789,7 +1354,8 @@ class DefaultPause extends Pause {
                                         }
                                         var128 = (onlyName35 : LocaleString).add(var1226);
                                     case BossRushStatueUnlock(_):
-                                        onlyName36 = item.getOnlyName(false);
+                                        var onlyName36: String = item.getOnlyName(nestedShort);
+                                        var var1235: String;
                                         if (item.hasLevels()) {
                                             var1235 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -1800,19 +1366,20 @@ class DefaultPause extends Pause {
                                 var844 = langT3.untranslated("{" + var128 + "@LE}");
                             } else {
                                 if (item.hasAffix("Colorless")) {
-                                    langT4 = Lang.t;
-                                    itemKind9 = item.kind;
+                                    var langT4: GetText = Lang.t;
+                                    var itemKind9: tool.InventItemKind = item.kind;
                                     switch (itemKind9) {
                                         case Weapon(_):
-                                            onlyName37 = item.getOnlyName(false);
+                                            var onlyName37: String = item.getOnlyName(nestedShort);
                                             if (item.hasLevels()) {
-                                                var1254 = (" " : LocaleString).add(item.getNameSuffix());
+                                                var128 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var1254 = "";
+                                                var128 = "";
                                             }
-                                            var128 = (onlyName37 : LocaleString).add(var1254);
+                                            var128 = (onlyName37 : LocaleString).add(var128);
                                         case Active(_):
-                                            onlyName38 = item.getOnlyName(false);
+                                            var onlyName38: String = item.getOnlyName(nestedShort);
+                                            var var1263: String;
                                             if (item.hasLevels()) {
                                                 var1263 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -1820,7 +1387,8 @@ class DefaultPause extends Pause {
                                             }
                                             var128 = (onlyName38 : LocaleString).add(var1263);
                                         case Talisman(_):
-                                            onlyName39 = item.getOnlyName(false);
+                                            var onlyName39: String = item.getOnlyName(nestedShort);
+                                            var var1272: String;
                                             if (item.hasLevels()) {
                                                 var1272 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -1828,7 +1396,8 @@ class DefaultPause extends Pause {
                                             }
                                             var128 = (onlyName39 : LocaleString).add(var1272);
                                         case BagItem(_):
-                                            onlyName40 = item.getOnlyName(false);
+                                            var onlyName40: String = item.getOnlyName(nestedShort);
+                                            var var1281: String;
                                             if (item.hasLevels()) {
                                                 var1281 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -1838,7 +1407,8 @@ class DefaultPause extends Pause {
                                         case __D_Passive:
                                             var128 = "";
                                         case Consumable(_):
-                                            onlyName41 = item.getOnlyName(false);
+                                            var onlyName41: String = item.getOnlyName(nestedShort);
+                                            var var1291: String;
                                             if (item.hasLevels()) {
                                                 var1291 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -1846,7 +1416,8 @@ class DefaultPause extends Pause {
                                             }
                                             var128 = (onlyName41 : LocaleString).add(var1291);
                                         case PreciousLoot(_):
-                                            onlyName42 = item.getOnlyName(false);
+                                            var onlyName42: String = item.getOnlyName(nestedShort);
+                                            var var1300: String;
                                             if (item.hasLevels()) {
                                                 var1300 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -1854,7 +1425,8 @@ class DefaultPause extends Pause {
                                             }
                                             var128 = (onlyName42 : LocaleString).add(var1300);
                                         case Meta(_):
-                                            onlyName43 = item.getOnlyName(false);
+                                            var onlyName43: String = item.getOnlyName(nestedShort);
+                                            var var1309: String;
                                             if (item.hasLevels()) {
                                                 var1309 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -1862,7 +1434,8 @@ class DefaultPause extends Pause {
                                             }
                                             var128 = (onlyName43 : LocaleString).add(var1309);
                                         case Perk(_):
-                                            onlyName44 = item.getOnlyName(false);
+                                            var onlyName44: String = item.getOnlyName(nestedShort);
+                                            var var1318: String;
                                             if (item.hasLevels()) {
                                                 var1318 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -1870,7 +1443,8 @@ class DefaultPause extends Pause {
                                             }
                                             var128 = (onlyName44 : LocaleString).add(var1318);
                                         case Skin(_):
-                                            onlyName45 = item.getOnlyName(false);
+                                            var onlyName45: String = item.getOnlyName(nestedShort);
+                                            var var1327: String;
                                             if (item.hasLevels()) {
                                                 var1327 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -1878,7 +1452,8 @@ class DefaultPause extends Pause {
                                             }
                                             var128 = (onlyName45 : LocaleString).add(var1327);
                                         case Head(_):
-                                            onlyName46 = item.getOnlyName(false);
+                                            var onlyName46: String = item.getOnlyName(nestedShort);
+                                            var var1336: String;
                                             if (item.hasLevels()) {
                                                 var1336 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -1886,7 +1461,8 @@ class DefaultPause extends Pause {
                                             }
                                             var128 = (onlyName46 : LocaleString).add(var1336);
                                         case Aspect(_):
-                                            onlyName47 = item.getOnlyName(false);
+                                            var onlyName47: String = item.getOnlyName(nestedShort);
+                                            var var1345: String;
                                             if (item.hasLevels()) {
                                                 var1345 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -1894,7 +1470,8 @@ class DefaultPause extends Pause {
                                             }
                                             var128 = (onlyName47 : LocaleString).add(var1345);
                                         case BossRushStatueUnlock(_):
-                                            onlyName48 = item.getOnlyName(false);
+                                            var onlyName48: String = item.getOnlyName(nestedShort);
+                                            var var1354: String;
                                             if (item.hasLevels()) {
                                                 var1354 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -1904,10 +1481,11 @@ class DefaultPause extends Pause {
                                     }
                                     var844 = langT4.untranslated("{" + var128 + "@CL}");
                                 } else {
+                                    var var182: Bool;
                                     if (tier12 == null) {
                                         if (item._itemData == null) {
-                                            dataItem6 = Data.item;
-                                            itemKind10 = item.kind;
+                                            var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                            var itemKind10: tool.InventItemKind = item.kind;
                                             switch (itemKind10) {
                                                 case Weapon(var1367):
                                                     var128 = var1367;
@@ -1950,14 +1528,14 @@ class DefaultPause extends Pause {
                                             }
                                             item._itemData = dataItem6.byId.get(var127);
                                         }
-                                        var182 = item._itemData.tier1 != null;
+                                        var182 = item._itemData.tier1 != (var127 = null);
                                     } else {
                                         var182 = false;
                                     }
                                     if (var182) {
                                         if (item._itemData == null) {
-                                            dataItem7 = Data.item;
-                                            itemKind11 = item.kind;
+                                            var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
+                                            var itemKind11: tool.InventItemKind = item.kind;
                                             switch (itemKind11) {
                                                 case Weapon(enumParam2423):
                                                     var127 = enumParam2423;
@@ -1991,19 +1569,20 @@ class DefaultPause extends Pause {
                                         var844 = item.getHtmlName(item._itemData.tier1);
                                     } else {
                                         if (tier12 == "Brutality") {
-                                            langT5 = Lang.t;
-                                            itemKind12 = item.kind;
+                                            var langT5: GetText = Lang.t;
+                                            var itemKind12: tool.InventItemKind = item.kind;
                                             switch (itemKind12) {
                                                 case Weapon(_):
-                                                    onlyName49 = item.getOnlyName(false);
+                                                    var onlyName49: String = item.getOnlyName(nestedShort);
                                                     if (item.hasLevels()) {
-                                                        var1421 = (" " : LocaleString).add(item.getNameSuffix());
+                                                        var128 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
-                                                        var1421 = "";
+                                                        var128 = "";
                                                     }
-                                                    var128 = (onlyName49 : LocaleString).add(var1421);
+                                                    var128 = (onlyName49 : LocaleString).add(var128);
                                                 case Active(_):
-                                                    onlyName50 = item.getOnlyName(false);
+                                                    var onlyName50: String = item.getOnlyName(nestedShort);
+                                                    var var1430: String;
                                                     if (item.hasLevels()) {
                                                         var1430 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
@@ -2011,7 +1590,8 @@ class DefaultPause extends Pause {
                                                     }
                                                     var128 = (onlyName50 : LocaleString).add(var1430);
                                                 case Talisman(_):
-                                                    onlyName51 = item.getOnlyName(false);
+                                                    var onlyName51: String = item.getOnlyName(nestedShort);
+                                                    var var1439: String;
                                                     if (item.hasLevels()) {
                                                         var1439 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
@@ -2019,7 +1599,8 @@ class DefaultPause extends Pause {
                                                     }
                                                     var128 = (onlyName51 : LocaleString).add(var1439);
                                                 case BagItem(_):
-                                                    onlyName52 = item.getOnlyName(false);
+                                                    var onlyName52: String = item.getOnlyName(nestedShort);
+                                                    var var1448: String;
                                                     if (item.hasLevels()) {
                                                         var1448 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
@@ -2029,7 +1610,8 @@ class DefaultPause extends Pause {
                                                 case __D_Passive:
                                                     var128 = "";
                                                 case Consumable(_):
-                                                    onlyName53 = item.getOnlyName(false);
+                                                    var onlyName53: String = item.getOnlyName(nestedShort);
+                                                    var var1458: String;
                                                     if (item.hasLevels()) {
                                                         var1458 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
@@ -2037,7 +1619,8 @@ class DefaultPause extends Pause {
                                                     }
                                                     var128 = (onlyName53 : LocaleString).add(var1458);
                                                 case PreciousLoot(_):
-                                                    onlyName54 = item.getOnlyName(false);
+                                                    var onlyName54: String = item.getOnlyName(nestedShort);
+                                                    var var1467: String;
                                                     if (item.hasLevels()) {
                                                         var1467 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
@@ -2045,7 +1628,8 @@ class DefaultPause extends Pause {
                                                     }
                                                     var128 = (onlyName54 : LocaleString).add(var1467);
                                                 case Meta(_):
-                                                    onlyName55 = item.getOnlyName(false);
+                                                    var onlyName55: String = item.getOnlyName(nestedShort);
+                                                    var var1476: String;
                                                     if (item.hasLevels()) {
                                                         var1476 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
@@ -2053,7 +1637,8 @@ class DefaultPause extends Pause {
                                                     }
                                                     var128 = (onlyName55 : LocaleString).add(var1476);
                                                 case Perk(_):
-                                                    onlyName56 = item.getOnlyName(false);
+                                                    var onlyName56: String = item.getOnlyName(nestedShort);
+                                                    var var1485: String;
                                                     if (item.hasLevels()) {
                                                         var1485 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
@@ -2061,7 +1646,8 @@ class DefaultPause extends Pause {
                                                     }
                                                     var128 = (onlyName56 : LocaleString).add(var1485);
                                                 case Skin(_):
-                                                    onlyName57 = item.getOnlyName(false);
+                                                    var onlyName57: String = item.getOnlyName(nestedShort);
+                                                    var var1494: String;
                                                     if (item.hasLevels()) {
                                                         var1494 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
@@ -2069,7 +1655,8 @@ class DefaultPause extends Pause {
                                                     }
                                                     var128 = (onlyName57 : LocaleString).add(var1494);
                                                 case Head(_):
-                                                    onlyName58 = item.getOnlyName(false);
+                                                    var onlyName58: String = item.getOnlyName(nestedShort);
+                                                    var var1503: String;
                                                     if (item.hasLevels()) {
                                                         var1503 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
@@ -2077,7 +1664,8 @@ class DefaultPause extends Pause {
                                                     }
                                                     var128 = (onlyName58 : LocaleString).add(var1503);
                                                 case Aspect(_):
-                                                    onlyName59 = item.getOnlyName(false);
+                                                    var onlyName59: String = item.getOnlyName(nestedShort);
+                                                    var var1512: String;
                                                     if (item.hasLevels()) {
                                                         var1512 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
@@ -2085,7 +1673,8 @@ class DefaultPause extends Pause {
                                                     }
                                                     var128 = (onlyName59 : LocaleString).add(var1512);
                                                 case BossRushStatueUnlock(_):
-                                                    onlyName60 = item.getOnlyName(false);
+                                                    var onlyName60: String = item.getOnlyName(nestedShort);
+                                                    var var1521: String;
                                                     if (item.hasLevels()) {
                                                         var1521 = (" " : LocaleString).add(item.getNameSuffix());
                                                     } else {
@@ -2096,19 +1685,20 @@ class DefaultPause extends Pause {
                                             var844 = langT5.untranslated("{" + var128 + "@BR}");
                                         } else {
                                             if (tier12 == "Tactic") {
-                                                langT6 = Lang.t;
-                                                itemKind13 = item.kind;
+                                                var langT6: GetText = Lang.t;
+                                                var itemKind13: tool.InventItemKind = item.kind;
                                                 switch (itemKind13) {
                                                     case Weapon(_):
-                                                        onlyName61 = item.getOnlyName(false);
+                                                        var onlyName61: String = item.getOnlyName(nestedShort);
                                                         if (item.hasLevels()) {
-                                                            var1540 = (" " : LocaleString).add(item.getNameSuffix());
+                                                            var128 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
-                                                            var1540 = "";
+                                                            var128 = "";
                                                         }
-                                                        var128 = (onlyName61 : LocaleString).add(var1540);
+                                                        var128 = (onlyName61 : LocaleString).add(var128);
                                                     case Active(_):
-                                                        onlyName62 = item.getOnlyName(false);
+                                                        var onlyName62: String = item.getOnlyName(nestedShort);
+                                                        var var1549: String;
                                                         if (item.hasLevels()) {
                                                             var1549 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
@@ -2116,7 +1706,8 @@ class DefaultPause extends Pause {
                                                         }
                                                         var128 = (onlyName62 : LocaleString).add(var1549);
                                                     case Talisman(_):
-                                                        onlyName63 = item.getOnlyName(false);
+                                                        var onlyName63: String = item.getOnlyName(nestedShort);
+                                                        var var1558: String;
                                                         if (item.hasLevels()) {
                                                             var1558 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
@@ -2124,7 +1715,8 @@ class DefaultPause extends Pause {
                                                         }
                                                         var128 = (onlyName63 : LocaleString).add(var1558);
                                                     case BagItem(_):
-                                                        onlyName64 = item.getOnlyName(false);
+                                                        var onlyName64: String = item.getOnlyName(nestedShort);
+                                                        var var1567: String;
                                                         if (item.hasLevels()) {
                                                             var1567 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
@@ -2134,7 +1726,8 @@ class DefaultPause extends Pause {
                                                     case __D_Passive:
                                                         var128 = "";
                                                     case Consumable(_):
-                                                        onlyName65 = item.getOnlyName(false);
+                                                        var onlyName65: String = item.getOnlyName(nestedShort);
+                                                        var var1577: String;
                                                         if (item.hasLevels()) {
                                                             var1577 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
@@ -2142,7 +1735,8 @@ class DefaultPause extends Pause {
                                                         }
                                                         var128 = (onlyName65 : LocaleString).add(var1577);
                                                     case PreciousLoot(_):
-                                                        onlyName66 = item.getOnlyName(false);
+                                                        var onlyName66: String = item.getOnlyName(nestedShort);
+                                                        var var1586: String;
                                                         if (item.hasLevels()) {
                                                             var1586 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
@@ -2150,7 +1744,8 @@ class DefaultPause extends Pause {
                                                         }
                                                         var128 = (onlyName66 : LocaleString).add(var1586);
                                                     case Meta(_):
-                                                        onlyName67 = item.getOnlyName(false);
+                                                        var onlyName67: String = item.getOnlyName(nestedShort);
+                                                        var var1595: String;
                                                         if (item.hasLevels()) {
                                                             var1595 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
@@ -2158,7 +1753,8 @@ class DefaultPause extends Pause {
                                                         }
                                                         var128 = (onlyName67 : LocaleString).add(var1595);
                                                     case Perk(_):
-                                                        onlyName68 = item.getOnlyName(false);
+                                                        var onlyName68: String = item.getOnlyName(nestedShort);
+                                                        var var1604: String;
                                                         if (item.hasLevels()) {
                                                             var1604 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
@@ -2166,7 +1762,8 @@ class DefaultPause extends Pause {
                                                         }
                                                         var128 = (onlyName68 : LocaleString).add(var1604);
                                                     case Skin(_):
-                                                        onlyName69 = item.getOnlyName(false);
+                                                        var onlyName69: String = item.getOnlyName(nestedShort);
+                                                        var var1613: String;
                                                         if (item.hasLevels()) {
                                                             var1613 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
@@ -2174,7 +1771,8 @@ class DefaultPause extends Pause {
                                                         }
                                                         var128 = (onlyName69 : LocaleString).add(var1613);
                                                     case Head(_):
-                                                        onlyName70 = item.getOnlyName(false);
+                                                        var onlyName70: String = item.getOnlyName(nestedShort);
+                                                        var var1622: String;
                                                         if (item.hasLevels()) {
                                                             var1622 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
@@ -2182,7 +1780,8 @@ class DefaultPause extends Pause {
                                                         }
                                                         var128 = (onlyName70 : LocaleString).add(var1622);
                                                     case Aspect(_):
-                                                        onlyName71 = item.getOnlyName(false);
+                                                        var onlyName71: String = item.getOnlyName(nestedShort);
+                                                        var var1631: String;
                                                         if (item.hasLevels()) {
                                                             var1631 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
@@ -2190,7 +1789,8 @@ class DefaultPause extends Pause {
                                                         }
                                                         var128 = (onlyName71 : LocaleString).add(var1631);
                                                     case BossRushStatueUnlock(_):
-                                                        onlyName72 = item.getOnlyName(false);
+                                                        var onlyName72: String = item.getOnlyName(nestedShort);
+                                                        var var1640: String;
                                                         if (item.hasLevels()) {
                                                             var1640 = (" " : LocaleString).add(item.getNameSuffix());
                                                         } else {
@@ -2201,19 +1801,20 @@ class DefaultPause extends Pause {
                                                 var844 = langT6.untranslated("{" + var128 + "@TA}");
                                             } else {
                                                 if (tier12 == "Survival") {
-                                                    langT7 = Lang.t;
-                                                    itemKind14 = item.kind;
+                                                    var langT7: GetText = Lang.t;
+                                                    var itemKind14: tool.InventItemKind = item.kind;
                                                     switch (itemKind14) {
                                                         case Weapon(_):
-                                                            onlyName73 = item.getOnlyName(false);
+                                                            var onlyName73: String = item.getOnlyName(nestedShort);
                                                             if (item.hasLevels()) {
-                                                                var1659 = (" " : LocaleString).add(item.getNameSuffix());
+                                                                var128 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
-                                                                var1659 = "";
+                                                                var128 = "";
                                                             }
-                                                            var128 = (onlyName73 : LocaleString).add(var1659);
+                                                            var128 = (onlyName73 : LocaleString).add(var128);
                                                         case Active(_):
-                                                            onlyName74 = item.getOnlyName(false);
+                                                            var onlyName74: String = item.getOnlyName(nestedShort);
+                                                            var var1668: String;
                                                             if (item.hasLevels()) {
                                                                 var1668 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2221,7 +1822,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var128 = (onlyName74 : LocaleString).add(var1668);
                                                         case Talisman(_):
-                                                            onlyName75 = item.getOnlyName(false);
+                                                            var onlyName75: String = item.getOnlyName(nestedShort);
+                                                            var var1677: String;
                                                             if (item.hasLevels()) {
                                                                 var1677 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2229,7 +1831,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var128 = (onlyName75 : LocaleString).add(var1677);
                                                         case BagItem(_):
-                                                            onlyName76 = item.getOnlyName(false);
+                                                            var onlyName76: String = item.getOnlyName(nestedShort);
+                                                            var var1686: String;
                                                             if (item.hasLevels()) {
                                                                 var1686 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2239,7 +1842,8 @@ class DefaultPause extends Pause {
                                                         case __D_Passive:
                                                             var128 = "";
                                                         case Consumable(_):
-                                                            onlyName77 = item.getOnlyName(false);
+                                                            var onlyName77: String = item.getOnlyName(nestedShort);
+                                                            var var1696: String;
                                                             if (item.hasLevels()) {
                                                                 var1696 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2247,7 +1851,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var128 = (onlyName77 : LocaleString).add(var1696);
                                                         case PreciousLoot(_):
-                                                            onlyName78 = item.getOnlyName(false);
+                                                            var onlyName78: String = item.getOnlyName(nestedShort);
+                                                            var var1705: String;
                                                             if (item.hasLevels()) {
                                                                 var1705 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2255,7 +1860,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var128 = (onlyName78 : LocaleString).add(var1705);
                                                         case Meta(_):
-                                                            onlyName79 = item.getOnlyName(false);
+                                                            var onlyName79: String = item.getOnlyName(nestedShort);
+                                                            var var1714: String;
                                                             if (item.hasLevels()) {
                                                                 var1714 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2263,7 +1869,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var128 = (onlyName79 : LocaleString).add(var1714);
                                                         case Perk(_):
-                                                            onlyName80 = item.getOnlyName(false);
+                                                            var onlyName80: String = item.getOnlyName(nestedShort);
+                                                            var var1723: String;
                                                             if (item.hasLevels()) {
                                                                 var1723 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2271,7 +1878,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var128 = (onlyName80 : LocaleString).add(var1723);
                                                         case Skin(_):
-                                                            onlyName81 = item.getOnlyName(false);
+                                                            var onlyName81: String = item.getOnlyName(nestedShort);
+                                                            var var1732: String;
                                                             if (item.hasLevels()) {
                                                                 var1732 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2279,7 +1887,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var128 = (onlyName81 : LocaleString).add(var1732);
                                                         case Head(_):
-                                                            onlyName82 = item.getOnlyName(false);
+                                                            var onlyName82: String = item.getOnlyName(nestedShort);
+                                                            var var1741: String;
                                                             if (item.hasLevels()) {
                                                                 var1741 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2287,7 +1896,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var128 = (onlyName82 : LocaleString).add(var1741);
                                                         case Aspect(_):
-                                                            onlyName83 = item.getOnlyName(false);
+                                                            var onlyName83: String = item.getOnlyName(nestedShort);
+                                                            var var1750: String;
                                                             if (item.hasLevels()) {
                                                                 var1750 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2295,7 +1905,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var128 = (onlyName83 : LocaleString).add(var1750);
                                                         case BossRushStatueUnlock(_):
-                                                            onlyName84 = item.getOnlyName(false);
+                                                            var onlyName84: String = item.getOnlyName(nestedShort);
+                                                            var var1759: String;
                                                             if (item.hasLevels()) {
                                                                 var1759 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2305,10 +1916,11 @@ class DefaultPause extends Pause {
                                                     }
                                                     var844 = langT7.untranslated("{" + var128 + "@SU}");
                                                 } else {
-                                                    itemKind15 = item.kind;
+                                                    var itemKind15: tool.InventItemKind = item.kind;
                                                     switch (itemKind15) {
                                                         case Weapon(_):
-                                                            onlyName85 = item.getOnlyName(false);
+                                                            var onlyName85: String = item.getOnlyName(nestedShort);
+                                                            var var1775: String;
                                                             if (item.hasLevels()) {
                                                                 var1775 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2316,7 +1928,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var844 = (onlyName85 : LocaleString).add(var1775);
                                                         case Active(_):
-                                                            onlyName86 = item.getOnlyName(false);
+                                                            var onlyName86: String = item.getOnlyName(nestedShort);
+                                                            var var1784: String;
                                                             if (item.hasLevels()) {
                                                                 var1784 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2324,7 +1937,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var844 = (onlyName86 : LocaleString).add(var1784);
                                                         case Talisman(_):
-                                                            onlyName87 = item.getOnlyName(false);
+                                                            var onlyName87: String = item.getOnlyName(nestedShort);
+                                                            var var1793: String;
                                                             if (item.hasLevels()) {
                                                                 var1793 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2332,7 +1946,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var844 = (onlyName87 : LocaleString).add(var1793);
                                                         case BagItem(_):
-                                                            onlyName88 = item.getOnlyName(false);
+                                                            var onlyName88: String = item.getOnlyName(nestedShort);
+                                                            var var1802: String;
                                                             if (item.hasLevels()) {
                                                                 var1802 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2342,7 +1957,8 @@ class DefaultPause extends Pause {
                                                         case __D_Passive:
                                                             var844 = "";
                                                         case Consumable(_):
-                                                            onlyName89 = item.getOnlyName(false);
+                                                            var onlyName89: String = item.getOnlyName(nestedShort);
+                                                            var var1812: String;
                                                             if (item.hasLevels()) {
                                                                 var1812 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2350,7 +1966,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var844 = (onlyName89 : LocaleString).add(var1812);
                                                         case PreciousLoot(_):
-                                                            onlyName90 = item.getOnlyName(false);
+                                                            var onlyName90: String = item.getOnlyName(nestedShort);
+                                                            var var1821: String;
                                                             if (item.hasLevels()) {
                                                                 var1821 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2358,7 +1975,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var844 = (onlyName90 : LocaleString).add(var1821);
                                                         case Meta(_):
-                                                            onlyName91 = item.getOnlyName(false);
+                                                            var onlyName91: String = item.getOnlyName(nestedShort);
+                                                            var var1830: String;
                                                             if (item.hasLevels()) {
                                                                 var1830 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2366,7 +1984,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var844 = (onlyName91 : LocaleString).add(var1830);
                                                         case Perk(_):
-                                                            onlyName92 = item.getOnlyName(false);
+                                                            var onlyName92: String = item.getOnlyName(nestedShort);
+                                                            var var1839: String;
                                                             if (item.hasLevels()) {
                                                                 var1839 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2374,7 +1993,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var844 = (onlyName92 : LocaleString).add(var1839);
                                                         case Skin(_):
-                                                            onlyName93 = item.getOnlyName(false);
+                                                            var onlyName93: String = item.getOnlyName(nestedShort);
+                                                            var var1848: String;
                                                             if (item.hasLevels()) {
                                                                 var1848 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2382,7 +2002,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var844 = (onlyName93 : LocaleString).add(var1848);
                                                         case Head(_):
-                                                            onlyName94 = item.getOnlyName(false);
+                                                            var onlyName94: String = item.getOnlyName(nestedShort);
+                                                            var var1857: String;
                                                             if (item.hasLevels()) {
                                                                 var1857 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2390,7 +2011,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var844 = (onlyName94 : LocaleString).add(var1857);
                                                         case Aspect(_):
-                                                            onlyName95 = item.getOnlyName(false);
+                                                            var onlyName95: String = item.getOnlyName(nestedShort);
+                                                            var var1866: String;
                                                             if (item.hasLevels()) {
                                                                 var1866 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2398,7 +2020,8 @@ class DefaultPause extends Pause {
                                                             }
                                                             var844 = (onlyName95 : LocaleString).add(var1866);
                                                         case BossRushStatueUnlock(_):
-                                                            onlyName96 = item.getOnlyName(false);
+                                                            var onlyName96: String = item.getOnlyName(nestedShort);
+                                                            var var1875: String;
                                                             if (item.hasLevels()) {
                                                                 var1875 = (" " : LocaleString).add(item.getNameSuffix());
                                                             } else {
@@ -2414,19 +2037,20 @@ class DefaultPause extends Pause {
                             }
                         } else {
                             if (mainTier == "Brutality") {
-                                langT8 = Lang.t;
-                                itemKind16 = item.kind;
+                                var langT8: GetText = Lang.t;
+                                var itemKind16: tool.InventItemKind = item.kind;
                                 switch (itemKind16) {
                                     case Weapon(_):
-                                        onlyName97 = item.getOnlyName(false);
+                                        var onlyName97: String = item.getOnlyName(rpShortName);
                                         if (item.hasLevels()) {
-                                            var1889 = (" " : LocaleString).add(item.getNameSuffix());
+                                            var127 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
-                                            var1889 = "";
+                                            var127 = "";
                                         }
-                                        var127 = (onlyName97 : LocaleString).add(var1889);
+                                        var127 = (onlyName97 : LocaleString).add(var127);
                                     case Active(_):
-                                        onlyName98 = item.getOnlyName(false);
+                                        var onlyName98: String = item.getOnlyName(rpShortName);
+                                        var var1898: String;
                                         if (item.hasLevels()) {
                                             var1898 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -2434,7 +2058,8 @@ class DefaultPause extends Pause {
                                         }
                                         var127 = (onlyName98 : LocaleString).add(var1898);
                                     case Talisman(_):
-                                        onlyName99 = item.getOnlyName(false);
+                                        var onlyName99: String = item.getOnlyName(rpShortName);
+                                        var var1907: String;
                                         if (item.hasLevels()) {
                                             var1907 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -2442,7 +2067,8 @@ class DefaultPause extends Pause {
                                         }
                                         var127 = (onlyName99 : LocaleString).add(var1907);
                                     case BagItem(_):
-                                        onlyName100 = item.getOnlyName(false);
+                                        var onlyName100: String = item.getOnlyName(rpShortName);
+                                        var var1916: String;
                                         if (item.hasLevels()) {
                                             var1916 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -2452,7 +2078,8 @@ class DefaultPause extends Pause {
                                     case __D_Passive:
                                         var127 = "";
                                     case Consumable(_):
-                                        onlyName101 = item.getOnlyName(false);
+                                        var onlyName101: String = item.getOnlyName(rpShortName);
+                                        var var1926: String;
                                         if (item.hasLevels()) {
                                             var1926 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -2460,7 +2087,8 @@ class DefaultPause extends Pause {
                                         }
                                         var127 = (onlyName101 : LocaleString).add(var1926);
                                     case PreciousLoot(_):
-                                        onlyName102 = item.getOnlyName(false);
+                                        var onlyName102: String = item.getOnlyName(rpShortName);
+                                        var var1935: String;
                                         if (item.hasLevels()) {
                                             var1935 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -2468,7 +2096,8 @@ class DefaultPause extends Pause {
                                         }
                                         var127 = (onlyName102 : LocaleString).add(var1935);
                                     case Meta(_):
-                                        onlyName103 = item.getOnlyName(false);
+                                        var onlyName103: String = item.getOnlyName(rpShortName);
+                                        var var1944: String;
                                         if (item.hasLevels()) {
                                             var1944 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -2476,7 +2105,8 @@ class DefaultPause extends Pause {
                                         }
                                         var127 = (onlyName103 : LocaleString).add(var1944);
                                     case Perk(_):
-                                        onlyName104 = item.getOnlyName(false);
+                                        var onlyName104: String = item.getOnlyName(rpShortName);
+                                        var var1953: String;
                                         if (item.hasLevels()) {
                                             var1953 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -2484,7 +2114,8 @@ class DefaultPause extends Pause {
                                         }
                                         var127 = (onlyName104 : LocaleString).add(var1953);
                                     case Skin(_):
-                                        onlyName105 = item.getOnlyName(false);
+                                        var onlyName105: String = item.getOnlyName(rpShortName);
+                                        var var1962: String;
                                         if (item.hasLevels()) {
                                             var1962 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -2492,7 +2123,8 @@ class DefaultPause extends Pause {
                                         }
                                         var127 = (onlyName105 : LocaleString).add(var1962);
                                     case Head(_):
-                                        onlyName106 = item.getOnlyName(false);
+                                        var onlyName106: String = item.getOnlyName(rpShortName);
+                                        var var1971: String;
                                         if (item.hasLevels()) {
                                             var1971 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -2500,7 +2132,8 @@ class DefaultPause extends Pause {
                                         }
                                         var127 = (onlyName106 : LocaleString).add(var1971);
                                     case Aspect(_):
-                                        onlyName107 = item.getOnlyName(false);
+                                        var onlyName107: String = item.getOnlyName(rpShortName);
+                                        var var1980: String;
                                         if (item.hasLevels()) {
                                             var1980 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -2508,7 +2141,8 @@ class DefaultPause extends Pause {
                                         }
                                         var127 = (onlyName107 : LocaleString).add(var1980);
                                     case BossRushStatueUnlock(_):
-                                        onlyName108 = item.getOnlyName(false);
+                                        var onlyName108: String = item.getOnlyName(rpShortName);
+                                        var var1989: String;
                                         if (item.hasLevels()) {
                                             var1989 = (" " : LocaleString).add(item.getNameSuffix());
                                         } else {
@@ -2519,19 +2153,20 @@ class DefaultPause extends Pause {
                                 var844 = langT8.untranslated("{" + var127 + "@BR}");
                             } else {
                                 if (mainTier == "Tactic") {
-                                    langT9 = Lang.t;
-                                    itemKind17 = item.kind;
+                                    var langT9: GetText = Lang.t;
+                                    var itemKind17: tool.InventItemKind = item.kind;
                                     switch (itemKind17) {
                                         case Weapon(_):
-                                            onlyName109 = item.getOnlyName(false);
+                                            var onlyName109: String = item.getOnlyName(rpShortName);
                                             if (item.hasLevels()) {
-                                                var2008 = (" " : LocaleString).add(item.getNameSuffix());
+                                                var127 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
-                                                var2008 = "";
+                                                var127 = "";
                                             }
-                                            var127 = (onlyName109 : LocaleString).add(var2008);
+                                            var127 = (onlyName109 : LocaleString).add(var127);
                                         case Active(_):
-                                            onlyName110 = item.getOnlyName(false);
+                                            var onlyName110: String = item.getOnlyName(rpShortName);
+                                            var var2017: String;
                                             if (item.hasLevels()) {
                                                 var2017 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -2539,7 +2174,8 @@ class DefaultPause extends Pause {
                                             }
                                             var127 = (onlyName110 : LocaleString).add(var2017);
                                         case Talisman(_):
-                                            onlyName111 = item.getOnlyName(false);
+                                            var onlyName111: String = item.getOnlyName(rpShortName);
+                                            var var2026: String;
                                             if (item.hasLevels()) {
                                                 var2026 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -2547,7 +2183,8 @@ class DefaultPause extends Pause {
                                             }
                                             var127 = (onlyName111 : LocaleString).add(var2026);
                                         case BagItem(_):
-                                            onlyName112 = item.getOnlyName(false);
+                                            var onlyName112: String = item.getOnlyName(rpShortName);
+                                            var var2035: String;
                                             if (item.hasLevels()) {
                                                 var2035 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -2557,7 +2194,8 @@ class DefaultPause extends Pause {
                                         case __D_Passive:
                                             var127 = "";
                                         case Consumable(_):
-                                            onlyName113 = item.getOnlyName(false);
+                                            var onlyName113: String = item.getOnlyName(rpShortName);
+                                            var var2045: String;
                                             if (item.hasLevels()) {
                                                 var2045 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -2565,7 +2203,8 @@ class DefaultPause extends Pause {
                                             }
                                             var127 = (onlyName113 : LocaleString).add(var2045);
                                         case PreciousLoot(_):
-                                            onlyName114 = item.getOnlyName(false);
+                                            var onlyName114: String = item.getOnlyName(rpShortName);
+                                            var var2054: String;
                                             if (item.hasLevels()) {
                                                 var2054 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -2573,7 +2212,8 @@ class DefaultPause extends Pause {
                                             }
                                             var127 = (onlyName114 : LocaleString).add(var2054);
                                         case Meta(_):
-                                            onlyName115 = item.getOnlyName(false);
+                                            var onlyName115: String = item.getOnlyName(rpShortName);
+                                            var var2063: String;
                                             if (item.hasLevels()) {
                                                 var2063 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -2581,7 +2221,8 @@ class DefaultPause extends Pause {
                                             }
                                             var127 = (onlyName115 : LocaleString).add(var2063);
                                         case Perk(_):
-                                            onlyName116 = item.getOnlyName(false);
+                                            var onlyName116: String = item.getOnlyName(rpShortName);
+                                            var var2072: String;
                                             if (item.hasLevels()) {
                                                 var2072 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -2589,7 +2230,8 @@ class DefaultPause extends Pause {
                                             }
                                             var127 = (onlyName116 : LocaleString).add(var2072);
                                         case Skin(_):
-                                            onlyName117 = item.getOnlyName(false);
+                                            var onlyName117: String = item.getOnlyName(rpShortName);
+                                            var var2081: String;
                                             if (item.hasLevels()) {
                                                 var2081 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -2597,7 +2239,8 @@ class DefaultPause extends Pause {
                                             }
                                             var127 = (onlyName117 : LocaleString).add(var2081);
                                         case Head(_):
-                                            onlyName118 = item.getOnlyName(false);
+                                            var onlyName118: String = item.getOnlyName(rpShortName);
+                                            var var2090: String;
                                             if (item.hasLevels()) {
                                                 var2090 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -2605,7 +2248,8 @@ class DefaultPause extends Pause {
                                             }
                                             var127 = (onlyName118 : LocaleString).add(var2090);
                                         case Aspect(_):
-                                            onlyName119 = item.getOnlyName(false);
+                                            var onlyName119: String = item.getOnlyName(rpShortName);
+                                            var var2099: String;
                                             if (item.hasLevels()) {
                                                 var2099 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -2613,7 +2257,8 @@ class DefaultPause extends Pause {
                                             }
                                             var127 = (onlyName119 : LocaleString).add(var2099);
                                         case BossRushStatueUnlock(_):
-                                            onlyName120 = item.getOnlyName(false);
+                                            var onlyName120: String = item.getOnlyName(rpShortName);
+                                            var var2108: String;
                                             if (item.hasLevels()) {
                                                 var2108 = (" " : LocaleString).add(item.getNameSuffix());
                                             } else {
@@ -2624,19 +2269,20 @@ class DefaultPause extends Pause {
                                     var844 = langT9.untranslated("{" + var127 + "@TA}");
                                 } else {
                                     if (mainTier == "Survival") {
-                                        langT10 = Lang.t;
-                                        itemKind18 = item.kind;
+                                        var langT10: GetText = Lang.t;
+                                        var itemKind18: tool.InventItemKind = item.kind;
                                         switch (itemKind18) {
                                             case Weapon(_):
-                                                onlyName121 = item.getOnlyName(false);
+                                                var onlyName121: String = item.getOnlyName(rpShortName);
                                                 if (item.hasLevels()) {
-                                                    var2127 = (" " : LocaleString).add(item.getNameSuffix());
+                                                    var127 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
-                                                    var2127 = "";
+                                                    var127 = "";
                                                 }
-                                                var127 = (onlyName121 : LocaleString).add(var2127);
+                                                var127 = (onlyName121 : LocaleString).add(var127);
                                             case Active(_):
-                                                onlyName122 = item.getOnlyName(false);
+                                                var onlyName122: String = item.getOnlyName(rpShortName);
+                                                var var2136: String;
                                                 if (item.hasLevels()) {
                                                     var2136 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2644,7 +2290,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var127 = (onlyName122 : LocaleString).add(var2136);
                                             case Talisman(_):
-                                                onlyName123 = item.getOnlyName(false);
+                                                var onlyName123: String = item.getOnlyName(rpShortName);
+                                                var var2145: String;
                                                 if (item.hasLevels()) {
                                                     var2145 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2652,7 +2299,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var127 = (onlyName123 : LocaleString).add(var2145);
                                             case BagItem(_):
-                                                onlyName124 = item.getOnlyName(false);
+                                                var onlyName124: String = item.getOnlyName(rpShortName);
+                                                var var2154: String;
                                                 if (item.hasLevels()) {
                                                     var2154 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2662,7 +2310,8 @@ class DefaultPause extends Pause {
                                             case __D_Passive:
                                                 var127 = "";
                                             case Consumable(_):
-                                                onlyName125 = item.getOnlyName(false);
+                                                var onlyName125: String = item.getOnlyName(rpShortName);
+                                                var var2164: String;
                                                 if (item.hasLevels()) {
                                                     var2164 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2670,7 +2319,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var127 = (onlyName125 : LocaleString).add(var2164);
                                             case PreciousLoot(_):
-                                                onlyName126 = item.getOnlyName(false);
+                                                var onlyName126: String = item.getOnlyName(rpShortName);
+                                                var var2173: String;
                                                 if (item.hasLevels()) {
                                                     var2173 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2678,7 +2328,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var127 = (onlyName126 : LocaleString).add(var2173);
                                             case Meta(_):
-                                                onlyName127 = item.getOnlyName(false);
+                                                var onlyName127: String = item.getOnlyName(rpShortName);
+                                                var var2182: String;
                                                 if (item.hasLevels()) {
                                                     var2182 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2686,7 +2337,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var127 = (onlyName127 : LocaleString).add(var2182);
                                             case Perk(_):
-                                                onlyName128 = item.getOnlyName(false);
+                                                var onlyName128: String = item.getOnlyName(rpShortName);
+                                                var var2191: String;
                                                 if (item.hasLevels()) {
                                                     var2191 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2694,7 +2346,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var127 = (onlyName128 : LocaleString).add(var2191);
                                             case Skin(_):
-                                                onlyName129 = item.getOnlyName(false);
+                                                var onlyName129: String = item.getOnlyName(rpShortName);
+                                                var var2200: String;
                                                 if (item.hasLevels()) {
                                                     var2200 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2702,7 +2355,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var127 = (onlyName129 : LocaleString).add(var2200);
                                             case Head(_):
-                                                onlyName130 = item.getOnlyName(false);
+                                                var onlyName130: String = item.getOnlyName(rpShortName);
+                                                var var2209: String;
                                                 if (item.hasLevels()) {
                                                     var2209 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2710,7 +2364,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var127 = (onlyName130 : LocaleString).add(var2209);
                                             case Aspect(_):
-                                                onlyName131 = item.getOnlyName(false);
+                                                var onlyName131: String = item.getOnlyName(rpShortName);
+                                                var var2218: String;
                                                 if (item.hasLevels()) {
                                                     var2218 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2718,7 +2373,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var127 = (onlyName131 : LocaleString).add(var2218);
                                             case BossRushStatueUnlock(_):
-                                                onlyName132 = item.getOnlyName(false);
+                                                var onlyName132: String = item.getOnlyName(rpShortName);
+                                                var var2227: String;
                                                 if (item.hasLevels()) {
                                                     var2227 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2728,10 +2384,11 @@ class DefaultPause extends Pause {
                                         }
                                         var844 = langT10.untranslated("{" + var127 + "@SU}");
                                     } else {
-                                        itemKind19 = item.kind;
+                                        var itemKind19: tool.InventItemKind = item.kind;
                                         switch (itemKind19) {
                                             case Weapon(_):
-                                                onlyName133 = item.getOnlyName(false);
+                                                var onlyName133: String = item.getOnlyName(rpShortName);
+                                                var var2243: String;
                                                 if (item.hasLevels()) {
                                                     var2243 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2739,7 +2396,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var844 = (onlyName133 : LocaleString).add(var2243);
                                             case Active(_):
-                                                onlyName134 = item.getOnlyName(false);
+                                                var onlyName134: String = item.getOnlyName(rpShortName);
+                                                var var2252: String;
                                                 if (item.hasLevels()) {
                                                     var2252 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2747,7 +2405,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var844 = (onlyName134 : LocaleString).add(var2252);
                                             case Talisman(_):
-                                                onlyName135 = item.getOnlyName(false);
+                                                var onlyName135: String = item.getOnlyName(rpShortName);
+                                                var var2261: String;
                                                 if (item.hasLevels()) {
                                                     var2261 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2755,7 +2414,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var844 = (onlyName135 : LocaleString).add(var2261);
                                             case BagItem(_):
-                                                onlyName136 = item.getOnlyName(false);
+                                                var onlyName136: String = item.getOnlyName(rpShortName);
+                                                var var2270: String;
                                                 if (item.hasLevels()) {
                                                     var2270 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2765,7 +2425,8 @@ class DefaultPause extends Pause {
                                             case __D_Passive:
                                                 var844 = "";
                                             case Consumable(_):
-                                                onlyName137 = item.getOnlyName(false);
+                                                var onlyName137: String = item.getOnlyName(rpShortName);
+                                                var var2280: String;
                                                 if (item.hasLevels()) {
                                                     var2280 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2773,7 +2434,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var844 = (onlyName137 : LocaleString).add(var2280);
                                             case PreciousLoot(_):
-                                                onlyName138 = item.getOnlyName(false);
+                                                var onlyName138: String = item.getOnlyName(rpShortName);
+                                                var var2289: String;
                                                 if (item.hasLevels()) {
                                                     var2289 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2781,7 +2443,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var844 = (onlyName138 : LocaleString).add(var2289);
                                             case Meta(_):
-                                                onlyName139 = item.getOnlyName(false);
+                                                var onlyName139: String = item.getOnlyName(rpShortName);
+                                                var var2298: String;
                                                 if (item.hasLevels()) {
                                                     var2298 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2789,7 +2452,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var844 = (onlyName139 : LocaleString).add(var2298);
                                             case Perk(_):
-                                                onlyName140 = item.getOnlyName(false);
+                                                var onlyName140: String = item.getOnlyName(rpShortName);
+                                                var var2307: String;
                                                 if (item.hasLevels()) {
                                                     var2307 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2797,7 +2461,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var844 = (onlyName140 : LocaleString).add(var2307);
                                             case Skin(_):
-                                                onlyName141 = item.getOnlyName(false);
+                                                var onlyName141: String = item.getOnlyName(rpShortName);
+                                                var var2316: String;
                                                 if (item.hasLevels()) {
                                                     var2316 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2805,7 +2470,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var844 = (onlyName141 : LocaleString).add(var2316);
                                             case Head(_):
-                                                onlyName142 = item.getOnlyName(false);
+                                                var onlyName142: String = item.getOnlyName(rpShortName);
+                                                var var2325: String;
                                                 if (item.hasLevels()) {
                                                     var2325 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2813,7 +2479,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var844 = (onlyName142 : LocaleString).add(var2325);
                                             case Aspect(_):
-                                                onlyName143 = item.getOnlyName(false);
+                                                var onlyName143: String = item.getOnlyName(rpShortName);
+                                                var var2334: String;
                                                 if (item.hasLevels()) {
                                                     var2334 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2821,7 +2488,8 @@ class DefaultPause extends Pause {
                                                 }
                                                 var844 = (onlyName143 : LocaleString).add(var2334);
                                             case BossRushStatueUnlock(_):
-                                                onlyName144 = item.getOnlyName(false);
+                                                var onlyName144: String = item.getOnlyName(rpShortName);
+                                                var var2343: String;
                                                 if (item.hasLevels()) {
                                                     var2343 = (" " : LocaleString).add(item.getNameSuffix());
                                                 } else {
@@ -2844,9 +2512,9 @@ class DefaultPause extends Pause {
                 this.backpackTextFlow.addChild(this.labelBackpackSwap);
             }
             this.backpackFlow.onBeforeReflow = function() {
-        this.skillBackpack.onResize();
-        this.backpackTextFlow.set_needReflow(true);
-    };
+                this.skillBackpack.onResize();
+                this.backpackTextFlow.set_needReflow(true);
+            };
             this.backpackTextFlow.onBeforeReflow = () -> this.backpackName.onResize();
         }
         this.flowPerks = new h2d.Flow(null);
@@ -2855,96 +2523,81 @@ class DefaultPause extends Pause {
         this.root.addChildAt(this.flowPerks, 2);
         this.reflowPerks();
         this.flowPerks.onBeforeReflow = function() {
-        var pL2: HSprite;
-        var var40: Float;
-        var pL: HSprite;
-        var frameData2: FrameData;
-        var realX2: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var24: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight: Float;
-        var pL3: HSprite;
-        var pixelScale: Float;
-        var pF: h2d.Flow;
-        var var125: Int;
-        var pBmp: h2d.Bitmap;
-        var arg0PixelScale: Float;
-        var pT: Text;
-        var flowPerksMaxWidth: Float;
-        var bmpTile: h2d.Tile;
-        var width2: Int;
-        this.reflowPerks();
-        for (p in this.perks) {
-            if (p.l != null) {
-                pL2 = p.l;
-                var40 = cast(this.flowPerks.maxWidth, Int) - 6.0 * this.get_pixelScale();
-                pL = p.l;
-                if (!pL.destroyed && pL.lib != null && pL.groupName != null && pL.frameData != null) {
-                    frameData2 = pL.frameData;
-                    pL.rawTile.setPosition(frameData2.x, frameData2.y);
-                    pL.rawTile.setSize(frameData2.wid, frameData2.hei);
-                    realX2 = frameData2.realX;
-                    realY2 = frameData2.realY;
-                    realWid2 = frameData2.realWid;
-                    realHei2 = frameData2.realHei;
-                    var24 = new h2d.col.IPoint();
-                    if (!pL.pivot.isUndefined && !pL.pivot.usingFactor) {
-                        var24.x = -Std.int(pL.pivot.coordX + realX2);
-                        var24.y = -Std.int(pL.pivot.coordY + realY2);
+            this.reflowPerks();
+            for (p in this.perks) {
+                if (p.l != null) {
+                    var pL2: HSprite = p.l;
+                    var var40: Float = cast(this.flowPerks.maxWidth, Int) - 6.0 * this.get_pixelScale();
+                    var pL: HSprite = p.l;
+                    var var24: h2d.col.IPoint;
+                    if (!pL.destroyed && pL.lib != null && pL.groupName != null && pL.frameData != null) {
+                        var frameData2: FrameData = pL.frameData;
+                        pL.rawTile.setPosition(frameData2.x, frameData2.y);
+                        pL.rawTile.setSize(frameData2.wid, frameData2.hei);
+                        var realX2: Float = frameData2.realX;
+                        var realY2: Float = frameData2.realY;
+                        var realWid2: Float = frameData2.realWid;
+                        var realHei2: Float = frameData2.realHei;
+                        var24 = new h2d.col.IPoint();
+                        var rpPivot = pL.pivot;
+                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                            var24.x = -Std.int(pL.pivot.coordX + realX2);
+                            var24.y = -Std.int(pL.pivot.coordY + realY2);
+                        } else {
+                            var rpPivot2 = pL.pivot;
+                            if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
+                                var24.x = -Std.int(realWid2 * pL.pivot.centerFactorX + realX2);
+                                var24.y = -Std.int(realHei2 * pL.pivot.centerFactorY + realY2);
+                            }
+                        }
                     } else {
-                        if (!pL.pivot.isUndefined && pL.pivot.usingFactor) {
-                            var24.x = -Std.int(realWid2 * pL.pivot.centerFactorX + realX2);
-                            var24.y = -Std.int(realHei2 * pL.pivot.centerFactorY + realY2);
+                        var rawTileWidth: Float = pL.rawTile.width;
+                        var rawTileHeight: Float = pL.rawTile.height;
+                        var24 = new h2d.col.IPoint();
+                        var rpPivot3 = pL.pivot;
+                        if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
+                            var24.x = -Std.int(pL.pivot.coordX);
+                            var24.y = -Std.int(pL.pivot.coordY);
+                        } else {
+                            var rpPivot4 = pL.pivot;
+                            if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
+                                var24.x = -Std.int(rawTileWidth * pL.pivot.centerFactorX);
+                                var24.y = -Std.int(rawTileHeight * pL.pivot.centerFactorY);
+                            }
                         }
                     }
-                } else {
-                    rawTileWidth = pL.rawTile.width;
-                    rawTileHeight = pL.rawTile.height;
-                    var24 = new h2d.col.IPoint();
-                    if (!pL.pivot.isUndefined && !pL.pivot.usingFactor) {
-                        var24.x = -Std.int(pL.pivot.coordX);
-                        var24.y = -Std.int(pL.pivot.coordY);
-                    } else {
-                        if (!pL.pivot.isUndefined && pL.pivot.usingFactor) {
-                            var24.x = -Std.int(rawTileWidth * pL.pivot.centerFactorX);
-                            var24.y = -Std.int(rawTileHeight * pL.pivot.centerFactorY);
-                        }
-                    }
+                    pL.rawTile.dx = var24.x;
+                    pL.rawTile.dy = var24.y;
+                    pL2.posChanged = true;
+                    pL2.scaleX = var40 / pL.rawTile.width;
+                    var pL3: HSprite = p.l;
+                    var pixelScale: Float = this.get_pixelScale();
+                    pL3.posChanged = true;
+                    pL3.scaleY = pixelScale;
                 }
-                pL.rawTile.dx = var24.x;
-                pL.rawTile.dy = var24.y;
-                pL2.posChanged = true;
-                pL2.scaleX = var40 / pL.rawTile.width;
-                pL3 = p.l;
-                pixelScale = this.get_pixelScale();
-                pL3.posChanged = true;
-                pL3.scaleY = pixelScale;
+                var pF: h2d.Flow = p.f;
+                var var125: Int = Std.int(2.0 * this.get_pixelScale());
+                pF.set_paddingLeft(var125);
+                pF.set_paddingRight(var125);
+                p.f.set_horizontalSpacing(Std.int(2.0 * this.get_pixelScale()));
+                var pBmp: h2d.Bitmap = p.bmp;
+                var arg0PixelScale: Float = this.get_pixelScale();
+                pBmp.posChanged = true;
+                pBmp.scaleX = arg0PixelScale;
+                pBmp.posChanged = true;
+                pBmp.scaleY = arg0PixelScale;
+                var pT: Text = p.t;
+                var flowPerksMaxWidth: Float = cast(this.flowPerks.maxWidth, Int);
+                var bmpTile: h2d.Tile = p.bmp.tile;
+                var width2: Int = bmpTile.width;
+                var lineWidth = flowPerksMaxWidth - width2 * p.bmp.scaleX - p.f.horizontalSpacing - (p.f.paddingLeft : Int) * 2;
+                pT.maxWidthWanted = lineWidth;
+                pT.onResize();
+                p.t.onResize();
+                p.f.set_minHeight(Std.int(cast(this.flowPerks.maxHeight, Int) / this.getMaxPerksPerPage()));
+                p.f.reflow();
             }
-            pF = p.f;
-            var125 = Std.int(2.0 * this.get_pixelScale());
-            pF.set_paddingLeft(var125);
-            pF.set_paddingRight(var125);
-            p.f.set_horizontalSpacing(Std.int(2.0 * this.get_pixelScale()));
-            pBmp = p.bmp;
-            arg0PixelScale = this.get_pixelScale();
-            pBmp.posChanged = true;
-            pBmp.scaleX = arg0PixelScale;
-            pBmp.posChanged = true;
-            pBmp.scaleY = arg0PixelScale;
-            pT = p.t;
-            flowPerksMaxWidth = cast(this.flowPerks.maxWidth, Int);
-            bmpTile = p.bmp.tile;
-            width2 = bmpTile.width;
-            pT.maxWidthWanted = flowPerksMaxWidth - bmpTile.width * p.bmp.scaleX - p.f.horizontalSpacing - (p.f.paddingLeft : Int) * 2;
-            pT.onResize();
-            p.t.onResize();
-            p.f.set_minHeight(Std.int(cast(this.flowPerks.maxHeight, Int) / this.getMaxPerksPerPage()));
-            p.f.reflow();
-        }
-    };
+        };
         this.fbPerks = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 0, null);
         this.fbPerks.alpha = 0.2;
         this.root.addChildAt(this.fbPerks, 1);
@@ -2953,10 +2606,6 @@ class DefaultPause extends Pause {
         this.locked = false;
         this.onResize();
         var tw2: Tweenie = this.tw;
-        
-        
-        
-
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, cast 0, 1.0, TType.TBurnIn, 100.0);
     }
 
@@ -3211,10 +2860,11 @@ class DefaultPause extends Pause {
         }
         this.bg.onResize();
         this.title.onResize();
+        {
         var title3: Text = this.title;
         var var113: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var title2: Text = this.title;
-        var var120: Int = Std.int(var113 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
+        var var120: Float = Std.int(var113 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
         title3.posChanged = true;
         title3.x = var120;
         var title4: Text = this.title;
@@ -3228,9 +2878,10 @@ class DefaultPause extends Pause {
         var var130: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var title5: Text = this.title;
         var var136: Float = title5.get_textHeight() * title5.scaleY;
-        var var144: Float = cast(v02, Float) * 0.01 * var130 - Std.int(var136);
+        var var144: Float = (cast(v02, Float) * 0.01 * var130 - Std.int(var136)) * 0.5;
         title4.posChanged = true;
-        title4.y = var144 * 0.5;
+        title4.y = var144;
+        }
         this.weaLeft.onResize();
         var var152: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg5: BG = this.bg;
@@ -3254,19 +2905,20 @@ class DefaultPause extends Pause {
         var var196: Float = var180 - (var185 + var187 * var191);
         var padV: Int = Std.int((var196 - this.weaLeft.hei * 2) / 3.0);
         var weaLeft2: NewItemDesc = this.weaLeft;
-        var v04: Null<Float> = (cast Data.gui.byId.get("pa_paddingLeftRight") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var rpGuiKey = "pa_paddingLeftRight";
+        var v04: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v04 == null) {
-            throw "Castle - GUI : there is no float value for " + "pa_paddingLeftRight";
+            throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
         var var215: Float = cast(v04, Float) * this.get_pixelScale();
         weaLeft2.posChanged = true;
         weaLeft2.x = var215;
         var weaLeft3: NewItemDesc = this.weaLeft;
         var bg2: BG = this.bg;
-        var var219: String = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
-        var v08: Null<Float> = (cast Data.gui.byId.get(var219) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        rpGuiKey = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
+        var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v08 == null) {
-            throw "Castle - GUI : there is no float value for " + var219;
+            throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
         var process4: Process = bg2.process;
         var var231: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -3327,41 +2979,40 @@ class DefaultPause extends Pause {
         var flowMiddleSki2: h2d.Flow = this.flowMiddleSki;
         flowMiddleSki2.posChanged = true;
         flowMiddleSki2.x = this.skillLeft.x + this.skillLeft.wid;
+        {
         var flowMiddleSki3: h2d.Flow = this.flowMiddleSki;
         var var342: Float = this.skillLeft.y + (this.skillLeft.hei - this.flowMiddleSki.get_outerHeight()) * 0.5;
         flowMiddleSki3.posChanged = true;
         flowMiddleSki3.y = var342;
+        }
         this.skillRight.onResize();
+        {
         var skillRight2: NewItemDesc = this.skillRight;
         var var353: Float = this.flowMiddleSki.x + this.flowMiddleSki.get_outerWidth();
         skillRight2.posChanged = true;
         skillRight2.x = var353;
+        }
         var skillRight3: NewItemDesc = this.skillRight;
         skillRight3.posChanged = true;
         skillRight3.y = this.skillLeft.y;
         var backpackFlowHeight: Int = Std.int(this.get_pixelScale() * 42.0);
+        {
         var amulet2: NewItemDesc = this.amulet;
         var var51: Float = this.weaRight.x + this.weaRight.wid + Std.int(8.0 * this.get_pixelScale());
         amulet2.posChanged = true;
         amulet2.x = var51;
+        }
         var amulet3: NewItemDesc = this.amulet;
         amulet3.posChanged = true;
         amulet3.y = this.weaLeft.y;
         var amulet4: NewItemDesc = this.amulet;
-        var var379: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        var var383: Float = var379 - this.amulet.x;
-        var v09: Null<Float> = (cast Data.gui.byId.get("pa_paddingLeftRight") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        var var383: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - this.amulet.x;
+        rpGuiKey = "pa_paddingLeftRight";
+        var v09: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v09 == null) {
-            throw "Castle - GUI : there is no float value for " + "pa_paddingLeftRight";
+            throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
-        var51 = cast(v09, Float) * this.get_pixelScale();
-        var var50: Float = var383 - var51;
-        if (this.hasBackpack) {
-            var51 = this.weaRight.hei - backpackFlowHeight - padV;
-        } else {
-            var51 = -1.0;
-        }
-        amulet4.onResize(var50, var51);
+        amulet4.onResize(var383 - cast(v09, Float) * this.get_pixelScale(), this.hasBackpack ? this.weaRight.hei - backpackFlowHeight - padV : -1.0);
         if (this.hasBackpack) {
             var backpackFlow2: h2d.Flow = this.backpackFlow;
             var backpackBox2: UIBox = this.backpackBox;
@@ -3383,11 +3034,15 @@ class DefaultPause extends Pause {
             var skillBackpack3: Skill = this.skillBackpack;
             skillBackpack3.posChanged = true;
             skillBackpack3.y = 0.0;
+            var rpTextA = this.backpackTextFlow;
+            var rpTextB = this.backpackTextFlow;
             var amuletWid: Int = this.amulet.wid;
             var skillBackpack4: Skill = this.skillBackpack;
-            var var447: Int = Skill.ICONBG_SIZE;
-            var var59: Int = (skillBackpack4.mainBg == null ? 0 : 2);
-            this.backpackTextFlow.set_minWidth(this.backpackTextFlow.set_maxWidth(amuletWid - Std.int(skillBackpack4.get_pixelScale() * (var447 + var59))));
+
+
+            var rpIcon: Float = Skill.ICONBG_SIZE + (skillBackpack4.mainBg == null ? 0 : 2);
+            var rpSize = skillBackpack4.get_pixelScale() * rpIcon;
+            rpTextA.set_minWidth(rpTextB.set_maxWidth(amuletWid - Std.int(rpSize)));
             this.backpackTextFlow.set_minHeight(this.backpackTextFlow.set_maxHeight(backpackFlowHeight));
             this.backpackFlow.reflow();
         }
@@ -3414,43 +3069,31 @@ class DefaultPause extends Pause {
         if (this.tierBar != null) {
             this.tierBar.onResize();
         }
+        {
         var botMenu2: h2d.Flow = this.botMenu;
         var var547: Int = Std.int(this.get_pixelScale() * 10.0);
         botMenu2.set_paddingLeft(var547);
         botMenu2.set_paddingRight(var547);
+        }
         for (var76 in this.options) {
             var76.t.onResize();
-            var var555: Int;
-            var555 = 0;
+            var var555: Int = 0;
             if (this.tierBar != null) {
-                var tierBar2: TierBar;
-                tierBar2 = this.tierBar;
+                var tierBar2: TierBar = this.tierBar;
                 var555 += Std.int(Math.round(tierBar2.widAsk * tierBar2.get_pixelScale()) * 3 + Std.int(2.0 * tierBar2.get_pixelScale()) * 2);
             }
-            var t2: Text;
-            t2 = var76.t;
+            var t2: Text = var76.t;
             var var580: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var591: Float;
-            var591 = (var580 - var555 - this.botMenu.paddingLeft * 2) / this.options.length;
-            var var592: Int;
-            var592 = Std.int(var591);
-            var properties: h2d.Flow.FlowProperties;
-            properties = this.botMenu.getProperties(var76.t);
-            var var595: Null<Int>;
-            var595 = var592;
-            properties.minWidth = var595;
-            t2.maxWidthWanted = cast(var595, Int);
+            var var591: Float = (var580 - var555 - this.botMenu.paddingLeft * 2) / this.options.length;
+            var var592: Int = Std.int(var591);
+            var properties: h2d.Flow.FlowProperties = this.botMenu.getProperties(var76.t);
+            var rpWanted: Float = cast((properties.minWidth = var592), Int);
+            t2.maxWidthWanted = rpWanted;
             t2.onResize();
-            var inter2: h2d.Interactive;
-            inter2 = var76.inter;
-            var properties2: h2d.Flow.FlowProperties;
-            properties2 = this.botMenu.getProperties(var76.t);
-            var minWidth2: Null<Int>;
-            minWidth2 = properties2.minWidth;
-            inter2.width = cast(properties2.minWidth, Int) / var76.t.scaleX;
+            var inter2: h2d.Interactive = var76.inter;
+            inter2.width = cast(this.botMenu.getProperties(var76.t).minWidth, Int) / var76.t.scaleX;
             var76.inter.height = var76.t.get_textHeight();
-            var var615: Int;
-            var615 = Std.int(this.get_pixelScale() * 2.0);
+            var var615: Int = Std.int(this.get_pixelScale() * 2.0);
             this.botMenu.getProperties(var76.t).paddingTop = -var615;
         }
         var botMenu3: h2d.Flow = this.botMenu;
@@ -3463,9 +3106,10 @@ class DefaultPause extends Pause {
         }
         var process7: Process = bg6.process;
         var var635: Float = cast(v05, Float) * 0.01;
-        var var640: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        botMenu3.set_minHeight(botMenu4.set_maxHeight(Std.int(var635 * var640)));
+        var rpHeight = var635 * (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
+        botMenu3.set_minHeight(botMenu4.set_maxHeight(Std.int(rpHeight)));
         this.botMenu.reflow();
+        {
         var botMenu5: h2d.Flow = this.botMenu;
         var var654: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var bg3: BG = this.bg;
@@ -3478,6 +3122,7 @@ class DefaultPause extends Pause {
         var var668: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         botMenu5.posChanged = true;
         botMenu5.y = var654 - cast(v06, Float) * 0.01 * var668;
+        }
         var selection2: HSprite = this.selection;
         var pixelScale5: Float = this.get_pixelScale();
         selection2.posChanged = true;
@@ -3499,45 +3144,28 @@ class DefaultPause extends Pause {
         var var718: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
         var var738: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
         var var807: h3d.Vector;
-        var var809: Null<Float>;
-        var var819: Int;
-        if (Main.ME.options.assistMode.enabled) {
-            if (this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                var selectionColor: h3d.Vector;
-                selectionColor = this.selection.color;
-                var var755: Null<Float>;
+        if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+            {
+            var selectionColor: h3d.Vector = this.selection.color;
+            var var755: Null<Float> = 1.0;
+            if (var755 == null) {
                 var755 = 1.0;
-                if (var755 == null) {
-                    var755 = 1.0;
-                }
-                var var763: Int;
-                var763 = Std.int(cast(var755, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var763 >> 16 & 255) / 255.0;
-                selectionColor.y = (var763 >> 8 & 255) / 255.0;
-                selectionColor.z = (var763 & 255) / 255.0;
-                selectionColor.w = (var763 >>> 24) / 255.0;
-                this.options[this.curOptionId].t.set_textColor(10060031);
-            } else {
-                this.options[this.curOptionId].t.set_textColor(16777215);
-                var807 = this.selection.color;
-                var809 = 1.0;
-                if (var809 == null) {
-                    var809 = 1.0;
-                }
-                var819 = Std.int(cast(var809, Float) * 255.0) << 24 | 16777215;
-                var807.x = (var819 >> 16 & 255) / 255.0;
-                var807.y = (var819 >> 8 & 255) / 255.0;
-                var807.z = (var819 & 255) / 255.0;
-                var807.w = (var819 >>> 24) / 255.0;
             }
+            var var763: Int = Std.int(cast(var755, Float) * 255.0) << 24 | 10060031;
+            selectionColor.x = (var763 >> 16 & 255) / 255.0;
+            selectionColor.y = (var763 >> 8 & 255) / 255.0;
+            selectionColor.z = (var763 & 255) / 255.0;
+            selectionColor.w = (var763 >>> 24) / 255.0;
+            }
+            this.options[this.curOptionId].t.set_textColor(10060031);
         } else {
             this.options[this.curOptionId].t.set_textColor(16777215);
             var807 = this.selection.color;
-            var809 = 1.0;
+            var var809: Null<Float> = 1.0;
             if (var809 == null) {
                 var809 = 1.0;
             }
-            var819 = Std.int(cast(var809, Float) * 255.0) << 24 | 16777215;
+            var var819: Int = Std.int(cast(var809, Float) * 255.0) << 24 | 16777215;
             var807.x = (var819 >> 16 & 255) / 255.0;
             var807.y = (var819 >> 8 & 255) / 255.0;
             var807.z = (var819 & 255) / 255.0;
@@ -3584,1310 +3212,405 @@ class DefaultPause extends Pause {
         if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
             var var231: Bool;
             if (this.curOptionId < this.options.length - 1) {
-                var controller12: tool.Controller.ControllerAccess;
-                controller12 = this.controller;
-                var var224: Bool;
-                if (!controller12.manualLock && !controller12.parent.isLocked && (controller12.parent.exclusiveId == null || controller12.parent.exclusiveId == controller12.id) && !(Sys.time() < controller12.parent.suspendTimer)) {
-                    var parent3: tool.Controller;
-                    parent3 = controller12.parent;
-                    var var204: Bool;
-                    if (!parent3.padIsDown(parent3.get_bindings().padA[13]) && !parent3.padIsDown(parent3.get_bindings().padB[13]) && !parent3.padIsDown(parent3.get_bindings().padC[13])) {
-                        var var170: Int;
-                        var170 = parent3.get_bindings().primary[13];
-                        var var178: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var170 >= 0 ? hxd.Key.isDown(var170) : false);
-                        var var24: Bool;
-                        if (!var178) {
-                            var var182: Int;
-                            var182 = parent3.get_bindings().secondary[13];
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var182 >= 0) {
-                                var24 = hxd.Key.isDown(var182);
-                            } else {
-                                var24 = false;
-                            }
-                        } else {
-                            var24 = true;
-                        }
-                        if (!var24) {
-                            var var194: Int;
-                            var194 = parent3.get_bindings().third[13];
-                            var var26: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var194 >= 0 ? hxd.Key.isDown(var194) : false);
-                            var204 = var26;
-                        } else {
-                            var204 = true;
-                        }
-                    } else {
-                        var204 = true;
-                    }
-                    var224 = var204 || parent3.padIsDown(parent3.defaultInputsForDir(13)[0]) || parent3.padIsDown(parent3.defaultInputsForDir(13)[1]);
-                } else {
-                    var224 = false;
-                }
-                var231 = var224 && !this.cd.fastCheck.exists(54525952);
+                var controller12: tool.Controller.ControllerAccess = this.controller;
+                var231 = ((controller12.isDownDir(13)) : Bool) && !this.cd.fastCheck.exists(54525952);
             } else {
-                var controller13: tool.Controller.ControllerAccess;
-                controller13 = this.controller;
-                if (!controller13.manualLock && !controller13.parent.isLocked && (controller13.parent.exclusiveId == null || controller13.parent.exclusiveId == controller13.id) && !(Sys.time() < controller13.parent.suspendTimer)) {
-                    var parent4: tool.Controller;
-                    parent4 = controller13.parent;
-                    var var311: Bool;
-                    if (!parent4.padIsPressed(parent4.get_bindings().padA[13]) && !parent4.padIsPressed(parent4.get_bindings().padB[13]) && !parent4.padIsPressed(parent4.get_bindings().padC[13])) {
-                        var var273: Int;
-                        var273 = parent4.get_bindings().primary[13];
-                        var var283: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var273 >= 0 ? hxd.Key.isPressed(var273) : false);
-                        var var297: Bool;
-                        if (!var283) {
-                            var var287: Int;
-                            var287 = parent4.get_bindings().secondary[13];
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var287 >= 0) {
-                                var297 = hxd.Key.isPressed(var287);
-                            } else {
-                                var297 = false;
-                            }
-                        } else {
-                            var297 = true;
-                        }
-                        if (!var297) {
-                            var var301: Int;
-                            var301 = parent4.get_bindings().third[13];
-                            var var27: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var301 >= 0 ? hxd.Key.isPressed(var301) : false);
-                            var311 = var27;
-                        } else {
-                            var311 = true;
-                        }
-                    } else {
-                        var311 = true;
-                    }
-                    var231 = var311 || parent4.padIsPressed(parent4.defaultInputsForDir(13)[0]) || parent4.padIsPressed(parent4.defaultInputsForDir(13)[1]);
-                } else {
-                    var231 = false;
-                }
+                var controller13: tool.Controller.ControllerAccess = this.controller;
+                var231 = controller13.isPressedDir(13);
             }
             if (var231) {
-                var var334: Int;
-                var334 = this.curOptionId + 1;
-                if (var334 == this.options.length) {
-                    var334 = 0;
-                }
-                if (var334 < 0) {
-                    var334 = this.options.length - 1;
-                }
-                if (this.curOptionId != var334) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                }
-                this.curOptionId = var334;
-                var globalToLocal2: h2d.col.Point;
-                globalToLocal2 = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-                var var362: Float;
-                var362 = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-                var var381: Float;
-                var381 = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-                var var448: h3d.Vector;
-                var var450: Null<Float>;
-                var var460: Int;
-                if (Main.ME.options.assistMode.enabled) {
-                    if (this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                        var selectionColor: h3d.Vector;
-                        selectionColor = this.selection.color;
-                        var var396: Null<Float>;
-                        var396 = 1.0;
-                        if (var396 == null) {
-                            var396 = 1.0;
-                        }
-                        var var404: Int;
-                        var404 = Std.int(cast(var396, Float) * 255.0) << 24 | 10060031;
-                        selectionColor.x = (var404 >> 16 & 255) / 255.0;
-                        selectionColor.y = (var404 >> 8 & 255) / 255.0;
-                        selectionColor.z = (var404 & 255) / 255.0;
-                        selectionColor.w = (var404 >>> 24) / 255.0;
-                        this.options[this.curOptionId].t.set_textColor(10060031);
-                    } else {
-                        this.options[this.curOptionId].t.set_textColor(16777215);
-                        var448 = this.selection.color;
-                        var450 = 1.0;
-                        if (var450 == null) {
-                            var450 = 1.0;
-                        }
-                        var460 = Std.int(cast(var450, Float) * 255.0) << 24 | 16777215;
-                        var448.x = (var460 >> 16 & 255) / 255.0;
-                        var448.y = (var460 >> 8 & 255) / 255.0;
-                        var448.z = (var460 & 255) / 255.0;
-                        var448.w = (var460 >>> 24) / 255.0;
+                {
+                    var var334: Int = this.curOptionId + 1;
+                    if (var334 == this.options.length) {
+                        var334 = 0;
                     }
+                    if (var334 < 0) {
+                        var334 = this.options.length - 1;
+                    }
+                    if (this.curOptionId != var334) {
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                    }
+                    this.curOptionId = var334;
+                }
+                var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+                var var362: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+                var var381: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+                if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                    var selectionColor: h3d.Vector = this.selection.color;
+                    var var396: Null<Float> = 1.0;
+                    if (var396 == null) {
+                        var396 = 1.0;
+                    }
+                    var var404: Int = Std.int(cast(var396, Float) * 255.0) << 24 | 10060031;
+                    selectionColor.x = (var404 >> 16 & 255) / 255.0;
+                    selectionColor.y = (var404 >> 8 & 255) / 255.0;
+                    selectionColor.z = (var404 & 255) / 255.0;
+                    selectionColor.w = (var404 >>> 24) / 255.0;
+                    this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
-                    var448 = this.selection.color;
-                    var450 = 1.0;
+                    var var448: h3d.Vector = this.selection.color;
+                    var var450: Null<Float> = 1.0;
                     if (var450 == null) {
                         var450 = 1.0;
                     }
-                    var460 = Std.int(cast(var450, Float) * 255.0) << 24 | 16777215;
+                    var var460: Int = Std.int(cast(var450, Float) * 255.0) << 24 | 16777215;
                     var448.x = (var460 >> 16 & 255) / 255.0;
                     var448.y = (var460 >> 8 & 255) / 255.0;
                     var448.z = (var460 & 255) / 255.0;
                     var448.w = (var460 >>> 24) / 255.0;
                 }
-                var selection2: HSprite;
-                selection2 = this.selection;
+                var selection2: HSprite = this.selection;
                 selection2.posChanged = true;
                 selection2.x = var362;
-                var selection3: HSprite;
-                selection3 = this.selection;
+                var selection3: HSprite = this.selection;
                 selection3.posChanged = true;
                 selection3.y = var381;
-                var cd2: Cooldown;
-                cd2 = this.cd;
-                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
-                var cd3: Cooldown;
-                cd3 = this.cd;
+                var cd2: Cooldown = this.cd;
+                var rtTimer4324 = this.cd;
+                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer4324.baseFps, false, null);
+                var cd3: Cooldown = this.cd;
                 cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var var695: Bool;
             if (this.curOptionId > 0) {
-                var controller14: tool.Controller.ControllerAccess;
-                controller14 = this.controller;
-                var var688: Bool;
-                if (!controller14.manualLock && !controller14.parent.isLocked && (controller14.parent.exclusiveId == null || controller14.parent.exclusiveId == controller14.id) && !(Sys.time() < controller14.parent.suspendTimer)) {
-                    var parent5: tool.Controller;
-                    parent5 = controller14.parent;
-                    var var668: Bool;
-                    if (!parent5.padIsDown(parent5.get_bindings().padA[11]) && !parent5.padIsDown(parent5.get_bindings().padB[11]) && !parent5.padIsDown(parent5.get_bindings().padC[11])) {
-                        var var629: Int;
-                        var629 = parent5.get_bindings().primary[11];
-                        var var639: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var629 >= 0 ? hxd.Key.isDown(var629) : false);
-                        var var653: Bool;
-                        if (!var639) {
-                            var var643: Int;
-                            var643 = parent5.get_bindings().secondary[11];
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var643 >= 0) {
-                                var653 = hxd.Key.isDown(var643);
-                            } else {
-                                var653 = false;
-                            }
-                        } else {
-                            var653 = true;
-                        }
-                        if (!var653) {
-                            var var657: Int;
-                            var657 = parent5.get_bindings().third[11];
-                            var var667: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var657 >= 0 ? hxd.Key.isDown(var657) : false);
-                            var668 = var667;
-                        } else {
-                            var668 = true;
-                        }
-                    } else {
-                        var668 = true;
-                    }
-                    var688 = var668 || parent5.padIsDown(parent5.defaultInputsForDir(11)[0]) || parent5.padIsDown(parent5.defaultInputsForDir(11)[1]);
-                } else {
-                    var688 = false;
-                }
-                var695 = var688 && !this.cd.fastCheck.exists(54525952);
+                var controller14: tool.Controller.ControllerAccess = this.controller;
+                var695 = ((controller14.isDownDir(11)) : Bool) && !this.cd.fastCheck.exists(54525952);
             } else {
-                var controller15: tool.Controller.ControllerAccess;
-                controller15 = this.controller;
-                if (!controller15.manualLock && !controller15.parent.isLocked && (controller15.parent.exclusiveId == null || controller15.parent.exclusiveId == controller15.id) && !(Sys.time() < controller15.parent.suspendTimer)) {
-                    var parent6: tool.Controller;
-                    parent6 = controller15.parent;
-                    var var775: Bool;
-                    if (!parent6.padIsPressed(parent6.get_bindings().padA[11]) && !parent6.padIsPressed(parent6.get_bindings().padB[11]) && !parent6.padIsPressed(parent6.get_bindings().padC[11])) {
-                        var var737: Int;
-                        var737 = parent6.get_bindings().primary[11];
-                        var var747: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var737 >= 0 ? hxd.Key.isPressed(var737) : false);
-                        var var761: Bool;
-                        if (!var747) {
-                            var var751: Int;
-                            var751 = parent6.get_bindings().secondary[11];
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var751 >= 0) {
-                                var761 = hxd.Key.isPressed(var751);
-                            } else {
-                                var761 = false;
-                            }
-                        } else {
-                            var761 = true;
-                        }
-                        if (!var761) {
-                            var var765: Int;
-                            var765 = parent6.get_bindings().third[11];
-                            var var64: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var765 >= 0 ? hxd.Key.isPressed(var765) : false);
-                            var775 = var64;
-                        } else {
-                            var775 = true;
-                        }
-                    } else {
-                        var775 = true;
-                    }
-                    var695 = var775 || parent6.padIsPressed(parent6.defaultInputsForDir(11)[0]) || parent6.padIsPressed(parent6.defaultInputsForDir(11)[1]);
-                } else {
-                    var695 = false;
-                }
+                var controller15: tool.Controller.ControllerAccess = this.controller;
+                var695 = controller15.isPressedDir(11);
             }
             if (var695) {
-                var var798: Int;
-                var798 = this.curOptionId - 1;
-                if (var798 == this.options.length) {
-                    var798 = 0;
-                }
-                if (var798 < 0) {
-                    var798 = this.options.length - 1;
-                }
-                if (this.curOptionId != var798) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                }
-                this.curOptionId = var798;
-                var globalToLocal3: h2d.col.Point;
-                globalToLocal3 = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-                var var844: Float;
-                var844 = globalToLocal3.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-                var var866: Float;
-                var866 = globalToLocal3.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-                var var942: h3d.Vector;
-                var var944: Null<Float>;
-                var var954: Int;
-                if (Main.ME.options.assistMode.enabled) {
-                    if (this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                        var selectionColor2: h3d.Vector;
-                        selectionColor2 = this.selection.color;
-                        var var888: Null<Float>;
-                        var888 = 1.0;
-                        if (var888 == null) {
-                            var888 = 1.0;
-                        }
-                        var var898: Int;
-                        var898 = Std.int(cast(var888, Float) * 255.0) << 24 | 10060031;
-                        selectionColor2.x = (var898 >> 16 & 255) / 255.0;
-                        selectionColor2.y = (var898 >> 8 & 255) / 255.0;
-                        selectionColor2.z = (var898 & 255) / 255.0;
-                        selectionColor2.w = (var898 >>> 24) / 255.0;
-                        this.options[this.curOptionId].t.set_textColor(10060031);
-                    } else {
-                        this.options[this.curOptionId].t.set_textColor(16777215);
-                        var942 = this.selection.color;
-                        var944 = 1.0;
-                        if (var944 == null) {
-                            var944 = 1.0;
-                        }
-                        var954 = Std.int(cast(var944, Float) * 255.0) << 24 | 16777215;
-                        var942.x = (var954 >> 16 & 255) / 255.0;
-                        var942.y = (var954 >> 8 & 255) / 255.0;
-                        var942.z = (var954 & 255) / 255.0;
-                        var942.w = (var954 >>> 24) / 255.0;
+                {
+                    var var798: Int = this.curOptionId - 1;
+                    if (var798 == this.options.length) {
+                        var798 = 0;
                     }
+                    if (var798 < 0) {
+                        var798 = this.options.length - 1;
+                    }
+                    if (this.curOptionId != var798) {
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                    }
+                    this.curOptionId = var798;
+                }
+                var globalToLocal3: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+                var var844: Float = globalToLocal3.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+                var var866: Float = globalToLocal3.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+                if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                    var selectionColor2: h3d.Vector = this.selection.color;
+                    var var888: Null<Float> = 1.0;
+                    if (var888 == null) {
+                        var888 = 1.0;
+                    }
+                    var var898: Int = Std.int(cast(var888, Float) * 255.0) << 24 | 10060031;
+                    selectionColor2.x = (var898 >> 16 & 255) / 255.0;
+                    selectionColor2.y = (var898 >> 8 & 255) / 255.0;
+                    selectionColor2.z = (var898 & 255) / 255.0;
+                    selectionColor2.w = (var898 >>> 24) / 255.0;
+                    this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
-                    var942 = this.selection.color;
-                    var944 = 1.0;
+                    var var942: h3d.Vector = this.selection.color;
+                    var var944: Null<Float> = 1.0;
                     if (var944 == null) {
                         var944 = 1.0;
                     }
-                    var954 = Std.int(cast(var944, Float) * 255.0) << 24 | 16777215;
+                    var var954: Int = Std.int(cast(var944, Float) * 255.0) << 24 | 16777215;
                     var942.x = (var954 >> 16 & 255) / 255.0;
                     var942.y = (var954 >> 8 & 255) / 255.0;
                     var942.z = (var954 & 255) / 255.0;
                     var942.w = (var954 >>> 24) / 255.0;
                 }
-                var selection4: HSprite;
-                selection4 = this.selection;
+                var selection4: HSprite = this.selection;
                 selection4.posChanged = true;
                 selection4.x = var844;
-                var selection5: HSprite;
-                selection5 = this.selection;
+                var selection5: HSprite = this.selection;
                 selection5.posChanged = true;
                 selection5.y = var866;
-                var cd4: Cooldown;
-                cd4 = this.cd;
-                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
-                var cd5: Cooldown;
-                cd5 = this.cd;
+                var cd4: Cooldown = this.cd;
+                var rtTimer8707 = this.cd;
+                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer8707.baseFps, false, null);
+                var cd5: Cooldown = this.cd;
                 cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller16: tool.Controller.ControllerAccess = this.controller;
-            var var1187: Bool;
-            if (!controller16.manualLock && !controller16.parent.isLocked && (controller16.parent.exclusiveId == null || controller16.parent.exclusiveId == controller16.id) && !(Sys.time() < controller16.parent.suspendTimer)) {
-                var parent7: tool.Controller;
-                parent7 = controller16.parent;
-                var var1167: Bool;
-                if (!parent7.padIsDown(parent7.get_bindings().padA[12]) && !parent7.padIsDown(parent7.get_bindings().padB[12]) && !parent7.padIsDown(parent7.get_bindings().padC[12])) {
-                    var var1128: Int;
-                    var1128 = parent7.get_bindings().primary[12];
-                    var var1138: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1128 >= 0 ? hxd.Key.isDown(var1128) : false);
-                    var var1152: Bool;
-                    if (!var1138) {
-                        var var1142: Int;
-                        var1142 = parent7.get_bindings().secondary[12];
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1142 >= 0) {
-                            var1152 = hxd.Key.isDown(var1142);
-                        } else {
-                            var1152 = false;
-                        }
-                    } else {
-                        var1152 = true;
-                    }
-                    if (!var1152) {
-                        var var1156: Int;
-                        var1156 = parent7.get_bindings().third[12];
-                        var var1166: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1156 >= 0 ? hxd.Key.isDown(var1156) : false);
-                        var1167 = var1166;
-                    } else {
-                        var1167 = true;
-                    }
-                } else {
-                    var1167 = true;
-                }
-                var1187 = var1167 || parent7.padIsDown(parent7.defaultInputsForDir(12)[0]) || parent7.padIsDown(parent7.defaultInputsForDir(12)[1]);
-            } else {
-                var1187 = false;
-            }
+            var var1187: Bool = controller16.isDownDir(12);
             var var1289: Bool;
             if (!var1187) {
-                var controller2: tool.Controller.ControllerAccess;
-                controller2 = this.controller;
-                var var1286: Bool;
-                if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                    var parent8: tool.Controller;
-                    parent8 = controller2.parent;
-                    var var1266: Bool;
-                    if (!parent8.padIsDown(parent8.get_bindings().padA[10]) && !parent8.padIsDown(parent8.get_bindings().padB[10]) && !parent8.padIsDown(parent8.get_bindings().padC[10])) {
-                        var var1229: Int;
-                        var1229 = parent8.get_bindings().primary[10];
-                        var var1239: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1229 >= 0 ? hxd.Key.isDown(var1229) : false);
-                        var var1252: Bool;
-                        if (!var1239) {
-                            var var1243: Int;
-                            var1243 = parent8.get_bindings().secondary[10];
-                            if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1243 >= 0) {
-                                var1252 = hxd.Key.isDown(var1243);
-                            } else {
-                                var1252 = false;
-                            }
-                        } else {
-                            var1252 = true;
-                        }
-                        if (!var1252) {
-                            var var1256: Int;
-                            var1256 = parent8.get_bindings().third[10];
-                            var var67: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1256 >= 0 ? hxd.Key.isDown(var1256) : false);
-                            var1266 = var67;
-                        } else {
-                            var1266 = true;
-                        }
-                    } else {
-                        var1266 = true;
-                    }
-                    var1286 = var1266 || parent8.padIsDown(parent8.defaultInputsForDir(10)[0]) || parent8.padIsDown(parent8.defaultInputsForDir(10)[1]);
-                } else {
-                    var1286 = false;
-                }
-                var1289 = !var1286;
+                var controller2: tool.Controller.ControllerAccess = this.controller;
+                var1289 = !((controller2.isDownDir(10)) : Bool);
             } else {
                 var1289 = false;
             }
             if (var1289) {
-                var cd6: Cooldown;
-                cd6 = this.cd;
+                var cd6: Cooldown = this.cd;
                 for (var1296 in cd6.cdList) {
                     if (var1296.k == 218103808) {
-                        var cdList2: Array<CdInst>;
-                        cdList2 = cast cd6.cdList;
-                        cd6.cdList.remove(var1296);
+                        var cdList2: Array<CdInst> = cast cd6.cdList;
+                        cdList2.remove(var1296);
                         var1296.frames = 0.0;
                         var1296.cb = null;
-                        var k2: Int;
-                        k2 = var1296.k;
                         cd6.fastCheck.remove(var1296.k);
                         break;
                     }
                 }
             }
             var controller17: tool.Controller.ControllerAccess = this.controller;
-            var var1386: Bool;
-            if (!controller17.manualLock && !controller17.parent.isLocked && (controller17.parent.exclusiveId == null || controller17.parent.exclusiveId == controller17.id) && !(Sys.time() < controller17.parent.suspendTimer)) {
-                var parent9: tool.Controller;
-                parent9 = controller17.parent;
-                if (!parent9.padIsDown(parent9.get_bindings().padA[27]) && !parent9.padIsDown(parent9.get_bindings().padB[27]) && !parent9.padIsDown(parent9.get_bindings().padC[27])) {
-                    var var1348: Int;
-                    var1348 = parent9.get_bindings().primary[27];
-                    var var1358: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1348 >= 0 ? hxd.Key.isDown(var1348) : false);
-                    var var1372: Bool;
-                    if (!var1358) {
-                        var var1362: Int;
-                        var1362 = parent9.get_bindings().secondary[27];
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1362 >= 0) {
-                            var1372 = hxd.Key.isDown(var1362);
-                        } else {
-                            var1372 = false;
-                        }
-                    } else {
-                        var1372 = true;
-                    }
-                    if (!var1372) {
-                        var var1376: Int;
-                        var1376 = parent9.get_bindings().third[27];
-                        var var69: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1376 >= 0 ? hxd.Key.isDown(var1376) : false);
-                        var1386 = var69;
-                    } else {
-                        var1386 = true;
-                    }
-                } else {
-                    var1386 = true;
-                }
-            } else {
-                var1386 = false;
-            }
+            var var1386: Bool = controller17.isDown(27);
             var var1467: Bool;
             if (!var1386) {
-                var controller3: tool.Controller.ControllerAccess;
-                controller3 = this.controller;
-                if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                    var parent10: tool.Controller;
-                    parent10 = controller3.parent;
-                    if (!parent10.padIsDown(parent10.get_bindings().padA[12]) && !parent10.padIsDown(parent10.get_bindings().padB[12]) && !parent10.padIsDown(parent10.get_bindings().padC[12])) {
-                        var var1430: Int;
-                        var1430 = parent10.get_bindings().primary[12];
-                        var var1440: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1430 >= 0 ? hxd.Key.isDown(var1430) : false);
-                        var var1453: Bool;
-                        if (!var1440) {
-                            var var1444: Int;
-                            var1444 = parent10.get_bindings().secondary[12];
-                            if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1444 >= 0) {
-                                var1453 = hxd.Key.isDown(var1444);
-                            } else {
-                                var1453 = false;
-                            }
-                        } else {
-                            var1453 = true;
-                        }
-                        if (!var1453) {
-                            var var1457: Int;
-                            var1457 = parent10.get_bindings().third[12];
-                            var var72: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1457 >= 0 ? hxd.Key.isDown(var1457) : false);
-                            var1467 = var72;
-                        } else {
-                            var1467 = true;
-                        }
-                    } else {
-                        var1467 = true;
-                    }
-                } else {
-                    var1467 = false;
-                }
+                var controller3: tool.Controller.ControllerAccess = this.controller;
+                var1467 = controller3.isDown(12);
             } else {
                 var1467 = true;
             }
             var var1667: Bool;
             if (!var1467) {
-                var controller18: tool.Controller.ControllerAccess;
-                controller18 = this.controller;
-                var var1477: Int;
-                var1477 = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks: Array<Int>;
-                cameraSticks = controller18.getCameraSticks(true);
-                var rightDeadZone2: Null<Float>;
-                rightDeadZone2 = controller18.rightDeadZone;
-                var var1495: Float;
-                if (!controller18.manualLock && !controller18.parent.isLocked && (controller18.parent.exclusiveId == null || controller18.parent.exclusiveId == controller18.id) && !(Sys.time() < controller18.parent.suspendTimer)) {
-                    var parent11: tool.Controller;
-                    parent11 = controller18.parent;
-                    var var1499: Int;
-                    var1499 = parent11.get_bindings().primary[31];
-                    var var1508: Bool = (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1499 >= 0 ? hxd.Key.isDown(var1499) : false);
-                    var var1521: Bool;
-                    if (!var1508) {
-                        var var1512: Int;
-                        var1512 = parent11.get_bindings().secondary[31];
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1512 >= 0) {
-                            var1521 = hxd.Key.isDown(var1512);
-                        } else {
-                            var1521 = false;
-                        }
-                    } else {
-                        var1521 = true;
-                    }
-                    var var77: Bool;
-                    if (!var1521) {
-                        var var1525: Int;
-                        var1525 = parent11.get_bindings().third[31];
-                        if (parent11.mode & tool.Controller.ENABLE_KEY != 0 && var1525 >= 0) {
-                            var77 = hxd.Key.isDown(var1525);
-                        } else {
-                            var77 = false;
-                        }
-                    } else {
-                        var77 = true;
-                    }
-                    if (!(!var77 && !parent11.padIsDown(parent11.get_bindings().padA[31]) && !parent11.padIsDown(parent11.get_bindings().padB[31])) || parent11.padIsDown(parent11.get_bindings().padC[31])) {
-                        var1495 = -1.0 * var1477;
-                    } else {
-                        var parent2: tool.Controller;
-                        parent2 = controller18.parent;
-                        var var1565: Int;
-                        var1565 = parent2.get_bindings().primary[29];
-                        var var1575: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1565 >= 0 ? hxd.Key.isDown(var1565) : false);
-                        var var78: Bool;
-                        if (!var1575) {
-                            var var1579: Int;
-                            var1579 = parent2.get_bindings().secondary[29];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1579 >= 0) {
-                                var78 = hxd.Key.isDown(var1579);
-                            } else {
-                                var78 = false;
-                            }
-                        } else {
-                            var78 = true;
-                        }
-                        var var80: Bool;
-                        if (!var78) {
-                            var var1591: Int;
-                            var1591 = parent2.get_bindings().third[29];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1591 >= 0) {
-                                var80 = hxd.Key.isDown(var1591);
-                            } else {
-                                var80 = false;
-                            }
-                        } else {
-                            var80 = true;
-                        }
-                        if (!(!var80 && !parent2.padIsDown(parent2.get_bindings().padA[29]) && !parent2.padIsDown(parent2.get_bindings().padB[29])) || parent2.padIsDown(parent2.get_bindings().padC[29])) {
-                            var1495 = 1.0 * var1477;
-                        } else {
-                            if (controller18.parent.gc == null) {
-                                var1495 = 0.0;
-                            } else {
-                                var var1629: Float;
-                                var1629 = 0.0;
-                                for (var1633 in cameraSticks) {
-                                    var parent12: tool.Controller;
-                                    parent12 = controller18.parent;
-                                    var parentGc: GamePad;
-                                    parentGc = controller18.parent.gc;
-                                    var var1640: Float;
-                                    if (rightDeadZone2 == null) {
-                                        var1640 = -1.0;
-                                    } else {
-                                        var var1641: Float;
-                                        var1641 = cast(rightDeadZone2, Float);
-                                        var1640 = (var1641 < 0.0 ? 0.0 : (var1641 > 1.0 ? 1.0 : var1641));
-                                    }
-                                    var var1661: Float;
-                                    if (parentGc.device != null) {
-                                        var var1646: Int;
-                                        var1646 = GamePad.MAPPING[var1633];
-                                        var var1655: Float;
-                                        if (var1646 > -1 && var1646 < parentGc.device.values.length) {
-                                            var device2: hxd.Pad;
-                                            device2 = parentGc.device;
-                                            var1655 = parentGc.device.values[var1646];
-                                        } else {
-                                            var1655 = 0.0;
-                                        }
-                                        var var1660: Float = (var1640 < 0.0 ? parentGc.deadZone : var1640);
-                                        var1661 = (-var1660 < var1655 && var1655 < var1660 ? 0.0 : var1655);
-                                    } else {
-                                        var1661 = 0.0;
-                                    }
-                                    var1629 += var1661;
-                                }
-                                var1495 = var1629 * var1477;
-                            }
-                        }
-                    }
-                } else {
-                    var1495 = 0.0;
-                }
-                var1667 = var1495 < 0.0;
+                var controller18: tool.Controller.ControllerAccess = this.controller;
+                var var1477: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks: Array<Int> = controller18.getCameraSticks(true);
+                var back = 31;
+                var forward = 29;
+                var rightDeadZone2: Null<Float> = controller18.rightDeadZone;
+                var1667 = (((if (controller18.isInputLocked()) 0.0 else if (controller18.parent.isHeld(back)) -1.0 * var1477 else if (controller18.parent.isHeld(forward)) 1.0 * var1477 else if (controller18.parent.gc == null) 0.0 else {
+                    var total: Float = 0.0;
+                    for (stick in cameraSticks) total += controller18.parent.gc.stickValue(stick, rightDeadZone2);
+                    total * var1477;
+                })) : Float) < 0.0;
             } else {
                 var1667 = true;
             }
             if (var1667) {
-                var weaLeft2: NewItemDesc;
-                weaLeft2 = this.weaLeft;
-                var var1668: Bool = (weaLeft2.scrollableMask == null ? false : weaLeft2.scrollableContentHeight > weaLeft2.scrollableMask.height);
-                if (var1668) {
-                    var scrollableContent2: h2d.Layers;
-                    scrollableContent2 = weaLeft2.scrollableContent;
-                    var var1679: Float;
-                    var1679 = scrollableContent2.y - Std.int(weaLeft2.get_pixelScale() * 5.0);
+                var weaLeft2: NewItemDesc = this.weaLeft;
+                if ((((weaLeft2.scrollableMask == null ? false : weaLeft2.scrollableContentHeight > weaLeft2.scrollableMask.height)) : Bool)) {
+                    var scrollableContent2: h2d.Layers = weaLeft2.scrollableContent;
+                    var var1679: Float = scrollableContent2.y - Std.int(weaLeft2.get_pixelScale() * 5.0);
                     scrollableContent2.posChanged = true;
                     scrollableContent2.y = var1679;
-                    var scrollableContentY: Float;
-                    scrollableContentY = weaLeft2.scrollableContent.y;
+                    var scrollableContentY: Float = weaLeft2.scrollableContent.y;
                     if (scrollableContentY > 0.0) {
-                        var scrollableContent3: h2d.Layers;
-                        scrollableContent3 = weaLeft2.scrollableContent;
+                        var scrollableContent3: h2d.Layers = weaLeft2.scrollableContent;
                         scrollableContent3.posChanged = true;
                         scrollableContent3.y = 0.0;
                     }
-                    var var1690: Float;
-                    var1690 = weaLeft2.scrollableContent.y + weaLeft2.scrollableContentHeight;
-                    if (var1690 < weaLeft2.scrollableMask.height) {
-                        var scrollableContent4: h2d.Layers;
-                        scrollableContent4 = weaLeft2.scrollableContent;
+                    if (((weaLeft2.scrollableContent.y + weaLeft2.scrollableContentHeight) : Float) < weaLeft2.scrollableMask.height) {
+                        var scrollableContent4: h2d.Layers = weaLeft2.scrollableContent;
                         scrollableContent4.posChanged = true;
                         scrollableContent4.y = weaLeft2.scrollableMask.height - weaLeft2.scrollableContentHeight;
                     }
                 }
-                var weaRight2: NewItemDesc;
-                weaRight2 = this.weaRight;
-                var var1703: Bool = (weaRight2.scrollableMask == null ? false : weaRight2.scrollableContentHeight > weaRight2.scrollableMask.height);
-                if (var1703) {
-                    var scrollableContent5: h2d.Layers;
-                    scrollableContent5 = weaRight2.scrollableContent;
-                    var var1715: Float;
-                    var1715 = scrollableContent5.y - Std.int(weaRight2.get_pixelScale() * 5.0);
+                var weaRight2: NewItemDesc = this.weaRight;
+                if ((((weaRight2.scrollableMask == null ? false : weaRight2.scrollableContentHeight > weaRight2.scrollableMask.height)) : Bool)) {
+                    var scrollableContent5: h2d.Layers = weaRight2.scrollableContent;
+                    var var1715: Float = scrollableContent5.y - Std.int(weaRight2.get_pixelScale() * 5.0);
                     scrollableContent5.posChanged = true;
                     scrollableContent5.y = var1715;
-                    var scrollableContentY2: Float;
-                    scrollableContentY2 = weaRight2.scrollableContent.y;
+                    var scrollableContentY2: Float = weaRight2.scrollableContent.y;
                     if (scrollableContentY2 > 0.0) {
-                        var scrollableContent6: h2d.Layers;
-                        scrollableContent6 = weaRight2.scrollableContent;
+                        var scrollableContent6: h2d.Layers = weaRight2.scrollableContent;
                         scrollableContent6.posChanged = true;
                         scrollableContent6.y = 0.0;
                     }
-                    var var1726: Float;
-                    var1726 = weaRight2.scrollableContent.y + weaRight2.scrollableContentHeight;
-                    if (var1726 < weaRight2.scrollableMask.height) {
-                        var scrollableContent7: h2d.Layers;
-                        scrollableContent7 = weaRight2.scrollableContent;
+                    if (((weaRight2.scrollableContent.y + weaRight2.scrollableContentHeight) : Float) < weaRight2.scrollableMask.height) {
+                        var scrollableContent7: h2d.Layers = weaRight2.scrollableContent;
                         scrollableContent7.posChanged = true;
                         scrollableContent7.y = weaRight2.scrollableMask.height - weaRight2.scrollableContentHeight;
                     }
                 }
-                var skillLeft2: NewItemDesc;
-                skillLeft2 = this.skillLeft;
-                var var1739: Bool = (skillLeft2.scrollableMask == null ? false : skillLeft2.scrollableContentHeight > skillLeft2.scrollableMask.height);
-                if (var1739) {
-                    var scrollableContent8: h2d.Layers;
-                    scrollableContent8 = skillLeft2.scrollableContent;
-                    var var1751: Float;
-                    var1751 = scrollableContent8.y - Std.int(skillLeft2.get_pixelScale() * 5.0);
+                var skillLeft2: NewItemDesc = this.skillLeft;
+                if ((((skillLeft2.scrollableMask == null ? false : skillLeft2.scrollableContentHeight > skillLeft2.scrollableMask.height)) : Bool)) {
+                    var scrollableContent8: h2d.Layers = skillLeft2.scrollableContent;
+                    var var1751: Float = scrollableContent8.y - Std.int(skillLeft2.get_pixelScale() * 5.0);
                     scrollableContent8.posChanged = true;
                     scrollableContent8.y = var1751;
-                    var scrollableContentY3: Float;
-                    scrollableContentY3 = skillLeft2.scrollableContent.y;
+                    var scrollableContentY3: Float = skillLeft2.scrollableContent.y;
                     if (scrollableContentY3 > 0.0) {
-                        var scrollableContent9: h2d.Layers;
-                        scrollableContent9 = skillLeft2.scrollableContent;
+                        var scrollableContent9: h2d.Layers = skillLeft2.scrollableContent;
                         scrollableContent9.posChanged = true;
                         scrollableContent9.y = 0.0;
                     }
-                    var var1762: Float;
-                    var1762 = skillLeft2.scrollableContent.y + skillLeft2.scrollableContentHeight;
-                    if (var1762 < skillLeft2.scrollableMask.height) {
-                        var scrollableContent10: h2d.Layers;
-                        scrollableContent10 = skillLeft2.scrollableContent;
+                    if (((skillLeft2.scrollableContent.y + skillLeft2.scrollableContentHeight) : Float) < skillLeft2.scrollableMask.height) {
+                        var scrollableContent10: h2d.Layers = skillLeft2.scrollableContent;
                         scrollableContent10.posChanged = true;
                         scrollableContent10.y = skillLeft2.scrollableMask.height - skillLeft2.scrollableContentHeight;
                     }
                 }
-                var skillRight2: NewItemDesc;
-                skillRight2 = this.skillRight;
-                var var1775: Bool = (skillRight2.scrollableMask == null ? false : skillRight2.scrollableContentHeight > skillRight2.scrollableMask.height);
-                if (var1775) {
-                    var scrollableContent11: h2d.Layers;
-                    scrollableContent11 = skillRight2.scrollableContent;
-                    var var1787: Float;
-                    var1787 = scrollableContent11.y - Std.int(skillRight2.get_pixelScale() * 5.0);
+                var skillRight2: NewItemDesc = this.skillRight;
+                if ((((skillRight2.scrollableMask == null ? false : skillRight2.scrollableContentHeight > skillRight2.scrollableMask.height)) : Bool)) {
+                    var scrollableContent11: h2d.Layers = skillRight2.scrollableContent;
+                    var var1787: Float = scrollableContent11.y - Std.int(skillRight2.get_pixelScale() * 5.0);
                     scrollableContent11.posChanged = true;
                     scrollableContent11.y = var1787;
-                    var scrollableContentY4: Float;
-                    scrollableContentY4 = skillRight2.scrollableContent.y;
+                    var scrollableContentY4: Float = skillRight2.scrollableContent.y;
                     if (scrollableContentY4 > 0.0) {
-                        var scrollableContent12: h2d.Layers;
-                        scrollableContent12 = skillRight2.scrollableContent;
+                        var scrollableContent12: h2d.Layers = skillRight2.scrollableContent;
                         scrollableContent12.posChanged = true;
                         scrollableContent12.y = 0.0;
                     }
-                    var var1798: Float;
-                    var1798 = skillRight2.scrollableContent.y + skillRight2.scrollableContentHeight;
-                    if (var1798 < skillRight2.scrollableMask.height) {
-                        var scrollableContent13: h2d.Layers;
-                        scrollableContent13 = skillRight2.scrollableContent;
+                    if (((skillRight2.scrollableContent.y + skillRight2.scrollableContentHeight) : Float) < skillRight2.scrollableMask.height) {
+                        var scrollableContent13: h2d.Layers = skillRight2.scrollableContent;
                         scrollableContent13.posChanged = true;
                         scrollableContent13.y = skillRight2.scrollableMask.height - skillRight2.scrollableContentHeight;
                     }
                 }
-                var amulet2: NewItemDesc;
-                amulet2 = this.amulet;
-                var var1811: Bool = (amulet2.scrollableMask == null ? false : amulet2.scrollableContentHeight > amulet2.scrollableMask.height);
-                if (var1811) {
-                    var scrollableContent14: h2d.Layers;
-                    scrollableContent14 = amulet2.scrollableContent;
-                    var var1823: Float;
-                    var1823 = scrollableContent14.y - Std.int(amulet2.get_pixelScale() * 5.0);
+                var amulet2: NewItemDesc = this.amulet;
+                if ((((amulet2.scrollableMask == null ? false : amulet2.scrollableContentHeight > amulet2.scrollableMask.height)) : Bool)) {
+                    var scrollableContent14: h2d.Layers = amulet2.scrollableContent;
+                    var var1823: Float = scrollableContent14.y - Std.int(amulet2.get_pixelScale() * 5.0);
                     scrollableContent14.posChanged = true;
                     scrollableContent14.y = var1823;
-                    var scrollableContentY5: Float;
-                    scrollableContentY5 = amulet2.scrollableContent.y;
+                    var scrollableContentY5: Float = amulet2.scrollableContent.y;
                     if (scrollableContentY5 > 0.0) {
-                        var scrollableContent15: h2d.Layers;
-                        scrollableContent15 = amulet2.scrollableContent;
+                        var scrollableContent15: h2d.Layers = amulet2.scrollableContent;
                         scrollableContent15.posChanged = true;
                         scrollableContent15.y = 0.0;
                     }
-                    var var1834: Float;
-                    var1834 = amulet2.scrollableContent.y + amulet2.scrollableContentHeight;
-                    if (var1834 < amulet2.scrollableMask.height) {
-                        var scrollableContent16: h2d.Layers;
-                        scrollableContent16 = amulet2.scrollableContent;
+                    if (((amulet2.scrollableContent.y + amulet2.scrollableContentHeight) : Float) < amulet2.scrollableMask.height) {
+                        var scrollableContent16: h2d.Layers = amulet2.scrollableContent;
                         scrollableContent16.posChanged = true;
                         scrollableContent16.y = amulet2.scrollableMask.height - amulet2.scrollableContentHeight;
                     }
                 }
             }
             var controller19: tool.Controller.ControllerAccess = this.controller;
-            var var1925: Bool;
-            if (!controller19.manualLock && !controller19.parent.isLocked && (controller19.parent.exclusiveId == null || controller19.parent.exclusiveId == controller19.id) && !(Sys.time() < controller19.parent.suspendTimer)) {
-                var parent13: tool.Controller;
-                parent13 = controller19.parent;
-                if (!parent13.padIsDown(parent13.get_bindings().padA[26]) && !parent13.padIsDown(parent13.get_bindings().padB[26]) && !parent13.padIsDown(parent13.get_bindings().padC[26])) {
-                    var var1886: Int;
-                    var1886 = parent13.get_bindings().primary[26];
-                    var var1896: Bool = (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1886 >= 0 ? hxd.Key.isDown(var1886) : false);
-                    var var1910: Bool;
-                    if (!var1896) {
-                        var var1900: Int;
-                        var1900 = parent13.get_bindings().secondary[26];
-                        if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1900 >= 0) {
-                            var1910 = hxd.Key.isDown(var1900);
-                        } else {
-                            var1910 = false;
-                        }
-                    } else {
-                        var1910 = true;
-                    }
-                    if (!var1910) {
-                        var var1914: Int;
-                        var1914 = parent13.get_bindings().third[26];
-                        var var1924: Bool = (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1914 >= 0 ? hxd.Key.isDown(var1914) : false);
-                        var1925 = var1924;
-                    } else {
-                        var1925 = true;
-                    }
-                } else {
-                    var1925 = true;
-                }
-            } else {
-                var1925 = false;
-            }
+            var var1925: Bool = controller19.isDown(26);
             var var2008: Bool;
             if (!var1925) {
-                var controller4: tool.Controller.ControllerAccess;
-                controller4 = this.controller;
-                if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-                    var parent14: tool.Controller;
-                    parent14 = controller4.parent;
-                    if (!parent14.padIsDown(parent14.get_bindings().padA[10]) && !parent14.padIsDown(parent14.get_bindings().padB[10]) && !parent14.padIsDown(parent14.get_bindings().padC[10])) {
-                        var var1969: Int;
-                        var1969 = parent14.get_bindings().primary[10];
-                        var var1979: Bool = (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1969 >= 0 ? hxd.Key.isDown(var1969) : false);
-                        var var1993: Bool;
-                        if (!var1979) {
-                            var var1983: Int;
-                            var1983 = parent14.get_bindings().secondary[10];
-                            if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1983 >= 0) {
-                                var1993 = hxd.Key.isDown(var1983);
-                            } else {
-                                var1993 = false;
-                            }
-                        } else {
-                            var1993 = true;
-                        }
-                        if (!var1993) {
-                            var var1997: Int;
-                            var1997 = parent14.get_bindings().third[10];
-                            var var2007: Bool = (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1997 >= 0 ? hxd.Key.isDown(var1997) : false);
-                            var2008 = var2007;
-                        } else {
-                            var2008 = true;
-                        }
-                    } else {
-                        var2008 = true;
-                    }
-                } else {
-                    var2008 = false;
-                }
+                var controller4: tool.Controller.ControllerAccess = this.controller;
+                var2008 = controller4.isDown(10);
             } else {
                 var2008 = true;
             }
-            var var96: Bool;
             var var2219: Bool;
             if (!var2008) {
-                var controller20: tool.Controller.ControllerAccess;
-                controller20 = this.controller;
-                var var2018: Int;
-                var2018 = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks2: Array<Int>;
-                cameraSticks2 = controller20.getCameraSticks(true);
-                var rightDeadZone3: Null<Float>;
-                rightDeadZone3 = controller20.rightDeadZone;
-                var var2037: Float;
-                if (!controller20.manualLock && !controller20.parent.isLocked && (controller20.parent.exclusiveId == null || controller20.parent.exclusiveId == controller20.id) && !(Sys.time() < controller20.parent.suspendTimer)) {
-                    var parent15: tool.Controller;
-                    parent15 = controller20.parent;
-                    var var2042: Int;
-                    var2042 = parent15.get_bindings().primary[31];
-                    var var2052: Bool = (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var2042 >= 0 ? hxd.Key.isDown(var2042) : false);
-                    var var2066: Bool;
-                    if (!var2052) {
-                        var var2056: Int;
-                        var2056 = parent15.get_bindings().secondary[31];
-                        if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var2056 >= 0) {
-                            var2066 = hxd.Key.isDown(var2056);
-                        } else {
-                            var2066 = false;
-                        }
-                    } else {
-                        var2066 = true;
-                    }
-                    var var94: Bool;
-                    if (!var2066) {
-                        var var2070: Int;
-                        var2070 = parent15.get_bindings().third[31];
-                        if (parent15.mode & tool.Controller.ENABLE_KEY != 0 && var2070 >= 0) {
-                            var94 = hxd.Key.isDown(var2070);
-                        } else {
-                            var94 = false;
-                        }
-                    } else {
-                        var94 = true;
-                    }
-                    if (!(!var94 && !parent15.padIsDown(parent15.get_bindings().padA[31]) && !parent15.padIsDown(parent15.get_bindings().padB[31])) || parent15.padIsDown(parent15.get_bindings().padC[31])) {
-                        var2037 = -1.0 * var2018;
-                    } else {
-                        var parent16: tool.Controller;
-                        parent16 = controller20.parent;
-                        var var2111: Int;
-                        var2111 = parent16.get_bindings().primary[29];
-                        var var2121: Bool = (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var2111 >= 0 ? hxd.Key.isDown(var2111) : false);
-                        var var95: Bool;
-                        if (!var2121) {
-                            var var2125: Int;
-                            var2125 = parent16.get_bindings().secondary[29];
-                            if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var2125 >= 0) {
-                                var95 = hxd.Key.isDown(var2125);
-                            } else {
-                                var95 = false;
-                            }
-                        } else {
-                            var95 = true;
-                        }
-                        if (!var95) {
-                            var var2138: Int;
-                            var2138 = parent16.get_bindings().third[29];
-                            if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var2138 >= 0) {
-                                var96 = hxd.Key.isDown(var2138);
-                            } else {
-                                var96 = false;
-                            }
-                        } else {
-                            var96 = true;
-                        }
-                        if (!var96) {
-                            var96 = parent16.padIsDown(parent16.get_bindings().padA[29]);
-                            if (!var96) {
-                                var96 = parent16.padIsDown(parent16.get_bindings().padB[29]);
-                                if (var96 || parent16.padIsDown(parent16.get_bindings().padC[29])) {
-                                    var2037 = 1.0 * var2018;
-                                } else {
-                                    if (controller20.parent.gc == null) {
-                                        var2037 = 0.0;
-                                    } else {
-                                        var var2175: Float;
-                                        var2175 = 0.0;
-                                        for (var2179 in cameraSticks2) {
-                                            var parent17: tool.Controller;
-                                            parent17 = controller20.parent;
-                                            var parentGc2: GamePad;
-                                            parentGc2 = controller20.parent.gc;
-                                            var var2186: Float;
-                                            if (rightDeadZone3 == null) {
-                                                var2186 = -1.0;
-                                            } else {
-                                                var var2187: Float;
-                                                var2187 = cast(rightDeadZone3, Float);
-                                                var2186 = (var2187 < 0.0 ? 0.0 : (var2187 > 1.0 ? 1.0 : var2187));
-                                            }
-                                            var var2213: Float;
-                                            if (parentGc2.device != null) {
-                                                var var2195: Int;
-                                                var2195 = GamePad.MAPPING[var2179];
-                                                var var2205: Float;
-                                                if (var2195 > -1 && var2195 < parentGc2.device.values.length) {
-                                                    var device3: hxd.Pad;
-                                                    device3 = parentGc2.device;
-                                                    var2205 = parentGc2.device.values[var2195];
-                                                } else {
-                                                    var2205 = 0.0;
-                                                }
-                                                var var2210: Float = (var2186 < 0.0 ? parentGc2.deadZone : var2186);
-                                                var2213 = (-var2210 < var2205 && var2205 < var2210 ? 0.0 : var2205);
-                                            } else {
-                                                var2213 = 0.0;
-                                            }
-                                            var2175 += var2213;
-                                        }
-                                        var2037 = var2175 * var2018;
-                                    }
-                                }
-                            } else {
-                                var2037 = 1.0 * var2018;
-                            }
-                        } else {
-                            var2037 = 1.0 * var2018;
-                        }
-                    }
-                } else {
-                    var2037 = 0.0;
-                }
-                var2219 = var2037 > 0.0;
+                var controller20: tool.Controller.ControllerAccess = this.controller;
+                var var2018: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks2: Array<Int> = controller20.getCameraSticks(true);
+                var back = 31;
+                var forward = 29;
+                var rightDeadZone3: Null<Float> = controller20.rightDeadZone;
+                var2219 = (((if (controller20.isInputLocked()) 0.0 else if (controller20.parent.isHeld(back)) -1.0 * var2018 else if (controller20.parent.isHeld(forward)) 1.0 * var2018 else if (controller20.parent.gc == null) 0.0 else {
+                    var total: Float = 0.0;
+                    for (stick in cameraSticks2) total += controller20.parent.gc.stickValue(stick, rightDeadZone3);
+                    total * var2018;
+                })) : Float) > 0.0;
             } else {
                 var2219 = true;
             }
             if (var2219) {
-                var weaLeft3: NewItemDesc;
-                weaLeft3 = this.weaLeft;
-                var var2222: Bool = (weaLeft3.scrollableMask == null ? false : weaLeft3.scrollableContentHeight > weaLeft3.scrollableMask.height);
-                if (var2222) {
-                    var scrollableContent17: h2d.Layers;
-                    scrollableContent17 = weaLeft3.scrollableContent;
-                    var var2234: Float;
-                    var2234 = scrollableContent17.y + Std.int(weaLeft3.get_pixelScale() * 5.0);
+                var weaLeft3: NewItemDesc = this.weaLeft;
+                if ((((weaLeft3.scrollableMask == null ? false : weaLeft3.scrollableContentHeight > weaLeft3.scrollableMask.height)) : Bool)) {
+                    var scrollableContent17: h2d.Layers = weaLeft3.scrollableContent;
+                    var var2234: Float = scrollableContent17.y + Std.int(weaLeft3.get_pixelScale() * 5.0);
                     scrollableContent17.posChanged = true;
                     scrollableContent17.y = var2234;
-                    var scrollableContentY6: Float;
-                    scrollableContentY6 = weaLeft3.scrollableContent.y;
+                    var scrollableContentY6: Float = weaLeft3.scrollableContent.y;
                     if (scrollableContentY6 > 0.0) {
-                        var scrollableContent18: h2d.Layers;
-                        scrollableContent18 = weaLeft3.scrollableContent;
+                        var scrollableContent18: h2d.Layers = weaLeft3.scrollableContent;
                         scrollableContent18.posChanged = true;
                         scrollableContent18.y = 0.0;
                     }
-                    var var2245: Float;
-                    var2245 = weaLeft3.scrollableContent.y + weaLeft3.scrollableContentHeight;
-                    if (var2245 < weaLeft3.scrollableMask.height) {
-                        var scrollableContent19: h2d.Layers;
-                        scrollableContent19 = weaLeft3.scrollableContent;
+                    if (((weaLeft3.scrollableContent.y + weaLeft3.scrollableContentHeight) : Float) < weaLeft3.scrollableMask.height) {
+                        var scrollableContent19: h2d.Layers = weaLeft3.scrollableContent;
                         scrollableContent19.posChanged = true;
                         scrollableContent19.y = weaLeft3.scrollableMask.height - weaLeft3.scrollableContentHeight;
                     }
                 }
-                var weaRight3: NewItemDesc;
-                weaRight3 = this.weaRight;
-                var var2258: Bool = (weaRight3.scrollableMask == null ? false : weaRight3.scrollableContentHeight > weaRight3.scrollableMask.height);
-                if (var2258) {
-                    var scrollableContent20: h2d.Layers;
-                    scrollableContent20 = weaRight3.scrollableContent;
-                    var var2270: Float;
-                    var2270 = scrollableContent20.y + Std.int(weaRight3.get_pixelScale() * 5.0);
+                var weaRight3: NewItemDesc = this.weaRight;
+                if ((((weaRight3.scrollableMask == null ? false : weaRight3.scrollableContentHeight > weaRight3.scrollableMask.height)) : Bool)) {
+                    var scrollableContent20: h2d.Layers = weaRight3.scrollableContent;
+                    var var2270: Float = scrollableContent20.y + Std.int(weaRight3.get_pixelScale() * 5.0);
                     scrollableContent20.posChanged = true;
                     scrollableContent20.y = var2270;
-                    var scrollableContentY7: Float;
-                    scrollableContentY7 = weaRight3.scrollableContent.y;
+                    var scrollableContentY7: Float = weaRight3.scrollableContent.y;
                     if (scrollableContentY7 > 0.0) {
-                        var scrollableContent21: h2d.Layers;
-                        scrollableContent21 = weaRight3.scrollableContent;
+                        var scrollableContent21: h2d.Layers = weaRight3.scrollableContent;
                         scrollableContent21.posChanged = true;
                         scrollableContent21.y = 0.0;
                     }
-                    var var2281: Float;
-                    var2281 = weaRight3.scrollableContent.y + weaRight3.scrollableContentHeight;
-                    if (var2281 < weaRight3.scrollableMask.height) {
-                        var scrollableContent22: h2d.Layers;
-                        scrollableContent22 = weaRight3.scrollableContent;
+                    if (((weaRight3.scrollableContent.y + weaRight3.scrollableContentHeight) : Float) < weaRight3.scrollableMask.height) {
+                        var scrollableContent22: h2d.Layers = weaRight3.scrollableContent;
                         scrollableContent22.posChanged = true;
                         scrollableContent22.y = weaRight3.scrollableMask.height - weaRight3.scrollableContentHeight;
                     }
                 }
-                var skillLeft3: NewItemDesc;
-                skillLeft3 = this.skillLeft;
-                var var2294: Bool = (skillLeft3.scrollableMask == null ? false : skillLeft3.scrollableContentHeight > skillLeft3.scrollableMask.height);
-                if (var2294) {
-                    var scrollableContent23: h2d.Layers;
-                    scrollableContent23 = skillLeft3.scrollableContent;
-                    var var2306: Float;
-                    var2306 = scrollableContent23.y + Std.int(skillLeft3.get_pixelScale() * 5.0);
+                var skillLeft3: NewItemDesc = this.skillLeft;
+                if ((((skillLeft3.scrollableMask == null ? false : skillLeft3.scrollableContentHeight > skillLeft3.scrollableMask.height)) : Bool)) {
+                    var scrollableContent23: h2d.Layers = skillLeft3.scrollableContent;
+                    var var2306: Float = scrollableContent23.y + Std.int(skillLeft3.get_pixelScale() * 5.0);
                     scrollableContent23.posChanged = true;
                     scrollableContent23.y = var2306;
-                    var scrollableContentY8: Float;
-                    scrollableContentY8 = skillLeft3.scrollableContent.y;
+                    var scrollableContentY8: Float = skillLeft3.scrollableContent.y;
                     if (scrollableContentY8 > 0.0) {
-                        var scrollableContent24: h2d.Layers;
-                        scrollableContent24 = skillLeft3.scrollableContent;
+                        var scrollableContent24: h2d.Layers = skillLeft3.scrollableContent;
                         scrollableContent24.posChanged = true;
                         scrollableContent24.y = 0.0;
                     }
-                    var var2317: Float;
-                    var2317 = skillLeft3.scrollableContent.y + skillLeft3.scrollableContentHeight;
-                    if (var2317 < skillLeft3.scrollableMask.height) {
-                        var scrollableContent25: h2d.Layers;
-                        scrollableContent25 = skillLeft3.scrollableContent;
+                    if (((skillLeft3.scrollableContent.y + skillLeft3.scrollableContentHeight) : Float) < skillLeft3.scrollableMask.height) {
+                        var scrollableContent25: h2d.Layers = skillLeft3.scrollableContent;
                         scrollableContent25.posChanged = true;
                         scrollableContent25.y = skillLeft3.scrollableMask.height - skillLeft3.scrollableContentHeight;
                     }
                 }
-                var skillRight3: NewItemDesc;
-                skillRight3 = this.skillRight;
-                var var2330: Bool = (skillRight3.scrollableMask == null ? false : skillRight3.scrollableContentHeight > skillRight3.scrollableMask.height);
-                if (var2330) {
-                    var scrollableContent26: h2d.Layers;
-                    scrollableContent26 = skillRight3.scrollableContent;
-                    var var2342: Float;
-                    var2342 = scrollableContent26.y + Std.int(skillRight3.get_pixelScale() * 5.0);
+                var skillRight3: NewItemDesc = this.skillRight;
+                if ((((skillRight3.scrollableMask == null ? false : skillRight3.scrollableContentHeight > skillRight3.scrollableMask.height)) : Bool)) {
+                    var scrollableContent26: h2d.Layers = skillRight3.scrollableContent;
+                    var var2342: Float = scrollableContent26.y + Std.int(skillRight3.get_pixelScale() * 5.0);
                     scrollableContent26.posChanged = true;
                     scrollableContent26.y = var2342;
-                    var scrollableContentY9: Float;
-                    scrollableContentY9 = skillRight3.scrollableContent.y;
+                    var scrollableContentY9: Float = skillRight3.scrollableContent.y;
                     if (scrollableContentY9 > 0.0) {
-                        var scrollableContent27: h2d.Layers;
-                        scrollableContent27 = skillRight3.scrollableContent;
+                        var scrollableContent27: h2d.Layers = skillRight3.scrollableContent;
                         scrollableContent27.posChanged = true;
                         scrollableContent27.y = 0.0;
                     }
-                    var var2353: Float;
-                    var2353 = skillRight3.scrollableContent.y + skillRight3.scrollableContentHeight;
-                    if (var2353 < skillRight3.scrollableMask.height) {
-                        var scrollableContent28: h2d.Layers;
-                        scrollableContent28 = skillRight3.scrollableContent;
+                    if (((skillRight3.scrollableContent.y + skillRight3.scrollableContentHeight) : Float) < skillRight3.scrollableMask.height) {
+                        var scrollableContent28: h2d.Layers = skillRight3.scrollableContent;
                         scrollableContent28.posChanged = true;
                         scrollableContent28.y = skillRight3.scrollableMask.height - skillRight3.scrollableContentHeight;
                     }
                 }
-                var amulet3: NewItemDesc;
-                amulet3 = this.amulet;
-                var var2366: Bool = (amulet3.scrollableMask == null ? false : amulet3.scrollableContentHeight > amulet3.scrollableMask.height);
-                if (var2366) {
-                    var scrollableContent29: h2d.Layers;
-                    scrollableContent29 = amulet3.scrollableContent;
-                    var var2378: Float;
-                    var2378 = scrollableContent29.y + Std.int(amulet3.get_pixelScale() * 5.0);
+                var amulet3: NewItemDesc = this.amulet;
+                if ((((amulet3.scrollableMask == null ? false : amulet3.scrollableContentHeight > amulet3.scrollableMask.height)) : Bool)) {
+                    var scrollableContent29: h2d.Layers = amulet3.scrollableContent;
+                    var var2378: Float = scrollableContent29.y + Std.int(amulet3.get_pixelScale() * 5.0);
                     scrollableContent29.posChanged = true;
                     scrollableContent29.y = var2378;
-                    var scrollableContentY10: Float;
-                    scrollableContentY10 = amulet3.scrollableContent.y;
+                    var scrollableContentY10: Float = amulet3.scrollableContent.y;
                     if (scrollableContentY10 > 0.0) {
-                        var scrollableContent30: h2d.Layers;
-                        scrollableContent30 = amulet3.scrollableContent;
+                        var scrollableContent30: h2d.Layers = amulet3.scrollableContent;
                         scrollableContent30.posChanged = true;
                         scrollableContent30.y = 0.0;
                     }
-                    var var2389: Float;
-                    var2389 = amulet3.scrollableContent.y + amulet3.scrollableContentHeight;
-                    if (var2389 < amulet3.scrollableMask.height) {
-                        var scrollableContent31: h2d.Layers;
-                        scrollableContent31 = amulet3.scrollableContent;
+                    if (((amulet3.scrollableContent.y + amulet3.scrollableContentHeight) : Float) < amulet3.scrollableMask.height) {
+                        var scrollableContent31: h2d.Layers = amulet3.scrollableContent;
                         scrollableContent31.posChanged = true;
                         scrollableContent31.y = amulet3.scrollableMask.height - amulet3.scrollableContentHeight;
                     }
                 }
             }
             var controller21: tool.Controller.ControllerAccess = this.controller;
-            var var2480: Bool;
-            if (!controller21.manualLock && !controller21.parent.isLocked && (controller21.parent.exclusiveId == null || controller21.parent.exclusiveId == controller21.id) && !(Sys.time() < controller21.parent.suspendTimer)) {
-                var parent18: tool.Controller;
-                parent18 = controller21.parent;
-                if (!parent18.padIsDown(parent18.get_bindings().padA[34]) && !parent18.padIsDown(parent18.get_bindings().padB[34]) && !parent18.padIsDown(parent18.get_bindings().padC[34])) {
-                    var var2441: Int;
-                    var2441 = parent18.get_bindings().primary[34];
-                    var var2451: Bool = (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var2441 >= 0 ? hxd.Key.isDown(var2441) : false);
-                    var var2465: Bool;
-                    if (!var2451) {
-                        var var2455: Int;
-                        var2455 = parent18.get_bindings().secondary[34];
-                        if (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var2455 >= 0) {
-                            var2465 = hxd.Key.isDown(var2455);
-                        } else {
-                            var2465 = false;
-                        }
-                    } else {
-                        var2465 = true;
-                    }
-                    if (!var2465) {
-                        var var2469: Int;
-                        var2469 = parent18.get_bindings().third[34];
-                        var var2479: Bool = (parent18.mode & tool.Controller.ENABLE_KEY != 0 && var2469 >= 0 ? hxd.Key.isDown(var2469) : false);
-                        var2480 = var2479;
-                    } else {
-                        var2480 = true;
-                    }
-                } else {
-                    var2480 = true;
-                }
-            } else {
-                var2480 = false;
-            }
-            if (var2480) {
+            if (((controller21.isDown(34)) : Bool)) {
                 this.startSwapBackpack();
             }
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            var var2562: Bool;
-            if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-                var parent19: tool.Controller;
-                parent19 = controller5.parent;
-                if (!parent19.padIsPressed(parent19.get_bindings().padA[26]) && !parent19.padIsPressed(parent19.get_bindings().padB[26]) && !parent19.padIsPressed(parent19.get_bindings().padC[26])) {
-                    var var2524: Int;
-                    var2524 = parent19.get_bindings().primary[26];
-                    var var2534: Bool = (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var2524 >= 0 ? hxd.Key.isPressed(var2524) : false);
-                    var var2548: Bool;
-                    if (!var2534) {
-                        var var2538: Int;
-                        var2538 = parent19.get_bindings().secondary[26];
-                        if (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var2538 >= 0) {
-                            var2548 = hxd.Key.isPressed(var2538);
-                        } else {
-                            var2548 = false;
-                        }
-                    } else {
-                        var2548 = true;
-                    }
-                    if (!var2548) {
-                        var var2552: Int;
-                        var2552 = parent19.get_bindings().third[26];
-                        if (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var2552 >= 0) {
-                            var96 = hxd.Key.isPressed(var2552);
-                        } else {
-                            var96 = false;
-                        }
-                        var2562 = var96;
-                    } else {
-                        var2562 = true;
-                    }
-                } else {
-                    var2562 = true;
-                }
-            } else {
-                var2562 = false;
-            }
+            var var2562: Bool = controller5.isPressed(26);
             var var102: Bool;
+            var var96: Bool;
             if (!var2562) {
-                var controller6: tool.Controller.ControllerAccess;
-                controller6 = this.controller;
-                var var2569: Int;
-                var2569 = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks3: Array<Int>;
-                cameraSticks3 = controller6.getCameraSticks(true);
-                var rightDeadZone4: Null<Float>;
-                rightDeadZone4 = controller6.rightDeadZone;
-                var var2588: Float;
-                if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
-                    var parent20: tool.Controller;
-                    parent20 = controller6.parent;
-                    var var2593: Int;
-                    var2593 = parent20.get_bindings().primary[31];
-                    var var2603: Bool = (parent20.mode & tool.Controller.ENABLE_KEY != 0 && var2593 >= 0 ? hxd.Key.isDown(var2593) : false);
-                    if (!var2603) {
-                        var var2607: Int;
-                        var2607 = parent20.get_bindings().secondary[31];
-                        if (parent20.mode & tool.Controller.ENABLE_KEY != 0 && var2607 >= 0) {
-                            var96 = hxd.Key.isDown(var2607);
-                        } else {
-                            var96 = false;
-                        }
-                    } else {
-                        var96 = true;
-                    }
-                    var var100: Bool;
-                    if (!var96) {
-                        var var2620: Int;
-                        var2620 = parent20.get_bindings().third[31];
-                        if (parent20.mode & tool.Controller.ENABLE_KEY != 0 && var2620 >= 0) {
-                            var100 = hxd.Key.isDown(var2620);
-                        } else {
-                            var100 = false;
-                        }
-                    } else {
-                        var100 = true;
-                    }
-                    if (!(!var100 && !parent20.padIsDown(parent20.get_bindings().padA[31]) && !parent20.padIsDown(parent20.get_bindings().padB[31])) || parent20.padIsDown(parent20.get_bindings().padC[31])) {
-                        var2588 = -1.0 * var2569;
-                    } else {
-                        var parent21: tool.Controller;
-                        parent21 = controller6.parent;
-                        var var2661: Int;
-                        var2661 = parent21.get_bindings().primary[29];
-                        var var2671: Bool = (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var2661 >= 0 ? hxd.Key.isDown(var2661) : false);
-                        var var101: Bool;
-                        if (!var2671) {
-                            var var2675: Int;
-                            var2675 = parent21.get_bindings().secondary[29];
-                            if (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var2675 >= 0) {
-                                var101 = hxd.Key.isDown(var2675);
-                            } else {
-                                var101 = false;
-                            }
-                        } else {
-                            var101 = true;
-                        }
-                        if (!var101) {
-                            var var2688: Int;
-                            var2688 = parent21.get_bindings().third[29];
-                            if (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var2688 >= 0) {
-                                var102 = hxd.Key.isDown(var2688);
-                            } else {
-                                var102 = false;
-                            }
-                        } else {
-                            var102 = true;
-                        }
-                        if (!var102) {
-                            var102 = parent21.padIsDown(parent21.get_bindings().padA[29]);
-                            if (!var102) {
-                                var102 = parent21.padIsDown(parent21.get_bindings().padB[29]);
-                                if (var102 || parent21.padIsDown(parent21.get_bindings().padC[29])) {
-                                    var2588 = 1.0 * var2569;
-                                } else {
-                                    if (controller6.parent.gc == null) {
-                                        var2588 = 0.0;
-                                    } else {
-                                        var var2725: Float;
-                                        var2725 = 0.0;
-                                        for (var2729 in cameraSticks3) {
-                                            var parent22: tool.Controller;
-                                            parent22 = controller6.parent;
-                                            var parentGc3: GamePad;
-                                            parentGc3 = controller6.parent.gc;
-                                            var var2736: Float;
-                                            if (rightDeadZone4 == null) {
-                                                var2736 = -1.0;
-                                            } else {
-                                                var var2737: Float;
-                                                var2737 = cast(rightDeadZone4, Float);
-                                                var2736 = (var2737 < 0.0 ? 0.0 : (var2737 > 1.0 ? 1.0 : var2737));
-                                            }
-                                            var var2762: Float;
-                                            if (parentGc3.device != null) {
-                                                var var2744: Int;
-                                                var2744 = GamePad.MAPPING[var2729];
-                                                var var2754: Float;
-                                                if (var2744 > -1 && var2744 < parentGc3.device.values.length) {
-                                                    var device4: hxd.Pad;
-                                                    device4 = parentGc3.device;
-                                                    var2754 = parentGc3.device.values[var2744];
-                                                } else {
-                                                    var2754 = 0.0;
-                                                }
-                                                var var2759: Float = (var2736 < 0.0 ? parentGc3.deadZone : var2736);
-                                                var2762 = (-var2759 < var2754 && var2754 < var2759 ? 0.0 : var2754);
-                                            } else {
-                                                var2762 = 0.0;
-                                            }
-                                            var2725 += var2762;
-                                        }
-                                        var2588 = var2725 * var2569;
-                                    }
-                                }
-                            } else {
-                                var2588 = 1.0 * var2569;
-                            }
-                        } else {
-                            var2588 = 1.0 * var2569;
-                        }
-                    }
-                } else {
-                    var2588 = 0.0;
-                }
-                if (var2588 >= 0.5) {
-                    var lastDy2: Float;
-                    lastDy2 = this.lastDy;
+                var controller6: tool.Controller.ControllerAccess = this.controller;
+                var var2569: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks3: Array<Int> = controller6.getCameraSticks(true);
+                var back = 31;
+                var forward = 29;
+                var rightDeadZone4: Null<Float> = controller6.rightDeadZone;
+                if ((((if (controller6.isInputLocked()) 0.0 else if (controller6.parent.isHeld(back)) -1.0 * var2569 else if (controller6.parent.isHeld(forward)) 1.0 * var2569 else if (controller6.parent.gc == null) 0.0 else {
+                    var total: Float = 0.0;
+                    for (stick in cameraSticks3) total += controller6.parent.gc.stickValue(stick, rightDeadZone4);
+                    total * var2569;
+                })) : Float) >= 0.5) {
+                    var lastDy2: Float = this.lastDy;
                     var96 = (lastDy2 < 0.0 ? -lastDy2 : lastDy2) <= 0.3;
                 } else {
                     var96 = false;
@@ -4905,199 +3628,23 @@ class DefaultPause extends Pause {
                     this.movedLastFrame = true;
                 }
             } else {
-                var controller22: tool.Controller.ControllerAccess;
-                controller22 = this.controller;
-                var96 = controller22.manualLock;
-                var var2853: Bool;
-                if (!var96 && !controller22.parent.isLocked && (controller22.parent.exclusiveId == null || controller22.parent.exclusiveId == controller22.id) && !(Sys.time() < controller22.parent.suspendTimer)) {
-                    var parent23: tool.Controller;
-                    parent23 = controller22.parent;
-                    var96 = parent23.padIsPressed(parent23.get_bindings().padA[27]);
-                    if (!var96) {
-                        var96 = parent23.padIsPressed(parent23.get_bindings().padB[27]);
-                        if (!var96) {
-                            var96 = parent23.padIsPressed(parent23.get_bindings().padC[27]);
-                            if (!var96) {
-                                var var2815: Int;
-                                var2815 = parent23.get_bindings().primary[27];
-                                if (parent23.mode & tool.Controller.ENABLE_KEY != 0 && var2815 >= 0) {
-                                    var96 = hxd.Key.isPressed(var2815);
-                                } else {
-                                    var96 = false;
-                                }
-                                var var2838: Bool;
-                                if (!var96) {
-                                    var var2828: Int;
-                                    var2828 = parent23.get_bindings().secondary[27];
-                                    if (parent23.mode & tool.Controller.ENABLE_KEY != 0 && var2828 >= 0) {
-                                        var2838 = hxd.Key.isPressed(var2828);
-                                    } else {
-                                        var2838 = false;
-                                    }
-                                } else {
-                                    var2838 = true;
-                                }
-                                if (!var2838) {
-                                    var var2842: Int;
-                                    var2842 = parent23.get_bindings().third[27];
-                                    var var2852: Bool = (parent23.mode & tool.Controller.ENABLE_KEY != 0 && var2842 >= 0 ? hxd.Key.isPressed(var2842) : false);
-                                    var2853 = var2852;
-                                } else {
-                                    var2853 = true;
-                                }
-                            } else {
-                                var2853 = true;
-                            }
-                        } else {
-                            var2853 = true;
-                        }
-                    } else {
-                        var2853 = true;
-                    }
-                } else {
-                    var2853 = false;
-                }
+                var controller22: tool.Controller.ControllerAccess = this.controller;
+                var var2853 = controller22.isPressed(27);
                 var var3058: Bool;
                 if (!var2853) {
-                    var controller7: tool.Controller.ControllerAccess;
-                    controller7 = this.controller;
-                    var var2858: Int;
-                    var2858 = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                    var cameraSticks4: Array<Int>;
-                    cameraSticks4 = controller7.getCameraSticks(true);
-                    var rightDeadZone5: Null<Float>;
-                    rightDeadZone5 = controller7.rightDeadZone;
-                    var96 = controller7.manualLock;
-                    var var2874: Float;
-                    if (!var96 && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
-                        var parent24: tool.Controller;
-                        parent24 = controller7.parent;
-                        var var2879: Int;
-                        var2879 = parent24.get_bindings().primary[31];
-                        if (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var2879 >= 0) {
-                            var96 = hxd.Key.isDown(var2879);
-                        } else {
-                            var96 = false;
-                        }
-                        var var2902: Bool;
-                        if (!var96) {
-                            var var2892: Int;
-                            var2892 = parent24.get_bindings().secondary[31];
-                            if (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var2892 >= 0) {
-                                var2902 = hxd.Key.isDown(var2892);
-                            } else {
-                                var2902 = false;
-                            }
-                        } else {
-                            var2902 = true;
-                        }
-                        if (!var2902) {
-                            var var2906: Int;
-                            var2906 = parent24.get_bindings().third[31];
-                            if (parent24.mode & tool.Controller.ENABLE_KEY != 0 && var2906 >= 0) {
-                                var102 = hxd.Key.isDown(var2906);
-                            } else {
-                                var102 = false;
-                            }
-                        } else {
-                            var102 = true;
-                        }
-                        if (!var102) {
-                            var102 = parent24.padIsDown(parent24.get_bindings().padA[31]);
-                            if (!var102) {
-                                var102 = parent24.padIsDown(parent24.get_bindings().padB[31]);
-                                if (var102 || parent24.padIsDown(parent24.get_bindings().padC[31])) {
-                                    var2874 = -1.0 * var2858;
-                                } else {
-                                    var parent25: tool.Controller;
-                                    parent25 = controller7.parent;
-                                    var var2944: Int;
-                                    var2944 = parent25.get_bindings().primary[29];
-                                    if (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var2944 >= 0) {
-                                        var102 = hxd.Key.isDown(var2944);
-                                    } else {
-                                        var102 = false;
-                                    }
-                                    var var106: Bool;
-                                    if (!var102) {
-                                        var var2957: Int;
-                                        var2957 = parent25.get_bindings().secondary[29];
-                                        if (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var2957 >= 0) {
-                                            var106 = hxd.Key.isDown(var2957);
-                                        } else {
-                                            var106 = false;
-                                        }
-                                    } else {
-                                        var106 = true;
-                                    }
-                                    var var107: Bool;
-                                    if (!var106) {
-                                        var var2970: Int;
-                                        var2970 = parent25.get_bindings().third[29];
-                                        if (parent25.mode & tool.Controller.ENABLE_KEY != 0 && var2970 >= 0) {
-                                            var107 = hxd.Key.isDown(var2970);
-                                        } else {
-                                            var107 = false;
-                                        }
-                                    } else {
-                                        var107 = true;
-                                    }
-                                    if (!(!var107 && !parent25.padIsDown(parent25.get_bindings().padA[29]) && !parent25.padIsDown(parent25.get_bindings().padB[29])) || parent25.padIsDown(parent25.get_bindings().padC[29])) {
-                                        var2874 = 1.0 * var2858;
-                                    } else {
-                                        if (controller7.parent.gc == null) {
-                                            var2874 = 0.0;
-                                        } else {
-                                            var var3010: Float;
-                                            var3010 = 0.0;
-                                            for (var3014 in cameraSticks4) {
-                                                var parent26: tool.Controller;
-                                                parent26 = controller7.parent;
-                                                var parentGc4: GamePad;
-                                                parentGc4 = controller7.parent.gc;
-                                                var var3021: Float;
-                                                if (rightDeadZone5 == null) {
-                                                    var3021 = -1.0;
-                                                } else {
-                                                    var var3022: Float;
-                                                    var3022 = cast(rightDeadZone5, Float);
-                                                    var3021 = (var3022 < 0.0 ? 0.0 : (var3022 > 1.0 ? 1.0 : var3022));
-                                                }
-                                                var var3048: Float;
-                                                if (parentGc4.device != null) {
-                                                    var var3030: Int;
-                                                    var3030 = GamePad.MAPPING[var3014];
-                                                    var var3040: Float;
-                                                    if (var3030 > -1 && var3030 < parentGc4.device.values.length) {
-                                                        var device5: hxd.Pad;
-                                                        device5 = parentGc4.device;
-                                                        var3040 = parentGc4.device.values[var3030];
-                                                    } else {
-                                                        var3040 = 0.0;
-                                                    }
-                                                    var var3045: Float = (var3021 < 0.0 ? parentGc4.deadZone : var3021);
-                                                    var3048 = (-var3045 < var3040 && var3040 < var3045 ? 0.0 : var3040);
-                                                } else {
-                                                    var3048 = 0.0;
-                                                }
-                                                var3010 += var3048;
-                                            }
-                                            var2874 = var3010 * var2858;
-                                        }
-                                    }
-                                }
-                            } else {
-                                var2874 = -1.0 * var2858;
-                            }
-                        } else {
-                            var2874 = -1.0 * var2858;
-                        }
-                    } else {
-                        var2874 = 0.0;
-                    }
+                    var controller7: tool.Controller.ControllerAccess = this.controller;
+                    var var2858: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                    var cameraSticks4: Array<Int> = controller7.getCameraSticks(true);
+                    var back = 31;
+                    var forward = 29;
+                    var rightDeadZone5: Null<Float> = controller7.rightDeadZone;
+                    var var2874 = (((if (controller7.isInputLocked()) 0.0 else if (controller7.parent.isHeld(back)) -1.0 * var2858 else if (controller7.parent.isHeld(forward)) 1.0 * var2858 else if (controller7.parent.gc == null) 0.0 else {
+                        var total: Float = 0.0;
+                        for (stick in cameraSticks4) total += controller7.parent.gc.stickValue(stick, rightDeadZone5);
+                        total * var2858;
+                    })) : Float);
                     if (var2874 <= -0.5) {
-                        var lastDy3: Float;
-                        lastDy3 = this.lastDy;
+                        var lastDy3: Float = this.lastDy;
                         var3058 = (lastDy3 < 0.0 ? -lastDy3 : lastDy3) <= 0.3;
                     } else {
                         var3058 = false;
@@ -5121,450 +3668,82 @@ class DefaultPause extends Pause {
             var controller23: tool.Controller.ControllerAccess = this.controller;
             var var3071: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks5: Array<Int> = controller23.getCameraSticks(true);
+            var back = 31;
+            var forward = 29;
             var rightDeadZone6: Null<Float> = controller23.rightDeadZone;
-            var96 = controller23.manualLock;
-            var var3087: Float;
-            if (!var96 && !controller23.parent.isLocked && (controller23.parent.exclusiveId == null || controller23.parent.exclusiveId == controller23.id) && !(Sys.time() < controller23.parent.suspendTimer)) {
-                var parent27: tool.Controller;
-                parent27 = controller23.parent;
-                var var3092: Int;
-                var3092 = parent27.get_bindings().primary[31];
-                if (parent27.mode & tool.Controller.ENABLE_KEY != 0 && var3092 >= 0) {
-                    var96 = hxd.Key.isDown(var3092);
-                } else {
-                    var96 = false;
-                }
-                var var3115: Bool;
-                if (!var96) {
-                    var var3105: Int;
-                    var3105 = parent27.get_bindings().secondary[31];
-                    if (parent27.mode & tool.Controller.ENABLE_KEY != 0 && var3105 >= 0) {
-                        var3115 = hxd.Key.isDown(var3105);
-                    } else {
-                        var3115 = false;
-                    }
-                } else {
-                    var3115 = true;
-                }
-                var var3129: Bool;
-                if (!var3115) {
-                    var var3119: Int;
-                    var3119 = parent27.get_bindings().third[31];
-                    if (parent27.mode & tool.Controller.ENABLE_KEY != 0 && var3119 >= 0) {
-                        var3129 = hxd.Key.isDown(var3119);
-                    } else {
-                        var3129 = false;
-                    }
-                } else {
-                    var3129 = true;
-                }
-                if (!(!var3129 && !parent27.padIsDown(parent27.get_bindings().padA[31]) && !parent27.padIsDown(parent27.get_bindings().padB[31])) || parent27.padIsDown(parent27.get_bindings().padC[31])) {
-                    var3087 = -1.0 * var3071;
-                } else {
-                    var parent28: tool.Controller;
-                    parent28 = controller23.parent;
-                    var var3161: Int;
-                    var3161 = parent28.get_bindings().primary[29];
-                    var var3171: Bool = (parent28.mode & tool.Controller.ENABLE_KEY != 0 && var3161 >= 0 ? hxd.Key.isDown(var3161) : false);
-                    if (!var3171) {
-                        var var3175: Int;
-                        var3175 = parent28.get_bindings().secondary[29];
-                        if (parent28.mode & tool.Controller.ENABLE_KEY != 0 && var3175 >= 0) {
-                            var102 = hxd.Key.isDown(var3175);
-                        } else {
-                            var102 = false;
-                        }
-                    } else {
-                        var102 = true;
-                    }
-                    var var3198: Bool;
-                    if (!var102) {
-                        var var3188: Int;
-                        var3188 = parent28.get_bindings().third[29];
-                        if (parent28.mode & tool.Controller.ENABLE_KEY != 0 && var3188 >= 0) {
-                            var3198 = hxd.Key.isDown(var3188);
-                        } else {
-                            var3198 = false;
-                        }
-                    } else {
-                        var3198 = true;
-                    }
-                    if (!(!var3198 && !parent28.padIsDown(parent28.get_bindings().padA[29]) && !parent28.padIsDown(parent28.get_bindings().padB[29])) || parent28.padIsDown(parent28.get_bindings().padC[29])) {
-                        var3087 = 1.0 * var3071;
-                    } else {
-                        if (controller23.parent.gc == null) {
-                            var3087 = 0.0;
-                        } else {
-                            var var3229: Float;
-                            var3229 = 0.0;
-                            for (var3233 in cameraSticks5) {
-                                var parent29: tool.Controller;
-                                parent29 = controller23.parent;
-                                var parentGc5: GamePad;
-                                parentGc5 = controller23.parent.gc;
-                                var var3240: Float;
-                                if (rightDeadZone6 == null) {
-                                    var3240 = -1.0;
-                                } else {
-                                    var var3241: Float;
-                                    var3241 = cast(rightDeadZone6, Float);
-                                    var3240 = (var3241 < 0.0 ? 0.0 : (var3241 > 1.0 ? 1.0 : var3241));
-                                }
-                                var var3268: Float;
-                                if (parentGc5.device != null) {
-                                    var var3249: Int;
-                                    var3249 = GamePad.MAPPING[var3233];
-                                    var var3260: Float;
-                                    if (var3249 > -1 && var3249 < parentGc5.device.values.length) {
-                                        var device6: hxd.Pad;
-                                        device6 = parentGc5.device;
-                                        var3260 = parentGc5.device.values[var3249];
-                                    } else {
-                                        var3260 = 0.0;
-                                    }
-                                    var var3265: Float = (var3240 < 0.0 ? parentGc5.deadZone : var3240);
-                                    var3268 = (-var3265 < var3260 && var3260 < var3265 ? 0.0 : var3260);
-                                } else {
-                                    var3268 = 0.0;
-                                }
-                                var3229 += var3268;
-                            }
-                            var3087 = var3229 * var3071;
-                        }
-                    }
-                }
-            } else {
-                var3087 = 0.0;
-            }
-            this.lastDy = var3087;
+            this.lastDy = (((if (controller23.isInputLocked()) 0.0 else if (controller23.parent.isHeld(back)) -1.0 * var3071 else if (controller23.parent.isHeld(forward)) 1.0 * var3071 else if (controller23.parent.gc == null) 0.0 else {
+                var total: Float = 0.0;
+                for (stick in cameraSticks5) total += controller23.parent.gc.stickValue(stick, rightDeadZone6);
+                total * var3071;
+            })) : Float);
             var controller24: tool.Controller.ControllerAccess = this.controller;
-            var96 = controller24.manualLock;
-            var var3347: Bool;
-            if (!var96 && !controller24.parent.isLocked && (controller24.parent.exclusiveId == null || controller24.parent.exclusiveId == controller24.id) && !(Sys.time() < controller24.parent.suspendTimer)) {
-                var parent30: tool.Controller;
-                parent30 = controller24.parent;
-                var96 = parent30.padIsPressed(parent30.get_bindings().padA[14]);
-                if (!var96) {
-                    var96 = parent30.padIsPressed(parent30.get_bindings().padB[14]);
-                    if (!var96) {
-                        var96 = parent30.padIsPressed(parent30.get_bindings().padC[14]);
-                        if (!var96) {
-                            var var3309: Int;
-                            var3309 = parent30.get_bindings().primary[14];
-                            if (parent30.mode & tool.Controller.ENABLE_KEY != 0 && var3309 >= 0) {
-                                var96 = hxd.Key.isPressed(var3309);
-                            } else {
-                                var96 = false;
-                            }
-                            var var3332: Bool;
-                            if (!var96) {
-                                var var3322: Int;
-                                var3322 = parent30.get_bindings().secondary[14];
-                                if (parent30.mode & tool.Controller.ENABLE_KEY != 0 && var3322 >= 0) {
-                                    var3332 = hxd.Key.isPressed(var3322);
-                                } else {
-                                    var3332 = false;
-                                }
-                            } else {
-                                var3332 = true;
-                            }
-                            if (!var3332) {
-                                var var3336: Int;
-                                var3336 = parent30.get_bindings().third[14];
-                                var var3346: Bool = (parent30.mode & tool.Controller.ENABLE_KEY != 0 && var3336 >= 0 ? hxd.Key.isPressed(var3336) : false);
-                                var3347 = var3346;
-                            } else {
-                                var3347 = true;
-                            }
-                        } else {
-                            var3347 = true;
-                        }
-                    } else {
-                        var3347 = true;
-                    }
-                } else {
-                    var3347 = true;
-                }
-            } else {
-                var3347 = false;
-            }
+            var var3347 = controller24.isPressed(14);
             if (var3347) {
                 if (!this.locked) {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     this.options[this.curOptionId].cb();
                 }
             } else {
-                var controller8: tool.Controller.ControllerAccess;
-                controller8 = this.controller;
-                var96 = controller8.manualLock;
-                var var3437: Bool;
-                if (!var96 && !controller8.parent.isLocked && (controller8.parent.exclusiveId == null || controller8.parent.exclusiveId == controller8.id) && !(Sys.time() < controller8.parent.suspendTimer)) {
-                    var parent31: tool.Controller;
-                    parent31 = controller8.parent;
-                    var96 = parent31.padIsPressed(parent31.get_bindings().padA[20]);
-                    if (!var96) {
-                        var96 = parent31.padIsPressed(parent31.get_bindings().padB[20]);
-                        if (!var96) {
-                            var96 = parent31.padIsPressed(parent31.get_bindings().padC[20]);
-                            if (!var96) {
-                                var var3400: Int;
-                                var3400 = parent31.get_bindings().primary[20];
-                                if (parent31.mode & tool.Controller.ENABLE_KEY != 0 && var3400 >= 0) {
-                                    var96 = hxd.Key.isPressed(var3400);
-                                } else {
-                                    var96 = false;
-                                }
-                                var var3423: Bool;
-                                if (!var96) {
-                                    var var3413: Int;
-                                    var3413 = parent31.get_bindings().secondary[20];
-                                    if (parent31.mode & tool.Controller.ENABLE_KEY != 0 && var3413 >= 0) {
-                                        var3423 = hxd.Key.isPressed(var3413);
-                                    } else {
-                                        var3423 = false;
-                                    }
-                                } else {
-                                    var3423 = true;
-                                }
-                                if (!var3423) {
-                                    var var3427: Int;
-                                    var3427 = parent31.get_bindings().third[20];
-                                    if (parent31.mode & tool.Controller.ENABLE_KEY != 0 && var3427 >= 0) {
-                                        var102 = hxd.Key.isPressed(var3427);
-                                    } else {
-                                        var102 = false;
-                                    }
-                                    var3437 = var102;
-                                } else {
-                                    var3437 = true;
-                                }
-                            } else {
-                                var3437 = true;
-                            }
-                        } else {
-                            var3437 = true;
-                        }
-                    } else {
-                        var3437 = true;
-                    }
-                } else {
-                    var3437 = false;
-                }
+                var controller8: tool.Controller.ControllerAccess = this.controller;
+                var var3437 = controller8.isPressed(20);
                 if (var3437) {
                     if (pr.Game.ME.hero.inventory.nbWeapons >= 2) {
-                        var cd7: Cooldown;
-                        cd7 = this.cd;
+                        var cd7: Cooldown = this.cd;
                         cd7._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
-                        var weaLeftX: Float;
-                        weaLeftX = this.weaLeft.x;
-                        var weaRightX: Float;
-                        weaRightX = this.weaRight.x;
-                        var weaLeft4: NewItemDesc;
-                        weaLeft4 = this.weaLeft;
+                        var weaLeftX: Float = this.weaLeft.x;
+                        var weaRightX: Float = this.weaRight.x;
+                        var weaLeft4: NewItemDesc = this.weaLeft;
                         this.weaLeft = this.weaRight;
                         this.weaRight = weaLeft4;
-                        var tw3: Tweenie;
-                        tw3 = this.tw;
-                        
-
-                        
-                        
-
-                        
-
+                        var tw3: Tweenie = this.tw;
                         this.tw1 = tw3.create_(function(): Dynamic { return this.weaLeft.x; }, function(var1: Dynamic) {
-        var arg0WeaLeft: NewItemDesc = this.weaLeft;
-        arg0WeaLeft.posChanged = true;
-        arg0WeaLeft.x = cast(var1, Float);
-    }, null, weaLeftX, null, 200.0);
-                        var tw4: Tweenie;
-                        tw4 = this.tw;
-                        
-
-                        
-                        
-
-                        
-
+                            var arg0WeaLeft: NewItemDesc = this.weaLeft;
+                            arg0WeaLeft.posChanged = true;
+                            arg0WeaLeft.x = cast(var1, Float);
+                        }, null, weaLeftX, null, 200.0);
+                        var tw4: Tweenie = this.tw;
                         this.tw2 = tw4.create_(function(): Dynamic { return this.weaRight.x; }, function(var1: Dynamic) {
-        var arg0WeaRight: NewItemDesc = this.weaRight;
-        arg0WeaRight.posChanged = true;
-        arg0WeaRight.x = cast(var1, Float);
-    }, null, weaRightX, null, 200.0);
+                            var arg0WeaRight: NewItemDesc = this.weaRight;
+                            arg0WeaRight.posChanged = true;
+                            arg0WeaRight.x = cast(var1, Float);
+                        }, null, weaRightX, null, 200.0);
                         pr.Game.ME.hero.inventory.swapWeapons();
                         pr.Game.ME.hero.onEquipedItemsChange(true);
                         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_switch_weapon.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     }
                 } else {
-                    var controller9: tool.Controller.ControllerAccess;
-                    controller9 = this.controller;
-                    var102 = controller9.manualLock;
-                    var var3594: Bool;
-                    if (!var102 && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer)) {
-                        var parent32: tool.Controller;
-                        parent32 = controller9.parent;
-                        var102 = parent32.padIsPressed(parent32.get_bindings().padA[21]);
-                        if (!var102) {
-                            var102 = parent32.padIsPressed(parent32.get_bindings().padB[21]);
-                            if (!var102) {
-                                var102 = parent32.padIsPressed(parent32.get_bindings().padC[21]);
-                                if (!var102) {
-                                    var var3556: Int;
-                                    var3556 = parent32.get_bindings().primary[21];
-                                    if (parent32.mode & tool.Controller.ENABLE_KEY != 0 && var3556 >= 0) {
-                                        var102 = hxd.Key.isPressed(var3556);
-                                    } else {
-                                        var102 = false;
-                                    }
-                                    var var3579: Bool;
-                                    if (!var102) {
-                                        var var3569: Int;
-                                        var3569 = parent32.get_bindings().secondary[21];
-                                        if (parent32.mode & tool.Controller.ENABLE_KEY != 0 && var3569 >= 0) {
-                                            var3579 = hxd.Key.isPressed(var3569);
-                                        } else {
-                                            var3579 = false;
-                                        }
-                                    } else {
-                                        var3579 = true;
-                                    }
-                                    if (!var3579) {
-                                        var var3583: Int;
-                                        var3583 = parent32.get_bindings().third[21];
-                                        var var3593: Bool = (parent32.mode & tool.Controller.ENABLE_KEY != 0 && var3583 >= 0 ? hxd.Key.isPressed(var3583) : false);
-                                        var3594 = var3593;
-                                    } else {
-                                        var3594 = true;
-                                    }
-                                } else {
-                                    var3594 = true;
-                                }
-                            } else {
-                                var3594 = true;
-                            }
-                        } else {
-                            var3594 = true;
-                        }
-                    } else {
-                        var3594 = false;
-                    }
+                    var controller9: tool.Controller.ControllerAccess = this.controller;
+                    var var3594 = controller9.isPressed(21);
                     if (var3594) {
-                        var cd8: Cooldown;
-                        cd8 = this.cd;
+                        var cd8: Cooldown = this.cd;
                         cd8._setCd(33554432, 0.3 * this.cd.baseFps, false, null);
-                        var skillLeftX: Float;
-                        skillLeftX = this.skillLeft.x;
-                        var skillRightX: Float;
-                        skillRightX = this.skillRight.x;
-                        var skillLeft4: NewItemDesc;
-                        skillLeft4 = this.skillLeft;
+                        var skillLeftX: Float = this.skillLeft.x;
+                        var skillRightX: Float = this.skillRight.x;
+                        var skillLeft4: NewItemDesc = this.skillLeft;
                         this.skillLeft = this.skillRight;
                         this.skillRight = skillLeft4;
-                        var tw5: Tweenie;
-                        tw5 = this.tw;
-                        
-
-                        
-                        
-
-                        
-
+                        var tw5: Tweenie = this.tw;
                         this.tw1 = tw5.create_(function(): Dynamic { return this.skillLeft.x; }, function(var1: Dynamic) {
-        var arg0SkillLeft: NewItemDesc = this.skillLeft;
-        arg0SkillLeft.posChanged = true;
-        arg0SkillLeft.x = cast(var1, Float);
-    }, null, skillLeftX, null, 200.0);
-                        var tw6: Tweenie;
-                        tw6 = this.tw;
-                        
-
-                        
-                        
-
-                        
-
+                            var arg0SkillLeft: NewItemDesc = this.skillLeft;
+                            arg0SkillLeft.posChanged = true;
+                            arg0SkillLeft.x = cast(var1, Float);
+                        }, null, skillLeftX, null, 200.0);
+                        var tw6: Tweenie = this.tw;
                         this.tw2 = tw6.create_(function(): Dynamic { return this.skillRight.x; }, function(var1: Dynamic) {
-        var arg0SkillRight: NewItemDesc = this.skillRight;
-        arg0SkillRight.posChanged = true;
-        arg0SkillRight.x = cast(var1, Float);
-    }, null, skillRightX, null, 200.0);
+                            var arg0SkillRight: NewItemDesc = this.skillRight;
+                            arg0SkillRight.posChanged = true;
+                            arg0SkillRight.x = cast(var1, Float);
+                        }, null, skillRightX, null, 200.0);
                         pr.Game.ME.hero.inventory.swapSkills();
                         pr.Game.ME.hero.onEquipedItemsChange(true);
                         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_switch_active.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     } else {
-                        var controller10: tool.Controller.ControllerAccess;
-                        controller10 = this.controller;
-                        var var3766: Bool;
-                        if (!controller10.manualLock && !controller10.parent.isLocked && (controller10.parent.exclusiveId == null || controller10.parent.exclusiveId == controller10.id) && !(Sys.time() < controller10.parent.suspendTimer)) {
-                            var parent33: tool.Controller;
-                            parent33 = controller10.parent;
-                            if (!parent33.padIsPressed(parent33.get_bindings().padA[16]) && !parent33.padIsPressed(parent33.get_bindings().padB[16]) && !parent33.padIsPressed(parent33.get_bindings().padC[16])) {
-                                var var3729: Int;
-                                var3729 = parent33.get_bindings().primary[16];
-                                var var3739: Bool = (parent33.mode & tool.Controller.ENABLE_KEY != 0 && var3729 >= 0 ? hxd.Key.isPressed(var3729) : false);
-                                var var127: Bool;
-                                if (!var3739) {
-                                    var var3743: Int;
-                                    var3743 = parent33.get_bindings().secondary[16];
-                                    if (parent33.mode & tool.Controller.ENABLE_KEY != 0 && var3743 >= 0) {
-                                        var127 = hxd.Key.isPressed(var3743);
-                                    } else {
-                                        var127 = false;
-                                    }
-                                } else {
-                                    var127 = true;
-                                }
-                                if (!var127) {
-                                    var var3756: Int;
-                                    var3756 = parent33.get_bindings().third[16];
-                                    var var128: Bool = (parent33.mode & tool.Controller.ENABLE_KEY != 0 && var3756 >= 0 ? hxd.Key.isPressed(var3756) : false);
-                                    var3766 = var128;
-                                } else {
-                                    var3766 = true;
-                                }
-                            } else {
-                                var3766 = true;
-                            }
-                        } else {
-                            var3766 = false;
-                        }
+                        var controller10: tool.Controller.ControllerAccess = this.controller;
+                        var var3766: Bool = controller10.isPressed(16);
                         var var3847: Bool;
                         if (!var3766) {
-                            var controller11: tool.Controller.ControllerAccess;
-                            controller11 = this.controller;
-                            if (!controller11.manualLock && !controller11.parent.isLocked && (controller11.parent.exclusiveId == null || controller11.parent.exclusiveId == controller11.id) && !(Sys.time() < controller11.parent.suspendTimer)) {
-                                var parent34: tool.Controller;
-                                parent34 = controller11.parent;
-                                if (!parent34.padIsPressed(parent34.get_bindings().padA[8]) && !parent34.padIsPressed(parent34.get_bindings().padB[8]) && !parent34.padIsPressed(parent34.get_bindings().padC[8])) {
-                                    var var3810: Int;
-                                    var3810 = parent34.get_bindings().primary[8];
-                                    var var3820: Bool = (parent34.mode & tool.Controller.ENABLE_KEY != 0 && var3810 >= 0 ? hxd.Key.isPressed(var3810) : false);
-                                    var var3833: Bool;
-                                    if (!var3820) {
-                                        var var3824: Int;
-                                        var3824 = parent34.get_bindings().secondary[8];
-                                        if (parent34.mode & tool.Controller.ENABLE_KEY != 0 && var3824 >= 0) {
-                                            var3833 = hxd.Key.isPressed(var3824);
-                                        } else {
-                                            var3833 = false;
-                                        }
-                                    } else {
-                                        var3833 = true;
-                                    }
-                                    if (!var3833) {
-                                        var var3837: Int;
-                                        var3837 = parent34.get_bindings().third[8];
-                                        var var130: Bool = (parent34.mode & tool.Controller.ENABLE_KEY != 0 && var3837 >= 0 ? hxd.Key.isPressed(var3837) : false);
-                                        var3847 = var130;
-                                    } else {
-                                        var3847 = true;
-                                    }
-                                } else {
-                                    var3847 = true;
-                                }
-                            } else {
-                                var3847 = false;
-                            }
+                            var controller11: tool.Controller.ControllerAccess = this.controller;
+                            var3847 = controller11.isPressed(8);
                         } else {
                             var3847 = true;
                         }
@@ -5576,16 +3755,8 @@ class DefaultPause extends Pause {
             }
             if (this.shouldClose) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-                var tw7: Tweenie;
-                tw7 = this.tw;
-                
-
-                
-                
-
-                
-
-                tw7.create_(function(): Dynamic { return this.root.alpha; }, function(var1: Dynamic): Void { this.root.alpha = cast(var1, Float); }, cast 1, 0.0, null, 100.0).onEnd = () -> this.destroyed = true;
+                var tw7: Tweenie = this.tw;
+                tw7.create_(function(): Dynamic { return this.root.alpha; }, function(var1: Dynamic): Void { this.root.alpha = cast(var1, Float); }, cast 1, 0.0, null, 100.0).onEnd = function(): Void { this.destroyed = true; };
                 if (this.controller != null) {
                     this.controller.dispose();
                 }

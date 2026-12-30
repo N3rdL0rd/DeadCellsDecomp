@@ -1024,9 +1024,8 @@ class Lighthouse extends DynamicBiomeDisp {
 			throw "Unknown group " + "lighthouseAlcoveSmall";
 		}
 		var var38: ((Int) -> Int) = (rngRandom == null ? Std.random : rngRandom);
-		var groups2: haxe.ds.StringMap<LibGroup> = levelSlib.groups;
-		var get2: LibGroup = groups2.get("lighthouseAlcoveSmall");
-		var frame: Int = var38(get2.frames.length);
+		var frame: Int = 0;
+		frame = var38(levelSlib.groups.get("lighthouseAlcoveSmall").frames.length);
 		tile = this.level.slib.getTile("lighthouseAlcoveSmall", frame, 0.5, 1.0, null);
 		px = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
 		var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null);
@@ -1053,42 +1052,47 @@ class Lighthouse extends DynamicBiomeDisp {
 }
 
     public override function decorateLevel(): Void {
+        var rpSelf = this;
         var ncolSelector: Selector = new Selector(8, 65738, Compare.Equal, 0, null);
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
         var var15: Array<Rectangle> = ([] : Array<Rectangle>);
-        for (var20 in rects) {
-            if (var20.y + var20.hei < this.horizonCY) {
+        var rpI = 0;
+        var rpRects = rects;
+        while (rpI < rpRects.length) {
+            var var20 = rpRects[rpI];
+            rpI++;
+            if (var20.y + var20.hei < rpSelf.horizonCY) {
                 var15.push(var20);
             }
         }
         rects = var15;
-        var r: Rectangle = null;
-        for (r_it in rects) {
-            r = r_it;
+        for (r in rects) {
             if (!this.placeHoleInRect(r, 8, 10, ["brisureBigA"]) && !this.placeHoleInRect(r, 5, 7, ["brisureMediumA", "brisureMediumB", "brisureMediumC"]) && !this.placeHoleInRect(r, 8, 4, ["brisureSmallA", "brisureSmallB"]) && Std.random(7) > 2) {
                 this.placeWindowsInRect(r, 3, "windowBot", 1, "windowMid", 2, "windowTop", 2);
             }
         }
         var ncolSelector1: Selector = new Selector(65536, 8716362, Compare.Equal, 0, null);
-        rects = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Vertical);
+        var rects = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Vertical);
         var var170: Array<Rectangle> = ([] : Array<Rectangle>);
-        for (var175 in rects) {
-            if (var175.hei > 4 && var175.x > 0 && var175.x < this.lmap.wid - 1) {
+        var rpI = 0;
+        var rpRects = rects;
+        while (rpI < rpRects.length) {
+            var var175 = rpRects[rpI];
+            rpI++;
+            if (var175.hei > 4 && var175.x > 0 && var175.x < rpSelf.lmap.wid - 1) {
                 var170.push(var175);
             }
         }
         rects = var170;
-        var r: Rectangle = null;
-        for (r_it in rects) {
-            r = r_it;
+        for (r in rects) {
             this.placeHoleInRect(r, 5, 6, ["sideBrisure"]);
         }
         super.decorateLevel();
         this.manager = (pr.Level.inlineL41(this.level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];
         if (this.manager != null && !pr.Game.ME.isBossRush()) {
-            var var35: (Void -> Void) = () -> __anon_33068(this.setSmogGradientBossFightMode);
+            var var35: (Void -> Void) = this.setSmogGradientBossFightMode.bind(true);
             this.manager.onBossFightCinematicStarted = var35;
-            var var36: (Void -> Void) = () -> __anon_33069(this.setSmogGradientBossFightMode);
+            var var36: (Void -> Void) = this.setSmogGradientBossFightMode.bind(false);
             this.manager.onBossFightRoomLeft = var36;
         }
         this.initFire();
@@ -1097,17 +1101,15 @@ class Lighthouse extends DynamicBiomeDisp {
         var innerSel: Selector = new Selector(0, 72, Compare.Equal, 266306, null);
         var outerSel: Selector = new Selector(4194304, 266306, Compare.Equal, 0, null);
         var corners: Array<Corner> = this.lmap.parser.getCorners(innerSel, outerSel, true);
-        var c: Corner = null;
+        var c: Corner;
         var t1: h2d.Tile;
         var tile: h2d.Tile;
         for (c_it in corners) {
             c = c_it;
-            var flip: Bool;
-            flip = false;
+            var flip: Bool = false;
             var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; };
             t = null;
-            var var241: Int;
-            var241 = Type.enumIndex(c.type);
+            var var241: Int = Type.enumIndex(c.type);
             switch (var241) {
                 case 0:
                     t = (topDecks : SizedTileDecks).getBestFit(c.wid * 24, c.hei * 24);
@@ -1123,43 +1125,31 @@ class Lighthouse extends DynamicBiomeDisp {
             if (t == null) {
                 continue;
             }
-            var tTile: h2d.Tile;
-            tTile = t.tile;
-            t1 = t.tile.clone();
+            var tTile: h2d.Tile = t.tile;
+            t1 = tTile.clone();
             if (flip) {
                 t1.flipX();
             }
-            var abortFlags: Int;
-            abortFlags = 64;
-            var offsetX: Int;
-            offsetX = 0;
+            var abortFlags: Int = 64;
+            var offsetX: Int = 0;
             if (!flip) {
                 offsetX -= 2;
             }
             super.addPixelTile(this.groupGameplayProps, t1, c.x * 24 + offsetX, c.y * 24, null, abortFlags, null, null, null, null);
         }
-        var var283: hl.NativeArray<{ var angleSize: Int; var tileName: String; }> = new hl.NativeArray<{ var angleSize: Int; var tileName: String; }>(2);
-        var283[0] = cast { tileName: "wallTopCornerSmall", angleSize: 2 };
-        var283[1] = cast { tileName: "wallTopCornerMedium", angleSize: 3 };
-        var topCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = cast hl.types.ArrayObj.alloc(var283);
-        var var293: hl.NativeArray<{ var angleSize: Int; var tileName: String; }> = new hl.NativeArray<{ var angleSize: Int; var tileName: String; }>(2);
-        var293[0] = cast { tileName: "wallCornerSmall", angleSize: 2 };
-        var293[1] = cast { tileName: "wallCornerMedium", angleSize: 3 };
-        var botCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = cast hl.types.ArrayObj.alloc(var293);
+        var topCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = [{ tileName: "wallTopCornerSmall", angleSize: 2 }, { tileName: "wallTopCornerMedium", angleSize: 3 }];
+        var botCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = [{ tileName: "wallCornerSmall", angleSize: 2 }, { tileName: "wallCornerMedium", angleSize: 3 }];
         var innerSel1: Selector = new Selector(64, 266434, Compare.Equal, 0, null);
         var outerSel1: Selector = new Selector(0, 266314, Compare.Equal, 0, null);
-        corners = this.lmap.parser.getCorners(innerSel1, outerSel1, true);
+        var corners = this.lmap.parser.getCorners(innerSel1, outerSel1, true);
         var xmin: Int;
         var ymin: Int;
         var xmax: Int;
         var ymax: Int;
         for (c in corners) {
-            var hdir: Int;
-            hdir = 0;
-            var vdir: Int;
-            vdir = 0;
-            var var323: Int;
-            var323 = Type.enumIndex(c.type);
+            var hdir: Int = 0;
+            var vdir: Int = 0;
+            var var323: Int = Type.enumIndex(c.type);
             switch (var323) {
                 case 0:
                     hdir = -1;
@@ -1176,143 +1166,113 @@ class Lighthouse extends DynamicBiomeDisp {
             }
             var cornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = (vdir > 0 ? topCornerTiles : botCornerTiles);
             for (ct in cornerTiles) {
-                var levelSlib: SpriteLib;
-                levelSlib = this.level.slib;
-                if (ct.tileName != null && 0 >= 0 && levelSlib.groups.exists(ct.tileName) && (levelSlib.groups.get(ct.tileName) : LibGroup).frames.length > 0 && c.wid >= ct.angleSize && c.hei >= ct.angleSize) {
-                    t1 = this.level.slib.getTileRandom(ct.tileName, 0.0, (vdir > 0 ? 1.0 : 0.0), this.rng.random, null);
-                    var dx: Int = (hdir > 0 ? -ct.angleSize : ct.angleSize);
-                    var dy: Int = (vdir > 0 ? ct.angleSize : -ct.angleSize);
-                    if (hdir < 0) {
-                        t1.flipX();
-                    }
-                    var px: Int;
-                    px = (c.x + dx) * 24;
-                    var py: Int;
-                    py = (c.y + dy) * 24;
-                    var t1Dx: Int;
-                    t1Dx = t1.dx;
-                    var var71: Float;
-                    var71 = px + t1.dx;
-                    var71 /= 24.0;
-                    xmin = Math.floor(var71);
-                    var t1Dy: Int;
-                    t1Dy = t1.dy;
-                    var71 = py + t1.dy;
-                    var71 /= 24.0;
-                    ymin = Math.floor(var71);
-                    var t1Dx2: Int;
-                    t1Dx2 = t1.dx;
-                    var var365: Int;
-                    var365 = px + t1.dx;
-                    var t1Width: Int;
-                    t1Width = t1.width;
-                    var71 = var365 + t1.width;
-                    var71 /= 24.0;
-                    xmax = Math.ceil(var71);
-                    var t1Dy2: Int;
-                    t1Dy2 = t1.dy;
-                    var var368: Int;
-                    var368 = py + t1.dy;
-                    var t1Height: Int;
-                    t1Height = t1.height;
-                    var71 = var368 + t1.height;
-                    var71 /= 24.0;
-                    ymax = Math.ceil(var71);
-                    var xminIgnore: Int = (hdir > 0 ? xmin : xmax - ct.angleSize);
-                    var xmaxIgnore: Int = (hdir > 0 ? xmin + ct.angleSize : xmax);
-                    var yminIgnore: Int = (vdir > 0 ? ymax - ct.angleSize : ymin);
-                    var ymaxIgnore: Int = (vdir > 0 ? ymax : ymin + ct.angleSize);
-                    var valid: Bool;
-                    valid = true;
-                    for (cy in ymin...ymax) {
-                        for (cx in xmin...xmax) {
-                            if (cx >= xminIgnore && cx < xmaxIgnore && cy >= yminIgnore && cy < ymaxIgnore) {
-                                continue;
-                            }
-                            var lmap3: LevelMap;
-                            lmap3 = this.lmap;
-                            var var382: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
-                            var var93: Bool;
-                            if (var382 & 64 == 0) {
-                                var lmap2: LevelMap;
-                                lmap2 = this.lmap;
-                                var var397: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
-                                var93 = var397 & 2 != 0;
-                            } else {
-                                var93 = true;
-                            }
-                            var var95: Bool;
-                            if (!var93) {
-                                if (ct.tileName == "convexTop_small") {
-                                    var lmap4: LevelMap;
-                                    lmap4 = this.lmap;
-                                    var var416: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
-                                    var95 = var416 & 536870912 != 0;
-                                } else {
-                                    var95 = false;
-                                }
-                            } else {
-                                var95 = true;
-                            }
-                            if (var95) {
-                                valid = false;
-                                break;
-                            }
+                var levelSlib: SpriteLib = this.level.slib;
+                var rpName = ct.tileName;
+                var rpFrame = 0;
+                if (!(rpName != null && rpFrame >= 0 && levelSlib.groups.exists(rpName) && rpFrame < (levelSlib.groups.get(rpName) : LibGroup).frames.length && c.wid >= ct.angleSize && c.hei >= ct.angleSize)) continue;
+                var t1 = this.level.slib.getTileRandom(ct.tileName, 0.0, (vdir > 0 ? 1.0 : 0.0), this.rng.random, null);
+                var dx: Int = (hdir > 0 ? -ct.angleSize : ct.angleSize);
+                var dy: Int = (vdir > 0 ? ct.angleSize : -ct.angleSize);
+                if (hdir < 0) {
+                    t1.flipX();
+                }
+                var px: Int = (c.x + dx) * 24;
+                var py: Int = (c.y + dy) * 24;
+                var t1Dx: Int = t1.dx;
+                xmin = Math.floor((px + t1Dx) / 24.0);
+                var t1Dy: Int = t1.dy;
+                ymin = Math.floor((py + t1Dy) / 24.0);
+                var t1Dx2: Int = t1.dx;
+                var var365: Int = px + t1Dx2;
+                var t1Width: Int = t1.width;
+                xmax = Math.ceil((var365 + t1Width) / 24.0);
+                var t1Dy2: Int = t1.dy;
+                var var368: Int = py + t1Dy2;
+                var t1Height: Int = t1.height;
+                ymax = Math.ceil((var368 + t1Height) / 24.0);
+                var xminIgnore: Int = (hdir > 0 ? xmin : xmax - ct.angleSize);
+                var xmaxIgnore: Int = (hdir > 0 ? xmin + ct.angleSize : xmax);
+                var yminIgnore: Int = (vdir > 0 ? ymax - ct.angleSize : ymin);
+                var ymaxIgnore: Int = (vdir > 0 ? ymax : ymin + ct.angleSize);
+                var valid: Bool = true;
+                for (cy in ymin...ymax) {
+                    for (cx in xmin...xmax) {
+                        if (cx >= xminIgnore && cx < xmaxIgnore && cy >= yminIgnore && cy < ymaxIgnore) {
+                            continue;
                         }
-                        if (!valid) {
+                        var lmap3: LevelMap = this.lmap;
+                        var var382: Int = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid] : 0);
+                        var var93: Bool;
+                        if (var382 & 64 == 0) {
+                            var lmap2: LevelMap = this.lmap;
+                            var var397: Int = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid] : 0);
+                            var93 = var397 & 2 != 0;
+                        } else {
+                            var93 = true;
+                        }
+                        var var95: Bool;
+                        if (!var93) {
+                            if (ct.tileName == "convexTop_small") {
+                                var lmap4: LevelMap = this.lmap;
+                                var var416: Int = (cx >= 0 && cx < lmap4.wid && cy >= 0 && cy < lmap4.hei ? lmap4.decoGrid[cx + cy * lmap4.wid] : 0);
+                                var95 = var416 & 536870912 != 0;
+                            } else {
+                                var95 = false;
+                            }
+                        } else {
+                            var95 = true;
+                        }
+                        if (var95) {
+                            valid = false;
                             break;
                         }
                     }
                     if (!valid) {
-                        continue;
+                        break;
                     }
-                    for (cy in ymin...ymax) {
-                        for (cx in xmin...xmax) {
-                            if (cx >= xminIgnore && cx < xmaxIgnore && cy >= yminIgnore && cy < ymaxIgnore || cx < 0 || cy < 0) {
-                                continue;
-                            }
-                            var lmap5: LevelMap;
-                            lmap5 = this.lmap;
-                            var wid2: Int;
-                            wid2 = lmap5.wid;
-                            var var433: Int;
-                            var433 = cx + cy * lmap5.wid;
-                            var decoGrid2: Array<Int>;
-                            decoGrid2 = lmap5.decoGrid;
-                            var varrmw0: Int;
-                            varrmw0 = decoGrid2[var433];
-                            decoGrid2[var433] = varrmw0 | 2;
-                        }
-                    }
-                    var71 = px;
-                    super.addPixelTile(this.groupGameplayProps, t1, var71, py + (vdir > 0 ? 2 : 0), null, null, null, null, null, null);
-                    break;
                 }
+                if (!valid) {
+                    continue;
+                }
+                for (cy in ymin...ymax) {
+                    for (cx in xmin...xmax) {
+                        if (cx >= xminIgnore && cx < xmaxIgnore && cy >= yminIgnore && cy < ymaxIgnore || cx < 0 || cy < 0) {
+                            continue;
+                        }
+                        var lmap5: LevelMap = this.lmap;
+                        var wid2: Int = lmap5.wid;
+                        var var433: Int = cx + cy * wid2;
+                        var decoGrid2: Array<Int> = lmap5.decoGrid;
+                        var varrmw0: Int = decoGrid2[var433];
+                        decoGrid2[var433] = varrmw0 | 2;
+                    }
+                }
+                super.addPixelTile(this.groupGameplayProps, t1, px, py + (vdir > 0 ? 2 : 0), null, null, null, null, null, null);
+                break;
             }
         }
         this.addWallDeco(3);
         this.addWallDeco(1);
         ncolSelector = new Selector(768, 525128, Compare.Equal, 0, null);
-        rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
+        var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
         var var470: Array<Rectangle> = ([] : Array<Rectangle>);
-        for (var475 in rects) {
-            if (this.lmap.getRoomAt(var475.x, var475.y + var475.hei + 1) != null) {
+        var rpI = 0;
+        var rpRects = rects;
+        while (rpI < rpRects.length) {
+            var var475 = rpRects[rpI];
+            rpI++;
+            if (rpSelf.lmap.getRoomAt(var475.x, var475.y + var475.hei + 1) != null) {
                 var470.push(var475);
             }
         }
         rects = var470;
         for (r in rects) {
-            var var494: Int;
-            var494 = r.x + r.wid;
-            for (x in r.x...var494) {
+            for (x in r.x...r.x + r.wid) {
                 var var518: Bool;
                 if (x == r.x) {
-                    var lmap6: LevelMap;
-                    lmap6 = this.lmap;
-                    var var498: Int;
-                    var498 = x - 1;
-                    var var501: Int;
-                    var501 = r.y + r.hei;
+                    var lmap6: LevelMap = this.lmap;
+                    var var498: Int = x - 1;
+                    var var501: Int = r.y + r.hei;
                     var var92: Bool = (var498 >= 0 && var498 < lmap6.wid && var501 >= 0 && var501 < lmap6.hei ? lmap6.collisions[var498 + var501 * lmap6.wid] & 225 == 1 : true);
                     var518 = !var92;
                 } else {
@@ -1321,12 +1281,9 @@ class Lighthouse extends DynamicBiomeDisp {
                 var var547: Bool;
                 if (!var518) {
                     if (x == r.x + r.wid - 1) {
-                        var lmap7: LevelMap;
-                        lmap7 = this.lmap;
-                        var var526: Int;
-                        var526 = x + 1;
-                        var var529: Int;
-                        var529 = r.y + r.hei;
+                        var lmap7: LevelMap = this.lmap;
+                        var var526: Int = x + 1;
+                        var var529: Int = r.y + r.hei;
                         var var546: Bool = (var526 >= 0 && var526 < lmap7.wid && var529 >= 0 && var529 < lmap7.hei ? lmap7.collisions[var526 + var529 * lmap7.wid] & 225 == 1 : true);
                         var547 = !var546;
                     } else {
@@ -1346,19 +1303,14 @@ class Lighthouse extends DynamicBiomeDisp {
                 }
             }
         }
-        var var599: Int = this.lmap.wid - 1;
-        for (x1 in 1...var599) {
-            var lmap8: LevelMap;
-            lmap8 = this.lmap;
-            var var603: Int;
-            var603 = this.horizonCY - 1;
+        for (x1 in 1...(this.lmap.wid - 1)) {
+            var lmap8: LevelMap = this.lmap;
+            var var603: Int = this.horizonCY - 1;
             var var613: Int = (x1 >= 0 && x1 < lmap8.wid && var603 >= 0 && var603 < lmap8.hei ? lmap8.decoGrid[x1 + var603 * lmap8.wid] : 0);
             var var640: Bool;
             if (var613 & 256 != 0) {
-                var lmap9: LevelMap;
-                lmap9 = this.lmap;
-                var var623: Int;
-                var623 = this.horizonCY - 1;
+                var lmap9: LevelMap = this.lmap;
+                var var623: Int = this.horizonCY - 1;
                 var var633: Int = (x1 >= 0 && x1 < lmap9.wid && var623 >= 0 && var623 < lmap9.hei ? lmap9.decoGrid[x1 + var623 * lmap9.wid] : 0);
                 var640 = var633 & 65536 != 0;
             } else {
@@ -1366,46 +1318,39 @@ class Lighthouse extends DynamicBiomeDisp {
             }
             var var661: Bool;
             if (var640) {
-                var lmap10: LevelMap;
-                lmap10 = this.lmap;
-                var var644: Int;
-                var644 = this.horizonCY - 1;
+                var lmap10: LevelMap = this.lmap;
+                var var644: Int = this.horizonCY - 1;
                 var var654: Int = (x1 >= 0 && x1 < lmap10.wid && var644 >= 0 && var644 < lmap10.hei ? lmap10.decoGrid[x1 + var644 * lmap10.wid] : 0);
                 var661 = var654 & 512 != 0;
             } else {
                 var661 = false;
             }
             if (var661 && this.lmap.getRoomAt(x1, this.horizonCY - 1) == null) {
-                var lmap11: LevelMap;
-                lmap11 = this.lmap;
-                var var669: Int;
-                var669 = x1 - 1;
-                var var672: Int;
-                var672 = this.horizonCY - 1;
+                var lmap11: LevelMap = this.lmap;
+                var var669: Int = x1 - 1;
+                var var672: Int = this.horizonCY - 1;
                 var left: Bool = (var669 >= 0 && var669 < lmap11.wid && var672 >= 0 && var672 < lmap11.hei ? lmap11.collisions[var669 + var672 * lmap11.wid] & 225 == 1 : true);
-                var z: DecoZone;
-                z = new DecoZone(null, null, null, null);
+                var z: DecoZone = new DecoZone(null, null, null, null);
                 z.xmin = (left ? x1 : x1 - 11);
                 z.xmax = (!left ? x1 : x1 - 11);
                 z.ymin = this.horizonCY - 17;
                 z.ymax = this.horizonCY;
                 z.init(this.lmap);
-                var checkX: Int;
-                checkX = x1 + (left ? -1 : 1);
-                var ys: Array<Int>;
-                ys = ([] : Array<Int>);
-                var horizonCY2: Int;
-                horizonCY2 = this.horizonCY;
-                for (y in this.horizonCY - 17...horizonCY2) {
+                var checkX: Int = x1 + (left ? -1 : 1);
+                var ys: Array<Int> = ([] : Array<Int>);
+                for (y in this.horizonCY - 17...this.horizonCY) {
                     ys.push(y);
                 }
-                ys = ([] : Array<Int>);
-                for (var717 in ys) {
-                    var lmap12: LevelMap;
-                    lmap12 = this.lmap;
+                var rpYs = ([] : Array<Int>);
+                var rpI = 0;
+                var rpPositions = ys;
+                while (rpI < rpPositions.length) {
+                    var var717 = rpPositions[rpI];
+                    rpI++;
+                    var lmap12: LevelMap = rpSelf.lmap;
                     var var737: Bool = (checkX >= 0 && checkX < lmap12.wid && var717 >= 0 && var717 < lmap12.hei ? lmap12.collisions[checkX + var717 * lmap12.wid] & 225 == 1 : true);
                     if (!var737) {
-                        ys.push(var717);
+                        rpYs.push(var717);
                     }
                 }
             }

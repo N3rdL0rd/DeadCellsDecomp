@@ -2822,105 +2822,42 @@ class LevelDisp extends Process {
     }
 
     public function parseDecoZones(): Array<DecoZone> {
-        var zones: Array<DecoZone> = ([] : Array<DecoZone>);
+        var self = this;    var zones: Array<DecoZone> = ([] : Array<DecoZone>);
         var bgMask: Int = 24;
         var bgReq: Int = 8;
-        var lmapHei: Int = this.lmap.hei;
-        var cx: Int;
-        var ymin: Int;
-        var xmin: Int;
-        var z: DecoZone;
-        for (cy in 0...lmapHei) {
-            cx = 0;
-            while (true) {
-                var lmap6: LevelMap;
-                lmap6 = this.lmap;
-                if (cx >= this.lmap.wid - 1) {
-                    break;
-                }
-                var lmap7: LevelMap;
-                lmap7 = this.lmap;
-                var var72: Int;
-                if (cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei) {
-                    var wid6: Int;
-                    wid6 = lmap7.wid;
-                    var72 = lmap7.decoGrid[cx + cy * lmap7.wid];
-                } else {
-                    var72 = 0;
-                }
-                if (var72 & 180742 == 512) {
-                    var lmap2: LevelMap;
-                    lmap2 = this.lmap;
-                    var var87: Int;
-                    if (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei) {
-                        var wid7: Int;
-                        wid7 = lmap2.wid;
-                        var87 = lmap2.decoGrid[cx + cy * lmap2.wid];
-                    } else {
-                        var87 = 0;
-                    }
-                    var bgWall: Bool;
-                    bgWall = var87 & bgMask == bgReq;
-                    var lmap3: LevelMap;
-                    lmap3 = this.lmap;
-                    var var101: Int;
-                    if (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei) {
-                        var wid8: Int;
-                        wid8 = lmap3.wid;
-                        var101 = lmap3.decoGrid[cx + cy * lmap3.wid];
-                    } else {
-                        var101 = 0;
-                    }
-                    var inv: Bool;
-                    inv = var101 & 256 != 0;
-                    ymin = cy;
-                    xmin = cx;
+        for (cy in 0...this.lmap.hei){
+            var cx=0;
+            while (cx < this.lmap.wid - 1) {
+                var lmap7: LevelMap = this.lmap;
+                if ((cx >= 0 && cx < lmap7.wid && cy >= 0 && cy < lmap7.hei ? lmap7.decoGrid[cx + cy * lmap7.wid]:0) & 180742 == 512) {
+                    var lmap2: LevelMap = this.lmap;
+                    var bgWall: Bool = (cx >= 0 && cx < lmap2.wid && cy >= 0 && cy < lmap2.hei ? lmap2.decoGrid[cx + cy * lmap2.wid]:0) & bgMask == bgReq;
+                    var lmap3: LevelMap = this.lmap;
+                    var inv: Bool = (cx >= 0 && cx < lmap3.wid && cy >= 0 && cy < lmap3.hei ? lmap3.decoGrid[cx + cy * lmap3.wid]:0) & 256 != 0;
+                    var ymin = cy;
+                    var xmin = cx;
                     while (true) {
                         var var25: Bool;
                         if (cy + 1 - ymin < 5) {
-                            var lmap4: LevelMap;
-                            lmap4 = this.lmap;
-                            var var120: Int;
-                            if (cx >= 0 && cx < lmap4.wid && ymin - 1 >= 0 && ymin - 1 < lmap4.hei) {
-                                var wid2: Int;
-                                wid2 = lmap4.wid;
-                                var120 = lmap4.decoGrid[cx + (ymin - 1) * lmap4.wid];
-                            } else {
-                                var120 = 0;
-                            }
-                            var25 = var120 & 180294 == 0;
+                            var lmap4: LevelMap = this.lmap;
+                            var adj = ymin - 1;
+                            var25 = (cx >= 0 && cx < lmap4.wid && adj >= 0 && adj < lmap4.hei ? lmap4.decoGrid[cx + (adj) * lmap4.wid]:0) & 180294 == 0;
                         } else {
                             var25 = false;
                         }
                         var var29: Bool;
                         if (var25) {
-                            var lmap8: LevelMap;
-                            lmap8 = this.lmap;
-                            var var139: Int;
-                            if (cx >= 0 && cx < lmap8.wid && ymin - 1 >= 0 && ymin - 1 < lmap8.hei) {
-                                var wid9: Int;
-                                wid9 = lmap8.wid;
-                                var139 = lmap8.decoGrid[cx + (ymin - 1) * lmap8.wid];
-                            } else {
-                                var139 = 0;
-                            }
-                            var29 = bgWall == (var139 & bgMask == bgReq);
+                            var lmap8: LevelMap = this.lmap;
+                            var adj = ymin - 1;
+                            var29 = bgWall == ((cx >= 0 && cx < lmap8.wid && adj >= 0 && adj < lmap8.hei ? lmap8.decoGrid[cx + (adj) * lmap8.wid]:0) & bgMask == bgReq);
                         } else {
                             var29 = false;
                         }
                         var var163: Bool;
                         if (var29) {
-                            var lmap9: LevelMap;
-                            lmap9 = this.lmap;
-                            var var156: Int;
-                            if (cx >= 0 && cx < lmap9.wid && ymin - 1 >= 0 && ymin - 1 < lmap9.hei) {
-                                var wid10: Int;
-                                wid10 = lmap9.wid;
-                                var156 = lmap9.decoGrid[cx + (ymin - 1) * lmap9.wid];
-                            } else {
-                                var156 = 0;
-                            }
-                            var163 = inv == (var156 & 256 != 0);
+                            var lmap9: LevelMap = this.lmap;
+                            var adj = ymin - 1;
+                            var163 = inv == ((cx >= 0 && cx < lmap9.wid && adj >= 0 && adj < lmap9.hei ? lmap9.decoGrid[cx + (adj) * lmap9.wid]:0) & 256 != 0);
                         } else {
                             var163 = false;
                         }
@@ -2931,102 +2868,46 @@ class LevelDisp extends Process {
                     }
                     if (cy + 1 - ymin >= 5) {
                         while (true) {
-                            var valid: Bool;
-                            valid = true;
-                            var var171: Int;
-                            var171 = cy + 1;
-                            for (y in ymin...var171) {
-                                var var225: Bool;
+                            var valid: Bool = true;
+                            for (y in ymin...(cy+1)) {
                                 if (y == cy) {
-                                    var lmap10: LevelMap;
-                                    lmap10 = this.lmap;
-                                    var var181: Int;
-                                    if (cx + 1 >= 0 && cx + 1 < lmap10.wid && y >= 0 && y < lmap10.hei) {
-                                        var wid3: Int;
-                                        wid3 = lmap10.wid;
-                                        var181 = lmap10.decoGrid[cx + 1 + y * lmap10.wid];
-                                    } else {
-                                        var181 = 0;
-                                    }
+                                    var lmap10: LevelMap = this.lmap;
+                                    var adj = cx + 1;var var181:Int = adj >= 0 && adj < lmap10.wid && y >= 0 && y < lmap10.hei ? lmap10.decoGrid[adj + y * lmap10.wid]:0;
                                     var var204: Bool;
                                     if (var181 & 180806 == 512) {
-                                        var lmap5: LevelMap;
-                                        lmap5 = this.lmap;
-                                        var var198: Int;
-                                        if (cx + 1 >= 0 && cx + 1 < lmap5.wid && y >= 0 && y < lmap5.hei) {
-                                            var wid4: Int;
-                                            wid4 = lmap5.wid;
-                                            var198 = lmap5.decoGrid[cx + 1 + y * lmap5.wid];
-                                        } else {
-                                            var198 = 0;
-                                        }
-                                        var204 = bgWall == (var198 & bgMask == bgReq);
+                                        var lmap5: LevelMap = this.lmap;
+                                        var adj = cx + 1;
+                                        var204 = bgWall == ((adj >= 0 && adj < lmap5.wid && y >= 0 && y < lmap5.hei ? lmap5.decoGrid[adj + y * lmap5.wid]:0) & bgMask == bgReq);
                                     } else {
                                         var204 = false;
                                     }
                                     if (var204) {
-                                        var lmap11: LevelMap;
-                                        lmap11 = this.lmap;
-                                        var var217: Int;
-                                        if (cx + 1 >= 0 && cx + 1 < lmap11.wid && y >= 0 && y < lmap11.hei) {
-                                            var wid11: Int;
-                                            wid11 = lmap11.wid;
-                                            var217 = lmap11.decoGrid[cx + 1 + y * lmap11.wid];
-                                        } else {
-                                            var217 = 0;
-                                        }
-                                        var225 = inv == (var217 & 256 != 0);
-                                        valid = var225;
+                                        var lmap11: LevelMap = this.lmap;
+                                        var adj = cx + 1;
+                                        valid = inv == ((adj >= 0 && adj < lmap11.wid && y >= 0 && y < lmap11.hei ? lmap11.decoGrid[adj + y * lmap11.wid]:0) & 256 != 0);
                                     } else {
-                                        var225 = false;
                                         valid = false;
                                     }
                                 } else {
-                                    var lmap12: LevelMap;
-                                    lmap12 = this.lmap;
-                                    var var238: Int;
-                                    if (cx + 1 >= 0 && cx + 1 < lmap12.wid && y >= 0 && y < lmap12.hei) {
-                                        var wid12: Int;
-                                        wid12 = lmap12.wid;
-                                        var238 = lmap12.decoGrid[cx + 1 + y * lmap12.wid];
-                                    } else {
-                                        var238 = 0;
-                                    }
+                                    var lmap12: LevelMap = this.lmap;
+                                    var adj = cx + 1;var var238:Int = adj >= 0 && adj < lmap12.wid && y >= 0 && y < lmap12.hei ? lmap12.decoGrid[adj + y * lmap12.wid]:0;
                                     var var263: Bool;
                                     if (var238 & 180294 == 0) {
-                                        var lmap13: LevelMap;
-                                        lmap13 = this.lmap;
-                                        var var257: Int;
-                                        if (cx + 1 >= 0 && cx + 1 < lmap13.wid && y >= 0 && y < lmap13.hei) {
-                                            var wid13: Int;
-                                            wid13 = lmap13.wid;
-                                            var257 = lmap13.decoGrid[cx + 1 + y * lmap13.wid];
-                                        } else {
-                                            var257 = 0;
-                                        }
-                                        var263 = bgWall == (var257 & bgMask == bgReq);
+                                        var lmap13: LevelMap = this.lmap;
+                                        var adj = cx + 1;
+                                        var263 = bgWall == ((adj >= 0 && adj < lmap13.wid && y >= 0 && y < lmap13.hei ? lmap13.decoGrid[adj + y * lmap13.wid]:0) & bgMask == bgReq);
                                     } else {
                                         var263 = false;
                                     }
                                     if (var263) {
-                                        var lmap14: LevelMap;
-                                        lmap14 = this.lmap;
-                                        var var276: Int;
-                                        if (cx + 1 >= 0 && cx + 1 < lmap14.wid && y >= 0 && y < lmap14.hei) {
-                                            var wid14: Int;
-                                            wid14 = lmap14.wid;
-                                            var276 = lmap14.decoGrid[cx + 1 + y * lmap14.wid];
-                                        } else {
-                                            var276 = 0;
-                                        }
-                                        var225 = inv == (var276 & 256 != 0);
-                                        valid = var225;
+                                        var lmap14: LevelMap = this.lmap;
+                                        var adj = cx + 1;
+                                        valid = inv == ((adj >= 0 && adj < lmap14.wid && y >= 0 && y < lmap14.hei ? lmap14.decoGrid[adj + y * lmap14.wid]:0) & 256 != 0);
                                     } else {
-                                        var225 = false;
                                         valid = false;
                                     }
                                 }
-                                if (!var225) {
+                                if (!valid) {
                                     break;
                                 }
                             }
@@ -3036,45 +2917,26 @@ class LevelDisp extends Process {
                             cx++;
                         }
                         if (cx + 1 - xmin > 2) {
-                            z = new DecoZone(null, null, null, null);
+                            var z = new DecoZone(null, null, null, null);
                             z.xmin = xmin;
                             z.xmax = cx + 1;
                             z.ymin = ymin;
                             z.ymax = cy + 1;
                             z.hasGround = true;
                             z.fullRect = true;
-                            var lmap15: LevelMap;
-                            lmap15 = this.lmap;
                             z.init(this.lmap);
-                            var lmap16: LevelMap;
-                            lmap16 = this.lmap;
-                            var var41: DecoFlag;
-                            var41 = DecoFlag.Decorated;
-                            var zXmin: Int;
-                            zXmin = z.xmin;
-                            var zYmin: Int;
-                            zYmin = z.ymin;
-                            var zXmin2: Int;
-                            zXmin2 = z.xmin;
-                            var var300: Int;
-                            var300 = z.xmax - z.xmin;
-                            var zYmin2: Int;
-                            zYmin2 = z.ymin;
-                            var var304: Int;
-                            var304 = z.ymax - z.ymin;
-                            for (var305 in 0...var304) {
+                            var lmap16: LevelMap = this.lmap;
+                            var var41: DecoFlag = DecoFlag.Decorated;
+                            var zXmin: Int = z.xmin;
+                            var zYmin: Int = z.ymin;
+                            var var300: Int = z.xmax - z.xmin;
+                            for (var305 in 0...z.ymax - z.ymin) {
                                 for (var42 in 0...var300) {
-                                    var wid5: Int;
-                                    wid5 = lmap16.wid;
-                                    var var309: Int;
-                                    var309 = zXmin + var42 + (zYmin + var305) * lmap16.wid;
-                                    var decoGrid2: Array<Int>;
-                                    decoGrid2 = lmap16.decoGrid;
-                                    var var312: Int;
-                                    var312 = Type.enumIndex(var41);
-                                    var varrmw0: Int;
-                                    varrmw0 = decoGrid2[var309];
-                                    decoGrid2[var309] = varrmw0 | 1 << var312;
+                                    var var309: Int = zXmin + var42 + (zYmin + var305) * lmap16.wid;
+                                    var decoGrid2: Array<Int> = lmap16.decoGrid;
+                                    var mask = 1 << Type.enumIndex(var41);
+                                    var oldFlags = decoGrid2[var309];
+                                    decoGrid2[var309] = oldFlags | mask;
                                 }
                             }
                             zones.push(z);
@@ -3086,85 +2948,41 @@ class LevelDisp extends Process {
         }
         Boot.tryRender();
         var start: Int = -1;
-        var bgWall1: Null<Bool>;
-        var inv1: Null<Bool>;
-        var lmapHei2: Int = this.lmap.hei;
-        for (cy in 0...lmapHei2) {
+        var bgWall1:Null<Bool> = null;
+        var inv1:Null<Bool> = null;
+        for (cy in 0...this.lmap.hei) {
             start = -1;
             bgWall1 = null;
             inv1 = null;
-            var lmap17: LevelMap;
-            lmap17 = this.lmap;
-            var var331: Int;
-            var331 = this.lmap.wid - 1;
-            for (cx in 0...var331) {
-                var lmap18: LevelMap;
-                lmap18 = this.lmap;
-                var flags: Int;
-                if (cx >= 0 && cx < lmap18.wid && cy >= 0 && cy < lmap18.hei) {
-                    var wid15: Int;
-                    wid15 = lmap18.wid;
-                    flags = lmap18.decoGrid[cx + cy * lmap18.wid];
-                } else {
-                    flags = 0;
-                }
+            for (cx in 0...this.lmap.wid - 1) {
+                var lmap18: LevelMap = this.lmap;
+                var flags:Int = cx >= 0 && cx < lmap18.wid && cy >= 0 && cy < lmap18.hei ? lmap18.decoGrid[cx + cy * lmap18.wid]:0;
                 if (flags & 180230 == 0 && flags & 8704 != 0) {
-                    var lmap19: LevelMap;
-                    lmap19 = this.lmap;
-                    var var361: Int;
-                    if (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei) {
-                        var wid16: Int;
-                        wid16 = lmap19.wid;
-                        var361 = lmap19.decoGrid[cx + cy * lmap19.wid];
-                    } else {
-                        var361 = 0;
-                    }
-                    var var52: Null<Bool>;
-                    var52 = var361 & bgMask == bgReq;
+                    var lmap19: LevelMap = this.lmap;
+                    var var52: Null<Bool> = (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei ? lmap19.decoGrid[cx + cy * lmap19.wid]:0) & bgMask == bgReq;
                     var var384: Bool;
                     if (bgWall1 == var52) {
-                        var lmap20: LevelMap;
-                        lmap20 = this.lmap;
-                        var var376: Int;
-                        if (cx >= 0 && cx < lmap20.wid && cy >= 0 && cy < lmap20.hei) {
-                            var wid17: Int;
-                            wid17 = lmap20.wid;
-                            var376 = lmap20.decoGrid[cx + cy * lmap20.wid];
-                        } else {
-                            var376 = 0;
-                        }
-                        var384 = inv1 != (var376 & 256 != 0);
+                        var lmap20: LevelMap = this.lmap;
+                        var384 = inv1 != ((cx >= 0 && cx < lmap20.wid && cy >= 0 && cy < lmap20.hei ? lmap20.decoGrid[cx + cy * lmap20.wid]:0) & 256 != 0);
                     } else {
                         var384 = true;
                     }
                     if (var384 && start > -1) {
-                        var decoZone: DecoZone;
-                        decoZone = new DecoZone(null, null, null, null);
+                        var decoZone: DecoZone = new DecoZone(null, null, null, null);
                         decoZone.xmin = start;
                         decoZone.xmax = cx;
                         decoZone.hasGround = true;
                         decoZone.ymax = cy + 1;
                         decoZone.ymin = -1;
-                        var xmax2: Int;
-                        xmax2 = decoZone.xmax;
-                        for (var396 in decoZone.xmin...xmax2) {
-                            var var397: Int;
-                            var397 = decoZone.ymax;
+                        for (var396 in decoZone.xmin...decoZone.xmax) {
+                            var var397: Int = decoZone.ymax;
                             while (true) {
                                 var397--;
                                 var var419: Bool;
                                 if (var397 > 0) {
-                                    var lmap21: LevelMap;
-                                    lmap21 = this.lmap;
-                                    var var412: Int;
-                                    if (var396 >= 0 && var396 < lmap21.wid && var397 - 1 >= 0 && var397 - 1 < lmap21.hei) {
-                                        var wid18: Int;
-                                        wid18 = lmap21.wid;
-                                        var412 = lmap21.decoGrid[var396 + (var397 - 1) * lmap21.wid];
-                                    } else {
-                                        var412 = 0;
-                                    }
-                                    var419 = var412 & 70 == 0;
+                                    var lmap21: LevelMap = self.lmap;
+                                    var adj = var397 - 1;
+                                    var419 = (var396 >= 0 && var396 < lmap21.wid && adj >= 0 && adj < lmap21.hei ? lmap21.decoGrid[var396 + (adj) * lmap21.wid]:0) & 70 == 0;
                                 } else {
                                     var419 = false;
                                 }
@@ -3176,45 +2994,22 @@ class LevelDisp extends Process {
                                 decoZone.ymin = var397;
                             }
                         }
-                        var ymin2: Int;
-                        ymin2 = decoZone.ymin;
                         if (decoZone.ymax - decoZone.ymin >= 5) {
-                            var ymax2: Int;
-                            ymax2 = decoZone.ymax;
                             decoZone.ymin = decoZone.ymax - 5;
                         }
-                        var lmap22: LevelMap;
-                        lmap22 = this.lmap;
-                        decoZone.init(this.lmap);
-                        var lmap23: LevelMap;
-                        lmap23 = this.lmap;
-                        var var430: DecoFlag;
-                        var430 = DecoFlag.Decorated;
-                        var xmin2: Int;
-                        xmin2 = decoZone.xmin;
-                        var ymin3: Int;
-                        ymin3 = decoZone.ymin;
-                        var xmin3: Int;
-                        xmin3 = decoZone.xmin;
-                        var var435: Int;
-                        var435 = decoZone.xmax - decoZone.xmin;
-                        var ymin4: Int;
-                        ymin4 = decoZone.ymin;
-                        var var439: Int;
-                        var439 = decoZone.ymax - decoZone.ymin;
-                        for (var440 in 0...var439) {
+                        decoZone.init(self.lmap);
+                        var lmap23: LevelMap = self.lmap;
+                        var var430: DecoFlag = DecoFlag.Decorated;
+                        var xmin2: Int = decoZone.xmin;
+                        var ymin3: Int = decoZone.ymin;
+                        var var435: Int = decoZone.xmax - decoZone.xmin;
+                        for (var440 in 0...decoZone.ymax - decoZone.ymin) {
                             for (var443 in 0...var435) {
-                                var wid19: Int;
-                                wid19 = lmap23.wid;
-                                var var448: Int;
-                                var448 = xmin2 + var443 + (ymin3 + var440) * lmap23.wid;
-                                var decoGrid3: Array<Int>;
-                                decoGrid3 = lmap23.decoGrid;
-                                var var451: Int;
-                                var451 = Type.enumIndex(var430);
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid3[var448];
-                                decoGrid3[var448] = varrmw0 | 1 << var451;
+                                var var448: Int = xmin2 + var443 + (ymin3 + var440) * lmap23.wid;
+                                var decoGrid3: Array<Int> = lmap23.decoGrid;
+                                var mask = 1 << Type.enumIndex(var430);
+                                var oldFlags = decoGrid3[var448];
+                                decoGrid3[var448] = oldFlags | mask;
                             }
                         }
                         zones.push(decoZone);
@@ -3223,58 +3018,28 @@ class LevelDisp extends Process {
                     }
                     if (start < 0) {
                         start = cx;
-                        var lmap24: LevelMap;
-                        lmap24 = this.lmap;
-                        var var475: Int;
-                        if (cx >= 0 && cx < lmap24.wid && cy >= 0 && cy < lmap24.hei) {
-                            var wid20: Int;
-                            wid20 = lmap24.wid;
-                            var475 = lmap24.decoGrid[cx + cy * lmap24.wid];
-                        } else {
-                            var475 = 0;
-                        }
-                        bgWall1 = var475 & bgMask == bgReq;
-                        var lmap25: LevelMap;
-                        lmap25 = this.lmap;
-                        var var492: Int;
-                        if (cx >= 0 && cx < lmap25.wid && cy >= 0 && cy < lmap25.hei) {
-                            var wid21: Int;
-                            wid21 = lmap25.wid;
-                            var492 = lmap25.decoGrid[cx + cy * lmap25.wid];
-                        } else {
-                            var492 = 0;
-                        }
-                        inv1 = var492 & 256 != 0;
+                        var lmap24: LevelMap = this.lmap;
+                        bgWall1 = (cx >= 0 && cx < lmap24.wid && cy >= 0 && cy < lmap24.hei ? lmap24.decoGrid[cx + cy * lmap24.wid]:0) & bgMask == bgReq;
+                        var lmap25: LevelMap = this.lmap;
+                        inv1 = (cx >= 0 && cx < lmap25.wid && cy >= 0 && cy < lmap25.hei ? lmap25.decoGrid[cx + cy * lmap25.wid]:0) & 256 != 0;
                     }
                 } else {
                     if (start > -1) {
-                        var decoZone2: DecoZone;
-                        decoZone2 = new DecoZone(null, null, null, null);
+                        var decoZone2: DecoZone = new DecoZone(null, null, null, null);
                         decoZone2.xmin = start;
                         decoZone2.xmax = cx;
                         decoZone2.hasGround = true;
                         decoZone2.ymax = cy + 1;
                         decoZone2.ymin = -1;
-                        var xmax3: Int;
-                        xmax3 = decoZone2.xmax;
-                        for (var513 in decoZone2.xmin...xmax3) {
-                            var var514: Int;
-                            var514 = decoZone2.ymax;
+                        for (var513 in decoZone2.xmin...decoZone2.xmax) {
+                            var var514: Int = decoZone2.ymax;
                             while (true) {
                                 var514--;
                                 var var536: Bool;
                                 if (var514 > 0) {
-                                    var lmap26: LevelMap;
-                                    lmap26 = this.lmap;
-                                    var var529: Int;
-                                    if (var513 >= 0 && var513 < lmap26.wid && var514 - 1 >= 0 && var514 - 1 < lmap26.hei) {
-                                        var wid22: Int;
-                                        wid22 = lmap26.wid;
-                                        var529 = lmap26.decoGrid[var513 + (var514 - 1) * lmap26.wid];
-                                    } else {
-                                        var529 = 0;
-                                    }
-                                    var536 = var529 & 70 == 0;
+                                    var lmap26: LevelMap = self.lmap;
+                                    var adj = var514 - 1;
+                                    var536 = (var513 >= 0 && var513 < lmap26.wid && adj >= 0 && adj < lmap26.hei ? lmap26.decoGrid[var513 + (adj) * lmap26.wid]:0) & 70 == 0;
                                 } else {
                                     var536 = false;
                                 }
@@ -3286,45 +3051,22 @@ class LevelDisp extends Process {
                                 decoZone2.ymin = var514;
                             }
                         }
-                        var ymin5: Int;
-                        ymin5 = decoZone2.ymin;
                         if (decoZone2.ymax - decoZone2.ymin >= 5) {
-                            var ymax3: Int;
-                            ymax3 = decoZone2.ymax;
                             decoZone2.ymin = decoZone2.ymax - 5;
                         }
-                        var lmap27: LevelMap;
-                        lmap27 = this.lmap;
-                        decoZone2.init(this.lmap);
-                        var lmap28: LevelMap;
-                        lmap28 = this.lmap;
-                        var var547: DecoFlag;
-                        var547 = DecoFlag.Decorated;
-                        var xmin4: Int;
-                        xmin4 = decoZone2.xmin;
-                        var ymin6: Int;
-                        ymin6 = decoZone2.ymin;
-                        var xmin5: Int;
-                        xmin5 = decoZone2.xmin;
-                        var var552: Int;
-                        var552 = decoZone2.xmax - decoZone2.xmin;
-                        var ymin7: Int;
-                        ymin7 = decoZone2.ymin;
-                        var var556: Int;
-                        var556 = decoZone2.ymax - decoZone2.ymin;
-                        for (var557 in 0...var556) {
+                        decoZone2.init(self.lmap);
+                        var lmap28: LevelMap = self.lmap;
+                        var var547: DecoFlag = DecoFlag.Decorated;
+                        var xmin4: Int = decoZone2.xmin;
+                        var ymin6: Int = decoZone2.ymin;
+                        var var552: Int = decoZone2.xmax - decoZone2.xmin;
+                        for (var557 in 0...decoZone2.ymax - decoZone2.ymin) {
                             for (var560 in 0...var552) {
-                                var wid23: Int;
-                                wid23 = lmap28.wid;
-                                var var565: Int;
-                                var565 = xmin4 + var560 + (ymin6 + var557) * lmap28.wid;
-                                var decoGrid4: Array<Int>;
-                                decoGrid4 = lmap28.decoGrid;
-                                var var568: Int;
-                                var568 = Type.enumIndex(var547);
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid4[var565];
-                                decoGrid4[var565] = varrmw0 | 1 << var568;
+                                var var565: Int = xmin4 + var560 + (ymin6 + var557) * lmap28.wid;
+                                var decoGrid4: Array<Int> = lmap28.decoGrid;
+                                var mask = 1 << Type.enumIndex(var547);
+                                var oldFlags = decoGrid4[var565];
+                                decoGrid4[var565] = oldFlags | mask;
                             }
                         }
                         zones.push(decoZone2);
@@ -3335,58 +3077,24 @@ class LevelDisp extends Process {
             }
         }
         Boot.tryRender();
-        var lmapHei3: Int = this.lmap.hei;
-        for (cy in 0...lmapHei3) {
+        for (cy in 0...this.lmap.hei) {
             start = -1;
             bgWall1 = null;
             inv1 = null;
-            var lmap29: LevelMap;
-            lmap29 = this.lmap;
-            var var593: Int;
-            var593 = this.lmap.wid - 1;
-            for (cx in 0...var593) {
-                var lmap30: LevelMap;
-                lmap30 = this.lmap;
-                var var604: Int;
-                if (cx >= 0 && cx < lmap30.wid && cy >= 0 && cy < lmap30.hei) {
-                    var wid24: Int;
-                    wid24 = lmap30.wid;
-                    var604 = lmap30.decoGrid[cx + cy * lmap30.wid];
-                } else {
-                    var604 = 0;
-                }
-                if (var604 & 4341766 == 4194304) {
-                    var lmap31: LevelMap;
-                    lmap31 = this.lmap;
-                    var var621: Int;
-                    if (cx >= 0 && cx < lmap31.wid && cy >= 0 && cy < lmap31.hei) {
-                        var wid25: Int;
-                        wid25 = lmap31.wid;
-                        var621 = lmap31.decoGrid[cx + cy * lmap31.wid];
-                    } else {
-                        var621 = 0;
-                    }
-                    var var627: Null<Bool>;
-                    var627 = var621 & bgMask == bgReq;
+            for (cx in 0...this.lmap.wid - 1) {
+                var lmap30: LevelMap = this.lmap;
+                if ((cx >= 0 && cx < lmap30.wid && cy >= 0 && cy < lmap30.hei ? lmap30.decoGrid[cx + cy * lmap30.wid]:0) & 4341766 == 4194304) {
+                    var lmap31: LevelMap = this.lmap;
+                    var var627: Null<Bool> = (cx >= 0 && cx < lmap31.wid && cy >= 0 && cy < lmap31.hei ? lmap31.decoGrid[cx + cy * lmap31.wid]:0) & bgMask == bgReq;
                     var var647: Bool;
                     if (bgWall1 == var627) {
-                        var lmap32: LevelMap;
-                        lmap32 = this.lmap;
-                        var var638: Int;
-                        if (cx >= 0 && cx < lmap32.wid && cy >= 0 && cy < lmap32.hei) {
-                            var wid26: Int;
-                            wid26 = lmap32.wid;
-                            var638 = lmap32.decoGrid[cx + cy * lmap32.wid];
-                        } else {
-                            var638 = 0;
-                        }
-                        var647 = inv1 != (var638 & 256 != 0);
+                        var lmap32: LevelMap = this.lmap;
+                        var647 = inv1 != ((cx >= 0 && cx < lmap32.wid && cy >= 0 && cy < lmap32.hei ? lmap32.decoGrid[cx + cy * lmap32.wid]:0) & 256 != 0);
                     } else {
                         var647 = true;
                     }
                     if (var647 && start > -1) {
-                        var decoZone3: DecoZone;
-                        decoZone3 = new DecoZone(null, null, null, null);
+                        var decoZone3: DecoZone = new DecoZone(null, null, null, null);
                         decoZone3.xmin = start;
                         decoZone3.xmax = cx;
                         decoZone3.hasGround = false;
@@ -3394,55 +3102,32 @@ class LevelDisp extends Process {
                         decoZone3.ymax = 99999;
                         decoZone3.hasGround = false;
                         decoZone3.hasCeiling = true;
-                        var xmax4: Int;
-                        xmax4 = decoZone3.xmax;
-                        for (var660 in decoZone3.xmin...xmax4) {
-                            var lmap33: LevelMap;
-                            lmap33 = this.lmap;
+                        for (var660 in decoZone3.xmin...decoZone3.xmax) {
+                            var lmap33: LevelMap = self.lmap;
                             var var680: Bool;
-                            if (var660 >= 0 && var660 < lmap33.wid && cy - 1 >= 0 && cy - 1 < lmap33.hei) {
-                                var wid27: Int;
-                                wid27 = lmap33.wid;
-                                var680 = lmap33.collisions[var660 + (cy - 1) * lmap33.wid] & 225 == 1;
+                            var prevY = cy-1;                        if (var660 >= 0 && var660 < lmap33.wid && prevY >= 0 && prevY < lmap33.hei) {
+                                var680 = lmap33.collisions[var660 + (prevY) * lmap33.wid] & 225 == 1;
                             } else {
                                 var680 = true;
                             }
                             var var700: Bool;
                             if (var680) {
-                                var lmap34: LevelMap;
-                                lmap34 = this.lmap;
-                                var var693: Int;
-                                if (var660 >= 0 && var660 < lmap34.wid && cy - 1 >= 0 && cy - 1 < lmap34.hei) {
-                                    var wid28: Int;
-                                    wid28 = lmap34.wid;
-                                    var693 = lmap34.decoGrid[var660 + (cy - 1) * lmap34.wid];
-                                } else {
-                                    var693 = 0;
-                                }
-                                var700 = var693 & 128 != 0;
+                                var lmap34: LevelMap = self.lmap;
+                                var adj = cy - 1;
+                                var700 = (var660 >= 0 && var660 < lmap34.wid && adj >= 0 && adj < lmap34.hei ? lmap34.decoGrid[var660 + (adj) * lmap34.wid]:0) & 128 != 0;
                             } else {
                                 var700 = true;
                             }
                             if (var700) {
                                 decoZone3.hasCeiling = false;
                             }
-                            var var702: Int;
-                            var702 = decoZone3.ymin;
+                            var var702: Int = decoZone3.ymin;
                             while (true) {
                                 var702++;
                                 var var723: Bool;
-                                if (var702 < this.lmap.hei) {
-                                    var lmap35: LevelMap;
-                                    lmap35 = this.lmap;
-                                    var var716: Int;
-                                    if (var660 >= 0 && var660 < lmap35.wid && var702 >= 0 && var702 < lmap35.hei) {
-                                        var wid29: Int;
-                                        wid29 = lmap35.wid;
-                                        var716 = lmap35.decoGrid[var660 + var702 * lmap35.wid];
-                                    } else {
-                                        var716 = 0;
-                                    }
-                                    var723 = var716 & 32838 == 0;
+                                if (var702 < self.lmap.hei) {
+                                    var lmap35: LevelMap = self.lmap;
+                                    var723 = (var660 >= 0 && var660 < lmap35.wid && var702 >= 0 && var702 < lmap35.hei ? lmap35.decoGrid[var660 + var702 * lmap35.wid]:0) & 32838 == 0;
                                 } else {
                                     var723 = false;
                                 }
@@ -3454,38 +3139,19 @@ class LevelDisp extends Process {
                                 decoZone3.ymax = var702;
                             }
                         }
-                        var lmap36: LevelMap;
-                        lmap36 = this.lmap;
-                        decoZone3.init(this.lmap);
-                        var lmap37: LevelMap;
-                        lmap37 = this.lmap;
-                        var var727: DecoFlag;
-                        var727 = DecoFlag.Decorated;
-                        var xmin6: Int;
-                        xmin6 = decoZone3.xmin;
-                        var ymin8: Int;
-                        ymin8 = decoZone3.ymin;
-                        var xmin7: Int;
-                        xmin7 = decoZone3.xmin;
-                        var var732: Int;
-                        var732 = decoZone3.xmax - decoZone3.xmin;
-                        var ymin9: Int;
-                        ymin9 = decoZone3.ymin;
-                        var var736: Int;
-                        var736 = decoZone3.ymax - decoZone3.ymin;
-                        for (var737 in 0...var736) {
+                        decoZone3.init(self.lmap);
+                        var lmap37: LevelMap = self.lmap;
+                        var var727: DecoFlag = DecoFlag.Decorated;
+                        var xmin6: Int = decoZone3.xmin;
+                        var ymin8: Int = decoZone3.ymin;
+                        var var732: Int = decoZone3.xmax - decoZone3.xmin;
+                        for (var737 in 0...decoZone3.ymax - decoZone3.ymin) {
                             for (var740 in 0...var732) {
-                                var wid30: Int;
-                                wid30 = lmap37.wid;
-                                var var745: Int;
-                                var745 = xmin6 + var740 + (ymin8 + var737) * lmap37.wid;
-                                var decoGrid5: Array<Int>;
-                                decoGrid5 = lmap37.decoGrid;
-                                var var748: Int;
-                                var748 = Type.enumIndex(var727);
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid5[var745];
-                                decoGrid5[var745] = varrmw0 | 1 << var748;
+                                var var745: Int = xmin6 + var740 + (ymin8 + var737) * lmap37.wid;
+                                var decoGrid5: Array<Int> = lmap37.decoGrid;
+                                var mask = 1 << Type.enumIndex(var727);
+                                var oldFlags = decoGrid5[var745];
+                                decoGrid5[var745] = oldFlags | mask;
                             }
                         }
                         zones.push(decoZone3);
@@ -3494,33 +3160,14 @@ class LevelDisp extends Process {
                     }
                     if (start < 0) {
                         start = cx;
-                        var lmap38: LevelMap;
-                        lmap38 = this.lmap;
-                        var var774: Int;
-                        if (cx >= 0 && cx < lmap38.wid && cy >= 0 && cy < lmap38.hei) {
-                            var wid31: Int;
-                            wid31 = lmap38.wid;
-                            var774 = lmap38.decoGrid[cx + cy * lmap38.wid];
-                        } else {
-                            var774 = 0;
-                        }
-                        bgWall1 = var774 & bgMask == bgReq;
-                        var lmap39: LevelMap;
-                        lmap39 = this.lmap;
-                        var var791: Int;
-                        if (cx >= 0 && cx < lmap39.wid && cy >= 0 && cy < lmap39.hei) {
-                            var wid32: Int;
-                            wid32 = lmap39.wid;
-                            var791 = lmap39.decoGrid[cx + cy * lmap39.wid];
-                        } else {
-                            var791 = 0;
-                        }
-                        inv1 = var791 & 256 != 0;
+                        var lmap38: LevelMap = this.lmap;
+                        bgWall1 = (cx >= 0 && cx < lmap38.wid && cy >= 0 && cy < lmap38.hei ? lmap38.decoGrid[cx + cy * lmap38.wid]:0) & bgMask == bgReq;
+                        var lmap39: LevelMap = this.lmap;
+                        inv1 = (cx >= 0 && cx < lmap39.wid && cy >= 0 && cy < lmap39.hei ? lmap39.decoGrid[cx + cy * lmap39.wid]:0) & 256 != 0;
                     }
                 } else {
                     if (start > -1) {
-                        var decoZone4: DecoZone;
-                        decoZone4 = new DecoZone(null, null, null, null);
+                        var decoZone4: DecoZone = new DecoZone(null, null, null, null);
                         decoZone4.xmin = start;
                         decoZone4.xmax = cx;
                         decoZone4.hasGround = false;
@@ -3528,55 +3175,32 @@ class LevelDisp extends Process {
                         decoZone4.ymax = 99999;
                         decoZone4.hasGround = false;
                         decoZone4.hasCeiling = true;
-                        var xmax5: Int;
-                        xmax5 = decoZone4.xmax;
-                        for (var812 in decoZone4.xmin...xmax5) {
-                            var lmap40: LevelMap;
-                            lmap40 = this.lmap;
+                        for (var812 in decoZone4.xmin...decoZone4.xmax) {
+                            var lmap40: LevelMap = self.lmap;
                             var var832: Bool;
-                            if (var812 >= 0 && var812 < lmap40.wid && cy - 1 >= 0 && cy - 1 < lmap40.hei) {
-                                var wid33: Int;
-                                wid33 = lmap40.wid;
-                                var832 = lmap40.collisions[var812 + (cy - 1) * lmap40.wid] & 225 == 1;
+                            var prevY = cy-1;                        if (var812 >= 0 && var812 < lmap40.wid && prevY >= 0 && prevY < lmap40.hei) {
+                                var832 = lmap40.collisions[var812 + (prevY) * lmap40.wid] & 225 == 1;
                             } else {
                                 var832 = true;
                             }
                             var var852: Bool;
                             if (var832) {
-                                var lmap41: LevelMap;
-                                lmap41 = this.lmap;
-                                var var845: Int;
-                                if (var812 >= 0 && var812 < lmap41.wid && cy - 1 >= 0 && cy - 1 < lmap41.hei) {
-                                    var wid34: Int;
-                                    wid34 = lmap41.wid;
-                                    var845 = lmap41.decoGrid[var812 + (cy - 1) * lmap41.wid];
-                                } else {
-                                    var845 = 0;
-                                }
-                                var852 = var845 & 128 != 0;
+                                var lmap41: LevelMap = self.lmap;
+                                var adj = cy - 1;
+                                var852 = (var812 >= 0 && var812 < lmap41.wid && adj >= 0 && adj < lmap41.hei ? lmap41.decoGrid[var812 + (adj) * lmap41.wid]:0) & 128 != 0;
                             } else {
                                 var852 = true;
                             }
                             if (var852) {
                                 decoZone4.hasCeiling = false;
                             }
-                            var var854: Int;
-                            var854 = decoZone4.ymin;
+                            var var854: Int = decoZone4.ymin;
                             while (true) {
                                 var854++;
                                 var var875: Bool;
-                                if (var854 < this.lmap.hei) {
-                                    var lmap42: LevelMap;
-                                    lmap42 = this.lmap;
-                                    var var868: Int;
-                                    if (var812 >= 0 && var812 < lmap42.wid && var854 >= 0 && var854 < lmap42.hei) {
-                                        var wid35: Int;
-                                        wid35 = lmap42.wid;
-                                        var868 = lmap42.decoGrid[var812 + var854 * lmap42.wid];
-                                    } else {
-                                        var868 = 0;
-                                    }
-                                    var875 = var868 & 32838 == 0;
+                                if (var854 < self.lmap.hei) {
+                                    var lmap42: LevelMap = self.lmap;
+                                    var875 = (var812 >= 0 && var812 < lmap42.wid && var854 >= 0 && var854 < lmap42.hei ? lmap42.decoGrid[var812 + var854 * lmap42.wid]:0) & 32838 == 0;
                                 } else {
                                     var875 = false;
                                 }
@@ -3588,38 +3212,19 @@ class LevelDisp extends Process {
                                 decoZone4.ymax = var854;
                             }
                         }
-                        var lmap43: LevelMap;
-                        lmap43 = this.lmap;
-                        decoZone4.init(this.lmap);
-                        var lmap44: LevelMap;
-                        lmap44 = this.lmap;
-                        var var879: DecoFlag;
-                        var879 = DecoFlag.Decorated;
-                        var xmin8: Int;
-                        xmin8 = decoZone4.xmin;
-                        var ymin10: Int;
-                        ymin10 = decoZone4.ymin;
-                        var xmin9: Int;
-                        xmin9 = decoZone4.xmin;
-                        var var884: Int;
-                        var884 = decoZone4.xmax - decoZone4.xmin;
-                        var ymin11: Int;
-                        ymin11 = decoZone4.ymin;
-                        var var888: Int;
-                        var888 = decoZone4.ymax - decoZone4.ymin;
-                        for (var889 in 0...var888) {
+                        decoZone4.init(self.lmap);
+                        var lmap44: LevelMap = self.lmap;
+                        var var879: DecoFlag = DecoFlag.Decorated;
+                        var xmin8: Int = decoZone4.xmin;
+                        var ymin10: Int = decoZone4.ymin;
+                        var var884: Int = decoZone4.xmax - decoZone4.xmin;
+                        for (var889 in 0...decoZone4.ymax - decoZone4.ymin) {
                             for (var892 in 0...var884) {
-                                var wid36: Int;
-                                wid36 = lmap44.wid;
-                                var var897: Int;
-                                var897 = xmin8 + var892 + (ymin10 + var889) * lmap44.wid;
-                                var decoGrid6: Array<Int>;
-                                decoGrid6 = lmap44.decoGrid;
-                                var var900: Int;
-                                var900 = Type.enumIndex(var879);
-                                var varrmw0: Int;
-                                varrmw0 = decoGrid6[var897];
-                                decoGrid6[var897] = varrmw0 | 1 << var900;
+                                var var897: Int = xmin8 + var892 + (ymin10 + var889) * lmap44.wid;
+                                var decoGrid6: Array<Int> = lmap44.decoGrid;
+                                var mask = 1 << Type.enumIndex(var879);
+                                var oldFlags = decoGrid6[var897];
+                                decoGrid6[var897] = oldFlags | mask;
                             }
                         }
                         zones.push(decoZone4);
@@ -3634,35 +3239,18 @@ class LevelDisp extends Process {
             zones = cast zones.concat(this.lmap.listDecoZones(64, 4));
             var freeWallZones: Array<DecoZone> = this.lmap.listDecoZones(8, 4, 147462);
             for (z in freeWallZones) {
-                var lmap45: LevelMap;
-                lmap45 = this.lmap;
-                var var933: DecoFlag;
-                var933 = DecoFlag.Decorated;
-                var zXmin3: Int;
-                zXmin3 = z.xmin;
-                var zYmin3: Int;
-                zYmin3 = z.ymin;
-                var zXmin4: Int;
-                zXmin4 = z.xmin;
-                var var938: Int;
-                var938 = z.xmax - z.xmin;
-                var zYmin4: Int;
-                zYmin4 = z.ymin;
-                var var942: Int;
-                var942 = z.ymax - z.ymin;
-                for (var943 in 0...var942) {
+                var lmap45: LevelMap = this.lmap;
+                var var933: DecoFlag = DecoFlag.Decorated;
+                var zXmin3: Int = z.xmin;
+                var zYmin3: Int = z.ymin;
+                var var938: Int = z.xmax - z.xmin;
+                for (var943 in 0...z.ymax - z.ymin) {
                     for (var946 in 0...var938) {
-                        var wid37: Int;
-                        wid37 = lmap45.wid;
-                        var var951: Int;
-                        var951 = zXmin3 + var946 + (zYmin3 + var943) * lmap45.wid;
-                        var decoGrid7: Array<Int>;
-                        decoGrid7 = lmap45.decoGrid;
-                        var var954: Int;
-                        var954 = Type.enumIndex(var933);
-                        var varrmw0: Int;
-                        varrmw0 = decoGrid7[var951];
-                        decoGrid7[var951] = varrmw0 | 1 << var954;
+                        var var951: Int = zXmin3 + var946 + (zYmin3 + var943) * lmap45.wid;
+                        var decoGrid7: Array<Int> = lmap45.decoGrid;
+                        var mask = 1 << Type.enumIndex(var933);
+                        var oldFlags = decoGrid7[var951];
+                        decoGrid7[var951] = oldFlags | mask;
                     }
                 }
             }

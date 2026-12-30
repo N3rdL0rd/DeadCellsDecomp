@@ -32,16 +32,6 @@ class BridgeLever extends en.Interactive {
     }
 
     public function getBridge(): Void {
-        var var54: Int;
-        var var15: LevelMap;
-        var cx2: Int;
-        var cy2: Int;
-        var var63: Int;
-        var var68: Int;
-        var var70: LevelMap;
-        var cx3: Int;
-        var cy3: Int;
-        var var82: Int;
         var pivot2: SpritePivot;
         var lib3: SpriteLib;
         var groupName2: String;
@@ -50,25 +40,24 @@ class BridgeLever extends en.Interactive {
         var groupName3: String;
         var var118: LibGroup;
         var var37: FrameData;
-        var var45: Room;
-        var var169: LevelMap;
-        var var46: Room;
-        var var175: LevelMap;
         if (this.bridge != null) {
             return;
         }
         var bridges: Array<en.inter.PurpleBridge> = ([] : Array<en.inter.PurpleBridge>);
         for (var49 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 4310) : Array<en.inter.PurpleBridge>)) {
+            var var54: Int;
             if (var49._level == null) {
                 var54 = -1;
             } else {
+                var var15: LevelMap;
                 if (var49._level == null) {
                     var15 = null;
                 } else {
                     var15 = var49._level.map;
                 }
-                cx2 = var49.cx;
-                cy2 = var49.cy;
+                var cx2: Int = var49.cx;
+                var cy2: Int = var49.cy;
+                var var63: Int;
                 if (cx2 >= 0 && cx2 < var15.wid && cy2 >= 0 && cy2 < var15.hei) {
                     var63 = var15.cellToRoom[cx2 + cy2 * var15.wid];
                 } else {
@@ -76,16 +65,19 @@ class BridgeLever extends en.Interactive {
                 }
                 var54 = var63;
             }
-            if (this._level == null) {
+            var var68: Int;
+            if ((this : BridgeLever)._level == null) {
                 var68 = -1;
             } else {
-                if (this._level == null) {
+                var var70: LevelMap;
+                if ((this : BridgeLever)._level == null) {
                     var70 = null;
                 } else {
-                    var70 = this._level.map;
+                    var70 = (this : BridgeLever)._level.map;
                 }
-                cx3 = this.cx;
-                cy3 = this.cy;
+                var cx3: Int = (this : BridgeLever).cx;
+                var cy3: Int = (this : BridgeLever).cy;
+                var var82: Int;
                 if (cx3 >= 0 && cx3 < var70.wid && cy3 >= 0 && cy3 < var70.hei) {
                     var82 = var70.cellToRoom[cx3 + cy3 * var70.wid];
                 } else {
@@ -99,71 +91,13 @@ class BridgeLever extends en.Interactive {
         }
         this.bridge = bridges[0];
         if (!this.bridge.isBridgeUp) {
-            var spr2: HSprite = this.spr;
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (spr2.allocated && spr2.lib != null) {
-                    spr2.lib.removeChild(spr2);
-                }
-                spr2.lib = null;
-                if (spr2.allocated) {
-                    spr2.lib.addChild(spr2);
-                }
-                if (spr2.pivot.isUndefined) {
-                    pivot2 = spr2.pivot;
-                    pivot2.centerFactorX = spr2.lib.defaultCenterX;
-                    pivot2.centerFactorY = spr2.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (spr2.groupName != "End") {
-                spr2.groupName = "End";
-            }
-            if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) {
-                lib3 = spr2.lib;
-                groupName2 = spr2.groupName;
-                if (groupName2 == null) {
-                    var32 = lib3.currentGroup;
-                } else {
-                    var32 = lib3.groups.get(groupName2);
-                }
-                spr2.group = var32;
-                lib2 = spr2.lib;
-                groupName3 = spr2.groupName;
-                if (groupName3 == null) {
-                    var118 = lib2.currentGroup;
-                } else {
-                    var118 = lib2.groups.get(groupName3);
-                }
-                if (var118 == null) {
-                    var37 = null;
-                } else {
-                    var37 = var118.frames[0];
-                }
-                spr2.frameData = var37;
-                if (spr2.frameData == null) {
-                    throw 'Unknown frame: ${spr2.groupName}(${0})';
-                }
-                if (spr2.rawTile == null) {
-                    spr2.rawTile = spr2.lib.pages[spr2.frameData.page].clone();
-                } else {
-                    spr2.rawTile.setTexture(spr2.lib.pages[spr2.frameData.page].innerTex);
-                }
-                if (spr2.lastPage != spr2.frameData.page && spr2.onPageChange != null) {
-                    spr2.onPageChange();
-                }
-                spr2.lastPage = spr2.frameData.page;
-                spr2.setFrame(0);
-            } else {
-                spr2.setEmptyTexture();
-            }
+            this.spr.set(null, "End");
             for (var44 in (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)) {
+                var var45: Room;
                 if (var44._level == null) {
                     var45 = null;
                 } else {
+                    var var169: LevelMap;
                     if (var44._level == null) {
                         var169 = null;
                     } else {
@@ -171,9 +105,11 @@ class BridgeLever extends en.Interactive {
                     }
                     var45 = var169.getRoomAt(var44.cx, var44.cy);
                 }
+                var var46: Room;
                 if (this._level == null) {
                     var46 = null;
                 } else {
+                    var var175: LevelMap;
                     if (this._level == null) {
                         var175 = null;
                     } else {

@@ -478,28 +478,19 @@ class HookChain extends Process {
         super.update();
         this.speedMod = (this.owner.affects[24].length > 0 ? 0.05 : 1.0);
         var owner4: Entity = this.owner;
-        if (owner4.life > 0 && !owner4.destroyed) {
-            if (!this.owner.isUnconscious()) {
-                if (this.owner.affects[23].length > 0) {
-                    this.hookedSomeone = false;
-                    this.hooked = null;
-                }
-            } else {
-                this.hookedSomeone = false;
-                this.hooked = null;
-            }
-        } else {
+        if (owner4.life <= 0 || owner4.destroyed) {
             this.destroyed = true;
             return;
         }
-        var var15: Float;
+        if (this.owner.isUnconscious() || this.owner.affects[23].length > 0) {
+            this.hookedSomeone = false;
+            this.hooked = null;
+        }
         var var17: Bool;
         if (this.cd.fastCheck.exists(633339904)) {
             var map2: LevelMap = this.owner._level.map;
             var var111: Int = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0);
-            var15 = this.owner.get_shootY();
-            var15 /= 24.0;
-            var var114: Int = Std.int(var15);
+            var var114: Int = Std.int(this.owner.get_shootY() / 24.0);
             var17 = map2.hasColl(var111, var114);
         } else {
             var17 = false;
@@ -507,24 +498,17 @@ class HookChain extends Process {
         if (var17) {
             var map4: LevelMap = this.owner._level.map;
             var var138: Int = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) - 1;
-            var15 = this.owner.get_shootY();
-            var15 /= 24.0;
-            var var141: Int = Std.int(var15);
+            var var141: Int = Std.int(this.owner.get_shootY() / 24.0);
             var17 = map4.hasColl(var138, var141);
             if (!var17) {
-                var var175: Float;
-                var175 = (Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 0.2) * 24.0 - this.owner.get_shootX();
+                var var175: Float = (Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 0.2) * 24.0 - this.owner.get_shootX();
                 this.ratio = (var175 < 0.0 ? -var175 : var175) / this.maxChainLength;
             } else {
-                var map3: LevelMap;
-                map3 = this.owner._level.map;
-                var var194: Int;
-                var194 = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 1;
-                var var199: Int;
-                var199 = Std.int(this.owner.get_shootY() / 24.0);
+                var map3: LevelMap = this.owner._level.map;
+                var var194: Int = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 1;
+                var var199: Int = Std.int(this.owner.get_shootY() / 24.0);
                 if (!(map3.hasColl(var194, var199))) {
-                    var var232: Float;
-                    var232 = (Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 0.8) * 24.0 - this.owner.get_shootX();
+                    var var232: Float = (Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0) + 0.8) * 24.0 - this.owner.get_shootX();
                     this.ratio = (var232 < 0.0 ? -var232 : var232) / this.maxChainLength;
                 }
             }
@@ -537,13 +521,9 @@ class HookChain extends Process {
             var cd2: Pkg_libs_Cooldown = this.cd;
             for (var43 in cd2.cdList) {
                 if (var43.k == 633339904) {
-                    var cdList2: Array<CdInst>;
-                    cdList2 = cast cd2.cdList;
                     cd2.cdList.remove(var43);
                     var43.frames = 0.0;
                     var43.cb = null;
-                    var k2: Int;
-                    k2 = var43.k;
                     cd2.fastCheck.remove(var43.k);
                     break;
                 }
@@ -564,7 +544,7 @@ class HookChain extends Process {
         var var378: Bool;
         if (!this.cd.fastCheck.exists(633339904) && this.ratio > 0.0 && this.ratio <= 0.05) {
             var cd4: Pkg_libs_Cooldown = this.cd;
-            var15 = 99999.0 * this.cd.baseFps;
+            var var15: Float = 99999.0 * this.cd.baseFps;
             var var49: Bool;
             if (cd4.fastCheck.exists(629145600)) {
                 var49 = true;
@@ -584,7 +564,7 @@ class HookChain extends Process {
         var var436: Bool;
         if (!this.cd.fastCheck.exists(637534208) && !this.cd.fastCheck.exists(633339904)) {
             var cd5: Pkg_libs_Cooldown = this.cd;
-            var15 = 99999.0 * this.cd.baseFps;
+            var var15: Float = 99999.0 * this.cd.baseFps;
             var var390: Bool;
             if (cd5.fastCheck.exists(624951296)) {
                 var390 = true;
@@ -598,16 +578,11 @@ class HookChain extends Process {
         }
         if (var436) {
             if (this.audible) {
-                var lAudio2: LevelAudio;
-                lAudio2 = this.owner._level.lAudio;
-                var loadCache2: hxd.res.Sound;
-                loadCache2 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookpull.wav", hxd.res.Sound); }) : hxd.res.Sound);
-                var owner5: Entity;
-                owner5 = this.owner;
-                var owner2: Entity;
-                owner2 = this.owner;
-                var e1: Event;
-                e1 = lAudio2.playEventAt(loadCache2, (owner5.cx + owner5.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
+                var lAudio2: LevelAudio = this.owner._level.lAudio;
+                var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookpull.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                var owner5: Entity = this.owner;
+                var owner2: Entity = this.owner;
+                var e1: Event = lAudio2.playEventAt(loadCache2, (owner5.cx + owner5.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
                 e1.holdWhile(this.isRetracting, false, 0.1, null);
             }
             this.onRetractStart();
@@ -636,28 +611,16 @@ class HookChain extends Process {
         }
         if (this.cd.fastCheck.exists(633339904)) {
             for (e in this.targetGetter()) {
-                var owner3: Entity;
-                owner3 = this.owner;
                 var var566: Bool;
-                if (e.canBeHitBy(this.owner) && e._team != this.owner._team) {
-                    if (e.affects[3].length <= 0) {
-                        var owner6: Entity;
-                        owner6 = this.owner;
-                        var var562: Float;
-                        var562 = e.cx - this.owner.cx;
-                        var566 = (var562 < 0.0 ? -var562 : var562) >= 15.0;
-                    } else {
-                        var566 = true;
-                    }
+                if (e.canBeHitBy(this.owner) && e._team != this.owner._team && e.affects[3].length <= 0) {
+                    var var562: Float = e.cx - this.owner.cx;
+                    var566 = (var562 < 0.0 ? -var562 : var562) >= 15.0;
                 } else {
                     var566 = true;
                 }
                 var var64: Bool;
                 if (!var566) {
-                    var owner7: Entity;
-                    owner7 = this.owner;
-                    var var571: Float;
-                    var571 = e.cy - this.owner.cy;
+                    var var571: Float = e.cy - this.owner.cy;
                     var64 = (var571 < 0.0 ? -var571 : var571) >= 5.0;
                 } else {
                     var64 = true;
@@ -665,94 +628,17 @@ class HookChain extends Process {
                 if (var64) {
                     continue;
                 }
-                var owner8: Entity;
-                owner8 = this.owner;
-                var shootX: Float;
-                shootX = this.owner.get_shootX();
-                var dir2: Int;
-                dir2 = this.dir;
-                var dir3: Float;
-                dir3 = this.dir;
-                var maxChainLength3: Float;
-                maxChainLength3 = this.maxChainLength;
-                var var580: Float;
-                var580 = dir3 * this.maxChainLength;
-                var ratio2: Float;
-                ratio2 = this.ratio;
-                var var583: Float;
-                var583 = shootX + var580 * this.ratio;
-                var owner9: Entity;
-                owner9 = this.owner;
-                var shootY: Float;
-                shootY = this.owner.get_shootY();
-                var eCx: Int;
-                eCx = e.cx;
-                var eCx2: Float;
-                eCx2 = e.cx;
-                var eXr: Float;
-                eXr = e.xr;
-                var var591: Float;
-                var591 = (eCx2 + e.xr) * 24.0;
-                var eCy: Int;
-                eCy = e.cy;
-                var eCy2: Float;
-                eCy2 = e.cy;
-                var eYr: Float;
-                eYr = e.yr;
-                var var597: Float;
-                var597 = (eCy2 + e.yr) * 24.0;
-                var eHei: Float;
-                eHei = e.hei;
-                var var601: Float;
-                var601 = var597 - e.hei * 0.5;
-                var var608: Float;
-                var608 = Math.sqrt((var591 - var583) * (var591 - var583) + (var601 - shootY) * (var601 - shootY));
+                var var583 = this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio;
+                var shootY = this.owner.get_shootY();
+                var var591 = (e.cx + e.xr) * 24.0;
+                var var601 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                var var608: Float = Math.sqrt((var591 - var583) * (var591 - var583) + (var601 - shootY) * (var601 - shootY));
                 var var67: Bool;
                 if (!(this.hookRadius + e.radius >= var608)) {
-                    var eCx3: Int;
-                    eCx3 = e.cx;
-                    var eCx4: Float;
-                    eCx4 = e.cx;
-                    var eXr2: Float;
-                    eXr2 = e.xr;
-                    var var617: Float;
-                    var617 = (eCx4 + e.xr) * 24.0;
-                    var owner10: Entity;
-                    owner10 = this.owner;
-                    var ownerShootX: Float;
-                    ownerShootX = this.owner.get_shootX();
-                    var dir4: Int;
-                    dir4 = this.dir;
-                    var dir5: Float;
-                    dir5 = this.dir;
-                    var maxChainLength2: Float;
-                    maxChainLength2 = this.maxChainLength;
-                    var var622: Float;
-                    var622 = dir5 * this.maxChainLength;
-                    var ratio3: Float;
-                    ratio3 = this.ratio;
-                    var var626: Float;
-                    var626 = var617 - (ownerShootX + var622 * this.ratio);
-                    var eCx5: Int;
-                    eCx5 = e.cx;
-                    var eCx6: Float;
-                    eCx6 = e.cx;
-                    var eXr3: Float;
-                    eXr3 = e.xr;
-                    var var633: Float;
-                    var633 = (eCx6 + e.xr) * 24.0 - lastGrapX;
-                    if ((var626 > 0.0 ? 1 : (var626 < 0.0 ? -1 : 0)) != (var633 > 0.0 ? 1 : (var633 < 0.0 ? -1 : 0)) && this.owner.get_shootY() >= (e.cy + e.yr) * 24.0 - e.hei) {
-                        var owner11: Entity;
-                        owner11 = this.owner;
-                        var ownerShootY: Float;
-                        ownerShootY = this.owner.get_shootY();
-                        var eCy3: Int;
-                        eCy3 = e.cy;
-                        var eCy4: Float;
-                        eCy4 = e.cy;
-                        var eYr2: Float;
-                        eYr2 = e.yr;
-                        var67 = (eCy4 + e.yr) * 24.0 >= ownerShootY;
+                    var var626 = (e.cx + e.xr) * 24.0 - (this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio);
+                    var var633 = (e.cx + e.xr) * 24.0 - lastGrapX;
+                    if ((var626 > 0.0 ? 1 : (var626 < 0.0 ? -1 : 0)) != (var633 > 0.0 ? 1 : (var633 < 0.0 ? -1 : 0)) && this.owner.get_shootY() >= (e.cy + e.yr) * 24.0 - e.hei && this.owner.get_shootY() <= (e.cy + e.yr) * 24.0) {
+                        var67 = true;
                     } else {
                         var67 = false;
                     }
@@ -760,187 +646,50 @@ class HookChain extends Process {
                     var67 = true;
                 }
                 if (var67) {
-                    var atkData2: tool.atk.AttackData;
-                    atkData2 = this.atkData;
-                    tool.atk.AttackUtils.hit(this.atkData, e);
+                    var atkData2: tool.atk.AttackData = this.atkData;
+                    tool.atk.AttackUtils.hit(atkData2, e);
                     this.oscil = 1.0;
                     if (e.affects[6].length <= 0 && this.atkData.isSuccess() && this.atkData.hitResult != HitResult.Partial) {
-                        var cd7: Pkg_libs_Cooldown;
-                        cd7 = this.cd;
+                        var cd7: Pkg_libs_Cooldown = this.cd;
                         for (var674 in cd7.cdList) {
                             if (var674.k == 633339904) {
-                                var cdList3: Array<CdInst>;
-                                cdList3 = cast cd7.cdList;
                                 cd7.cdList.remove(var674);
                                 var674.frames = 0.0;
                                 var674.cb = null;
-                                var k3: Int;
-                                k3 = var674.k;
                                 cd7.fastCheck.remove(var674.k);
                                 break;
                             }
                         }
-                        var cd8: Pkg_libs_Cooldown;
-                        cd8 = this.cd;
-                        var cd9: Pkg_libs_Cooldown;
-                        cd9 = this.cd;
-                        var var695: Float;
-                        var695 = Math.ffloor(0.25 * this.cd.baseFps * 1000.0) / 1000.0;
-                        var var698: CdInst;
-                        var698 = cd8._getCdObject(637534208);
-                        if (var698 == null || !(var695 < var698.frames) || !false) {
-                            if (var695 <= 0.0) {
-                                if (var698 != null) {
-                                    var cdList4: Array<CdInst>;
-                                    cdList4 = cast cd8.cdList;
-                                    cd8.cdList.remove(var698);
-                                    var698.frames = 0.0;
-                                    var698.cb = null;
-                                    cd8.fastCheck.remove(var698.k);
-                                }
-                            } else {
-                                cd8.fastCheck.set(637534208, true);
-                                if (var698 != null) {
-                                    var698.frames = var695;
-                                } else {
-                                    cd8.cdList.push(new CdInst(637534208, var695));
-                                }
-                            }
-                            if (null != null) {
-                                if (var695 <= 0.0) {
-                                    (null : () -> Dynamic)();
-                                } else {
-                                    var var719: CdInst;
-                                    var719 = cd8._getCdObject(637534208);
-                                    if (var719 == null) {
-                                        throw 'cannot bind onComplete(${637534208}): cooldown ${637534208} isn\'t running';
-                                    }
-                                    var719.cb = null;
-                                }
-                            }
-                        }
+                        var cd8: Pkg_libs_Cooldown = this.cd;
+                        cd8._setCd(637534208, 0.25 * this.cd.baseFps, false, null);
                         if (this.visible) {
-                            var owner12: Entity;
-                            owner12 = this.owner;
-                            this.owner._level.fx.hooked(this, true);
+                            var owner12: Entity = this.owner;
+                            owner12._level.fx.hooked(this, true);
                         }
                         if (this.audible) {
-                            var owner13: Entity;
-                            owner13 = this.owner;
-                            var lAudio3: LevelAudio;
-                            lAudio3 = this.owner._level.lAudio;
-                            var loadCache3: hxd.res.Sound;
-                            loadCache3 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound); }) : hxd.res.Sound);
-                            var owner14: Entity;
-                            owner14 = this.owner;
-                            var ownerShootX2: Float;
-                            ownerShootX2 = this.owner.get_shootX();
-                            var dir6: Int;
-                            dir6 = this.dir;
-                            var dir7: Float;
-                            dir7 = this.dir;
-                            var maxChainLength4: Float;
-                            maxChainLength4 = this.maxChainLength;
-                            var var754: Float;
-                            var754 = dir7 * this.maxChainLength;
-                            var ratio4: Float;
-                            ratio4 = this.ratio;
-                            var var757: Float;
-                            var757 = ownerShootX2 + var754 * this.ratio;
-                            var owner15: Entity;
-                            owner15 = this.owner;
-                            lAudio3.playEventAt(loadCache3, var757, this.owner.get_shootY(), null, null, null);
+                            this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_hit.wav", hxd.res.Sound); }) : hxd.res.Sound), this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio, this.owner.get_shootY(), null, null, null);
                         }
                         e.removeAllAffects(15);
                         this.hooked = e;
                         this.hookedSomeone = true;
                         this.onHook(this.hooked);
                     } else {
-                        var onBlockedBy2: ((Entity) -> Void);
-                        onBlockedBy2 = this.onBlockedBy;
                         this.onBlockedBy(e);
                         if (this.audible) {
-                            var owner16: Entity;
-                            owner16 = this.owner;
-                            var lAudio4: LevelAudio;
-                            lAudio4 = this.owner._level.lAudio;
-                            var loadCache4: hxd.res.Sound;
-                            loadCache4 = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound);
-                            var owner17: Entity;
-                            owner17 = this.owner;
-                            var ownerShootX3: Float;
-                            ownerShootX3 = this.owner.get_shootX();
-                            var dir8: Int;
-                            dir8 = this.dir;
-                            var dir9: Float;
-                            dir9 = this.dir;
-                            var maxChainLength5: Float;
-                            maxChainLength5 = this.maxChainLength;
-                            var var782: Float;
-                            var782 = dir9 * this.maxChainLength;
-                            var ratio5: Float;
-                            ratio5 = this.ratio;
-                            var var785: Float;
-                            var785 = ownerShootX3 + var782 * this.ratio;
-                            var owner18: Entity;
-                            owner18 = this.owner;
-                            lAudio4.playEventAt(loadCache4, var785, this.owner.get_shootY(), null, null, null);
+                            this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/arrow_block.wav", hxd.res.Sound); }) : hxd.res.Sound), this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio, this.owner.get_shootY(), null, null, null);
                         }
-                        var cd10: Pkg_libs_Cooldown;
-                        cd10 = this.cd;
+                        var cd10: Pkg_libs_Cooldown = this.cd;
                         for (var797 in cd10.cdList) {
                             if (var797.k == 633339904) {
-                                var cdList5: Array<CdInst>;
-                                cdList5 = cast cd10.cdList;
                                 cd10.cdList.remove(var797);
                                 var797.frames = 0.0;
                                 var797.cb = null;
-                                var k4: Int;
-                                k4 = var797.k;
                                 cd10.fastCheck.remove(var797.k);
                                 break;
                             }
                         }
-                        var cd11: Pkg_libs_Cooldown;
-                        cd11 = this.cd;
-                        var cd12: Pkg_libs_Cooldown;
-                        cd12 = this.cd;
-                        var var819: Float;
-                        var819 = Math.ffloor(0.06 * this.cd.baseFps * 1000.0) / 1000.0;
-                        var var822: CdInst;
-                        var822 = cd11._getCdObject(637534208);
-                        if (var822 != null && var819 < var822.frames && false) {
-                            continue;
-                        }
-                        if (var819 <= 0.0) {
-                            if (var822 != null) {
-                                var cdList6: Array<CdInst>;
-                                cdList6 = cast cd11.cdList;
-                                cd11.cdList.remove(var822);
-                                var822.frames = 0.0;
-                                var822.cb = null;
-                                cd11.fastCheck.remove(var822.k);
-                            }
-                        } else {
-                            cd11.fastCheck.set(637534208, true);
-                            if (var822 != null) {
-                                var822.frames = var819;
-                            } else {
-                                cd11.cdList.push(new CdInst(637534208, var819));
-                            }
-                        }
-                        if (null != null) {
-                            if (var819 <= 0.0) {
-                                (null : () -> Dynamic)();
-                            } else {
-                                var var843: CdInst;
-                                var843 = cd11._getCdObject(637534208);
-                                if (var843 == null) {
-                                    throw 'cannot bind onComplete(${637534208}): cooldown ${637534208} isn\'t running';
-                                }
-                                var843.cb = null;
-                            }
-                        }
+                        var cd11: Pkg_libs_Cooldown = this.cd;
+                        cd11._setCd(637534208, 0.06 * this.cd.baseFps, false, null);
                     }
                 }
             }
@@ -948,11 +697,9 @@ class HookChain extends Process {
         if (this.hooked != null) {
             var hookedMob: en.Mob = (Std.is(this.hooked, en.Mob) ? (cast this.hooked : en.Mob) : null);
             var var901: Bool;
-            if (!(0.0 >= this.ratio)) {
-                var owner19: Entity;
-                owner19 = this.owner;
-                var hooked2: Entity;
-                hooked2 = this.hooked;
+            if (!(this.ratio <= 0.0)) {
+                var owner19: Entity = this.owner;
+                var hooked2: Entity = this.hooked;
                 var var868: Float;
                 if (hooked2 == null) {
                     var868 = 99999.0;
@@ -961,10 +708,9 @@ class HookChain extends Process {
                     if (hooked2 == null) {
                         var870 = 99999.0;
                     } else {
-                        var var880: Float;
-                        var880 = owner19.cx + owner19.xr - (hooked2.cx + hooked2.xr);
-                        var var895: Float;
-                        var895 = owner19.cy + owner19.yr - 0.020833333333333332 * owner19.hei - (hooked2.cy + hooked2.yr - 0.020833333333333332 * hooked2.hei);
+                        var rpHalf = 0.020833333333333332;
+                        var var880: Float = owner19.cx + owner19.xr - (hooked2.cx + hooked2.xr);
+                        var var895: Float = owner19.cy + owner19.yr - rpHalf * owner19.hei - (hooked2.cy + hooked2.yr - rpHalf * hooked2.hei);
                         var870 = var880 * var880 + var895 * var895;
                     }
                     var868 = Math.sqrt(var870);
@@ -975,8 +721,7 @@ class HookChain extends Process {
             }
             var var911: Bool;
             if (!var901) {
-                var var907: Float;
-                var907 = this.hooked.cy - this.owner.cy;
+                var var907: Float = this.hooked.cy - this.owner.cy;
                 var911 = (var907 < 0.0 ? -var907 : var907) >= 2.0;
             } else {
                 var911 = true;
@@ -987,13 +732,10 @@ class HookChain extends Process {
                 if (this.hooked.affects[15].length > 0) {
                     this.hooked = null;
                 } else {
-                    var map5: LevelMap;
-                    map5 = this.owner._level.map;
-                    var var937: Int;
-                    var937 = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0);
-                    var hookedCy: Int;
-                    hookedCy = this.hooked.cy;
-                    if (map5.hasColl(var937, hookedCy) && (hookedMob == null || hookedMob != null && !hookedMob.get_flying())) {
+                    var map5: LevelMap = this.owner._level.map;
+                    var var937: Int = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0);
+                    var hookedCy: Int = this.hooked.cy;
+                    if ((var937 >= 0 && var937 < map5.wid && hookedCy >= 0 && hookedCy < map5.hei ? map5.collisions[var937 + hookedCy * map5.wid] & 1 != 0 : true) && (hookedMob == null || hookedMob != null && !hookedMob.get_flying())) {
                         this.hooked = null;
                     } else {
                         var var964: Bool;
@@ -1006,16 +748,13 @@ class HookChain extends Process {
                             var964 = false;
                         }
                         if (var964) {
-                            var x: Float;
-                            x = this.hooked.get_shootX() - this.dir * this.maxChainLength * this.ratio;
+                            var x: Float = this.hooked.get_shootX() - this.dir * this.maxChainLength * this.ratio;
                             this.owner.cx = Std.int(x / 24.0);
                             this.owner.xr = (x - this.owner.cx * 24) / 24.0;
                         } else {
-                            var var997: Int;
-                            var997 = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0);
+                            var var997: Int = Std.int((this.owner.get_shootX() + this.dir * this.maxChainLength * this.ratio) / 24.0);
                             this.hooked.cx = var997;
-                            var ownerShootX4: Float;
-                            ownerShootX4 = this.owner.get_shootX();
+                            var ownerShootX4: Float = this.owner.get_shootX();
                             this.hooked.xr = (ownerShootX4 + this.dir * this.maxChainLength * this.ratio - this.hooked.cx * 24) / 24.0;
                         }
                     }

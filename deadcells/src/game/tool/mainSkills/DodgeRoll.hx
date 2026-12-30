@@ -35,887 +35,102 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         var map2: LevelMap = this.hero._level.map;
         var heroCx: Int = this.hero.cx;
         var heroCy: Int = this.hero.cy;
-        var var16: tool.Controller.ControllerAccess;
-        var var93: Int;
-        var var94: Array<Int>;
-        var var21: Null<Float>;
-        var var104: tool.Controller;
-        var var30: Int;
-        var var112: Bool;
-        var var116: Int;
-        var var34: Bool;
-        var var128: Int;
-        var var36: Bool;
-        var var103: Float;
-        var var29: tool.Controller;
-        var var165: Int;
-        var var175: Bool;
-        var var179: Int;
-        var var39: Bool;
-        var var191: Int;
-        var var41: Bool;
-        var var26: Float;
-        var var233: tool.Controller;
-        var var234: GamePad;
-        var var43: Float;
-        var var235: Float;
-        var var237: Array<Int>;
-        var var238: Int;
-        var var251: Float;
-        var var252: Float;
-        var var255: Bool;
-        var var264: Float;
-        var var265: Bool;
-        var var266: en.Hero;
-        var var9: LevelMap;
-        var var271: LevelMap;
-        var var273: Int;
-        var var276: Int;
-        var var294: Float;
-        var var59: LevelMap;
-        var var325: Bool;
-        var var305: LevelMap;
-        var var307: Int;
-        var var308: Int;
-        var var326: tool.Cooldown;
-        var var63: tool.Cooldown.CdInst;
-        var var64: tool.Cooldown.CdInst;
-        var var351: AnimManager;
-        var var368: tool.Controller.ControllerAccess;
-        var var373: Int;
-        var var375: Array<Int>;
-        var var378: Null<Float>;
-        var var390: tool.Controller;
-        var var394: Int;
-        var var404: Bool;
-        var var408: Int;
-        var var418: Bool;
-        var var422: Int;
-        var var432: Bool;
-        var var389: Float;
-        var var458: tool.Controller;
-        var var462: Int;
-        var var472: Bool;
-        var var476: Int;
-        var var70: Bool;
-        var var489: Int;
-        var var71: Bool;
-        var var533: tool.Controller;
-        var var534: GamePad;
-        var var536: Float;
-        var var537: Float;
-        var var543: Array<Int>;
-        var var545: Int;
-        var var556: Float;
-        var var561: Float;
-        var var562: Float;
-        var var568: Bool;
-        var var582: Float;
-        var var583: Bool;
-        var var584: en.Hero;
-        var var587: LevelMap;
-        var var590: LevelMap;
-        var var592: Int;
-        var var595: Int;
-        var var613: Float;
-        var var615: LevelMap;
-        var var649: Bool;
-        var var629: LevelMap;
-        var var631: Int;
-        var var632: Int;
-        var var687: AnimManager;
-        if (heroCx >= 0 && heroCx < map2.wid && heroCy >= 0 && heroCy < map2.hei) {
-            if (map2.collisions[heroCx + heroCy * map2.wid] & 64 == 0 && !this.cd.fastCheck.exists(1262485504)) {
-                if (this.hero.dir == 1) {
-                    var16 = this.hero.controller;
-                    var93 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                    var94 = var16.getMovementSticks(null);
-                    var21 = var16.leftDeadZone;
-                    if (!var16.manualLock && !var16.parent.isLocked && (var16.parent.exclusiveId == null || var16.parent.exclusiveId == var16.id) && !(Sys.time() < var16.parent.suspendTimer)) {
-                        var104 = var16.parent;
-                        var30 = var104.get_bindings().primary[11];
-                        if (var104.mode & tool.Controller.ENABLE_KEY != 0 && var30 >= 0) {
-                            var112 = hxd.Key.isDown(var30);
-                        } else {
-                            var112 = false;
-                        }
-                        if (!var112) {
-                            var116 = var104.get_bindings().secondary[11];
-                            if (var104.mode & tool.Controller.ENABLE_KEY != 0 && var116 >= 0) {
-                                var34 = hxd.Key.isDown(var116);
-                            } else {
-                                var34 = false;
-                            }
-                        } else {
-                            var34 = true;
-                        }
-                        if (!var34) {
-                            var128 = var104.get_bindings().third[11];
-                            if (var104.mode & tool.Controller.ENABLE_KEY != 0 && var128 >= 0) {
-                                var36 = hxd.Key.isDown(var128);
-                            } else {
-                                var36 = false;
-                            }
-                        } else {
-                            var36 = true;
-                        }
-                        if (!(!var36 && !var104.padIsDown(var104.get_bindings().padA[11]) && !var104.padIsDown(var104.get_bindings().padB[11])) || var104.padIsDown(var104.get_bindings().padC[11])) {
-                            var103 = -1.0 * var93;
-                        } else {
-                            var29 = var16.parent;
-                            var165 = var29.get_bindings().primary[13];
-                            if (var29.mode & tool.Controller.ENABLE_KEY != 0 && var165 >= 0) {
-                                var175 = hxd.Key.isDown(var165);
-                            } else {
-                                var175 = false;
-                            }
-                            if (!var175) {
-                                var179 = var29.get_bindings().secondary[13];
-                                if (var29.mode & tool.Controller.ENABLE_KEY != 0 && var179 >= 0) {
-                                    var39 = hxd.Key.isDown(var179);
-                                } else {
-                                    var39 = false;
-                                }
-                            } else {
-                                var39 = true;
-                            }
-                            if (!var39) {
-                                var191 = var29.get_bindings().third[13];
-                                if (var29.mode & tool.Controller.ENABLE_KEY != 0 && var191 >= 0) {
-                                    var41 = hxd.Key.isDown(var191);
-                                } else {
-                                    var41 = false;
-                                }
-                            } else {
-                                var41 = true;
-                            }
-                            if (!(!var41 && !var29.padIsDown(var29.get_bindings().padA[13]) && !var29.padIsDown(var29.get_bindings().padB[13])) || var29.padIsDown(var29.get_bindings().padC[13])) {
-                                var103 = 1.0 * var93;
-                            } else {
-                                if (var16.parent.gc == null) {
-                                    var103 = 0.0;
-                                } else {
-                                    var26 = 0.0;
-                                    for (var229 in var94) {
-                                        var233 = var16.parent;
-                                        var234 = var233.gc;
-                                        if (var21 == null) {
-                                            var43 = -1.0;
-                                            var235 = -1.0;
-                                        } else {
-                                            var43 = cast(var21, Float);
-                                            var235 = (var43 < 0.0 ? 0.0 : (var43 > 1.0 ? 1.0 : var43));
-                                        }
-                                        if (var234.device != null) {
-                                            var237 = GamePad.MAPPING;
-                                            var238 = var237[var229];
-                                            if (var238 > -1 && var238 < var234.device.values.length) {
-                                                var43 = var234.device.values[var238];
-                                            } else {
-                                                var43 = 0.0;
-                                            }
-                                            if (var235 < 0.0) {
-                                                var251 = var234.deadZone;
-                                            } else {
-                                                var251 = var235;
-                                            }
-                                            var252 = (-var251 < var43 && var43 < var251 ? 0.0 : var43);
-                                        } else {
-                                            var252 = 0.0;
-                                        }
-                                        var43 = var26 + var252;
-                                        var26 = var43;
-                                    }
-                                    var103 = var26 * var93;
-                                }
-                            }
-                        }
-                    } else {
-                        var103 = 0.0;
-                    }
-                    var255 = var103 < 0.0;
+        if (!(heroCx >= 0 && heroCx < map2.wid && heroCy >= 0 && heroCy < map2.hei && map2.collisions[heroCx + heroCy * map2.wid] & 64 != 0) && !this.cd.fastCheck.exists(1262485504)) {
+            var var255:Bool;
+            if (this.hero.dir == 1) {
+                var var16 = this.hero.controller;
+                var var93 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                var var94 = var16.getMovementSticks(null);
+                var back = 11;
+                var forward = 13;
+                var var21 = var16.leftDeadZone;
+                var var103: Float;
+                if (var16.isInputLocked()) {
+                    var103 = 0.0;
+                } else if (var16.parent.isHeld(back)) {
+                    var103 = -1.0 * var93;
+                } else if (var16.parent.isHeld(forward)) {
+                    var103 = 1.0 * var93;
+                } else if (var16.parent.gc == null) {
+                    var103 = 0.0;
                 } else {
-                    var255 = false;
+                    var rpSum: Float = 0.0;
+                    for (rpStick in var94) {
+                        rpSum += var16.parent.gc.stickValue(rpStick, var21);
+                    }
+                    var103 = rpSum * var93;
                 }
-                if (var255) {
-                    var264 = this.dodgeCancelCpt + pr.Game.ME.tmod * (this.hero.affects[24].length > 0 ? 0.05 : 1.0);
-                    this.dodgeCancelCpt = var264;
-                    var265 = var264 >= super.secToFrames(0.1);
-                } else {
-                    var265 = false;
-                }
-                if (var265) {
-                    super.cancel();
-                    var266 = this.hero;
-                    if (var266._level != null) {
-                        if (var266._level == null) {
-                            var9 = null;
-                        } else {
-                            var9 = var266._level.map;
-                        }
-                        if (var9 != null) {
-                            if (var266._level == null) {
-                                var271 = null;
-                            } else {
-                                var271 = var266._level.map;
-                            }
-                            var273 = var266.cx;
-                            var276 = var266.cy + 1;
-                            if (var271.hasColl(var273, var276)) {
-                                var294 = var266.yr;
-                                if (var266._level == null) {
-                                    var59 = null;
-                                } else {
-                                    var59 = var266._level.map;
-                                }
-                                var26 = var59.getGroundYr(var266.cx, var266.cy, var266.xr, var266.yr);
-                                if (var294 >= var26 && var266.dy == 0.0) {
-                                    var325 = true;
-                                } else {
-                                    if (!var266.ignoreSlopes && Math.abs(var266.dy) < 0.1) {
-                                        if (var266._level == null) {
-                                            var305 = null;
-                                        } else {
-                                            var305 = var266._level.map;
-                                        }
-                                        var307 = var266.cx;
-                                        var308 = var266.cy;
-                                        var325 = var307 >= 0 && var307 < var305.wid && var308 >= 0 && var308 < var305.hei && var305.collisions[var307 + var308 * var305.wid] & 512 != 0;
-                                    } else {
-                                        var325 = false;
-                                    }
-                                }
-                            } else {
-                                if (!var266.ignoreSlopes && Math.abs(var266.dy) < 0.1) {
-                                    if (var266._level == null) {
-                                        var305 = null;
-                                    } else {
-                                        var305 = var266._level.map;
-                                    }
-                                    var307 = var266.cx;
-                                    var308 = var266.cy;
-                                    var325 = var307 >= 0 && var307 < var305.wid && var308 >= 0 && var308 < var305.hei && var305.collisions[var307 + var308 * var305.wid] & 512 != 0;
-                                } else {
-                                    var325 = false;
-                                }
-                            }
-                        } else {
-                            var325 = false;
-                        }
-                    } else {
-                        var325 = false;
-                    }
-                    if (var325) {
-                        var326 = this.hero.cd;
-                        var43 = Math.ffloor(0.3 * this.hero.cd.baseFps * 1000.0);
-                        var43 /= 1000.0;
-                        var63 = var326.fastCheck.get(1264582656);
-                        if (var63 == null || !(var43 < var63.frames) || !false) {
-                            if (var43 <= 0.0 && var63 != null) {
-                                if (var63 != null) {
-                                    var326.cdList.remove(var63);
-                                    var63.frames = 0.0;
-                                    var326.fastCheck.remove(var63.k);
-                                }
-                            } else {
-                                if (var63 != null) {
-                                    var63.frames = var43;
-                                } else {
-                                    var64 = new tool.Cooldown.CdInst(1264582656, var43);
-                                    var326.fastCheck.set(1264582656, var64);
-                                    var326.cdList.push(var64);
-                                }
-                            }
-                        }
-                        var351 = this.hero.spr.get_anim().play("rollRun", null, null);
-                        if (!var351.destroyed && var351.stack.length > 0) {
-                            var351.stack[var351.stack.length - 1].speed = 0.6;
-                        }
-                    }
-                } else {
-                    if (this.hero.dir == -1) {
-                        var368 = this.hero.controller;
-                        var373 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                        var375 = var368.getMovementSticks(null);
-                        var378 = var368.leftDeadZone;
-                        if (!var368.manualLock && !var368.parent.isLocked && (var368.parent.exclusiveId == null || var368.parent.exclusiveId == var368.id) && !(Sys.time() < var368.parent.suspendTimer)) {
-                            var390 = var368.parent;
-                            var394 = var390.get_bindings().primary[11];
-                            if (var390.mode & tool.Controller.ENABLE_KEY != 0 && var394 >= 0) {
-                                var404 = hxd.Key.isDown(var394);
-                            } else {
-                                var404 = false;
-                            }
-                            if (!var404) {
-                                var408 = var390.get_bindings().secondary[11];
-                                if (var390.mode & tool.Controller.ENABLE_KEY != 0 && var408 >= 0) {
-                                    var418 = hxd.Key.isDown(var408);
-                                } else {
-                                    var418 = false;
-                                }
-                            } else {
-                                var418 = true;
-                            }
-                            if (!var418) {
-                                var422 = var390.get_bindings().third[11];
-                                if (var390.mode & tool.Controller.ENABLE_KEY != 0 && var422 >= 0) {
-                                    var432 = hxd.Key.isDown(var422);
-                                } else {
-                                    var432 = false;
-                                }
-                            } else {
-                                var432 = true;
-                            }
-                            if (!(!var432 && !var390.padIsDown(var390.get_bindings().padA[11]) && !var390.padIsDown(var390.get_bindings().padB[11])) || var390.padIsDown(var390.get_bindings().padC[11])) {
-                                var389 = -1.0 * var373;
-                            } else {
-                                var458 = var368.parent;
-                                var462 = var458.get_bindings().primary[13];
-                                if (var458.mode & tool.Controller.ENABLE_KEY != 0 && var462 >= 0) {
-                                    var472 = hxd.Key.isDown(var462);
-                                } else {
-                                    var472 = false;
-                                }
-                                if (!var472) {
-                                    var476 = var458.get_bindings().secondary[13];
-                                    if (var458.mode & tool.Controller.ENABLE_KEY != 0 && var476 >= 0) {
-                                        var70 = hxd.Key.isDown(var476);
-                                    } else {
-                                        var70 = false;
-                                    }
-                                } else {
-                                    var70 = true;
-                                }
-                                if (!var70) {
-                                    var489 = var458.get_bindings().third[13];
-                                    if (var458.mode & tool.Controller.ENABLE_KEY != 0 && var489 >= 0) {
-                                        var71 = hxd.Key.isDown(var489);
-                                    } else {
-                                        var71 = false;
-                                    }
-                                } else {
-                                    var71 = true;
-                                }
-                                if (!(!var71 && !var458.padIsDown(var458.get_bindings().padA[13]) && !var458.padIsDown(var458.get_bindings().padB[13])) || var458.padIsDown(var458.get_bindings().padC[13])) {
-                                    var389 = 1.0 * var373;
-                                } else {
-                                    if (var368.parent.gc == null) {
-                                        var389 = 0.0;
-                                    } else {
-                                        var43 = 0.0;
-                                        for (var529 in var375) {
-                                            var533 = var368.parent;
-                                            var534 = var533.gc;
-                                            if (var378 == null) {
-                                                var536 = -1.0;
-                                            } else {
-                                                var537 = cast(var378, Float);
-                                                var536 = (var537 < 0.0 ? 0.0 : (var537 > 1.0 ? 1.0 : var537));
-                                            }
-                                            if (var534.device != null) {
-                                                var543 = GamePad.MAPPING;
-                                                var545 = var543[var529];
-                                                if (var545 > -1 && var545 < var534.device.values.length) {
-                                                    var556 = var534.device.values[var545];
-                                                } else {
-                                                    var556 = 0.0;
-                                                }
-                                                if (var536 < 0.0) {
-                                                    var561 = var534.deadZone;
-                                                } else {
-                                                    var561 = var536;
-                                                }
-                                                var562 = (-var561 < var556 && var556 < var561 ? 0.0 : var556);
-                                            } else {
-                                                var562 = 0.0;
-                                            }
-                                            var43 += var562;
-                                        }
-                                        var389 = var43 * var373;
-                                    }
-                                }
-                            }
-                        } else {
-                            var389 = 0.0;
-                        }
-                        var568 = var389 > 0.0;
-                    } else {
-                        var568 = false;
-                    }
-                    if (var568) {
-                        var582 = this.dodgeCancelCpt + pr.Game.ME.tmod * (this.hero.affects[24].length > 0 ? 0.05 : 1.0);
-                        this.dodgeCancelCpt = var582;
-                        var583 = var582 >= super.secToFrames(0.1);
-                    } else {
-                        var583 = false;
-                    }
-                    if (var583) {
-                        super.cancel();
-                        var584 = this.hero;
-                        if (var584._level != null) {
-                            if (var584._level == null) {
-                                var587 = null;
-                            } else {
-                                var587 = var584._level.map;
-                            }
-                            if (var587 != null) {
-                                if (var584._level == null) {
-                                    var590 = null;
-                                } else {
-                                    var590 = var584._level.map;
-                                }
-                                var592 = var584.cx;
-                                var595 = var584.cy + 1;
-                                if (var590.hasColl(var592, var595)) {
-                                    var613 = var584.yr;
-                                    if (var584._level == null) {
-                                        var615 = null;
-                                    } else {
-                                        var615 = var584._level.map;
-                                    }
-                                    var43 = var615.getGroundYr(var584.cx, var584.cy, var584.xr, var584.yr);
-                                    if (var613 >= var43 && var584.dy == 0.0) {
-                                        var649 = true;
-                                    } else {
-                                        if (!var584.ignoreSlopes && Math.abs(var584.dy) < 0.1) {
-                                            if (var584._level == null) {
-                                                var629 = null;
-                                            } else {
-                                                var629 = var584._level.map;
-                                            }
-                                            var631 = var584.cx;
-                                            var632 = var584.cy;
-                                            var649 = var631 >= 0 && var631 < var629.wid && var632 >= 0 && var632 < var629.hei && var629.collisions[var631 + var632 * var629.wid] & 512 != 0;
-                                        } else {
-                                            var649 = false;
-                                        }
-                                    }
-                                } else {
-                                    if (!var584.ignoreSlopes && Math.abs(var584.dy) < 0.1) {
-                                        if (var584._level == null) {
-                                            var629 = null;
-                                        } else {
-                                            var629 = var584._level.map;
-                                        }
-                                        var631 = var584.cx;
-                                        var632 = var584.cy;
-                                        var649 = var631 >= 0 && var631 < var629.wid && var632 >= 0 && var632 < var629.hei && var629.collisions[var631 + var632 * var629.wid] & 512 != 0;
-                                    } else {
-                                        var649 = false;
-                                    }
-                                }
-                            } else {
-                                var649 = false;
-                            }
-                        } else {
-                            var649 = false;
-                        }
-                        if (var649) {
-                            this.hero.cd._setS(1264582656, 0.3, false);
-                            var687 = this.hero.spr.get_anim().play("rollRun", null, null);
-                            if (!var687.destroyed && var687.stack.length > 0) {
-                                var687.stack[var687.stack.length - 1].speed = 0.6;
-                            }
-                        }
-                    }
-                }
+                var255 = var103 < 0.0;
+            } else {
+                var255 = false;
             }
-        } else {
-            if (!this.cd.fastCheck.exists(1262485504)) {
-                if (this.hero.dir == 1) {
-                    var16 = this.hero.controller;
-                    var93 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                    var94 = var16.getMovementSticks(null);
-                    var21 = var16.leftDeadZone;
-                    if (!var16.manualLock && !var16.parent.isLocked && (var16.parent.exclusiveId == null || var16.parent.exclusiveId == var16.id) && !(Sys.time() < var16.parent.suspendTimer)) {
-                        var104 = var16.parent;
-                        var30 = var104.get_bindings().primary[11];
-                        if (var104.mode & tool.Controller.ENABLE_KEY != 0 && var30 >= 0) {
-                            var112 = hxd.Key.isDown(var30);
-                        } else {
-                            var112 = false;
-                        }
-                        if (!var112) {
-                            var116 = var104.get_bindings().secondary[11];
-                            if (var104.mode & tool.Controller.ENABLE_KEY != 0 && var116 >= 0) {
-                                var34 = hxd.Key.isDown(var116);
-                            } else {
-                                var34 = false;
-                            }
-                        } else {
-                            var34 = true;
-                        }
-                        if (!var34) {
-                            var128 = var104.get_bindings().third[11];
-                            if (var104.mode & tool.Controller.ENABLE_KEY != 0 && var128 >= 0) {
-                                var36 = hxd.Key.isDown(var128);
-                            } else {
-                                var36 = false;
-                            }
-                        } else {
-                            var36 = true;
-                        }
-                        if (!(!var36 && !var104.padIsDown(var104.get_bindings().padA[11]) && !var104.padIsDown(var104.get_bindings().padB[11])) || var104.padIsDown(var104.get_bindings().padC[11])) {
-                            var103 = -1.0 * var93;
-                        } else {
-                            var29 = var16.parent;
-                            var165 = var29.get_bindings().primary[13];
-                            if (var29.mode & tool.Controller.ENABLE_KEY != 0 && var165 >= 0) {
-                                var175 = hxd.Key.isDown(var165);
-                            } else {
-                                var175 = false;
-                            }
-                            if (!var175) {
-                                var179 = var29.get_bindings().secondary[13];
-                                if (var29.mode & tool.Controller.ENABLE_KEY != 0 && var179 >= 0) {
-                                    var39 = hxd.Key.isDown(var179);
-                                } else {
-                                    var39 = false;
-                                }
-                            } else {
-                                var39 = true;
-                            }
-                            if (!var39) {
-                                var191 = var29.get_bindings().third[13];
-                                if (var29.mode & tool.Controller.ENABLE_KEY != 0 && var191 >= 0) {
-                                    var41 = hxd.Key.isDown(var191);
-                                } else {
-                                    var41 = false;
-                                }
-                            } else {
-                                var41 = true;
-                            }
-                            if (!(!var41 && !var29.padIsDown(var29.get_bindings().padA[13]) && !var29.padIsDown(var29.get_bindings().padB[13])) || var29.padIsDown(var29.get_bindings().padC[13])) {
-                                var103 = 1.0 * var93;
-                            } else {
-                                if (var16.parent.gc == null) {
-                                    var103 = 0.0;
-                                } else {
-                                    var26 = 0.0;
-                                    for (var229 in var94) {
-                                        var233 = var16.parent;
-                                        var234 = var233.gc;
-                                        if (var21 == null) {
-                                            var43 = -1.0;
-                                            var235 = -1.0;
-                                        } else {
-                                            var43 = cast(var21, Float);
-                                            var235 = (var43 < 0.0 ? 0.0 : (var43 > 1.0 ? 1.0 : var43));
-                                        }
-                                        if (var234.device != null) {
-                                            var237 = GamePad.MAPPING;
-                                            var238 = var237[var229];
-                                            if (var238 > -1 && var238 < var234.device.values.length) {
-                                                var device2: hxd.Pad;
-                                                device2 = var234.device;
-                                                var43 = var234.device.values[var238];
-                                            } else {
-                                                var43 = 0.0;
-                                            }
-                                            if (var235 < 0.0) {
-                                                var251 = var234.deadZone;
-                                            } else {
-                                                var251 = var235;
-                                            }
-                                            var252 = (-var251 < var43 && var43 < var251 ? 0.0 : var43);
-                                        } else {
-                                            var252 = 0.0;
-                                        }
-                                        var43 = var26 + var252;
-                                        var26 = var43;
-                                    }
-                                    var103 = var26 * var93;
-                                }
-                            }
-                        }
-                    } else {
-                        var103 = 0.0;
+            var var265:Bool;
+            if (var255) {
+                var self = this;
+                var var264 = self.dodgeCancelCpt + pr.Game.ME.tmod * (this.hero.affects[24].length > 0 ? 0.05 : 1.0);
+                self.dodgeCancelCpt = var264;
+                var265 = var264 >= super.secToFrames(0.1);
+            } else {
+                var265 = false;
+            }
+            if (var265) {
+                super.cancel();
+                var var266 = this.hero;
+                var var325 = var266._level != null && (var266._level == null ? null : var266._level.map) != null && ((var266._level == null ? null : var266._level.map).hasColl(var266.cx, var266.cy + 1) && var266.yr >= (var266._level == null ? null : var266._level.map).getGroundYr(var266.cx, var266.cy, var266.xr, var266.yr) && var266.dy == 0.0 || !var266.ignoreSlopes && Math.abs(var266.dy) < 0.1 && ({ var slopeMap: LevelMap = (var266._level == null ? null : var266._level.map); var slopeX: Int = var266.cx; var slopeY: Int = var266.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                if (var325) {
+                    this.hero.cd._setF(1264582656, 0.3 * this.hero.cd.baseFps, false);
+                    var var351 = this.hero.spr.get_anim().play("rollRun", null, null);
+                    if (!var351.destroyed && var351.stack.length > 0) {
+                        var351.stack[var351.stack.length - 1].speed = 0.6;
                     }
-                    var255 = var103 < 0.0;
-                } else {
-                    var255 = false;
                 }
-                if (var255) {
-                    var264 = this.dodgeCancelCpt + pr.Game.ME.tmod * (this.hero.affects[24].length > 0 ? 0.05 : 1.0);
-                    this.dodgeCancelCpt = var264;
-                    var265 = var264 >= super.secToFrames(0.1);
+            } else {
+                var var568:Bool;
+                if (this.hero.dir == -1) {
+                    var var368 = this.hero.controller;
+                    var var373 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+                    var var375 = var368.getMovementSticks(null);
+                    var back = 11;
+                    var forward = 13;
+                    var var378 = var368.leftDeadZone;
+                    var var389: Float;
+                    if (var368.isInputLocked()) {
+                        var389 = 0.0;
+                    } else if (var368.parent.isHeld(back)) {
+                        var389 = -1.0 * var373;
+                    } else if (var368.parent.isHeld(forward)) {
+                        var389 = 1.0 * var373;
+                    } else if (var368.parent.gc == null) {
+                        var389 = 0.0;
+                    } else {
+                        var rpSum2: Float = 0.0;
+                        for (rpStick2 in var375) {
+                            rpSum2 += var368.parent.gc.stickValue(rpStick2, var378);
+                        }
+                        var389 = rpSum2 * var373;
+                    }
+                    var568 = var389 > 0.0;
                 } else {
-                    var265 = false;
+                    var568 = false;
                 }
-                if (var265) {
+                var var583:Bool;
+                if (var568) {
+                    var self = this;
+                    var var582 = self.dodgeCancelCpt + pr.Game.ME.tmod * (this.hero.affects[24].length > 0 ? 0.05 : 1.0);
+                    self.dodgeCancelCpt = var582;
+                    var583 = var582 >= super.secToFrames(0.1);
+                } else {
+                    var583 = false;
+                }
+                if (var583) {
                     super.cancel();
-                    var266 = this.hero;
-                    if (var266._level != null) {
-                        if (var266._level == null) {
-                            var9 = null;
-                        } else {
-                            var9 = var266._level.map;
-                        }
-                        if (var9 != null) {
-                            if (var266._level == null) {
-                                var271 = null;
-                            } else {
-                                var271 = var266._level.map;
-                            }
-                            var273 = var266.cx;
-                            var276 = var266.cy + 1;
-                            if (var271.hasColl(var273, var276)) {
-                                var294 = var266.yr;
-                                if (var266._level == null) {
-                                    var59 = null;
-                                } else {
-                                    var59 = var266._level.map;
-                                }
-                                var26 = var59.getGroundYr(var266.cx, var266.cy, var266.xr, var266.yr);
-                                if (var294 >= var26 && var266.dy == 0.0) {
-                                    var325 = true;
-                                } else {
-                                    if (!var266.ignoreSlopes && Math.abs(var266.dy) < 0.1) {
-                                        if (var266._level == null) {
-                                            var305 = null;
-                                        } else {
-                                            var305 = var266._level.map;
-                                        }
-                                        var307 = var266.cx;
-                                        var308 = var266.cy;
-                                        var325 = var307 >= 0 && var307 < var305.wid && var308 >= 0 && var308 < var305.hei && var305.collisions[var307 + var308 * var305.wid] & 512 != 0;
-                                    } else {
-                                        var325 = false;
-                                    }
-                                }
-                            } else {
-                                if (!var266.ignoreSlopes && Math.abs(var266.dy) < 0.1) {
-                                    if (var266._level == null) {
-                                        var305 = null;
-                                    } else {
-                                        var305 = var266._level.map;
-                                    }
-                                    var307 = var266.cx;
-                                    var308 = var266.cy;
-                                    var325 = var307 >= 0 && var307 < var305.wid && var308 >= 0 && var308 < var305.hei && var305.collisions[var307 + var308 * var305.wid] & 512 != 0;
-                                } else {
-                                    var325 = false;
-                                }
-                            }
-                        } else {
-                            var325 = false;
-                        }
-                    } else {
-                        var325 = false;
-                    }
-                    if (var325) {
-                        var326 = this.hero.cd;
-                        var43 = Math.ffloor(0.3 * this.hero.cd.baseFps * 1000.0);
-                        var43 /= 1000.0;
-                        var63 = var326.fastCheck.get(1264582656);
-                        if (var63 == null || !(var43 < var63.frames) || !false) {
-                            if (var43 <= 0.0 && var63 != null) {
-                                if (var63 != null) {
-                                    var326.cdList.remove(var63);
-                                    var63.frames = 0.0;
-                                    var326.fastCheck.remove(var63.k);
-                                }
-                            } else {
-                                if (var63 != null) {
-                                    var63.frames = var43;
-                                } else {
-                                    var64 = new tool.Cooldown.CdInst(1264582656, var43);
-                                    var326.fastCheck.set(1264582656, var64);
-                                    var326.cdList.push(var64);
-                                }
-                            }
-                        }
-                        var351 = this.hero.spr.get_anim().play("rollRun", null, null);
-                        if (!var351.destroyed && var351.stack.length > 0) {
-                            var351.stack[var351.stack.length - 1].speed = 0.6;
-                        }
-                    }
-                } else {
-                    if (this.hero.dir == -1) {
-                        var368 = this.hero.controller;
-                        var373 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
-                        var375 = var368.getMovementSticks(null);
-                        var378 = var368.leftDeadZone;
-                        if (!var368.manualLock && !var368.parent.isLocked && (var368.parent.exclusiveId == null || var368.parent.exclusiveId == var368.id) && !(Sys.time() < var368.parent.suspendTimer)) {
-                            var390 = var368.parent;
-                            var394 = var390.get_bindings().primary[11];
-                            if (var390.mode & tool.Controller.ENABLE_KEY != 0 && var394 >= 0) {
-                                var404 = hxd.Key.isDown(var394);
-                            } else {
-                                var404 = false;
-                            }
-                            if (!var404) {
-                                var408 = var390.get_bindings().secondary[11];
-                                if (var390.mode & tool.Controller.ENABLE_KEY != 0 && var408 >= 0) {
-                                    var418 = hxd.Key.isDown(var408);
-                                } else {
-                                    var418 = false;
-                                }
-                            } else {
-                                var418 = true;
-                            }
-                            if (!var418) {
-                                var422 = var390.get_bindings().third[11];
-                                if (var390.mode & tool.Controller.ENABLE_KEY != 0 && var422 >= 0) {
-                                    var432 = hxd.Key.isDown(var422);
-                                } else {
-                                    var432 = false;
-                                }
-                            } else {
-                                var432 = true;
-                            }
-                            if (!(!var432 && !var390.padIsDown(var390.get_bindings().padA[11]) && !var390.padIsDown(var390.get_bindings().padB[11])) || var390.padIsDown(var390.get_bindings().padC[11])) {
-                                var389 = -1.0 * var373;
-                            } else {
-                                var458 = var368.parent;
-                                var462 = var458.get_bindings().primary[13];
-                                if (var458.mode & tool.Controller.ENABLE_KEY != 0 && var462 >= 0) {
-                                    var472 = hxd.Key.isDown(var462);
-                                } else {
-                                    var472 = false;
-                                }
-                                if (!var472) {
-                                    var476 = var458.get_bindings().secondary[13];
-                                    if (var458.mode & tool.Controller.ENABLE_KEY != 0 && var476 >= 0) {
-                                        var70 = hxd.Key.isDown(var476);
-                                    } else {
-                                        var70 = false;
-                                    }
-                                } else {
-                                    var70 = true;
-                                }
-                                if (!var70) {
-                                    var489 = var458.get_bindings().third[13];
-                                    if (var458.mode & tool.Controller.ENABLE_KEY != 0 && var489 >= 0) {
-                                        var71 = hxd.Key.isDown(var489);
-                                    } else {
-                                        var71 = false;
-                                    }
-                                } else {
-                                    var71 = true;
-                                }
-                                if (!(!var71 && !var458.padIsDown(var458.get_bindings().padA[13]) && !var458.padIsDown(var458.get_bindings().padB[13])) || var458.padIsDown(var458.get_bindings().padC[13])) {
-                                    var389 = 1.0 * var373;
-                                } else {
-                                    if (var368.parent.gc == null) {
-                                        var389 = 0.0;
-                                    } else {
-                                        var43 = 0.0;
-                                        for (var529 in var375) {
-                                            var533 = var368.parent;
-                                            var534 = var533.gc;
-                                            if (var378 == null) {
-                                                var536 = -1.0;
-                                            } else {
-                                                var537 = cast(var378, Float);
-                                                var536 = (var537 < 0.0 ? 0.0 : (var537 > 1.0 ? 1.0 : var537));
-                                            }
-                                            if (var534.device != null) {
-                                                var543 = GamePad.MAPPING;
-                                                var545 = var543[var529];
-                                                if (var545 > -1 && var545 < var534.device.values.length) {
-                                                    var device3: hxd.Pad;
-                                                    device3 = var534.device;
-                                                    var556 = var534.device.values[var545];
-                                                } else {
-                                                    var556 = 0.0;
-                                                }
-                                                if (var536 < 0.0) {
-                                                    var561 = var534.deadZone;
-                                                } else {
-                                                    var561 = var536;
-                                                }
-                                                var562 = (-var561 < var556 && var556 < var561 ? 0.0 : var556);
-                                            } else {
-                                                var562 = 0.0;
-                                            }
-                                            var43 += var562;
-                                        }
-                                        var389 = var43 * var373;
-                                    }
-                                }
-                            }
-                        } else {
-                            var389 = 0.0;
-                        }
-                        var568 = var389 > 0.0;
-                    } else {
-                        var568 = false;
-                    }
-                    if (var568) {
-                        var582 = this.dodgeCancelCpt + pr.Game.ME.tmod * (this.hero.affects[24].length > 0 ? 0.05 : 1.0);
-                        this.dodgeCancelCpt = var582;
-                        var583 = var582 >= super.secToFrames(0.1);
-                    } else {
-                        var583 = false;
-                    }
-                    if (var583) {
-                        super.cancel();
-                        var584 = this.hero;
-                        if (var584._level != null) {
-                            if (var584._level == null) {
-                                var587 = null;
-                            } else {
-                                var587 = var584._level.map;
-                            }
-                            if (var587 != null) {
-                                if (var584._level == null) {
-                                    var590 = null;
-                                } else {
-                                    var590 = var584._level.map;
-                                }
-                                var592 = var584.cx;
-                                var595 = var584.cy + 1;
-                                if (var590.hasColl(var592, var595)) {
-                                    var613 = var584.yr;
-                                    if (var584._level == null) {
-                                        var615 = null;
-                                    } else {
-                                        var615 = var584._level.map;
-                                    }
-                                    var43 = var615.getGroundYr(var584.cx, var584.cy, var584.xr, var584.yr);
-                                    if (var613 >= var43 && var584.dy == 0.0) {
-                                        var649 = true;
-                                    } else {
-                                        if (!var584.ignoreSlopes && Math.abs(var584.dy) < 0.1) {
-                                            if (var584._level == null) {
-                                                var629 = null;
-                                            } else {
-                                                var629 = var584._level.map;
-                                            }
-                                            var631 = var584.cx;
-                                            var632 = var584.cy;
-                                            var649 = var631 >= 0 && var631 < var629.wid && var632 >= 0 && var632 < var629.hei && var629.collisions[var631 + var632 * var629.wid] & 512 != 0;
-                                        } else {
-                                            var649 = false;
-                                        }
-                                    }
-                                } else {
-                                    if (!var584.ignoreSlopes && Math.abs(var584.dy) < 0.1) {
-                                        if (var584._level == null) {
-                                            var629 = null;
-                                        } else {
-                                            var629 = var584._level.map;
-                                        }
-                                        var631 = var584.cx;
-                                        var632 = var584.cy;
-                                        var649 = var631 >= 0 && var631 < var629.wid && var632 >= 0 && var632 < var629.hei && var629.collisions[var631 + var632 * var629.wid] & 512 != 0;
-                                    } else {
-                                        var649 = false;
-                                    }
-                                }
-                            } else {
-                                var649 = false;
-                            }
-                        } else {
-                            var649 = false;
-                        }
-                        if (var649) {
-                            this.hero.cd._setS(1264582656, 0.3, false);
-                            var687 = this.hero.spr.get_anim().play("rollRun", null, null);
-                            if (!var687.destroyed && var687.stack.length > 0) {
-                                var687.stack[var687.stack.length - 1].speed = 0.6;
-                            }
+                    var var584 = this.hero;
+                    var var649 = var584._level != null && (var584._level == null ? null : var584._level.map) != null && ((var584._level == null ? null : var584._level.map).hasColl(var584.cx, var584.cy + 1) && var584.yr >= (var584._level == null ? null : var584._level.map).getGroundYr(var584.cx, var584.cy, var584.xr, var584.yr) && var584.dy == 0.0 || !var584.ignoreSlopes && Math.abs(var584.dy) < 0.1 && ({ var slopeMap: LevelMap = (var584._level == null ? null : var584._level.map); var slopeX: Int = var584.cx; var slopeY: Int = var584.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                    if (var649) {
+                        this.hero.cd._setF(1264582656, 0.3 * this.hero.cd.baseFps, false);
+                        var var687 = this.hero.spr.get_anim().play("rollRun", null, null);
+                        if (!var687.destroyed && var687.stack.length > 0) {
+                            var687.stack[var687.stack.length - 1].speed = 0.6;
                         }
                     }
                 }
@@ -1029,140 +244,65 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         cd2._unsetK(1241513984);
         var hero6: en.Hero = this.hero;
         var var248: Bool;
-        var var24: Float;
-        if (hero6.collisionMode != CollisionMode.Ladder && hero6.collisionMode != CollisionMode.WallGrab) {
-            var248 = false;
-        } else {
+
+        if (hero6.collisionMode == CollisionMode.Ladder || hero6.collisionMode == CollisionMode.WallGrab) {
             var hero3: en.Hero = this.hero;
-            var var114: Float = hero3.dy + hero3.bdy;
-            var24 = 0.0;
-            if (!(var114 < 0.0)) {
-                var heroController: tool.Controller.ControllerAccess;
-                heroController = this.hero.controller;
-                var var116: Int;
-                var116 = (Main.ME.options.invertPlayerMovements ? -1 : 1);
+            if (!(hero3.dy + hero3.bdy < 0.0)) {
+                var heroController: tool.Controller.ControllerAccess = this.hero.controller;
+                var var116: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                 heroController.getMovementSticks(true);
-                var leftDeadZone2: Null<Float>;
-                leftDeadZone2 = heroController.leftDeadZone;
-                if (!heroController.manualLock && !heroController.parent.isLocked && (heroController.parent.exclusiveId == null || heroController.parent.exclusiveId == heroController.id) && !(Sys.time() < heroController.parent.suspendTimer)) {
-                    var parent3: tool.Controller;
-                    parent3 = heroController.parent;
-                    var var39: Int;
-                    var39 = parent3.get_bindings().primary[12];
-                    var var133: Bool;
-                    if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var39 >= 0) {
-                        var133 = hxd.Key.isDown(var39);
-                    } else {
-                        var133 = false;
-                    }
-                    var var44: Bool;
-                    if (!var133) {
-                        var var137: Int;
-                        var137 = parent3.get_bindings().secondary[12];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var137 >= 0) {
-                            var44 = hxd.Key.isDown(var137);
-                        } else {
-                            var44 = false;
-                        }
-                    } else {
-                        var44 = true;
-                    }
-                    var var46: Bool;
-                    if (!var44) {
-                        var var149: Int;
-                        var149 = parent3.get_bindings().third[12];
-                        if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var149 >= 0) {
-                            var46 = hxd.Key.isDown(var149);
-                        } else {
-                            var46 = false;
-                        }
-                    } else {
-                        var46 = true;
-                    }
-                    if (!(!var46 && !parent3.padIsDown(parent3.get_bindings().padA[12]) && !parent3.padIsDown(parent3.get_bindings().padB[12])) || parent3.padIsDown(parent3.get_bindings().padC[12])) {
-                        var24 = -1.0 * var116;
-                    } else {
-                        var parent2: tool.Controller;
-                        parent2 = heroController.parent;
-                        var var186: Int;
-                        var186 = parent2.get_bindings().primary[10];
-                        var var196: Bool;
-                        if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var186 >= 0) {
-                            var196 = hxd.Key.isDown(var186);
-                        } else {
-                            var196 = false;
-                        }
-                        var var48: Bool;
-                        if (!var196) {
-                            var var200: Int;
-                            var200 = parent2.get_bindings().secondary[10];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var200 >= 0) {
-                                var48 = hxd.Key.isDown(var200);
-                            } else {
-                                var48 = false;
-                            }
-                        } else {
-                            var48 = true;
-                        }
-                        var var50: Bool;
-                        if (!var48) {
-                            var var212: Int;
-                            var212 = parent2.get_bindings().third[10];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var212 >= 0) {
-                                var50 = hxd.Key.isDown(var212);
-                            } else {
-                                var50 = false;
-                            }
-                        } else {
-                            var50 = true;
-                        }
-                        if (!(!var50 && !parent2.padIsDown(parent2.get_bindings().padA[10]) && !parent2.padIsDown(parent2.get_bindings().padB[10])) || parent2.padIsDown(parent2.get_bindings().padC[10])) {
-                            var24 = 1.0 * var116;
-                        } else {
-                            var24 = 0.0;
-                        }
-                    }
-                } else {
+                var rpButton: Int = 12;
+                var rpButton2: Int = 10;
+                var leftDeadZone2: Null<Float> = heroController.leftDeadZone;
+
+                var var24: Float;
+                if (heroController.isInputLocked()) {
                     var24 = 0.0;
+                } else {
+                    if (heroController.parent.isHeld(rpButton)) {
+                        var24 = -1.0 * var116;
+                    } else if (heroController.parent.isHeld(rpButton2)) {
+                        var24 = 1.0 * var116;
+                    } else {
+                        var24 = 0.0;
+                    }
                 }
                 var248 = var24 > 0.0;
             } else {
                 var248 = true;
             }
+        } else {
+            var248 = false;
         }
         if (var248) {
             var map2: LevelMap = this.hero._level.map;
+            var spotK: Int = 1;
             var var260: Int = this.hero.cx + (this.hero.cy - 3) * map2.wid;
             var var263: Bool;
             if (var260 >= map2.fastSpots.length) {
                 var263 = false;
             } else {
-                var var53: SpotFlags;
-                var53 = map2.fastSpots[var260];
-                var spotK: Int = 1;
+                var var53: SpotFlags = map2.fastSpots[var260];
                 if (var53 != null && (spotK > 31 ? var53.high : var53.low) & 1 << spotK != 0) { var263 = true; } else { var263 = false; }
             }
             if (var263) {
-                var hero7: en.Hero;
-                hero7 = this.hero;
+                var hero7: en.Hero = this.hero;
                 hero7.cy -= 2;
                 this.hero.cancelVelocities();
                 this.hero.dy = -0.5;
             }
             var map3: LevelMap = this.hero._level.map;
+            var spotK2: Int = 1;
             var var291: Int = this.hero.cx + (this.hero.cy - 2) * map3.wid;
             var var294: Bool;
             if (var291 >= map3.fastSpots.length) {
                 var294 = false;
             } else {
-                var var297: SpotFlags;
-                var297 = map3.fastSpots[var291];
-                var spotK2: Int = 1;
+                var var297: SpotFlags = map3.fastSpots[var291];
                 if (var297 != null && (spotK2 > 31 ? var297.high : var297.low) & 1 << spotK2 != 0) { var294 = true; } else { var294 = false; }
             }
             if (var294) {
-                var hero8: en.Hero;
-                hero8 = this.hero;
+                var hero8: en.Hero = this.hero;
                 hero8.cy -= 1;
                 this.hero.cancelVelocities();
                 this.hero.dy = -0.5;
@@ -1175,74 +315,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
         this.hero.stopClimbing();
         this.dodgeCancelCpt = 0.0;
         var hero10: en.Hero = this.hero;
-        var var396: Bool;
-        if (hero10._level != null) {
-            var var336: LevelMap;
-            if (hero10._level == null) {
-                var336 = null;
-            } else {
-                var336 = hero10._level.map;
-            }
-            if (var336 != null) {
-                var var339: LevelMap;
-                if (hero10._level == null) {
-                    var339 = null;
-                } else {
-                    var339 = hero10._level.map;
-                }
-                var cx2: Int;
-                cx2 = hero10.cx;
-                var var344: Int;
-                var344 = hero10.cy + 1;
-                var var376: LevelMap;
-                var var378: Int;
-                var var379: Int;
-                if (var339.hasColl(cx2, var344)) {
-                    var yr2: Float;
-                    yr2 = hero10.yr;
-                    var var364: LevelMap;
-                    if (hero10._level == null) {
-                        var364 = null;
-                    } else {
-                        var364 = hero10._level.map;
-                    }
-                    var24 = var364.getGroundYr(hero10.cx, hero10.cy, hero10.xr, hero10.yr);
-                    if (yr2 >= var24 && hero10.dy == 0.0) {
-                        var396 = true;
-                    } else {
-                        if (!hero10.ignoreSlopes && Math.abs(hero10.dy) < 0.1) {
-                            if (hero10._level == null) {
-                                var376 = null;
-                            } else {
-                                var376 = hero10._level.map;
-                            }
-                            var378 = hero10.cx;
-                            var379 = hero10.cy;
-                            var396 = var378 >= 0 && var378 < var376.wid && var379 >= 0 && var379 < var376.hei && var376.collisions[var378 + var379 * var376.wid] & 512 != 0;
-                        } else {
-                            var396 = false;
-                        }
-                    }
-                } else {
-                    if (!hero10.ignoreSlopes && Math.abs(hero10.dy) < 0.1) {
-                        if (hero10._level == null) {
-                            var376 = null;
-                        } else {
-                            var376 = hero10._level.map;
-                        }
-                        var378 = hero10.cx;
-                        var379 = hero10.cy;
-                        var396 = var378 >= 0 && var378 < var376.wid && var379 >= 0 && var379 < var376.hei && var376.collisions[var378 + var379 * var376.wid] & 512 != 0;
-                    } else {
-                        var396 = false;
-                    }
-                }
-            } else {
-                var396 = false;
-            }
-        } else {
-            var396 = false;
-        }
+        var var396: Bool = hero10._level != null && (hero10._level == null ? null : hero10._level.map) != null && ((hero10._level == null ? null : hero10._level.map).hasColl(hero10.cx, hero10.cy + 1) && hero10.yr >= (hero10._level == null ? null : hero10._level.map).getGroundYr(hero10.cx, hero10.cy, hero10.xr, hero10.yr) && hero10.dy == 0.0 || !hero10.ignoreSlopes && Math.abs(hero10.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero10._level == null ? null : hero10._level.map); var slopeX: Int = hero10.cx; var slopeY: Int = hero10.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         if (var396) {
             var hero11: en.Hero = this.hero;
             var hero4: en.Hero = this.hero;
@@ -1255,7 +328,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             var cd3: tool.Cooldown = hero12.cd;
             var var427: Float = Math.ffloor(this.duration * hero12.cd.baseFps * 1000.0) / 1000.0;
             var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(377487360);
-            if (get3 == null || var427 >= get3.frames) {
+            if (get3 == null || !(var427 < get3.frames)) {
                 if (var427 <= 0.0 && get3 != null) {
                     if (get3 != null) {
                         cd3.cdList.remove(get3);
@@ -1266,27 +339,30 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                     if (get3 != null) {
                         get3.frames = var427;
                     } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(377487360, var427);
+                        var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(377487360, var427);
                         cd3.fastCheck.set(377487360, cdInst);
                         cd3.cdList.push(cdInst);
                     }
                 }
             }
             if (cast(var416, Float) > 0.0) {
-                hero12.cd._setS(494927872, cast(var416, Float), false);
+                hero12.cd._setF(494927872, cast(var416, Float) * hero12.cd.baseFps, false);
             } else {
-                var cd5: tool.Cooldown;
-                cd5 = hero12.cd;
+                var cd5: tool.Cooldown = hero12.cd;
                 cd5._unsetK(494927872);
             }
-            hero12.tailUpdate = () -> __anon_35992(hero12);
+            hero12.tailUpdate = function(): Void {
+                if (hero12.cd.fastCheck.exists(377487360) && !hero12.cd.fastCheck.exists(494927872)) {
+                    hero12._level.fx.tailLine(hero12, 44287, 0.6 * (0.1 + 0.9 * hero12.cd._getRatio(377487360)), 3.0, null);
+                    return;
+                }
+            };
         } else {
             var hero13: en.Hero = this.hero;
             var cd6: tool.Cooldown = hero13.cd;
             var var497: Float = Math.ffloor(this.duration * hero13.cd.baseFps * 1000.0) / 1000.0;
             var get6: tool.Cooldown.CdInst = cd6.fastCheck.get(377487360);
-            if (get6 == null || var497 >= get6.frames) {
+            if (get6 == null || !(var497 < get6.frames)) {
                 if (var497 <= 0.0 && get6 != null) {
                     if (get6 != null) {
                         cd6.cdList.remove(get6);
@@ -1297,8 +373,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                     if (get6 != null) {
                         get6.frames = var497;
                     } else {
-                        var cdInst3: tool.Cooldown.CdInst;
-                        cdInst3 = new tool.Cooldown.CdInst(377487360, var497);
+                        var cdInst3: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(377487360, var497);
                         cd6.fastCheck.set(377487360, cdInst3);
                         cd6.cdList.push(cdInst3);
                     }
@@ -1306,31 +381,32 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             }
             var cd7: tool.Cooldown = hero13.cd;
             cd7._unsetK(494927872);
-            hero13.tailUpdate = () -> __anon_35993(hero13);
+            hero13.tailUpdate = function(): Void {
+                if (hero13.cd.fastCheck.exists(377487360) && !hero13.cd.fastCheck.exists(494927872)) {
+                    hero13._level.fx.tailLine(hero13, 44287, 0.8 * (0.1 + 0.9 * hero13.cd._getRatio(377487360)), 3.0, null);
+                    return;
+                }
+            };
         }
         this.hero.removeAllAffects(100);
         this.hero.removeAllAffects(98);
         this.hero.removeAllAffects(96);
         this.hero.disableRepellingForS(this.duration, true);
-        this.cd._setS(1262485504, this.duration * this.getNoDodgeCancelRatio(), false);
+        var rpCooldown = this.cd;
+        var rpTimer = this.cd;
+        rpCooldown._setF(1262485504, this.duration * this.getNoDodgeCancelRatio() * rpTimer.baseFps, false);
         this.stopDodgeOnCliff = false;
         var pf: Platform = this.hero.get_pf();
         if (pf != null) {
             var var628: Bool;
             if (this.hero.dir == 1) {
-                var pfLMap: LevelMap;
-                pfLMap = pf.lMap;
-                var var581: Int;
-                var581 = pf.left + pf.wid - 1 + 1;
-                var pfWalkY: Int;
-                pfWalkY = pf.walkY;
+                var pfLMap: LevelMap = pf.lMap;
+                var var581: Int = pf.left + pf.wid - 1 + 1;
+                var pfWalkY: Int = pf.walkY;
                 if (!(pfLMap.hasColl(var581, pfWalkY))) {
-                    var pfLMap2: LevelMap;
-                    pfLMap2 = pf.lMap;
-                    var var607: Int;
-                    var607 = pf.left + pf.wid - 1 + 1;
-                    var var610: Int;
-                    var610 = pf.walkY + 1;
+                    var pfLMap2: LevelMap = pf.lMap;
+                    var var607: Int = pf.left + pf.wid - 1 + 1;
+                    var var610: Int = pf.walkY + 1;
                     var628 = !(pfLMap2.hasColl(var607, var610));
                 } else {
                     var628 = false;
@@ -1343,19 +419,13 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             }
             var var688: Bool;
             if (this.hero.dir == -1) {
-                var pfLMap3: LevelMap;
-                pfLMap3 = pf.lMap;
-                var var645: Int;
-                var645 = pf.left - 1;
-                var pfWalkY2: Int;
-                pfWalkY2 = pf.walkY;
+                var pfLMap3: LevelMap = pf.lMap;
+                var var645: Int = pf.left - 1;
+                var pfWalkY2: Int = pf.walkY;
                 if (!(pfLMap3.hasColl(var645, pfWalkY2))) {
-                    var pfLMap4: LevelMap;
-                    pfLMap4 = pf.lMap;
-                    var var667: Int;
-                    var667 = pf.left - 1;
-                    var var670: Int;
-                    var670 = pf.walkY + 1;
+                    var pfLMap4: LevelMap = pf.lMap;
+                    var var667: Int = pf.left - 1;
+                    var var670: Int = pf.walkY + 1;
                     var688 = !(pfLMap4.hasColl(var667, var670));
                 } else {
                     var688 = false;
@@ -1382,28 +452,17 @@ class DodgeRoll extends tool.mainSkills.Dodge {
             var play2: AnimManager = this.hero.spr.get_anim().play("rollStart", null, null);
             var propsSpeedComboRoll: Float = this.hero.get_infos().props.speedComboRoll;
             var hero14: en.Hero = this.hero;
-            var spdComboKills2: Float = hero14.spdComboKills;
-            var props2: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = hero14.get_infos().props;
-            var var752: Float;
-            if (spdComboKills2 >= props2.speedComboMaxMobs) {
-                var752 = 1.0;
-            } else {
-                var752 = (hero14.spdComboKills >= hero14.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0);
-            }
-            var var759: Float = 1.0 + propsSpeedComboRoll * var752;
-            var var772: Float;
-            if (this.hero.affects[116].length > 0) {
-                var772 = this.hero.getHighestAffectValue(116);
-            } else {
-                var772 = 0.0;
-            }
+            var rpPower = 0.75;
+            var var759: Float = 1.0 + propsSpeedComboRoll * (hero14.spdComboKills >= hero14.get_infos().props.speedComboMaxMobs ? 1.0 : (hero14.spdComboKills >= hero14.get_infos().props.speedComboMaxMobs * 0.5 ? 0.5 : 0.0));
+            var rpEffect = 0.33;
+            var var772: Float = (this.hero.affects[116].length > 0 ? this.hero.getHighestAffectValue(116) : 0.0);
             var var784: Null<Float>;
             if (this.hero.affects[72].length > 0) {
                 var784 = (cast Data.item.byId.get("P_Traps") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.prct2;
             } else {
                 var784 = 0.0;
             }
-            var var826: Float = 0.75 * (var759 + 0.33 * (var772 + cast(var784, Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
+            var var826: Float = rpPower * (var759 + rpEffect * (var772 + cast(var784, Float) + (this.hero.affects[69].length > 0 ? 0.4 : 0.0) + (this.hero.affects[71].length > 0 ? 0.2 : 0.0) + (this.hero.affects[70].length > 0 ? 0.2 : 0.0) + this.hero.activeSkillsManager.getDodgeSpeedMul()));
             if (!play2.destroyed && play2.stack.length > 0) {
                 play2.stack[play2.stack.length - 1].speed = var826;
             }

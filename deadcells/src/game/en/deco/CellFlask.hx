@@ -940,13 +940,13 @@ class CellFlask extends en.deco.Pendulum {
             }
         }
         var nameFlask2: String = this.nameFlask;
-        var offset1: Int = switch (nameFlask2) {
+        offset = switch (nameFlask2) {
             case "fioleA": 16;
             case "fioleB": 24;
             case "fioleC": 24;
             default: 16;
         }
-        super.initChain(offset1);
+        super.initChain(offset);
     }
 
     public override function initTingle(dir: Int, fromHero: Bool): Void {

@@ -274,6 +274,7 @@ class BootlegBowman extends en.mob.BootlegBase {
     }
 
     public function flee(): Void {
+        var owner = this;
         var pf: Platform = super.get_pf();
         if (pf == null) {
             var var5: LevelMap = (this._level == null ? null : this._level.map);
@@ -286,38 +287,23 @@ class BootlegBowman extends en.mob.BootlegBase {
         }
         var jumpChoices: Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = ([] : Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }>);
         for (jumpOrigin in pf.getPoints()) {
-            var teleJump2: tool.skill.mobSkill.TeleJump;
-            teleJump2 = this.teleJump;
             var teleJumpInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
             teleJumpInfos = this.teleJump.infos;
             var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
             props2 = teleJumpInfos.props;
-            var chooser: tool.DecisionHelper<Dynamic>;
-            chooser = new tool.DecisionHelper((cast Bresenham.getDisc(jumpOrigin.cx, jumpOrigin.cy, Std.int(cast(teleJumpInfos.props.distance, Float))) : Array<Dynamic>));
-            var chooserElementsCount: Int;
-            chooserElementsCount = chooser.elementsCount;
-            for (var87 in 0...chooserElementsCount) {
-                var chooserAll: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooserAll = cast chooser.all;
+            var distance = cast(props2.distance, Float);
+            var chooser: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper((cast Bresenham.getDisc(jumpOrigin.cx, jumpOrigin.cy, Std.int(distance)) : Array<h2d.col.IPoint>));
+            for (var87 in 0...chooser.elementsCount) {
                 var var32: Bool;
                 if (!chooser.all[var87].out) {
-                    var chooserAll2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooserAll2 = cast chooser.all;
-                    var var93: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var93 = chooser.all[var87];
-                    var item3: Dynamic;
-                    item3 = var93.item;
-                    var item2: h2d.col.IPoint;
-                    item2 = var93.item;
-                    var var98: LevelMap = (this._level == null ? null : this._level.map);
-                    var x2: Int;
-                    x2 = item2.x;
-                    var y2: Int;
-                    y2 = item2.y;
+                    var var93: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = chooser.all[var87];
+                    var item3: h2d.col.IPoint = var93.item;
+                    var item2: h2d.col.IPoint = item3;
+                    var var98: LevelMap = (owner._level == null ? null : owner._level.map);
+                    var x2: Int = item2.x;
+                    var y2: Int = item2.y;
                     var var107: Int;
                     if (x2 >= 0 && x2 < var98.wid && y2 >= 0 && y2 < var98.hei) {
-                        var wid2: Int;
-                        wid2 = var98.wid;
                         var107 = var98.decoGrid[x2 + y2 * var98.wid];
                     } else {
                         var107 = 0;
@@ -327,37 +313,19 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var32 = false;
                 }
                 if (var32) {
-                    var chooserAll3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooserAll3 = cast chooser.all;
                     chooser.all[var87].out = true;
                 }
             }
-            var chooserElementsCount2: Int;
-            chooserElementsCount2 = chooser.elementsCount;
-            for (var121 in 0...chooserElementsCount2) {
-                var chooserAll4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooserAll4 = cast chooser.all;
+            for (var121 in 0...chooser.elementsCount) {
                 var var160: Bool;
                 if (!chooser.all[var121].out) {
-                    var chooserAll5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooserAll5 = cast chooser.all;
-                    var var130: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var130 = chooser.all[var121];
-                    var item4: Dynamic;
-                    item4 = var130.item;
-                    var item5: h2d.col.IPoint;
-                    item5 = var130.item;
-                    var var136: LevelMap = (this._level == null ? null : this._level.map);
-                    var wid5: Int;
-                    wid5 = var136.wid;
-                    var var145: Platform;
-                    var145 = var136.platformGrid[item5.x + item5.y * var136.wid];
-                    var aTarget2: Entity;
-                    aTarget2 = this.aTarget;
-                    if (var145 != this.aTarget.get_pf()) {
-                        var var9: LevelMap = (this._level == null ? null : this._level.map);
-                        var wid6: Int;
-                        wid6 = var9.wid;
+                    var var130: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = chooser.all[var121];
+                    var item4: h2d.col.IPoint = var130.item;
+                    var item5: h2d.col.IPoint = item4;
+                    var var136: LevelMap = (owner._level == null ? null : owner._level.map);
+                    var var145: Platform = var136.platformGrid[item5.x + item5.y * var136.wid];
+                    if (var145 != owner.aTarget.get_pf()) {
+                        var var9: LevelMap = (owner._level == null ? null : owner._level.map);
                         var160 = var9.platformGrid[item5.x + item5.y * var9.wid] == pf;
                     } else {
                         var160 = true;
@@ -366,93 +334,42 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var160 = false;
                 }
                 if (var160) {
-                    var chooserAll6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooserAll6 = cast chooser.all;
                     chooser.all[var121].out = true;
                 }
             }
-            var chooserElementsCount3: Int;
-            chooserElementsCount3 = chooser.elementsCount;
-            for (var169 in 0...chooserElementsCount3) {
-                var chooserAll7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooserAll7 = cast chooser.all;
+            for (var169 in 0...chooser.elementsCount) {
                 var var703: Bool;
                 if (!chooser.all[var169].out) {
-                    var chooserAll8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooserAll8 = cast chooser.all;
-                    var var178: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var178 = chooser.all[var169];
-                    var item6: Dynamic;
-                    item6 = var178.item;
-                    var item7: h2d.col.IPoint;
-                    item7 = var178.item;
-                    var var184: Int;
-                    var184 = jumpOrigin.cx;
-                    var jumpOriginCy: Int;
-                    jumpOriginCy = jumpOrigin.cy;
-                    var var187: Int;
-                    var187 = jumpOrigin.cy - 1;
-                    var var188: Int;
-                    var188 = item7.x;
-                    var y3: Int;
-                    y3 = item7.y;
-                    var var191: Int;
-                    var191 = item7.y - 1;
-                    var var193: LevelMap = (this._level == null ? null : this._level.map);
+                    var var178: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = chooser.all[var169];
+                    var item6: h2d.col.IPoint = var178.item;
+                    var item7: h2d.col.IPoint = item6;
+                    var spot:Null<Int> = null;
+                    var caster:Entity = owner;
+                    var var184: Int = jumpOrigin.cx;
+                    var jumpOriginCy: Int = jumpOrigin.cy;
+                    var var187: Int = jumpOriginCy - 1;
+                    var var188: Int = item7.x;
+                    var y3: Int = item7.y;
+                    var var191: Int = y3 - 1;
+                    var var193: LevelMap = (owner._level == null ? null : owner._level.map);
                     var var196: Bool;
                     if (var193 == null) {
                         var196 = true;
                     } else {
-                        var var198: LevelMap = (this._level == null ? null : this._level.map);
+                        var var198: LevelMap = (owner._level == null ? null : owner._level.map);
                         var var232: LevelMap;
                         var var44: Bool;
-                        if (var184 >= 0 && var184 < var198.wid && var187 >= 0 && var187 < var198.hei) {
-                            var var218: Bool;
-                            if (var184 >= 0 && var184 < var198.wid && var187 >= 0 && var187 < var198.hei) {
-                                var wid3: Int;
-                                wid3 = var198.wid;
-                                var218 = var198.collisions[var184 + var187 * var198.wid] & 1 != 0;
-                            } else {
-                                var218 = true;
-                            }
-                            if (var218) {
-                                var wid7: Int;
-                                wid7 = var198.wid;
-                                if (var198.collisions[var184 + var187 * var198.wid] & 4 == 0) {
-                                    if (this._level == null) {
-                                        var232 = null;
-                                    } else {
-                                        var232 = this._level.map;
-                                    }
-                                    if (var184 >= 0 && var184 < var232.wid && var187 >= 0 && var187 < var232.hei) {
-                                        if (var232.collisions[var184 + var187 * var232.wid] & 8 != 0) {
-                                            if (var184 < 0 || var184 >= var232.wid || var187 + 1 < 0 || var187 + 1 >= var232.hei || var232.collisions[var184 + (var187 + 1) * var232.wid] & 1 != 0) {
-                                                var44 = var184 >= 0 && var184 < var232.wid && var187 - 1 >= 0 && var187 - 1 < var232.hei && var232.collisions[var184 + (var187 - 1) * var232.wid] & 512 != 0;
-                                            } else {
-                                                var44 = true;
-                                            }
-                                        } else {
-                                            var44 = false;
-                                        }
-                                    } else {
-                                        var44 = false;
-                                    }
-                                } else {
-                                    var44 = true;
-                                }
-                            } else {
-                                var44 = true;
-                            }
-                        } else {
-                            if (this._level == null) {
+                        if (!(var184 >= 0 && var184 < var198.wid && var187 >= 0 && var187 < var198.hei && (!var198.hasColl(var184, var187) || var198.collisions[var184 + var187 * var198.wid] & 4 != 0))) {
+                            if (owner._level == null) {
                                 var232 = null;
                             } else {
-                                var232 = this._level.map;
+                                var232 = owner._level.map;
                             }
                             if (var184 >= 0 && var184 < var232.wid && var187 >= 0 && var187 < var232.hei) {
                                 if (var232.collisions[var184 + var187 * var232.wid] & 8 != 0) {
-                                    if (var184 < 0 || var184 >= var232.wid || var187 + 1 < 0 || var187 + 1 >= var232.hei || var232.collisions[var184 + (var187 + 1) * var232.wid] & 1 != 0) {
-                                        var44 = var184 >= 0 && var184 < var232.wid && var187 - 1 >= 0 && var187 - 1 < var232.hei && var232.collisions[var184 + (var187 - 1) * var232.wid] & 512 != 0;
+                                    if (var232.hasColl(var184, var187 + 1)) {
+                                        var rpAbove = var187 - 1;
+                                        var44 = var184 >= 0 && var184 < var232.wid && rpAbove >= 0 && rpAbove < var232.hei && var232.collisions[var184 + rpAbove * var232.wid] & 512 != 0;
                                     } else {
                                         var44 = true;
                                     }
@@ -462,25 +379,18 @@ class BootlegBowman extends en.mob.BootlegBase {
                             } else {
                                 var44 = false;
                             }
-                        }
+                        } else var44 = true;
                         if (!var44) {
-                            if (null != null) {
-                                var var286: LevelMap = (this._level == null ? null : this._level.map);
-                                var var288: Int;
-                                var288 = cast(null, Int);
-                                var wid8: Int;
-                                wid8 = var286.wid;
-                                var var291: Int;
-                                var291 = var184 + var187 * var286.wid;
+                            if (spot != null) {
+                                var var286: LevelMap = (owner._level == null ? null : owner._level.map);
+                                var var288: Int = cast(spot, Int);
+                                var var291: Int = var184 + var187 * var286.wid;
                                 if (var291 >= var286.fastSpots.length) {
                                     var196 = false;
                                 } else {
-                                    var fastSpots2: Array<SpotFlags>;
-                                    fastSpots2 = cast var286.fastSpots;
-                                    var var46: SpotFlags;
-                                    var46 = var286.fastSpots[var291];
+                                    var var46: SpotFlags = var286.fastSpots[var291];
                                     var var305: Bool;
-                                    if (var46 != null && (var288 > 31 ? var46.high : var46.low) & 1 << var288 != 0) { var305 = true; } else { var305 = false; }
+                                    if (var46 != null && (31 < var288 ? var46.high : var46.low) & 1 << var288 != 0) { var305 = true; } else { var305 = false; }
                                     var196 = var305;
                                 }
                             } else {
@@ -492,61 +402,25 @@ class BootlegBowman extends en.mob.BootlegBase {
                     }
                     var var430: Bool;
                     if (var196) {
-                        var var309: LevelMap = (this._level == null ? null : this._level.map);
+                        var var309: LevelMap = (owner._level == null ? null : owner._level.map);
                         var var312: Bool;
                         if (var309 == null) {
                             var312 = true;
                         } else {
-                            var var314: LevelMap = (this._level == null ? null : this._level.map);
+                            var var314: LevelMap = (owner._level == null ? null : owner._level.map);
                             var var350: LevelMap;
                             var var47: Bool;
-                            if (var188 >= 0 && var188 < var314.wid && var191 >= 0 && var191 < var314.hei) {
-                                var var336: Bool;
-                                if (var188 >= 0 && var188 < var314.wid && var191 >= 0 && var191 < var314.hei) {
-                                    var wid9: Int;
-                                    wid9 = var314.wid;
-                                    var336 = var314.collisions[var188 + var191 * var314.wid] & 1 != 0;
-                                } else {
-                                    var336 = true;
-                                }
-                                if (var336) {
-                                    var wid10: Int;
-                                    wid10 = var314.wid;
-                                    if (var314.collisions[var188 + var191 * var314.wid] & 4 == 0) {
-                                        if (this._level == null) {
-                                            var350 = null;
-                                        } else {
-                                            var350 = this._level.map;
-                                        }
-                                        if (var188 >= 0 && var188 < var350.wid && var191 >= 0 && var191 < var350.hei) {
-                                            if (var350.collisions[var188 + var191 * var350.wid] & 8 != 0) {
-                                                if (var188 < 0 || var188 >= var350.wid || var191 + 1 < 0 || var191 + 1 >= var350.hei || var350.collisions[var188 + (var191 + 1) * var350.wid] & 1 != 0) {
-                                                    var47 = var188 >= 0 && var188 < var350.wid && var191 - 1 >= 0 && var191 - 1 < var350.hei && var350.collisions[var188 + (var191 - 1) * var350.wid] & 512 != 0;
-                                                } else {
-                                                    var47 = true;
-                                                }
-                                            } else {
-                                                var47 = false;
-                                            }
-                                        } else {
-                                            var47 = false;
-                                        }
-                                    } else {
-                                        var47 = true;
-                                    }
-                                } else {
-                                    var47 = true;
-                                }
-                            } else {
-                                if (this._level == null) {
+                            if (!(var188 >= 0 && var188 < var314.wid && var191 >= 0 && var191 < var314.hei && (!var314.hasColl(var188, var191) || var314.collisions[var188 + var191 * var314.wid] & 4 != 0))) {
+                                if (owner._level == null) {
                                     var350 = null;
                                 } else {
-                                    var350 = this._level.map;
+                                    var350 = owner._level.map;
                                 }
                                 if (var188 >= 0 && var188 < var350.wid && var191 >= 0 && var191 < var350.hei) {
                                     if (var350.collisions[var188 + var191 * var350.wid] & 8 != 0) {
-                                        if (var188 < 0 || var188 >= var350.wid || var191 + 1 < 0 || var191 + 1 >= var350.hei || var350.collisions[var188 + (var191 + 1) * var350.wid] & 1 != 0) {
-                                            var47 = var188 >= 0 && var188 < var350.wid && var191 - 1 >= 0 && var191 - 1 < var350.hei && var350.collisions[var188 + (var191 - 1) * var350.wid] & 512 != 0;
+                                        if (var350.hasColl(var188, var191 + 1)) {
+                                            var rpAbove3 = var191 - 1;
+                                            var47 = var188 >= 0 && var188 < var350.wid && rpAbove3 >= 0 && rpAbove3 < var350.hei && var350.collisions[var188 + rpAbove3 * var350.wid] & 512 != 0;
                                         } else {
                                             var47 = true;
                                         }
@@ -556,25 +430,18 @@ class BootlegBowman extends en.mob.BootlegBase {
                                 } else {
                                     var47 = false;
                                 }
-                            }
+                            } else var47 = true;
                             if (!var47) {
-                                if (null != null) {
-                                    var var406: LevelMap = (this._level == null ? null : this._level.map);
-                                    var var408: Int;
-                                    var408 = cast(null, Int);
-                                    var wid11: Int;
-                                    wid11 = var406.wid;
-                                    var var411: Int;
-                                    var411 = var188 + var191 * var406.wid;
+                                if (spot != null) {
+                                    var var406: LevelMap = (owner._level == null ? null : owner._level.map);
+                                    var var408: Int = cast(spot, Int);
+                                    var var411: Int = var188 + var191 * var406.wid;
                                     if (var411 >= var406.fastSpots.length) {
                                         var312 = false;
                                     } else {
-                                        var fastSpots3: Array<SpotFlags>;
-                                        fastSpots3 = cast var406.fastSpots;
-                                        var var417: SpotFlags;
-                                        var417 = var406.fastSpots[var411];
+                                        var var417: SpotFlags = var406.fastSpots[var411];
                                         var var426: Bool;
-                                        if (var417 != null && (var408 > 31 ? var417.high : var417.low) & 1 << var408 != 0) { var426 = true; } else { var426 = false; }
+                                        if (var417 != null && (31 < var408 ? var417.high : var417.low) & 1 << var408 != 0) { var426 = true; } else { var426 = false; }
                                         var312 = var426;
                                     }
                                 } else {
@@ -592,110 +459,56 @@ class BootlegBowman extends en.mob.BootlegBase {
                     if (var430) {
                         var433 = false;
                     } else {
-                        var var434: Int;
-                        var434 = var191 - var187;
-                        var var435: Int;
-                        var435 = var188 - var184;
-                        var var437: Int;
-                        var437 = (var434 < 0 ? -var434 : var434);
-                        var var439: Int;
-                        var439 = (var435 < 0 ? -var435 : var435);
-                        var var440: Bool;
-                        var440 = var437 > var439;
-                        if (var437 > var439) {
-                            var var441: Int;
-                            var441 = var184;
+                        var var434: Int = var191 - var187;
+                        var var435: Int = var188 - var184;
+                        var var437: Int = (var434 < 0 ? -var434 : var434);
+                        var var439: Int = (var435 < 0 ? -var435 : var435);
+                        var var440: Bool = var437 > var439;
+                        if (var440) {
+                            var var441: Int = var184;
                             var184 = var187;
                             var187 = var441;
-                            var var442: Int;
-                            var442 = var188;
+                            var var442: Int = var188;
                             var188 = var191;
                             var191 = var442;
                         }
                         if (var188 < var184) {
-                            var var443: Int;
-                            var443 = var184;
+                            var var443: Int = var184;
                             var184 = var188;
                             var188 = var443;
-                            var var444: Int;
-                            var444 = var187;
+                            var var444: Int = var187;
                             var187 = var191;
                             var191 = var444;
                         }
-                        var var445: Int;
-                        var445 = var188 - var184;
-                        var var446: Int;
-                        var446 = var191 - var187;
-                        var var447: Int;
+                        var var445: Int = var188 - var184;
+                        var var446: Int = var191 - var187;
                         var var447T: Int = (var446 < 0 ? -var446 : var446);
-                        var447 = Math.floor(var447T);
-                        var var450: Int;
-                        var450 = Math.floor(var445 / 2.0);
-                        var var52: Int;
-                        var52 = var187;
-                        var var53: Int;
-                        var53 = (var187 < var191 ? 1 : -1);
-                        var var48: Bool;
-                        var48 = true;
+                        var var447: Int = Math.floor(var447T);
+                        var var450: Int = Math.floor(var445 / 2.0);
+                        var var52: Int = var187;
+                        var var53: Int = (var187 < var191 ? 1 : -1);
+                        var var48: Bool = true;
                         if (var440) {
-                            var var56: Int;
-                            var56 = var188 + 1;
-                            for (var451 in var184...var56) {
-                                var var453: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var451 in var184...(var188 + 1)) {
+                                var var453: LevelMap = (caster._level == null ? null : caster._level.map);
                                 var var55: Bool;
                                 if (var453 == null) {
                                     var55 = true;
                                 } else {
-                                    var var456: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var456: LevelMap = (caster._level == null ? null : caster._level.map);
                                     var var489: LevelMap;
                                     var var63: Bool;
-                                    if (var52 >= 0 && var52 < var456.wid && var451 >= 0 && var451 < var456.hei) {
-                                        var var475: Bool;
-                                        if (var52 >= 0 && var52 < var456.wid && var451 >= 0 && var451 < var456.hei) {
-                                            var wid4: Int;
-                                            wid4 = var456.wid;
-                                            var475 = var456.collisions[var52 + var451 * var456.wid] & 1 != 0;
-                                        } else {
-                                            var475 = true;
-                                        }
-                                        if (var475) {
-                                            var wid12: Int;
-                                            wid12 = var456.wid;
-                                            if (var456.collisions[var52 + var451 * var456.wid] & 4 == 0) {
-                                                if (this._level == null) {
-                                                    var489 = null;
-                                                } else {
-                                                    var489 = this._level.map;
-                                                }
-                                                if (var52 >= 0 && var52 < var489.wid && var451 >= 0 && var451 < var489.hei) {
-                                                    if (var489.collisions[var52 + var451 * var489.wid] & 8 != 0) {
-                                                        if (var52 < 0 || var52 >= var489.wid || var451 + 1 < 0 || var451 + 1 >= var489.hei || var489.collisions[var52 + (var451 + 1) * var489.wid] & 1 != 0) {
-                                                            var63 = var52 >= 0 && var52 < var489.wid && var451 - 1 >= 0 && var451 - 1 < var489.hei && var489.collisions[var52 + (var451 - 1) * var489.wid] & 512 != 0;
-                                                        } else {
-                                                            var63 = true;
-                                                        }
-                                                    } else {
-                                                        var63 = false;
-                                                    }
-                                                } else {
-                                                    var63 = false;
-                                                }
-                                            } else {
-                                                var63 = true;
-                                            }
-                                        } else {
-                                            var63 = true;
-                                        }
-                                    } else {
-                                        if (this._level == null) {
+                                    if (!(var52 >= 0 && var52 < var456.wid && var451 >= 0 && var451 < var456.hei && (!var456.hasColl(var52, var451) || var456.collisions[var52 + var451 * var456.wid] & 4 != 0))) {
+                                        if (caster._level == null) {
                                             var489 = null;
                                         } else {
-                                            var489 = this._level.map;
+                                            var489 = caster._level.map;
                                         }
                                         if (var52 >= 0 && var52 < var489.wid && var451 >= 0 && var451 < var489.hei) {
                                             if (var489.collisions[var52 + var451 * var489.wid] & 8 != 0) {
-                                                if (var52 < 0 || var52 >= var489.wid || var451 + 1 < 0 || var451 + 1 >= var489.hei || var489.collisions[var52 + (var451 + 1) * var489.wid] & 1 != 0) {
-                                                    var63 = var52 >= 0 && var52 < var489.wid && var451 - 1 >= 0 && var451 - 1 < var489.hei && var489.collisions[var52 + (var451 - 1) * var489.wid] & 512 != 0;
+                                                if (var489.hasColl(var52, var451 + 1)) {
+                                                    var rpAbove5 = var451 - 1;
+                                                    var63 = var52 >= 0 && var52 < var489.wid && rpAbove5 >= 0 && rpAbove5 < var489.hei && var489.collisions[var52 + rpAbove5 * var489.wid] & 512 != 0;
                                                 } else {
                                                     var63 = true;
                                                 }
@@ -705,25 +518,18 @@ class BootlegBowman extends en.mob.BootlegBase {
                                         } else {
                                             var63 = false;
                                         }
-                                    }
+                                    } else var63 = true;
                                     if (!var63) {
-                                        if (null != null) {
-                                            var var543: LevelMap = (this._level == null ? null : this._level.map);
-                                            var var545: Int;
-                                            var545 = cast(null, Int);
-                                            var wid13: Int;
-                                            wid13 = var543.wid;
-                                            var var548: Int;
-                                            var548 = var52 + var451 * var543.wid;
+                                        if (spot != null) {
+                                            var var543: LevelMap = (caster._level == null ? null : caster._level.map);
+                                            var var545: Int = cast(spot, Int);
+                                            var var548: Int = var52 + var451 * var543.wid;
                                             if (var548 >= var543.fastSpots.length) {
                                                 var55 = false;
                                             } else {
-                                                var fastSpots4: Array<SpotFlags>;
-                                                fastSpots4 = cast var543.fastSpots;
-                                                var var554: SpotFlags;
-                                                var554 = var543.fastSpots[var548];
+                                                var var554: SpotFlags = var543.fastSpots[var548];
                                                 var var563: Bool;
-                                                if (var554 != null && (var545 > 31 ? var554.high : var554.low) & 1 << var545 != 0) { var563 = true; } else { var563 = false; }
+                                                if (var554 != null && (31 < var545 ? var554.high : var554.low) & 1 << var545 != 0) { var563 = true; } else { var563 = false; }
                                                 var55 = var563;
                                             }
                                         } else {
@@ -737,8 +543,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                                     var48 = false;
                                     break;
                                 }
-                                var var567: Int;
-                                var567 = var450 - var447;
+                                var var567: Int = var450 - var447;
                                 var450 = var567;
                                 if (var567 < 0) {
                                     var52 += var53;
@@ -746,64 +551,26 @@ class BootlegBowman extends en.mob.BootlegBase {
                                 }
                             }
                         } else {
-                            var var573: Int;
-                            var573 = var188 + 1;
-                            for (var574 in var184...var573) {
-                                var var576: LevelMap = (this._level == null ? null : this._level.map);
+                            for (var574 in var184...(var188 + 1)) {
+                                var var576: LevelMap = (caster._level == null ? null : caster._level.map);
                                 var var579: Bool;
                                 if (var576 == null) {
                                     var579 = true;
                                 } else {
-                                    var var581: LevelMap = (this._level == null ? null : this._level.map);
+                                    var var581: LevelMap = (caster._level == null ? null : caster._level.map);
                                     var var617: LevelMap;
                                     var var672: Bool;
-                                    if (var574 >= 0 && var574 < var581.wid && var52 >= 0 && var52 < var581.hei) {
-                                        var var603: Bool;
-                                        if (var574 >= 0 && var574 < var581.wid && var52 >= 0 && var52 < var581.hei) {
-                                            var wid14: Int;
-                                            wid14 = var581.wid;
-                                            var603 = var581.collisions[var574 + var52 * var581.wid] & 1 != 0;
-                                        } else {
-                                            var603 = true;
-                                        }
-                                        if (var603) {
-                                            var wid15: Int;
-                                            wid15 = var581.wid;
-                                            if (var581.collisions[var574 + var52 * var581.wid] & 4 == 0) {
-                                                if (this._level == null) {
-                                                    var617 = null;
-                                                } else {
-                                                    var617 = this._level.map;
-                                                }
-                                                if (var574 >= 0 && var574 < var617.wid && var52 >= 0 && var52 < var617.hei) {
-                                                    if (var617.collisions[var574 + var52 * var617.wid] & 8 != 0) {
-                                                        if (var574 < 0 || var574 >= var617.wid || var52 + 1 < 0 || var52 + 1 >= var617.hei || var617.collisions[var574 + (var52 + 1) * var617.wid] & 1 != 0) {
-                                                            var672 = var574 >= 0 && var574 < var617.wid && var52 - 1 >= 0 && var52 - 1 < var617.hei && var617.collisions[var574 + (var52 - 1) * var617.wid] & 512 != 0;
-                                                        } else {
-                                                            var672 = true;
-                                                        }
-                                                    } else {
-                                                        var672 = false;
-                                                    }
-                                                } else {
-                                                    var672 = false;
-                                                }
-                                            } else {
-                                                var672 = true;
-                                            }
-                                        } else {
-                                            var672 = true;
-                                        }
-                                    } else {
-                                        if (this._level == null) {
+                                    if (!(var574 >= 0 && var574 < var581.wid && var52 >= 0 && var52 < var581.hei && (!var581.hasColl(var574, var52) || var581.collisions[var574 + var52 * var581.wid] & 4 != 0))) {
+                                        if (caster._level == null) {
                                             var617 = null;
                                         } else {
-                                            var617 = this._level.map;
+                                            var617 = caster._level.map;
                                         }
                                         if (var574 >= 0 && var574 < var617.wid && var52 >= 0 && var52 < var617.hei) {
                                             if (var617.collisions[var574 + var52 * var617.wid] & 8 != 0) {
-                                                if (var574 < 0 || var574 >= var617.wid || var52 + 1 < 0 || var52 + 1 >= var617.hei || var617.collisions[var574 + (var52 + 1) * var617.wid] & 1 != 0) {
-                                                    var672 = var574 >= 0 && var574 < var617.wid && var52 - 1 >= 0 && var52 - 1 < var617.hei && var617.collisions[var574 + (var52 - 1) * var617.wid] & 512 != 0;
+                                                if (var617.hasColl(var574, var52 + 1)) {
+                                                    var rpAbove7 = var52 - 1;
+                                                    var672 = var574 >= 0 && var574 < var617.wid && rpAbove7 >= 0 && rpAbove7 < var617.hei && var617.collisions[var574 + rpAbove7 * var617.wid] & 512 != 0;
                                                 } else {
                                                     var672 = true;
                                                 }
@@ -813,25 +580,18 @@ class BootlegBowman extends en.mob.BootlegBase {
                                         } else {
                                             var672 = false;
                                         }
-                                    }
+                                    } else var672 = true;
                                     if (!var672) {
-                                        if (null != null) {
-                                            var var674: LevelMap = (this._level == null ? null : this._level.map);
-                                            var var676: Int;
-                                            var676 = cast(null, Int);
-                                            var wid16: Int;
-                                            wid16 = var674.wid;
-                                            var var679: Int;
-                                            var679 = var574 + var52 * var674.wid;
+                                        if (spot != null) {
+                                            var var674: LevelMap = (caster._level == null ? null : caster._level.map);
+                                            var var676: Int = cast(spot, Int);
+                                            var var679: Int = var574 + var52 * var674.wid;
                                             if (var679 >= var674.fastSpots.length) {
                                                 var579 = false;
                                             } else {
-                                                var fastSpots5: Array<SpotFlags>;
-                                                fastSpots5 = cast var674.fastSpots;
-                                                var var685: SpotFlags;
-                                                var685 = var674.fastSpots[var679];
+                                                var var685: SpotFlags = var674.fastSpots[var679];
                                                 var var694: Bool;
-                                                if (var685 != null && (var676 > 31 ? var685.high : var685.low) & 1 << var676 != 0) { var694 = true; } else { var694 = false; }
+                                                if (var685 != null && (31 < var676 ? var685.high : var685.low) & 1 << var676 != 0) { var694 = true; } else { var694 = false; }
                                                 var579 = var694;
                                             }
                                         } else {
@@ -845,8 +605,7 @@ class BootlegBowman extends en.mob.BootlegBase {
                                     var48 = false;
                                     break;
                                 }
-                                var var698: Int;
-                                var698 = var450 - var447;
+                                var var698: Int = var450 - var447;
                                 var450 = var698;
                                 if (var698 < 0) {
                                     var52 += var53;
@@ -861,246 +620,102 @@ class BootlegBowman extends en.mob.BootlegBase {
                     var703 = false;
                 }
                 if (var703) {
-                    var chooserAll9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooserAll9 = cast chooser.all;
                     chooser.all[var169].out = true;
                 }
             }
-            var chooserElementsCount4: Int;
-            chooserElementsCount4 = chooser.elementsCount;
-            for (var713 in 0...chooserElementsCount4) {
-                var chooserAll10: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooserAll10 = cast chooser.all;
+            for (var713 in 0...chooser.elementsCount) {
                 if (!chooser.all[var713].out) {
-                    var chooserAll11: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooserAll11 = cast chooser.all;
-                    var var722: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var722 = chooser.all[var713];
-                    var item8: Dynamic;
-                    item8 = var722.item;
-                    var item9: h2d.col.IPoint;
-                    item9 = var722.item;
-                    var x3: Int;
-                    x3 = item9.x;
-                    var var730: Float;
-                    var730 = jumpOrigin.cx - item9.x;
-                    var y4: Int;
-                    y4 = item9.y;
-                    var var734: Float;
-                    var734 = jumpOrigin.cy - item9.y;
-                    var chooserAll12: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooserAll12 = cast chooser.all;
-                    var var737: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var737 = chooser.all[var713];
+                    var var722: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = chooser.all[var713];
+                    var item8: h2d.col.IPoint = var722.item;
+                    var item9: h2d.col.IPoint = item8;
+                    var x3: Int = item9.x;
+                    var var730: Float = jumpOrigin.cx - x3;
+                    var y4: Int = item9.y;
+                    var var734: Float = jumpOrigin.cy - y4;
+                    var var737: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = chooser.all[var713];
                     var737.score += -Math.sqrt(var730 * var730 + var734 * var734);
                 }
             }
-            var chooserElementsCount5: Int;
-            chooserElementsCount5 = chooser.elementsCount;
-            for (var746 in 0...chooserElementsCount5) {
-                var chooserAll13: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooserAll13 = cast chooser.all;
+            for (var746 in 0...chooser.elementsCount) {
                 if (!chooser.all[var746].out) {
-                    var chooserAll14: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooserAll14 = cast chooser.all;
-                    var var755: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var755 = chooser.all[var746];
-                    var item10: Dynamic;
-                    item10 = var755.item;
-                    var755.item;
-                    var chooserAll15: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooserAll15 = cast chooser.all;
-                    var var762: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var762 = chooser.all[var746];
+                    var var755: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = chooser.all[var746];
+                    var item10: h2d.col.IPoint = var755.item;
+                    item10;
+                    var var762: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = chooser.all[var746];
                     var762.score += Math.random() * 5.0;
                 }
             }
             jumpChoices.push({ jumpOrigin: jumpOrigin, jumpDest: chooser.getBest() });
         }
-        var chooser1: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast jumpChoices : Array<Dynamic>));
+        var chooser1: tool.DecisionHelper<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = new tool.DecisionHelper((cast jumpChoices : Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }>));
         if (this.aTarget.get_pf() == pf) {
             for (var778 in 0...(chooser1.elementsCount)) {
-                var chooser1All: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooser1All = cast chooser1.all;
                 if (!chooser1.all[var778].out) {
-                    var chooser1All2: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooser1All2 = cast chooser1.all;
-                    var var787: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var787 = chooser1.all[var778];
-                    var item11: Dynamic;
-                    item11 = var787.item;
+                    var var787: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser1.all[var778];
                     var item12: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; };
                     item12 = var787.item;
-                    var jumpOrigin2: tool.CPoint;
-                    jumpOrigin2 = item12.jumpOrigin;
-                    var jumpOriginCx: Int;
-                    jumpOriginCx = item12.jumpOrigin.cx;
-                    var aTarget3: Entity;
-                    aTarget3 = this.aTarget;
-                    var var795: Int;
-                    var795 = jumpOriginCx - this.aTarget.cx;
-                    var aTarget4: Entity;
-                    aTarget4 = this.aTarget;
-                    var chooser1All3: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooser1All3 = cast chooser1.all;
-                    var var799: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var799 = chooser1.all[var778];
-                    var score2: Float;
-                    score2 = var799.score;
-                    var var804: Int;
-                    var804 = (var795 < -1 ? -1 : (var795 > 1 ? 1 : var795));
-                    var var806: Int;
-                    if (aTarget4 == null) {
-                        var806 = this.dir;
-                    } else {
-                        var cx3: Int;
-                        cx3 = this.cx;
-                        var cx4: Float;
-                        cx4 = this.cx;
-                        var xr2: Float;
-                        xr2 = this.xr;
-                        var var810: Float;
-                        var810 = cx4 + this.xr;
-                        var cx5: Int;
-                        cx5 = aTarget4.cx;
-                        var cx6: Float;
-                        cx6 = aTarget4.cx;
-                        var xr3: Float;
-                        xr3 = aTarget4.xr;
-                        var806 = ((cx6 + aTarget4.xr) * 24.0 < var810 * 24.0 ? -1 : 1);
-                    }
-                    var799.score = score2 + (var804 == var806 ? -100.0 : 0.0);
+                    var jumpOrigin2: tool.CPoint = item12.jumpOrigin;
+                    var jumpOriginCx: Int = jumpOrigin2.cx;
+                    var aTarget3: Entity = owner.aTarget;
+                    var var795: Int = jumpOriginCx - aTarget3.cx;
+                    var aTarget4: Entity = owner.aTarget;
+                    var var799: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser1.all[var778];
+                    var799.score += ((var795 < -1 ? -1 : (var795 > 1 ? 1 : var795)) == (aTarget4 == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (aTarget4.cx + aTarget4.xr) * 24.0 ? -1 : 1)) ? -100.0 : 0.0);
                 }
             }
             for (var823 in 0...(chooser1.elementsCount)) {
-                var chooser1All4: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooser1All4 = cast chooser1.all;
                 if (!chooser1.all[var823].out) {
-                    var chooser1All5: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooser1All5 = cast chooser1.all;
-                    var var832: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var832 = chooser1.all[var823];
-                    var item13: Dynamic;
-                    item13 = var832.item;
+                    var var832: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser1.all[var823];
                     var item14: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; };
                     item14 = var832.item;
-                    var jumpOrigin3: tool.CPoint;
-                    jumpOrigin3 = item14.jumpOrigin;
-                    var jumpOriginCx2: Int;
-                    jumpOriginCx2 = item14.jumpOrigin.cx;
-                    var cx7: Int;
-                    cx7 = this.cx;
-                    var var840: Int;
-                    var840 = jumpOriginCx2 - this.cx;
-                    var aTarget5: Entity;
-                    aTarget5 = this.aTarget;
-                    var chooser1All6: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                    chooser1All6 = cast chooser1.all;
-                    var var844: tool.DecisionHelper.DecisionElement<Dynamic>;
-                    var844 = chooser1.all[var823];
-                    var score3: Float;
-                    score3 = var844.score;
-                    var var849: Int;
-                    var849 = (var840 < -1 ? -1 : (var840 > 1 ? 1 : var840));
-                    var var851: Int;
-                    if (aTarget5 == null) {
-                        var851 = this.dir;
-                    } else {
-                        var cx8: Int;
-                        cx8 = this.cx;
-                        var cx9: Float;
-                        cx9 = this.cx;
-                        var xr4: Float;
-                        xr4 = this.xr;
-                        var var855: Float;
-                        var855 = cx9 + this.xr;
-                        var cx10: Int;
-                        cx10 = aTarget5.cx;
-                        var cx11: Float;
-                        cx11 = aTarget5.cx;
-                        var xr5: Float;
-                        xr5 = aTarget5.xr;
-                        var851 = ((cx11 + aTarget5.xr) * 24.0 < var855 * 24.0 ? -1 : 1);
-                    }
-                    var844.score = score3 + (var849 == var851 ? -50.0 : 0.0);
+                    var jumpOrigin3: tool.CPoint = item14.jumpOrigin;
+                    var jumpOriginCx2: Int = jumpOrigin3.cx;
+                    var cx7: Int = owner.cx;
+                    var var840: Int = jumpOriginCx2 - cx7;
+                    var aTarget5: Entity = owner.aTarget;
+                    var var844: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser1.all[var823];
+                    var844.score += ((var840 < -1 ? -1 : (var840 > 1 ? 1 : var840)) == (aTarget5 == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)) ? -50.0 : 0.0);
                 }
             }
         }
         for (var868 in 0...(chooser1.elementsCount)) {
-            var chooser1All7: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-            chooser1All7 = cast chooser1.all;
             if (!chooser1.all[var868].out) {
-                var chooser1All8: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooser1All8 = cast chooser1.all;
-                var var877: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var877 = chooser1.all[var868];
-                var item15: Dynamic;
-                item15 = var877.item;
+                var var877: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser1.all[var868];
                 var item16: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; };
                 item16 = var877.item;
                 var var899: Bool;
                 if (item16.jumpDest != null) {
-                    var jumpOrigin4: tool.CPoint;
-                    jumpOrigin4 = item16.jumpOrigin;
-                    var jumpOriginCx3: Int;
-                    jumpOriginCx3 = item16.jumpOrigin.cx;
-                    var aTarget6: Entity;
-                    aTarget6 = this.aTarget;
-                    var var887: Int;
-                    var887 = jumpOriginCx3 - this.aTarget.cx;
+                    var jumpOrigin4: tool.CPoint = item16.jumpOrigin;
+                    var jumpOriginCx3: Int = jumpOrigin4.cx;
+                    var aTarget6: Entity = owner.aTarget;
+                    var var887: Int = jumpOriginCx3 - aTarget6.cx;
                     var jumpDest2: { var x: Int; var y: Int; };
                     jumpDest2 = item16.jumpDest;
-                    var jumpDestX: Int;
-                    jumpDestX = item16.jumpDest.x;
-                    var aTarget7: Entity;
-                    aTarget7 = this.aTarget;
-                    var var892: Int;
-                    var892 = jumpDestX - this.aTarget.cx;
+                    var jumpDestX: Int = jumpDest2.x;
+                    var aTarget7: Entity = owner.aTarget;
+                    var var892: Int = jumpDestX - aTarget7.cx;
                     var899 = (var887 < -1 ? -1 : (var887 > 1 ? 1 : var887)) == (var892 < -1 ? -1 : (var892 > 1 ? 1 : var892));
                 } else {
                     var899 = false;
                 }
-                var chooser1All9: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooser1All9 = cast chooser1.all;
-                var var902: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var902 = chooser1.all[var868];
+                var var902: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser1.all[var868];
                 var902.score += (var899 ? 10.0 : 0.0);
             }
         }
         for (var910 in 0...(chooser1.elementsCount)) {
-            var chooser1All10: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-            chooser1All10 = cast chooser1.all;
             if (!chooser1.all[var910].out) {
-                var chooser1All11: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooser1All11 = cast chooser1.all;
-                var var919: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var919 = chooser1.all[var910];
-                var score4: Float;
-                score4 = var919.score;
-                var chooser1All12: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooser1All12 = cast chooser1.all;
-                var var70: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var70 = chooser1.all[var910];
-                var item17: Dynamic;
-                item17 = var70.item;
+                var var919: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser1.all[var910];
+                var score4: Float = var919.score;
+                var var70: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser1.all[var910];
                 var919.score = score4 + ((cast var70.item : { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }).jumpDest == null ? -100.0 : 0.0);
             }
         }
         for (var934 in 0...(chooser1.elementsCount)) {
-            var chooser1All13: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-            chooser1All13 = cast chooser1.all;
             if (!chooser1.all[var934].out) {
-                var chooser1All14: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooser1All14 = cast chooser1.all;
-                var var943: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var943 = chooser1.all[var934];
-                var item18: Dynamic;
-                item18 = var943.item;
-                var943.item;
-                var chooser1All15: Array<tool.DecisionHelper.DecisionElement<Dynamic>>;
-                chooser1All15 = cast chooser1.all;
-                var var950: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var950 = chooser1.all[var934];
+                var var943: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser1.all[var934];
+                var item18: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = var943.item;
+                item18;
+                var var950: tool.DecisionHelper.DecisionElement<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = chooser1.all[var934];
                 var950.score += Math.random();
             }
         }

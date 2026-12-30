@@ -101,25 +101,7 @@ class LoreManager implements hxbit.Serializable {
     }
 
     public function initGfx(): Void {
-        var rFlags: hxbit.EnumFlagsProxy.EnumFlagsData;
-        var value2: Int;
-        var x: Float;
-        var y: Float;
-        var fx2: Fx;
-        var eInfId: String;
-        var var94: Int;
-        var var29: String;
-        var var95: String;
-        var e: Emitter;
-        var emitters2: Array<Emitter>;
         var var30: (Void -> Bool);
-        var eInfId2: String;
-        var width1: Int;
-        var height1: Int;
-        var offsetX: Null<Float>;
-        var offsetY: Null<Float>;
-        var width: Null<Float>;
-        var height: Null<Float>;
         this.sprites = ([] : Array<HSprite>);
         this.lights = ([] : Array<PointLight>);
         this.blinkers = ([] : Array<tool.FPoint>);
@@ -131,99 +113,79 @@ class LoreManager implements hxbit.Serializable {
             }
         }
         var eid: Int = 0;
-        for (eInf in this.get_data().fxEmitters) {
-            rFlags = this.r.flags;
-            value2 = rFlags.value;
-            if (rFlags.value & 4 != 0) {
-                x = (this.r.x + this.r.wid - eInf.cx) * 24.0;
-            } else {
-                x = (this.r.x + eInf.cx) * 24.0;
-            }
-            y = (this.r.y + eInf.cy) * 24.0;
-            fx2 = this.get_fx();
-            eInfId = eInf.id;
-            var94 = eid;
-            eid++;
-            var29 = Std.string(var94);
-            var95 = eInfId + var29;
-            e = new Emitter(var95, 60);
+        var rpListeInf: Array<{ var cx:Float; var cy:Float; var wid:Null<Float>; var hei:Null<Float>; var id:String; }> = cast this.get_data().fxEmitters;
+        for (eInf in rpListeInf) {
+            var rFlags: hxbit.EnumFlagsProxy.EnumFlagsData = this.r.flags;
+            var value2: Int = rFlags.value;
+            var x: Float = if (value2 & 4 != 0) (this.r.x + this.r.wid - eInf.cx) * 24.0 else (this.r.x + eInf.cx) * 24.0;
+            var y: Float = (this.r.y + eInf.cy) * 24.0;
+            var fx2: Fx = this.get_fx();
+            var e = new Emitter(eInf.id + eid++, 60);
             e.x = x;
             e.y = y;
             e.tickS = 0.06;
             e.padding = 100;
-            emitters2 = cast fx2.emitters;
             fx2.emitters.push(e);
             var30 = () -> {
-        var var44: Float;
-        var hei2: Float;
         var viewport2: Viewport = fx2.viewport;
         var x2: Float = e.x;
         var y2: Float = e.y;
         var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
+                if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) { return false; }
+                if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) { return false; }
+                return true;
     };
             e.activeCond = var30;
-            eInfId2 = eInf.id;
+            var eInfId2: String = eInf.id;
             switch (eInfId2) {
                 case "candle":
-                    e.onUpdate = (function(): Void { __anon_32460(x, y, this); });
+                    e.onUpdate = (function(): Void {
+                        this.get_fx().candleFire(x, y);
+                    });
                 case "cuveBubble":
-                    width1 = 65;
-                    height1 = 104;
-                    if (this.r.flags.value & 4 != 0) {
-                        offsetX = -cast(eInf.wid, Float) - width1;
-                    } else {
-                        offsetX = eInf.wid;
-                    }
-                    offsetY = eInf.hei;
-                    e.onUpdate = (function(): Void { __anon_32461(e, this, width1, height1, offsetX, offsetY); });
+                    var width1: Int = 65;
+                    var height1: Int = 104;
+                    var offsetX: Null<Float> = if (this.r.flags.value & 4 != 0) -cast(eInf.wid, Float) - width1 else eInf.wid;
+                    var offsetY: Null<Float> = eInf.hei;
+                    e.onUpdate = (function(): Void {
+                        var cd2: Cooldown = e.cd;
+                        var var32: Float = 0.03 * e.cd.baseFps;
+                        var var10: Bool;
+                        if (cd2.fastCheck.exists(239075328)) {
+                            var10 = true;
+                        } else {
+                            cd2._setCd(239075328, var32, false, null);
+                            var10 = false;
+                        }
+                        if (!var10) {
+                            this.get_fx().cliffCuveBubble(e.x + cast(offsetX, Float), e.y + cast(offsetY, Float), width1, height1, true, this.get_fx().bgAddSb, this.get_fx().bgDisplaceSb);
+                        }
+                    });
                 case "fire":
-                    e.onUpdate = (function(): Void { __anon_32462(x, y, this); });
+                    e.onUpdate = (function(): Void {
+                        this.get_fx().groundFire(x, y);
+                    });
                 case "flies":
                     e.onUpdate = () -> {
-        var var33: Float;
         var fx: Fx = this.get_fx();
         var var5: Float = (eInf.wid == null ? 20.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
         var var30: Float = e.x + Math.random() * var5 * (Std.random(2) * 2 - 1);
-        if (eInf.hei == null) {
-            var33 = 20.0;
-        } else {
-            var33 = cast(eInf.hei, Float) * 0.5 * 24.0;
-        }
-        fx.flies(var30, e.y + Math.random() * var33 * (Std.random(2) * 2 - 1), null, null);
+                    var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
+        fx.flies(var30, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), null, null);
         return;
     };
                 case "hollowKnightFireflies":
                     e.onUpdate = () -> {
-        var var33: Float;
         var fx: Fx = this.get_fx();
         var var5: Float = (eInf.wid == null ? 20.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
         var var30: Float = e.x + Math.random() * var5 * (Std.random(2) * 2 - 1);
-        if (eInf.hei == null) {
-            var33 = 20.0;
-        } else {
-            var33 = cast(eInf.hei, Float) * 0.5 * 24.0;
-        }
-        fx.hollowKnightFireflies(var30, e.y + Math.random() * var33 * (Std.random(2) * 2 - 1), null, null);
+                    var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
+        fx.hollowKnightFireflies(var30, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), null, null);
         return;
     };
                 case "hollowKnightSoulBubbles":
-                    width = eInf.wid;
-                    height = eInf.hei;
+                    var width: Null<Float> = eInf.wid;
+                    var height: Null<Float> = eInf.hei;
                     e.onUpdate = () -> {
         var emitters2: Bool;
         var cd2: Cooldown = e.cd;
@@ -246,25 +208,21 @@ class LoreManager implements hxbit.Serializable {
     };
                 case "riskOfRainTPDots":
                     e.tickS = 0.15;
-                    e.onUpdate = () -> this.get_fx().riskOfRainTPDots(e.x, e.y);
+                    e.onUpdate = function(): Void { this.get_fx().riskOfRainTPDots(e.x, e.y); };
                 case "smoke":
                     e.onUpdate = () -> {
-        var var34: Float;
         var fx: Fx = this.get_fx();
         var var5: Float = (eInf.wid == null ? 40.0 : cast(eInf.wid, Float) * 0.5 * 24.0);
         var var31: Float = e.x + Math.random() * var5 * (Std.random(2) * 2 - 1);
-        if (eInf.hei == null) {
-            var34 = 20.0;
-        } else {
-            var34 = cast(eInf.hei, Float) * 0.5 * 24.0;
-        }
-        fx.smellSmokeXY(var31, e.y + Math.random() * var34 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
+                    var rpHeight = eInf.hei == null ? 20.0 : cast(eInf.hei, Float) * 0.5 * 24.0;
+        fx.smellSmokeXY(var31, e.y + Math.random() * rpHeight * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 9874783, cast -1);
         return;
     };
             }
             this.emitters.push(e);
         }
-        for (sInf in this.get_data().sprites) {
+        var rpListsInf: Array<{ var blendMode: Int; var cx: Float; var cy: Float; var depth: Int; @:optional var flags: Null<Int>; @:optional var frame: Null<Int>; @:optional var layerConf: String; @:optional var light: String; var offsetX: Float; var offsetY: Float; @:optional var spriteId: String; }> = cast this.get_data().sprites;
+        for (sInf in rpListsInf) {
             this.attachSprite(sInf);
         }
     }
@@ -284,44 +242,16 @@ class LoreManager implements hxbit.Serializable {
     }
 
     public function attachSprite(sInf: { var blendMode: Int; var cx: Float; var cy: Float; var depth: Int; @:optional var flags: Null<Int>; @:optional var frame: Null<Int>; @:optional var layerConf: String; @:optional var light: String; var offsetX: Float; var offsetY: Float; @:optional var spriteId: String; }): Bool {
-        var var50: h2d.BlendMode = cast null;
-        var var211: String;
+        var var50: h2d.BlendMode;
         var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; };
-        var normalMapTexture: h3d.mat.Texture;
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
         var glow: GlowKey;
         var s: HSprite;
-        var spriteBatch: HSpriteBatch = cast null;
         var fx: HSpriteBE;
-        var var39: Float;
-        var frameData2: FrameData;
-        var var49: Float;
-        var realY2: Float;
-        var realWid2: Float;
-        var realHei2: Float;
-        var var90: h2d.col.IPoint;
-        var rawTileHeight: Float;
-        var frameData3: FrameData;
-        var realX2: Float;
-        var realY3: Float;
-        var realWid3: Float;
-        var realHei3: Float;
-        var var427: h2d.col.IPoint;
-        var rawTileWidth: Float;
-        var rawTileHeight2: Float;
         var glowShader: GlowKey;
-        var frameData4: FrameData;
-        var realWid4: Float;
-        var realHei4: Float;
-        var var581: h2d.col.IPoint;
         var var767: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
-        var frame: Null<Int>;
-        if (sInf.frame != null) {
-            frame = sInf.frame;
-        } else {
-            frame = 0;
-        }
-        if ((Main.ME == null || Main.ME.options.noBlood != false) && cast(sInf.flags, Int) & 1 << 0 != 0) {
+        var frame: Null<Int> = sInf.frame != null ? sInf.frame : 0;
+        if ((Main.ME == null || Main.ME.options.noBlood != false) && cast(sInf.flags, Int) & 1 << (0 : Int) != 0) {
             return false;
         }
         var spriteIdElements: Array<String> = sInf.spriteId.split("/");
@@ -340,19 +270,11 @@ class LoreManager implements hxbit.Serializable {
         } else {
             atlas = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
         }
-        var var3: Int;
         var var13: Dynamic;
         var var126: Bool;
         if (atlas != null) {
-            var3 = cast(frame, Int);
-            var var125: Bool;
-            if (spriteName != null && var3 >= 0 && atlas.groups.exists(spriteName)) {
-                var13 = atlas.groups.get(spriteName);
-                var125 = var3 < (var13 : LibGroup).frames.length;
-            } else {
-                var125 = false;
-            }
-            var126 = !var125;
+            var var3 = cast(frame, Int);
+            var126 = !(spriteName != null && var3 >= 0 && atlas.groups.exists(spriteName) && (atlas.groups.get(spriteName) : LibGroup).frames.length > var3);
         } else {
             var126 = true;
         }
@@ -361,112 +283,107 @@ class LoreManager implements hxbit.Serializable {
         }
         var e: HSprite = null;
         var var140: Bool;
-        if (Main.ME != null && Main.ME.options.noBlood == false) {
-            var140 = false;
-        } else {
+        var140 = (Main.ME == null || Main.ME.options.noBlood != false) && {
             var var137: String = "" + spriteName + "_noblood";
-            var3 = cast(frame, Int);
-            if (var137 != null && var3 >= 0 && atlas.groups.exists(var137)) {
-                var13 = atlas.groups.get(var137);
-                var var142: LibGroup;
-                var142 = var13;
-                var140 = var3 < var142.frames.length && var142.frames[var3] != null;
+            var var3 = cast(frame, Int);
+            if (!(var137 != null && var3 >= 0 && atlas.groups.exists(var137))) {
+                false;
             } else {
-                var140 = false;
+                var var142: LibGroup = atlas.groups.get(var137);
+                var142.frames.length > var3 && var142.frames[var3] != null;
             }
-        }
+        };
         var var34: HSprite;
         if (var140) {
             var var146: Null<Int> = frame;
+            var rpSmooth: Null<Bool> = null;
+            var rpParent: h2d.Object<Dynamic> = null;
             if (frame == null) {
                 var146 = 0;
             }
             var34 = new HSprite(atlas, "" + spriteName + "_noblood", var146);
-            if (null != null) {
-                null.addChild(var34);
+            if (rpParent != null) {
+                rpParent.addChild(var34);
             }
             var pivot2: SpritePivot = var34.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            if (null != null) {
-                var34.smooth = null;
+            if (rpSmooth != null) {
+                var34.smooth = rpSmooth;
             }
             e = var34;
         } else {
             var var153: Null<Int> = frame;
+            var rpSmooth: Null<Bool> = null;
+            var rpParent: h2d.Object<Dynamic> = null;
             if (frame == null) {
                 var153 = 0;
             }
             var34 = new HSprite(atlas, spriteName, var153);
-            if (null != null) {
-                null.addChild(var34);
+            if (rpParent != null) {
+                rpParent.addChild(var34);
             }
             var pivot3: SpritePivot = var34.pivot;
             pivot3.centerFactorX = 0.0;
             pivot3.centerFactorY = 0.0;
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            if (null != null) {
-                var34.smooth = null;
+            if (rpSmooth != null) {
+                var34.smooth = rpSmooth;
             }
             e = var34;
         }
         this.sprites.push(e);
-        var var12: Int = sInf.depth;
-        switch (var12) {
+        switch (sInf.depth) {
             case 0:
                 if (sInf.layerConf == null) {
                     this.level.scroller.addChildAt(var34, Const.DP_ROOM_MAIN_BACK);
                 } else {
-                    var levelScroller: LightedLayers;
-                    levelScroller = this.level.scroller;
-                    var sInfLayerConf: String;
-                    sInfLayerConf = sInf.layerConf;
-                    switch (sInfLayerConf) {
+                    var levelScroller: h2d.Layers = this.level.scroller;
+                    var sInfLayerConf: String = sInf.layerConf;
+                    var layer:Int = switch ((sInfLayerConf : RecoveryCases.LoreLayer)) {
                         case "BackgroundFar":
-                            var12 = Const.DP_BACKGROUND;
+                            Const.DP_BACKGROUND;
                         case "BackgroundNear":
-                            var12 = Const.DP_BACKGROUND;
+                            Const.DP_BACKGROUND;
                         case "MainAction":
-                            var12 = Const.DP_ROOM_MAIN_BACK;
+                            Const.DP_ROOM_MAIN_BACK;
                         case "MainBack":
-                            var12 = Const.DP_ROOM_BACK;
+                            Const.DP_ROOM_BACK;
                         case "MainBackProps":
-                            var12 = Const.DP_ROOM_BACK_DECO;
+                            Const.DP_ROOM_BACK_DECO;
                         case "MainBackWalls":
-                            var12 = Const.DP_ROOM_WALLS;
+                            Const.DP_ROOM_WALLS;
                         case "MainFrontWalls":
-                            var12 = Const.DP_FOREGROUND;
+                            Const.DP_FOREGROUND;
                         case "MainFrontWallsFX":
-                            var12 = Const.DP_FOREGROUND_FX;
+                            Const.DP_FOREGROUND_FX;
                         case "MainProps":
-                            var12 = Const.DP_ROOM_MAIN_BACK;
-                    }
-                    levelScroller.addChildAt(var34, var12);
+                            Const.DP_ROOM_MAIN_BACK;
+                    };
+                    levelScroller.addChildAt(var34, layer);
                 }
             case 1:
                 this.level.scroller.addChildAt(var34, Const.DP_ROOM_BACK_DECO);
             case 2:
                 this.level.scroller.addChildAt(var34, Const.DP_ROOM_MAIN_FX);
         }
-        var12 = this.r.flags.value & 4;
-        if (var12 != 0) {
+        if ((this.r.flags.value & 4) != 0) {
             var34.posChanged = true;
-            var12 = this.r.x + this.r.wid;
+            var var12 = this.r.x + this.r.wid;
             var34.x = (var12 - sInf.cx) * 24.0;
             var34.posChanged = true;
             var34.scaleX = -1.0;
         } else {
             var34.posChanged = true;
-            var12 = this.r.x;
+            var var12 = this.r.x;
             var34.x = (var12 + sInf.cx) * 24.0;
         }
         e.posChanged = true;
         e.y = (this.r.y + sInf.cy) * 24.0;
-        var12 = sInf.blendMode;
-        switch (var12) {
+        switch ((sInf.blendMode : SwitchCases.PartCase)) {
             case 0:
                 var50 = h2d.BlendMode.None;
             case 1:
@@ -477,16 +394,11 @@ class LoreManager implements hxbit.Serializable {
         e.blendMode = var50;
         if (e.blendMode == h2d.BlendMode.None) {
             var levelLDisp: LevelDisp = this.level.lDisp;
-            if (sInf.layerConf == null) {
-                var211 = "MainAction";
-            } else {
-                var211 = sInf.layerConf;
-            }
-            levelLDisp.applyLayerConf(var34, var211);
+            levelLDisp.applyLayerConf(var34, sInf.layerConf == null ? "MainAction" : sInf.layerConf);
             if (sInf.layerConf != null) {
                 cfg = this.level.lDisp.getLayerConf(sInf.layerConf);
                 if (cfg != null && cfg.lightType != 0 && atlas != null) {
-                    normalMapTexture = atlas.getNormalMapFromSprite(var34);
+                    var normalMapTexture: h3d.mat.Texture = atlas.getNormalMapFromSprite(var34);
                     if (normalMapTexture != null) {
                         var34.addOrUpdateNormalMapTexture(normalMapTexture);
                     }
@@ -507,28 +419,28 @@ class LoreManager implements hxbit.Serializable {
             case "archAdd":
                 this.pulsing.push(var34);
             case "bodyStackBig", "bodyStackBig_noblood", "corpses":
-                var var275: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                var275[0] = cast { inner: 16744576, outer: 16711680, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
-                colorsData = cast hl.types.ArrayObj.alloc(var275);
+                colorsData = [{ inner: 16744576, outer: 16711680, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture() }];
                 glow = new GlowKey(colorsData);
                 (cast var34.addShader(glow) : GlowKey);
             case "candleLoreA":
                 this.blinkers.push(new tool.FPoint(var34.x + 12.0 * var34.scaleX, var34.y + 12.0));
                 var var281: Null<Int> = 999999;
+                var rpParent: h2d.Object<Dynamic> = null;
                 if (var281 == null) {
                     var281 = 99999;
                 }
-                s = new HSprite(atlas, "fxCandleLoreA");
-                if (null != null) {
-                    null.addChild(s);
+                var rpSmooth:Null<Bool> = null;
+                s = new HSprite(atlas, "fxCandleLoreA", 0);
+                if (rpParent != null) {
+                    rpParent.addChild(s);
                 }
                 var sPivot: SpritePivot = s.pivot;
                 sPivot.centerFactorX = 0.0;
                 sPivot.centerFactorY = 0.0;
                 sPivot.usingFactor = true;
                 sPivot.isUndefined = false;
-                if (null != null) {
-                    s.smooth = null;
+                if (rpSmooth != null) {
+                    s.smooth = rpSmooth;
                 }
                 s.get_anim().play("fxCandleLoreA", var281, null);
                 s.get_anim().genSpeed = 0.25;
@@ -544,20 +456,22 @@ class LoreManager implements hxbit.Serializable {
             case "candleLoreB":
                 this.blinkers.push(new tool.FPoint(var34.x + 12.0 * var34.scaleX, var34.y + 12.0));
                 var var306: Null<Int> = 999999;
+                var rpParent: h2d.Object<Dynamic> = null;
                 if (var306 == null) {
                     var306 = 99999;
                 }
-                s = new HSprite(atlas, "fxCandleLoreB");
-                if (null != null) {
-                    null.addChild(s);
+                var rpSmooth:Null<Bool> = null;
+                s = new HSprite(atlas, "fxCandleLoreB", 0);
+                if (rpParent != null) {
+                    rpParent.addChild(s);
                 }
                 var sPivot2: SpritePivot = s.pivot;
                 sPivot2.centerFactorX = 0.0;
                 sPivot2.centerFactorY = 0.0;
                 sPivot2.usingFactor = true;
                 sPivot2.isUndefined = false;
-                if (null != null) {
-                    s.smooth = null;
+                if (rpSmooth != null) {
+                    s.smooth = rpSmooth;
                 }
                 s.get_anim().play("fxCandleLoreB", var306, null);
                 s.get_anim().genSpeed = 0.25;
@@ -571,9 +485,9 @@ class LoreManager implements hxbit.Serializable {
                 s.y = e.y;
                 this.sprites.push(s);
             case "cliffLR5Alcove":
-                spriteBatch = this.get_fx().bgAddSb;
+                var spriteBatch = this.get_fx().bgAddSb;
                 try {
-                    spriteBatch = (cast this.level.lDisp : Cliff).sbAddWalls;
+                    spriteBatch = cast(this.level.lDisp, Cliff).sbAddWalls;
                 } catch (var13:Dynamic) {
                 }
                 var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
@@ -603,79 +517,91 @@ class LoreManager implements hxbit.Serializable {
                 fxPivot2.usingFactor = true;
                 fxPivot2.isUndefined = false;
                 fx.updateTile();
-                var39 = var34.x;
-                if (!var34.destroyed && var34.lib != null && var34.groupName != null && var34.frameData != null) {
-                    frameData2 = var34.frameData;
-                    var34.rawTile.setPosition(frameData2.x, frameData2.y);
-                    var34.rawTile.setSize(frameData2.wid, frameData2.hei);
-                    var49 = frameData2.realX;
-                    realY2 = frameData2.realY;
-                    realWid2 = frameData2.realWid;
-                    realHei2 = frameData2.realHei;
-                    var90 = new h2d.col.IPoint();
-                    if (!var34.pivot.isUndefined && !var34.pivot.usingFactor) {
-                        var90.x = -Std.int(var34.pivot.coordX + var49);
-                        var90.y = -Std.int(var34.pivot.coordY + realY2);
+                {
+                    var var39 = var34.x;
+                    var var90: h2d.col.IPoint;
+                    if (!var34.destroyed && var34.lib != null && var34.groupName != null && var34.frameData != null) {
+                        var frameData2: FrameData = var34.frameData;
+                        var34.rawTile.setPosition(frameData2.x, frameData2.y);
+                        var34.rawTile.setSize(frameData2.wid, frameData2.hei);
+                        var var49:Float = frameData2.realX;
+                        var realY2: Float = frameData2.realY;
+                        var realWid2: Float = frameData2.realWid;
+                        var realHei2: Float = frameData2.realHei;
+                        var90 = new h2d.col.IPoint();
+                        var rpPivot = var34.pivot;
+                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                            var90.x = -Std.int(var34.pivot.coordX + var49);
+                            var90.y = -Std.int(var34.pivot.coordY + realY2);
+                        } else {
+                            var rpPivot = var34.pivot;
+                            if (!rpPivot.isUndefined && rpPivot.usingFactor) {
+                                var90.x = -Std.int(realWid2 * var34.pivot.centerFactorX + var49);
+                                var90.y = -Std.int(realHei2 * var34.pivot.centerFactorY + realY2);
+                            }
+                        }
                     } else {
-                        if (!var34.pivot.isUndefined && var34.pivot.usingFactor) {
-                            var90.x = -Std.int(realWid2 * var34.pivot.centerFactorX + var49);
-                            var90.y = -Std.int(realHei2 * var34.pivot.centerFactorY + realY2);
+                        var var49:Float = var34.rawTile.width;
+                        var rawTileHeight: Float = var34.rawTile.height;
+                        var90 = new h2d.col.IPoint();
+                        var rpPivot = var34.pivot;
+                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                            var90.x = -Std.int(var34.pivot.coordX);
+                            var90.y = -Std.int(var34.pivot.coordY);
+                        } else {
+                            var rpPivot = var34.pivot;
+                            if (!rpPivot.isUndefined && rpPivot.usingFactor) {
+                                var90.x = -Std.int(var49 * var34.pivot.centerFactorX);
+                                var90.y = -Std.int(rawTileHeight * var34.pivot.centerFactorY);
+                            }
                         }
                     }
-                } else {
-                    var49 = var34.rawTile.width;
-                    rawTileHeight = var34.rawTile.height;
-                    var90 = new h2d.col.IPoint();
-                    if (!var34.pivot.isUndefined && !var34.pivot.usingFactor) {
-                        var90.x = -Std.int(var34.pivot.coordX);
-                        var90.y = -Std.int(var34.pivot.coordY);
+                    var34.rawTile.dx = var90.x;
+                    var34.rawTile.dy = var90.y;
+                    var var49 = var39 + var34.rawTile.width * (this.r.flags.value & 4 != 0 ? -0.5 : 0.5);
+                    var y2: Float = var34.y;
+                    var var427: h2d.col.IPoint;
+                    if (!var34.destroyed && var34.lib != null && var34.groupName != null && var34.frameData != null) {
+                        var frameData3: FrameData = var34.frameData;
+                        var34.rawTile.setPosition(frameData3.x, frameData3.y);
+                        var34.rawTile.setSize(frameData3.wid, frameData3.hei);
+                        var realX2: Float = frameData3.realX;
+                        var realY3: Float = frameData3.realY;
+                        var realWid3: Float = frameData3.realWid;
+                        var realHei3: Float = frameData3.realHei;
+                        var427 = new h2d.col.IPoint();
+                        var rpPivot = var34.pivot;
+                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                            var427.x = -Std.int(var34.pivot.coordX + realX2);
+                            var427.y = -Std.int(var34.pivot.coordY + realY3);
+                        } else {
+                            var rpPivot = var34.pivot;
+                            if (!rpPivot.isUndefined && rpPivot.usingFactor) {
+                                var427.x = -Std.int(realWid3 * var34.pivot.centerFactorX + realX2);
+                                var427.y = -Std.int(realHei3 * var34.pivot.centerFactorY + realY3);
+                            }
+                        }
                     } else {
-                        if (!var34.pivot.isUndefined && var34.pivot.usingFactor) {
-                            var90.x = -Std.int(var49 * var34.pivot.centerFactorX);
-                            var90.y = -Std.int(rawTileHeight * var34.pivot.centerFactorY);
+                        var rawTileWidth: Float = var34.rawTile.width;
+                        var rawTileHeight2: Float = var34.rawTile.height;
+                        var427 = new h2d.col.IPoint();
+                        var rpPivot = var34.pivot;
+                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
+                            var427.x = -Std.int(var34.pivot.coordX);
+                            var427.y = -Std.int(var34.pivot.coordY);
+                        } else {
+                            var rpPivot = var34.pivot;
+                            if (!rpPivot.isUndefined && rpPivot.usingFactor) {
+                                var427.x = -Std.int(rawTileWidth * var34.pivot.centerFactorX);
+                                var427.y = -Std.int(rawTileHeight2 * var34.pivot.centerFactorY);
+                            }
                         }
                     }
+                    var34.rawTile.dx = var427.x;
+                    var34.rawTile.dy = var427.y;
+                    fx.x = var49;
+                    fx.y = y2 + var34.rawTile.height;
                 }
-                var34.rawTile.dx = var90.x;
-                var34.rawTile.dy = var90.y;
-                var49 = var39 + var34.rawTile.width * (this.r.flags.value & 4 != 0 ? -0.5 : 0.5);
-                var y2: Float = var34.y;
-                if (!var34.destroyed && var34.lib != null && var34.groupName != null && var34.frameData != null) {
-                    frameData3 = var34.frameData;
-                    var34.rawTile.setPosition(frameData3.x, frameData3.y);
-                    var34.rawTile.setSize(frameData3.wid, frameData3.hei);
-                    realX2 = frameData3.realX;
-                    realY3 = frameData3.realY;
-                    realWid3 = frameData3.realWid;
-                    realHei3 = frameData3.realHei;
-                    var427 = new h2d.col.IPoint();
-                    if (!var34.pivot.isUndefined && !var34.pivot.usingFactor) {
-                        var427.x = -Std.int(var34.pivot.coordX + realX2);
-                        var427.y = -Std.int(var34.pivot.coordY + realY3);
-                    } else {
-                        if (!var34.pivot.isUndefined && var34.pivot.usingFactor) {
-                            var427.x = -Std.int(realWid3 * var34.pivot.centerFactorX + realX2);
-                            var427.y = -Std.int(realHei3 * var34.pivot.centerFactorY + realY3);
-                        }
-                    }
-                } else {
-                    rawTileWidth = var34.rawTile.width;
-                    rawTileHeight2 = var34.rawTile.height;
-                    var427 = new h2d.col.IPoint();
-                    if (!var34.pivot.isUndefined && !var34.pivot.usingFactor) {
-                        var427.x = -Std.int(var34.pivot.coordX);
-                        var427.y = -Std.int(var34.pivot.coordY);
-                    } else {
-                        if (!var34.pivot.isUndefined && var34.pivot.usingFactor) {
-                            var427.x = -Std.int(rawTileWidth * var34.pivot.centerFactorX);
-                            var427.y = -Std.int(rawTileHeight2 * var34.pivot.centerFactorY);
-                        }
-                    }
-                }
-                var34.rawTile.dx = var427.x;
-                var34.rawTile.dy = var427.y;
-                fx.x = var49;
-                fx.y = y2 + var34.rawTile.height;
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
                     if (fx.batch != null) {
@@ -690,13 +616,11 @@ class LoreManager implements hxbit.Serializable {
                     var484.stack[var484.stack.length - 1].speed = 0.5;
                 }
             case "drunkHurler":
-                var var494: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                var494[0] = cast { inner: 16711849, outer: 16737536 };
-                colorsData = cast hl.types.ArrayObj.alloc(var494);
+                colorsData = [{ inner: 16711849, outer: 16737536 }];
                 glowShader = new GlowKey(colorsData);
                 (cast var34.addShader(glowShader) : GlowKey);
             case "flyingSwordCandles":
-                spriteBatch = this.get_fx().bgAddSb;
+                var spriteBatch = this.get_fx().bgAddSb;
                 var assetsFx: SpriteLib = Assets.fx;
                 if (spriteBatch.tile.isDisposed() && assetsFx.pages.length == 1) {
                     spriteBatch.tile.setTexture(assetsFx.pages[0].innerTex);
@@ -738,33 +662,38 @@ class LoreManager implements hxbit.Serializable {
                 }
                 var offset: Int = 0;
                 if (this.r.flags.value & 4 != 0) {
+                    var var581: h2d.col.IPoint;
                     if (!var34.destroyed && var34.lib != null && var34.groupName != null && var34.frameData != null) {
-                        frameData4 = var34.frameData;
+                        var frameData4: FrameData = var34.frameData;
                         var34.rawTile.setPosition(frameData4.x, frameData4.y);
                         var34.rawTile.setSize(frameData4.wid, frameData4.hei);
-                        var39 = frameData4.realX;
-                        var49 = frameData4.realY;
-                        realWid4 = frameData4.realWid;
-                        realHei4 = frameData4.realHei;
+                        var var39:Float = frameData4.realX;
+                        var var49:Float = frameData4.realY;
+                        var realWid4: Float = frameData4.realWid;
+                        var realHei4: Float = frameData4.realHei;
                         var581 = new h2d.col.IPoint();
-                        if (!var34.pivot.isUndefined && !var34.pivot.usingFactor) {
+                        var rpPivot = var34.pivot;
+                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
                             var581.x = -Std.int(var34.pivot.coordX + var39);
                             var581.y = -Std.int(var34.pivot.coordY + var49);
                         } else {
-                            if (!var34.pivot.isUndefined && var34.pivot.usingFactor) {
+                            var rpPivot = var34.pivot;
+                            if (!rpPivot.isUndefined && rpPivot.usingFactor) {
                                 var581.x = -Std.int(realWid4 * var34.pivot.centerFactorX + var39);
                                 var581.y = -Std.int(realHei4 * var34.pivot.centerFactorY + var49);
                             }
                         }
                     } else {
-                        var39 = var34.rawTile.width;
-                        var49 = var34.rawTile.height;
+                        var var39:Float = var34.rawTile.width;
+                        var var49:Float = var34.rawTile.height;
                         var581 = new h2d.col.IPoint();
-                        if (!var34.pivot.isUndefined && !var34.pivot.usingFactor) {
+                        var rpPivot = var34.pivot;
+                        if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
                             var581.x = -Std.int(var34.pivot.coordX);
                             var581.y = -Std.int(var34.pivot.coordY);
                         } else {
-                            if (!var34.pivot.isUndefined && var34.pivot.usingFactor) {
+                            var rpPivot = var34.pivot;
+                            if (!rpPivot.isUndefined && rpPivot.usingFactor) {
                                 var581.x = -Std.int(var39 * var34.pivot.centerFactorX);
                                 var581.y = -Std.int(var49 * var34.pivot.centerFactorY);
                             }
@@ -786,30 +715,22 @@ class LoreManager implements hxbit.Serializable {
                 this.level.lDisp.addDecoLight(var34.x + 24.0 + offset, var34.y + 192.0, "TumulusCandle");
                 this.level.lDisp.addDecoLight(var34.x + 288.0 + offset, var34.y + 192.0, "TumulusCandle");
             case "flyingSwordColoneD", "flyingSwordColoneG":
-                var var716: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                var716[0] = cast { inner: cast(this.level.map.infos.props.propsInnerGlow, Int), outer: this.level.map.infos.props.propsOuterGlow };
-                colorsData = cast hl.types.ArrayObj.alloc(var716);
+                colorsData = [{ inner: cast(this.level.map.infos.props.propsInnerGlow, Int), outer: this.level.map.infos.props.propsOuterGlow }];
                 glowShader = new GlowKey(colorsData);
                 (cast var34.addShader(glowShader) : GlowKey);
             case "loreBrewer_machine":
                 var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-                var var737: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                var737[0] = cast { inner: 1954782, animationTextureMask: glowAnimationMask, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
-                colorsData = cast hl.types.ArrayObj.alloc(var737);
+                colorsData = [{ inner: 1954782, animationTextureMask: glowAnimationMask, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];
                 glowShader = new GlowKey(colorsData);
                 (cast var34.addShader(glowShader) : GlowKey);
             case "loreDispenser":
                 var info: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get("Hurler");
-                var var751: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                var751[0] = cast { inner: cast(info.glowInnerColor, Int), outer: info.glowOuterColor };
-                colorsData = cast hl.types.ArrayObj.alloc(var751);
+                colorsData = [{ inner: cast(info.glowInnerColor, Int), outer: info.glowOuterColor }];
                 glowShader = new GlowKey(colorsData);
                 (cast var34.addShader(glowShader) : GlowKey);
             case "swLoreRoomAltar", "swLoreRoomCandles", "swLoreRoomChalice", "swLoreRoomMural", "swLoreRoomMural_noblood":
                 if (frame == 1 || spriteName == "swLoreRoomCandles" && frame == 2) {
-                    var767 = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
-                    var767[0] = cast { inner: 7667712, outer: 13828131, animationTextureMask: (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture() };
-                    colorsData = cast hl.types.ArrayObj.alloc(var767);
+                    colorsData = [{ inner: 7667712, outer: 13828131, animationTextureMask: (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture() }];
                     glow = new GlowKey(colorsData);
                     (cast var34.addShader(glow) : GlowKey);
                 }
@@ -1046,14 +967,7 @@ class LoreManager implements hxbit.Serializable {
 
     public function onExaminableActivation(eid: String, e: en.inter.Examinable, by: en.Hero): Void {
         var userStory: tool.StoryManager = pr.Game.ME.user.story;
-        var var11: Room;
-        if (e._level == null) {
-            var11 = null;
-        } else {
-            var var13: LevelMap = (e._level == null ? null : e._level.map);
-            var11 = var13.getRoomAt(e.cx, e.cy);
-        }
-        userStory.markLoreRoomAsVisited(var11.rTemplate);
+        userStory.markLoreRoomAsVisited((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)).rTemplate);
         this.hero = by;
         var xs: Array<Int> = [e.cx];
         var gy: Int = this.get_lMap().getGroundY(e.cx, e.cy);
@@ -1086,8 +1000,7 @@ class LoreManager implements hxbit.Serializable {
         }
         var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast xs : Array<Dynamic>));
         if (e.examineFrom == 2) {
-            var dhElementsCount: Int = dh.elementsCount;
-            for (var175 in 0...dhElementsCount) {
+            for (var175 in 0...dh.elementsCount) {
                 if (!dh.all[var175].out) {
                     if (cast(dh.all[var175].item, Int) < e.cx) {
                         dh.all[var175].out = true;
@@ -1096,94 +1009,84 @@ class LoreManager implements hxbit.Serializable {
             }
         } else {
             if (e.examineFrom == 1) {
-                var dhElementsCount2: Int;
-                dhElementsCount2 = dh.elementsCount;
-                for (var196 in 0...dhElementsCount2) {
+                for (var196 in 0...dh.elementsCount) {
                     if (!dh.all[var196].out) {
-                        if (e.cx < cast(dh.all[var196].item, Int)) {
+                        var rpDecision = cast(dh.all[var196].item, Int);
+                        if (e.cx < rpDecision) {
                             dh.all[var196].out = true;
                         }
                     }
                 }
             }
         }
-        var dhElementsCount3: Int = dh.elementsCount;
-        for (var219 in 0...dhElementsCount3) {
+        for (var219 in 0...dh.elementsCount) {
             if (!dh.all[var219].out) {
-                var var36: Float;
-                var36 = (cast(dh.all[var219].item, Int) : Int) - by.cx;
-                var var237: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var237 = dh.all[var219];
+                var var36: Float = (cast(dh.all[var219].item, Int) : Int) - by.cx;
+                var var237: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var219];
                 var237.score += -(var36 < 0.0 ? -var36 : var36);
             }
         }
-        var dhElementsCount4: Int = dh.elementsCount;
-        for (var244 in 0...dhElementsCount4) {
+        for (var244 in 0...dh.elementsCount) {
             if (!dh.all[var244].out) {
-                var var253: tool.DecisionHelper.DecisionElement<Dynamic>;
-                var253 = dh.all[var244];
+                var var253: tool.DecisionHelper.DecisionElement<Dynamic> = dh.all[var244];
                 var253.score += (cast(dh.all[var244].item, Int) != e.cx ? 2.0 : 0.0);
             }
         }
-        var standX: Null<Int> = dh.getBest();
+        var standX: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
         var groundY: Int = this.get_lMap().getGroundY(cast(standX, Int), e.cy);
         if (groundY != by.cy) {
             standX = by.cx;
         }
-        var events: Array<LoreEvent> = cast this.allEvents.get(eid);
+        var events:Array<LoreEvent> = (cast this.allEvents : haxe.ds.StringMap<Array<LoreEvent>>).get(eid);
         by.cancelMainSkills(null);
         by.cancelVelocities();
         by.interruptHeroSkills();
         this.gc = new GameCinematic();
         this.gc.cm.__beginNewQueue();
-        this.gc.cm.__add(() -> this.get_viewport().track(e, null), 0, null);
+        this.gc.cm.__add(function(): Void { this.get_viewport().track(e, null); }, 0, null);
         if (by.cx != standX) {
-            this.gc.cm.__add((function(): Void { __anon_32501(by, standX, this); }), 0, null);
+            this.gc.cm.__add((function(): Void { this.gc.heroWalkUntil(by, (cast(standX, Int) + 0.5) * 24.0, null, (null : (Void -> Void))); }), 0, null);
             this.gc.cm.__add(__anon_32502, 0, "");
         } else {
-            this.gc.cm.__add(() -> by.xr = 0.5, 0, null);
+            this.gc.cm.__add(function(): Void { by.xr = 0.5; }, 0, null);
         }
-        this.gc.cm.__add(() -> by.lookAt(e), 0, null);
+        this.gc.cm.__add(function(): Void { by.lookAt(e); }, 0, null);
         this.gc.cm.__add(__anon_32505, 100, null);
         if (e.cy == gy) {
-            this.gc.cm.__add(() -> by.spr.get_anim().play("crouchInteract", null, null).stopOnLastFrame(), 0, null);
+            this.gc.cm.__add(function(): Void { by.spr.get_anim().play("crouchInteract", null, null).stopOnLastFrame(); }, 0, null);
         } else {
-            this.gc.cm.__add(() -> by.spr.get_anim().play("remain", null, null).loop(null), 0, null);
+            this.gc.cm.__add(function(): Void { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
         }
         for (event in events) {
-            this.gc.cm.__add(() -> e.closeAllTexts(), 0, null);
+            this.gc.cm.__add(function(): Void { e.closeAllTexts(); }, 0, null);
             switch (event) {
                 case LE_CdbLineStart:
                 case LE_ChangeLabel(l):
-                    this.gc.cm.__add(() -> e.setTip(l), 0, null);
+                    this.gc.cm.__add(function(): Void { e.setTip(l); }, 0, null);
                 case LE_Look(at, opp):
                     if (at != null) {
                         if (at == "right") {
                             this.gc.cm.__add(function() {
-        if (by.onDirChange != null && by.dir != 1) {
-            by.onDirChange(1);
+                        var rpDir = 1;
+        if (by.onDirChange != null && by.dir != rpDir) {
+            by.onDirChange(rpDir);
         }
-        by.dir = 1;
+        by.dir = rpDir;
     }, 0, null);
                         } else {
                             if (at == "left") {
                                 this.gc.cm.__add(function() {
-        if (by.onDirChange != null && by.dir != -1) {
-            by.onDirChange(-1);
+                        var rpDir = -1;
+        if (by.onDirChange != null && by.dir != rpDir) {
+            by.onDirChange(rpDir);
         }
-        by.dir = -1;
+        by.dir = rpDir;
     }, 0, null);
                             } else {
                                 this.gc.cm.__add(() -> {
-        var var8: Int;
         var var1: Int = (opp ? -1 : 1);
         var examinable: en.inter.Examinable = this.getExaminable(at);
-        if (examinable == null) {
-            var8 = by.dir;
-        } else {
-            var var17: Float = by.cx + by.xr;
-            var8 = ((examinable.cx + examinable.xr) * 24.0 < var17 * 24.0 ? -1 : 1);
-        }
+        var var8 = examinable == null ? by.dir : ((by.cx + by.xr) * 24.0 > (examinable.cx + examinable.xr) * 24.0 ? -1 : 1);
         var lMap2: Int = (var1 * var8 >= 0 ? 1 : -1);
         if (by.onDirChange != null && by.dir != lMap2) {
             by.onDirChange(lMap2);
@@ -1195,14 +1098,8 @@ class LoreManager implements hxbit.Serializable {
                         }
                     } else {
                         this.gc.cm.__add(() -> {
-        var var3: Int;
         var var1: Int = (opp ? -1 : 1);
-        if (e == null) {
-            var3 = by.dir;
-        } else {
-            var var14: Float = by.cx + by.xr;
-            var3 = ((e.cx + e.xr) * 24.0 < var14 * 24.0 ? -1 : 1);
-        }
+        var var3 = e == null ? by.dir : ((by.cx + by.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
         var lMap2: Int = (var1 * var3 >= 0 ? 1 : -1);
         if (by.onDirChange != null && by.dir != lMap2) {
             by.onDirChange(lMap2);
@@ -1213,21 +1110,19 @@ class LoreManager implements hxbit.Serializable {
                     }
                 case LE_Text(s, c, speech):
                     if (speech) {
-                        this.gc.cm.__add(() -> this.get_fx().speech(e), 0, null);
+                        this.gc.cm.__add(function(): Void { this.get_fx().speech(e); }, 0, null);
                         this.gc.cm.__add(() -> {
-        var cd2: tool.Cooldown;
-        var cd3: tool.Cooldown;
         var get2: tool.Cooldown.CdInst;
-        var var19: Float;
         var cdInst: tool.Cooldown.CdInst;
         var get4: String = Lang.t.get(s, null);
         var life2: Int = e.life;
         if (life2 > 0 && !e.destroyed) {
             e.say(get4, null, null, null);
             if (e.lastSay != null) {
-                cd2 = e.cd;
-                cd3 = e.cd;
+                var cd2: tool.Cooldown = e.cd;
+                var cd3: tool.Cooldown = e.cd;
                 get2 = e.cd.fastCheck.get(226492416);
+                var var19: Float;
                 if (get2 == null) {
                     var19 = 0.0;
                 } else {
@@ -1255,16 +1150,16 @@ class LoreManager implements hxbit.Serializable {
         itemDrop.dx = 0.0;
         return;
     }, 0, null);
-                    this.gc.cm.__add(() -> events.remove(event), 0, null);
+                    this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
                 case LE_Gold(v):
-                    this.gc.cm.__add(() -> this.onDropGold(e, v), 0, null);
-                    this.gc.cm.__add(() -> events.remove(event), 0, null);
+                    this.gc.cm.__add(function(): Void { this.onDropGold(e, v); }, 0, null);
+                    this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
                 case LE_GlobalRoomLoot:
-                    this.gc.cm.__add(() -> this.onDropLoot(e, by, null), 0, null);
-                    this.gc.cm.__add(() -> events.remove(event), 0, null);
+                    this.gc.cm.__add(function(): Void { this.onDropLoot(e, by, null); }, 0, null);
+                    this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
                 case LE_ExaminableLoot(eid1):
-                    this.gc.cm.__add(() -> this.onDropLoot(e, by, eid1), 0, null);
-                    this.gc.cm.__add(() -> events.remove(event), 0, null);
+                    this.gc.cm.__add(function(): Void { this.onDropLoot(e, by, eid1); }, 0, null);
+                    this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
                 case LE_Anim(id, spd, loop, stop):
                     if (loop) {
                         this.gc.cm.__add(() -> {
@@ -1294,41 +1189,41 @@ class LoreManager implements hxbit.Serializable {
     }, 0, null);
                         }
                     }
-                    if (id != "knocking") {
-                        continue;
+                    if (id == "knocking") {
+                    this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(function(): Void { this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null); }, 600, null); }, 0, null);
+                    this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(() -> this.get_viewport().shakeS(0.0, 0.5, 0.25), 600, null); }, 0, null);
+                    this.gc.cm.__add((function(): Void { this.gc.cm.__addParallel(() -> this.get_fx().knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 600, null); }), 0, null);
+                    this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(function(): Void { this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null); }, 850, null); }, 0, null);
+                    this.gc.cm.__add(function(): Void { this.gc.cm.__addParallel(() -> this.get_viewport().shakeS(0.0, 0.5, 0.25), 850, null); }, 0, null);
+                    this.gc.cm.__add((function(): Void { this.gc.cm.__addParallel(() -> this.get_fx().knockDoor((by.cx + by.xr) * 24.0 + by.dir * 20, (by.cy + by.yr) * 24.0 - 60.0, -by.dir), 850, null); }), 0, null);
                     }
-                    this.gc.cm.__add(() -> this.gc.cm.__addParallel(() -> this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null), 600, null), 0, null);
-                    this.gc.cm.__add(() -> this.gc.cm.__addParallel(() -> this.get_viewport().shakeS(0.0, 0.5, 0.25), 600, null), 0, null);
-                    this.gc.cm.__add((function(): Void { __anon_32533(by, this); }), 0, null);
-                    this.gc.cm.__add(() -> this.gc.cm.__addParallel(() -> this.level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null), 850, null), 0, null);
-                    this.gc.cm.__add(() -> this.gc.cm.__addParallel(() -> this.get_viewport().shakeS(0.0, 0.5, 0.25), 850, null), 0, null);
-                    this.gc.cm.__add((function(): Void { __anon_32539(by, this); }), 0, null);
                 case LE_DisableCdbLine:
-                    this.gc.cm.__add(() -> this.removeEventLine(eid, event), 0, null);
+                    this.gc.cm.__add(function(): Void { this.removeEventLine(eid, event); }, 0, null);
                 case LE_DestroyExaminable:
-                    this.gc.cm.__add(() -> e.destroy(), 0, null);
-                    this.gc.cm.__add(() -> events.remove(event), 0, null);
+                    this.gc.cm.__add(function(): Void { e.destroy(); }, 0, null);
+                    this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
                 case LE_Pause(t):
                     this.gc.cm.__add(() -> {
-        var var5: (Void -> Void) = () -> __anon_32545(this.gc.signal);
+                        var rpSignal = this.gc.signal;
+                        var var5: (Void -> Void) = () -> rpSignal("pause");
         this.level.delayer.addS(null, var5, t);
         return;
     }, 0, null);
                     this.gc.cm.__add(__anon_32546, 0, "pause");
                 case LE_CustomLoreEvent(id1):
-                    this.gc.cm.__add(() -> this.onCustomEvent(id1, e), 0, null);
+                    this.gc.cm.__add(function(): Void { this.onCustomEvent(id1, e); }, 0, null);
             }
         }
-        this.gc.cm.__add(() -> e.closeAllTexts(), 0, null);
-        this.gc.cm.__add(() -> this.get_viewport().track(by, null), 0, null);
-        this.gc.cm.__add(() -> this.gc.destroyed = true, 0, null);
-        this.gc.cm.__add(() -> by.cancelVelocities(), 0, null);
-        this.gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
+        this.gc.cm.__add(function(): Void { e.closeAllTexts(); }, 0, null);
+        this.gc.cm.__add(function(): Void { this.get_viewport().track(by, null); }, 0, null);
+        this.gc.cm.__add(function(): Void { this.gc.destroyed = true; }, 0, null);
+        this.gc.cm.__add(function(): Void { by.cancelVelocities(); }, 0, null);
+        this.gc.cm.__add(function(): Void { by.spr.get_anim().stopWithStateAnims(); }, 0, null);
         this.gc.cm.__add(function() {
         var cdInst: tool.Cooldown.CdInst;
-        by.cd._setS(538968064, 0.15, false);
+        by.cd._setF(538968064, 0.15 * by.cd.baseFps, false);
     }, 0, null);
-        this.gc.cm.__add(() -> by.lookAt(e), 0, null);
+        this.gc.cm.__add(function(): Void { by.lookAt(e); }, 0, null);
     }
 
     public function onCustomEvent(id: String, e: en.inter.Examinable): Void {

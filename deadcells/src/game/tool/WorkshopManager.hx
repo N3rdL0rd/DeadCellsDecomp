@@ -119,9 +119,8 @@ class WorkshopManager {
     }
 
     public function updateProperties(item: Item, r: Pkg_steam_ugc_Query_Result): Void {
-        var w: String;
-        var def: String;
         var field2: Dynamic;
+        var def: String;
         if (item == null) {
             def = "";
         } else {
@@ -150,7 +149,7 @@ class WorkshopManager {
                     if (var35 >= warnings2.length) {
                         break;
                     }
-                    w = warnings2[var35];
+                    var w: String = warnings2[var35];
                     var35++;
                     Sys.println("Warning: " + w);
                     continue;
@@ -189,8 +188,119 @@ class WorkshopManager {
                 return;
             }
         }
-        var updateItemContent: ((Item) -> Void) = (__lam0: Item) -> __anon_35929(__ClosureCtx_21829.Ctx(path, dat, this), __lam0);
-        var updateItem: ((Item) -> Void) = (__lam0: Item) -> __anon_35932(__ClosureCtx_21836.Ctx(r, path, dat, updateItemContent, this), __lam0);
+        var updateItemContent: ((Item) -> Void) = function(rtLiftedArg0: Item): Void {
+                try {
+                    var optionsModsLocalPath: Dynamic = this.options.modsLocalPath;
+                    Reflect.setField(optionsModsLocalPath, (rtLiftedArg0.id : UID).toString(), path);
+                    this.options.save();
+                } catch (optionsModsLocalPath:Dynamic) {
+                }
+                var h: ItemUpdate = ItemUpdate.start(this.appId, rtLiftedArg0.id);
+                if (dat.visibility != null) {
+                    if (dat.visibility.toLowerCase() == "private") {
+                        h.setVisibility(2);
+                    } else {
+                        if (dat.visibility.toLowerCase() == "public") {
+                            h.setVisibility(0);
+                        } else {
+                            if (dat.visibility.toLowerCase() == "friends") {
+                                h.setVisibility(1);
+                            }
+                        }
+                    }
+                }
+                h.setContent(path);
+                Sys.print("Uploading content... ");
+                h.submit("", (this_, success) -> {
+                if (!this_) {
+                    Sys.println("Error!");
+                    Sys.exit(1);
+                }
+                Sys.println("ok.");
+                var var9: (Void -> Void) = this.getItemMenu.bind(rtLiftedArg0);
+                this.goto(var9);
+                if (success) {
+                    Sys.println("--------");
+                    Sys.println("You need to accept the Workshop Legal Aggreement available at " + this.itemURL(rtLiftedArg0));
+                    Sys.println("--------");
+                }
+                return;
+            });
+        };
+        var rpManager = this;
+        var updateItem: ((Item) -> Void) = function(rtLiftedArg0: Item): Void {
+                var shouldUpdateProps: Bool = true;
+                if (shouldUpdateProps) {
+                    var h: ItemUpdate = ItemUpdate.start(rpManager.appId, rtLiftedArg0.id);
+                    h.setMetadata(haxe.format.JsonPrinter.print(dat, null, null));
+                    if (r == null) {
+                        h.setTitle(dat.name);
+                    }
+                    var category2: String = dat.category;
+                    if (category2 == "language") {
+                        h.removeKeyValueTag("lang");
+                        h.addKeyValueTag("lang", dat.lang.code);
+                        h.setTags(["Language"]);
+                    } else {
+                        h.removeKeyValueTag("warnMeta");
+                        var warn = false;
+                        tool.mod.ModManager.instance.loadModPak(path + "/res.pak");
+                        var jsonStr: String = ({ var loader = hxd.Res.get_loader(); loader.loadCache("data.cdb", hxd.res.Resource); }).entry.getBytes().toString();
+                        var filesContent: haxe.ds.StringMap<Dynamic> = new haxe.ds.StringMap<Dynamic>();
+                        var fileTree: haxe.ds.StringMap<Array<Dynamic>> = new haxe.ds.StringMap<Array<Dynamic>>();
+                        tool.mod.CDBManager.instance.expand(jsonStr, filesContent, fileTree);
+                        tool.mod.CDBManager.instance.parseOverloadedCDB(function(rpFolder: String, _subDirName: hxd.fmt.pak.FileSystem.PakEntry, _entry: String): Bool {
+                            var var19: Dynamic;
+                            var var42: Bool;
+                            var toLowerCase2: String = rpFolder.toLowerCase();
+                            var rpItem = toLowerCase2 == "item/";
+                            warn = rpItem;
+                            var var10: Bool = warn;
+                            if (var10) {
+                                var oldData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser((cast filesContent.get(rpFolder + _subDirName.name) : { var additionalData: String; var content: String; }).content)).doParse());
+                                var newData: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(_subDirName.getBytes().toString())).doParse());
+                                try {
+                                    var19 = (newData : Dynamic).cellCost;
+                                    var42 = cast(var19, Float) == 0.0 && cast((oldData : Dynamic).cellCost, Float) > 0.0 || (newData : Dynamic).tags != null && cast((((newData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinematicBlueprint") : Dynamic).length, Float) >= 1.0 && ((oldData : Dynamic).tags == null || cast((((oldData : Dynamic).tags : Dynamic).filter((tag) -> tag.tag == "CinmaticBlueprint") : Dynamic).length, Float) == 0.0);
+                                    warn = var42;
+                                } catch (var19:Dynamic) {
+                                    warn = true;
+                                }
+                            }
+                            return !warn;
+                        }, null, filesContent);
+                        if (tool.mod.CDBManager.instance.linesIgnored.length > 0) {
+                            var text: String = "This mod temper the DLC value of some CDB entries: ";
+                            for (line in tool.mod.CDBManager.instance.linesIgnored) {
+                                text += line + ", ";
+                            }
+                            throw text.substring(0, text.length - 2);
+                        }
+                        tool.mod.ModManager.instance.unloadModPakFromPath(path + "/res.pak");
+                        if (warn) {
+                            h.addKeyValueTag("warnMeta", "true");
+                        } else {
+                            h.addKeyValueTag("warnMeta", "false");
+                        }
+                        h.setTags([dat.category]);
+                    }
+                    if (dat.previewImage != null) {
+                        h.setPreviewImage(path + "/" + dat.previewImage.file);
+                    }
+                    Sys.print("Updating metadata... ");
+                    h.submit("", (item, success) -> {
+                if (!item) {
+                    Sys.println("Error!");
+                    Sys.exit(1);
+                }
+                Sys.println("ok.");
+                updateItemContent(rtLiftedArg0);
+                return;
+            });
+                } else {
+                    updateItemContent(rtLiftedArg0);
+                }
+        };
         if (item == null) {
             if (dat.category == "language") {
                 Sys.print("You are about to create a new language mod, with language code: " + dat.lang.code + "? Warning this code cannot be changed later!");

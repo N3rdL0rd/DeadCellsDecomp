@@ -57,13 +57,53 @@ class GamePad {
                     var pressed: Bool;
                     switch (i) {
                         default:
-                            pressed = GamePad.axisValue(e, i, -1.0) != 0.0;
+                            var ctlDead: Float = -1.0;
+                            var ctlAxis: Float;
+                        if (e.device != null) {
+                            var ctlIndex: Int = libs.heaps.GamePad.MAPPING[i];
+                            var ctlVal = ctlIndex > -1 && ctlIndex < e.device.values.length ? e.device.values[ctlIndex] : 0.0;
+                            var ctlDz:Float = ctlDead < 0.0 ? e.deadZone : ctlDead;
+                            ctlAxis = ctlVal < -ctlDz ? -1.0 : (ctlDz < ctlVal ? 1.0 : 0.0);
+                        } else {
+                            ctlAxis = 0.0;
+                        }
+                        pressed = ctlAxis != 0.0;
                         case 6, 7:
-                            pressed = GamePad.axisValue(e, i, e.triggerDeadzone) > 0.0;
+                            var ctlDead: Float = e.triggerDeadzone;
+                            var ctlAxis: Float;
+                        if (e.device != null) {
+                            var ctlIndex: Int = libs.heaps.GamePad.MAPPING[i];
+                            var ctlVal = ctlIndex > -1 && ctlIndex < e.device.values.length ? e.device.values[ctlIndex] : 0.0;
+                            var ctlDz:Float = ctlDead < 0.0 ? e.deadZone : ctlDead;
+                            ctlAxis = ctlVal < -ctlDz ? -1.0 : (ctlDz < ctlVal ? 1.0 : 0.0);
+                        } else {
+                            ctlAxis = 0.0;
+                        }
+                        pressed = ctlAxis > 0.0;
                         case 18, 21, 24, 27:
-                            pressed = GamePad.axisValue(e, i, e.axisAsButtonDeadZone) > 0.0;
+                            var ctlDead: Float = e.axisAsButtonDeadZone;
+                            var ctlAxis: Float;
+                        if (e.device != null) {
+                            var ctlIndex: Int = libs.heaps.GamePad.MAPPING[i];
+                            var ctlVal = ctlIndex > -1 && ctlIndex < e.device.values.length ? e.device.values[ctlIndex] : 0.0;
+                            var ctlDz:Float = ctlDead < 0.0 ? e.deadZone : ctlDead;
+                            ctlAxis = ctlVal < -ctlDz ? -1.0 : (ctlDz < ctlVal ? 1.0 : 0.0);
+                        } else {
+                            ctlAxis = 0.0;
+                        }
+                        pressed = ctlAxis > 0.0;
                         case 17, 20, 23, 26:
-                            pressed = GamePad.axisValue(e, i, e.axisAsButtonDeadZone) < 0.0;
+                            var ctlDead: Float = e.axisAsButtonDeadZone;
+                            var ctlAxis: Float;
+                        if (e.device != null) {
+                            var ctlIndex: Int = libs.heaps.GamePad.MAPPING[i];
+                            var ctlVal = ctlIndex > -1 && ctlIndex < e.device.values.length ? e.device.values[ctlIndex] : 0.0;
+                            var ctlDz:Float = ctlDead < 0.0 ? e.deadZone : ctlDead;
+                            ctlAxis = ctlVal < -ctlDz ? -1.0 : (ctlDz < ctlVal ? 1.0 : 0.0);
+                        } else {
+                            ctlAxis = 0.0;
+                        }
+                        pressed = ctlAxis < 0.0;
                     }
                     if (pressed) {
                         hasToggle = true;

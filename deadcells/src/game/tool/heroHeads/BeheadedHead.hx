@@ -176,26 +176,7 @@ class BeheadedHead extends tool.HeroHead {
         if (cd2.fastCheck.exists(1027604480)) {
             var25 = true;
         } else {
-            var var134: Float = Math.ffloor(var130 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1027604480);
-            if (get2 == null || !(var134 < get2.frames) || !false) {
-                if (var134 <= 0.0 && get2 != null) {
-                    if (get2 != null) {
-                        var25 = cd2.cdList.remove(get2);
-                        get2.frames = 0.0;
-                        var25 = cd2.fastCheck.remove(get2.k);
-                    }
-                } else {
-                    if (get2 != null) {
-                        get2.frames = var134;
-                    } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(1027604480, var134);
-                        cd2.fastCheck.set(1027604480, cdInst);
-                        cd2.cdList.push(cdInst);
-                    }
-                }
-            }
+            cd2._setF(1027604480, var130, false);
             var25 = false;
         }
         if (!var25) {
@@ -207,10 +188,11 @@ class BeheadedHead extends tool.HeroHead {
         var signMod: ((Float, Float) -> Float) = MLib.hMod;
         var sign: ((Float) -> Int) = MLib.sign;
         var round: ((Float) -> Int) = MLib.round;
-        var rnd: ((Float, Float, ?Null<Bool>) -> Float) = Lib.rnd;
+        var rnd: ((Float, Float, ?Bool) -> Float) = Lib.rnd;
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
+        var rpPower = Math.pow;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
         var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -218,7 +200,7 @@ class BeheadedHead extends tool.HeroHead {
         var lerp: ((Float, Float, Float) -> Float) = MLib.lerp;
         var isNaN: ((Float) -> Bool) = Math.isNaN;
         var isEven: ((Int) -> Bool) = MLib.isEven;
-        var irnd: ((Int, Int, ?Null<Bool>) -> Int) = Lib.irnd;
+        var irnd: ((Int, Int, ?Bool) -> Int) = Lib.irnd;
         var int: ((Int) -> Int) = (v) -> v;
         var imin: ((Int, Int) -> Int) = MLib.min;
         var floor: ((Float) -> Int) = MLib.floor;
@@ -240,30 +222,17 @@ class BeheadedHead extends tool.HeroHead {
         var PI2: Float = 6.283185307179586;
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
-        var pool2: ParticlePool = this.pool;
-        var headAddSb2: HSpriteBatch = this.headAddSb;
-        var var86: Int;
-        if (this.forcedPos != null) {
-            var86 = 1;
-        } else {
-            var heroDir: Int = this.hero.dir;
-            var25 = Assets.checkBackFrames(this.hero.spr, 1);
-            var var170: Int = (var25 ? -1 : 1);
-            var86 = heroDir * var170;
-        }
-        var var174: Float = rnd(0.0, 3.0);
-        var var175: Float = var86 * var174;
-        var25 = true;
-        var var178: hl.Ref<Bool> = new hl.Ref(var25);
-        var p: HParticle = pool2.alloc(headAddSb2, fxDirt, var175, rnd(1.0, 3.0, var25), false, null, null);
-        var var185: Float = 16777215 >>> 16;
-        var var190: Float = var185 + ((((color1 >>> 16 : UInt))) - var185) * 1.0;
+        var rpOwner = this;
+        var p: HParticle = rpOwner.pool.alloc(rpOwner.headAddSb, fxDirt, (rpOwner.forcedPos != null ? 1 : rpOwner.hero.dir * (Assets.checkBackFrames(rpOwner.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        var rtChannelWeight124: Float = 1.0;
+        var var185: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var var190: Float = var185 + (((color1 >>> 16) : UInt) - var185) * rtChannelWeight124;
         p.r = Std.int((var190 > 0.0 ? var190 + 0.5 : (var190 < 0.0 ? var190 - 0.5 : 0.0))) / 255.0;
-        var var204: Float = 16777215 >>> 8 & 255;
-        var var211: Float = var204 + ((((color1 >>> 8 & 255 : UInt))) - var204) * 1.0;
+        var var204: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var var211: Float = var204 + (((color1 >>> 8 & 255) : UInt) - var204) * rtChannelWeight124;
         p.g = Std.int((var211 > 0.0 ? var211 + 0.5 : (var211 < 0.0 ? var211 - 0.5 : 0.0))) / 255.0;
-        var var223: Float = 16777215 & 255;
-        var var228: Float = var223 + (((color1 & 255 : UInt)) - var223) * 1.0;
+        var var223: Float = (((16777215 : UInt) & 255) : UInt);
+        var var228: Float = var223 + (((color1 & 255) : UInt) - var223) * rtChannelWeight124;
         p.b = Std.int((var228 > 0.0 ? var228 + 0.5 : (var228 < 0.0 ? var228 - 0.5 : 0.0))) / 255.0;
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
@@ -275,31 +244,16 @@ class BeheadedHead extends tool.HeroHead {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        var pool3: ParticlePool = this.pool;
-        var headAddSb3: HSpriteBatch = this.headAddSb;
-        var var269: Int;
-        var var101: Bool;
-        if (this.forcedPos != null) {
-            var269 = 1;
-        } else {
-            var heroDir2: Int = this.hero.dir;
-            var101 = Assets.checkBackFrames(this.hero.spr, 1);
-            var var275: Int = (var101 ? -1 : 1);
-            var269 = heroDir2 * var275;
-        }
-        var var280: Float = rnd(0.0, 3.0);
-        var var281: Float = var269 * var280;
-        var101 = true;
-        var var284: hl.Ref<Bool> = new hl.Ref(var101);
-        p = pool3.alloc(headAddSb3, fxDirt, var281, rnd(1.0, 3.0, var101), false, null, null);
-        var var295: Float = 16777215 >>> 16;
-        var var301: Float = var295 + ((((color1 >>> 16 : UInt))) - var295) * 1.0;
+        p = rpOwner.pool.alloc(rpOwner.headAddSb, fxDirt, (rpOwner.forcedPos != null ? 1 : rpOwner.hero.dir * (Assets.checkBackFrames(rpOwner.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        var rtChannelWeight160: Float = 1.0;
+        var var295: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var var301: Float = var295 + (((color1 >>> 16) : UInt) - var295) * rtChannelWeight160;
         p.r = Std.int((var301 > 0.0 ? var301 + 0.5 : (var301 < 0.0 ? var301 - 0.5 : 0.0))) / 255.0;
-        var var316: Float = 16777215 >>> 8 & 255;
-        var var324: Float = var316 + ((((color1 >>> 8 & 255 : UInt))) - var316) * 1.0;
+        var var316: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var var324: Float = var316 + (((color1 >>> 8 & 255) : UInt) - var316) * rtChannelWeight160;
         p.g = Std.int((var324 > 0.0 ? var324 + 0.5 : (var324 < 0.0 ? var324 - 0.5 : 0.0))) / 255.0;
-        var var337: Float = 16777215 & 255;
-        var var343: Float = var337 + (((color1 & 255 : UInt)) - var337) * 1.0;
+        var var337: Float = (((16777215 : UInt) & 255) : UInt);
+        var var343: Float = var337 + (((color1 & 255) : UInt) - var337) * rtChannelWeight160;
         p.b = Std.int((var343 > 0.0 ? var343 + 0.5 : (var343 < 0.0 ? var343 - 0.5 : 0.0))) / 255.0;
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
@@ -311,31 +265,16 @@ class BeheadedHead extends tool.HeroHead {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        var pool4: ParticlePool = this.pool;
-        var headAddSb4: HSpriteBatch = this.headAddSb;
-        var var385: Int;
-        var var102: Bool;
-        if (this.forcedPos != null) {
-            var385 = 1;
-        } else {
-            var heroDir3: Int = this.hero.dir;
-            var102 = Assets.checkBackFrames(this.hero.spr, 1);
-            var var391: Int = (var102 ? -1 : 1);
-            var385 = heroDir3 * var391;
-        }
-        var var396: Float = rnd(0.0, 3.0);
-        var var397: Float = var385 * var396;
-        var102 = true;
-        var var400: hl.Ref<Bool> = new hl.Ref(var102);
-        p = pool4.alloc(headAddSb4, fxDirt, var397, rnd(1.0, 3.0, var102), false, null, null);
-        var var411: Float = 16777215 >>> 16;
-        var var417: Float = var411 + ((((color1 >>> 16 : UInt))) - var411) * 1.0;
+        p = rpOwner.pool.alloc(rpOwner.headAddSb, fxDirt, (rpOwner.forcedPos != null ? 1 : rpOwner.hero.dir * (Assets.checkBackFrames(rpOwner.hero.spr, 1) ? -1 : 1)) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        var rtChannelWeight196: Float = 1.0;
+        var var411: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var var417: Float = var411 + (((color1 >>> 16) : UInt) - var411) * rtChannelWeight196;
         p.r = Std.int((var417 > 0.0 ? var417 + 0.5 : (var417 < 0.0 ? var417 - 0.5 : 0.0))) / 255.0;
-        var var432: Float = 16777215 >>> 8 & 255;
-        var var440: Float = var432 + ((((color1 >>> 8 & 255 : UInt))) - var432) * 1.0;
+        var var432: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var var440: Float = var432 + (((color1 >>> 8 & 255) : UInt) - var432) * rtChannelWeight196;
         p.g = Std.int((var440 > 0.0 ? var440 + 0.5 : (var440 < 0.0 ? var440 - 0.5 : 0.0))) / 255.0;
-        var var453: Float = 16777215 & 255;
-        var var459: Float = var453 + (((color1 & 255 : UInt)) - var453) * 1.0;
+        var var453: Float = (((16777215 : UInt) & 255) : UInt);
+        var var459: Float = var453 + (((color1 & 255) : UInt) - var453) * rtChannelWeight196;
         p.b = Std.int((var459 > 0.0 ? var459 + 0.5 : (var459 < 0.0 ? var459 - 0.5 : 0.0))) / 255.0;
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
@@ -347,19 +286,16 @@ class BeheadedHead extends tool.HeroHead {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        var pool5: ParticlePool = this.pool;
-        var headAddSb5: HSpriteBatch = this.headAddSb;
-        var var103: Bool = true;
-        var var502: hl.Ref<Bool> = new hl.Ref(var103);
-        p = pool5.alloc(headAddSb5, fxDotWhite, rnd(0.0, 2.0, var103), -rnd(0.0, 2.0), false, null, null);
-        var var518: Float = 16777215 >>> 16;
-        var var524: Float = var518 + ((((color0 >>> 16 : UInt))) - var518) * 1.0;
+        p = rpOwner.pool.alloc(rpOwner.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+        var rtChannelWeight220: Float = 1.0;
+        var var518: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var var524: Float = var518 + (((color0 >>> 16) : UInt) - var518) * rtChannelWeight220;
         p.r = Std.int((var524 > 0.0 ? var524 + 0.5 : (var524 < 0.0 ? var524 - 0.5 : 0.0))) / 255.0;
-        var var539: Float = 16777215 >>> 8 & 255;
-        var var547: Float = var539 + ((((color0 >>> 8 & 255 : UInt))) - var539) * 1.0;
+        var var539: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var var547: Float = var539 + (((color0 >>> 8 & 255) : UInt) - var539) * rtChannelWeight220;
         p.g = Std.int((var547 > 0.0 ? var547 + 0.5 : (var547 < 0.0 ? var547 - 0.5 : 0.0))) / 255.0;
-        var var560: Float = 16777215 & 255;
-        var var566: Float = var560 + (((color0 & 255 : UInt)) - var560) * 1.0;
+        var var560: Float = (((16777215 : UInt) & 255) : UInt);
+        var var566: Float = var560 + (((color0 & 255) : UInt) - var560) * rtChannelWeight220;
         p.b = Std.int((var566 > 0.0 ? var566 + 0.5 : (var566 < 0.0 ? var566 - 0.5 : 0.0))) / 255.0;
         p.setFadeS(rnd(0.5, 0.7), 0.1, 0.5);
         var var585: Int = irnd(1, 2);
@@ -371,26 +307,21 @@ class BeheadedHead extends tool.HeroHead {
         p.gx = rnd(0.0, 0.1);
         p.gy = -rnd(0.2, 0.26);
         p.frictX = p.frictY = 0.9;
-        var var104: Bool = true;
-        var var617: hl.Ref<Bool> = new hl.Ref(var104);
-        p.rotation = -1.57 + rnd(0.0, 0.05, var104);
+        p.rotation = -1.57 + rnd(0.0, 0.05, true);
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.92;
         p.set_lifeS(rnd(0.4, 0.6));
-        p.onUpdate = this._headPartUpdate;
-        var pool6: ParticlePool = this.pool;
-        var headAddSb6: HSpriteBatch = this.headAddSb;
-        var var106: Bool = true;
-        var var631: hl.Ref<Bool> = new hl.Ref(var106);
-        p = pool6.alloc(headAddSb6, fxDotWhite, rnd(0.0, 2.0, var106), -rnd(0.0, 2.0), false, null, null);
-        var var647: Float = 16777215 >>> 16;
-        var var653: Float = var647 + ((((color0 >>> 16 : UInt))) - var647) * 1.0;
+        p.onUpdate = rpOwner._headPartUpdate;
+        p = rpOwner.pool.alloc(rpOwner.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+        var rtChannelWeight251: Float = 1.0;
+        var var647: Float = (((16777215 : UInt) >>> 16) : UInt);
+        var var653: Float = var647 + (((color0 >>> 16) : UInt) - var647) * rtChannelWeight251;
         p.r = Std.int((var653 > 0.0 ? var653 + 0.5 : (var653 < 0.0 ? var653 - 0.5 : 0.0))) / 255.0;
-        var var668: Float = 16777215 >>> 8 & 255;
-        var var676: Float = var668 + ((((color0 >>> 8 & 255 : UInt))) - var668) * 1.0;
+        var var668: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+        var var676: Float = var668 + (((color0 >>> 8 & 255) : UInt) - var668) * rtChannelWeight251;
         p.g = Std.int((var676 > 0.0 ? var676 + 0.5 : (var676 < 0.0 ? var676 - 0.5 : 0.0))) / 255.0;
-        var var689: Float = 16777215 & 255;
-        var var695: Float = var689 + (((color0 & 255 : UInt)) - var689) * 1.0;
+        var var689: Float = (((16777215 : UInt) & 255) : UInt);
+        var var695: Float = var689 + (((color0 & 255) : UInt) - var689) * rtChannelWeight251;
         p.b = Std.int((var695 > 0.0 ? var695 + 0.5 : (var695 < 0.0 ? var695 - 0.5 : 0.0))) / 255.0;
         p.setFadeS(rnd(0.5, 0.7), 0.1, 0.5);
         var var714: Int = irnd(1, 2);
@@ -402,13 +333,11 @@ class BeheadedHead extends tool.HeroHead {
         p.gx = rnd(0.0, 0.1);
         p.gy = -rnd(0.2, 0.26);
         p.frictX = p.frictY = 0.9;
-        var var107: Bool = true;
-        var var746: hl.Ref<Bool> = new hl.Ref(var107);
-        p.rotation = -1.57 + rnd(0.0, 0.05, var107);
+        p.rotation = -1.57 + rnd(0.0, 0.05, true);
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.92;
         p.set_lifeS(rnd(0.4, 0.6));
-        p.onUpdate = this._headPartUpdate;
+        p.onUpdate = rpOwner._headPartUpdate;
         if (this.eye != null && this.eye.visible && homuncSkill != null && (!homuncSkill.isEnabled() || homuncSkill.canUse())) {
             wrap = MLib.fwrap;
             sqrt = Math.sqrt;
@@ -420,6 +349,7 @@ class BeheadedHead extends tool.HeroHead {
             randRange = MLib.frandRange;
             rand = MLib.rand;
             rad = MLib.toRad;
+            var rpPower2 = Math.pow;
             mod = MLib.sMod;
             min = MLib.fmin;
             max = MLib.fmax;
@@ -438,6 +368,7 @@ class BeheadedHead extends tool.HeroHead {
             cos = Math.cos;
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             var var71: tool.FxTileCache.FxTile = assetsFxTile3._fxDotWhite[Std.random(assetsFxTile3._fxDotWhite.length)];
+            var eyeColor: Int = 13049661;
             clamp = MLib.fclamp;
             ceil = MLib.ceil;
             brightnessInt = Color.brightnessInt;
@@ -449,71 +380,37 @@ class BeheadedHead extends tool.HeroHead {
             GRID = 24;
             var heroHead: tool.heroHeads.BeheadedHead = this;
             fxDotWhite = var71;
-            var eyeColor: Int = 13049661;
+
             var i: Int = 0;
             while (i < 3) {
                 i++;
-                var heroHeadPool: ParticlePool;
-                heroHeadPool = heroHead.pool;
-                var heroHeadHeadAddSb: HSpriteBatch;
-                heroHeadHeadAddSb = heroHead.headAddSb;
-                var var108: Bool;
-                var108 = true;
-                var var774: hl.Ref<Bool>;
-                var774 = new hl.Ref(var108);
-                var var775: Float;
-                var775 = rnd(0.0, 1.7, var108);
-                var var779: Float;
-                var779 = var775 + heroHead.eyeDir * 4.0;
-                var var109: Bool;
-                var109 = true;
-                var var783: hl.Ref<Bool>;
-                var783 = new hl.Ref(var109);
-                var var784: Float;
-                var784 = rnd(0.0, 1.7, var109);
-                p = heroHeadPool.alloc(heroHeadHeadAddSb, fxDotWhite, var779, 1.0 + var784, false, null, null);
-                var var794: Float;
-                var794 = 16777215 >>> 16;
-                var var799: Float;
-                var799 = (((eyeColor >>> 16)) - var794) * 1.0;
-                var var800: Float;
-                var800 = var794 + var799;
-                p.r = Std.int((var794 + var799 > 0.0 ? var800 + 0.5 : (var800 < 0.0 ? var800 - 0.5 : 0.0))) / 255.0;
-                var var815: Float;
-                var815 = 16777215 >>> 8 & 255;
-                var var823: Float;
-                var823 = var815 + (((eyeColor >>> 8 & 255)) - var815) * 1.0;
+                p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 1.7, true) + heroHead.eyeDir * 4.0, 1.0 + rnd(0.0, 1.7, true), (null : { var __alloc: Int; }), null);
+                var rtChannelWeight341: Float = 1.0;
+                var var794: Float = (((16777215 : UInt) >>> 16) : UInt);
+                var var799: Float = (((eyeColor >>> 16) : UInt) - var794) * rtChannelWeight341;
+                var var800: Float = var794 + var799;
+                p.r = Std.int((var800 > 0.0 ? var800 + 0.5 : (var800 < 0.0 ? var800 - 0.5 : 0.0))) / 255.0;
+                var var815: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
+                var var823: Float = var815 + (((eyeColor >>> 8 & 255) : UInt) - var815) * rtChannelWeight341;
                 p.g = Std.int((var823 > 0.0 ? var823 + 0.5 : (var823 < 0.0 ? var823 - 0.5 : 0.0))) / 255.0;
-                var var836: Float;
-                var836 = 16777215 & 255;
-                var var841: Float;
-                var841 = (((eyeColor & 255 : UInt)) - var836) * 1.0;
-                var var842: Float;
-                var842 = var836 + var841;
-                p.b = Std.int((var836 + var841 > 0.0 ? var842 + 0.5 : (var842 < 0.0 ? var842 - 0.5 : 0.0))) / 255.0;
-                var var855: Float;
-                var855 = rnd(0.3, 0.5);
-                var heroSpr: HSprite;
-                heroSpr = heroHead.hero.spr;
-                var alpha2: Float;
-                alpha2 = heroSpr.alpha;
+                var var836: Float = (((16777215 : UInt) & 255) : UInt);
+                var var841: Float = (((eyeColor & 255) : UInt) - var836) * rtChannelWeight341;
+                var var842: Float = var836 + var841;
+                p.b = Std.int((var842 > 0.0 ? var842 + 0.5 : (var842 < 0.0 ? var842 - 0.5 : 0.0))) / 255.0;
+                var var855: Float = rnd(0.3, 0.5);
+                var heroSpr: HSprite = heroHead.hero.spr;
+
                 p.setFadeS(var855 * heroSpr.alpha, 0.1, 0.5);
                 p.scaleX = p.scaleY = rnd(1.0, 2.0);
                 p.gy = -rnd(0.02, 0.08);
-                var var110: Bool;
-                var110 = true;
-                var var873: hl.Ref<Bool>;
-                var873 = new hl.Ref(var110);
-                var var874: Float;
-                var874 = rnd(0.0, 0.1, var110);
+                var var874: Float = rnd(0.0, 0.1, true);
                 p.dr = var874;
                 p.frictX = p.frictY = 0.9;
                 p.rotation = rnd(0.0, 6.28);
                 p.scaleMul = 0.97;
                 p.set_lifeS(rnd(0.2, 0.5));
                 if (this.isMoving) {
-                    var var888: Float;
-                    var888 = p.maxAlpha * 0.75;
+                    var var888: Float = p.maxAlpha * 0.75;
                     if (var888 < p.a) {
                         p.a = var888;
                     }

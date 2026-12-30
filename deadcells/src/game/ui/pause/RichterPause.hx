@@ -82,7 +82,8 @@ class RichterPause extends Pause {
             this.heartCounter = new HeartCounter(this.botMenu);
             var richterSkillsManager: tool.hero.activeSkills.RichterActiveSkillsManager = (cast pr.Game.ME.hero.activeSkillsManager : tool.hero.activeSkills.RichterActiveSkillsManager);
             var hearts: Int = richterSkillsManager.hearts;
-            this.heartCounter.setCount(hearts, (hearts < tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS ? 16777215 : 1035488), false);
+            var maxHearts = tool.hero.activeSkills.RichterActiveSkillsManager.MAX_HEARTS;
+            this.heartCounter.setCount(hearts, (hearts < maxHearts ? 16777215 : 1035488), false);
         } else {
             this.tierBar = new TierBar(null, 18, 14, true);
             this.tierBar.brutalityTier.setValue(pr.Game.ME.hero.brutalityTier, false);
@@ -96,353 +97,261 @@ class RichterPause extends Pause {
         makeText5.set_textAlign(h2d.Align.Center);
         var interactive: h2d.Interactive = new h2d.Interactive(makeText5.get_textWidth(), makeText5.get_textHeight(), makeText5, null);
         var var61: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
-        var var14: (Void -> Float);
-        var cd2: ((Float) -> Void);
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-        var arg0Tw: Tweenie = this.tw;
-        var var13: (Void -> Dynamic) = () -> this.root.alpha;
-        if (var13 == null) {
-            var14 = null;
-        } else {
-            var14 = () -> cast(var13(), Float);
-        }
-        var var15: ((Dynamic) -> Void) = (var1) -> this.root.alpha = cast(var1, Float);
-        cd2 = var15;
-        arg0Tw.create_(var14, cd2, cast 1, 0.0, null, 100.0).onEnd = () -> this.destroyed = true;
-        if (this.controller != null) {
-            this.controller.dispose();
-        }
-        this.controller = null;
-        if (Options.ME == null && pr.Game.ME != null && !Main.ME.isLoading) {
-            pr.Game.ME.resume();
-            pr.Game.ME.hud.refresh();
-        }
-    } };
+                var var14: (Void -> Float);
+                var cd2: ((Float) -> Void);
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                var arg0Tw: Tweenie = this.tw;
+                arg0Tw.create_(function(): Dynamic { return this.root.alpha; }, function(var1: Dynamic): Void { this.root.alpha = cast(var1, Float); }, cast 1, 0.0, null, 100.0).onEnd = function(): Void { this.destroyed = true; };
+                if (this.controller != null) {
+                    this.controller.dispose();
+                }
+                this.controller = null;
+                if (Options.ME == null && pr.Game.ME != null && !Main.ME.isLoading) {
+                    pr.Game.ME.resume();
+                    pr.Game.ME.hud.refresh();
+                }
+            } };
         this.options.push(var61);
         interactive.onClick = function(var1: hxd.Event) {
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-        this.options[this.curOptionId].cb();
-    };
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            this.options[this.curOptionId].cb();
+        };
         interactive.onOver = (op) -> {
-        var selectionColor: h3d.Vector;
-        var var117: Null<Float>;
-        var var125: Int;
-        var var173: h3d.Vector;
-        var var175: Null<Float>;
-        var var185: Int;
-        var var2: Int = this.options.indexOf(var61, null);
-        var options2: Array<Dynamic> = this.options;
-        if (var2 == options2.length) {
-            var2 = 0;
-        }
-        if (var2 < 0) {
-            var2 = this.options.length - 1;
-        }
-        if (this.curOptionId != var2) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        this.curOptionId = var2;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var78: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var101: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        if (Main.ME.options.assistMode.enabled) {
-            var tText: String = this.options[this.curOptionId].t.text;
-            if (tText == Lang.t.get("U29_ASSIST_MODE", null)) {
-                selectionColor = this.selection.color;
-                var117 = 1.0;
-                if (var117 == null) {
-                    var117 = 1.0;
+            var var2: Int = this.options.indexOf(var61, null);
+            var options2 = this.options;
+            if (var2 == options2.length) {
+                var2 = 0;
+            }
+            if (var2 < 0) {
+                var2 = this.options.length - 1;
+            }
+            if (this.curOptionId != var2) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            }
+            this.curOptionId = var2;
+            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var var78: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var var101: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                var selectionColor: h3d.Vector = this.selection.color;
+                var var371: Null<Float> = 1.0;
+                if (var371 == null) {
+                    var371 = 1.0;
                 }
-                var125 = Std.int(cast(var117, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var125 >> 16 & 255) / 255.0;
-                selectionColor.y = (var125 >> 8 & 255) / 255.0;
-                selectionColor.z = (var125 & 255) / 255.0;
-                selectionColor.w = (var125 >>> 24) / 255.0;
+                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                selectionColor.z = (var379 & 255) / 255.0;
+                selectionColor.w = (var379 >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var173 = this.selection.color;
-                var175 = 1.0;
-                if (var175 == null) {
-                    var175 = 1.0;
+                var var423: h3d.Vector = this.selection.color;
+                var var425: Null<Float> = 1.0;
+                if (var425 == null) {
+                    var425 = 1.0;
                 }
-                var185 = Std.int(cast(var175, Float) * 255.0) << 24 | 16777215;
-                var173.x = (var185 >> 16 & 255) / 255.0;
-                var173.y = (var185 >> 8 & 255) / 255.0;
-                var173.z = (var185 & 255) / 255.0;
-                var173.w = (var185 >>> 24) / 255.0;
+                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                var423.x = (var435 >> 16 & 255) / 255.0;
+                var423.y = (var435 >> 8 & 255) / 255.0;
+                var423.z = (var435 & 255) / 255.0;
+                var423.w = (var435 >>> 24) / 255.0;
             }
-        } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
-            var173 = this.selection.color;
-            var175 = 1.0;
-            if (var175 == null) {
-                var175 = 1.0;
-            }
-            var185 = Std.int(cast(var175, Float) * 255.0) << 24 | 16777215;
-            var173.x = (var185 >> 16 & 255) / 255.0;
-            var173.y = (var185 >> 8 & 255) / 255.0;
-            var173.z = (var185 & 255) / 255.0;
-            var173.w = (var185 >>> 24) / 255.0;
-        }
-        var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
-        selection2.x = var78;
-        var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
-        selection3.y = var101;
-        return;
-    };
+            var selection2: HSprite = this.selection;
+            selection2.posChanged = true;
+            selection2.x = var78;
+            var selection3: HSprite = this.selection;
+            selection3.posChanged = true;
+            selection3.y = var101;
+            return;
+        };
         this.btnBack = makeText5;
         var makeText2: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Infos", null), null, true, this.botMenu);
         makeText2.set_textAlign(h2d.Align.Center);
         var interactive2: h2d.Interactive = new h2d.Interactive(makeText2.get_textWidth(), makeText2.get_textHeight(), makeText2, null);
         var var63: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText2, inter: interactive2, cb: function() {
-        this.root.set_visible(false);
-        new GameInfos(this);
-    } };
+                this.root.set_visible(false);
+                new GameInfos(this);
+            } };
         this.options.push(var63);
         interactive2.onClick = function(var1: hxd.Event) {
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-        this.options[this.curOptionId].cb();
-    };
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            this.options[this.curOptionId].cb();
+        };
         interactive2.onOver = (op) -> {
-        var selectionColor: h3d.Vector;
-        var var117: Null<Float>;
-        var var125: Int;
-        var var173: h3d.Vector;
-        var var175: Null<Float>;
-        var var185: Int;
-        var var2: Int = this.options.indexOf(var63, null);
-        var options2: Array<Dynamic> = this.options;
-        if (var2 == options2.length) {
-            var2 = 0;
-        }
-        if (var2 < 0) {
-            var2 = this.options.length - 1;
-        }
-        if (this.curOptionId != var2) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        this.curOptionId = var2;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var78: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var101: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        if (Main.ME.options.assistMode.enabled) {
-            var tText: String = this.options[this.curOptionId].t.text;
-            if (tText == Lang.t.get("U29_ASSIST_MODE", null)) {
-                selectionColor = this.selection.color;
-                var117 = 1.0;
-                if (var117 == null) {
-                    var117 = 1.0;
+            var var2: Int = this.options.indexOf(var63, null);
+            var options2 = this.options;
+            if (var2 == options2.length) {
+                var2 = 0;
+            }
+            if (var2 < 0) {
+                var2 = this.options.length - 1;
+            }
+            if (this.curOptionId != var2) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            }
+            this.curOptionId = var2;
+            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var var78: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var var101: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                var selectionColor: h3d.Vector = this.selection.color;
+                var var371: Null<Float> = 1.0;
+                if (var371 == null) {
+                    var371 = 1.0;
                 }
-                var125 = Std.int(cast(var117, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var125 >> 16 & 255) / 255.0;
-                selectionColor.y = (var125 >> 8 & 255) / 255.0;
-                selectionColor.z = (var125 & 255) / 255.0;
-                selectionColor.w = (var125 >>> 24) / 255.0;
+                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                selectionColor.z = (var379 & 255) / 255.0;
+                selectionColor.w = (var379 >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var173 = this.selection.color;
-                var175 = 1.0;
-                if (var175 == null) {
-                    var175 = 1.0;
+                var var423: h3d.Vector = this.selection.color;
+                var var425: Null<Float> = 1.0;
+                if (var425 == null) {
+                    var425 = 1.0;
                 }
-                var185 = Std.int(cast(var175, Float) * 255.0) << 24 | 16777215;
-                var173.x = (var185 >> 16 & 255) / 255.0;
-                var173.y = (var185 >> 8 & 255) / 255.0;
-                var173.z = (var185 & 255) / 255.0;
-                var173.w = (var185 >>> 24) / 255.0;
+                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                var423.x = (var435 >> 16 & 255) / 255.0;
+                var423.y = (var435 >> 8 & 255) / 255.0;
+                var423.z = (var435 & 255) / 255.0;
+                var423.w = (var435 >>> 24) / 255.0;
             }
-        } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
-            var173 = this.selection.color;
-            var175 = 1.0;
-            if (var175 == null) {
-                var175 = 1.0;
-            }
-            var185 = Std.int(cast(var175, Float) * 255.0) << 24 | 16777215;
-            var173.x = (var185 >> 16 & 255) / 255.0;
-            var173.y = (var185 >> 8 & 255) / 255.0;
-            var173.z = (var185 & 255) / 255.0;
-            var173.w = (var185 >>> 24) / 255.0;
-        }
-        var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
-        selection2.x = var78;
-        var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
-        selection3.y = var101;
-        return;
-    };
+            var selection2: HSprite = this.selection;
+            selection2.posChanged = true;
+            selection2.x = var78;
+            var selection3: HSprite = this.selection;
+            selection3.posChanged = true;
+            selection3.y = var101;
+            return;
+        };
         this.btnInfos = makeText2;
         var makeText3: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Options", null), null, true, this.botMenu);
         makeText3.set_textAlign(h2d.Align.Center);
         var interactive3: h2d.Interactive = new h2d.Interactive(makeText3.get_textWidth(), makeText3.get_textHeight(), makeText3, null);
         var var68: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText3, inter: interactive3, cb: function() {
-        this.root.set_visible(false);
-        new Options(this, null, null);
-    } };
+                this.root.set_visible(false);
+                new Options(this, null, null);
+            } };
         this.options.push(var68);
         interactive3.onClick = function(var1: hxd.Event) {
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-        this.options[this.curOptionId].cb();
-    };
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            this.options[this.curOptionId].cb();
+        };
         interactive3.onOver = (op) -> {
-        var selectionColor: h3d.Vector;
-        var var117: Null<Float>;
-        var var125: Int;
-        var var173: h3d.Vector;
-        var var175: Null<Float>;
-        var var185: Int;
-        var var2: Int = this.options.indexOf(var68, null);
-        var options2: Array<Dynamic> = this.options;
-        if (var2 == options2.length) {
-            var2 = 0;
-        }
-        if (var2 < 0) {
-            var2 = this.options.length - 1;
-        }
-        if (this.curOptionId != var2) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        this.curOptionId = var2;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var78: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var101: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        if (Main.ME.options.assistMode.enabled) {
-            var tText: String = this.options[this.curOptionId].t.text;
-            if (tText == Lang.t.get("U29_ASSIST_MODE", null)) {
-                selectionColor = this.selection.color;
-                var117 = 1.0;
-                if (var117 == null) {
-                    var117 = 1.0;
+            var var2: Int = this.options.indexOf(var68, null);
+            var options2 = this.options;
+            if (var2 == options2.length) {
+                var2 = 0;
+            }
+            if (var2 < 0) {
+                var2 = this.options.length - 1;
+            }
+            if (this.curOptionId != var2) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            }
+            this.curOptionId = var2;
+            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var var78: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var var101: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                var selectionColor: h3d.Vector = this.selection.color;
+                var var371: Null<Float> = 1.0;
+                if (var371 == null) {
+                    var371 = 1.0;
                 }
-                var125 = Std.int(cast(var117, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var125 >> 16 & 255) / 255.0;
-                selectionColor.y = (var125 >> 8 & 255) / 255.0;
-                selectionColor.z = (var125 & 255) / 255.0;
-                selectionColor.w = (var125 >>> 24) / 255.0;
+                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                selectionColor.z = (var379 & 255) / 255.0;
+                selectionColor.w = (var379 >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var173 = this.selection.color;
-                var175 = 1.0;
-                if (var175 == null) {
-                    var175 = 1.0;
+                var var423: h3d.Vector = this.selection.color;
+                var var425: Null<Float> = 1.0;
+                if (var425 == null) {
+                    var425 = 1.0;
                 }
-                var185 = Std.int(cast(var175, Float) * 255.0) << 24 | 16777215;
-                var173.x = (var185 >> 16 & 255) / 255.0;
-                var173.y = (var185 >> 8 & 255) / 255.0;
-                var173.z = (var185 & 255) / 255.0;
-                var173.w = (var185 >>> 24) / 255.0;
+                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                var423.x = (var435 >> 16 & 255) / 255.0;
+                var423.y = (var435 >> 8 & 255) / 255.0;
+                var423.z = (var435 & 255) / 255.0;
+                var423.w = (var435 >>> 24) / 255.0;
             }
-        } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
-            var173 = this.selection.color;
-            var175 = 1.0;
-            if (var175 == null) {
-                var175 = 1.0;
-            }
-            var185 = Std.int(cast(var175, Float) * 255.0) << 24 | 16777215;
-            var173.x = (var185 >> 16 & 255) / 255.0;
-            var173.y = (var185 >> 8 & 255) / 255.0;
-            var173.z = (var185 & 255) / 255.0;
-            var173.w = (var185 >>> 24) / 255.0;
-        }
-        var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
-        selection2.x = var78;
-        var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
-        selection3.y = var101;
-        return;
-    };
+            var selection2: HSprite = this.selection;
+            selection2.posChanged = true;
+            selection2.x = var78;
+            var selection3: HSprite = this.selection;
+            selection3.posChanged = true;
+            selection3.y = var101;
+            return;
+        };
         this.btnOptions = makeText3;
         if (!pr.Game.ME.isScoring() || pr.Game.ME.scoring == null || pr.Game.ME.scoring.startedWithAssistMode != false) {
             var makeText4: Text = Assets.makeText(GetText.inlineL113(Lang.t, "U29_ASSIST_MODE", null), null, true, this.botMenu);
             makeText4.set_textAlign(h2d.Align.Center);
             var interactive4: h2d.Interactive = new h2d.Interactive(makeText4.get_textWidth(), makeText4.get_textHeight(), makeText4, null);
             var var71: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText4, inter: interactive4, cb: function() {
-        this.root.set_visible(false);
-        new AssistMode(this);
-    } };
+                    this.root.set_visible(false);
+                    new AssistMode(this);
+                } };
             this.options.push(var71);
             interactive4.onClick = function(var1: hxd.Event) {
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-        this.options[this.curOptionId].cb();
-    };
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+                this.options[this.curOptionId].cb();
+            };
             interactive4.onOver = (op) -> {
-        var selectionColor: h3d.Vector;
-        var var117: Null<Float>;
-        var var125: Int;
-        var var173: h3d.Vector;
-        var var175: Null<Float>;
-        var var185: Int;
-        var var2: Int = this.options.indexOf(var71, null);
-        var options2: Array<Dynamic> = this.options;
-        if (var2 == options2.length) {
-            var2 = 0;
-        }
-        if (var2 < 0) {
-            var2 = this.options.length - 1;
-        }
-        if (this.curOptionId != var2) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        this.curOptionId = var2;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var78: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var101: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        if (Main.ME.options.assistMode.enabled) {
-            var tText: String = this.options[this.curOptionId].t.text;
-            if (tText == Lang.t.get("U29_ASSIST_MODE", null)) {
-                selectionColor = this.selection.color;
-                var117 = 1.0;
-                if (var117 == null) {
-                    var117 = 1.0;
+                var var2: Int = this.options.indexOf(var71, null);
+                var options2 = this.options;
+                if (var2 == options2.length) {
+                    var2 = 0;
                 }
-                var125 = Std.int(cast(var117, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var125 >> 16 & 255) / 255.0;
-                selectionColor.y = (var125 >> 8 & 255) / 255.0;
-                selectionColor.z = (var125 & 255) / 255.0;
-                selectionColor.w = (var125 >>> 24) / 255.0;
-                this.options[this.curOptionId].t.set_textColor(10060031);
-            } else {
-                this.options[this.curOptionId].t.set_textColor(16777215);
-                var173 = this.selection.color;
-                var175 = 1.0;
-                if (var175 == null) {
-                    var175 = 1.0;
+                if (var2 < 0) {
+                    var2 = this.options.length - 1;
                 }
-                var185 = Std.int(cast(var175, Float) * 255.0) << 24 | 16777215;
-                var173.x = (var185 >> 16 & 255) / 255.0;
-                var173.y = (var185 >> 8 & 255) / 255.0;
-                var173.z = (var185 & 255) / 255.0;
-                var173.w = (var185 >>> 24) / 255.0;
-            }
-        } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
-            var173 = this.selection.color;
-            var175 = 1.0;
-            if (var175 == null) {
-                var175 = 1.0;
-            }
-            var185 = Std.int(cast(var175, Float) * 255.0) << 24 | 16777215;
-            var173.x = (var185 >> 16 & 255) / 255.0;
-            var173.y = (var185 >> 8 & 255) / 255.0;
-            var173.z = (var185 & 255) / 255.0;
-            var173.w = (var185 >>> 24) / 255.0;
-        }
-        var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
-        selection2.x = var78;
-        var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
-        selection3.y = var101;
-        return;
-    };
+                if (this.curOptionId != var2) {
+                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                }
+                this.curOptionId = var2;
+                var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+                var var78: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+                var var101: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+                if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                    var selectionColor: h3d.Vector = this.selection.color;
+                    var var371: Null<Float> = 1.0;
+                    if (var371 == null) {
+                        var371 = 1.0;
+                    }
+                    var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                    selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                    selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                    selectionColor.z = (var379 & 255) / 255.0;
+                    selectionColor.w = (var379 >>> 24) / 255.0;
+                    this.options[this.curOptionId].t.set_textColor(10060031);
+                } else {
+                    this.options[this.curOptionId].t.set_textColor(16777215);
+                    var var423: h3d.Vector = this.selection.color;
+                    var var425: Null<Float> = 1.0;
+                    if (var425 == null) {
+                        var425 = 1.0;
+                    }
+                    var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                    var423.x = (var435 >> 16 & 255) / 255.0;
+                    var423.y = (var435 >> 8 & 255) / 255.0;
+                    var423.z = (var435 & 255) / 255.0;
+                    var423.w = (var435 >>> 24) / 255.0;
+                }
+                var selection2: HSprite = this.selection;
+                selection2.posChanged = true;
+                selection2.x = var78;
+                var selection3: HSprite = this.selection;
+                selection3.posChanged = true;
+                selection3.y = var101;
+                return;
+            };
             this.btnAssist = makeText4;
             if (Main.ME.options.assistMode.enabled) {
                 this.btnAssist.set_textColor(10060031);
@@ -452,190 +361,151 @@ class RichterPause extends Pause {
         makeText6.set_textAlign(h2d.Align.Center);
         var interactive6: h2d.Interactive = new h2d.Interactive(makeText6.get_textWidth(), makeText6.get_textHeight(), makeText6, null);
         var var288: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText6, inter: interactive6, cb: function() {
-        var isScoring: Bool = pr.Game.ME != null && pr.Game.ME.isScoring();
-        var confirmText: String = GetText.inlineL113(Lang.t, "Abandonner la partie en cours ?", null);
-        if (!isScoring) {
-            confirmText = (confirmText : LocaleString).add((Lang.t.untranslated("\n\n") : LocaleString).add(GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null)));
-        }
-        var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        new Confirmation(this, confirmText, () -> {
-        var var19: LaunchMode;
-        if (isScoring) {
-            var ef: Int = 0 | 2;
-            tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, __anon_37826);
-        }
-        this.destroyed = true;
-        Audio.ME.stopMusic(0.3);
-        Main.ME.writeSave();
-        var var33: Main = Main.ME;
-        if (isScoring) {
-            var19 = LaunchMode.NewScoringGame;
-        } else {
-            var19 = LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode);
-        }
-        var33.launchGame(var19, null, null);
-        return;
-        }, __anon_37827, null, null, loadCache2);
-    } };
+                var isScoring: Bool = pr.Game.ME != null && pr.Game.ME.isScoring();
+                var confirmText: String = GetText.inlineL113(Lang.t, "Abandonner la partie en cours ?", null);
+                if (!isScoring) {
+                    confirmText = (confirmText : LocaleString).add((Lang.t.untranslated("\n\n") : LocaleString).add(GetText.inlineL113(Lang.t, "(La progression auprès du Collecteur et les Runes seront conservés)", null)));
+                }
+                var loadCache2: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_start.wav", hxd.res.Sound); }) : hxd.res.Sound);
+                new Confirmation(this, confirmText, () -> {
+                    if (isScoring) {
+                        var baseFlags = 0; var ef = baseFlags | 2;
+                        tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, __anon_37826);
+                    }
+                    this.destroyed = true;
+                    Audio.ME.stopMusic(0.3);
+                    Main.ME.writeSave();
+                    Main.ME.launchGame(isScoring ? LaunchMode.NewScoringGame : LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode),null,null);
+                    return;
+                }, __anon_37827, null, null, loadCache2);
+            } };
         this.options.push(var288);
         interactive6.onClick = function(var1: hxd.Event) {
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-        this.options[this.curOptionId].cb();
-    };
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            this.options[this.curOptionId].cb();
+        };
         interactive6.onOver = (op) -> {
-        var selectionColor: h3d.Vector;
-        var var117: Null<Float>;
-        var var125: Int;
-        var var173: h3d.Vector;
-        var var175: Null<Float>;
-        var var185: Int;
-        var var2: Int = this.options.indexOf(var288, null);
-        var options2: Array<Dynamic> = this.options;
-        if (var2 == options2.length) {
-            var2 = 0;
-        }
-        if (var2 < 0) {
-            var2 = this.options.length - 1;
-        }
-        if (this.curOptionId != var2) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        this.curOptionId = var2;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var78: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var101: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        if (Main.ME.options.assistMode.enabled) {
-            var tText: String = this.options[this.curOptionId].t.text;
-            if (tText == Lang.t.get("U29_ASSIST_MODE", null)) {
-                selectionColor = this.selection.color;
-                var117 = 1.0;
-                if (var117 == null) {
-                    var117 = 1.0;
+            var var2: Int = this.options.indexOf(var288, null);
+            var options2 = this.options;
+            if (var2 == options2.length) {
+                var2 = 0;
+            }
+            if (var2 < 0) {
+                var2 = this.options.length - 1;
+            }
+            if (this.curOptionId != var2) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            }
+            this.curOptionId = var2;
+            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var var78: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var var101: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                var selectionColor: h3d.Vector = this.selection.color;
+                var var371: Null<Float> = 1.0;
+                if (var371 == null) {
+                    var371 = 1.0;
                 }
-                var125 = Std.int(cast(var117, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var125 >> 16 & 255) / 255.0;
-                selectionColor.y = (var125 >> 8 & 255) / 255.0;
-                selectionColor.z = (var125 & 255) / 255.0;
-                selectionColor.w = (var125 >>> 24) / 255.0;
+                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                selectionColor.z = (var379 & 255) / 255.0;
+                selectionColor.w = (var379 >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var173 = this.selection.color;
-                var175 = 1.0;
-                if (var175 == null) {
-                    var175 = 1.0;
+                var var423: h3d.Vector = this.selection.color;
+                var var425: Null<Float> = 1.0;
+                if (var425 == null) {
+                    var425 = 1.0;
                 }
-                var185 = Std.int(cast(var175, Float) * 255.0) << 24 | 16777215;
-                var173.x = (var185 >> 16 & 255) / 255.0;
-                var173.y = (var185 >> 8 & 255) / 255.0;
-                var173.z = (var185 & 255) / 255.0;
-                var173.w = (var185 >>> 24) / 255.0;
+                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                var423.x = (var435 >> 16 & 255) / 255.0;
+                var423.y = (var435 >> 8 & 255) / 255.0;
+                var423.z = (var435 & 255) / 255.0;
+                var423.w = (var435 >>> 24) / 255.0;
             }
-        } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
-            var173 = this.selection.color;
-            var175 = 1.0;
-            if (var175 == null) {
-                var175 = 1.0;
-            }
-            var185 = Std.int(cast(var175, Float) * 255.0) << 24 | 16777215;
-            var173.x = (var185 >> 16 & 255) / 255.0;
-            var173.y = (var185 >> 8 & 255) / 255.0;
-            var173.z = (var185 & 255) / 255.0;
-            var173.w = (var185 >>> 24) / 255.0;
-        }
-        var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
-        selection2.x = var78;
-        var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
-        selection3.y = var101;
-        return;
-    };
+            var selection2: HSprite = this.selection;
+            selection2.posChanged = true;
+            selection2.x = var78;
+            var selection3: HSprite = this.selection;
+            selection3.posChanged = true;
+            selection3.y = var101;
+            return;
+        };
         this.btnRetry = makeText6;
         var makeText7: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Quitter", null), null, true, this.botMenu);
         makeText7.set_textAlign(h2d.Align.Center);
         var interactive5: h2d.Interactive = new h2d.Interactive(makeText7.get_textWidth(), makeText7.get_textHeight(), makeText7, null);
-        var var76: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText7, inter: interactive5, cb: () -> new Confirmation(this, GetText.inlineL113(Lang.t, "Voulez vous retourner à l'écran titre ?", null), (__anon_37831).bind(this), __anon_37834, null, null, null) };
+        var var76: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText7, inter: interactive5, cb: function():Void { new Confirmation(this, GetText.inlineL113(Lang.t, "Voulez vous retourner à l'écran titre ?", null), function():Void {
+                    Main.ME.writeSave();
+                    if (pr.Game.ME.isScoring()) {
+                        var baseFlags = 0; var ef = baseFlags | 2;
+                        tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, __anon_37832);
+                    }
+                    this.destroyed = true;
+                    Main.ME.transition(null, () -> new TitleScreen(null), (null:Null<Float>), null);
+                }, __anon_37834, null, null, null); } };
         this.options.push(var76);
         interactive5.onClick = function(var1: hxd.Event) {
-        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-        this.options[this.curOptionId].cb();
-    };
+            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
+            this.options[this.curOptionId].cb();
+        };
         interactive5.onOver = (op) -> {
-        var selectionColor: h3d.Vector;
-        var var117: Null<Float>;
-        var var125: Int;
-        var var173: h3d.Vector;
-        var var175: Null<Float>;
-        var var185: Int;
-        var var2: Int = this.options.indexOf(var76, null);
-        var options2: Array<Dynamic> = this.options;
-        if (var2 == options2.length) {
-            var2 = 0;
-        }
-        if (var2 < 0) {
-            var2 = this.options.length - 1;
-        }
-        if (this.curOptionId != var2) {
-            Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-        }
-        this.curOptionId = var2;
-        var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-        var var78: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-        var var101: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-        if (Main.ME.options.assistMode.enabled) {
-            var tText: String = this.options[this.curOptionId].t.text;
-            if (tText == Lang.t.get("U29_ASSIST_MODE", null)) {
-                selectionColor = this.selection.color;
-                var117 = 1.0;
-                if (var117 == null) {
-                    var117 = 1.0;
+            var var2: Int = this.options.indexOf(var76, null);
+            var options2 = this.options;
+            if (var2 == options2.length) {
+                var2 = 0;
+            }
+            if (var2 < 0) {
+                var2 = this.options.length - 1;
+            }
+            if (this.curOptionId != var2) {
+                Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+            }
+            this.curOptionId = var2;
+            var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+            var var78: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+            var var101: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+            if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                var selectionColor: h3d.Vector = this.selection.color;
+                var var371: Null<Float> = 1.0;
+                if (var371 == null) {
+                    var371 = 1.0;
                 }
-                var125 = Std.int(cast(var117, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var125 >> 16 & 255) / 255.0;
-                selectionColor.y = (var125 >> 8 & 255) / 255.0;
-                selectionColor.z = (var125 & 255) / 255.0;
-                selectionColor.w = (var125 >>> 24) / 255.0;
+                var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                selectionColor.z = (var379 & 255) / 255.0;
+                selectionColor.w = (var379 >>> 24) / 255.0;
                 this.options[this.curOptionId].t.set_textColor(10060031);
             } else {
                 this.options[this.curOptionId].t.set_textColor(16777215);
-                var173 = this.selection.color;
-                var175 = 1.0;
-                if (var175 == null) {
-                    var175 = 1.0;
+                var var423: h3d.Vector = this.selection.color;
+                var var425: Null<Float> = 1.0;
+                if (var425 == null) {
+                    var425 = 1.0;
                 }
-                var185 = Std.int(cast(var175, Float) * 255.0) << 24 | 16777215;
-                var173.x = (var185 >> 16 & 255) / 255.0;
-                var173.y = (var185 >> 8 & 255) / 255.0;
-                var173.z = (var185 & 255) / 255.0;
-                var173.w = (var185 >>> 24) / 255.0;
+                var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                var423.x = (var435 >> 16 & 255) / 255.0;
+                var423.y = (var435 >> 8 & 255) / 255.0;
+                var423.z = (var435 & 255) / 255.0;
+                var423.w = (var435 >>> 24) / 255.0;
             }
-        } else {
-            this.options[this.curOptionId].t.set_textColor(16777215);
-            var173 = this.selection.color;
-            var175 = 1.0;
-            if (var175 == null) {
-                var175 = 1.0;
-            }
-            var185 = Std.int(cast(var175, Float) * 255.0) << 24 | 16777215;
-            var173.x = (var185 >> 16 & 255) / 255.0;
-            var173.y = (var185 >> 8 & 255) / 255.0;
-            var173.z = (var185 & 255) / 255.0;
-            var173.w = (var185 >>> 24) / 255.0;
-        }
-        var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
-        selection2.x = var78;
-        var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
-        selection3.y = var101;
-        return;
-    };
+            var selection2: HSprite = this.selection;
+            selection2.posChanged = true;
+            selection2.x = var78;
+            var selection3: HSprite = this.selection;
+            selection3.posChanged = true;
+            selection3.y = var101;
+            return;
+        };
         this.btnQuit = makeText7;
         var var314: Null<Int> = 0;
         var var81: Null<Float> = 0.5;
         var var82: Null<Float> = 0.5;
+        var zzSmooth0: Null<Bool> = null;
+        var zzParent0: h2d.Object<Dynamic> = null;
         if (var82 == null) {
             var82 = 0.0;
         }
@@ -646,7 +516,6 @@ class RichterPause extends Pause {
             var314 = 0;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "selectMid", var314);
-        var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
         }
@@ -655,7 +524,6 @@ class RichterPause extends Pause {
         pivot2.centerFactorY = cast(var82, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
@@ -663,9 +531,9 @@ class RichterPause extends Pause {
         this.root.addChildAt(this.selection, 1);
         this.iiWeapon = pr.Game.ME.hero.inventory.getEquippedWeaponOn(0);
         this.iiSkill = pr.Game.ME.hero.inventory.getActiveOn(0);
-        this.weapon = new NewItemDesc(this, this.iiWeapon, -1.0, null);
+        this.weapon = new NewItemDesc(this, this.iiWeapon, (null:h2d.Object<Dynamic>));
         this.root.addChildAt(this.weapon, 2);
-        this.skill = new NewItemDesc(this, this.iiSkill, -1.0, null);
+        this.skill = new NewItemDesc(this, this.iiSkill, (null:h2d.Object<Dynamic>));
         this.root.addChildAt(this.skill, 2);
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_character_sheet.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         pr.Game.ME.hero.activeSkillsManager.saveItemCooldowns();
@@ -713,10 +581,11 @@ class RichterPause extends Pause {
         }
         this.bg.onResize();
         this.title.onResize();
+        {
         var title3: Text = this.title;
         var var98: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var title2: Text = this.title;
-        var var105: Int = Std.int(var98 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
+        var var105: Float = Std.int(var98 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
         title3.posChanged = true;
         title3.x = var105;
         var title4: Text = this.title;
@@ -730,12 +599,14 @@ class RichterPause extends Pause {
         var var115: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var title5: Text = this.title;
         var var121: Float = title5.get_textHeight() * title5.scaleY;
-        var var129: Float = cast(v02, Float) * 0.01 * var115 - Std.int(var121);
+        var var129: Float = (cast(v02, Float) * 0.01 * var115 - Std.int(var121)) * 0.5;
         title4.posChanged = true;
-        title4.y = var129 * 0.5;
-        var v07: Null<Float> = (cast Data.gui.byId.get("pa_paddingLeftRight") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
+        title4.y = var129;
+        }
+        var rpGuiKey = "pa_paddingLeftRight";
+        var v07: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v07 == null) {
-            throw "Castle - GUI : there is no float value for " + "pa_paddingLeftRight";
+            throw "Castle - GUI : there is no float value for " + rpGuiKey;
         }
         var padH: Float = cast(v07, Float) * this.get_pixelScale();
         var var148: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
@@ -756,11 +627,7 @@ class RichterPause extends Pause {
             throw "Castle - GUI : there is no float value for " + var175;
         }
         var process3: Process = bg2.process;
-        var var184: Float = var156 - cast(v03, Float) * 0.01 * var172;
-        var var15: Float = cast(v04, Float) * 0.01;
-        var var189: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var15 *= var189;
-        var itemDescHei: Float = (var184 - var15) * 0.6;
+        var itemDescHei: Float = (var156 - cast(v03, Float) * 0.01 * var172 - cast(v04, Float) * 0.01 * (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) * 0.6;
         this.weapon.onResize(itemDescWid, itemDescHei);
         var weapon2: NewItemDesc = this.weapon;
         var var199: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
@@ -790,42 +657,27 @@ class RichterPause extends Pause {
         botMenu2.set_paddingRight(var237);
         for (var53 in this.options) {
             var53.t.onResize();
-            var var245: Int;
-            var245 = 0;
+            var var245: Int = 0;
             if (this.tierBar != null) {
-                var tierBar2: TierBar;
-                tierBar2 = this.tierBar;
+                var tierBar2: TierBar = this.tierBar;
                 var245 += Std.int(Math.round(tierBar2.widAsk * tierBar2.get_pixelScale()) * 3 + Std.int(2.0 * tierBar2.get_pixelScale()) * 2);
             }
             if (this.heartCounter != null) {
-                var var267: Float;
-                var267 = HeartCounter.WIDTH;
+                var var267: Float = HeartCounter.WIDTH;
                 var245 += Std.int(this.heartCounter.get_pixelScale() * var267);
             }
-            var t2: Text;
-            t2 = var53.t;
+            var t2: Text = var53.t;
             var var279: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            var var290: Float;
-            var290 = (var279 - var245 - this.botMenu.paddingLeft * 2) / this.options.length;
-            var var291: Int;
-            var291 = Std.int(var290);
-            var properties: h2d.Flow.FlowProperties;
-            properties = this.botMenu.getProperties(var53.t);
-            var var60: Null<Int>;
-            var60 = var291;
-            properties.minWidth = var60;
-            t2.maxWidthWanted = cast(var60, Int);
+            var var290: Float = (var279 - var245 - this.botMenu.paddingLeft * 2) / this.options.length;
+            var var291: Int = Std.int(var290);
+            var properties: h2d.Flow.FlowProperties = this.botMenu.getProperties(var53.t);
+            var rpWanted: Float = cast((properties.minWidth = var291), Int);
+            t2.maxWidthWanted = rpWanted;
             t2.onResize();
-            var inter2: h2d.Interactive;
-            inter2 = var53.inter;
-            var properties2: h2d.Flow.FlowProperties;
-            properties2 = this.botMenu.getProperties(var53.t);
-            var minWidth2: Null<Int>;
-            minWidth2 = properties2.minWidth;
-            inter2.width = cast(properties2.minWidth, Int) / var53.t.scaleX;
+            var inter2: h2d.Interactive = var53.inter;
+            inter2.width = cast(this.botMenu.getProperties(var53.t).minWidth, Int) / var53.t.scaleX;
             var53.inter.height = var53.t.get_textHeight();
-            var var313: Int;
-            var313 = Std.int(this.get_pixelScale() * 2.0);
+            var var313: Int = Std.int(this.get_pixelScale() * 2.0);
             this.botMenu.getProperties(var53.t).paddingTop = -var313;
         }
         var botMenu4: h2d.Flow = this.botMenu;
@@ -839,7 +691,8 @@ class RichterPause extends Pause {
         var process4: Process = bg3.process;
         var var329: Float = cast(v05, Float) * 0.01;
         var var334: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        botMenu4.set_minHeight(botMenu3.set_maxHeight(Std.int(var329 * var334)));
+        var rpHeight = var329 * var334;
+        botMenu4.set_minHeight(botMenu3.set_maxHeight(Std.int(rpHeight)));
         this.botMenu.reflow();
         var botMenu5: h2d.Flow = this.botMenu;
         var var347: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -876,35 +729,18 @@ class RichterPause extends Pause {
         var var497: h3d.Vector;
         var var499: Null<Float>;
         var var509: Int;
-        if (Main.ME.options.assistMode.enabled) {
-            if (this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                var selectionColor: h3d.Vector;
-                selectionColor = this.selection.color;
-                var var445: Null<Float>;
+        if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+            var selectionColor: h3d.Vector = this.selection.color;
+            var var445: Null<Float> = 1.0;
+            if (var445 == null) {
                 var445 = 1.0;
-                if (var445 == null) {
-                    var445 = 1.0;
-                }
-                var var453: Int;
-                var453 = Std.int(cast(var445, Float) * 255.0) << 24 | 10060031;
-                selectionColor.x = (var453 >> 16 & 255) / 255.0;
-                selectionColor.y = (var453 >> 8 & 255) / 255.0;
-                selectionColor.z = (var453 & 255) / 255.0;
-                selectionColor.w = (var453 >>> 24) / 255.0;
-                this.options[this.curOptionId].t.set_textColor(10060031);
-            } else {
-                this.options[this.curOptionId].t.set_textColor(16777215);
-                var497 = this.selection.color;
-                var499 = 1.0;
-                if (var499 == null) {
-                    var499 = 1.0;
-                }
-                var509 = Std.int(cast(var499, Float) * 255.0) << 24 | 16777215;
-                var497.x = (var509 >> 16 & 255) / 255.0;
-                var497.y = (var509 >> 8 & 255) / 255.0;
-                var497.z = (var509 & 255) / 255.0;
-                var497.w = (var509 >>> 24) / 255.0;
             }
+            var var453: Int = Std.int(cast(var445, Float) * 255.0) << 24 | 10060031;
+            selectionColor.x = (var453 >> 16 & 255) / 255.0;
+            selectionColor.y = (var453 >> 8 & 255) / 255.0;
+            selectionColor.z = (var453 & 255) / 255.0;
+            selectionColor.w = (var453 >>> 24) / 255.0;
+            this.options[this.curOptionId].t.set_textColor(10060031);
         } else {
             this.options[this.curOptionId].t.set_textColor(16777215);
             var497 = this.selection.color;
@@ -943,845 +779,257 @@ class RichterPause extends Pause {
         if (!this.cd.fastCheck.exists(33554432) && this.controller != null) {
             var var206: Bool;
             if (this.curOptionId < this.options.length - 1) {
-                var controller7: tool.Controller.ControllerAccess;
-                controller7 = this.controller;
-                var var199: Bool;
-                if (!controller7.manualLock && !controller7.parent.isLocked && (controller7.parent.exclusiveId == null || controller7.parent.exclusiveId == controller7.id) && !(Sys.time() < controller7.parent.suspendTimer)) {
-                    var parent3: tool.Controller;
-                    parent3 = controller7.parent;
-                    var var179: Bool;
-                    if (!parent3.padIsDown(parent3.get_bindings().padA[13]) && !parent3.padIsDown(parent3.get_bindings().padB[13]) && !parent3.padIsDown(parent3.get_bindings().padC[13])) {
-                        var var145: Int;
-                        var145 = parent3.get_bindings().primary[13];
-                        var var153: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var145 >= 0 ? hxd.Key.isDown(var145) : false);
-                        var var23: Bool;
-                        if (!var153) {
-                            var var157: Int;
-                            var157 = parent3.get_bindings().secondary[13];
-                            if (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var157 >= 0) {
-                                var23 = hxd.Key.isDown(var157);
-                            } else {
-                                var23 = false;
-                            }
-                        } else {
-                            var23 = true;
-                        }
-                        if (!var23) {
-                            var var169: Int;
-                            var169 = parent3.get_bindings().third[13];
-                            var var25: Bool = (parent3.mode & tool.Controller.ENABLE_KEY != 0 && var169 >= 0 ? hxd.Key.isDown(var169) : false);
-                            var179 = var25;
-                        } else {
-                            var179 = true;
-                        }
-                    } else {
-                        var179 = true;
-                    }
-                    var199 = var179 || parent3.padIsDown(parent3.defaultInputsForDir(13)[0]) || parent3.padIsDown(parent3.defaultInputsForDir(13)[1]);
-                } else {
-                    var199 = false;
-                }
-                var206 = var199 && !this.cd.fastCheck.exists(54525952);
+                var controller7: tool.Controller.ControllerAccess = this.controller;
+                var206 = ((controller7.isDownDir(13)) : Bool) && !this.cd.fastCheck.exists(54525952);
             } else {
-                var controller8: tool.Controller.ControllerAccess;
-                controller8 = this.controller;
-                if (!controller8.manualLock && !controller8.parent.isLocked && (controller8.parent.exclusiveId == null || controller8.parent.exclusiveId == controller8.id) && !(Sys.time() < controller8.parent.suspendTimer)) {
-                    var parent4: tool.Controller;
-                    parent4 = controller8.parent;
-                    var var286: Bool;
-                    if (!parent4.padIsPressed(parent4.get_bindings().padA[13]) && !parent4.padIsPressed(parent4.get_bindings().padB[13]) && !parent4.padIsPressed(parent4.get_bindings().padC[13])) {
-                        var var248: Int;
-                        var248 = parent4.get_bindings().primary[13];
-                        var var258: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var248 >= 0 ? hxd.Key.isPressed(var248) : false);
-                        var var272: Bool;
-                        if (!var258) {
-                            var var262: Int;
-                            var262 = parent4.get_bindings().secondary[13];
-                            if (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var262 >= 0) {
-                                var272 = hxd.Key.isPressed(var262);
-                            } else {
-                                var272 = false;
-                            }
-                        } else {
-                            var272 = true;
-                        }
-                        if (!var272) {
-                            var var276: Int;
-                            var276 = parent4.get_bindings().third[13];
-                            var var26: Bool = (parent4.mode & tool.Controller.ENABLE_KEY != 0 && var276 >= 0 ? hxd.Key.isPressed(var276) : false);
-                            var286 = var26;
-                        } else {
-                            var286 = true;
-                        }
-                    } else {
-                        var286 = true;
-                    }
-                    var206 = var286 || parent4.padIsPressed(parent4.defaultInputsForDir(13)[0]) || parent4.padIsPressed(parent4.defaultInputsForDir(13)[1]);
-                } else {
-                    var206 = false;
-                }
+                var controller8: tool.Controller.ControllerAccess = this.controller;
+                var206 = controller8.isPressedDir(13);
             }
             if (var206) {
-                var var309: Int;
-                var309 = this.curOptionId + 1;
-                if (var309 == this.options.length) {
-                    var309 = 0;
-                }
-                if (var309 < 0) {
-                    var309 = this.options.length - 1;
-                }
-                if (this.curOptionId != var309) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                }
-                this.curOptionId = var309;
-                var globalToLocal2: h2d.col.Point;
-                globalToLocal2 = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-                var var337: Float;
-                var337 = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-                var var356: Float;
-                var356 = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-                var var423: h3d.Vector;
-                var var425: Null<Float>;
-                var var435: Int;
-                if (Main.ME.options.assistMode.enabled) {
-                    if (this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                        var selectionColor: h3d.Vector;
-                        selectionColor = this.selection.color;
-                        var var371: Null<Float>;
-                        var371 = 1.0;
-                        if (var371 == null) {
-                            var371 = 1.0;
-                        }
-                        var var379: Int;
-                        var379 = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
-                        selectionColor.x = (var379 >> 16 & 255) / 255.0;
-                        selectionColor.y = (var379 >> 8 & 255) / 255.0;
-                        selectionColor.z = (var379 & 255) / 255.0;
-                        selectionColor.w = (var379 >>> 24) / 255.0;
-                        this.options[this.curOptionId].t.set_textColor(10060031);
-                    } else {
-                        this.options[this.curOptionId].t.set_textColor(16777215);
-                        var423 = this.selection.color;
-                        var425 = 1.0;
-                        if (var425 == null) {
-                            var425 = 1.0;
-                        }
-                        var435 = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
-                        var423.x = (var435 >> 16 & 255) / 255.0;
-                        var423.y = (var435 >> 8 & 255) / 255.0;
-                        var423.z = (var435 & 255) / 255.0;
-                        var423.w = (var435 >>> 24) / 255.0;
+                {
+                    var var309: Int = this.curOptionId + 1;
+                    if (var309 == this.options.length) {
+                        var309 = 0;
                     }
+                    if (var309 < 0) {
+                        var309 = this.options.length - 1;
+                    }
+                    if (this.curOptionId != var309) {
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                    }
+                    this.curOptionId = var309;
+                }
+                var globalToLocal2: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+                var var337: Float = globalToLocal2.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+                var var356: Float = globalToLocal2.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+                if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                    var selectionColor: h3d.Vector = this.selection.color;
+                    var var371: Null<Float> = 1.0;
+                    if (var371 == null) {
+                        var371 = 1.0;
+                    }
+                    var var379: Int = Std.int(cast(var371, Float) * 255.0) << 24 | 10060031;
+                    selectionColor.x = (var379 >> 16 & 255) / 255.0;
+                    selectionColor.y = (var379 >> 8 & 255) / 255.0;
+                    selectionColor.z = (var379 & 255) / 255.0;
+                    selectionColor.w = (var379 >>> 24) / 255.0;
+                    this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
-                    var423 = this.selection.color;
-                    var425 = 1.0;
+                    var var423: h3d.Vector = this.selection.color;
+                    var var425: Null<Float> = 1.0;
                     if (var425 == null) {
                         var425 = 1.0;
                     }
-                    var435 = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
+                    var var435: Int = Std.int(cast(var425, Float) * 255.0) << 24 | 16777215;
                     var423.x = (var435 >> 16 & 255) / 255.0;
                     var423.y = (var435 >> 8 & 255) / 255.0;
                     var423.z = (var435 & 255) / 255.0;
                     var423.w = (var435 >>> 24) / 255.0;
                 }
-                var selection2: HSprite;
-                selection2 = this.selection;
+                var selection2: HSprite = this.selection;
                 selection2.posChanged = true;
                 selection2.x = var337;
-                var selection3: HSprite;
-                selection3 = this.selection;
+                var selection3: HSprite = this.selection;
                 selection3.posChanged = true;
                 selection3.y = var356;
-                var cd2: Cooldown;
-                cd2 = this.cd;
-                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
-                var cd3: Cooldown;
-                cd3 = this.cd;
+                var cd2: Cooldown = this.cd;
+                var rtTimer4273 = this.cd;
+                cd2._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer4273.baseFps, false, null);
+                var cd3: Cooldown = this.cd;
                 cd3._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var var670: Bool;
             if (this.curOptionId > 0) {
-                var controller9: tool.Controller.ControllerAccess;
-                controller9 = this.controller;
-                var var663: Bool;
-                if (!controller9.manualLock && !controller9.parent.isLocked && (controller9.parent.exclusiveId == null || controller9.parent.exclusiveId == controller9.id) && !(Sys.time() < controller9.parent.suspendTimer)) {
-                    var parent5: tool.Controller;
-                    parent5 = controller9.parent;
-                    var var643: Bool;
-                    if (!parent5.padIsDown(parent5.get_bindings().padA[11]) && !parent5.padIsDown(parent5.get_bindings().padB[11]) && !parent5.padIsDown(parent5.get_bindings().padC[11])) {
-                        var var604: Int;
-                        var604 = parent5.get_bindings().primary[11];
-                        var var614: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var604 >= 0 ? hxd.Key.isDown(var604) : false);
-                        var var628: Bool;
-                        if (!var614) {
-                            var var618: Int;
-                            var618 = parent5.get_bindings().secondary[11];
-                            if (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var618 >= 0) {
-                                var628 = hxd.Key.isDown(var618);
-                            } else {
-                                var628 = false;
-                            }
-                        } else {
-                            var628 = true;
-                        }
-                        if (!var628) {
-                            var var632: Int;
-                            var632 = parent5.get_bindings().third[11];
-                            var var642: Bool = (parent5.mode & tool.Controller.ENABLE_KEY != 0 && var632 >= 0 ? hxd.Key.isDown(var632) : false);
-                            var643 = var642;
-                        } else {
-                            var643 = true;
-                        }
-                    } else {
-                        var643 = true;
-                    }
-                    var663 = var643 || parent5.padIsDown(parent5.defaultInputsForDir(11)[0]) || parent5.padIsDown(parent5.defaultInputsForDir(11)[1]);
-                } else {
-                    var663 = false;
-                }
-                var670 = var663 && !this.cd.fastCheck.exists(54525952);
+                var controller9: tool.Controller.ControllerAccess = this.controller;
+                var670 = ((controller9.isDownDir(11)) : Bool) && !this.cd.fastCheck.exists(54525952);
             } else {
-                var controller10: tool.Controller.ControllerAccess;
-                controller10 = this.controller;
-                if (!controller10.manualLock && !controller10.parent.isLocked && (controller10.parent.exclusiveId == null || controller10.parent.exclusiveId == controller10.id) && !(Sys.time() < controller10.parent.suspendTimer)) {
-                    var parent6: tool.Controller;
-                    parent6 = controller10.parent;
-                    var var750: Bool;
-                    if (!parent6.padIsPressed(parent6.get_bindings().padA[11]) && !parent6.padIsPressed(parent6.get_bindings().padB[11]) && !parent6.padIsPressed(parent6.get_bindings().padC[11])) {
-                        var var712: Int;
-                        var712 = parent6.get_bindings().primary[11];
-                        var var722: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var712 >= 0 ? hxd.Key.isPressed(var712) : false);
-                        var var736: Bool;
-                        if (!var722) {
-                            var var726: Int;
-                            var726 = parent6.get_bindings().secondary[11];
-                            if (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var726 >= 0) {
-                                var736 = hxd.Key.isPressed(var726);
-                            } else {
-                                var736 = false;
-                            }
-                        } else {
-                            var736 = true;
-                        }
-                        if (!var736) {
-                            var var740: Int;
-                            var740 = parent6.get_bindings().third[11];
-                            var var64: Bool = (parent6.mode & tool.Controller.ENABLE_KEY != 0 && var740 >= 0 ? hxd.Key.isPressed(var740) : false);
-                            var750 = var64;
-                        } else {
-                            var750 = true;
-                        }
-                    } else {
-                        var750 = true;
-                    }
-                    var670 = var750 || parent6.padIsPressed(parent6.defaultInputsForDir(11)[0]) || parent6.padIsPressed(parent6.defaultInputsForDir(11)[1]);
-                } else {
-                    var670 = false;
-                }
+                var controller10: tool.Controller.ControllerAccess = this.controller;
+                var670 = controller10.isPressedDir(11);
             }
             if (var670) {
-                var var773: Int;
-                var773 = this.curOptionId - 1;
-                if (var773 == this.options.length) {
-                    var773 = 0;
-                }
-                if (var773 < 0) {
-                    var773 = this.options.length - 1;
-                }
-                if (this.curOptionId != var773) {
-                    Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
-                }
-                this.curOptionId = var773;
-                var globalToLocal3: h2d.col.Point;
-                globalToLocal3 = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
-                var var819: Float;
-                var819 = globalToLocal3.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
-                var var841: Float;
-                var841 = globalToLocal3.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
-                var var917: h3d.Vector;
-                var var919: Null<Float>;
-                var var929: Int;
-                if (Main.ME.options.assistMode.enabled) {
-                    if (this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
-                        var selectionColor2: h3d.Vector;
-                        selectionColor2 = this.selection.color;
-                        var var863: Null<Float>;
-                        var863 = 1.0;
-                        if (var863 == null) {
-                            var863 = 1.0;
-                        }
-                        var var873: Int;
-                        var873 = Std.int(cast(var863, Float) * 255.0) << 24 | 10060031;
-                        selectionColor2.x = (var873 >> 16 & 255) / 255.0;
-                        selectionColor2.y = (var873 >> 8 & 255) / 255.0;
-                        selectionColor2.z = (var873 & 255) / 255.0;
-                        selectionColor2.w = (var873 >>> 24) / 255.0;
-                        this.options[this.curOptionId].t.set_textColor(10060031);
-                    } else {
-                        this.options[this.curOptionId].t.set_textColor(16777215);
-                        var917 = this.selection.color;
-                        var919 = 1.0;
-                        if (var919 == null) {
-                            var919 = 1.0;
-                        }
-                        var929 = Std.int(cast(var919, Float) * 255.0) << 24 | 16777215;
-                        var917.x = (var929 >> 16 & 255) / 255.0;
-                        var917.y = (var929 >> 8 & 255) / 255.0;
-                        var917.z = (var929 & 255) / 255.0;
-                        var917.w = (var929 >>> 24) / 255.0;
+                {
+                    var var773: Int = this.curOptionId - 1;
+                    if (var773 == this.options.length) {
+                        var773 = 0;
                     }
+                    if (var773 < 0) {
+                        var773 = this.options.length - 1;
+                    }
+                    if (this.curOptionId != var773) {
+                        Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
+                    }
+                    this.curOptionId = var773;
+                }
+                var globalToLocal3: h2d.col.Point = this.selection.parent.globalToLocal(this.options[this.curOptionId].t.localToGlobal(null));
+                var var819: Float = globalToLocal3.x + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedWidth * 0.5;
+                var var841: Float = globalToLocal3.y + this.botMenu.getProperties(this.options[this.curOptionId].t).calculatedHeight * 0.5 + Std.int(this.get_pixelScale() * 2.0);
+                if (Main.ME.options.assistMode.enabled && this.options[this.curOptionId].t.text == Lang.t.get("U29_ASSIST_MODE", null)) {
+                    var selectionColor2: h3d.Vector = this.selection.color;
+                    var var863: Null<Float> = 1.0;
+                    if (var863 == null) {
+                        var863 = 1.0;
+                    }
+                    var var873: Int = Std.int(cast(var863, Float) * 255.0) << 24 | 10060031;
+                    selectionColor2.x = (var873 >> 16 & 255) / 255.0;
+                    selectionColor2.y = (var873 >> 8 & 255) / 255.0;
+                    selectionColor2.z = (var873 & 255) / 255.0;
+                    selectionColor2.w = (var873 >>> 24) / 255.0;
+                    this.options[this.curOptionId].t.set_textColor(10060031);
                 } else {
                     this.options[this.curOptionId].t.set_textColor(16777215);
-                    var917 = this.selection.color;
-                    var919 = 1.0;
+                    var var917: h3d.Vector = this.selection.color;
+                    var var919: Null<Float> = 1.0;
                     if (var919 == null) {
                         var919 = 1.0;
                     }
-                    var929 = Std.int(cast(var919, Float) * 255.0) << 24 | 16777215;
+                    var var929: Int = Std.int(cast(var919, Float) * 255.0) << 24 | 16777215;
                     var917.x = (var929 >> 16 & 255) / 255.0;
                     var917.y = (var929 >> 8 & 255) / 255.0;
                     var917.z = (var929 & 255) / 255.0;
                     var917.w = (var929 >>> 24) / 255.0;
                 }
-                var selection4: HSprite;
-                selection4 = this.selection;
+                var selection4: HSprite = this.selection;
                 selection4.posChanged = true;
                 selection4.x = var819;
-                var selection5: HSprite;
-                selection5 = this.selection;
+                var selection5: HSprite = this.selection;
                 selection5.posChanged = true;
                 selection5.y = var841;
-                var cd4: Cooldown;
-                cd4 = this.cd;
-                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * this.cd.baseFps, false, null);
-                var cd5: Cooldown;
-                cd5 = this.cd;
+                var cd4: Cooldown = this.cd;
+                var rtTimer8653 = this.cd;
+                cd4._setCd(54525952, (this.cd.fastCheck.exists(218103808) ? 0.06 : 0.2) * rtTimer8653.baseFps, false, null);
+                var cd5: Cooldown = this.cd;
                 cd5._setCd(218103808, 0.3 * this.cd.baseFps, false, null);
             }
             var controller11: tool.Controller.ControllerAccess = this.controller;
-            var var1162: Bool;
-            if (!controller11.manualLock && !controller11.parent.isLocked && (controller11.parent.exclusiveId == null || controller11.parent.exclusiveId == controller11.id) && !(Sys.time() < controller11.parent.suspendTimer)) {
-                var parent7: tool.Controller;
-                parent7 = controller11.parent;
-                var var1142: Bool;
-                if (!parent7.padIsDown(parent7.get_bindings().padA[12]) && !parent7.padIsDown(parent7.get_bindings().padB[12]) && !parent7.padIsDown(parent7.get_bindings().padC[12])) {
-                    var var1103: Int;
-                    var1103 = parent7.get_bindings().primary[12];
-                    var var1113: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1103 >= 0 ? hxd.Key.isDown(var1103) : false);
-                    var var1127: Bool;
-                    if (!var1113) {
-                        var var1117: Int;
-                        var1117 = parent7.get_bindings().secondary[12];
-                        if (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1117 >= 0) {
-                            var1127 = hxd.Key.isDown(var1117);
-                        } else {
-                            var1127 = false;
-                        }
-                    } else {
-                        var1127 = true;
-                    }
-                    if (!var1127) {
-                        var var1131: Int;
-                        var1131 = parent7.get_bindings().third[12];
-                        var var1141: Bool = (parent7.mode & tool.Controller.ENABLE_KEY != 0 && var1131 >= 0 ? hxd.Key.isDown(var1131) : false);
-                        var1142 = var1141;
-                    } else {
-                        var1142 = true;
-                    }
-                } else {
-                    var1142 = true;
-                }
-                var1162 = var1142 || parent7.padIsDown(parent7.defaultInputsForDir(12)[0]) || parent7.padIsDown(parent7.defaultInputsForDir(12)[1]);
-            } else {
-                var1162 = false;
-            }
+            var var1162: Bool = controller11.isDownDir(12);
             var var1264: Bool;
             if (!var1162) {
-                var controller2: tool.Controller.ControllerAccess;
-                controller2 = this.controller;
-                var var1261: Bool;
-                if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
-                    var parent8: tool.Controller;
-                    parent8 = controller2.parent;
-                    var var1241: Bool;
-                    if (!parent8.padIsDown(parent8.get_bindings().padA[10]) && !parent8.padIsDown(parent8.get_bindings().padB[10]) && !parent8.padIsDown(parent8.get_bindings().padC[10])) {
-                        var var1204: Int;
-                        var1204 = parent8.get_bindings().primary[10];
-                        var var1214: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1204 >= 0 ? hxd.Key.isDown(var1204) : false);
-                        var var1227: Bool;
-                        if (!var1214) {
-                            var var1218: Int;
-                            var1218 = parent8.get_bindings().secondary[10];
-                            if (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1218 >= 0) {
-                                var1227 = hxd.Key.isDown(var1218);
-                            } else {
-                                var1227 = false;
-                            }
-                        } else {
-                            var1227 = true;
-                        }
-                        if (!var1227) {
-                            var var1231: Int;
-                            var1231 = parent8.get_bindings().third[10];
-                            var var67: Bool = (parent8.mode & tool.Controller.ENABLE_KEY != 0 && var1231 >= 0 ? hxd.Key.isDown(var1231) : false);
-                            var1241 = var67;
-                        } else {
-                            var1241 = true;
-                        }
-                    } else {
-                        var1241 = true;
-                    }
-                    var1261 = var1241 || parent8.padIsDown(parent8.defaultInputsForDir(10)[0]) || parent8.padIsDown(parent8.defaultInputsForDir(10)[1]);
-                } else {
-                    var1261 = false;
-                }
-                var1264 = !var1261;
+                var controller2: tool.Controller.ControllerAccess = this.controller;
+                var1264 = !((controller2.isDownDir(10)) : Bool);
             } else {
                 var1264 = false;
             }
             if (var1264) {
-                var cd6: Cooldown;
-                cd6 = this.cd;
+                var cd6: Cooldown = this.cd;
                 for (var1271 in cd6.cdList) {
                     if (var1271.k == 218103808) {
-                        var cdList2: Array<CdInst>;
-                        cdList2 = cast cd6.cdList;
-                        cd6.cdList.remove(var1271);
+                        var cdList2: Array<CdInst> = cast cd6.cdList;
+                        cdList2.remove(var1271);
                         var1271.frames = 0.0;
                         var1271.cb = null;
-                        var k2: Int;
-                        k2 = var1271.k;
                         cd6.fastCheck.remove(var1271.k);
                         break;
                     }
                 }
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
-            var var1361: Bool;
-            if (!controller12.manualLock && !controller12.parent.isLocked && (controller12.parent.exclusiveId == null || controller12.parent.exclusiveId == controller12.id) && !(Sys.time() < controller12.parent.suspendTimer)) {
-                var parent9: tool.Controller;
-                parent9 = controller12.parent;
-                if (!parent9.padIsDown(parent9.get_bindings().padA[27]) && !parent9.padIsDown(parent9.get_bindings().padB[27]) && !parent9.padIsDown(parent9.get_bindings().padC[27])) {
-                    var var1323: Int;
-                    var1323 = parent9.get_bindings().primary[27];
-                    var var1333: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1323 >= 0 ? hxd.Key.isDown(var1323) : false);
-                    var var1347: Bool;
-                    if (!var1333) {
-                        var var1337: Int;
-                        var1337 = parent9.get_bindings().secondary[27];
-                        if (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1337 >= 0) {
-                            var1347 = hxd.Key.isDown(var1337);
-                        } else {
-                            var1347 = false;
-                        }
-                    } else {
-                        var1347 = true;
-                    }
-                    if (!var1347) {
-                        var var1351: Int;
-                        var1351 = parent9.get_bindings().third[27];
-                        var var69: Bool = (parent9.mode & tool.Controller.ENABLE_KEY != 0 && var1351 >= 0 ? hxd.Key.isDown(var1351) : false);
-                        var1361 = var69;
-                    } else {
-                        var1361 = true;
-                    }
-                } else {
-                    var1361 = true;
-                }
-            } else {
-                var1361 = false;
-            }
+            var var1361: Bool = controller12.isDown(27);
             var var1558: Bool;
             if (!var1361) {
-                var controller3: tool.Controller.ControllerAccess;
-                controller3 = this.controller;
-                var var1369: Int;
-                var1369 = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks: Array<Int>;
-                cameraSticks = controller3.getCameraSticks(true);
-                var rightDeadZone2: Null<Float>;
-                rightDeadZone2 = controller3.rightDeadZone;
-                var var1387: Float;
-                if (!controller3.manualLock && !controller3.parent.isLocked && (controller3.parent.exclusiveId == null || controller3.parent.exclusiveId == controller3.id) && !(Sys.time() < controller3.parent.suspendTimer)) {
-                    var parent10: tool.Controller;
-                    parent10 = controller3.parent;
-                    var var1390: Int;
-                    var1390 = parent10.get_bindings().primary[31];
-                    var var1399: Bool = (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1390 >= 0 ? hxd.Key.isDown(var1390) : false);
-                    var var1412: Bool;
-                    if (!var1399) {
-                        var var1403: Int;
-                        var1403 = parent10.get_bindings().secondary[31];
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1403 >= 0) {
-                            var1412 = hxd.Key.isDown(var1403);
-                        } else {
-                            var1412 = false;
-                        }
-                    } else {
-                        var1412 = true;
-                    }
-                    var var76: Bool;
-                    if (!var1412) {
-                        var var1416: Int;
-                        var1416 = parent10.get_bindings().third[31];
-                        if (parent10.mode & tool.Controller.ENABLE_KEY != 0 && var1416 >= 0) {
-                            var76 = hxd.Key.isDown(var1416);
-                        } else {
-                            var76 = false;
-                        }
-                    } else {
-                        var76 = true;
-                    }
-                    if (!(!var76 && !parent10.padIsDown(parent10.get_bindings().padA[31]) && !parent10.padIsDown(parent10.get_bindings().padB[31])) || parent10.padIsDown(parent10.get_bindings().padC[31])) {
-                        var1387 = -1.0 * var1369;
-                    } else {
-                        var parent2: tool.Controller;
-                        parent2 = controller3.parent;
-                        var var1456: Int;
-                        var1456 = parent2.get_bindings().primary[29];
-                        var var1466: Bool = (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1456 >= 0 ? hxd.Key.isDown(var1456) : false);
-                        var var77: Bool;
-                        if (!var1466) {
-                            var var1470: Int;
-                            var1470 = parent2.get_bindings().secondary[29];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1470 >= 0) {
-                                var77 = hxd.Key.isDown(var1470);
-                            } else {
-                                var77 = false;
-                            }
-                        } else {
-                            var77 = true;
-                        }
-                        var var79: Bool;
-                        if (!var77) {
-                            var var1482: Int;
-                            var1482 = parent2.get_bindings().third[29];
-                            if (parent2.mode & tool.Controller.ENABLE_KEY != 0 && var1482 >= 0) {
-                                var79 = hxd.Key.isDown(var1482);
-                            } else {
-                                var79 = false;
-                            }
-                        } else {
-                            var79 = true;
-                        }
-                        if (!(!var79 && !parent2.padIsDown(parent2.get_bindings().padA[29]) && !parent2.padIsDown(parent2.get_bindings().padB[29])) || parent2.padIsDown(parent2.get_bindings().padC[29])) {
-                            var1387 = 1.0 * var1369;
-                        } else {
-                            if (controller3.parent.gc == null) {
-                                var1387 = 0.0;
-                            } else {
-                                var var1520: Float;
-                                var1520 = 0.0;
-                                for (var1524 in cameraSticks) {
-                                    var parent11: tool.Controller;
-                                    parent11 = controller3.parent;
-                                    var parentGc: GamePad;
-                                    parentGc = controller3.parent.gc;
-                                    var var1531: Float;
-                                    if (rightDeadZone2 == null) {
-                                        var1531 = -1.0;
-                                    } else {
-                                        var var1532: Float;
-                                        var1532 = cast(rightDeadZone2, Float);
-                                        var1531 = (var1532 < 0.0 ? 0.0 : (var1532 > 1.0 ? 1.0 : var1532));
-                                    }
-                                    var var1552: Float;
-                                    if (parentGc.device != null) {
-                                        var var1537: Int;
-                                        var1537 = GamePad.MAPPING[var1524];
-                                        var var1546: Float;
-                                        if (var1537 > -1 && var1537 < parentGc.device.values.length) {
-                                            var device2: hxd.Pad;
-                                            device2 = parentGc.device;
-                                            var1546 = parentGc.device.values[var1537];
-                                        } else {
-                                            var1546 = 0.0;
-                                        }
-                                        var var1551: Float = (var1531 < 0.0 ? parentGc.deadZone : var1531);
-                                        var1552 = (-var1551 < var1546 && var1546 < var1551 ? 0.0 : var1546);
-                                    } else {
-                                        var1552 = 0.0;
-                                    }
-                                    var1520 += var1552;
-                                }
-                                var1387 = var1520 * var1369;
-                            }
-                        }
-                    }
-                } else {
-                    var1387 = 0.0;
-                }
-                var1558 = var1387 < 0.0;
+                var controller3: tool.Controller.ControllerAccess = this.controller;
+                var var1369: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks: Array<Int> = controller3.getCameraSticks(true);
+                var back = 31;
+                var forward = 29;
+                var rightDeadZone2: Null<Float> = controller3.rightDeadZone;
+                var1558 = (((if (controller3.isInputLocked()) 0.0 else if (controller3.parent.isHeld(back)) -1.0 * var1369 else if (controller3.parent.isHeld(forward)) 1.0 * var1369 else if (controller3.parent.gc == null) 0.0 else {
+                    var total: Float = 0.0;
+                    for (stick in cameraSticks) total += controller3.parent.gc.stickValue(stick, rightDeadZone2);
+                    total * var1369;
+                })) : Float) < 0.0;
             } else {
                 var1558 = true;
             }
             if (var1558) {
-                var weapon2: NewItemDesc;
-                weapon2 = this.weapon;
-                var var1559: Bool = (weapon2.scrollableMask == null ? false : weapon2.scrollableContentHeight > weapon2.scrollableMask.height);
-                if (var1559) {
-                    var scrollableContent2: h2d.Layers;
-                    scrollableContent2 = weapon2.scrollableContent;
-                    var var1570: Float;
-                    var1570 = scrollableContent2.y - Std.int(weapon2.get_pixelScale() * 5.0);
+                var weapon2: NewItemDesc = this.weapon;
+                if ((((weapon2.scrollableMask == null ? false : weapon2.scrollableContentHeight > weapon2.scrollableMask.height)) : Bool)) {
+                    var scrollableContent2: h2d.Layers = weapon2.scrollableContent;
+                    var var1570: Float = scrollableContent2.y - Std.int(weapon2.get_pixelScale() * 5.0);
                     scrollableContent2.posChanged = true;
                     scrollableContent2.y = var1570;
-                    var scrollableContentY: Float;
-                    scrollableContentY = weapon2.scrollableContent.y;
+                    var scrollableContentY: Float = weapon2.scrollableContent.y;
                     if (scrollableContentY > 0.0) {
-                        var scrollableContent3: h2d.Layers;
-                        scrollableContent3 = weapon2.scrollableContent;
+                        var scrollableContent3: h2d.Layers = weapon2.scrollableContent;
                         scrollableContent3.posChanged = true;
                         scrollableContent3.y = 0.0;
                     }
-                    var var1581: Float;
-                    var1581 = weapon2.scrollableContent.y + weapon2.scrollableContentHeight;
-                    if (var1581 < weapon2.scrollableMask.height) {
-                        var scrollableContent4: h2d.Layers;
-                        scrollableContent4 = weapon2.scrollableContent;
+                    if (((weapon2.scrollableContent.y + weapon2.scrollableContentHeight) : Float) < weapon2.scrollableMask.height) {
+                        var scrollableContent4: h2d.Layers = weapon2.scrollableContent;
                         scrollableContent4.posChanged = true;
                         scrollableContent4.y = weapon2.scrollableMask.height - weapon2.scrollableContentHeight;
                     }
                 }
-                var skill2: NewItemDesc;
-                skill2 = this.skill;
-                var var1594: Bool = (skill2.scrollableMask == null ? false : skill2.scrollableContentHeight > skill2.scrollableMask.height);
-                if (var1594) {
-                    var scrollableContent5: h2d.Layers;
-                    scrollableContent5 = skill2.scrollableContent;
-                    var var1606: Float;
-                    var1606 = scrollableContent5.y - Std.int(skill2.get_pixelScale() * 5.0);
+                var skill2: NewItemDesc = this.skill;
+                if ((((skill2.scrollableMask == null ? false : skill2.scrollableContentHeight > skill2.scrollableMask.height)) : Bool)) {
+                    var scrollableContent5: h2d.Layers = skill2.scrollableContent;
+                    var var1606: Float = scrollableContent5.y - Std.int(skill2.get_pixelScale() * 5.0);
                     scrollableContent5.posChanged = true;
                     scrollableContent5.y = var1606;
-                    var scrollableContentY2: Float;
-                    scrollableContentY2 = skill2.scrollableContent.y;
+                    var scrollableContentY2: Float = skill2.scrollableContent.y;
                     if (scrollableContentY2 > 0.0) {
-                        var scrollableContent6: h2d.Layers;
-                        scrollableContent6 = skill2.scrollableContent;
+                        var scrollableContent6: h2d.Layers = skill2.scrollableContent;
                         scrollableContent6.posChanged = true;
                         scrollableContent6.y = 0.0;
                     }
-                    var var1617: Float;
-                    var1617 = skill2.scrollableContent.y + skill2.scrollableContentHeight;
-                    if (var1617 < skill2.scrollableMask.height) {
-                        var scrollableContent7: h2d.Layers;
-                        scrollableContent7 = skill2.scrollableContent;
+                    if (((skill2.scrollableContent.y + skill2.scrollableContentHeight) : Float) < skill2.scrollableMask.height) {
+                        var scrollableContent7: h2d.Layers = skill2.scrollableContent;
                         scrollableContent7.posChanged = true;
                         scrollableContent7.y = skill2.scrollableMask.height - skill2.scrollableContentHeight;
                     }
                 }
             }
             var controller13: tool.Controller.ControllerAccess = this.controller;
-            var var1708: Bool;
-            if (!controller13.manualLock && !controller13.parent.isLocked && (controller13.parent.exclusiveId == null || controller13.parent.exclusiveId == controller13.id) && !(Sys.time() < controller13.parent.suspendTimer)) {
-                var parent12: tool.Controller;
-                parent12 = controller13.parent;
-                if (!parent12.padIsDown(parent12.get_bindings().padA[26]) && !parent12.padIsDown(parent12.get_bindings().padB[26]) && !parent12.padIsDown(parent12.get_bindings().padC[26])) {
-                    var var1669: Int;
-                    var1669 = parent12.get_bindings().primary[26];
-                    var var1679: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1669 >= 0 ? hxd.Key.isDown(var1669) : false);
-                    var var1693: Bool;
-                    if (!var1679) {
-                        var var1683: Int;
-                        var1683 = parent12.get_bindings().secondary[26];
-                        if (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1683 >= 0) {
-                            var1693 = hxd.Key.isDown(var1683);
-                        } else {
-                            var1693 = false;
-                        }
-                    } else {
-                        var1693 = true;
-                    }
-                    if (!var1693) {
-                        var var1697: Int;
-                        var1697 = parent12.get_bindings().third[26];
-                        var var1707: Bool = (parent12.mode & tool.Controller.ENABLE_KEY != 0 && var1697 >= 0 ? hxd.Key.isDown(var1697) : false);
-                        var1708 = var1707;
-                    } else {
-                        var1708 = true;
-                    }
-                } else {
-                    var1708 = true;
-                }
-            } else {
-                var1708 = false;
-            }
+            var var1708: Bool = controller13.isDown(26);
             var var1921: Bool;
             if (!var1708) {
-                var controller4: tool.Controller.ControllerAccess;
-                controller4 = this.controller;
-                var var1716: Int;
-                var1716 = (Main.ME.options.invertCameraMovements ? -1 : 1);
-                var cameraSticks2: Array<Int>;
-                cameraSticks2 = controller4.getCameraSticks(true);
-                var rightDeadZone3: Null<Float>;
-                rightDeadZone3 = controller4.rightDeadZone;
-                var var1735: Float;
-                if (!controller4.manualLock && !controller4.parent.isLocked && (controller4.parent.exclusiveId == null || controller4.parent.exclusiveId == controller4.id) && !(Sys.time() < controller4.parent.suspendTimer)) {
-                    var parent13: tool.Controller;
-                    parent13 = controller4.parent;
-                    var var1740: Int;
-                    var1740 = parent13.get_bindings().primary[31];
-                    var var1750: Bool = (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1740 >= 0 ? hxd.Key.isDown(var1740) : false);
-                    var var1764: Bool;
-                    if (!var1750) {
-                        var var1754: Int;
-                        var1754 = parent13.get_bindings().secondary[31];
-                        if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1754 >= 0) {
-                            var1764 = hxd.Key.isDown(var1754);
-                        } else {
-                            var1764 = false;
-                        }
-                    } else {
-                        var1764 = true;
-                    }
-                    var var1778: Bool;
-                    if (!var1764) {
-                        var var1768: Int;
-                        var1768 = parent13.get_bindings().third[31];
-                        if (parent13.mode & tool.Controller.ENABLE_KEY != 0 && var1768 >= 0) {
-                            var1778 = hxd.Key.isDown(var1768);
-                        } else {
-                            var1778 = false;
-                        }
-                    } else {
-                        var1778 = true;
-                    }
-                    if (!(!var1778 && !parent13.padIsDown(parent13.get_bindings().padA[31]) && !parent13.padIsDown(parent13.get_bindings().padB[31])) || parent13.padIsDown(parent13.get_bindings().padC[31])) {
-                        var1735 = -1.0 * var1716;
-                    } else {
-                        var parent14: tool.Controller;
-                        parent14 = controller4.parent;
-                        var var1810: Int;
-                        var1810 = parent14.get_bindings().primary[29];
-                        var var1820: Bool = (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1810 >= 0 ? hxd.Key.isDown(var1810) : false);
-                        var var92: Bool;
-                        if (!var1820) {
-                            var var1824: Int;
-                            var1824 = parent14.get_bindings().secondary[29];
-                            if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1824 >= 0) {
-                                var92 = hxd.Key.isDown(var1824);
-                            } else {
-                                var92 = false;
-                            }
-                        } else {
-                            var92 = true;
-                        }
-                        var var93: Bool;
-                        if (!var92) {
-                            var var1837: Int;
-                            var1837 = parent14.get_bindings().third[29];
-                            if (parent14.mode & tool.Controller.ENABLE_KEY != 0 && var1837 >= 0) {
-                                var93 = hxd.Key.isDown(var1837);
-                            } else {
-                                var93 = false;
-                            }
-                        } else {
-                            var93 = true;
-                        }
-                        if (!(!var93 && !parent14.padIsDown(parent14.get_bindings().padA[29]) && !parent14.padIsDown(parent14.get_bindings().padB[29])) || parent14.padIsDown(parent14.get_bindings().padC[29])) {
-                            var1735 = 1.0 * var1716;
-                        } else {
-                            if (controller4.parent.gc == null) {
-                                var1735 = 0.0;
-                            } else {
-                                var var1877: Float;
-                                var1877 = 0.0;
-                                for (var1881 in cameraSticks2) {
-                                    var parent15: tool.Controller;
-                                    parent15 = controller4.parent;
-                                    var parentGc2: GamePad;
-                                    parentGc2 = controller4.parent.gc;
-                                    var var1888: Float;
-                                    if (rightDeadZone3 == null) {
-                                        var1888 = -1.0;
-                                    } else {
-                                        var var1889: Float;
-                                        var1889 = cast(rightDeadZone3, Float);
-                                        var1888 = (var1889 < 0.0 ? 0.0 : (var1889 > 1.0 ? 1.0 : var1889));
-                                    }
-                                    var var1915: Float;
-                                    if (parentGc2.device != null) {
-                                        var var1897: Int;
-                                        var1897 = GamePad.MAPPING[var1881];
-                                        var var1907: Float;
-                                        if (var1897 > -1 && var1897 < parentGc2.device.values.length) {
-                                            var device3: hxd.Pad;
-                                            device3 = parentGc2.device;
-                                            var1907 = parentGc2.device.values[var1897];
-                                        } else {
-                                            var1907 = 0.0;
-                                        }
-                                        var var1912: Float = (var1888 < 0.0 ? parentGc2.deadZone : var1888);
-                                        var1915 = (-var1912 < var1907 && var1907 < var1912 ? 0.0 : var1907);
-                                    } else {
-                                        var1915 = 0.0;
-                                    }
-                                    var1877 += var1915;
-                                }
-                                var1735 = var1877 * var1716;
-                            }
-                        }
-                    }
-                } else {
-                    var1735 = 0.0;
-                }
-                var1921 = var1735 > 0.0;
+                var controller4: tool.Controller.ControllerAccess = this.controller;
+                var var1716: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
+                var cameraSticks2: Array<Int> = controller4.getCameraSticks(true);
+                var back = 31;
+                var forward = 29;
+                var rightDeadZone3: Null<Float> = controller4.rightDeadZone;
+                var1921 = (((if (controller4.isInputLocked()) 0.0 else if (controller4.parent.isHeld(back)) -1.0 * var1716 else if (controller4.parent.isHeld(forward)) 1.0 * var1716 else if (controller4.parent.gc == null) 0.0 else {
+                    var total: Float = 0.0;
+                    for (stick in cameraSticks2) total += controller4.parent.gc.stickValue(stick, rightDeadZone3);
+                    total * var1716;
+                })) : Float) > 0.0;
             } else {
                 var1921 = true;
             }
             if (var1921) {
-                var weapon3: NewItemDesc;
-                weapon3 = this.weapon;
-                var var1924: Bool = (weapon3.scrollableMask == null ? false : weapon3.scrollableContentHeight > weapon3.scrollableMask.height);
-                if (var1924) {
-                    var scrollableContent8: h2d.Layers;
-                    scrollableContent8 = weapon3.scrollableContent;
-                    var var1936: Float;
-                    var1936 = scrollableContent8.y + Std.int(weapon3.get_pixelScale() * 5.0);
+                var weapon3: NewItemDesc = this.weapon;
+                if ((((weapon3.scrollableMask == null ? false : weapon3.scrollableContentHeight > weapon3.scrollableMask.height)) : Bool)) {
+                    var scrollableContent8: h2d.Layers = weapon3.scrollableContent;
+                    var var1936: Float = scrollableContent8.y + Std.int(weapon3.get_pixelScale() * 5.0);
                     scrollableContent8.posChanged = true;
                     scrollableContent8.y = var1936;
-                    var scrollableContentY3: Float;
-                    scrollableContentY3 = weapon3.scrollableContent.y;
+                    var scrollableContentY3: Float = weapon3.scrollableContent.y;
                     if (scrollableContentY3 > 0.0) {
-                        var scrollableContent9: h2d.Layers;
-                        scrollableContent9 = weapon3.scrollableContent;
+                        var scrollableContent9: h2d.Layers = weapon3.scrollableContent;
                         scrollableContent9.posChanged = true;
                         scrollableContent9.y = 0.0;
                     }
-                    var var1947: Float;
-                    var1947 = weapon3.scrollableContent.y + weapon3.scrollableContentHeight;
-                    if (var1947 < weapon3.scrollableMask.height) {
-                        var scrollableContent10: h2d.Layers;
-                        scrollableContent10 = weapon3.scrollableContent;
+                    if (((weapon3.scrollableContent.y + weapon3.scrollableContentHeight) : Float) < weapon3.scrollableMask.height) {
+                        var scrollableContent10: h2d.Layers = weapon3.scrollableContent;
                         scrollableContent10.posChanged = true;
                         scrollableContent10.y = weapon3.scrollableMask.height - weapon3.scrollableContentHeight;
                     }
                 }
-                var skill3: NewItemDesc;
-                skill3 = this.skill;
-                var var1960: Bool = (skill3.scrollableMask == null ? false : skill3.scrollableContentHeight > skill3.scrollableMask.height);
-                if (var1960) {
-                    var scrollableContent11: h2d.Layers;
-                    scrollableContent11 = skill3.scrollableContent;
-                    var var1972: Float;
-                    var1972 = scrollableContent11.y + Std.int(skill3.get_pixelScale() * 5.0);
+                var skill3: NewItemDesc = this.skill;
+                if ((((skill3.scrollableMask == null ? false : skill3.scrollableContentHeight > skill3.scrollableMask.height)) : Bool)) {
+                    var scrollableContent11: h2d.Layers = skill3.scrollableContent;
+                    var var1972: Float = scrollableContent11.y + Std.int(skill3.get_pixelScale() * 5.0);
                     scrollableContent11.posChanged = true;
                     scrollableContent11.y = var1972;
-                    var scrollableContentY4: Float;
-                    scrollableContentY4 = skill3.scrollableContent.y;
+                    var scrollableContentY4: Float = skill3.scrollableContent.y;
                     if (scrollableContentY4 > 0.0) {
-                        var scrollableContent12: h2d.Layers;
-                        scrollableContent12 = skill3.scrollableContent;
+                        var scrollableContent12: h2d.Layers = skill3.scrollableContent;
                         scrollableContent12.posChanged = true;
                         scrollableContent12.y = 0.0;
                     }
-                    var var1983: Float;
-                    var1983 = skill3.scrollableContent.y + skill3.scrollableContentHeight;
-                    if (var1983 < skill3.scrollableMask.height) {
-                        var scrollableContent13: h2d.Layers;
-                        scrollableContent13 = skill3.scrollableContent;
+                    if (((skill3.scrollableContent.y + skill3.scrollableContentHeight) : Float) < skill3.scrollableMask.height) {
+                        var scrollableContent13: h2d.Layers = skill3.scrollableContent;
                         scrollableContent13.posChanged = true;
                         scrollableContent13.y = skill3.scrollableMask.height - skill3.scrollableContentHeight;
                     }
@@ -1790,249 +1038,37 @@ class RichterPause extends Pause {
             var controller14: tool.Controller.ControllerAccess = this.controller;
             var var1999: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
             var cameraSticks3: Array<Int> = controller14.getCameraSticks(true);
+            var back = 31;
+            var forward = 29;
             var rightDeadZone4: Null<Float> = controller14.rightDeadZone;
-            var var2018: Float;
-            if (!controller14.manualLock && !controller14.parent.isLocked && (controller14.parent.exclusiveId == null || controller14.parent.exclusiveId == controller14.id) && !(Sys.time() < controller14.parent.suspendTimer)) {
-                var parent16: tool.Controller;
-                parent16 = controller14.parent;
-                var var2023: Int;
-                var2023 = parent16.get_bindings().primary[31];
-                var var2033: Bool = (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var2023 >= 0 ? hxd.Key.isDown(var2023) : false);
-                var var2047: Bool;
-                if (!var2033) {
-                    var var2037: Int;
-                    var2037 = parent16.get_bindings().secondary[31];
-                    if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var2037 >= 0) {
-                        var2047 = hxd.Key.isDown(var2037);
-                    } else {
-                        var2047 = false;
-                    }
-                } else {
-                    var2047 = true;
-                }
-                var var2061: Bool;
-                if (!var2047) {
-                    var var2051: Int;
-                    var2051 = parent16.get_bindings().third[31];
-                    if (parent16.mode & tool.Controller.ENABLE_KEY != 0 && var2051 >= 0) {
-                        var2061 = hxd.Key.isDown(var2051);
-                    } else {
-                        var2061 = false;
-                    }
-                } else {
-                    var2061 = true;
-                }
-                if (!(!var2061 && !parent16.padIsDown(parent16.get_bindings().padA[31]) && !parent16.padIsDown(parent16.get_bindings().padB[31])) || parent16.padIsDown(parent16.get_bindings().padC[31])) {
-                    var2018 = -1.0 * var1999;
-                } else {
-                    var parent17: tool.Controller;
-                    parent17 = controller14.parent;
-                    var var2093: Int;
-                    var2093 = parent17.get_bindings().primary[29];
-                    var var2103: Bool = (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var2093 >= 0 ? hxd.Key.isDown(var2093) : false);
-                    var var2117: Bool;
-                    if (!var2103) {
-                        var var2107: Int;
-                        var2107 = parent17.get_bindings().secondary[29];
-                        if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var2107 >= 0) {
-                            var2117 = hxd.Key.isDown(var2107);
-                        } else {
-                            var2117 = false;
-                        }
-                    } else {
-                        var2117 = true;
-                    }
-                    var var95: Bool;
-                    if (!var2117) {
-                        var var2121: Int;
-                        var2121 = parent17.get_bindings().third[29];
-                        if (parent17.mode & tool.Controller.ENABLE_KEY != 0 && var2121 >= 0) {
-                            var95 = hxd.Key.isDown(var2121);
-                        } else {
-                            var95 = false;
-                        }
-                    } else {
-                        var95 = true;
-                    }
-                    if (!(!var95 && !parent17.padIsDown(parent17.get_bindings().padA[29]) && !parent17.padIsDown(parent17.get_bindings().padB[29])) || parent17.padIsDown(parent17.get_bindings().padC[29])) {
-                        var2018 = 1.0 * var1999;
-                    } else {
-                        if (controller14.parent.gc == null) {
-                            var2018 = 0.0;
-                        } else {
-                            var var2161: Float;
-                            var2161 = 0.0;
-                            for (var2165 in cameraSticks3) {
-                                var parent18: tool.Controller;
-                                parent18 = controller14.parent;
-                                var parentGc3: GamePad;
-                                parentGc3 = controller14.parent.gc;
-                                var var2172: Float;
-                                if (rightDeadZone4 == null) {
-                                    var2172 = -1.0;
-                                } else {
-                                    var var2173: Float;
-                                    var2173 = cast(rightDeadZone4, Float);
-                                    var2172 = (var2173 < 0.0 ? 0.0 : (var2173 > 1.0 ? 1.0 : var2173));
-                                }
-                                var var2200: Float;
-                                if (parentGc3.device != null) {
-                                    var var2181: Int;
-                                    var2181 = GamePad.MAPPING[var2165];
-                                    var var2192: Float;
-                                    if (var2181 > -1 && var2181 < parentGc3.device.values.length) {
-                                        var device4: hxd.Pad;
-                                        device4 = parentGc3.device;
-                                        var2192 = parentGc3.device.values[var2181];
-                                    } else {
-                                        var2192 = 0.0;
-                                    }
-                                    var var2197: Float = (var2172 < 0.0 ? parentGc3.deadZone : var2172);
-                                    var2200 = (-var2197 < var2192 && var2192 < var2197 ? 0.0 : var2192);
-                                } else {
-                                    var2200 = 0.0;
-                                }
-                                var2161 += var2200;
-                            }
-                            var2018 = var2161 * var1999;
-                        }
-                    }
-                }
-            } else {
-                var2018 = 0.0;
-            }
-            this.lastDy = var2018;
+            this.lastDy = (((if (controller14.isInputLocked()) 0.0 else if (controller14.parent.isHeld(back)) -1.0 * var1999 else if (controller14.parent.isHeld(forward)) 1.0 * var1999 else if (controller14.parent.gc == null) 0.0 else {
+                var total: Float = 0.0;
+                for (stick in cameraSticks3) total += controller14.parent.gc.stickValue(stick, rightDeadZone4);
+                total * var1999;
+            })) : Float);
             var controller5: tool.Controller.ControllerAccess = this.controller;
-            var var2284: Bool;
-            if (!controller5.manualLock && !controller5.parent.isLocked && (controller5.parent.exclusiveId == null || controller5.parent.exclusiveId == controller5.id) && !(Sys.time() < controller5.parent.suspendTimer)) {
-                var parent19: tool.Controller;
-                parent19 = controller5.parent;
-                if (!parent19.padIsPressed(parent19.get_bindings().padA[14]) && !parent19.padIsPressed(parent19.get_bindings().padB[14]) && !parent19.padIsPressed(parent19.get_bindings().padC[14])) {
-                    var var2245: Int;
-                    var2245 = parent19.get_bindings().primary[14];
-                    var var2255: Bool = (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var2245 >= 0 ? hxd.Key.isPressed(var2245) : false);
-                    var var2269: Bool;
-                    if (!var2255) {
-                        var var2259: Int;
-                        var2259 = parent19.get_bindings().secondary[14];
-                        if (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var2259 >= 0) {
-                            var2269 = hxd.Key.isPressed(var2259);
-                        } else {
-                            var2269 = false;
-                        }
-                    } else {
-                        var2269 = true;
-                    }
-                    if (!var2269) {
-                        var var2273: Int;
-                        var2273 = parent19.get_bindings().third[14];
-                        var var2283: Bool = (parent19.mode & tool.Controller.ENABLE_KEY != 0 && var2273 >= 0 ? hxd.Key.isPressed(var2273) : false);
-                        var2284 = var2283;
-                    } else {
-                        var2284 = true;
-                    }
-                } else {
-                    var2284 = true;
-                }
-            } else {
-                var2284 = false;
-            }
-            if (var2284) {
+            if (((controller5.isPressed(14)) : Bool)) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                 this.options[this.curOptionId].cb();
             } else {
                 var var2384: Bool;
                 if (!this.shouldClose) {
-                    var controller6: tool.Controller.ControllerAccess;
-                    controller6 = this.controller;
-                    if (!controller6.manualLock && !controller6.parent.isLocked && (controller6.parent.exclusiveId == null || controller6.parent.exclusiveId == controller6.id) && !(Sys.time() < controller6.parent.suspendTimer)) {
-                        var parent20: tool.Controller;
-                        parent20 = controller6.parent;
-                        if (!parent20.padIsPressed(parent20.get_bindings().padA[16]) && !parent20.padIsPressed(parent20.get_bindings().padB[16]) && !parent20.padIsPressed(parent20.get_bindings().padC[16])) {
-                            var var2345: Int;
-                            var2345 = parent20.get_bindings().primary[16];
-                            var var2355: Bool = (parent20.mode & tool.Controller.ENABLE_KEY != 0 && var2345 >= 0 ? hxd.Key.isPressed(var2345) : false);
-                            var var2369: Bool;
-                            if (!var2355) {
-                                var var2359: Int;
-                                var2359 = parent20.get_bindings().secondary[16];
-                                if (parent20.mode & tool.Controller.ENABLE_KEY != 0 && var2359 >= 0) {
-                                    var2369 = hxd.Key.isPressed(var2359);
-                                } else {
-                                    var2369 = false;
-                                }
-                            } else {
-                                var2369 = true;
-                            }
-                            if (!var2369) {
-                                var var2373: Int;
-                                var2373 = parent20.get_bindings().third[16];
-                                var var2383: Bool = (parent20.mode & tool.Controller.ENABLE_KEY != 0 && var2373 >= 0 ? hxd.Key.isPressed(var2373) : false);
-                                var2384 = var2383;
-                            } else {
-                                var2384 = true;
-                            }
-                        } else {
-                            var2384 = true;
-                        }
-                    } else {
-                        var2384 = false;
-                    }
+                    var controller6: tool.Controller.ControllerAccess = this.controller;
+                    var2384 = controller6.isPressed(16);
                 } else {
                     var2384 = true;
                 }
                 var var2469: Bool;
                 if (!var2384) {
-                    var controller15: tool.Controller.ControllerAccess;
-                    controller15 = this.controller;
-                    if (!controller15.manualLock && !controller15.parent.isLocked && (controller15.parent.exclusiveId == null || controller15.parent.exclusiveId == controller15.id) && !(Sys.time() < controller15.parent.suspendTimer)) {
-                        var parent21: tool.Controller;
-                        parent21 = controller15.parent;
-                        if (!parent21.padIsPressed(parent21.get_bindings().padA[8]) && !parent21.padIsPressed(parent21.get_bindings().padB[8]) && !parent21.padIsPressed(parent21.get_bindings().padC[8])) {
-                            var var2430: Int;
-                            var2430 = parent21.get_bindings().primary[8];
-                            var var2440: Bool = (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var2430 >= 0 ? hxd.Key.isPressed(var2430) : false);
-                            var var2454: Bool;
-                            if (!var2440) {
-                                var var2444: Int;
-                                var2444 = parent21.get_bindings().secondary[8];
-                                if (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var2444 >= 0) {
-                                    var2454 = hxd.Key.isPressed(var2444);
-                                } else {
-                                    var2454 = false;
-                                }
-                            } else {
-                                var2454 = true;
-                            }
-                            if (!var2454) {
-                                var var2458: Int;
-                                var2458 = parent21.get_bindings().third[8];
-                                var var2468: Bool = (parent21.mode & tool.Controller.ENABLE_KEY != 0 && var2458 >= 0 ? hxd.Key.isPressed(var2458) : false);
-                                var2469 = var2468;
-                            } else {
-                                var2469 = true;
-                            }
-                        } else {
-                            var2469 = true;
-                        }
-                    } else {
-                        var2469 = false;
-                    }
+                    var controller15: tool.Controller.ControllerAccess = this.controller;
+                    var2469 = controller15.isPressed(8);
                 } else {
                     var2469 = true;
                 }
                 if (var2469) {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
-                    var tw2: Tweenie;
-                    tw2 = this.tw;
-                    
-
-                    
-                    
-
-                    
-
-                    tw2.create_(function(): Dynamic { return this.root.alpha; }, function(var1: Dynamic): Void { this.root.alpha = cast(var1, Float); }, cast 1, 0.0, null, 100.0).onEnd = () -> this.destroyed = true;
+                    var tw2: Tweenie = this.tw;
+                    tw2.create_(function(): Dynamic { return this.root.alpha; }, function(var1: Dynamic): Void { this.root.alpha = cast(var1, Float); }, cast 1, 0.0, null, 100.0).onEnd = function(): Void { this.destroyed = true; };
                     if (this.controller != null) {
                         this.controller.dispose();
                     }

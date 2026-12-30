@@ -212,7 +212,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             var arg0Cd: tool.Cooldown = this.cd;
             var var31: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1688207360);
-            if (get2 == null || !(var31 < get2.frames) || !false) {
+            if (!(get2 != null && var31 < get2.frames && false)) {
                 if (var31 <= 0.0 && get2 != null) {
                     if (get2 != null) {
                         arg0Cd.cdList.remove(get2);
@@ -259,26 +259,37 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         a.fxStartFrame = 10;
         a.dynOnFxFrame = () -> {
-        var var36: Float;
-        var fx2: Fx = this._level.fx;
-        var sbFx2: HSpriteBatch = this.sbFx;
-        var var6: DynamicLoadAtlas = DynamicLoadAtlas.FxServante;
-        var var8: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        if (this.spr != null) {
-            var36 = this.spr.y;
-        } else {
-            var36 = (this.cy + this.yr) * 24.0;
-        }
-        var p: HParticle = fx2.playDynamicAtlasAnim(sbFx2, var6, "fxServanteCAtkC", var8, var36, this.dir, false, false, 1.0, a.getCastSpeed());
+            var p = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteCAtkC", (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.dir, 1.0, a.getCastSpeed());
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
-        a.dynOnExecute = function(arg0: Float): Void { __anon_27037(__ClosureCtx_12019.Ctx(this, inf), arg0); };
-        a.dynOnTouchEntity = function(arg0: Entity): Void { __anon_27038(__ClosureCtx_12019.Ctx(this, inf), arg0); };
+        a.dynOnExecute = function(arg0: Float): Void {
+            var cd2: tool.Cooldown = this.cd;
+            var bossRushModifiers2: { var enabled: Bool; var modifiersEnabled: Bool; } = this.bossRushModifiers;
+            var var27: Float;
+            if (bossRushModifiers2.enabled && !this.bossRushModifiers.modifiersEnabled) {
+                    var27 = cast(inf.props.stunTime, Float) * 1.4;
+                } else {
+                    var27 = cast(inf.props.stunTime, Float);
+            }
+            cd2._setF(618659840, var27 * this.cd.baseFps, false);
+            var activeAmazonLength: Int = this.manager.activeAmazon.length;
+            if (activeAmazonLength == 1) {
+                var cd3: tool.Cooldown = this.cd;
+                cd3._setF(-1721761792, cast(inf.props.stunTime, Float) * this.cd.baseFps, false);
+            }
+            this.move.stop();
+        };
+        a.dynOnTouchEntity = function(arg0: Entity): Void {
+            var power2: Dynamic = inf.power;
+            var var18: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power2, var18);
+            tool.atk.AttackUtils.hit(a, arg0);
+        };
         var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("atkB");
         var a1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        w = inf1.radius * 24.0;
-        h = 48.0;
+        var w = inf1.radius * 24.0;
+        var h = 48.0;
         var area1: tool.Area = new tool.Area(w, h);
         area1.setRelativePos(this, w * 0.5, this.hei / 2.0 - h / 2.0);
         a1.areas.push(area1);
@@ -297,17 +308,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         a1.fxStartFrame = 12;
         a1.dynOnFxFrame = () -> {
-        var var36: Float;
-        var fx2: Fx = this._level.fx;
-        var sbFx2: HSpriteBatch = this.sbFx;
-        var var6: DynamicLoadAtlas = DynamicLoadAtlas.FxServante;
-        var var8: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        if (this.spr != null) {
-            var36 = this.spr.y;
-        } else {
-            var36 = (this.cy + this.yr) * 24.0;
-        }
-        var p: HParticle = fx2.playDynamicAtlasAnim(sbFx2, var6, "fxServanteCAtkB", var8, var36, this.dir, false, false, 1.0, a1.getCastSpeed());
+            var p = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteCAtkB", (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.dir, 1.0, a1.getCastSpeed());
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
@@ -327,8 +328,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("atkA");
         var a2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
-        w = inf2.radius * 24.0;
-        h = 48.0;
+        var w = inf2.radius * 24.0;
+        var h = 48.0;
         var area11: tool.Area = new tool.Area(w, h);
         area11.setRelativePos(this, w * 0.5, this.hei / 2.0 - h / 2.0);
         a2.areas.push(area11);
@@ -347,17 +348,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         a2.fxStartFrame = 12;
         a2.dynOnFxFrame = () -> {
-        var var36: Float;
-        var fx2: Fx = this._level.fx;
-        var sbFx2: HSpriteBatch = this.sbFx;
-        var var6: DynamicLoadAtlas = DynamicLoadAtlas.FxServante;
-        var var8: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        if (this.spr != null) {
-            var36 = this.spr.y;
-        } else {
-            var36 = (this.cy + this.yr) * 24.0;
-        }
-        var p: HParticle = fx2.playDynamicAtlasAnim(sbFx2, var6, "fxServanteCAtkA", var8, var36, this.dir, false, false, 1.0, a2.getCastSpeed());
+            var p = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteCAtkA", (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.dir, 1.0, a2.getCastSpeed());
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
@@ -377,44 +368,47 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("dashAtk");
         var a3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
-        var distToTarget: Array<Float> = [0.0];
-        var angleToTarget: Array<Float> = [0.0];
-        var fxStartY: Array<Float> = [0.0];
-        var spinFeedbackStarted: Array<Bool> = [false];
-        var startSpinFeedback: (Void -> Void) = () -> __anon_27051(__ClosureCtx_12022.Ctx(this, a3, spinFeedbackStarted));
+        var distToTarget: Float = 0.0;
+        var angleToTarget: Float = 0.0;
+        var fxStartY: Float = 0.0;
+        var spinFeedbackStarted: Bool = false;
+        var startSpinFeedback: (Void -> Void) = function(): Void {
+                if (spinFeedbackStarted) {
+                    return;
+                }
+                spinFeedbackStarted = true;
+                a3.playReleaseSfx(null, function(): Bool {
+                if (!this.spinning) {
+                    var oldSkill = this.getOldSkill("dashAtk");
+                    if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
+                        throw "Not a OldMobSkill: " + "dashAtk";
+                    }
+            return Std.downcast(oldSkill, tool.skill.OldMobSkill).chargeF > 0.0;
+            }
+                    return true;
+            }, true);
+        };
         a3.dynOnChargeStart = () -> {
-        var var9: Float;
-        var var1: Array<Dynamic> = spinFeedbackStarted;
-        var1[0] = false;
-        var var8: tool.skill.OldMobSkill = a3;
-        var bossRushModifiers2: { var enabled: Bool; var modifiersEnabled: Bool; } = this.bossRushModifiers;
-        if (bossRushModifiers2.modifiersEnabled) {
-            var9 = this.brutalBossRushModifiers.dashChargeMultiplier;
-        } else {
-            var9 = 1.0;
-        }
-        var8.setChargeMul(var9);
+        spinFeedbackStarted = false;
+            a3.setChargeMul(this.bossRushModifiers.modifiersEnabled ? this.brutalBossRushModifiers.dashChargeMultiplier : 1.0);
         this.spr.get_anim().play("wallJump", null, null).onEnd(startSpinFeedback);
         this.spr.get_anim().play(inf3.execAnim, 99999, true);
         a3.playChargeSfx(null, null);
         var var84: Float = 3.141592653589793 + Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.targetWallPos.y * 24, (this.cx + this.xr) * 24.0 - this.targetWallPos.x * 24);
-        var var30: Array<Float> = angleToTarget;
-        var30[0] = var84;
+        angleToTarget = var84;
         var var94: Float = this.cx + this.xr;
         var var104: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
         var var110: Float = this.targetWallPos.x + 0.5;
         var var115: Float = this.targetWallPos.y + 0.5;
         var var121: Float = Math.sqrt((var94 - var110) * (var94 - var110) + (var104 - var115) * (var104 - var115));
-        var var122: Array<Float> = distToTarget;
-        var122[0] = var121;
-        var var128: Array<Float> = fxStartY;
-        var128[0] = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        distToTarget = var121;
+        fxStartY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         return;
     };
         a3.dynOnCharging = (inf) -> {
         var propsTriggerDelay: Float = cast(inf3.props.triggerDelay, Float);
         if (propsTriggerDelay < inf) {
-            this._level.fx.amazonBrutalDash((this.cx + this.xr) * 24.0, fxStartY[0], distToTarget[0] * 24.0, angleToTarget[0], inf, 15637265);
+            this._level.fx.amazonBrutalDash((this.cx + this.xr) * 24.0, fxStartY, distToTarget * 24.0, angleToTarget, inf, 15637265);
         }
         return;
     };
@@ -435,39 +429,20 @@ class AmazonBrutal extends en.mob.AmazonBase {
         s.useSoundsFromMob(this.infTeleport);
         s.setTimers(this.infTeleport.charge, this.infTeleport.coolDown, null);
         s.dynOnCharging = function(r: Float) {
-        var var16: Bool;
-        var var39: Float;
         var get2: tool.Cooldown.CdInst;
         var cdInst: tool.Cooldown.CdInst;
-        var var55: Bool;
         if (r > 0.3 && !this.onWall) {
             this.spr.get_anim().play(this.infTeleport.chargeAnim, null, null);
         }
+        var var55: Bool;
         if (r >= 0.4) {
             var arg0Cd: tool.Cooldown = this.cd;
             var cdBaseFps: Float = this.cd.baseFps;
+            var var16: Bool;
             if (arg0Cd.fastCheck.exists(-1740636160)) {
                 var16 = true;
             } else {
-                var39 = Math.ffloor(cdBaseFps * 1000.0) / 1000.0;
-                get2 = arg0Cd.fastCheck.get(-1740636160);
-                if (get2 == null || !(var39 < get2.frames) || !false) {
-                    if (var39 <= 0.0 && get2 != null) {
-                        if (get2 != null) {
-                            arg0Cd.cdList.remove(get2);
-                            get2.frames = 0.0;
-                            arg0Cd.fastCheck.remove(get2.k);
-                        }
-                    } else {
-                        if (get2 != null) {
-                            get2.frames = var39;
-                        } else {
-                            cdInst = new tool.Cooldown.CdInst(-1740636160, var39);
-                            arg0Cd.fastCheck.set(-1740636160, cdInst);
-                            arg0Cd.cdList.push(cdInst);
-                        }
-                    }
-                }
+                    arg0Cd._setF(-1740636160, cdBaseFps, false);
                 var16 = false;
             }
             var55 = !var16;
@@ -477,7 +452,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         if (var55) {
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, null, 16776960, cast 1, this.infTeleport.charge * 0.8, false);
             var var66: Float = (this.teleportTo.cx + 0.5) * 24.0;
-            var var71: Int = (this.teleportTo.cy + 1) * 24;
+            var var71: Float = (this.teleportTo.cy + 1) * 24;
             o.posChanged = true;
             o.x = var66;
             o.posChanged = true;
@@ -489,12 +464,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
         s.dynOnInterrupt = function(_arg): Void { this.tpResistance(false); };
         s.dynOnChargeStart = () -> {
         var cdInst: tool.Cooldown.CdInst;
-        var var156: String;
-        var var169: String;
-        var var188: Int;
-        var d: Float;
         this.tpResistance(true);
-        this.cd._setS(1061158912, (this.infTeleport.charge + this.infTeleport.coolDown), false);
+        this.cd._setF(1061158912, (this.infTeleport.charge + this.infTeleport.coolDown) * this.cd.baseFps, false);
         var audioTmp1 = this._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
         audioTmp1.playEventAt((cast loaderTmp1.loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -527,9 +498,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 this.dashPhase = false;
                 this.walking = false;
             } else {
-                if (this.inBossRoom()) {
-                    var156 = this.skillsPattern[this.currentSkill];
-                    if (var156 != "dashAtk") {
+                var var169: String;
+            if (this.inBossRoom() && this.skillsPattern[this.currentSkill] != "dashAtk") {
                         this.teleportCloseToHero(true);
                     } else {
                         if (this.cd.fastCheck.exists(1056964608)) {
@@ -540,30 +510,10 @@ class AmazonBrutal extends en.mob.AmazonBase {
                                 this.teleportTo.cy = this.spotInBossRoom.cy;
                             }
                         }
-                    }
-                } else {
-                    if (this.cd.fastCheck.exists(1056964608)) {
-                        var169 = this.skillsPattern[this.currentSkill];
-                        if (var169 == "dashAtk") {
-                            this.findSpotInBossRoom();
-                            this.teleportTo.cx = this.spotInBossRoom.cx;
-                            this.teleportTo.cy = this.spotInBossRoom.cy;
-                        }
-                    }
                 }
             }
         }
-        var teleportToCx: Int = this.teleportTo.cx;
-        if (this.cx < teleportToCx) {
-            var188 = 1;
-        } else {
-            var teleportToCx2: Int = this.teleportTo.cx;
-            if (teleportToCx2 < this.cx) {
-                var188 = -1;
-            } else {
-                var188 = this.dir;
-            }
-        }
+            var var188 = (this.teleportTo.cx > this.cx ? 1 : (this.teleportTo.cx < this.cx ? -1 : this.dir));
         var var196: Int = (var188 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var196) {
             this.onDirChange(var196);
@@ -573,17 +523,40 @@ class AmazonBrutal extends en.mob.AmazonBase {
         if (this.inBossRoom()) {
             this.addAfterImage((this.teleportTo.cx + 4 * this.dir * -1) * 24, (this.teleportTo.cy - 4) * 24, this.dir);
         }
-        var chargeF2: Float = s.chargeF;
-        if (chargeF2 > 0.0) {
-            d = s.framesToSec(s.chargeF);
-        } else {
-            d = 0.0;
-        }
+            var d = s.chargeF > 0.0 ? s.framesToSec(s.chargeF) : 0.0;
         this._level.fx.teleportArrival((this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, d, 15286550);
         this._level.fx.aggressiveTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 15286550, d * 0.7, d * 0.3);
         return;
     };
-        s.dynOnChargeComplete = function(): Void { __anon_27060(__ClosureCtx_12032.Ctx(this, s)); };
+        s.dynOnChargeComplete = function(): Void {
+            this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0 * 24.0, ((this.teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - this.hei * 0.5, 16612096);
+            this.spr.get_anim().play(this.infTeleport.execAnim, null, null).onEnd(() -> this.spr.get_anim().stopWithStateAnims());
+            if (this.tpAwayFromHeroBool || this.fledChase) {
+                    s.playReleaseSfx(null, null);
+                    this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
+                } else {
+                    this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
+                    s.playReleaseSfx(null, null);
+                }
+            this.nextIsTPBool = false;
+            this.onWall = false;
+            var var128: String;
+            var var131: tool.Cooldown;
+            if (this.cd.fastCheck.exists(1056964608) || this.cd.fastCheck.exists(153092096)) {
+                    var128 = this.skillsPattern[this.currentSkill];
+                    if (var128 == "dashAtk") {
+                        this.startClimbing();
+                        var131 = this.cd;
+                        var131._unsetK(1056964608);
+                    }
+                }
+            this.tpResistance(false);
+            if (!this.onWall) {
+                var cd2: tool.Cooldown = this.cd;
+                cd2._setF(618659840, cast(this.infTeleport.props.stunTime, Float) * this.cd.baseFps, false);
+            }
+            this.unlockAi();
+        };
     }
 
     public function findSpotInBossRoom(): Void {

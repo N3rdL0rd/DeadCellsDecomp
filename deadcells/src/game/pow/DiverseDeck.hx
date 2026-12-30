@@ -777,16 +777,16 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                 if (mob == null) {
                     var55 = 99999.0;
                 } else {
+                    var rpHalf = 0.020833333333333332;
                     var var62: Float;
                     var62 = owner2.cx + owner2.xr - (mob.cx + mob.xr);
                     var var75: Float;
-                    var75 = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (mob.cy + mob.yr - 0.020833333333333332 * mob.hei);
+                    var75 = owner2.cy + owner2.yr - rpHalf * owner2.hei - (mob.cy + mob.yr - rpHalf * mob.hei);
                     var55 = var62 * var62 + var75 * var75;
                 }
                 var15 = Math.sqrt(var55);
             }
             var var25: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-            var var30: String;
             if (this.item == null) {
                 var25 = null;
             } else {
@@ -797,6 +797,7 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                     dataItem = Data.item;
                     var kind2: tool.InventItemKind;
                     kind2 = item3.kind;
+                    var var30: String;
                     switch (kind2) {
                         case Weapon(enumParam317):
                             var30 = enumParam317;
@@ -830,8 +831,7 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                 var25 = (cast item3._itemData);
             }
             if (cast(var25.props.distance, Float) >= var15) {
-                var paramEffects: Array<Dynamic>;
-                paramEffects = mob.getAllAffects();
+                var paramEffects = mob.getAllAffects();
                 var higherDamageType: Null<Int>;
                 higherDamageType = null;
                 var higherDamage: Float;
@@ -839,22 +839,15 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                 if (paramEffects != null) {
                     for (effectList in paramEffects) {
                         if (effectList.length > 0) {
-                            if (effectList[0].a != 89) {
-                                if (effectList[0].a != 90) {
-                                    if (effectList[0].a != 88) {
-                                        if (effectList[0].a != 91) {
-                                            continue;
-                                        }
+                            if (effectList[0].a == 89 || effectList[0].a == 90 || effectList[0].a == 88 || effectList[0].a == 91) {
+                                for (aff in effectList) {
+                                    var effectTotDmg: Float;
+                                    effectTotDmg = aff.val * super.framesToSec(aff.t);
+                                    totalDamage += effectTotDmg;
+                                    if (higherDamage < effectTotDmg) {
+                                        higherDamage = effectTotDmg;
+                                        higherDamageType = aff.a;
                                     }
-                                }
-                            }
-                            for (aff in (cast effectList : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
-                                var effectTotDmg: Float;
-                                effectTotDmg = aff.val * super.framesToSec(aff.t);
-                                totalDamage += effectTotDmg;
-                                if (higherDamage < effectTotDmg) {
-                                    higherDamage = effectTotDmg;
-                                    higherDamageType = aff.a;
                                 }
                             }
                         }
@@ -874,6 +867,7 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                             dataItem2 = Data.item;
                             var kind3: tool.InventItemKind;
                             kind3 = item4.kind;
+                            var var30: String;
                             switch (kind3) {
                                 case Weapon(enumParam329):
                                     var30 = enumParam329;
@@ -918,52 +912,21 @@ class DiverseDeckCatalyst extends pow.DiverseDeck.DiverseDeckBase {
                     atk.removeTag(5);
                     atk.breachBonus = -1.0;
                     FlashLight.create(this.owner._level, (mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, 11141120, 60.0, 2.5, 1.5, null);
-                    if (higherDamageType == null) {
-                        var var209: String = (higherDamageType == null ? null : Std.string(higherDamageType));
-                        var var210: String;
-                        var210 = "Unauthorized higherDamageType " + var209;
-                        var var46: haxe.PosInfos;
-                        var46 = cast {};
-                        var46.fileName = "src/pow/DiverseDeck.hx";
-                        var46.lineNumber = 247;
-                        var46.className = "pow.DiverseDeckCatalyst";
-                        var30 = "doActive";
-                        var46.methodName = "doActive";
-                        tool.log.LogUtils.logError(var210, var46);
-                    } else {
-                        var var214: Int;
-                        var214 = cast(higherDamageType, Int);
-                        var var216: String;
-                        var var217: String;
-                        var var218: haxe.PosInfos;
-                        switch (var214) {
-                            case 88:
-                                this.owner._level.fx.fireNova((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, mob.radius * 0.25 * 24.0);
-                                atk.dmgType = DamageType.Fire;
-                            case 89:
-                                this.owner._level.fx.bloodNova((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, mob.radius * 0.25 * 24.0);
-                                atk.dmgType = DamageType.Bleed;
-                            case 90:
-                                this.owner._level.fx.liquidNova((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, mob.radius * 0.25 * 24.0, 2575891, 2575891, 2575891, 3700253, 1584908);
-                                atk.dmgType = DamageType.Poison;
-                            case 91:
-                                this.owner._level.fx.electricArea(mob, mob.radius * 0.25 * 24.0, 16777215, 16760576);
-                                atk.dmgType = DamageType.Electricity;
-                            default:
-                                if (higherDamageType == null) {
-                                    var216 = null;
-                                } else {
-                                    var216 = Std.string(higherDamageType);
-                                }
-                                var217 = "Unauthorized higherDamageType " + var216;
-                                var218 = cast {};
-                                var218.fileName = "src/pow/DiverseDeck.hx";
-                                var218.lineNumber = 247;
-                                var218.className = "pow.DiverseDeckCatalyst";
-                                var30 = "doActive";
-                                var218.methodName = "doActive";
-                                tool.log.LogUtils.logError(var217, var218);
-                        }
+                    switch (higherDamageType) {
+                        case 88:
+                            this.owner._level.fx.fireNova((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, mob.radius * 0.25 * 24.0);
+                            atk.dmgType = DamageType.Fire;
+                        case 89:
+                            this.owner._level.fx.bloodNova((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, mob.radius * 0.25 * 24.0);
+                            atk.dmgType = DamageType.Bleed;
+                        case 90:
+                            this.owner._level.fx.liquidNova((mob.cx + mob.xr) * 24.0, (mob.cy + mob.yr) * 24.0 - mob.hei * 0.5, mob.radius * 0.25 * 24.0, 2575891, 2575891, 2575891, 3700253, 1584908);
+                            atk.dmgType = DamageType.Poison;
+                        case 91:
+                            this.owner._level.fx.electricArea(mob, mob.radius * 0.25 * 24.0, 16777215, 16760576);
+                            atk.dmgType = DamageType.Electricity;
+                        default:
+                            tool.log.LogUtils.logError("Unauthorized higherDamageType " + (higherDamageType == null ? null : Std.string(higherDamageType)), {fileName: "src/pow/DiverseDeck.hx", lineNumber: 247, className: "pow.DiverseDeckCatalyst", methodName: "doActive"});
                     }
                     tool.atk.AttackUtils.hit(atk, mob);
                 }

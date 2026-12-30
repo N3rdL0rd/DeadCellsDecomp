@@ -2,7 +2,7 @@
 
 This project reconstructs the Haxe source of Dead Cells v35 for PC. Modders and speedrunners can use the source to study game mechanics. The project does not provide a mod loader.
 
-The source builds to HashLink bytecode, but some functions are incomplete or differ from the original. The [Linux](docs/progress/index.html) and [Windows](docs/progress/windows/index.html) progress pages show match counts and per-class scores.
+The source builds to HashLink bytecode. In the Linux build, every compared game function matches the original, either opcode for opcode or by behavioural equivalence. The [Linux](docs/progress/index.html) and [Windows](docs/progress/windows/index.html) progress pages show match counts and per-class scores.
 
 ## Structure
 

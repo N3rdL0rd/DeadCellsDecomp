@@ -60,8 +60,9 @@ class AspectSelect extends Process {
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "Title", null), null, this.fbMain, null);
         this.title.set_text(Lang.t.get("PICK AN ASPECT || Aspect selection prompt", null));
         this.title.set_textAlign(h2d.Align.MultilineCenter);
-        var fbMain2: FlowBox = this.fbMain;
-        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite");
+        var zzSmooth0: Null<Bool> = null;
+        var fbMain2: h2d.Object<Dynamic> = this.fbMain;
+        var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fbMain2 != null) {
             fbMain2.addChild(hSprite);
         }
@@ -70,29 +71,29 @@ class AspectSelect extends Process {
         pivot2.centerFactorY = 0.0;
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
-        var zzSmooth0: Null<Bool> = null;
         if (zzSmooth0 != null) {
             hSprite.smooth = zzSmooth0;
         }
         this.line = hSprite;
         this.line.alpha = 0.2;
-        var var50: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
-        var50[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
-        var50[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
-        super.createControlLabel(cast hl.types.ArrayObj.alloc(var50));
+        var controls: Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = [
+        cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) },
+        cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }];
+        super.createControlLabel(controls);
         this.aspectMask = new h2d.Mask(0, 0, this.fbMain);
         this.boxScroller = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 856613, null);
         this.aspectMask.addChild(this.boxScroller);
         var var66: Null<Float> = 0.5;
         var var67: Null<Float> = 0.5;
-        var aspectMask2: h2d.Mask = this.aspectMask;
+        var zzSmooth1: Null<Bool> = null;
+        var aspectMask2: h2d.Object<Dynamic> = this.aspectMask;
         if (var67 == null) {
             var67 = 0.0;
         }
         if (var66 == null) {
             var66 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(Assets.ui, "sliderButtonOff");
+        var hSprite3: HSprite = new HSprite(Assets.ui, "sliderButtonOff", 0);
         if (aspectMask2 != null) {
             aspectMask2.addChild(hSprite3);
         }
@@ -101,7 +102,6 @@ class AspectSelect extends Process {
         pivot3.centerFactorY = cast(var67, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
-        var zzSmooth1: Null<Bool> = null;
         if (zzSmooth1 != null) {
             hSprite3.smooth = zzSmooth1;
         }
@@ -109,217 +109,87 @@ class AspectSelect extends Process {
         this.aspectInter = new h2d.Interactive(0.0, 0.0, this.aspectMask, null);
         var var120: (Void -> Float);
         this.aspectInter.onWheel = function(e: hxd.Event) {
-        var hSprite: Bool;
-        var var14: HSprite;
-        var var52: Float;
-        var var53: UIBox;
-        var var18: Float;
-        var var66: Float;
-        var var73: h2d.Flow;
-        var var77: Float;
-        var var81: Float;
-        var var85: h2d.Flow;
-        var var89: Float;
-        var var93: Float;
-        var var96: Float;
-        var pivot5: h2d.Flow;
-        var var102: Float;
-        var var110: h2d.Flow;
-        var var111: Int;
-        var var114: Int;
-        var var24: Tweenie;
-        var var119: Float;
-        var var120: UIBox;
-        var var121: Int;
-        var var126: Float;
-        var var26: (Void -> Dynamic);
-        var var127: (Void -> Float);
-        var var27: ((Dynamic) -> Void);
-        var var28: ((Float) -> Void);
-        var _tween: Tween;
-        if (this.controller != null) {
-            var arg0Controller: tool.Controller.ControllerAccess = this.controller;
-            hSprite = arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer;
-        } else {
-            hSprite = true;
-        }
-        if (hSprite) {
-            return;
-        }
-        if (e.wheelDelta > 0.0) {
-            var aspectFlowY: Float = this.aspectFlow.y;
-            if (!(-this.aspectFlow.get_outerHeight() + this.aspectMask.height < aspectFlowY)) {
-                if (e.wheelDelta < 1.0 && this.aspectFlow.y < 0.0) {
-                    var14 = this.sliderScroller;
-                    var52 = this.boxScroller.y;
-                    var53 = this.boxScroller;
-                    var18 = var53.hei + Std.int(var53.padV * var53.get_pixelScale()) * 2;
-                    var66 = this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height);
-                    var14.posChanged = true;
-                    var14.y = var52 + var18 * -var66;
-                    if (e.wheelDelta > 0.0) {
-                        var73 = this.aspectFlow;
-                        var77 = this.get_pixelScale() * 20.0;
-                        var81 = var73.y - Std.int(var77);
-                        var73.posChanged = true;
-                        var73.y = var81;
-                    } else {
-                        if (e.wheelDelta < 1.0) {
-                            var85 = this.aspectFlow;
-                            var89 = this.get_pixelScale() * 20.0;
-                            var93 = var85.y + Std.int(var89);
-                            var85.posChanged = true;
-                            var85.y = var93;
-                        }
-                    }
-                    var96 = this.aspectFlow.y;
-                    if (var96 > 0.0) {
-                        pivot5 = this.aspectFlow;
-                        pivot5.posChanged = true;
-                        pivot5.y = 0.0;
-                    }
-                    var102 = this.aspectFlow.y;
-                    if (var102 < -this.aspectFlow.get_outerHeight() + this.aspectMask.height) {
-                        var110 = this.aspectFlow;
-                        var111 = this.aspectFlow.get_outerHeight();
-                        var114 = this.aspectMask.height;
-                        var110.posChanged = true;
-                        var110.y = -var111 + var114;
-                    }
-                    var24 = this.tw;
-                    var119 = this.boxScroller.y;
-                    var120 = this.boxScroller;
-                    var121 = var120.hei;
-                    var126 = var120.padV * var120.get_pixelScale();
-                    var26 = () -> this.sliderScroller.y;
-                    if (var26 == null) {
-                        var127 = null;
-                    } else {
-                        var127 = (__anon_6276).bind(var26);
-                    }
-                    var27 = function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
-        arg0SliderScroller.y = cast(_setV, Float);
-        };
-                    var28 = var27;
-                    _tween = Tweenie.inlineL357(var24, var127, var28, null, var119 + (var121 + Std.int(var126) * 2) * -(this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), 200.0);
-                }
+            var hSprite: Bool;
+            var var66: Float;
+            var pivot5: h2d.Flow;
+            var var119: Float;
+            var var120: UIBox;
+            var var121: Int;
+            var var26: (Void -> Dynamic);
+            var var127: (Void -> Float);
+            var var27: ((Dynamic) -> Void);
+            var var28: ((Float) -> Void);
+            var _tween: Tween;
+            if (this.controller != null) {
+                var arg0Controller: tool.Controller.ControllerAccess = this.controller;
+                hSprite = arg0Controller.manualLock || arg0Controller.parent.isLocked || arg0Controller.parent.exclusiveId != null && arg0Controller.parent.exclusiveId != arg0Controller.id || Sys.time() < arg0Controller.parent.suspendTimer;
             } else {
-                var14 = this.sliderScroller;
-                var52 = this.boxScroller.y;
-                var53 = this.boxScroller;
-                var18 = var53.hei + Std.int(var53.padV * var53.get_pixelScale()) * 2;
-                var66 = this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height);
-                var14.posChanged = true;
-                var14.y = var52 + var18 * -var66;
-                if (e.wheelDelta > 0.0) {
-                    var73 = this.aspectFlow;
-                    var77 = this.get_pixelScale() * 20.0;
-                    var81 = var73.y - Std.int(var77);
-                    var73.posChanged = true;
-                    var73.y = var81;
-                } else {
-                    if (e.wheelDelta < 1.0) {
-                        var85 = this.aspectFlow;
-                        var89 = this.get_pixelScale() * 20.0;
-                        var93 = var85.y + Std.int(var89);
-                        var85.posChanged = true;
-                        var85.y = var93;
-                    }
-                }
-                var96 = this.aspectFlow.y;
-                if (var96 > 0.0) {
-                    pivot5 = this.aspectFlow;
-                    pivot5.posChanged = true;
-                    pivot5.y = 0.0;
-                }
-                var102 = this.aspectFlow.y;
-                if (var102 < -this.aspectFlow.get_outerHeight() + this.aspectMask.height) {
-                    var110 = this.aspectFlow;
-                    var111 = this.aspectFlow.get_outerHeight();
-                    var114 = this.aspectMask.height;
-                    var110.posChanged = true;
-                    var110.y = -var111 + var114;
-                }
-                var24 = this.tw;
-                var119 = this.boxScroller.y;
-                var120 = this.boxScroller;
-                var121 = var120.hei;
-                var126 = var120.padV * var120.get_pixelScale();
-                var26 = () -> this.sliderScroller.y;
-                if (var26 == null) {
-                    var127 = null;
-                } else {
-                    var127 = (__anon_6276).bind(var26);
-                }
-                var27 = function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
-        arg0SliderScroller.y = cast(_setV, Float);
-        };
-                var28 = var27;
-                _tween = Tweenie.inlineL357(var24, var127, var28, null, var119 + (var121 + Std.int(var126) * 2) * -(this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), 200.0);
+                hSprite = true;
             }
-        } else {
-            if (e.wheelDelta < 1.0 && this.aspectFlow.y < 0.0) {
-                var14 = this.sliderScroller;
-                var52 = this.boxScroller.y;
-                var53 = this.boxScroller;
-                var18 = var53.hei + Std.int(var53.padV * var53.get_pixelScale()) * 2;
-                var66 = this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height);
-                var14.posChanged = true;
-                var14.y = var52 + var18 * -var66;
-                if (e.wheelDelta > 0.0) {
-                    var73 = this.aspectFlow;
-                    var77 = this.get_pixelScale() * 20.0;
-                    var81 = var73.y - Std.int(var77);
-                    var73.posChanged = true;
-                    var73.y = var81;
-                } else {
-                    if (e.wheelDelta < 1.0) {
-                        var85 = this.aspectFlow;
-                        var89 = this.get_pixelScale() * 20.0;
-                        var93 = var85.y + Std.int(var89);
-                        var85.posChanged = true;
-                        var85.y = var93;
-                    }
-                }
-                var96 = this.aspectFlow.y;
-                if (var96 > 0.0) {
-                    pivot5 = this.aspectFlow;
-                    pivot5.posChanged = true;
-                    pivot5.y = 0.0;
-                }
-                var102 = this.aspectFlow.y;
-                if (var102 < -this.aspectFlow.get_outerHeight() + this.aspectMask.height) {
-                    var110 = this.aspectFlow;
-                    var111 = this.aspectFlow.get_outerHeight();
-                    var114 = this.aspectMask.height;
-                    var110.posChanged = true;
-                    var110.y = -var111 + var114;
-                }
-                var24 = this.tw;
-                var119 = this.boxScroller.y;
-                var120 = this.boxScroller;
-                var121 = var120.hei;
-                var126 = var120.padV * var120.get_pixelScale();
-                var26 = () -> this.sliderScroller.y;
-                if (var26 == null) {
-                    var127 = null;
-                } else {
-                    var127 = () -> cast(var26(), Float);
-                }
-                var27 = function(_setV: Dynamic) {
-        var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
-        arg0SliderScroller.y = cast(_setV, Float);
-        };
-                var28 = var27;
-                _tween = Tweenie.inlineL357(var24, var127, var28, null, var119 + (var121 + Std.int(var126) * 2) * -(this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), 200.0);
+            if (hSprite) {
+                return;
             }
-        }
-    };
+            var var14: HSprite;
+            var var52: Float;
+            var var53: UIBox;
+            var var18: Float;
+            var var73: h2d.Flow;
+            var var77: Float;
+            var var81: Float;
+            var var85: h2d.Flow;
+            var var89: Float;
+            var var93: Float;
+            var var96: Float;
+            var var102: Float;
+            var var110: h2d.Flow;
+            var var111: Int;
+            var var114: Int;
+            var var24: Tweenie;
+            var var126: Float;
+            if (e.wheelDelta > 0.0 && this.aspectFlow.y > -this.aspectFlow.get_outerHeight() + this.aspectMask.height || e.wheelDelta < 1.0 && this.aspectFlow.y < 0.0) {
+                var slider = this.sliderScroller;
+                var top = this.boxScroller.y;
+                var box = this.boxScroller;
+                var extent: Float = box.hei + Std.int(box.padV * box.get_pixelScale()) * 2;
+                var position = top + extent * -(this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height));
+                slider.posChanged = true;
+                slider.y = position;
+                if (e.wheelDelta > 0.0) {
+                    var f = this.aspectFlow;
+                    var step = this.get_pixelScale() * 20.0;
+                    var nextY = f.y - Std.int(step);
+                    f.posChanged = true;
+                    f.y = nextY;
+                } else if (e.wheelDelta < 1.0) {
+                    var f = this.aspectFlow;
+                    var step = this.get_pixelScale() * 20.0;
+                    var nextY = f.y + Std.int(step);
+                    f.posChanged = true;
+                    f.y = nextY;
+                }
+                if (this.aspectFlow.y > 0.0) {
+                    var f = this.aspectFlow;
+                    f.posChanged = true;
+                    f.y = 0.0;
+                }
+                if (this.aspectFlow.y < -this.aspectFlow.get_outerHeight() + this.aspectMask.height) {
+                    var f = this.aspectFlow;
+                    var clampY: Float = -this.aspectFlow.get_outerHeight() + this.aspectMask.height;
+                    f.posChanged = true;
+                    f.y = clampY;
+                }
+                var manager = this.tw;
+                var from = this.boxScroller.y;
+                var bounds = this.boxScroller;
+                var base = bounds.hei;
+                var padding = bounds.padV * bounds.get_pixelScale();
+                var tween = manager.create_(function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
+                    var marker = this.sliderScroller;
+                    marker.posChanged = true;
+                    marker.y = cast(_setV, Float);
+                }, null, from + (base + Std.int(padding) * 2) * -(this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), null, 200.0);
+            }
+        };
         this.aspectFlow = new h2d.Flow(this.aspectMask);
         this.aspectFlow.set_isVertical(true);
         this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, this.aspectFlow);
@@ -331,22 +201,23 @@ class AspectSelect extends Process {
             }
         }
         var aspectItems: Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }> = var210;
-        var var91: ((Dynamic, Dynamic) -> Int) = (((a, b) -> Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null))) == null ? null : (a, b) -> Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null)));
-        aspectItems.sort(var91);
+        aspectItems.sort((a, b) -> Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null)));
         this.aspects = ([] : Array<{ var fb: FlowBox; var ii: tool.InventItem; }>);
         var lastGroup: Dynamic = null;
         for (p in aspectItems) {
             this.addaspect(tool.InventItem.fromItem(p.id, null));
         }
         this.aspectFlow.onBeforeReflow = function() {
-        this.aspectFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        for (p in this.aspects) {
-            p.fb.reflow();
-        }
-    };
+            this.aspectFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
+            for (p in this.aspects) {
+                p.fb.reflow();
+            }
+        };
         var var228: Null<Int> = 0;
         var var230: Null<Float> = cast 0;
         var var94: Null<Float> = cast 0;
+        var zzSmooth2: Null<Bool> = null;
+        var zzParent0: h2d.Object<Dynamic> = null;
         if (var94 == null) {
             var94 = 0.0;
         }
@@ -357,7 +228,6 @@ class AspectSelect extends Process {
             var228 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, "gradientTop", var228);
-        var zzParent0: h2d.Object<Dynamic> = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite2);
         }
@@ -366,7 +236,6 @@ class AspectSelect extends Process {
         pivot4.centerFactorY = cast(var94, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
-        var zzSmooth2: Null<Bool> = null;
         if (zzSmooth2 != null) {
             hSprite2.smooth = zzSmooth2;
         }
@@ -387,6 +256,8 @@ class AspectSelect extends Process {
         var var282: Null<Int> = 0;
         var var284: Null<Float> = cast 0;
         var var286: Null<Float> = cast 0;
+        var zzSmooth3: Null<Bool> = null;
+        var zzParent1: h2d.Object<Dynamic> = null;
         if (var286 == null) {
             var286 = 0.0;
         }
@@ -397,7 +268,6 @@ class AspectSelect extends Process {
             var282 = 0;
         }
         var hSprite4: HSprite = new HSprite(Assets.ui, "gradientTop", var282);
-        var zzParent1: h2d.Object<Dynamic> = null;
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite4);
         }
@@ -406,7 +276,6 @@ class AspectSelect extends Process {
         pivot5.centerFactorY = cast(var286, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
-        var zzSmooth3: Null<Bool> = null;
         if (zzSmooth3 != null) {
             hSprite4.smooth = zzSmooth3;
         }
@@ -434,31 +303,15 @@ class AspectSelect extends Process {
         fbMain3.y -= var361;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
-        var var119: (Void -> Dynamic) = () -> this.fbMain.y;
-        if (var119 == null) {
-            var120 = null;
-        } else {
-            var120 = () -> cast(var119(), Float);
-        }
-        var var121: ((Dynamic) -> Void) = function(_setV: Dynamic) {
-        var arg0FbMain: FlowBox = this.fbMain;
-        arg0FbMain.posChanged = true;
-        arg0FbMain.y = cast(_setV, Float);
-    };
-        var var122: ((Float) -> Void);
-        var122 = var121;
-        var fbMainY: Float = this.fbMain.y;
-        var var375: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        var _tween: Tween = tw2.create_(var120, var122, null, fbMainY + var375, TType.TBurnIn, 150.0);
+        var _tween: Tween = tw2.create_(function(): Dynamic { return this.fbMain.y; }, function(_setV: Dynamic) {
+            var arg0FbMain: FlowBox = this.fbMain;
+            arg0FbMain.posChanged = true;
+            arg0FbMain.y = cast(_setV, Float);
+        }, null, this.fbMain.y + (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) : Int), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
-        
-        var arg0Tw: Tweenie = this.tw;
-        
-        
-        
-
-        var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, 100.0);
-    };
+            var arg0Tw: Tweenie = this.tw;
+            var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 1.0, null, 100.0);
+        };
     }
 
     public function addaspect(ii: tool.InventItem): Void {

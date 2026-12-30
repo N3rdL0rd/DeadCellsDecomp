@@ -196,37 +196,10 @@ class PiercedPolygon {
     }
 
     public function getCoveringRectangles(parser: Parser, s: Selector, mode: SplitMode): Array<Rectangle> {
-        var inter: RayIntersection = cast null;
-        var toVert: Vertex;
-        var interX2: Int;
-        var interY2: Int;
-        var interX: Int;
-        var interY: Int;
-        var var36: Int;
-        var var196: Int;
-        var var39: Int;
-        var var225: Bool;
-        var var226: Int;
-        var var227: Int;
-        var var48: Int;
-        var var260: Bool;
-        var var263: Int;
-        var var266: Int;
-        var var297: Bool;
-        var var300: Int;
-        var var302: Int;
-        var var57: Int;
-        var newSeg: Segment;
         var segs: Array<Segment> = this.getEdges();
         var var6: Array<Vertex> = ([] : Array<Vertex>);
-        var var18: Bool;
         for (var14 in this.getVertices()) {
-            var var13: Array<Null<Bool>>;
-            var13 = cast Vertex.CONCAVE_MATRIX;
-            var sample2: Int;
-            sample2 = var14.sample;
-            var18 = var13[var14.sample];
-            if (var18) {
+            if(Vertex.CONCAVE_MATRIX[var14.sample]) {
                 var6.push(var14);
             }
         }
@@ -237,7 +210,7 @@ class PiercedPolygon {
             segs = cast segs.concat(diags);
             for (d in diags) {
                 verts.remove(d.a);
-                var18 = verts.remove(d.b);
+                verts.remove(d.b);
             }
         }
         var hRay: Ray = new Ray();
@@ -245,20 +218,10 @@ class PiercedPolygon {
         for (v in verts) {
             hRay.x = vRay.x = v.x;
             hRay.y = vRay.y = v.y;
-            var vSample: Int;
-            vSample = v.sample;
-            var var92: Int;
-            var var102: Int;
-            var var112: Int;
-            var var122: Int;
-            var var132: Int;
-            var var142: Int;
-            var var152: Int;
-            var var162: Int;
-            switch (vSample) {
+            switch ((v.sample)) {
                 case 7:
-                    var92 = 1;
-                    switch (1) {
+                    var var92: Int = 1;
+                    switch (var92) {
                         case 0:
                             hRay.dx = 0;
                             hRay.dy = -1;
@@ -274,9 +237,9 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    hRay.dir = 1;
-                    var102 = 0;
-                    switch (0) {
+                    hRay.dir = var92;
+                    var var102: Int = 0;
+                    switch (var102) {
                         case 0:
                             vRay.dx = 0;
                             vRay.dy = -1;
@@ -292,10 +255,10 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    vRay.dir = 0;
+                    vRay.dir = var102;
                 case 11:
-                    var112 = 3;
-                    switch (3) {
+                    var var112: Int = 3;
+                    switch (var112) {
                         case 0:
                             hRay.dx = 0;
                             hRay.dy = -1;
@@ -311,9 +274,9 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    hRay.dir = 3;
-                    var122 = 0;
-                    switch (0) {
+                    hRay.dir = var112;
+                    var var122: Int = 0;
+                    switch (var122) {
                         case 0:
                             vRay.dx = 0;
                             vRay.dy = -1;
@@ -329,10 +292,10 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    vRay.dir = 0;
+                    vRay.dir = var122;
                 case 13:
-                    var132 = 3;
-                    switch (3) {
+                    var var132: Int = 3;
+                    switch (var132) {
                         case 0:
                             hRay.dx = 0;
                             hRay.dy = -1;
@@ -348,9 +311,9 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    hRay.dir = 3;
-                    var142 = 2;
-                    switch (2) {
+                    hRay.dir = var132;
+                    var var142: Int = 2;
+                    switch (var142) {
                         case 0:
                             vRay.dx = 0;
                             vRay.dy = -1;
@@ -366,10 +329,10 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    vRay.dir = 2;
+                    vRay.dir = var142;
                 case 14:
-                    var152 = 1;
-                    switch (1) {
+                    var var152: Int = 1;
+                    switch (var152) {
                         case 0:
                             hRay.dx = 0;
                             hRay.dy = -1;
@@ -385,9 +348,9 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    hRay.dir = 1;
-                    var162 = 2;
-                    switch (2) {
+                    hRay.dir = var152;
+                    var var162: Int = 2;
+                    switch (var162) {
                         case 0:
                             vRay.dx = 0;
                             vRay.dy = -1;
@@ -403,17 +366,15 @@ class PiercedPolygon {
                         default:
                             throw "wrong direction";
                     }
-                    vRay.dir = 2;
+                    vRay.dir = var162;
                 default:
                     throw "non concave vertex";
             }
-            var hInter: RayIntersection;
-            var vInter: RayIntersection;
-            var var32: RayIntersection;
-            switch (mode) {
+            var inter:RayIntersection; switch(mode){
                 case MinRects:
-                    hInter = hRay.rayCast(segs);
-                    vInter = vRay.rayCast(segs);
+                    var hInter: RayIntersection = hRay.rayCast(segs);
+                    var vInter: RayIntersection = vRay.rayCast(segs);
+                    var var32: RayIntersection;
                     if (hInter.dist < vInter.dist) {
                         var32 = hInter;
                     } else {
@@ -425,21 +386,21 @@ class PiercedPolygon {
                 case Horizontal:
                     inter = hRay.rayCast(segs);
             }
-            toVert = null;
+            var toVert: Vertex = null;
             if (inter.x == inter.seg.a.x && inter.y == inter.seg.a.y) {
                 toVert = inter.seg.a;
             } else {
                 if (inter.x == inter.seg.b.x && inter.y == inter.seg.b.y) {
                     toVert = inter.seg.b;
                 } else {
-                    interX2 = inter.x;
-                    interY2 = inter.y;
-                    interX = inter.x;
-                    interY = inter.y;
-                    var36 = interX - 1;
-                    var196 = interY - 1;
-                    var39 = (var36 >= 0 && var36 < parser.wid && var196 >= 0 && var196 < parser.hei) ? parser.grid[var196 * parser.wid + var36] : s.outsideVal;
-                    if (s.earlyFilter != null && !s.earlyFilter(var39)) {
+                    var interX2: Int = inter.x;
+                    var interY2: Int = inter.y;
+                    var interX: Int = inter.x;
+                    var interY: Int = inter.y;
+                    var var36: Int = interX - 1;
+                    var var196: Int = interY - 1;
+                    var outside209=s.outsideVal; var var39: Int = var36 < 0 || var36 >= parser.wid ? outside209 : (var196 < 0 || var196 >= parser.hei ? outside209 : parser.grid[var196 * parser.wid + var36]);
+                    var var18:Bool;                if (s.earlyFilter != null && !s.earlyFilter(var39)) {
                         var18 = false;
                     } else {
                         var39 = var39 & s.mask;
@@ -462,10 +423,10 @@ class PiercedPolygon {
                                 var18 = var39 <= s.ref;
                         }
                     }
-                    var225 = var18;
-                    var226 = (var18 ? 1 : 0);
-                    var227 = interY - 1;
-                    var48 = (interX >= 0 && interX < parser.wid && var227 >= 0 && var227 < parser.hei) ? parser.grid[var227 * parser.wid + interX] : s.outsideVal;
+                    var var225: Bool;
+                    var var226: Int = (var18 ? 1 : 0);
+                    var var227: Int = interY - 1;
+                    var outside236=s.outsideVal; var var48: Int = interX < 0 || interX >= parser.wid ? outside236 : (var227 < 0 || var227 >= parser.hei ? outside236 : parser.grid[var227 * parser.wid + interX]);
                     if (s.earlyFilter != null && !s.earlyFilter(var48)) {
                         var225 = false;
                     } else {
@@ -489,9 +450,9 @@ class PiercedPolygon {
                                 var225 = var48 <= s.ref;
                         }
                     }
-                    var260 = var225;
-                    var263 = var226 | (var225 ? 1 : 0) << 1;
-                    var266 = (interX >= 0 && interX < parser.wid && interY >= 0 && interY < parser.hei) ? parser.grid[interY * parser.wid + interX] : s.outsideVal;
+                    var var260: Bool;
+                    var var263: Int = var226 | (var225 ? 1 : 0) << 1;
+                    var outside262=s.outsideVal; var var266: Int = interX < 0 || interX >= parser.wid ? outside262 : (interY < 0 || interY >= parser.hei ? outside262 : parser.grid[interY * parser.wid + interX]);
                     if (s.earlyFilter != null && !s.earlyFilter(var266)) {
                         var260 = false;
                     } else {
@@ -515,10 +476,10 @@ class PiercedPolygon {
                                 var260 = var266 <= s.ref;
                         }
                     }
-                    var297 = var260;
-                    var300 = var263 | (var260 ? 1 : 0) << 2;
-                    var302 = interX - 1;
-                    var57 = (var302 >= 0 && var302 < parser.wid && interY >= 0 && interY < parser.hei) ? parser.grid[interY * parser.wid + var302] : s.outsideVal;
+                    var var297: Bool;
+                    var var300: Int = var263 | (var260 ? 1 : 0) << 2;
+                    var var302: Int = interX - 1;
+                    var outside289=s.outsideVal; var var57: Int = var302 < 0 || var302 >= parser.wid ? outside289 : (interY < 0 || interY >= parser.hei ? outside289 : parser.grid[interY * parser.wid + var302]);
                     if (s.earlyFilter != null && !s.earlyFilter(var57)) {
                         var297 = false;
                     } else {
@@ -548,7 +509,7 @@ class PiercedPolygon {
                     segs.push(new Segment(toVert, inter.seg.b));
                 }
             }
-            newSeg = new Segment(v, toVert);
+            var newSeg: Segment = new Segment(v, toVert);
             segs.push(newSeg);
         }
         return Segment.toRectangles(segs);

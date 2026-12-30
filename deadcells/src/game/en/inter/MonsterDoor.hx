@@ -50,13 +50,13 @@ class MonsterDoor extends en.inter.ZDoor {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
-        var __dcNs: Null<Bool> = null;
         super.initGfx();
         this.defLight.killed = true;
         var var5: Null<Int> = 0;
         var var7: Null<Float> = 0.5;
         var var8: Null<Float> = cast 1;
+        var __dcNs: Null<Bool> = null;
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
         if (var8 == null) {
             var8 = 0.0;
         }
@@ -89,6 +89,8 @@ class MonsterDoor extends en.inter.ZDoor {
         var var118: Null<Int> = 0;
         var var120: Null<Float> = 0.5;
         var var122: Null<Float> = 0.1;
+        var __dcNs: Null<Bool> = null;
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
         if (var122 == null) {
             var122 = 0.0;
         }
@@ -116,6 +118,8 @@ class MonsterDoor extends en.inter.ZDoor {
         var var144: Null<Int> = 0;
         var var146: Null<Float> = 0.5;
         var var40: Null<Float> = 0.1;
+        var __dcNs: Null<Bool> = null;
+        var __dcNp: Null<h2d.Object<Dynamic>> = null;
         if (var40 == null) {
             var40 = 0.0;
         }
@@ -153,6 +157,8 @@ class MonsterDoor extends en.inter.ZDoor {
             var var181: Null<Int> = 0;
             var var183: Null<Float> = 0.0;
             var var49: Null<Float> = 0.0;
+            var __dcNs: Null<Bool> = null;
+            var __dcNp: Null<h2d.Object<Dynamic>> = null;
             if (var49 == null) {
                 var49 = 0.0;
             }
@@ -177,6 +183,8 @@ class MonsterDoor extends en.inter.ZDoor {
             var var196: Null<Int> = 0;
             var var198: Null<Float> = 0.0;
             var var55: Null<Float> = 0.0;
+            var __dcNs: Null<Bool> = null;
+            var __dcNp: Null<h2d.Object<Dynamic>> = null;
             if (var55 == null) {
                 var55 = 0.0;
             }
@@ -201,6 +209,8 @@ class MonsterDoor extends en.inter.ZDoor {
             var var211: Null<Int> = 0;
             var var213: Null<Float> = 0.0;
             var var61: Null<Float> = 0.0;
+            var __dcNs: Null<Bool> = null;
+            var __dcNp: Null<h2d.Object<Dynamic>> = null;
             if (var61 == null) {
                 var61 = 0.0;
             }
@@ -288,16 +298,11 @@ class MonsterDoor extends en.inter.ZDoor {
             w3.posChanged = true;
             var var330: Int = (var318.y + 14) * 24;
             w3.y = var330;
-            var e1: Emitter;
             if (this.isExit) {
-                var fx2: Fx;
-                fx2 = this._level.fx;
-                var var342: Null<Float>;
-                var342 = (this.cx + this.xr) * 24.0 - 48.0;
-                var var72: Null<Float>;
-                var72 = (this.cy + this.yr) * 24.0;
-                var e: Emitter;
-                e = new Emitter("monsterDoorSmoke0", 60);
+                var fx2: Fx = this._level.fx;
+                var var342: Null<Float> = (this.cx + this.xr) * 24.0 - 48.0;
+                var var72: Null<Float> = (this.cy + this.yr) * 24.0;
+                var e: Emitter = new Emitter("monsterDoorSmoke0", 60);
                 if (var342 != null) {
                     e.x = cast(var342, Float);
                 }
@@ -308,36 +313,19 @@ class MonsterDoor extends en.inter.ZDoor {
                 e.padding = 100;
                 fx2.emitters.push(e);
                 e.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = fx2.viewport;
-        var x2: Float = e.x;
-        var y2: Float = e.y;
-        var padding2: Int = e.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    };
-                e.onUpdate = () -> this._level.fx.dustSmoke(e.x + Math.random() * 40.0 * (Std.random(2) * 2 - 1), e.y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
-                var fx3: Fx;
-                fx3 = this._level.fx;
-                var var74: Null<Float>;
-                var74 = (this.cx + this.xr) * 24.0 - 48.0;
-                var var82: Null<Float>;
-                var82 = (this.cy + this.yr) * 24.0;
-                e1 = new Emitter("monsterDoorFire0", 60);
+                    var viewport2 = fx2.viewport;
+                    var x2 = e.x;
+                    var y2 = e.y;
+                    var padding2 = e.padding;
+                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e.wid) return false;
+                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e.hei) return false;
+                    return true;
+                };
+                e.onUpdate = function(): Void { this._level.fx.dustSmoke(e.x + Math.random() * 40.0 * (Std.random(2) * 2 - 1), e.y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1); };
+                var fx3: Fx = this._level.fx;
+                var var74: Null<Float> = (this.cx + this.xr) * 24.0 - 48.0;
+                var var82: Null<Float> = (this.cy + this.yr) * 24.0;
+                var e1 = new Emitter("monsterDoorFire0", 60);
                 if (var74 != null) {
                     e1.x = cast(var74, Float);
                 }
@@ -347,16 +335,23 @@ class MonsterDoor extends en.inter.ZDoor {
                 e1.tickS = 0.06;
                 e1.padding = 100;
                 fx3.emitters.push(e1);
-                e1.activeCond = () -> __anon_24232(__ClosureCtx_5315.Ctx(fx3, e1));
-                e1.onUpdate = () -> __anon_24233(__ClosureCtx_10273.Ctx(this, e1));
+                e1.activeCond = () -> {
+                    var viewport2 = fx3.viewport;
+                    var x2 = e1.x;
+                    var y2 = e1.y;
+                    var padding2 = e1.padding;
+                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e1.wid) return false;
+                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e1.hei) return false;
+                    return true;
+                };
+                e1.onUpdate = function(): Void {
+                    this._level.fx.aoeFire(e1.x + Math.random() * 50.0 * (Std.random(2) * 2 - 1), e1.y, false);
+                };
             } else {
-                var fx4: Fx;
-                fx4 = this._level.fx;
-                var var390: Null<Float>;
-                var390 = (this.cx + this.xr) * 24.0;
-                var var397: Null<Float>;
-                var397 = (this.cy + this.yr) * 24.0;
-                e1 = new Emitter("monsterDoorSmoke0", 60);
+                var fx4: Fx = this._level.fx;
+                var var390: Null<Float> = (this.cx + this.xr) * 24.0;
+                var var397: Null<Float> = (this.cy + this.yr) * 24.0;
+                var e1 = new Emitter("monsterDoorSmoke0", 60);
                 if (var390 != null) {
                     e1.x = cast(var390, Float);
                 }
@@ -366,16 +361,23 @@ class MonsterDoor extends en.inter.ZDoor {
                 e1.tickS = 0.12;
                 e1.padding = 100;
                 fx4.emitters.push(e1);
-                e1.activeCond = () -> __anon_24234(__ClosureCtx_5315.Ctx(fx4, e1));
-                e1.onUpdate = () -> __anon_24235(__ClosureCtx_10273.Ctx(this, e1));
-                var fx5: Fx;
-                fx5 = this._level.fx;
-                var var418: Null<Float>;
-                var418 = (this.cx + this.xr) * 24.0;
-                var var425: Null<Float>;
-                var425 = (this.cy + this.yr) * 24.0;
-                var e11: Emitter;
-                e11 = new Emitter("monsterDoorFire0", 60);
+                e1.activeCond = () -> {
+                    var viewport2 = fx4.viewport;
+                    var x2 = e1.x;
+                    var y2 = e1.y;
+                    var padding2 = e1.padding;
+                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e1.wid) return false;
+                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e1.hei) return false;
+                    return true;
+                };
+                e1.onUpdate = function(): Void {
+                    this._level.fx.dustSmoke(e1.x - 144.0 + Math.random() * 40.0 * (Std.random(2) * 2 - 1), e1.y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
+                    this._level.fx.dustSmoke(e1.x + 120.0 + Math.random() * 40.0 * (Std.random(2) * 2 - 1), e1.y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
+                };
+                var fx5: Fx = this._level.fx;
+                var var418: Null<Float> = (this.cx + this.xr) * 24.0;
+                var var425: Null<Float> = (this.cy + this.yr) * 24.0;
+                var e11: Emitter = new Emitter("monsterDoorFire0", 60);
                 if (var418 != null) {
                     e11.x = cast(var418, Float);
                 }
@@ -386,33 +388,19 @@ class MonsterDoor extends en.inter.ZDoor {
                 e11.padding = 100;
                 fx5.emitters.push(e11);
                 e11.activeCond = () -> {
-        var var44: Float;
-        var hei2: Float;
-        var viewport2: Viewport = fx5.viewport;
-        var x2: Float = e11.x;
-        var y2: Float = e11.y;
-        var padding2: Int = e11.padding;
-        if (!(viewport2.x + (viewport2.wid >> 1) + padding2 < x2)) {
-            var var25: Float = viewport2.x - (viewport2.wid >> 1) - padding2;
-            var wid2: Float = e11.wid;
-            if (x2 + wid2 >= var25) {
-                if (!(viewport2.y + (viewport2.hei >> 1) + padding2 < y2)) {
-                    var44 = viewport2.y - (viewport2.hei >> 1) - padding2;
-                    hei2 = e11.hei;
-                    if (y2 + hei2 >= var44) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        }
-        return false;
-    };
+                    var viewport2 = fx5.viewport;
+                    var x2 = e11.x;
+                    var y2 = e11.y;
+                    var padding2 = e11.padding;
+                    if (viewport2.x + (viewport2.wid >> 1) + padding2 < x2 || viewport2.x - (viewport2.wid >> 1) - padding2 > x2 + e11.wid) return false;
+                    if (viewport2.y + (viewport2.hei >> 1) + padding2 < y2 || viewport2.y - (viewport2.hei >> 1) - padding2 > y2 + e11.hei) return false;
+                    return true;
+                };
                 e11.onUpdate = () -> {
-        this._level.fx.aoeFire(e11.x - 144.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), e11.y, false);
-        this._level.fx.aoeFire(e11.x + 120.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), e11.y, false);
-        return;
-    };
+                    this._level.fx.aoeFire(e11.x - 144.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), e11.y, false);
+                    this._level.fx.aoeFire(e11.x + 120.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), e11.y, false);
+                    return;
+                };
             }
         }
     }

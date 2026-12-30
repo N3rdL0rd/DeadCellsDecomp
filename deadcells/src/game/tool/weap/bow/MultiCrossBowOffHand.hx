@@ -41,28 +41,27 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         var maxAng: Float = cast(this.itemInf.props.ang, Float) + cast(this.itemInf.props.range, Float) / 2.0;
         var diffAngMax: Float = (maxAng - minAng) / cast(n, Int);
         var diffAngMin: Float = diffAngMax * 0.75;
-        var var18: hl.NativeArray<Null<Float>> = new hl.NativeArray<Null<Float>>(1);
-        var18[0] = this.itemInf.props.duration;
-        var rootDuration: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(var18);
-        var shouldRoot: Bool = cast(rootDuration[0], Float) > 0.0;
+        var rootDuration: Null<Float> = this.itemInf.props.duration;
+        var shouldRoot: Bool = cast(rootDuration, Float) > 0.0;
         var baseSpeed: Null<Float> = this.itemInf.props.speed;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.onHit = (__lam0: Entity, __lam1: Entity) -> __anon_36345(__ClosureCtx_23431.Ctx(rootDuration, shouldRoot, atk, this), __lam0, __lam1);
-        while (i < cast(n, Int)) {
-            if (!super.consumeAmmo()) {
-                break;
+        atk.onHit = function(rtLiftedArg0: Entity, rtLiftedArg1: Entity): Void {
+            if (shouldRoot && atk.isSuccess() && Std.is(rtLiftedArg1, en.Mob) && rtLiftedArg1.life > 0) {
+                rootDuration *= rtLiftedArg1.getDiminishingFactor(32, 2, 5, null);
+                rtLiftedArg1.setAffectS(15, cast(rootDuration, Float));
+                var trueRootDuration: Float = rtLiftedArg1.getHighestAffectDurationS(15);
+                if (!rtLiftedArg1.cd._hasSetF(1524629504, rtLiftedArg1.cd.baseFps, false)) {
+                    this.owner._level.fx.groundRoot((rtLiftedArg1.cx + rtLiftedArg1.xr) * 24.0, (rtLiftedArg1.cy + rtLiftedArg1.yr) * 24.0 - rtLiftedArg1.hei * 0.5, 5211568, trueRootDuration);
+                }
+                var dpsValue: Float = Const.scaleHeroValueToTier(this.itemInf.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
+                rtLiftedArg1.setAffectS(102, trueRootDuration, dpsValue, null);
+                rtLiftedArg1.dx *= 0.5;
+                rtLiftedArg1.dy *= 0.5;
             }
-            var var111: Float = cast(baseSpeed, Float);
-            var itemInfProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; } = this.itemInf.props;
-            var buff2: Null<Float> = itemInfProps.buff;
-            var buff3: Float = cast(itemInfProps.buff, Float);
-            var var30: Float = i;
-            var speed: Float = var111 + buff3 * var30;
-            var var118: Float = (this.owner.dir == 1 ? 0.0 : 3.14);
-            var30 = this.owner.dir;
-            var var122: Float = i * (diffAngMin + Math.random() * (diffAngMax - diffAngMin));
-            var30 *= minAng + var122;
-            var a: Float = var118 - var30;
+        };
+        while (i < cast(n, Int) && super.consumeAmmo()) {
+            var speed = cast(baseSpeed, Float) + cast(this.itemInf.props.buff, Float) * i;
+            var a: Float = (this.owner.dir == 1 ? 0.0 : 3.14) - this.owner.dir * (minAng + i * (diffAngMin + Math.random() * (diffAngMax - diffAngMin)));
             var var123: Null<Float> = speed;
             if (var123 == null) {
                 var123 = 1.0;
@@ -70,80 +69,31 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             var b: en.Bullet = new en.Bullet(this.owner, atk, a, var123, "smallArrow");
             b.init();
             b.enableDefaultGravity(speed);
-            var var130: Float = i * (1.0 + Math.random());
-            b.shootFromWeapon(this, 3.0 - var130);
+            b.shootFromWeapon(this, 3.0 - i * (1.0 + Math.random()));
             var mainWeapon: tool.Cooldown.Weapon = super.getMainWeapon();
             var item3: tool.InventItem = mainWeapon.item;
-            b.itemAmmoRef = mainWeapon.item;
+            b.itemAmmoRef = item3;
             b.maxDist = (cast 11) * 10.0 * 24.0;
             var curSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = super.get_curSkillInf();
-            var fxProps2: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; } = curSkillInf.fxProps;
+            {
             var fxPropsFxInnerColor: Int = cast(curSkillInf.fxProps.fxInnerColor, Int);
             var var45: en.BulletTail = en.BulletTail.Line(fxPropsFxInnerColor, 0.1 + Math.random() * 0.30000000000000004, null);
             b.tail = var45;
+            }
             var bSpr: HSprite = b.spr;
+            var rpLib: SpriteLib = null;
+            var rpRand = Std.random;
             var lib2: SpriteLib = bSpr.lib;
-            if (0 < 0 || !lib2.groups.exists("smallBolt") || (lib2.groups.get("smallBolt") : LibGroup).frames.length <= 0) {
+            var rpIndex = 0;
+            if (rpIndex < 0 || !lib2.groups.exists("smallBolt") || (lib2.groups.get("smallBolt") : LibGroup).frames .length <= rpIndex) {
                 throw "Unknown group " + "smallBolt";
             }
-            var var56: ((Int) -> Int) = (Std.random == null ? Std.random : Std.random);
-            var groups2: haxe.ds.StringMap<LibGroup> = lib2.groups;
-            var get2: Dynamic = lib2.groups.get("smallBolt");
-            var var157: LibGroup = get2;
-            var frames2: Array<FrameData> = cast var157.frames;
-            var var160: Int = var56(var157.frames.length);
-            if (null != null) {
-                if (null.pages == null || null.pages.length == 0) {
-                    throw "sprite sheet has no backing texture, please generate one";
-                }
-                if (bSpr.allocated && bSpr.lib != null) {
-                    bSpr.lib.removeChild(bSpr);
-                }
-                bSpr.lib = null;
-                if (bSpr.allocated) {
-                    bSpr.lib.addChild(bSpr);
-                }
-                if (bSpr.pivot.isUndefined) {
-                    var pivot2: SpritePivot;
-                    pivot2 = bSpr.pivot;
-                    pivot2.centerFactorX = bSpr.lib.defaultCenterX;
-                    pivot2.centerFactorY = bSpr.lib.defaultCenterY;
-                    pivot2.usingFactor = true;
-                    pivot2.isUndefined = false;
-                }
-            }
-            if (bSpr.groupName != "smallBolt") {
-                bSpr.groupName = "smallBolt";
-            }
-            if (!bSpr.destroyed && bSpr.lib != null && bSpr.groupName != null) {
-                var lib4: SpriteLib = bSpr.lib;
-                var groupName2: String = bSpr.groupName;
-                var var186: LibGroup = (groupName2 == null ? lib4.currentGroup : lib4.groups.get(groupName2));
-                bSpr.group = var186;
-                var lib3: SpriteLib = bSpr.lib;
-                var groupName3: String = bSpr.groupName;
-                var var190: LibGroup = (groupName3 == null ? lib3.currentGroup : lib3.groups.get(groupName3));
-                var var63: FrameData = (var190 == null ? null : var190.frames[var160]);
-                bSpr.frameData = var63;
-                if (bSpr.frameData == null) {
-                    throw 'Unknown frame: ${bSpr.groupName}($var160)';
-                }
-                if (bSpr.rawTile == null) {
-                    bSpr.rawTile = bSpr.lib.pages[bSpr.frameData.page].clone();
-                } else {
-                    bSpr.rawTile.setTexture(bSpr.lib.pages[bSpr.frameData.page].innerTex);
-                }
-                if (bSpr.lastPage != bSpr.frameData.page && bSpr.onPageChange != null) {
-                    bSpr.onPageChange();
-                }
-                bSpr.lastPage = bSpr.frameData.page;
-                bSpr.setFrame(var160);
-            } else {
-                bSpr.setEmptyTexture();
-            }
+            var var56 = rpRand == null ? Std.random : rpRand;
+            var var160 = var56((lib2.groups.get("smallBolt") : LibGroup).frames.length);
+            bSpr.set(rpLib, "smallBolt", var160);
             var curSkillInf2: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = super.get_curSkillInf();
             var glowColor2: Null<Int> = curSkillInf2.glowColor;
-            var glowColor3: Int = cast(curSkillInf2.glowColor, Int);
+            var glowColor3: Int = cast(glowColor2, Int);
             var var233: Null<Float> = cast 1;
             if (var233 == null) {
                 var233 = 1.0;
@@ -154,17 +104,12 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
                 bulletsOut.push(b);
             }
             this.owner.onInvisibilityBreakingAction();
-            var fx2: Fx = this.owner._level.fx;
-            var shootX: Float = super.get_shootX();
-            var shootY: Float = this.get_shootY();
-            var curSkillInf3: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = super.get_curSkillInf();
-            var fxProps3: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; } = curSkillInf3.fxProps;
-            fx2.shoot(shootX, shootY, a, cast(curSkillInf3.fxProps.fxOuterColor, Int));
+            this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), a, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
             i++;
         }
         if (i > 0) {
             if (!this.disableSounds) {
-                super.playReleaseSfx(null, null, false, null, null);
+                super.playReleaseSfx(null, null);
             }
             super.executeAffixes();
             this.affixesDone = false;
@@ -173,26 +118,21 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             var owner2: en.Hero = this.owner;
             var var290: Float = -this.owner.dir * 0.3;
             if (owner2.life > 0 && !owner2.destroyed) {
-                var var295: Int;
-                var295 = (var290 > 0.0 ? 1 : -1);
-                var var305: Float;
-                var305 = 0.5 + (owner2.dx + owner2.bdx + (var290 < 0.0 ? -var290 : var290)) * 5.0;
+                var var295: Int = (var290 > 0.0 ? 1 : -1);
+                var var305: Float = 0.5 + (owner2.dx + owner2.bdx + (var290 < 0.0 ? -var290 : var290)) * 5.0;
                 var var307: Float;
                 if (owner2.get_pf() == null) {
                     var307 = 0.0;
                 } else {
-                    var var311: Float;
-                    var311 = owner2.cx + owner2.xr;
+                    var var311: Float = owner2.cx + owner2.xr;
                     var var314: Int;
                     if (var295 == -1) {
                         var314 = owner2.get_pf().left;
                     } else {
-                        var pf: Platform;
-                        pf = owner2.get_pf();
+                        var pf: Platform = owner2.get_pf();
                         var314 = pf.left + pf.wid - 1 + 1;
                     }
-                    var var323: Float;
-                    var323 = var311 - var314;
+                    var var323: Float = var311 - var314;
                     var307 = (var323 < 0.0 ? -var323 : var323);
                 }
                 if (var305 < var307) {

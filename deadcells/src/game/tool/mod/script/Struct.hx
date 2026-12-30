@@ -72,14 +72,14 @@ class Struct {
                         }
                     }
                     if (!var35) {
-                        n.addGenData(cast { broken: true });
-                        n.addGenData(cast { flaskRefill: true });
+                        n.addGenData(cast { broken: (true : Null<Bool>) });
+                        n.addGenData(cast { flaskRefill: (true : Null<Bool>) });
                     }
                 case 2:
-                    n.addGenData(cast { broken: true });
-                    n.addGenData(cast { flaskRefill: true });
+                    n.addGenData(cast { broken: (true : Null<Bool>) });
+                    n.addGenData(cast { flaskRefill: (true : Null<Bool>) });
                 case 3:
-                    n.addGenData(cast { broken: true });
+                    n.addGenData(cast { broken: (true : Null<Bool>) });
                     var81 = 5;
                     lInfosFlagsProps2 = tool.mod.script.Struct.p_LevelStruct.lInfos.flagsProps;
                     if (var81 != null) {
@@ -100,10 +100,10 @@ class Struct {
                         }
                     }
                     if (var96) {
-                        n.addGenData(cast { flaskRefill: true });
+                        n.addGenData(cast { flaskRefill: (true : Null<Bool>) });
                     }
                 case 4:
-                    n.addGenData(cast { broken: true });
+                    n.addGenData(cast { broken: (true : Null<Bool>) });
             }
         }
     }

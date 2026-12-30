@@ -271,92 +271,67 @@ class MapPainter {
         var levelMap: LevelMap = this.level.map;
         var var71: Bool;
         if (x >= 0 && x < levelMap.wid && y >= 0 && y < levelMap.hei) {
+            var spotK: Int = 24;
             var var61: Int = x + y * levelMap.wid;
             var var12: Bool;
             if (var61 >= levelMap.fastSpots.length) {
                 var12 = false;
             } else {
-                var var13: SpotFlags;
-                var13 = levelMap.fastSpots[var61];
-                var spotK: Int = 24;
+                var var13: SpotFlags = levelMap.fastSpots[var61];
                 if (var13 != null && (spotK > 31 ? var13.high : var13.low) & 1 << spotK != 0) { var12 = true; } else { var12 = false; }
             }
             var71 = !var12;
         } else {
             var71 = false;
         }
-        var var94: Bool;
-        if (var71) {
-            if (levelMap.collisions[x + y * levelMap.wid] & 289 != 1) {
-                var94 = levelMap.collisions[x + y * levelMap.wid] & 512 != 0;
-            } else {
-                var94 = true;
-            }
-        } else {
-            var94 = true;
-        }
+        var var94 = var71 ? levelMap.collisions[x + y * levelMap.wid] & 289 == 1 || levelMap.collisions[x + y * levelMap.wid] & 512 != 0 : true;
         var var131: Bool;
         if (var94) {
             var levelMap2: LevelMap = this.level.map;
-            if (x >= 0 && x < levelMap2.wid && y >= 0 && y < levelMap2.hei) {
-                if (levelMap2.collisions[x + y * levelMap2.wid] & 512 != 0) {
-                    var levelMap3: LevelMap;
-                    levelMap3 = this.level.map;
-                    var var116: Int;
-                    var116 = x + y * levelMap3.wid;
-                    var var119: Bool;
-                    if (var116 >= levelMap3.fastSpots.length) {
-                        var119 = false;
-                    } else {
-                        var var122: SpotFlags;
-                        var122 = levelMap3.fastSpots[var116];
-                        var spotK2: Int = 24;
-                        if (var122 != null && (spotK2 > 31 ? var122.high : var122.low) & 1 << spotK2 != 0) { var119 = true; } else { var119 = false; }
-                    }
-                    var131 = !var119;
+            if (x >= 0 && x < levelMap2.wid && y >= 0 && y < levelMap2.hei && levelMap2.collisions[x + y * levelMap2.wid] & 512 != 0) {
+                var levelMap3: LevelMap = this.level.map;
+                var spotK2: Int = 24;
+                var var116: Int = x + y * levelMap3.wid;
+                var var119: Bool;
+                if (var116 >= levelMap3.fastSpots.length) {
+                    var119 = false;
                 } else {
-                    var131 = false;
+                    var var122: SpotFlags = levelMap3.fastSpots[var116];
+                    if (var122 != null && (spotK2 > 31 ? var122.high : var122.low) & 1 << spotK2 != 0) { var119 = true; } else { var119 = false; }
                 }
+                var131 = !var119;
             } else {
                 var131 = false;
             }
         } else {
             var131 = true;
         }
-        var c: Int;
-        var room: Room;
-        var i: Int;
         if (var131) {
-            c = 5271796;
-            room = this.level.map.getRoomAt(x, y);
+            var c = 5271796;
+            var room = this.level.map.getRoomAt(x, y);
             var levelMap6: LevelMap = this.level.map;
-            var var147: Int = (x >= 0 && x < levelMap6.wid && y >= 0 && y < levelMap6.hei ? levelMap6.decoGrid[x + y * levelMap6.wid] : 0);
-            if (var147 & 8 != 0) {
+            if ((((x >= 0 && x < levelMap6.wid && y >= 0 && y < levelMap6.hei ? levelMap6.decoGrid[x + y * levelMap6.wid] : 0)) : Int) & 8 != 0) {
                 c = 2769573;
                 if (room != null) {
-                    var roomRType: String;
-                    roomRType = room.rType;
-                    var var27: Null<Int>;
+                    var roomRType: String = room.rType;
                     var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                    var var219: Bool;
-                    var var254: Null<Int>;
                     var infosFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                    var var269: Bool;
                     switch (roomRType) {
                         case "Boss":
                             c = 9043968;
                         case "Collector":
                             c = 6949817;
                         case "BankEntrance", "CursedTreasure", "MultiTreasure", "Treasure":
-                            var27 = 0;
+                            var var27: Null<Int> = 0;
+                            var zzShiftLoot0: Null<Int> = null;
+                            var zzShiftGameplay0: Null<Int> = null;
+                            var zzShiftMeta0: Null<Int> = null;
+                            var zzShiftVisual0: Null<Int> = null;
                             infosFlagsProps = this.level.map.infos.flagsProps;
+                            var var219: Bool;
                             if (var27 != null) {
                                 var219 = infosFlagsProps.genFlags & 1 << cast(var27, Int) != 0;
                             } else {
-                                var zzShiftLoot0: Null<Int> = null;
-                                var zzShiftGameplay0: Null<Int> = null;
-                                var zzShiftMeta0: Null<Int> = null;
-                                var zzShiftVisual0: Null<Int> = null;
                                 if (zzShiftLoot0 != null) {
                                     var219 = infosFlagsProps.lootFlags & 1 << cast(zzShiftLoot0, Int) != 0;
                                 } else {
@@ -366,7 +341,7 @@ class MapPainter {
                                         if (zzShiftMeta0 != null) {
                                             var219 = infosFlagsProps.metaFlags & 1 << cast(zzShiftMeta0, Int) != 0;
                                         } else {
-                                            var219 = zzShiftVisual0 == null || infosFlagsProps.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0;
+                                            var219 = zzShiftVisual0 != null ? infosFlagsProps.visualFlags & 1 << cast(zzShiftVisual0, Int) != 0 : true;
                                         }
                                     }
                                 }
@@ -375,15 +350,16 @@ class MapPainter {
                                 c = 12747777;
                             }
                         case "Lore":
-                            var254 = 0;
+                            var var254: Null<Int> = 0;
+                            var zzShiftLoot1: Null<Int> = null;
+                            var zzShiftGameplay1: Null<Int> = null;
+                            var zzShiftMeta1: Null<Int> = null;
+                            var zzShiftVisual1: Null<Int> = null;
                             infosFlagsProps2 = this.level.map.infos.flagsProps;
+                            var var269: Bool;
                             if (var254 != null) {
                                 var269 = infosFlagsProps2.genFlags & 1 << cast(var254, Int) != 0;
                             } else {
-                                var zzShiftLoot1: Null<Int> = null;
-                                var zzShiftGameplay1: Null<Int> = null;
-                                var zzShiftMeta1: Null<Int> = null;
-                                var zzShiftVisual1: Null<Int> = null;
                                 if (zzShiftLoot1 != null) {
                                     var269 = infosFlagsProps2.lootFlags & 1 << cast(zzShiftLoot1, Int) != 0;
                                 } else {
@@ -393,7 +369,7 @@ class MapPainter {
                                         if (zzShiftMeta1 != null) {
                                             var269 = infosFlagsProps2.metaFlags & 1 << cast(zzShiftMeta1, Int) != 0;
                                         } else {
-                                            var269 = zzShiftVisual1 == null || infosFlagsProps2.visualFlags & 1 << cast(zzShiftVisual1, Int) != 0;
+                                            var269 = zzShiftVisual1 != null ? infosFlagsProps2.visualFlags & 1 << cast(zzShiftVisual1, Int) != 0 : true;
                                         }
                                     }
                                 }
@@ -410,25 +386,10 @@ class MapPainter {
                 }
             } else {
                 if (this.hasReflectFlag && this.waterMarkers.length > 0) {
-                    i = 0;
-                    while (true) {
-                        var waterMarkers2: Array<{ var cy: Int; var left: Int; var right: Int; }>;
-                        waterMarkers2 = cast this.waterMarkers;
-                        if (i >= this.waterMarkers.length) {
-                            break;
-                        }
-                        if (this.waterMarkers[i].right >= x) {
-                            break;
-                        }
-                        i++;
-                    }
-                    if (i < this.waterMarkers.length) {
-                        var m: { var cy: Int; var left: Int; var right: Int; };
-                        if (x >= this.waterMarkers[i].left) {
-                            m = this.waterMarkers[i];
-                        } else {
-                            return -1;
-                        }
+                    var i = 0;
+                    while (i < this.waterMarkers.length && this.waterMarkers[i].right < x) i++;
+                    if (i < this.waterMarkers.length && x >= this.waterMarkers[i].left) {
+                        var m = this.waterMarkers[i];
                         if (y >= m.cy) {
                             c = 876918;
                         } else {
@@ -460,9 +421,10 @@ class MapPainter {
         var var416: Bool;
         if (x >= 0 && x < levelMap7.wid && y >= 0 && y < levelMap7.hei) {
             if (levelMap7.collisions[x + y * levelMap7.wid] & 8 != 0) {
-                var var397: Bool = (x >= 0 && x < levelMap7.wid && y + 1 >= 0 && y + 1 < levelMap7.hei ? levelMap7.collisions[x + (y + 1) * levelMap7.wid] & 1 != 0 : true);
-                if (var397) {
-                    var416 = x >= 0 && x < levelMap7.wid && y - 1 >= 0 && y - 1 < levelMap7.hei && levelMap7.collisions[x + (y - 1) * levelMap7.wid] & 512 != 0;
+                var rpBelow = y + 1;
+                if ((((x >= 0 && x < levelMap7.wid && rpBelow >= 0 && rpBelow < levelMap7.hei ? levelMap7.collisions[x + (rpBelow) * levelMap7.wid] & 1 != 0 : true)) : Bool)) {
+                    var rpAbove = y - 1;
+                    var416 = x >= 0 && x < levelMap7.wid && rpAbove >= 0 && rpAbove < levelMap7.hei && levelMap7.collisions[x + rpAbove * levelMap7.wid] & 512 != 0;
                 } else {
                     var416 = true;
                 }
@@ -475,14 +437,13 @@ class MapPainter {
         var var436: Bool;
         if (var416) {
             var levelMap8: LevelMap = this.level.map;
+            var spotK3: Int = 24;
             var var422: Int = x + y * levelMap8.wid;
             var var37: Bool;
             if (var422 >= levelMap8.fastSpots.length) {
                 var37 = false;
             } else {
-                var var427: SpotFlags;
-                var427 = levelMap8.fastSpots[var422];
-                var spotK3: Int = 24;
+                var var427: SpotFlags = levelMap8.fastSpots[var422];
                 if (var427 != null && (spotK3 > 31 ? var427.high : var427.low) & 1 << spotK3 != 0) { var37 = true; } else { var37 = false; }
             }
             var436 = !var37;
@@ -495,13 +456,12 @@ class MapPainter {
         var var451: Bool;
         if (this.level.map.id == "Tumulus") {
             var levelMap9: LevelMap = this.level.map;
+            var spotK4: Int = 24;
             var var448: Int = x + y * levelMap9.wid;
             if (var448 >= levelMap9.fastSpots.length) {
                 var451 = false;
             } else {
-                var var454: SpotFlags;
-                var454 = levelMap9.fastSpots[var448];
-                var spotK4: Int = 24;
+                var var454: SpotFlags = levelMap9.fastSpots[var448];
                 if (var454 != null && (spotK4 > 31 ? var454.high : var454.low) & 1 << spotK4 != 0) { var451 = true; } else { var451 = false; }
             }
         } else {
@@ -513,15 +473,14 @@ class MapPainter {
         var levelMap10: LevelMap = this.level.map;
         var var467: Int = x + 1;
         var var489: Bool;
-        if (x + 1 >= 0 && x + 1 < levelMap10.wid && y >= 0 && y < levelMap10.hei) {
+        if (var467 >= 0 && var467 < levelMap10.wid && y >= 0 && y < levelMap10.hei) {
+            var spotK5: Int = 24;
             var var475: Int = var467 + y * levelMap10.wid;
             var var39: Bool;
             if (var475 >= levelMap10.fastSpots.length) {
                 var39 = false;
             } else {
-                var var480: SpotFlags;
-                var480 = levelMap10.fastSpots[var475];
-                var spotK5: Int = 24;
+                var var480: SpotFlags = levelMap10.fastSpots[var475];
                 if (var480 != null && (spotK5 > 31 ? var480.high : var480.low) & 1 << spotK5 != 0) { var39 = true; } else { var39 = false; }
             }
             var489 = !var39;
@@ -543,24 +502,21 @@ class MapPainter {
             var levelMap4: LevelMap = this.level.map;
             var var518: Int = y + 1;
             var var540: Bool;
-            if (x >= 0 && x < levelMap4.wid && y + 1 >= 0 && y + 1 < levelMap4.hei) {
-                var var525: Int;
-                var525 = x + var518 * levelMap4.wid;
+            if (x >= 0 && x < levelMap4.wid && var518 >= 0 && var518 < levelMap4.hei) {
+                var spotK6: Int = 24;
+                var var525: Int = x + var518 * levelMap4.wid;
                 var var528: Bool;
                 if (var525 >= levelMap4.fastSpots.length) {
                     var528 = false;
                 } else {
-                    var var531: SpotFlags;
-                    var531 = levelMap4.fastSpots[var525];
-                    var spotK6: Int = 24;
+                    var var531: SpotFlags = levelMap4.fastSpots[var525];
                     if (var531 != null && (spotK6 > 31 ? var531.high : var531.low) & 1 << spotK6 != 0) { var528 = true; } else { var528 = false; }
                 }
                 var540 = !var528;
             } else {
                 var540 = false;
             }
-            var var566: Bool = (var540 ? levelMap4.collisions[x + var518 * levelMap4.wid] & 289 == 1 || levelMap4.collisions[x + var518 * levelMap4.wid] & 512 != 0 : true);
-            var568 = !var566;
+            var568 = !(((var540 ? levelMap4.collisions[x + var518 * levelMap4.wid] & 289 == 1 || levelMap4.collisions[x + var518 * levelMap4.wid] & 512 != 0 : true)) : Bool);
         } else {
             var568 = true;
         }
@@ -569,24 +525,21 @@ class MapPainter {
             var levelMap11: LevelMap = this.level.map;
             var var573: Int = x - 1;
             var var596: Bool;
-            if (x - 1 >= 0 && x - 1 < levelMap11.wid && y >= 0 && y < levelMap11.hei) {
-                var var581: Int;
-                var581 = var573 + y * levelMap11.wid;
+            if (var573 >= 0 && var573 < levelMap11.wid && y >= 0 && y < levelMap11.hei) {
+                var spotK7: Int = 24;
+                var var581: Int = var573 + y * levelMap11.wid;
                 var var584: Bool;
                 if (var581 >= levelMap11.fastSpots.length) {
                     var584 = false;
                 } else {
-                    var var587: SpotFlags;
-                    var587 = levelMap11.fastSpots[var581];
-                    var spotK7: Int = 24;
+                    var var587: SpotFlags = levelMap11.fastSpots[var581];
                     if (var587 != null && (spotK7 > 31 ? var587.high : var587.low) & 1 << spotK7 != 0) { var584 = true; } else { var584 = false; }
                 }
                 var596 = !var584;
             } else {
                 var596 = false;
             }
-            var var622: Bool = (var596 ? levelMap11.collisions[var573 + y * levelMap11.wid] & 289 == 1 || levelMap11.collisions[var573 + y * levelMap11.wid] & 512 != 0 : true);
-            var624 = !var622;
+            var624 = !(((var596 ? levelMap11.collisions[var573 + y * levelMap11.wid] & 289 == 1 || levelMap11.collisions[var573 + y * levelMap11.wid] & 512 != 0 : true)) : Bool);
         } else {
             var624 = true;
         }
@@ -595,24 +548,21 @@ class MapPainter {
             var levelMap12: LevelMap = this.level.map;
             var var629: Int = y - 1;
             var var652: Bool;
-            if (x >= 0 && x < levelMap12.wid && y - 1 >= 0 && y - 1 < levelMap12.hei) {
-                var var637: Int;
-                var637 = x + var629 * levelMap12.wid;
+            if (x >= 0 && x < levelMap12.wid && var629 >= 0 && var629 < levelMap12.hei) {
+                var spotK8: Int = 24;
+                var var637: Int = x + var629 * levelMap12.wid;
                 var var640: Bool;
                 if (var637 >= levelMap12.fastSpots.length) {
                     var640 = false;
                 } else {
-                    var var643: SpotFlags;
-                    var643 = levelMap12.fastSpots[var637];
-                    var spotK8: Int = 24;
+                    var var643: SpotFlags = levelMap12.fastSpots[var637];
                     if (var643 != null && (spotK8 > 31 ? var643.high : var643.low) & 1 << spotK8 != 0) { var640 = true; } else { var640 = false; }
                 }
                 var652 = !var640;
             } else {
                 var652 = false;
             }
-            var var678: Bool = (var652 ? levelMap12.collisions[x + var629 * levelMap12.wid] & 289 == 1 || levelMap12.collisions[x + var629 * levelMap12.wid] & 512 != 0 : true);
-            var680 = !var678;
+            var680 = !(((var652 ? levelMap12.collisions[x + var629 * levelMap12.wid] & 289 == 1 || levelMap12.collisions[x + var629 * levelMap12.wid] & 512 != 0 : true)) : Bool);
         } else {
             var680 = true;
         }
@@ -622,24 +572,21 @@ class MapPainter {
             var var685: Int = x + 1;
             var var687: Int = y + 1;
             var var709: Bool;
-            if (var685 >= 0 && var685 < levelMap13.wid && y + 1 >= 0 && y + 1 < levelMap13.hei) {
-                var var694: Int;
-                var694 = var685 + var687 * levelMap13.wid;
+            if (var685 >= 0 && var685 < levelMap13.wid && var687 >= 0 && var687 < levelMap13.hei) {
+                var spotK9: Int = 24;
+                var var694: Int = var685 + var687 * levelMap13.wid;
                 var var697: Bool;
                 if (var694 >= levelMap13.fastSpots.length) {
                     var697 = false;
                 } else {
-                    var var700: SpotFlags;
-                    var700 = levelMap13.fastSpots[var694];
-                    var spotK9: Int = 24;
+                    var var700: SpotFlags = levelMap13.fastSpots[var694];
                     if (var700 != null && (spotK9 > 31 ? var700.high : var700.low) & 1 << spotK9 != 0) { var697 = true; } else { var697 = false; }
                 }
                 var709 = !var697;
             } else {
                 var709 = false;
             }
-            var var735: Bool = (var709 ? levelMap13.collisions[var685 + var687 * levelMap13.wid] & 289 == 1 || levelMap13.collisions[var685 + var687 * levelMap13.wid] & 512 != 0 : true);
-            var737 = !var735;
+            var737 = !(((var709 ? levelMap13.collisions[var685 + var687 * levelMap13.wid] & 289 == 1 || levelMap13.collisions[var685 + var687 * levelMap13.wid] & 512 != 0 : true)) : Bool);
         } else {
             var737 = true;
         }
@@ -649,24 +596,21 @@ class MapPainter {
             var var742: Int = x - 1;
             var var744: Int = y - 1;
             var var767: Bool;
-            if (var742 >= 0 && var742 < levelMap14.wid && y - 1 >= 0 && y - 1 < levelMap14.hei) {
-                var var752: Int;
-                var752 = var742 + var744 * levelMap14.wid;
+            if (var742 >= 0 && var742 < levelMap14.wid && var744 >= 0 && var744 < levelMap14.hei) {
+                var spotK10: Int = 24;
+                var var752: Int = var742 + var744 * levelMap14.wid;
                 var var755: Bool;
                 if (var752 >= levelMap14.fastSpots.length) {
                     var755 = false;
                 } else {
-                    var var758: SpotFlags;
-                    var758 = levelMap14.fastSpots[var752];
-                    var spotK10: Int = 24;
+                    var var758: SpotFlags = levelMap14.fastSpots[var752];
                     if (var758 != null && (spotK10 > 31 ? var758.high : var758.low) & 1 << spotK10 != 0) { var755 = true; } else { var755 = false; }
                 }
                 var767 = !var755;
             } else {
                 var767 = false;
             }
-            var var793: Bool = (var767 ? levelMap14.collisions[var742 + var744 * levelMap14.wid] & 289 == 1 || levelMap14.collisions[var742 + var744 * levelMap14.wid] & 512 != 0 : true);
-            var795 = !var793;
+            var795 = !(((var767 ? levelMap14.collisions[var742 + var744 * levelMap14.wid] & 289 == 1 || levelMap14.collisions[var742 + var744 * levelMap14.wid] & 512 != 0 : true)) : Bool);
         } else {
             var795 = true;
         }
@@ -676,24 +620,21 @@ class MapPainter {
             var var800: Int = x + 1;
             var var802: Int = y - 1;
             var var825: Bool;
-            if (var800 >= 0 && var800 < levelMap15.wid && y - 1 >= 0 && y - 1 < levelMap15.hei) {
-                var var810: Int;
-                var810 = var800 + var802 * levelMap15.wid;
+            if (var800 >= 0 && var800 < levelMap15.wid && var802 >= 0 && var802 < levelMap15.hei) {
+                var spotK11: Int = 24;
+                var var810: Int = var800 + var802 * levelMap15.wid;
                 var var813: Bool;
                 if (var810 >= levelMap15.fastSpots.length) {
                     var813 = false;
                 } else {
-                    var var816: SpotFlags;
-                    var816 = levelMap15.fastSpots[var810];
-                    var spotK11: Int = 24;
+                    var var816: SpotFlags = levelMap15.fastSpots[var810];
                     if (var816 != null && (spotK11 > 31 ? var816.high : var816.low) & 1 << spotK11 != 0) { var813 = true; } else { var813 = false; }
                 }
                 var825 = !var813;
             } else {
                 var825 = false;
             }
-            var var851: Bool = (var825 ? levelMap15.collisions[var800 + var802 * levelMap15.wid] & 289 == 1 || levelMap15.collisions[var800 + var802 * levelMap15.wid] & 512 != 0 : true);
-            var853 = !var851;
+            var853 = !(((var825 ? levelMap15.collisions[var800 + var802 * levelMap15.wid] & 289 == 1 || levelMap15.collisions[var800 + var802 * levelMap15.wid] & 512 != 0 : true)) : Bool);
         } else {
             var853 = true;
         }
@@ -703,134 +644,104 @@ class MapPainter {
             var var858: Int = x - 1;
             var var860: Int = y + 1;
             var var883: Bool;
-            if (var858 >= 0 && var858 < levelMap16.wid && y + 1 >= 0 && y + 1 < levelMap16.hei) {
-                var var868: Int;
-                var868 = var858 + var860 * levelMap16.wid;
+            if (var858 >= 0 && var858 < levelMap16.wid && var860 >= 0 && var860 < levelMap16.hei) {
+                var spotK12: Int = 24;
+                var var868: Int = var858 + var860 * levelMap16.wid;
                 var var871: Bool;
                 if (var868 >= levelMap16.fastSpots.length) {
                     var871 = false;
                 } else {
-                    var var874: SpotFlags;
-                    var874 = levelMap16.fastSpots[var868];
-                    var spotK12: Int = 24;
+                    var var874: SpotFlags = levelMap16.fastSpots[var868];
                     if (var874 != null && (spotK12 > 31 ? var874.high : var874.low) & 1 << spotK12 != 0) { var871 = true; } else { var871 = false; }
                 }
                 var883 = !var871;
             } else {
                 var883 = false;
             }
-            var var909: Bool = (var883 ? levelMap16.collisions[var858 + var860 * levelMap16.wid] & 289 == 1 || levelMap16.collisions[var858 + var860 * levelMap16.wid] & 512 != 0 : true);
-            var911 = !var909;
+            var911 = !(((var883 ? levelMap16.collisions[var858 + var860 * levelMap16.wid] & 289 == 1 || levelMap16.collisions[var858 + var860 * levelMap16.wid] & 512 != 0 : true)) : Bool);
         } else {
             var911 = true;
         }
         if (var911) {
-            c = 16769505;
+            var c = 16769505;
             if (this.waterMarkers.length > 1) {
-                i = 0;
-                while (true) {
-                    var waterMarkers3: Array<{ var cy: Int; var left: Int; var right: Int; }>;
-                    waterMarkers3 = cast this.waterMarkers;
-                    if (i >= this.waterMarkers.length) {
-                        break;
-                    }
-                    if (this.waterMarkers[i].right >= x) {
-                        break;
-                    }
-                    i++;
-                }
+                var i = 0;
+                while (i < this.waterMarkers.length && this.waterMarkers[i].right < x) i++;
                 if (i < this.waterMarkers.length) {
                     if (y >= this.waterMarkers[i].cy - 1) {
                         if (this.level.map.getRoomAt(x, y) == null) {
                             return -1;
                         }
-                        var levelMap17: LevelMap;
-                        levelMap17 = this.level.map;
+                        var levelMap17: LevelMap = this.level.map;
                         var var1007: Bool;
-                        if (x >= 0 && x < levelMap17.wid && y + 1 >= 0 && y + 1 < levelMap17.hei && levelMap17.collisions[x + (y + 1) * levelMap17.wid] & 32 != 0) {
-                            var levelMap5: LevelMap;
-                            levelMap5 = this.level.map;
-                            var var959: Int;
-                            var959 = y - 1;
+                        var rpNextY = y + 1;
+                        if (x >= 0 && x < levelMap17.wid && rpNextY >= 0 && rpNextY < levelMap17.hei && levelMap17.collisions[x + (rpNextY) * levelMap17.wid] & 32 != 0) {
+                            var levelMap5: LevelMap = this.level.map;
+                            var var959: Int = y - 1;
                             var var980: Bool;
-                            if (x >= 0 && x < levelMap5.wid && y - 1 >= 0 && y - 1 < levelMap5.hei) {
-                                var var965: Int;
-                                var965 = x + var959 * levelMap5.wid;
+                            if (x >= 0 && x < levelMap5.wid && var959 >= 0 && var959 < levelMap5.hei) {
+                                var spotK13: Int = 24;
+                                var var965: Int = x + var959 * levelMap5.wid;
                                 var var968: Bool;
                                 if (var965 >= levelMap5.fastSpots.length) {
                                     var968 = false;
                                 } else {
-                                    var var971: SpotFlags;
-                                    var971 = levelMap5.fastSpots[var965];
-                                    var spotK13: Int = 24;
+                                    var var971: SpotFlags = levelMap5.fastSpots[var965];
                                     if (var971 != null && (spotK13 > 31 ? var971.high : var971.low) & 1 << spotK13 != 0) { var968 = true; } else { var968 = false; }
                                 }
                                 var980 = !var968;
                             } else {
                                 var980 = false;
                             }
-                            var var1006: Bool = (var980 ? levelMap5.collisions[x + var959 * levelMap5.wid] & 289 == 1 || levelMap5.collisions[x + var959 * levelMap5.wid] & 512 != 0 : true);
-                            var1007 = var1006;
+                            var1007 = (((var980 ? levelMap5.collisions[x + var959 * levelMap5.wid] & 289 == 1 || levelMap5.collisions[x + var959 * levelMap5.wid] & 512 != 0 : true)) : Bool);
                         } else {
                             var1007 = false;
                         }
                         var var1063: Bool;
                         if (var1007) {
-                            var levelMap18: LevelMap;
-                            levelMap18 = this.level.map;
-                            var var1012: Int;
-                            var1012 = x - 1;
-                            var var1014: Int;
-                            var1014 = y - 1;
+                            var levelMap18: LevelMap = this.level.map;
+                            var var1012: Int = x - 1;
+                            var var1014: Int = y - 1;
                             var var1036: Bool;
-                            if (var1012 >= 0 && var1012 < levelMap18.wid && y - 1 >= 0 && y - 1 < levelMap18.hei) {
-                                var var1021: Int;
-                                var1021 = var1012 + var1014 * levelMap18.wid;
+                            if (var1012 >= 0 && var1012 < levelMap18.wid && var1014 >= 0 && var1014 < levelMap18.hei) {
+                                var spotK14: Int = 24;
+                                var var1021: Int = var1012 + var1014 * levelMap18.wid;
                                 var var1024: Bool;
                                 if (var1021 >= levelMap18.fastSpots.length) {
                                     var1024 = false;
                                 } else {
-                                    var var1027: SpotFlags;
-                                    var1027 = levelMap18.fastSpots[var1021];
-                                    var spotK14: Int = 24;
+                                    var var1027: SpotFlags = levelMap18.fastSpots[var1021];
                                     if (var1027 != null && (spotK14 > 31 ? var1027.high : var1027.low) & 1 << spotK14 != 0) { var1024 = true; } else { var1024 = false; }
                                 }
                                 var1036 = !var1024;
                             } else {
                                 var1036 = false;
                             }
-                            var var1062: Bool = (var1036 ? levelMap18.collisions[var1012 + var1014 * levelMap18.wid] & 289 == 1 || levelMap18.collisions[var1012 + var1014 * levelMap18.wid] & 512 != 0 : true);
-                            var1063 = var1062;
+                            var1063 = (((var1036 ? levelMap18.collisions[var1012 + var1014 * levelMap18.wid] & 289 == 1 || levelMap18.collisions[var1012 + var1014 * levelMap18.wid] & 512 != 0 : true)) : Bool);
                         } else {
                             var1063 = false;
                         }
                         var var1120: Bool;
                         if (var1063) {
-                            var levelMap19: LevelMap;
-                            levelMap19 = this.level.map;
-                            var var1068: Int;
-                            var1068 = x + 1;
-                            var var1070: Int;
-                            var1070 = y - 1;
+                            var levelMap19: LevelMap = this.level.map;
+                            var var1068: Int = x + 1;
+                            var var1070: Int = y - 1;
                             var var1093: Bool;
-                            if (var1068 >= 0 && var1068 < levelMap19.wid && y - 1 >= 0 && y - 1 < levelMap19.hei) {
-                                var var1078: Int;
-                                var1078 = var1068 + var1070 * levelMap19.wid;
+                            if (var1068 >= 0 && var1068 < levelMap19.wid && var1070 >= 0 && var1070 < levelMap19.hei) {
+                                var spotK15: Int = 24;
+                                var var1078: Int = var1068 + var1070 * levelMap19.wid;
                                 var var1081: Bool;
                                 if (var1078 >= levelMap19.fastSpots.length) {
                                     var1081 = false;
                                 } else {
-                                    var var1084: SpotFlags;
-                                    var1084 = levelMap19.fastSpots[var1078];
-                                    var spotK15: Int = 24;
+                                    var var1084: SpotFlags = levelMap19.fastSpots[var1078];
                                     if (var1084 != null && (spotK15 > 31 ? var1084.high : var1084.low) & 1 << spotK15 != 0) { var1081 = true; } else { var1081 = false; }
                                 }
                                 var1093 = !var1081;
                             } else {
                                 var1093 = false;
                             }
-                            var var1119: Bool = (var1093 ? levelMap19.collisions[var1068 + var1070 * levelMap19.wid] & 289 == 1 || levelMap19.collisions[var1068 + var1070 * levelMap19.wid] & 512 != 0 : true);
-                            var1120 = var1119;
+                            var1120 = (((var1093 ? levelMap19.collisions[var1068 + var1070 * levelMap19.wid] & 289 == 1 || levelMap19.collisions[var1068 + var1070 * levelMap19.wid] & 512 != 0 : true)) : Bool);
                         } else {
                             var1120 = false;
                         }
@@ -845,7 +756,7 @@ class MapPainter {
                 firstZone = this.waterMarkers[0];
                 var lastZone: { var cy: Int; var left: Int; var right: Int; };
                 lastZone = this.waterMarkers[this.waterMarkers.length - 1];
-                room = this.level.map.getRoomAt(x, y);
+                var room = this.level.map.getRoomAt(x, y);
                 if (lastZone.right + 8 < x && y >= lastZone.cy - 1 || room != null && room.rTemplate == "SwToUpCorridor0" && x < firstZone.left - 10 && y >= firstZone.cy - 1) {
                     return -1;
                 }
@@ -864,8 +775,7 @@ class MapPainter {
             if (var55 >= levelMap.fastSpots.length) {
                 var12 = false;
             } else {
-                var var13: SpotFlags;
-                var13 = levelMap.fastSpots[var55];
+                var var13: SpotFlags = levelMap.fastSpots[var55];
                 var spotK16: Int = 24;
                 if (var13 != null && (spotK16 > 31 ? var13.high : var13.low) & 1 << spotK16 != 0) { var12 = true; } else { var12 = false; }
             }
@@ -900,8 +810,7 @@ class MapPainter {
                     c = 9043968;
                 }
             } else {
-                var var28: Null<Int>;
-                var28 = 0;
+                var var28: Null<Int> = 0;
                 var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
                 infosFlagsProps = this.level.map.infos.flagsProps;
                 var zzShiftGen3: Null<Int> = null;
@@ -928,8 +837,7 @@ class MapPainter {
                 }
                 if (var118 && this.waterMarkers.length > 0) {
                     if (this.waterMarkers.length > 1) {
-                        var i: Int;
-                        i = 0;
+                        var i: Int = 0;
                         while (true) {
                             var waterMarkers2: Array<{ var cy: Int; var left: Int; var right: Int; }>;
                             waterMarkers2 = cast this.waterMarkers;
@@ -946,24 +854,19 @@ class MapPainter {
                                 if (this.level.map.getRoomAt(x, y) == null) {
                                     return null;
                                 }
-                                var levelMap4: LevelMap;
-                                levelMap4 = this.level.map;
+                                var levelMap4: LevelMap = this.level.map;
                                 var var236: Bool;
                                 if (x >= 0 && x < levelMap4.wid && y + 1 >= 0 && y + 1 < levelMap4.hei && levelMap4.collisions[x + (y + 1) * levelMap4.wid] & 32 != 0) {
-                                    var levelMap3: LevelMap;
-                                    levelMap3 = this.level.map;
-                                    var var188: Int;
-                                    var188 = y - 1;
+                                    var levelMap3: LevelMap = this.level.map;
+                                    var var188: Int = y - 1;
                                     var var209: Bool;
                                     if (x >= 0 && x < levelMap3.wid && y - 1 >= 0 && y - 1 < levelMap3.hei) {
-                                        var var194: Int;
-                                        var194 = x + var188 * levelMap3.wid;
+                                        var var194: Int = x + var188 * levelMap3.wid;
                                         var var197: Bool;
                                         if (var194 >= levelMap3.fastSpots.length) {
                                             var197 = false;
                                         } else {
-                                            var var200: SpotFlags;
-                                            var200 = levelMap3.fastSpots[var194];
+                                            var var200: SpotFlags = levelMap3.fastSpots[var194];
                                             var spotK17: Int = 24;
                                             if (var200 != null && (spotK17 > 31 ? var200.high : var200.low) & 1 << spotK17 != 0) { var197 = true; } else { var197 = false; }
                                         }
@@ -971,34 +874,23 @@ class MapPainter {
                                     } else {
                                         var209 = false;
                                     }
-                                    var var235: Bool;
-                                    if (var209) {
-                                        var235 = levelMap3.collisions[x + var188 * levelMap3.wid] & 289 == 1 || levelMap3.collisions[x + var188 * levelMap3.wid] & 512 != 0;
-                                    } else {
-                                        var235 = true;
-                                    }
-                                    var236 = var235;
+                                    var236 = !var209 || levelMap3.collisions[x + var188 * levelMap3.wid] & 289 == 1 || levelMap3.collisions[x + var188 * levelMap3.wid] & 512 != 0;
                                 } else {
                                     var236 = false;
                                 }
                                 var var292: Bool;
                                 if (var236) {
-                                    var levelMap5: LevelMap;
-                                    levelMap5 = this.level.map;
-                                    var var241: Int;
-                                    var241 = x - 1;
-                                    var var243: Int;
-                                    var243 = y - 1;
+                                    var levelMap5: LevelMap = this.level.map;
+                                    var var241: Int = x - 1;
+                                    var var243: Int = y - 1;
                                     var var265: Bool;
                                     if (var241 >= 0 && var241 < levelMap5.wid && y - 1 >= 0 && y - 1 < levelMap5.hei) {
-                                        var var250: Int;
-                                        var250 = var241 + var243 * levelMap5.wid;
+                                        var var250: Int = var241 + var243 * levelMap5.wid;
                                         var var253: Bool;
                                         if (var250 >= levelMap5.fastSpots.length) {
                                             var253 = false;
                                         } else {
-                                            var var256: SpotFlags;
-                                            var256 = levelMap5.fastSpots[var250];
+                                            var var256: SpotFlags = levelMap5.fastSpots[var250];
                                             var spotK18: Int = 24;
                                             if (var256 != null && (spotK18 > 31 ? var256.high : var256.low) & 1 << spotK18 != 0) { var253 = true; } else { var253 = false; }
                                         }
@@ -1006,34 +898,23 @@ class MapPainter {
                                     } else {
                                         var265 = false;
                                     }
-                                    var var291: Bool;
-                                    if (var265) {
-                                        var291 = levelMap5.collisions[var241 + var243 * levelMap5.wid] & 289 == 1 || levelMap5.collisions[var241 + var243 * levelMap5.wid] & 512 != 0;
-                                    } else {
-                                        var291 = true;
-                                    }
-                                    var292 = var291;
+                                    var292 = !var265 || levelMap5.collisions[var241 + var243 * levelMap5.wid] & 289 == 1 || levelMap5.collisions[var241 + var243 * levelMap5.wid] & 512 != 0;
                                 } else {
                                     var292 = false;
                                 }
                                 var var349: Bool;
                                 if (var292) {
-                                    var levelMap6: LevelMap;
-                                    levelMap6 = this.level.map;
-                                    var var297: Int;
-                                    var297 = x + 1;
-                                    var var299: Int;
-                                    var299 = y - 1;
+                                    var levelMap6: LevelMap = this.level.map;
+                                    var var297: Int = x + 1;
+                                    var var299: Int = y - 1;
                                     var var322: Bool;
                                     if (var297 >= 0 && var297 < levelMap6.wid && y - 1 >= 0 && y - 1 < levelMap6.hei) {
-                                        var var307: Int;
-                                        var307 = var297 + var299 * levelMap6.wid;
+                                        var var307: Int = var297 + var299 * levelMap6.wid;
                                         var var310: Bool;
                                         if (var307 >= levelMap6.fastSpots.length) {
                                             var310 = false;
                                         } else {
-                                            var var313: SpotFlags;
-                                            var313 = levelMap6.fastSpots[var307];
+                                            var var313: SpotFlags = levelMap6.fastSpots[var307];
                                             var spotK19: Int = 24;
                                             if (var313 != null && (spotK19 > 31 ? var313.high : var313.low) & 1 << spotK19 != 0) { var310 = true; } else { var310 = false; }
                                         }
@@ -1041,13 +922,7 @@ class MapPainter {
                                     } else {
                                         var322 = false;
                                     }
-                                    var var348: Bool;
-                                    if (var322) {
-                                        var348 = levelMap6.collisions[var297 + var299 * levelMap6.wid] & 289 == 1 || levelMap6.collisions[var297 + var299 * levelMap6.wid] & 512 != 0;
-                                    } else {
-                                        var348 = true;
-                                    }
-                                    var349 = var348;
+                                    var349 = !var322 || levelMap6.collisions[var297 + var299 * levelMap6.wid] & 289 == 1 || levelMap6.collisions[var297 + var299 * levelMap6.wid] & 512 != 0;
                                 } else {
                                     var349 = false;
                                 }
@@ -1094,8 +969,7 @@ class MapPainter {
             if (var447 >= levelMap8.fastSpots.length) {
                 var450 = false;
             } else {
-                var var453: SpotFlags;
-                var453 = levelMap8.fastSpots[var447];
+                var var453: SpotFlags = levelMap8.fastSpots[var447];
                 var spotK20: Int = 24;
                 if (var453 != null && (spotK20 > 31 ? var453.high : var453.low) & 1 << spotK20 != 0) { var450 = true; } else { var450 = false; }
             }
@@ -1113,8 +987,7 @@ class MapPainter {
             if (var477 >= levelMap9.fastSpots.length) {
                 var480 = false;
             } else {
-                var var483: SpotFlags;
-                var483 = levelMap9.fastSpots[var477];
+                var var483: SpotFlags = levelMap9.fastSpots[var477];
                 var spotK21: Int = 24;
                 if (var483 != null && (spotK21 > 31 ? var483.high : var483.low) & 1 << spotK21 != 0) { var480 = true; } else { var480 = false; }
             }
@@ -1133,8 +1006,7 @@ class MapPainter {
             if (var506 >= levelMap10.fastSpots.length) {
                 var509 = false;
             } else {
-                var var512: SpotFlags;
-                var512 = levelMap10.fastSpots[var506];
+                var var512: SpotFlags = levelMap10.fastSpots[var506];
                 var spotK22: Int = 24;
                 if (var512 != null && (spotK22 > 31 ? var512.high : var512.low) & 1 << spotK22 != 0) { var509 = true; } else { var509 = false; }
             }
@@ -1154,14 +1026,12 @@ class MapPainter {
             var var551: Int = y + 1;
             var var574: Bool;
             if (x >= 0 && x < levelMap11.wid && y + 1 >= 0 && y + 1 < levelMap11.hei) {
-                var var559: Int;
-                var559 = x + var551 * levelMap11.wid;
+                var var559: Int = x + var551 * levelMap11.wid;
                 var var562: Bool;
                 if (var559 >= levelMap11.fastSpots.length) {
                     var562 = false;
                 } else {
-                    var var565: SpotFlags;
-                    var565 = levelMap11.fastSpots[var559];
+                    var var565: SpotFlags = levelMap11.fastSpots[var559];
                     var spotK23: Int = 24;
                     if (var565 != null && (spotK23 > 31 ? var565.high : var565.low) & 1 << spotK23 != 0) { var562 = true; } else { var562 = false; }
                 }
@@ -1185,14 +1055,12 @@ class MapPainter {
             var var607: Int = x - 1;
             var var630: Bool;
             if (x - 1 >= 0 && x - 1 < levelMap12.wid && y >= 0 && y < levelMap12.hei) {
-                var var615: Int;
-                var615 = var607 + y * levelMap12.wid;
+                var var615: Int = var607 + y * levelMap12.wid;
                 var var618: Bool;
                 if (var615 >= levelMap12.fastSpots.length) {
                     var618 = false;
                 } else {
-                    var var621: SpotFlags;
-                    var621 = levelMap12.fastSpots[var615];
+                    var var621: SpotFlags = levelMap12.fastSpots[var615];
                     var spotK24: Int = 24;
                     if (var621 != null && (spotK24 > 31 ? var621.high : var621.low) & 1 << spotK24 != 0) { var618 = true; } else { var618 = false; }
                 }
@@ -1216,14 +1084,12 @@ class MapPainter {
             var var663: Int = y - 1;
             var var686: Bool;
             if (x >= 0 && x < levelMap13.wid && y - 1 >= 0 && y - 1 < levelMap13.hei) {
-                var var671: Int;
-                var671 = x + var663 * levelMap13.wid;
+                var var671: Int = x + var663 * levelMap13.wid;
                 var var674: Bool;
                 if (var671 >= levelMap13.fastSpots.length) {
                     var674 = false;
                 } else {
-                    var var677: SpotFlags;
-                    var677 = levelMap13.fastSpots[var671];
+                    var var677: SpotFlags = levelMap13.fastSpots[var671];
                     var spotK25: Int = 24;
                     if (var677 != null && (spotK25 > 31 ? var677.high : var677.low) & 1 << spotK25 != 0) { var674 = true; } else { var674 = false; }
                 }
@@ -1248,14 +1114,12 @@ class MapPainter {
             var var721: Int = y + 1;
             var var744: Bool;
             if (var719 >= 0 && var719 < levelMap14.wid && y + 1 >= 0 && y + 1 < levelMap14.hei) {
-                var var729: Int;
-                var729 = var719 + var721 * levelMap14.wid;
+                var var729: Int = var719 + var721 * levelMap14.wid;
                 var var732: Bool;
                 if (var729 >= levelMap14.fastSpots.length) {
                     var732 = false;
                 } else {
-                    var var735: SpotFlags;
-                    var735 = levelMap14.fastSpots[var729];
+                    var var735: SpotFlags = levelMap14.fastSpots[var729];
                     var spotK26: Int = 24;
                     if (var735 != null && (spotK26 > 31 ? var735.high : var735.low) & 1 << spotK26 != 0) { var732 = true; } else { var732 = false; }
                 }
@@ -1280,14 +1144,12 @@ class MapPainter {
             var var779: Int = y - 1;
             var var802: Bool;
             if (var777 >= 0 && var777 < levelMap15.wid && y - 1 >= 0 && y - 1 < levelMap15.hei) {
-                var var787: Int;
-                var787 = var777 + var779 * levelMap15.wid;
+                var var787: Int = var777 + var779 * levelMap15.wid;
                 var var790: Bool;
                 if (var787 >= levelMap15.fastSpots.length) {
                     var790 = false;
                 } else {
-                    var var793: SpotFlags;
-                    var793 = levelMap15.fastSpots[var787];
+                    var var793: SpotFlags = levelMap15.fastSpots[var787];
                     var spotK27: Int = 24;
                     if (var793 != null && (spotK27 > 31 ? var793.high : var793.low) & 1 << spotK27 != 0) { var790 = true; } else { var790 = false; }
                 }
@@ -1312,14 +1174,12 @@ class MapPainter {
             var var837: Int = y - 1;
             var var860: Bool;
             if (var835 >= 0 && var835 < levelMap16.wid && y - 1 >= 0 && y - 1 < levelMap16.hei) {
-                var var845: Int;
-                var845 = var835 + var837 * levelMap16.wid;
+                var var845: Int = var835 + var837 * levelMap16.wid;
                 var var848: Bool;
                 if (var845 >= levelMap16.fastSpots.length) {
                     var848 = false;
                 } else {
-                    var var851: SpotFlags;
-                    var851 = levelMap16.fastSpots[var845];
+                    var var851: SpotFlags = levelMap16.fastSpots[var845];
                     var spotK28: Int = 24;
                     if (var851 != null && (spotK28 > 31 ? var851.high : var851.low) & 1 << spotK28 != 0) { var848 = true; } else { var848 = false; }
                 }
@@ -1344,14 +1204,12 @@ class MapPainter {
             var var895: Int = y + 1;
             var var918: Bool;
             if (var893 >= 0 && var893 < levelMap17.wid && y + 1 >= 0 && y + 1 < levelMap17.hei) {
-                var var903: Int;
-                var903 = var893 + var895 * levelMap17.wid;
+                var var903: Int = var893 + var895 * levelMap17.wid;
                 var var906: Bool;
                 if (var903 >= levelMap17.fastSpots.length) {
                     var906 = false;
                 } else {
-                    var var909: SpotFlags;
-                    var909 = levelMap17.fastSpots[var903];
+                    var var909: SpotFlags = levelMap17.fastSpots[var903];
                     var spotK29: Int = 24;
                     if (var909 != null && (spotK29 > 31 ? var909.high : var909.low) & 1 << spotK29 != 0) { var906 = true; } else { var906 = false; }
                 }

@@ -428,59 +428,31 @@ class Parser {
         switch (dir) {
             case 0:
                 dx = 0;
-                var9 = -1;
                 dy = -1;
             case 1:
                 dx = 1;
-                var9 = 0;
                 dy = 0;
             case 2:
                 dx = 0;
-                var9 = 1;
                 dy = 1;
             case 3:
                 dx = -1;
-                var9 = 0;
                 dy = 0;
             default:
                 throw "invalid dir";
         }
-        var valid: Bool;
-        var y: Int;
-        var var19: Bool;
-        var var20: Bool;
-        var var24: Int;
-        var var23: Int;
-        var x: Int;
-        var hei: Int;
-        if (var9 != 0) {
-            valid = true;
-            y = from.a.y;
+        if (dy != 0) {
+            var valid = true;
+            var y = from.a.y;
             if (dir == 0) {
                 y--;
             }
-            var var13: Int;
-            var var14: Int;
-            while (y >= 0) {
-                if (y >= this.hei) {
-                    break;
-                }
-                var var15: Int;
+            while (y >= 0 && y < this.hei) {
                 var var74: Bool;
-                if (sideSel != null) {
-                    var var42: Int;
-                    var42 = from.a.x - 1;
-                    var13 = sideSel.outsideVal;
-                    if (var42 >= 0 && var42 < this.wid) {
-                        if (y >= 0 && y < this.hei) {
-                            var14 = y * this.wid + var42;
-                            var14 = this.grid[var14];
-                        } else {
-                            var14 = var13;
-                        }
-                    } else {
-                        var14 = var13;
-                    }
+                if (sideSel != null) { var var19: Bool;
+                    var var42: Int = from.a.x - 1;
+                    var var13 = sideSel.outsideVal;
+                    var var14 = (var42 < 0 || var42 >= this.wid ? var13 : (y < 0 || y >= this.hei ? var13 : this.grid[y * this.wid + var42]));
                     if (sideSel.earlyFilter != null && !sideSel.earlyFilter(var14)) {
                         var19 = false;
                     } else {
@@ -504,32 +476,10 @@ class Parser {
                                 var19 = var14 <= sideSel.ref;
                         }
                     }
-                    var20 = var19;
-                    if (var19) {
-                        var15 = from.b.x;
-                        var sideSelOutsideVal: Int;
-                        sideSelOutsideVal = sideSel.outsideVal;
-                        var24 = 0;
-                        if (var15 >= 0 && var15 < this.wid) {
-                            var24 = 0;
-                            if (y >= 0 && y < this.hei) {
-                                var grid2: Array<Int>;
-                                grid2 = this.grid;
-                                var24 = this.wid;
-                                var23 = y * var24 + var15;
-                                var24 = grid2.length;
-                                if ((var23 : UInt) >= (var24 : UInt)) {
-                                    var23 = 0;
-                                } else {
-                                    var24 = var23 << 2;
-                                    var23 = grid2[var23];
-                                }
-                            } else {
-                                var23 = sideSelOutsideVal;
-                            }
-                        } else {
-                            var23 = sideSelOutsideVal;
-                        }
+                    if (var19) { var var20: Bool;
+                        var var15 = from.b.x;
+                        var sideSelOutsideVal: Int = sideSel.outsideVal;
+                        var var23 = (var15 < 0 || var15 >= this.wid ? sideSelOutsideVal : (y < 0 || y >= this.hei ? sideSelOutsideVal : this.grid[y * this.wid + var15]));
                         if (sideSel.earlyFilter != null && !sideSel.earlyFilter(var23)) {
                             var20 = false;
                         } else {
@@ -555,32 +505,18 @@ class Parser {
                         }
                         var74 = !var20;
                     } else {
-                        var20 = true;
                         var74 = true;
                     }
                 } else {
-                    var19 = false;
                     var74 = false;
                 }
                 if (var74) {
                     break;
                 }
-                valid = true;
-                var13 = from.b.x;
-                for (x in from.a.x...var13) {
-                    var15 = innerSel.outsideVal;
-                    var23 = 0;
-                    var var78: Int;
-                    if (x >= 0 && x < this.wid) {
-                        var23 = 0;
-                        if (y >= 0 && y < this.hei) {
-                            var78 = this.grid[y * this.wid + x];
-                        } else {
-                            var78 = var15;
-                        }
-                    } else {
-                        var78 = var15;
-                    }
+                var valid = true; var var20: Bool;
+                for (x in from.a.x...from.b.x) {
+                    var var15 = innerSel.outsideVal;
+                    var var78 = (x < 0 || x >= this.wid ? var15 : (y < 0 || y >= this.hei ? var15 : this.grid[y * this.wid + x]));
                     if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var78)) {
                         var20 = false;
                     } else {
@@ -616,48 +552,21 @@ class Parser {
                 }
                 y += dy;
             }
-            if (dir == 0) {
-                hei = from.a.y - (y + 1);
-            } else {
-                hei = y - from.a.y;
-            }
-            var14 = 0;
-            if (hei == 0) {
-                return null;
-            }
-            var13 = from.a.x;
-            if (dir == 0) {
-                var14 = y + 1;
-            } else {
-                var14 = from.a.y;
-            }
-            return new Rectangle(var13, var14, from.b.x - from.a.x, hei);
+            var height = dir == 0 ? from.a.y - (y + 1) : y - from.a.y;
+            if (height == 0) return null;
+            return new Rectangle(from.a.x, dir == 0 ? y + 1 : from.a.y, from.b.x - from.a.x, height);
         }
-        valid = true;
-        x = from.a.x;
-        var23 = 3;
+        var valid = true;
+        var x = from.a.x;
         if (dir == 3) {
             x--;
         }
-        while (x >= 0) {
-            var23 = this.wid;
-            if (x >= var23) {
-                break;
-            }
+        while (x >= 0 && x < this.wid) {
             var var167: Bool;
-            if (sideSel != null) {
+            if (sideSel != null) { var var19: Bool;
                 var var111: Int = from.a.y - 1;
-                var23 = sideSel.outsideVal;
-                if (x >= 0 && x < this.wid) {
-                    if (var111 >= 0 && var111 < this.hei) {
-                        var24 = var111 * this.wid + x;
-                        var24 = this.grid[var24];
-                    } else {
-                        var24 = var23;
-                    }
-                } else {
-                    var24 = var23;
-                }
+                var var23 = sideSel.outsideVal;
+                var var24 = (x < 0 || x >= this.wid ? var23 : (var111 < 0 || var111 >= this.hei ? var23 : this.grid[var111 * this.wid + x]));
                 if (sideSel.earlyFilter != null && !sideSel.earlyFilter(var24)) {
                     var19 = false;
                 } else {
@@ -681,12 +590,9 @@ class Parser {
                             var19 = var24 <= sideSel.ref;
                     }
                 }
-                var20 = var19;
-                if (var19) {
-                    var var26: Int;
-                    var26 = from.b.y;
-                    var var34: Int;
-                    var34 = (x >= 0 && x < this.wid && var26 >= 0 && var26 < this.hei) ? this.grid[var26 * this.wid + x] : sideSel.outsideVal;
+                if (var19) { var var20: Bool;
+                    var var26: Int = from.b.y;
+                    var outside = sideSel.outsideVal; var var34 = (x < 0 || x >= this.wid ? outside : (var26 < 0 || var26 >= this.hei ? outside : this.grid[var26 * this.wid + x]));
                     if (sideSel.earlyFilter != null && !sideSel.earlyFilter(var34)) {
                         var20 = false;
                     } else {
@@ -712,21 +618,17 @@ class Parser {
                     }
                     var167 = !var20;
                 } else {
-                    var20 = true;
                     var167 = true;
                 }
             } else {
-                var19 = false;
                 var167 = false;
             }
             if (var167) {
                 break;
             }
-            valid = true;
-            var23 = from.b.y;
-            for (y in from.a.y...var23) {
-                var var173: Int;
-                var173 = (x >= 0 && x < this.wid && y >= 0 && y < this.hei) ? this.grid[y * this.wid + x] : innerSel.outsideVal;
+            var valid = true; var var20: Bool;
+            for (y in from.a.y...from.b.y) {
+                var outside = innerSel.outsideVal; var var173 = (x < 0 || x >= this.wid ? outside : (y < 0 || y >= this.hei ? outside : this.grid[y * this.wid + x]));
                 if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var173)) {
                     var20 = false;
                 } else {
@@ -762,491 +664,238 @@ class Parser {
             }
             x += dx;
         }
-        var var1010: Int;
-        if (dir == 3) {
-            var var209: Int = from.a.x;
-            var23 = x + 1;
-            var209 -= x + 1;
-            var1010 = var209;
-        } else {
-            var23 = from.a.x;
-            var wid: Int = x - var23;
-            var1010 = wid;
-        }
-        if (var1010 == 0) {
-            return null;
-        }
-        if (dir == 3) {
-            var23 = x + 1;
-        } else {
-            var23 = from.a.x;
-        }
-        return new Rectangle(var23, from.a.y, var1010, from.b.y - from.a.y);
+        var width = dir == 3 ? from.a.x - (x + 1) : x - from.a.x;
+        if (width == 0) return null;
+        return new Rectangle(dir == 3 ? x + 1 : from.a.x, from.a.y, width, from.b.y - from.a.y);
     }
 
     public function scanRectangles(from: Segment, dir: Int, innerSel: Selector, sideSel: Selector): Array<Rectangle> {
-        var r: Rectangle = this.scanRectangle(from, dir, innerSel, sideSel);
-        if (r == null) {
+        var parser = this;
+        var initial: Rectangle = this.scanRectangle(from, dir, innerSel, sideSel);
+        if (initial == null) {
             return null;
         }
         var result: Array<Rectangle> = new Array();
-        var rects: Array<Rectangle> = [r];
+        var rects: Array<Rectangle> = [initial];
         while (rects.length > 0) {
-            r = rects.shift();
-            var var23: Int;
-            var var24: Int;
-            var var25: Int;
-            var var30: Bool;
-            var var32: Int;
-            var var35: Int;
-            var var48: Int;
-            var var49: Int;
-            var var50: Int;
-            var var52: Int;
-            var var60: Int;
-            var var61: Int;
-            var var62: Int;
-            var var64: Int;
-            var var65: Int;
-            var var72: Int;
-            var var73: Int;
-            var var74: Int;
-            var var76: Int;
+            var r = rects.shift();
             switch (dir) {
                 case 0:
-                    var rY: Int = r.y;
-                    var arrayObj: Array<Segment> = new Array();
-                    var var87: Int = -1;
-                    var var20: Int = (dir == 0 ? rY - 1 : rY);
-                    var var22: Int = r.x;
-                    var22 = r.x + r.wid;
-                    for (var23 in r.x...var22) {
-                        var24 = innerSel.outsideVal;
-                        if (var23 >= 0 && var23 < this.wid) {
-                            if (var20 >= 0 && var20 < this.hei) {
-                                var25 = var20 * this.wid + var23;
-                                var25 = this.grid[var25];
-                            } else {
-                                var25 = var24;
-                            }
+                    var edge = r.y;
+                    var spans = new Array<Segment>();
+                    var first = -1;
+                    var cross = dir == 0 ? edge - 1 : edge;
+                    for (pos in r.x...(r.x + r.wid)) {
+                        var outside = innerSel.outsideVal;
+                        var pixel = pos < 0 || pos >= parser.wid ? outside : (cross < 0 || cross >= parser.hei ? outside : parser.grid[cross * parser.wid + pos]);
+                        var matches: Bool;
+                        if (innerSel.earlyFilter != null && !innerSel.earlyFilter(pixel)) {
+                            matches = false;
                         } else {
-                            var25 = var24;
-                        }
-                        if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var25)) {
-                            var30 = false;
-                        } else {
-                            var25 = var25 & innerSel.mask;
+                            pixel = pixel & innerSel.mask;
                             switch (innerSel.test) {
                                 case Always:
-                                    var30 = true;
+                                    matches = true;
                                 case Never:
-                                    var30 = false;
+                                    matches = false;
                                 case Equal:
-                                    var30 = var25 == innerSel.ref;
+                                    matches = pixel == innerSel.ref;
                                 case NotEqual:
-                                    var30 = var25 != innerSel.ref;
+                                    matches = pixel != innerSel.ref;
                                 case Greater:
-                                    var30 = var25 > innerSel.ref;
+                                    matches = pixel > innerSel.ref;
                                 case GreaterEqual:
-                                    var30 = var25 >= innerSel.ref;
+                                    matches = pixel >= innerSel.ref;
                                 case Less:
-                                    var30 = var25 < innerSel.ref;
+                                    matches = pixel < innerSel.ref;
                                 case LessEqual:
-                                    var30 = var25 <= innerSel.ref;
+                                    matches = pixel <= innerSel.ref;
                             }
                         }
-                        if (var87 < 0 && var30) {
-                            var87 = var23;
-                        }
-                        if (var87 >= 0 && !var30) {
-                            arrayObj.push(new Segment(new Vertex(var87, rY, 0), new Vertex(var23, rY, 0)));
-                        }
-                        if (!var30) {
-                            var87 = -1;
-                        }
+                        if (first < 0 && matches) first = pos;
+                        if (first >= 0 && !matches) { var nextSpan = new Segment(new Vertex(first, edge, 0), new Vertex(pos, edge, 0)); spans.push(nextSpan); }
+                        if (!matches) first = -1;
                     }
-                    if (var87 >= 0) {
-                        var var111: Int;
-                        var111 = r.x + r.wid;
-                        arrayObj.push(new Segment(new Vertex(var87, rY, 0), new Vertex(var111, rY, 0)));
+                    if (first >= 0) {
+                        var limit = r.x + r.wid;
+                        { var nextSpan = new Segment(new Vertex(first, edge, 0), new Vertex(limit, edge, 0)); spans.push(nextSpan); }
                     }
-                    var var115: Int = r.x;
-                    var22 = 0;
-                    while (true) {
-                        if (var22 >= arrayObj.length) {
-                            break;
+                    var cursor = r.x;
+                    for (segment in spans) {
+                        var extension = parser.scanRectangle(segment, dir, innerSel, sideSel);
+                        if (extension == null) {
+                            cursor = segment.b.x;
+                            continue;
                         }
-                        var24 = arrayObj.length;
-                        var var116: Segment;
-                        var116 = arrayObj[var22];
-                        var22++;
-                        var scanRectangle2: Rectangle;
-                        scanRectangle2 = this.scanRectangle(var116, dir, innerSel, sideSel);
-                        if (scanRectangle2 == null) {
-                            var115 = var116.b.x;
-                        } else {
-                            var23 = var116.a.x;
-                            var24 = r.x;
-                            if (var24 < var23) {
-                                var24 = r.y;
-                                var25 = var116.a.x;
-                                var25 = var116.a.x - var115;
-                                var23 = result.push(new Rectangle(var115, var24, var25, r.hei));
-                            }
-                            var32 = r.y;
-                            if (var32 < scanRectangle2.y) {
-                                var32 = r.y;
-                            } else {
-                                var32 = scanRectangle2.y;
-                            }
-                            var35 = r.y;
-                            var35 = r.y + r.hei;
-                            var y2: Int;
-                            y2 = scanRectangle2.y;
-                            if (scanRectangle2.y + scanRectangle2.hei < var35) {
-                                var35 = r.y;
-                                var35 = r.y + r.hei;
-                            } else {
-                                var35 = scanRectangle2.y;
-                                var35 = scanRectangle2.y + scanRectangle2.hei;
-                            }
-                            rects.push(new Rectangle(var116.a.x, var32, scanRectangle2.wid, var35 - var32));
-                            var115 = var116.b.x;
-                        }
+                        if (segment.a.x > r.x) result.push(new Rectangle(cursor, r.y, segment.a.x - cursor, r.hei));
+                        var start = r.y < extension.y ? r.y : extension.y;
+                        var stop = r.y + r.hei > extension.y + extension.hei ? r.y + r.hei : extension.y + extension.hei;
+                        rects.push(new Rectangle(segment.a.x, start, extension.wid, stop - start));
+                        cursor = segment.b.x;
                     }
-                    var32 = r.x;
-                    if (var115 >= r.x + r.wid) {
-                        continue;
-                    }
-                    var32 = r.y;
-                    var35 = r.x;
-                    var35 = r.x + r.wid;
-                    var35 -= var115;
-                    result.push(new Rectangle(var115, var32, var35, r.hei));
+                    if (cursor < r.x + r.wid) result.push(new Rectangle(cursor, r.y, r.x + r.wid - cursor, r.hei));
                 case 1:
-                    var var139: Int = r.x + r.wid;
-                    var arrayObj2: Array<Segment> = new Array();
-                    var var141: Int = -1;
-                    var var144: Int = (dir == 3 ? var139 - 1 : var139);
-                    var var47: Int = r.y;
-                    var47 = r.y + r.hei;
-                    for (var48 in r.y...var47) {
-                        var49 = innerSel.outsideVal;
-                        if (var144 >= 0 && var144 < this.wid) {
-                            if (var48 >= 0 && var48 < this.hei) {
-                                var50 = var48 * this.wid + var144;
-                                var50 = this.grid[var50];
-                            } else {
-                                var50 = var49;
-                            }
+                    var edge = r.x + r.wid;
+                    var spans = new Array<Segment>();
+                    var first = -1;
+                    var cross = dir == 3 ? edge - 1 : edge;
+                    for (pos in r.y...(r.y + r.hei)) {
+                        var outside = innerSel.outsideVal;
+                        var pixel = cross < 0 || cross >= parser.wid ? outside : (pos < 0 || pos >= parser.hei ? outside : parser.grid[pos * parser.wid + cross]);
+                        var matches: Bool;
+                        if (innerSel.earlyFilter != null && !innerSel.earlyFilter(pixel)) {
+                            matches = false;
                         } else {
-                            var50 = var49;
-                        }
-                        if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var50)) {
-                            var30 = false;
-                        } else {
-                            var50 = var50 & innerSel.mask;
+                            pixel = pixel & innerSel.mask;
                             switch (innerSel.test) {
                                 case Always:
-                                    var30 = true;
+                                    matches = true;
                                 case Never:
-                                    var30 = false;
+                                    matches = false;
                                 case Equal:
-                                    var30 = var50 == innerSel.ref;
+                                    matches = pixel == innerSel.ref;
                                 case NotEqual:
-                                    var30 = var50 != innerSel.ref;
+                                    matches = pixel != innerSel.ref;
                                 case Greater:
-                                    var30 = var50 > innerSel.ref;
+                                    matches = pixel > innerSel.ref;
                                 case GreaterEqual:
-                                    var30 = var50 >= innerSel.ref;
+                                    matches = pixel >= innerSel.ref;
                                 case Less:
-                                    var30 = var50 < innerSel.ref;
+                                    matches = pixel < innerSel.ref;
                                 case LessEqual:
-                                    var30 = var50 <= innerSel.ref;
+                                    matches = pixel <= innerSel.ref;
                             }
                         }
-                        if (var141 < 0 && var30) {
-                            var141 = var48;
-                        }
-                        if (var141 >= 0 && !var30) {
-                            arrayObj2.push(new Segment(new Vertex(var139, var141, 0), new Vertex(var139, var48, 0)));
-                        }
-                        if (!var30) {
-                            var141 = -1;
-                        }
+                        if (first < 0 && matches) first = pos;
+                        if (first >= 0 && !matches) { var nextSpan = new Segment(new Vertex(edge, first, 0), new Vertex(edge, pos, 0)); spans.push(nextSpan); }
+                        if (!matches) first = -1;
                     }
-                    if (var141 >= 0) {
-                        var var175: Int;
-                        var175 = r.y + r.hei;
-                        arrayObj2.push(new Segment(new Vertex(var139, var141, 0), new Vertex(var139, var175, 0)));
+                    if (first >= 0) {
+                        var limit = r.y + r.hei;
+                        { var nextSpan = new Segment(new Vertex(edge, first, 0), new Vertex(edge, limit, 0)); spans.push(nextSpan); }
                     }
-                    var var179: Int = r.y;
-                    var47 = 0;
-                    while (true) {
-                        if (var47 >= arrayObj2.length) {
-                            break;
+                    var cursor = r.y;
+                    for (segment in spans) {
+                        var extension = parser.scanRectangle(segment, dir, innerSel, sideSel);
+                        if (extension == null) {
+                            cursor = segment.b.y;
+                            continue;
                         }
-                        var49 = arrayObj2.length;
-                        var var180: Segment;
-                        var180 = arrayObj2[var47];
-                        var47++;
-                        var scanRectangle3: Rectangle;
-                        scanRectangle3 = this.scanRectangle(var180, dir, innerSel, sideSel);
-                        if (scanRectangle3 == null) {
-                            var179 = var180.b.y;
-                        } else {
-                            var48 = var180.a.y;
-                            if (r.y < var48) {
-                                var48 = r.x;
-                                var50 = r.wid;
-                                var rectangle: Rectangle;
-                                rectangle = new Rectangle(var48, var179, var50, var180.a.y - var179);
-                                var48 = result.push(rectangle);
-                            }
-                            var52 = r.x;
-                            if (var52 < scanRectangle3.x) {
-                                var52 = r.x;
-                            } else {
-                                var52 = scanRectangle3.x;
-                            }
-                            var var53: Int;
-                            var53 = r.x;
-                            var53 = r.x + r.wid;
-                            var x2: Int;
-                            x2 = scanRectangle3.x;
-                            if (scanRectangle3.x + scanRectangle3.wid < var53) {
-                                var53 = r.x;
-                                var53 = r.x + r.wid;
-                            } else {
-                                var53 = scanRectangle3.x;
-                                var53 = scanRectangle3.x + scanRectangle3.wid;
-                            }
-                            rects.push(new Rectangle(var52, var180.a.y, var53 - var52, scanRectangle3.hei));
-                            var179 = var180.b.y;
-                        }
+                        if (segment.a.y > r.y) result.push(new Rectangle(r.x, cursor, r.wid, segment.a.y - cursor));
+                        var start = r.x < extension.x ? r.x : extension.x;
+                        var stop = r.x + r.wid > extension.x + extension.wid ? r.x + r.wid : extension.x + extension.wid;
+                        rects.push(new Rectangle(start, segment.a.y, stop - start, extension.hei));
+                        cursor = segment.b.y;
                     }
-                    var52 = r.y;
-                    if (var179 >= r.y + r.hei) {
-                        continue;
-                    }
-                    result.push(new Rectangle(r.x, var179, r.wid, r.y + r.hei - var179));
+                    if (cursor < r.y + r.hei) result.push(new Rectangle(r.x, cursor, r.wid, r.y + r.hei - cursor));
                 case 2:
-                    var var211: Int = r.y + r.hei;
-                    var arrayObj3: Array<Segment> = new Array();
-                    var var213: Int = -1;
-                    var var216: Int = (dir == 0 ? var211 - 1 : var211);
-                    var var59: Int = r.x;
-                    var59 = r.x + r.wid;
-                    for (var60 in r.x...var59) {
-                        var61 = innerSel.outsideVal;
-                        if (var60 >= 0 && var60 < this.wid) {
-                            if (var216 >= 0 && var216 < this.hei) {
-                                var62 = var216 * this.wid + var60;
-                                var62 = this.grid[var62];
-                            } else {
-                                var62 = var61;
-                            }
+                    var edge = r.y + r.hei;
+                    var spans = new Array<Segment>();
+                    var first = -1;
+                    var cross = dir == 0 ? edge - 1 : edge;
+                    for (pos in r.x...(r.x + r.wid)) {
+                        var outside = innerSel.outsideVal;
+                        var pixel = pos < 0 || pos >= parser.wid ? outside : (cross < 0 || cross >= parser.hei ? outside : parser.grid[cross * parser.wid + pos]);
+                        var matches: Bool;
+                        if (innerSel.earlyFilter != null && !innerSel.earlyFilter(pixel)) {
+                            matches = false;
                         } else {
-                            var62 = var61;
-                        }
-                        if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var62)) {
-                            var30 = false;
-                        } else {
-                            var62 = var62 & innerSel.mask;
+                            pixel = pixel & innerSel.mask;
                             switch (innerSel.test) {
                                 case Always:
-                                    var30 = true;
+                                    matches = true;
                                 case Never:
-                                    var30 = false;
+                                    matches = false;
                                 case Equal:
-                                    var30 = var62 == innerSel.ref;
+                                    matches = pixel == innerSel.ref;
                                 case NotEqual:
-                                    var30 = var62 != innerSel.ref;
+                                    matches = pixel != innerSel.ref;
                                 case Greater:
-                                    var30 = var62 > innerSel.ref;
+                                    matches = pixel > innerSel.ref;
                                 case GreaterEqual:
-                                    var30 = var62 >= innerSel.ref;
+                                    matches = pixel >= innerSel.ref;
                                 case Less:
-                                    var30 = var62 < innerSel.ref;
+                                    matches = pixel < innerSel.ref;
                                 case LessEqual:
-                                    var30 = var62 <= innerSel.ref;
+                                    matches = pixel <= innerSel.ref;
                             }
                         }
-                        if (var213 < 0 && var30) {
-                            var213 = var60;
-                        }
-                        if (var213 >= 0 && !var30) {
-                            arrayObj3.push(new Segment(new Vertex(var213, var211, 0), new Vertex(var60, var211, 0)));
-                        }
-                        if (!var30) {
-                            var213 = -1;
-                        }
+                        if (first < 0 && matches) first = pos;
+                        if (first >= 0 && !matches) { var nextSpan = new Segment(new Vertex(first, edge, 0), new Vertex(pos, edge, 0)); spans.push(nextSpan); }
+                        if (!matches) first = -1;
                     }
-                    if (var213 >= 0) {
-                        var var247: Int;
-                        var247 = r.x + r.wid;
-                        arrayObj3.push(new Segment(new Vertex(var213, var211, 0), new Vertex(var247, var211, 0)));
+                    if (first >= 0) {
+                        var limit = r.x + r.wid;
+                        { var nextSpan = new Segment(new Vertex(first, edge, 0), new Vertex(limit, edge, 0)); spans.push(nextSpan); }
                     }
-                    var var251: Int = r.x;
-                    var59 = 0;
-                    while (true) {
-                        if (var59 >= arrayObj3.length) {
-                            break;
+                    var cursor = r.x;
+                    for (segment in spans) {
+                        var extension = parser.scanRectangle(segment, dir, innerSel, sideSel);
+                        if (extension == null) {
+                            cursor = segment.b.x;
+                            continue;
                         }
-                        var61 = arrayObj3.length;
-                        var var252: Segment;
-                        var252 = arrayObj3[var59];
-                        var59++;
-                        var scanRectangle4: Rectangle;
-                        scanRectangle4 = this.scanRectangle(var252, dir, innerSel, sideSel);
-                        if (scanRectangle4 == null) {
-                            var251 = var252.b.x;
-                        } else {
-                            var60 = var252.a.x;
-                            var61 = r.x;
-                            if (var61 < var60) {
-                                var61 = r.y;
-                                var62 = var252.a.x;
-                                var62 = var252.a.x - var251;
-                                var60 = result.push(new Rectangle(var251, var61, var62, r.hei));
-                            }
-                            var64 = r.y;
-                            if (var64 < scanRectangle4.y) {
-                                var64 = r.y;
-                            } else {
-                                var64 = scanRectangle4.y;
-                            }
-                            var65 = r.y;
-                            var65 = r.y + r.hei;
-                            var y3: Int;
-                            y3 = scanRectangle4.y;
-                            if (scanRectangle4.y + scanRectangle4.hei < var65) {
-                                var65 = r.y;
-                                var65 = r.y + r.hei;
-                            } else {
-                                var65 = scanRectangle4.y;
-                                var65 = scanRectangle4.y + scanRectangle4.hei;
-                            }
-                            rects.push(new Rectangle(var252.a.x, var64, scanRectangle4.wid, var65 - var64));
-                            var251 = var252.b.x;
-                        }
+                        if (segment.a.x > r.x) result.push(new Rectangle(cursor, r.y, segment.a.x - cursor, r.hei));
+                        var start = r.y < extension.y ? r.y : extension.y;
+                        var stop = r.y + r.hei > extension.y + extension.hei ? r.y + r.hei : extension.y + extension.hei;
+                        rects.push(new Rectangle(segment.a.x, start, extension.wid, stop - start));
+                        cursor = segment.b.x;
                     }
-                    var64 = r.x;
-                    if (var251 >= r.x + r.wid) {
-                        continue;
-                    }
-                    var64 = r.y;
-                    var65 = r.x;
-                    var65 = r.x + r.wid;
-                    var65 -= var251;
-                    result.push(new Rectangle(var251, var64, var65, r.hei));
+                    if (cursor < r.x + r.wid) result.push(new Rectangle(cursor, r.y, r.x + r.wid - cursor, r.hei));
                 case 3:
-                    var rX: Int = r.x;
-                    var arrayObj4: Array<Segment> = new Array();
-                    var var281: Int = -1;
-                    var var284: Int = (dir == 3 ? rX - 1 : rX);
-                    var var71: Int = r.y;
-                    var71 = r.y + r.hei;
-                    for (var72 in r.y...var71) {
-                        var73 = innerSel.outsideVal;
-                        if (var284 >= 0 && var284 < this.wid) {
-                            if (var72 >= 0 && var72 < this.hei) {
-                                var74 = var72 * this.wid + var284;
-                                var74 = this.grid[var74];
-                            } else {
-                                var74 = var73;
-                            }
+                    var edge = r.x;
+                    var spans = new Array<Segment>();
+                    var first = -1;
+                    var cross = dir == 3 ? edge - 1 : edge;
+                    for (pos in r.y...(r.y + r.hei)) {
+                        var outside = innerSel.outsideVal;
+                        var pixel = cross < 0 || cross >= parser.wid ? outside : (pos < 0 || pos >= parser.hei ? outside : parser.grid[pos * parser.wid + cross]);
+                        var matches: Bool;
+                        if (innerSel.earlyFilter != null && !innerSel.earlyFilter(pixel)) {
+                            matches = false;
                         } else {
-                            var74 = var73;
-                        }
-                        if (innerSel.earlyFilter != null && !innerSel.earlyFilter(var74)) {
-                            var30 = false;
-                        } else {
-                            var74 = var74 & innerSel.mask;
+                            pixel = pixel & innerSel.mask;
                             switch (innerSel.test) {
                                 case Always:
-                                    var30 = true;
+                                    matches = true;
                                 case Never:
-                                    var30 = false;
+                                    matches = false;
                                 case Equal:
-                                    var30 = var74 == innerSel.ref;
+                                    matches = pixel == innerSel.ref;
                                 case NotEqual:
-                                    var30 = var74 != innerSel.ref;
+                                    matches = pixel != innerSel.ref;
                                 case Greater:
-                                    var30 = var74 > innerSel.ref;
+                                    matches = pixel > innerSel.ref;
                                 case GreaterEqual:
-                                    var30 = var74 >= innerSel.ref;
+                                    matches = pixel >= innerSel.ref;
                                 case Less:
-                                    var30 = var74 < innerSel.ref;
+                                    matches = pixel < innerSel.ref;
                                 case LessEqual:
-                                    var30 = var74 <= innerSel.ref;
+                                    matches = pixel <= innerSel.ref;
                             }
                         }
-                        if (var281 < 0 && var30) {
-                            var281 = var72;
-                        }
-                        if (var281 >= 0 && !var30) {
-                            arrayObj4.push(new Segment(new Vertex(rX, var281, 0), new Vertex(rX, var72, 0)));
-                        }
-                        if (!var30) {
-                            var281 = -1;
-                        }
+                        if (first < 0 && matches) first = pos;
+                        if (first >= 0 && !matches) { var nextSpan = new Segment(new Vertex(edge, first, 0), new Vertex(edge, pos, 0)); spans.push(nextSpan); }
+                        if (!matches) first = -1;
                     }
-                    if (var281 >= 0) {
-                        var var315: Int;
-                        var315 = r.y + r.hei;
-                        arrayObj4.push(new Segment(new Vertex(rX, var281, 0), new Vertex(rX, var315, 0)));
+                    if (first >= 0) {
+                        var limit = r.y + r.hei;
+                        { var nextSpan = new Segment(new Vertex(edge, first, 0), new Vertex(edge, limit, 0)); spans.push(nextSpan); }
                     }
-                    var var319: Int = r.y;
-                    var71 = 0;
-                    while (true) {
-                        if (var71 >= arrayObj4.length) {
-                            break;
+                    var cursor = r.y;
+                    for (segment in spans) {
+                        var extension = parser.scanRectangle(segment, dir, innerSel, sideSel);
+                        if (extension == null) {
+                            cursor = segment.b.y;
+                            continue;
                         }
-                        var73 = arrayObj4.length;
-                        var var320: Segment;
-                        var320 = arrayObj4[var71];
-                        var71++;
-                        var scanRectangle5: Rectangle;
-                        scanRectangle5 = this.scanRectangle(var320, dir, innerSel, sideSel);
-                        if (scanRectangle5 == null) {
-                            var319 = var320.b.y;
-                        } else {
-                            var72 = var320.a.y;
-                            if (r.y < var72) {
-                                var72 = r.x;
-                                var74 = r.wid;
-                                var rectangle2: Rectangle;
-                                rectangle2 = new Rectangle(var72, var319, var74, var320.a.y - var319);
-                                var72 = result.push(rectangle2);
-                            }
-                            var76 = r.x;
-                            if (var76 < scanRectangle5.x) {
-                                var76 = r.x;
-                            } else {
-                                var76 = scanRectangle5.x;
-                            }
-                            var var77: Int;
-                            var77 = r.x;
-                            var77 = r.x + r.wid;
-                            var x3: Int;
-                            x3 = scanRectangle5.x;
-                            if (scanRectangle5.x + scanRectangle5.wid < var77) {
-                                var77 = r.x;
-                                var77 = r.x + r.wid;
-                            } else {
-                                var77 = scanRectangle5.x;
-                                var77 = scanRectangle5.x + scanRectangle5.wid;
-                            }
-                            rects.push(new Rectangle(var76, var320.a.y, var77 - var76, scanRectangle5.hei));
-                            var319 = var320.b.y;
-                        }
+                        if (segment.a.y > r.y) result.push(new Rectangle(r.x, cursor, r.wid, segment.a.y - cursor));
+                        var start = r.x < extension.x ? r.x : extension.x;
+                        var stop = r.x + r.wid > extension.x + extension.wid ? r.x + r.wid : extension.x + extension.wid;
+                        rects.push(new Rectangle(start, segment.a.y, stop - start, extension.hei));
+                        cursor = segment.b.y;
                     }
-                    var76 = r.y;
-                    if (var319 >= r.y + r.hei) {
-                        continue;
-                    }
-                    result.push(new Rectangle(r.x, var319, r.wid, r.y + r.hei - var319));
+                    if (cursor < r.y + r.hei) result.push(new Rectangle(r.x, cursor, r.wid, r.y + r.hei - cursor));
                 default:
                     throw "invalid dir";
             }

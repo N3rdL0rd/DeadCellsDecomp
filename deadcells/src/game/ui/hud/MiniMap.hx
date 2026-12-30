@@ -762,6 +762,7 @@ class MiniMap extends Process {
     }
 
     public function renderRooms(refreshMinimapLocaly: Bool = false): Void {
+        var rpOwner = this;
         var lMap: LevelMap = this.level.map;
         var cellsScale: Int = 10;
         if (this.fgIcons != null) {
@@ -791,57 +792,40 @@ class MiniMap extends Process {
         var var41: Int;
         var bitmap: h2d.Bitmap;
         var drawSlope: ((Int, Int, Bool) -> Void) = (this_, x, y) -> {
-        var tpx: Int;
-        var py: Int;
-        var cells3: h2d.TileGroup;
-        var content2: h2d.TileGroup.TileLayerContent;
         var var37: Int;
         var var39: Int;
         var var41: Float;
-        var var44: Float;
-        var curColor2: h3d.Vector;
-        var var46: MiniMap;
-        var cells2: h2d.TileGroup;
-        var cells4: h2d.TileGroup;
-        var content3: h2d.TileGroup.TileLayerContent;
-        var var56: Int;
-        var var59: Int;
-        var var63: Float;
         var bitmap: Float;
-        var curColor3: h3d.Vector;
-        var var70: MiniMap;
-        var cells5: h2d.TileGroup;
         this.cells.setDefaultColor(-7711);
         var offsetX: Int = this_ + (y ? -1 : 1);
         var offsetY: Int = x + 1;
-        var var11: Int = cellsScale;
-        for (px in 0...var11) {
-            tpx = px;
+        for (px in 0...cellsScale) {
+            var tpx: Int = px;
             if (y) {
                 tpx = cellsScale - 1 - px;
             }
             for (ipy in 0...tpx) {
-                py = cellsScale - 1 - ipy;
-                cells3 = this.cells;
-                content2 = cells3.content;
+                var py: Int = cellsScale - 1 - ipy;
+                var cells3: h2d.TileGroup = this.cells;
+                var content2: h2d.TileGroup.TileLayerContent = cells3.content;
                 var37 = this_ * cellsScale + px;
                 var39 = x * cellsScale + py;
                 var41 = 1.0 / cellsScale;
-                var44 = 1.0 / cellsScale;
-                curColor2 = cells3.curColor;
-                var46 = this;
-                cells2 = var46.cells;
-                content2.addTransform(var37, var39, var41, var44, 0.0, curColor2, var46.cells.tile);
-                cells4 = this.cells;
-                content3 = cells4.content;
-                var56 = offsetX * cellsScale + (cellsScale - 1 - px);
-                var59 = offsetY * cellsScale + ipy;
-                var63 = 1.0 / cellsScale;
+                var var44: Float = 1.0 / cellsScale;
+                var curColor2: h3d.Vector = cells3.curColor;
+                var var46: MiniMap = this;
+                var cells2: h2d.TileGroup = var46.cells;
+                content2.addTransform(var37, var39, var41, var44, 0.0, curColor2, cells2.tile);
+                var cells4: h2d.TileGroup = this.cells;
+                var content3: h2d.TileGroup.TileLayerContent = cells4.content;
+                var var56: Int = offsetX * cellsScale + (cellsScale - 1 - px);
+                var var59: Int = offsetY * cellsScale + ipy;
+                var var63: Float = 1.0 / cellsScale;
                 bitmap = 1.0 / cellsScale;
-                curColor3 = cells4.curColor;
-                var70 = this;
-                cells5 = var70.cells;
-                content3.addTransform(var56, var59, var63, bitmap, 0.0, curColor3, var70.cells.tile);
+                var curColor3: h3d.Vector = cells4.curColor;
+                var var70: MiniMap = this;
+                var cells5: h2d.TileGroup = var70.cells;
+                content3.addTransform(var56, var59, var63, bitmap, 0.0, curColor3, cells5.tile);
             }
         }
         this.cells.setDefaultColor(9279725);
@@ -907,74 +891,47 @@ class MiniMap extends Process {
         for (x in xMin...xMax) {
             for (y in yMin...yMax) {
                 if (colorGrid[x][y] > -1) {
-                    var var126: Int;
-                    var126 = colorGrid[x][y];
-                    var cellsContent: h2d.TileGroup.TileLayerContent;
-                    cellsContent = this.cells.content;
-                    var19 = var126 >> 16;
-                    var19 /= 255.0;
-                    var20 = var126 >> 8 & 255;
-                    var20 /= 255.0;
-                    cellsContent.add(x * cellsScale, y * cellsScale, var19, var20, (var126 & 255) / 255.0, 1.0, this.cells.tile);
+                    var var126: Int = colorGrid[x][y];
+                    rpOwner.cells.content.add(x * cellsScale, y * cellsScale, (var126 >> 16) / 255.0, (var126 >> 8 & 255) / 255.0, (var126 & 255) / 255.0, 1.0, rpOwner.cells.tile);
                 }
                 var var54: Bool;
-                var var31: Bool;
                 if (x >= 0 && x < lMap.wid && y >= 0 && y < lMap.hei) {
-                    var var152: Int;
-                    var152 = x + y * lMap.wid;
+                    var rpFlag: Bool;
+                    var spotK: Int = 24;
+                        var var152: Int = x + y * lMap.wid;
                     if (var152 >= lMap.fastSpots.length) {
-                        var54 = false;
+                        rpFlag = false;
                     } else {
-                        var var55: SpotFlags;
-                        var55 = lMap.fastSpots[var152];
-                        var spotK: Int = 24;
-                        if (var55 != null && (spotK > 31 ? var55.high : var55.low) & 1 << spotK != 0) { var54 = true; } else { var54 = false; }
+                        var var55: SpotFlags = lMap.fastSpots[var152];
+                        if (var55 != null && (spotK > 31 ? var55.high : var55.low) & 1 << spotK != 0) { rpFlag = true; } else { rpFlag = false; }
                     }
-                    var54 = !var54;
+                    var54 = !rpFlag;
                 } else {
-                    var31 = false;
                     var54 = false;
                 }
-                if (var54) {
-                    var31 = lMap.collisions[x + y * lMap.wid] & 289 == 1 || lMap.collisions[x + y * lMap.wid] & 512 != 0;
-                } else {
-                    var31 = true;
-                }
-                if (!var31 && x >= 0 && x < lMap.wid && y >= 0 && y < lMap.hei) {
+                if (!(var54 ? lMap.collisions[x + y * lMap.wid] & 289 == 1 || lMap.collisions[x + y * lMap.wid] & 512 != 0 : true) && x >= 0 && x < lMap.wid && y >= 0 && y < lMap.hei) {
                     if (lMap.collisions[x + y * lMap.wid] & 16 != 0) {
-                        var cells7: h2d.TileGroup;
-                        cells7 = this.cells;
-                        cells7.content.addTransform(x * cellsScale + 2, y * cellsScale + 2, 0.6, 0.6, 0.0, cells7.curColor, this.cells.tile);
+                        var cells7: h2d.TileGroup = rpOwner.cells;
+                        cells7.content.addTransform(x * cellsScale + 2, y * cellsScale + 2, 0.6, 0.6, 0.0, cells7.curColor, rpOwner.cells.tile);
                     }
                 }
                 var var248: Bool;
-                if (x >= 0 && x < lMap.wid && y >= 0 && y < lMap.hei) {
-                    if (lMap.collisions[x + y * lMap.wid] & 512 != 0) {
-                        var var233: Int;
-                        var233 = x + y * lMap.wid;
+                if (x >= 0 && x < lMap.wid && y >= 0 && y < lMap.hei && lMap.collisions[x + y * lMap.wid] & 512 != 0) {
+                        var spotK2: Int = 24;
+                        var var233: Int = x + y * lMap.wid;
                         var var236: Bool;
                         if (var233 >= lMap.fastSpots.length) {
                             var236 = false;
                         } else {
-                            var var239: SpotFlags;
-                            var239 = lMap.fastSpots[var233];
-                            var spotK2: Int = 24;
+                            var var239: SpotFlags = lMap.fastSpots[var233];
                             if (var239 != null && (spotK2 > 31 ? var239.high : var239.low) & 1 << spotK2 != 0) { var236 = true; } else { var236 = false; }
                         }
                         var248 = !var236;
                     } else {
-                        var31 = false;
-                        var248 = false;
-                    }
-                } else {
-                    var31 = false;
                     var248 = false;
                 }
                 if (var248) {
-                    var var254: Int;
-                    var254 = lMap.collisions[x + y * lMap.wid];
-                    var31 = var254 & 1024 != 0;
-                    drawSlope(x, y, var254 & 1024 != 0);
+                    drawSlope(x, y, lMap.collisions[x + y * lMap.wid] & 1024 != 0);
                 }
             }
         }
@@ -983,8 +940,7 @@ class MiniMap extends Process {
                 this.altCells.clear();
             } else {
                 this.altCells = new h2d.TileGroup(h2d.Tile.fromColor(16777215, cellsScale, cellsScale, null, null), null);
-                var altCells2: h2d.TileGroup;
-                altCells2 = this.altCells;
+                var altCells2: h2d.TileGroup = this.altCells;
                 var19 = 1.0 / cellsScale;
                 altCells2.posChanged = true;
                 altCells2.scaleX = var19;
@@ -992,21 +948,14 @@ class MiniMap extends Process {
                 altCells2.scaleY = var19;
                 this.bgContainer.addChild(this.altCells);
             }
-            var altColorGrid: Array<Dynamic> = this.painter.getAltColorGrid(refreshMinimapLocaly);
+            var altColorGrid = this.painter.getAltColorGrid(refreshMinimapLocaly);
             for (x in xMin...xMax) {
                 for (y in yMin...yMax) {
                     var gridCase: { var alpha: Float; var color: Int; };
                     gridCase = altColorGrid[x][y];
                     if (gridCase != null) {
-                        var gridCaseColor: Int;
-                        gridCaseColor = gridCase.color;
-                        var altCellsContent: h2d.TileGroup.TileLayerContent;
-                        altCellsContent = this.altCells.content;
-                        var19 = gridCaseColor >> 16;
-                        var19 /= 255.0;
-                        var20 = gridCaseColor >> 8 & 255;
-                        var20 /= 255.0;
-                        altCellsContent.add(x * cellsScale, y * cellsScale, var19, var20, (gridCaseColor & 255) / 255.0, gridCase.alpha, this.altCells.tile);
+                        var gridCaseColor: Int = gridCase.color;
+                        rpOwner.altCells.content.add(x * cellsScale, y * cellsScale, (gridCaseColor >> 16) / 255.0, (gridCaseColor >> 8 & 255) / 255.0, (gridCaseColor & 255) / 255.0, gridCase.alpha, rpOwner.altCells.tile);
                     }
                 }
             }
@@ -1015,17 +964,12 @@ class MiniMap extends Process {
             if (room.rType != "Boss") {
                 continue;
             }
-            var m: Marker;
-            m = room.getMarker("BossSpot", null, false);
+            var m: Marker = room.getMarker("BossSpot", null, false);
             if (m != null) {
-                var var317: Null<Int>;
-                var317 = 0;
-                var var318: Null<Float>;
-                var318 = 0.5;
-                var var65: Null<Float>;
-                var65 = 1.0;
-                var fgIcons3: h2d.Object<Dynamic>;
-                fgIcons3 = this.fgIcons;
+                var var317: Null<Int> = 0;
+                var var318: Null<Float> = 0.5;
+                var var65: Null<Float> = 1.0;
+                var fgIcons3: h2d.Object<Dynamic> = this.fgIcons;
                 if (var65 == null) {
                     var65 = 0.0;
                 }
@@ -1036,8 +980,7 @@ class MiniMap extends Process {
                     var317 = 0;
                 }
                 bitmap = new h2d.Bitmap(Assets.gameElements.getTile("minimapBoss", var317, var318, var65, null), fgIcons3);
-                var var326: Float;
-                var326 = MiniMap.ICON_SCALE;
+                var var326: Float = MiniMap.ICON_SCALE;
                 bitmap.posChanged = true;
                 bitmap.scaleX = var326;
                 bitmap.posChanged = true;
